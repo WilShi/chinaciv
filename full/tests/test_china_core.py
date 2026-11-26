@@ -1,0 +1,159 @@
+"""Every generated Phase 1 core and optional China contract."""
+
+import hashlib
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "web" / "data"
+RAW = ROOT.parent / "data" / "raw"
+
+
+def load(name):
+    return json.loads((DATA / f"{name}.json").read_text(encoding="utf-8"))
+
+
+class ChinaCoreTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.world = load("world")
+        cls.states = load("states")
+        cls.cities = load("cities")
+        cls.nation = load("nation")
+        cls.lenses = load("lenses")
+        cls.sources = load("sources")
+        cls.by_id = {s["fips"]: s for s in cls.states}
+
+    def test_world_inventory_and_vertex_preservation(self):
+        raw = json.loads((RAW / "china_provinces.geojson").read_text())["features"]
+        self.assertEqual(len(raw), 35)
+        self.assertEqual(len(self.world["geography"]), 35)
+        self.assertEqual(len(self.world["states"]), 34)
+        raw_counts = {}
+        for f in raw:
+            key = str(f["properties"].get("adcode"))
+            polys = [f["geometry"]["coordinates"]] if f["geometry"]["type"] == "Polygon" else f["geometry"]["coordinates"]
+            raw_counts[key] = sum(len(ring) for poly in polys for ring in poly)
+        for feature in self.world["geography"]:
+            count = sum(len(ring) for ring in feature["main"] + feature["inset"])
+            self.assertEqual(count, raw_counts[feature["id"]], feature["id"])
+        boundary = next(g for g in self.world["geography"] if g["id"] == "100000_JD")
+        self.assertEqual(boundary["kind"], "boundary")
+        self.assertTrue(boundary["inset"])
+        self.assertNotIn("100000_JD", [s["fips"] for s in self.world["states"]])
+
+    def test_china_projection_and_hex_assignment(self):
+        method = self.world["methodology"]
+        self.assertEqual(method["projection"]["lon0"], 105)
+        self.assertEqual(method["projection"]["lat1"], 25)
+        self.assertEqual(method["projection"]["lat2"], 47)
+        self.assertEqual(self.world["grid"]["radius"], 25)
+        owner = self.world["owner"]
+        self.assertEqual(len(owner), self.world["grid"]["cols"] * self.world["grid"]["rows"])
+        self.assertEqual(set(o for o in owner if o >= 0), set(range(34)))
+        self.assertTrue(all(o < 34 for o in owner))
+        self.assertEqual(set(self.world["county"]), {-1})
+        self.assertEqual(self.world["counties"], [])
+
+    def test_gdp_population_units_vintages_and_nulls(self):
+        self.assertEqual(self.by_id["440000"]["gdp"], 14148890)
+        self.assertEqual(self.by_id["320000"]["gdp"], 13669690)
+        self.assertEqual(self.by_id["440000"]["population"], 126012510)
+        self.assertEqual(self.by_id["370000"]["population"], 101527453)
+        self.assertEqual(sum(s["gdp"] is not None for s in self.states), 31)
+        self.assertEqual(sum(s["population"] is not None for s in self.states), 31)
+        for fips in ("710000", "810000", "820000"):
+            self.assertIsNone(self.by_id[fips]["gdp"])
+            self.assertIsNone(self.by_id[fips]["population"])
+        for state in self.states:
+            self.assertEqual(state["gdp_unit"], "million CNY")
+            if state["gdp"] is not None:
+                self.assertEqual(state["gdp_year"], 2024)
+                self.assertNotEqual(state["gdp"], 0)
+            if state["population"] is not None:
+                self.assertEqual(state["population_year"], 2020)
+                self.assertNotEqual(state["population"], 0)
+            self.assertIsNone(state["growth"])
+
+    def test_city_contract_and_natural_earth_provenance(self):
+        self.assertEqual(len(self.cities), 80)
+        self.assertEqual(len({c["id"] for c in self.cities}), 80)
+        self.assertEqual([c["population"] for c in self.cities], sorted((c["population"] for c in self.cities), reverse=True))
+        for city in self.cities:
+            self.assertEqual(city["source_properties"]["adm0name"], "China")
+            self.assertEqual(city["source_ids"], ["natural_earth_cities"])
+            self.assertTrue(city["name"] and city["name_en"])
+            self.assertIsNone(city["gdp"])
+            self.assertIsNone(city["pop_series"])
+            self.assertTrue(all(v is None for v in city["yields"].values()))
+            self.assertEqual(city["footprint"], [city["cell"]])
+            self.assertGreaterEqual(self.world["owner"][city["cell"]], 0)
+            lon, lat = city["coordinates"]
+            self.assertTrue(-180 <= lon <= 180 and -90 <= lat <= 90)
+        self.assertEqual(sum(c["capital"] for c in self.cities), 1)
+        self.assertEqual(next(c for c in self.cities if c["capital"])["name_en"], "Beijing")
+
+    def test_nation_totals_do_not_hide_coverage(self):
+        n = self.nation["nation"]
+        self.assertEqual(n["gdp"], sum(s["gdp"] for s in self.states if s["gdp"] is not None))
+        self.assertEqual(n["population"], sum(s["population"] for s in self.states if s["population"] is not None))
+        self.assertEqual(self.nation["coverage"]["mainland_provinces"], 31)
+        self.assertIn("标准地图", self.nation["map_notice"])
+        gold = next(y for y in self.nation["yields"] if y["key"] == "gold")
+        self.assertEqual(gold["unit"], "million_cny")
+        self.assertEqual(len(self.nation["yields"]), 5)
+
+    def test_all_lens_arrays_match_owner_and_sources(self):
+        self.assertEqual({l["id"] for l in self.lenses["lenses"]}, {"gdp", "population", "city_population"})
+        n = len(self.world["owner"])
+        source_ids = {s["id"] for s in self.sources}
+        for lens in self.lenses["lenses"]:
+            self.assertEqual(len(lens["values"]), n)
+            self.assertIn(lens["source"], source_ids)
+            self.assertLess(lens["domain"][0], lens["domain"][1])
+            for value, owner in zip(lens["values"], self.world["owner"]):
+                if owner < 0:
+                    self.assertIsNone(value)
+                else:
+                    state = self.states[owner]
+                    expected = state["gdp"] if lens["id"] == "gdp" else state["population"] if lens["id"] == "population" else None
+                    if expected is not None:
+                        self.assertEqual(value, expected)
+            self.assertIn("null", lens["note"])
+
+    def test_sources_have_real_cache_checksums(self):
+        self.assertEqual(len(self.sources), 4)
+        self.assertEqual({s["id"] for s in self.sources}, {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population"})
+        for source in self.sources:
+            self.assertTrue(source["homepage"].startswith("https://"))
+            self.assertEqual(len(source["files"]), 1)
+            f = source["files"][0]
+            body = (RAW / f["file"]).read_bytes()
+            self.assertEqual(f["sha256"], hashlib.sha256(body).hexdigest())
+            self.assertEqual(f["bytes"], len(body))
+            self.assertIsNone(f["retrieved"])
+
+    def test_optional_layers_are_explicitly_empty_not_zero(self):
+        expected = {
+            "resources": "items", "counties": "rows", "infrastructure": "roads", "military": "installations",
+            "wonders": "wonders", "trade": "routes", "disasters": "events",
+        }
+        for name, key in expected.items():
+            doc = load(name)
+            self.assertEqual(doc["status"], "empty_phase_1")
+            self.assertEqual(doc[key], [])
+            self.assertIn("不表示", doc["note"])
+        for name in ("citizens", "districts"):
+            self.assertEqual(load(name)["cities"], {})
+        self.assertEqual(load("counties")["rows"], [])
+
+    def test_no_us_production_metrics_or_labels_in_china_data(self):
+        text = "\n".join(p.read_text(encoding="utf-8") for p in DATA.glob("*.json"))
+        for forbidden in ("United States", "ACS 2025", "BEA CAGDP", "New York-Newark", "Washington-Arlington"):
+            self.assertNotIn(forbidden, text)
+        self.assertIn("广东省", text)
+
+
+if __name__ == "__main__":
+    unittest.main()

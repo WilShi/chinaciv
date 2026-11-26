@@ -1,0 +1,336 @@
+{
+  "phase": "Phase 1",
+  "browser": "149.0.7827.55",
+  "assertions": 49,
+  "passed": 49,
+  "failed": 0,
+  "consoleErrors": [],
+  "failedRequests": [],
+  "results": [
+    {
+      "name": "main title and China brand",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "all extension groups install",
+      "pass": true,
+      "evidence": [
+        "./cityView/index.js",
+        "./advisors/index.js",
+        "./layers/index.js"
+      ]
+    },
+    {
+      "name": "34 provinces plus boundary",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "80 Natural Earth cities",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Canvas map is nonblank and colourful",
+      "pass": true,
+      "evidence": {
+        "uniqueColors": 722,
+        "nonblank": 3240
+      }
+    },
+    {
+      "name": "South China Sea inset drawn",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "zoom control changes real camera",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "0 resets to the home view",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "keyboard pan changes real camera",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "lens gdp switches",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "lens gdp legend is visible",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "lens population switches",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "lens population legend is visible",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "lens city_population switches",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "lens city_population legend is visible",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Chinese province search and exact GDP",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Chinese province exact census population",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Hong Kong missing values shown as null",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Hong Kong null is not zero",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "English city search opens reviewed Chinese label",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Natural Earth city population exact",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "City View opens with honest data boundary",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "City View six retained tabs",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "sources dialog opens",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "all four source bibliographies and checksums visible",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "sources dialog closes",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "share dialog preserved",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "share image renders a real China map",
+      "pass": true,
+      "evidence": {
+        "width": 1600,
+        "height": 900,
+        "nonblank": 1440
+      }
+    },
+    {
+      "name": "advisor energy renders without fabricated data",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "advisor economy renders without fabricated data",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "advisor people renders without fabricated data",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "advisor prosperity renders without fabricated data",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "advisor knowledge renders without fabricated data",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "advisor land renders without fabricated data",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "advisor military renders without fabricated data",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "advisor commerce renders without fabricated data",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "advisor culture renders without fabricated data",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "advisor explorer renders without fabricated data",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "economy advisor has exact Guangdong GDP",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "optional counties contract is explicitly empty",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "extension API exposes static and overlay layers",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "desktop has no JavaScript errors or failed resources",
+      "pass": true,
+      "evidence": {
+        "errors": [],
+        "failedRequests": []
+      }
+    },
+    {
+      "name": "390px mobile map renders without horizontal page overflow",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "mobile South China Sea inset renders",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "art gallery renders original modules",
+      "pass": true,
+      "evidence": {
+        "canvases": 48
+      }
+    },
+    {
+      "name": "trailer maker loads 900-frame China storyboard",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "trailer real frame preview renders",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "original synthesized soundtrack renders",
+      "pass": true,
+      "evidence": {
+        "masterOk": true,
+        "inputLufs": -20.5,
+        "gainDb": 4.7,
+        "limiterMaxGrDb": 4.06,
+        "lufs": -16.02,
+        "truePeakDb": -1.44,
+        "samplePeakDb": -1.45,
+        "renderMs": 12856,
+        "nodes": 1164,
+        "chords": [
+          0,
+          3.5,
+          4.45,
+          5.96,
+          7.2,
+          8.2,
+          8.9,
+          9.8,
+          11.6,
+          12.9,
+          14.4,
+          15.3,
+          17.1,
+          18.55,
+          19.3,
+          20.1,
+          20.5,
+          22.91,
+          23.7,
+          24.6,
+          25.8,
+          26.55,
+          27.4
+        ],
+        "hits": [
+          0.04,
+          3.4,
+          5.96,
+          9.8,
+          24.6,
+          27.4
+        ],
+        "bells": [
+          0.3,
+          1,
+          1.35,
+          11.6,
+          12.9,
+          15.9,
+          17.1,
+          18.4,
+          18.55,
+          18.66,
+          20.5,
+          22.6,
+          23.2,
+          23.5,
+          25.84,
+          26.36,
+          26.62,
+          26.88,
+          27.4
+        ]
+      }
+    },
+    {
+      "name": "trailer has no JavaScript errors",
+      "pass": true,
+      "evidence": []
+    }
+  ]
+}

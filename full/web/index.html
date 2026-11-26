@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ChinaCiv · 中华方略图</title>
+  <meta name="description" content="以真实缓存数据绘制中国：省级 GDP、普查人口、Natural Earth 主要城市、25 km 六边形与策略地图视觉。数据可视化，不是回合制游戏。">
+  <meta name="theme-color" content="#131e2a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23120d06'/%3E%3Ccircle cx='32' cy='32' r='29' fill='%23c9a45c'/%3E%3Cpath fill='%23f8f0d8' d='M32 14l4.9 11.3 12.2 1.1-9.3 8.1 2.8 12-10.6-6.4-10.6 6.4 2.8-12-9.3-8.1 12.2-1.1z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/china.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand" title="ChinaCiv · 中华方略图"><span class="brand-emblem" aria-hidden="true">★</span><span class="brand-text">中华方略图</span></div>
+    <div id="yields" class="yields" aria-label="全国核心指标"></div>
+    <div class="spacer"></div>
+    <div class="search" role="search">
+      <span class="search-ic" aria-hidden="true"></span>
+      <input id="search-input" type="search" placeholder="搜索省份与城市（中英文）" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-label="搜索省份与城市（/ 或 Ctrl K）">
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    </div>
+    <div id="turn" class="turn"></div>
+    <div class="tb-buttons">
+      <button id="btn-share" class="btn" aria-haspopup="dialog" aria-expanded="false" aria-label="分享当前视图" title="复制链接或下载分享图"></button>
+      <button id="btn-help" class="btn btn-icon" aria-label="键盘与鼠标帮助" title="帮助（?）"></button>
+      <button id="btn-pedia" class="btn" aria-label="打开数据典籍与来源" title="指标含义、方法与来源"></button>
+    </div>
+  </header>
+
+  <canvas id="map" role="img" aria-label="中国省级六边形地图，含南海插图"></canvas>
+  <div id="phase-notice" role="note"><b>ChinaCiv · Phase 1</b>　数据可视化，不是回合制游戏。高级模块保留；未接入的数据明确留空。<button type="button" id="notice-sources">来源与地图声明</button></div>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+  <aside id="city-panel" class="panel" hidden role="region" aria-label="详情"></aside>
+  <div id="lens-area">
+    <div id="lens-picker" class="panel lens-picker" hidden role="dialog" aria-label="选择数据透镜"></div>
+    <div id="legend" class="panel legend" hidden role="group" aria-label="透镜图例"></div>
+    <div id="lens-dock" class="panel lens-dock" role="toolbar" aria-label="地图透镜">
+      <button id="btn-res" class="lens-btn res-toggle" aria-pressed="false" aria-label="资源图层" title="资源数据待接入" hidden></button>
+      <div id="lens-quick" class="lens-quick"></div>
+      <button id="btn-lenses" class="lens-btn lens-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="lens-picker"></button>
+    </div>
+  </div>
+  <div id="minimap-wrap" class="panel"><canvas id="minimap" aria-label="小地图：点击跳转" role="img"></canvas></div>
+  <button id="btn-minimap" class="panel minimap-toggle" aria-pressed="false" aria-controls="minimap-wrap" aria-label="显示小地图"></button>
+  <div id="search-results" class="panel search-results" role="listbox" aria-label="搜索结果" hidden></div>
+  <div id="share-pop" class="panel share-pop" role="dialog" aria-label="分享" hidden></div>
+  <div id="yield-report" class="panel yield-report" role="dialog" aria-label="全国指标报告" tabindex="-1" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="announce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="pedia" class="modal" hidden>
+    <div class="modal-card panel" role="dialog" aria-modal="true" aria-label="数据典籍与来源">
+      <button class="close icon-btn" data-close aria-label="关闭数据典籍">✕</button>
+      <nav id="pedia-nav" aria-label="数据典籍页面"></nav>
+      <article id="pedia-body"></article>
+    </div>
+  </div>
+  <div id="help" class="modal" hidden><div class="help-card panel" role="dialog" aria-modal="true" aria-labelledby="help-title"></div></div>
+  <div id="loading">正在测绘中国山河…</div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

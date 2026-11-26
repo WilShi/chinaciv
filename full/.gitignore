@@ -1,0 +1,11 @@
+data/interim/
+data/cache/*
+!data/cache/README.md
+.venv/
+__pycache__/
+*.pyc
+*.part
+.DS_Store
+out/
+dist/
+chinaciv.zip
