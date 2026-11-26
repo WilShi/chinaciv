@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="ChinaCiv 中华方略图：基于离线公开数据的中国省级经济、人口与主要城市交互地图。">
+  <title>ChinaCiv · 中华方略图</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081817'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%23d8bc7d' stroke-width='3'/%3E%3Cpath d='M20 22h24M20 32h24M20 42h24M26 16v32M38 16v32' stroke='%23f1d89c' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="ChinaCiv 首页">
+      <span class="brand-seal" aria-hidden="true">华</span>
+      <span><strong>ChinaCiv</strong><span class="brand-cn">中华方略图</span></span>
+    </a>
+    <div class="mvp-label">数据可视化 MVP <span>· 非回合制游戏</span></div>
+    <nav class="lens-nav" aria-label="地图数据透镜">
+      <button data-lens="geography" aria-pressed="false"><span aria-hidden="true">◇</span>地理</button>
+      <button data-lens="gdp" aria-pressed="true" class="active"><span aria-hidden="true">▰</span>GDP</button>
+      <button data-lens="population" aria-pressed="false"><span aria-hidden="true">◉</span>人口</button>
+      <button data-lens="cities" aria-pressed="false"><span aria-hidden="true">●</span>城市</button>
+    </nav>
+    <div class="header-actions">
+      <div class="search-wrap">
+        <label class="sr-only" for="search">搜索省份或城市</label>
+        <input id="search" type="search" autocomplete="off" placeholder="搜索省份 / 城市  /" aria-expanded="false" aria-controls="search-results">
+        <div id="search-results" class="search-results" role="listbox" hidden></div>
+      </div>
+      <button id="open-sources" class="sources-button" title="数据来源、口径与方法">来源与方法</button>
+    </div>
+  </header>
+
+  <main id="map-shell" class="map-shell">
+    <canvas id="atlas" aria-label="中国交互数据地图。拖动平移，滚轮缩放，点击省份或城市查看数据。" tabindex="0"></canvas>
+    <div id="loading" class="loading" role="status"><span class="loading-mark">华</span><strong>正在展开图卷</strong><span>读取本地离线数据…</span></div>
+    <div id="load-error" class="load-error" hidden role="alert"></div>
+
+    <div class="map-tools" aria-label="地图控制">
+      <button id="zoom-in" title="放大（+）" aria-label="放大">＋</button>
+      <button id="zoom-out" title="缩小（−）" aria-label="缩小">−</button>
+      <button id="reset-map" title="重置视图（0）" aria-label="重置视图">⌂</button>
+    </div>
+
+    <section id="legend" class="legend glass" aria-live="polite"></section>
+    <div id="map-status" class="map-status glass">34 个省级区域 · 离线数据</div>
+
+    <aside id="details" class="details glass" aria-label="详细信息">
+      <button id="close-details" class="close-details" aria-label="关闭详情" hidden>×</button>
+      <div id="details-content">
+        <p class="eyebrow">图卷导览</p>
+        <h1>以数据阅读山河</h1>
+        <p>点击省级区域查看经济与人口，或点击城市标记查看 Natural Earth 估计人口。</p>
+        <div class="guide-row"><span>01</span><p>切换 GDP、人口与城市透镜，颜色只代表当前注明的年份与口径。</p></div>
+        <div class="guide-row"><span>02</span><p>拖动平移、滚轮缩放；搜索支持中英文名称。</p></div>
+        <div class="guide-row"><span>03</span><p>灰色表示缺失或未覆盖，绝不把缺失值当作零。</p></div>
+        <button class="text-link" id="guide-sources">查看数据来源与方法 →</button>
+      </div>
+    </aside>
+
+    <div id="tooltip" class="tooltip" hidden></div>
+    <div class="map-notice">技术演示地图 · 公开部署应使用经批准的标准地图数据，并完成适用的中国地图审核与合规程序 · DataV 几何非官方测绘边界</div>
+  </main>
+
+  <dialog id="sources-dialog" class="sources-dialog">
+    <div class="dialog-header">
+      <div><p class="eyebrow">ALMANAC / 数据志</p><h2>来源、口径与方法</h2></div>
+      <button id="close-sources" aria-label="关闭来源对话框">×</button>
+    </div>
+    <div class="dialog-body">
+      <section class="method-intro">
+        <h3>诚实呈现，而非游戏模拟</h3>
+        <p>ChinaCiv / 中华方略图是静态数据可视化 MVP，不含回合、战斗、顾问或实时指标。GDP 与人口保持各自年份；缺失值始终为 <code>null</code>，界面显示“暂无数据”。</p>
+      </section>
+      <section><h3>数据来源</h3><div id="source-list" class="source-list"></div></section>
+      <section><h3>制图与处理方法</h3><div id="method-list" class="method-list"></div></section>
+      <section class="compliance-note">
+        <h3>地图与合规说明</h3>
+        <p>本项目仅作技术演示。DataV 几何不是官方测绘边界；公开发布或生产部署应使用经批准的标准地图数据，并完成适用的中国地图审核及其他合规步骤。远海几何在独立插图中缩放展示，不与主图共用比例尺。</p>
+      </section>
+      <p class="credits">设计灵感来自 <a href="https://karpathy.ai/usaciv" target="_blank" rel="noreferrer">USACIV</a>（Andrej Karpathy，MIT）。本实现为原创精简版本；<a href="LICENSE-USACIV.txt" target="_blank">参考许可</a>。Natural Earth 数据为公共领域。感谢 DataV、国家统计局及公开二手表格的整理者。</p>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

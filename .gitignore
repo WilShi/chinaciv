@@ -1,0 +1,4 @@
+__pycache__/
+*.py[cod]
+tests/.china-build-*/
+.DS_Store

@@ -1,0 +1,127 @@
+{
+  "results": [
+    {
+      "name": "page title",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "dataset counts in status",
+      "pass": true,
+      "detail": "34 个省级区域 · 80 座入选城市 · 5,868 个六边形中心 · 25 km 标称半径"
+    },
+    {
+      "name": "canvas renders nonblank map",
+      "pass": true,
+      "detail": "{\"nonZero\":1332,\"colors\":181,\"width\":1440,\"height\":922}"
+    },
+    {
+      "name": "population lens selected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "population legend vintage",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cities lens selected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cities legend source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "search 广东",
+      "pass": true,
+      "detail": "广东省"
+    },
+    {
+      "name": "Guangdong GDP exact value",
+      "pass": true,
+      "detail": "\n    省级经济单元\n    广东省\n    Guangdong · 440000\n    \n    地区生产总值 · 2024(r)\n    14.149 万亿元\n    14,148,890 百万 CNY\n  \n    \n    人口 · 2020 年普查\n    1.260 亿人\n    126,012,510 人\n  \n    GDP 为 2024 年修订值，人口为 2020 年普查值。两者年份不同，因此不计算人均 GDP。\n    GDP 来源表 ↗人口来源表 ↗"
+    },
+    {
+      "name": "Guangdong population exact value",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "search Shenzhen",
+      "pass": true,
+      "detail": "深圳"
+    },
+    {
+      "name": "city Natural Earth detail",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Shenzhen estimated population",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "search 香港",
+      "pass": true,
+      "detail": "香港特别行政区"
+    },
+    {
+      "name": "Hong Kong null not zero",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sources dialog opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "four source cards",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "methodology visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sources dialog closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop controls remain functional",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile has no major horizontal overflow",
+      "pass": true,
+      "detail": "{\"body\":390,\"viewport\":390}"
+    },
+    {
+      "name": "no browser JavaScript errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no failed browser requests",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "screenshots": [
+    "chinaciv-cities.png",
+    "chinaciv-gdp.png",
+    "chinaciv-mobile.png",
+    "chinaciv-sources.png"
+  ]
+}
