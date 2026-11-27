@@ -10,6 +10,7 @@ import { createModel } from "./model.js";
 import { makeLayers } from "./layers.js";
 import { tips } from "./tips.js";
 import { showChinaRecord } from "../../app/china.js";
+import { installAdminAreas } from "./adminAreas.js";
 
 const TOGGLES = [
   { id: "roads", label: "道路", icon: "t-road", def: true, title: "Natural Earth v5.1.2 概化道路；非导航或流量数据", layers: ["roads"] },
@@ -82,4 +83,5 @@ export function install(app) {
 
   // For debugging and the gallery: the model and switches.
   app.mapArt = { model, on, layers, earthquakeLayer, get earthquakeEvents() { return earthquakeEvents; } };
+  installAdminAreas(app);
 }

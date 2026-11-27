@@ -11,7 +11,7 @@ export function initPedia(data) {
   const h2 = (text) => `<h2>${icon("pedia", "📖", { size: 24 })}<span>${esc(text)}</span></h2>`;
   const pages = {
     "关于本图": () => `${h2("关于 ChinaCiv / 中华方略图")}
-      <p><b>这是数据可视化，不是完整回合制游戏。</b>Phase 4B 保留 USACIV 的完整前端架构与高级模块，展示真实中国地理、资源、交通、官方社会经济、2020 人口普查、双一流建设高校与全国公开国防背景数据。</p>
+      <p><b>这是数据可视化，不是完整回合制游戏。</b>Phase 5A 保留 USACIV 的完整前端架构与高级模块，展示真实中国地理、资源、交通、官方社会经济、人口普查、双一流高校、全国公开国防背景与审核县级几何子集。</p>
       <p>34 个省级命名区域和 <code>100000_JD</code> 几何全部保留。主图是中国 Albers 等积投影（中央经线 105°E、原点 35°N、标准纬线 25°N/47°N）上的标称 25 km 六边形；南海使用独立比例尺插图。</p>
       <p>香港、澳门、台湾在指定 GDP 与人口表中为 <b>null</b>，不是 0。GDP 为 2024(r)，人口为 2020 普查，绝不混算人均 GDP。</p>
       <p><b>地图声明：</b>${esc(data.nation.map_notice)}</p>
@@ -43,9 +43,10 @@ export function initPedia(data) {
       <p>Phase 4A 加入 NBS 2025 年鉴与 2020 人口普查的官方核验字段：31 个省级公民背景、33 个行政区城市指标和 3 个未映射来源行。市民与城区只呈现有依据的省级背景，不生成就业城区、LQ 或徽章。</p>
       <p>Phase 4B 共有 19 个来源和 19 个透镜。高校模块加入 147 所第二轮双一流建设高校的官方 designation：143 所经教育部 2026 名单精确核验并以 DataV 城市中心示意定位，4 所名称不一致或军事院校保持未映射。点位不是校园坐标，名单按学校代码排序，不是 R&D、R1、在校生或商业排名。</p>
       <p>全国国防背景另有财政部 2025 决算、退役军人事务部 2024 约数和 2020 普查全国现役军人年龄/教育附录。军事点位、训练区、地区人员和县级退役军人仍不可用，空数组不表示零。</p>
-      <p>县级、货运 OD、页岩、军事点位等仍未接入；相关界面显示“待接入”而不是生成演示值。开发艺术画廊与 trailer maker（含原合成音轨）位于 <code>dev/art.html</code> 和 <code>dev/trailer.html</code>。</p>`,
+      <p>Phase 5A 共有 21 个来源，新增 MCA 2023 代码与 DataV 河北/石家庄几何的逐项交叉审核：河北11个地级和石家庄22个县级 feature，完整保留9,056个顶点。它们只是明确范围的子集，不是全国县级覆盖；人口、GDP、面积与土地覆盖保持 null，DataV 不是批准标准地图。搜索、Explorer 与地图均按真实几何选择/框选，代表网格不是归属。</p>
+      <p>全国完整县级几何与统计、货运 OD、页岩、军事点位等仍未接入；相关界面显示“待接入”而不是生成演示值。开发艺术画廊与 trailer maker（含原合成音轨）位于 <code>dev/art.html</code> 和 <code>dev/trailer.html</code>。</p>`,
     "来源": () => `${h2("数据来源与缓存校验")}
-      <p>当前共有 19 个来源：4 个初始只读缓存、Phase 2/3 的物理与设施来源、Phase 4A 的国家统计年鉴和人口普查年鉴，以及 Phase 4B 的高校/城市中心与全国公开国防背景来源。初始缓存取得时间为 null；后续下载与官方 JPG 均记录真实取得时间。以下 SHA-256 均在构建与检查中重新计算。</p>
+      <p>当前共有 21 个来源：4 个初始只读缓存、Phase 2/3 的物理与设施来源、Phase 4A 的国家统计年鉴和人口普查年鉴、Phase 4B 的高校/城市中心与全国公开国防背景来源，以及 Phase 5A 的 MCA 区划代码与 DataV 审核几何子集。初始缓存取得时间为 null；后续下载与官方 JPG 均记录真实取得时间。以下 SHA-256 均在构建与检查中重新计算。</p>
       ${data.sources.map((s) => `<h4>${esc(s.title)}</h4><p>${esc(s.description)}<br><span class="muted">${esc(s.publisher)} · ${esc(s.license)}${s.vintage ? " · " + esc(s.vintage) : ""} · <a href="${esc(s.homepage)}" target="_blank" rel="noopener">产品/发布页</a></span></p>
         ${s.metadata?.units ? `<p class="muted">规范化单位：<code>${esc(JSON.stringify(s.metadata.units))}</code>${s.metadata.vertical_datum ? `；${esc(s.metadata.vertical_datum)}` : ""}${s.metadata.crs ? `；${esc(s.metadata.crs)}` : ""}</p>` : ""}
         ${(s.files || []).map((f) => `<table><tr><td><code>${esc(f.file)}</code><br>请求 URL：<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.url)}</a>${f.final_url && f.final_url !== f.url ? `<br>最终 URL：<a href="${esc(f.final_url)}" target="_blank" rel="noopener">${esc(f.final_url)}</a>` : "<br>最终 URL 与请求一致"}<br><span class="muted">取得时间：${esc(f.retrieved ?? "null / 未记录")} · 内容类型：${esc(f.content_type ?? "null / 未记录")}</span></td><td>${f.bytes.toLocaleString()} bytes<br><code>${esc(f.sha256)}</code></td></tr></table>`).join("")}`).join("")}`,

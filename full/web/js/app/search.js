@@ -14,11 +14,12 @@ export function initSearch(opts) {
   if (!input || !box) return { focus() {}, close() {}, get isOpen() { return false; } };
   // The full placeholder only fits the wide search box; narrower ones say just "Search".
   const narrow = matchMedia("(max-width: 1120px)");
-  const setPlaceholder = () => (input.placeholder = narrow.matches ? "搜索" : "搜索省份与城市（中英文）");
+  const setPlaceholder = () => (input.placeholder = narrow.matches ? "搜索" : "搜索省份、城市与河北县级几何");
   setPlaceholder();
   narrow.addEventListener?.("change", setPlaceholder);
 
   const entries = [];
+  const adminEntries = [];
   for (const c of opts.cities || []) {
     entries.push({ kind: "city", city: c, name: c.name, n: norm(c.name), full: norm([c.full, c.name_en, ...(c.aliases || [])].join(" ")), pop: c.population || 0,
       sub: c.full || "", label: c.name });
@@ -28,6 +29,13 @@ export function initSearch(opts) {
     entries.push({ kind: "state", index, name: s.name, n: norm(s.name), full: norm([s.abbr, s.name_en, ...(s.aliases || [])].join(" ")), abbr: (s.abbr || "").toLowerCase(),
       pop: s.population || 0, sub: s.name_en || "省级区域", label: s.name });
   });
+
+  function setAdminAreas(rows) {
+    adminEntries.splice(0, adminEntries.length, ...(rows || []).map((area) => ({
+      kind: "admin", area, name: area.name, n: norm(area.name), full: norm([area.full, area.adcode, area.level].join(" ")),
+      abbr: area.adcode, pop: 0, sub: `${area.level === "prefecture" ? "地级" : "县级"} · ${area.adcode} · 河北/石家庄子集`, label: area.name,
+    })));
+  }
 
   let results = [];
   let sel = -1;
@@ -46,7 +54,7 @@ export function initSearch(opts) {
     q = norm(q);
     if (!q) return [];
     const out = [];
-    for (const e of entries) {
+    for (const e of [...entries, ...adminEntries]) {
       const s = score(e, q);
       if (s >= 0) out.push([s, e]);
     }
@@ -64,7 +72,7 @@ export function initSearch(opts) {
 
   function render() {
     if (!results.length) {
-      box.innerHTML = input.value.trim() ? `<div class="sr-empty">没有匹配“${esc(input.value.trim())}”的省份或城市</div>` : "";
+      box.innerHTML = input.value.trim() ? `<div class="sr-empty">没有匹配“${esc(input.value.trim())}”的省份、城市或已接入县级几何</div>` : "";
       box.hidden = !input.value.trim();
       input.setAttribute("aria-expanded", String(!box.hidden));
       input.removeAttribute("aria-activedescendant");
@@ -90,7 +98,7 @@ export function initSearch(opts) {
     close();
     input.value = "";
     input.blur();
-    opts.onPick(e.kind === "city" ? { kind: "city", city: e.city } : { kind: "state", index: e.index });
+    opts.onPick(e.kind === "city" ? { kind: "city", city: e.city } : e.kind === "admin" ? { kind: "admin", area: e.area } : { kind: "state", index: e.index });
   }
 
   function close() {
@@ -151,6 +159,7 @@ export function initSearch(opts) {
   window.addEventListener("resize", () => !box.hidden && position());
 
   return {
+    setAdminAreas,
     focus() {
       input.focus();
       input.select();

@@ -138,8 +138,8 @@ class ChinaCoreTest(unittest.TestCase):
             self.assertIn("null", lens["note"])
 
     def test_sources_have_real_cache_checksums(self):
-        self.assertEqual(len(self.sources), 19)
-        self.assertEqual({s["id"] for s in self.sources}, {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population", "etopo_china", "natural_earth_hydro", "wri_power", "usgs_mrds", "natural_earth_transport", "ourairports", "caac_2024", "usgs_earthquakes", "nbs_yearbook_2025", "nbs_census_2020", "datav_cities", "moe_2026", "double_first_class_2022", "mof_defence_2025", "mva_veterans_2024"})
+        self.assertEqual(len(self.sources), 21)
+        self.assertEqual({s["id"] for s in self.sources}, {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population", "etopo_china", "natural_earth_hydro", "wri_power", "usgs_mrds", "natural_earth_transport", "ourairports", "caac_2024", "usgs_earthquakes", "nbs_yearbook_2025", "nbs_census_2020", "datav_cities", "moe_2026", "double_first_class_2022", "mof_defence_2025", "mva_veterans_2024", "mca_2023_codes", "datav_admin_geometry"})
         for source in self.sources:
             self.assertTrue(source["homepage"].startswith("https://"))
             self.assertGreaterEqual(len(source["files"]), 1)
@@ -196,6 +196,11 @@ class ChinaCoreTest(unittest.TestCase):
         self.assertEqual(len(infrastructure["ports"]), 23)
         self.assertEqual(infrastructure["ports_status"], "throughput_only_locations_unavailable")
         self.assertTrue(all(port["cell"] is None for port in infrastructure["ports"]))
+        admin = load("admin_areas")
+        self.assertEqual(admin["status"], "partial_phase_5a")
+        self.assertEqual(admin["coverage"]["features"], 33)
+        self.assertEqual(admin["coverage"]["county"]["included"], 22)
+        self.assertTrue(all(area["population"] is None for area in admin["areas"]))
 
     def test_no_us_production_metrics_or_labels_in_china_data(self):
         text = "\n".join(p.read_text(encoding="utf-8") for p in DATA.glob("*.json"))

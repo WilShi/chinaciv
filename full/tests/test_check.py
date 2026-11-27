@@ -134,6 +134,23 @@ class CheckTest(unittest.TestCase):
             self.assertIn("printed order must not become a throughput rank", messages)
             self.assertIn("unreviewed location/breakdown fields must remain null", messages)
 
+    def test_tampered_admin_geometry_and_statistics_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            web = Path(tmp) / "web"
+            shutil.copytree(DATA, web)
+            admin = json.loads((web / "admin_areas.json").read_text())
+            area = admin["areas"][0]
+            area["main"][0][0][0] += 0.01
+            area["cell"] = None
+            area["population"] = 0
+            (web / "admin_areas.json").write_text(json.dumps(admin))
+            report = check.run(web, quiet=True, builder_checks_=[])
+            self.assertTrue(report.failed)
+            messages = "\n".join(message for _, message in report.lines)
+            self.assertIn("projected rings/vertices differ from source geometry", messages)
+            self.assertIn("representative-cell/no-cell semantics mismatch", messages)
+            self.assertIn("source IDs or null-statistics contract mismatch", messages)
+
     def test_builder_check_protocol(self):
         report = check.run(quiet=True, builder_checks_=[("demo", lambda wd: [("PASS", "ok"), ("note", "note")])])
         self.assertIn(("PASS", "demo: ok"), report.lines)

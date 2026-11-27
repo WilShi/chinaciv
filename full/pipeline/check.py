@@ -15,19 +15,20 @@ from collections import Counter
 from pathlib import Path
 
 from .core.hexgrid import HexGrid
-from .core.geo import MapProjection
+from .core.geo import MapProjection, Shape, polygons
 from .core.paths import CACHE, INTERIM, RAW, WEB_DATA
 from .core.fetch import read_manifest
 
 REQUIRED = ["world.json", "cities.json", "states.json", "nation.json", "lenses.json", "sources.json", "counties.json"]
-OPTIONAL = ["resources.json", "infrastructure.json", "military.json", "wonders.json", "trade.json", "citizens.json", "districts.json", "disasters.json"]
+OPTIONAL = ["resources.json", "infrastructure.json", "military.json", "wonders.json", "trade.json", "citizens.json", "districts.json", "disasters.json", "admin_areas.json"]
 YIELD_KEYS = ["food", "production", "gold", "science", "culture"]
 LEVELS = ("PASS", "NOTE", "WARN", "FAIL")
 BASELINE_SOURCES = {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population"}
 PHASE3_SOURCES = {"etopo_china", "natural_earth_hydro", "natural_earth_transport", "wri_power", "usgs_mrds", "ourairports", "caac_2024", "usgs_earthquakes"}
 PHASE4A_SOURCES = {"nbs_yearbook_2025", "nbs_census_2020"}
 PHASE4B_SOURCES = {"datav_cities", "moe_2026", "double_first_class_2022", "mof_defence_2025", "mva_veterans_2024"}
-EXPECTED_SOURCES = BASELINE_SOURCES | PHASE3_SOURCES | PHASE4A_SOURCES | PHASE4B_SOURCES
+PHASE5A_SOURCES = {"mca_2023_codes", "datav_admin_geometry"}
+EXPECTED_SOURCES = BASELINE_SOURCES | PHASE3_SOURCES | PHASE4A_SOURCES | PHASE4B_SOURCES | PHASE5A_SOURCES
 CORE_LENSES = {"gdp", "population", "city_population", "elevation", "water_depth", "relief", "earthquakes"}
 # Every official lens is a cell expansion of one explicitly named province field.
 # Keeping the paths here makes the checker recompute values instead of merely counting lenses.
@@ -538,7 +539,7 @@ def check_sources(r, sources):
     if set(source_list_ids) != EXPECTED_SOURCES or len(source_list_ids) != len(EXPECTED_SOURCES):
         missing = sorted(EXPECTED_SOURCES - set(source_list_ids))
         extra = sorted(set(source_list_ids) - EXPECTED_SOURCES)
-        r.fail(f"sources.json: expected 4 baseline + 8 physical/Phase 3 + 2 Phase 4A + 5 Phase 4B sources; missing={missing}, extra={extra}")
+        r.fail(f"sources.json: expected 4 baseline + 8 physical/Phase 3 + 2 Phase 4A + 5 Phase 4B + 2 Phase 5A sources; missing={missing}, extra={extra}")
     for source in sources:
         if not need_keys(r, f"sources.json {source.get('id')}", source, ["id", "title", "publisher", "homepage", "license", "description", "used_for", "vintage", "files"]):
             continue
@@ -941,6 +942,72 @@ def check_military(r, doc):
     r.ok("military.json: national MOF/MVA/census aggregates only; no bases, ranges, regional personnel or inferred geolocation")
 
 
+def check_admin_areas(r, doc, world):
+    keys = ["version", "status", "sources", "vintage", "scope", "coverage", "areas", "unavailable", "note"]
+    if not need_keys(r, "admin_areas.json", doc, keys):
+        return
+    if doc["version"] != 1 or doc["status"] != "partial_phase_5a" or doc["sources"] != ["mca_2023_codes", "datav_admin_geometry"]:
+        r.fail("admin_areas.json: wrong Phase 5A provenance contract")
+    coverage = doc["coverage"]
+    if coverage.get("features") != 33 or coverage.get("prefecture", {}).get("included") != 11 or coverage.get("county", {}).get("included") != 22:
+        r.fail("admin_areas.json: expected 11 Hebei prefectures and 22 Shijiazhuang counties")
+    if coverage.get("mca_inventory") != {"total": 3209, "province": 34, "prefecture": 333, "county": 2842}:
+        r.fail("admin_areas.json: MCA inventory/coverage mismatch")
+    if coverage.get("prefecture", {}).get("inventory") != 333 or coverage.get("county", {}).get("inventory") != 2842:
+        r.fail("admin_areas.json: subset must not claim national prefecture/county coverage")
+    if any(value is not None for value in doc["unavailable"].values()) or "技术演示" not in doc["note"] or "不是批准标准地图" not in doc["note"]:
+        r.fail("admin_areas.json: null-statistics or demonstration-map caveat missing")
+    try:
+        mca = json.loads((INTERIM / "mca_2023_codes.json").read_text())["data"]
+        source = json.loads((INTERIM / "datav_admin_geometry.json").read_text())["data"]
+    except (OSError, json.JSONDecodeError) as exc:
+        r.fail(f"admin_areas.json: cannot load source interims: {exc}")
+        return
+    from .build.admin_areas import representative
+    codes = {row["adcode"]: row for row in mca["rows"]}
+    features = {feature["adcode"]: feature for feature in source["features"]}
+    if set(features) != {area.get("adcode") for area in doc["areas"]}:
+        r.fail("admin_areas.json: output/source adcode inventory mismatch")
+    proj = MapProjection(**world["projection"])
+    grid = HexGrid(**world["grid"])
+    with_cell = 0
+    for area in doc["areas"]:
+        code = area.get("adcode")
+        what = f"admin_areas.json {code}"
+        feature = features.get(code)
+        if feature is None or code not in codes:
+            r.fail(f"{what}: missing source/MCA record")
+            continue
+        expected_level = {"city": "prefecture", "district": "county"}[feature["source_level"]]
+        expected_parent = "130000" if expected_level == "prefecture" else "130100"
+        if area.get("id") != code or area.get("name") != feature["name"] or area.get("level") != expected_level or area.get("parent_adcode") != expected_parent or area.get("province_id") != "130000":
+            r.fail(f"{what}: exact adcode/name/level/parent mapping mismatch")
+        if codes[code]["name"] != feature["name"] or codes[code]["preliminary_level"] != expected_level or str(feature["parent"]["adcode"]) != expected_parent:
+            r.fail(f"{what}: MCA/DataV cross-check mismatch")
+        source_polygons = polygons(feature["geometry"])
+        expected_main = [[[round(x, 2), round(y, 2)] for x, y in (proj(lon, lat) for lon, lat in ring)] for polygon in source_polygons for ring in polygon]
+        if area.get("main") != expected_main:
+            r.fail(f"{what}: projected rings/vertices differ from source geometry")
+        if area.get("source_vertex_count") != sum(len(ring) for polygon in source_polygons for ring in polygon) or area.get("source_ring_count") != sum(len(polygon) for polygon in source_polygons) or area.get("source_polygon_count") != len(source_polygons):
+            r.fail(f"{what}: source polygon/ring/vertex counts mismatch")
+        if area.get("source_file") != feature["source_file"] or area.get("source_sha256") != feature["source_sha256"] or area.get("source_geometry_type") != feature["geometry"]["type"] or area.get("source_center") != feature.get("center") or area.get("source_centroid") != feature.get("centroid"):
+            r.fail(f"{what}: source geometry provenance mismatch")
+        expected_point = representative(feature, expected_main, grid, proj)
+        if any(area.get(key) != expected_point[key] for key in ("x", "y", "cell", "representative_point_source", "representative_cell_semantics", "cell_note")):
+            r.fail(f"{what}: representative-cell/no-cell semantics mismatch")
+        if area.get("source_ids") != ["mca_2023_codes", "datav_admin_geometry"] or any(area.get(key) is not None for key in ("population", "gdp", "land_km2", "density", "land_cover")):
+            r.fail(f"{what}: source IDs or null-statistics contract mismatch")
+        xs = [point[0] for ring in expected_main for point in ring]
+        ys = [point[1] for ring in expected_main for point in ring]
+        expected_bbox = [round(min(xs), 2), round(min(ys), 2), round(max(xs), 2), round(max(ys), 2)]
+        if area.get("geometry_bbox") != expected_bbox:
+            r.fail(f"{what}: geometry bounds mismatch")
+        with_cell += area.get("cell") is not None
+    if coverage.get("with_representative_cell") != with_cell or coverage.get("without_representative_cell") != len(doc["areas"]) - with_cell:
+        r.fail("admin_areas.json: representative-cell coverage mismatch")
+    r.ok(f"admin_areas.json: 11 Hebei prefectures + 22 Shijiazhuang counties; exact codes/levels, 9,056 vertices, {with_cell} representative cells")
+
+
 def check_empty(r, name, doc):
     if name in {"resources.json", "infrastructure.json", "disasters.json", "citizens.json", "districts.json"}:
         r.fail(f"{name}: populated contract was replaced by an empty/legacy output")
@@ -1024,6 +1091,8 @@ def run(web_dir=WEB_DATA, interim_dir=INTERIM, quiet=False, builder_checks_=None
             check_citizens(r, doc, docs["states.json"], docs["nation.json"])
         elif name == "districts.json" and doc.get("status") == "partial_phase_4a":
             check_districts(r, doc, docs["cities.json"], docs["nation.json"])
+        elif name == "admin_areas.json" and doc.get("status") == "partial_phase_5a":
+            check_admin_areas(r, doc, docs["world.json"])
         elif name == "infrastructure.json" and doc.get("status") == "partial_phase_4b":
             check_infrastructure(r, doc, ctx)
         elif name == "military.json" and doc.get("status") == "partial_phase_4b":

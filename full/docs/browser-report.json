@@ -1,8 +1,8 @@
 {
-  "phase": "Phase 4B",
+  "phase": "Phase 5A",
   "browser": "149.0.7827.55",
-  "assertions": 138,
-  "passed": 138,
+  "assertions": 160,
+  "passed": 160,
   "failed": 0,
   "consoleErrors": [],
   "failedRequests": [],
@@ -527,12 +527,12 @@
       "evidence": null
     },
     {
-      "name": "all nineteen source bibliographies and checksums visible",
+      "name": "all twenty-one source bibliographies and checksums visible",
       "pass": true,
       "evidence": null
     },
     {
-      "name": "source page has nineteen documented source entries",
+      "name": "source page has twenty-one documented source entries",
       "pass": true,
       "evidence": null
     },
@@ -1071,7 +1071,7 @@
       "evidence": null
     },
     {
-      "name": "Almanac documents Phase 4B sources and lenses",
+      "name": "Almanac documents Phase 5A sources and lenses",
       "pass": true,
       "evidence": null
     },
@@ -1212,6 +1212,159 @@
       "evidence": null
     },
     {
+      "name": "Nanjing Chinese search selects the exact city",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Nanjing search frames the selected city on the real map",
+      "pass": true,
+      "evidence": {
+        "x": 506.9834656191331,
+        "y": 476.32000000000005,
+        "width": 1440,
+        "height": 900,
+        "cell": 8635
+      }
+    },
+    {
+      "name": "Nanjing City View has exact official indicators",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Nanjing City View has the correct province census context",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Nanjing English search selects the same city and reviewed adcode",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Ningbo Chinese search selects the exact city",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Ningbo search frames the selected city on the real map",
+      "pass": true,
+      "evidence": {
+        "x": 534.8973687108679,
+        "y": 458.0799999999999,
+        "width": 1440,
+        "height": 900,
+        "cell": 9373
+      }
+    },
+    {
+      "name": "Ningbo City View has exact official indicators",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Ningbo City View has the correct province census context",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Ningbo English search selects the same city and reviewed adcode",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Ningbo-Zhoushan throughput stays separate with null port location",
+      "pass": true,
+      "evidence": {
+        "cell": null,
+        "coordinates": null,
+        "domestic": null,
+        "exports": null,
+        "foreign": null,
+        "id": "nbs16-25-ningbo_zhoushan",
+        "imports": null,
+        "list_order": 11,
+        "location_status": "unavailable_not_reviewed",
+        "name": "宁波-舟山",
+        "point_accuracy": null,
+        "province_id": null,
+        "rank": null,
+        "source": "nbs_yearbook_2025",
+        "source_ids": [
+          "nbs_yearbook_2025"
+        ],
+        "source_table": "C16-25",
+        "state": null,
+        "tons": 1377090000,
+        "tons_10k": 137709,
+        "type": "coastal",
+        "x": null,
+        "y": null,
+        "year": 2024
+      }
+    },
+    {
+      "name": "Phase 5A has exact 11/22 subset, 9,056 vertices and null statistics",
+      "pass": true,
+      "evidence": {
+        "status": "partial_phase_5a",
+        "features": 33,
+        "prefectures": 11,
+        "counties": 22,
+        "inventory": {
+          "county": 2842,
+          "prefecture": 333,
+          "province": 34,
+          "total": 3209
+        },
+        "vertices": 9056,
+        "nullStats": true,
+        "worldCountyUntouched": true,
+        "paths": 33
+      }
+    },
+    {
+      "name": "county search selects exact adcode and source record",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "county selection draws and frames real geometry",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "county record preserves vertices and null statistics",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "adcode search selects Shijiazhuang prefecture geometry",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Explorer exposes all 22 scoped counties without numeric fabrication",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Explorer county query retains exact source row",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Explorer row click selects and frames the same real geometry",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Explorer exposes all 11 Hebei prefectures",
+      "pass": true,
+      "evidence": null
+    },
+    {
       "name": "optional counties contract is explicitly empty",
       "pass": true,
       "evidence": null
@@ -1236,6 +1389,16 @@
     },
     {
       "name": "mobile South China Sea inset renders",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "mobile county search selects exact geometry record",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "mobile real county outline is drawn after selection",
       "pass": true,
       "evidence": null
     },
@@ -1267,7 +1430,7 @@
         "lufs": -16.02,
         "truePeakDb": -1.44,
         "samplePeakDb": -1.45,
-        "renderMs": 13148,
+        "renderMs": 12120,
         "nodes": 1164,
         "chords": [
           0,

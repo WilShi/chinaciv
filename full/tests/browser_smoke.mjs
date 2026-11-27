@@ -1,4 +1,4 @@
-// Real Chromium/Playwright acceptance through Phase 4B, including university designations, official statistics, advanced modules and dev pages.
+// Real Chromium/Playwright acceptance through Phase 5A, including admin geometry, required cities, university designations, official statistics and advanced modules.
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
@@ -171,8 +171,8 @@ try {
   await page.locator("#notice-sources").click();
   check("sources dialog opens", await page.locator("#pedia").isVisible());
   const sourceText = await page.locator("#pedia-body").innerText();
-  check("all nineteen source bibliographies and checksums visible", ["DataV", "Natural Earth", "GDP", "人口", "ETOPO1", "WRI", "MRDS", "OurAirports", "CAAC", "国家统计局", "人口普查年鉴", "普通高等学校", "双一流", "财政部", "退役军人", "SHA-256"].every((s) => sourceText.includes(s)));
-  check("source page has nineteen documented source entries", await page.locator("#pedia-body h4").count() === 19);
+  check("all twenty-one source bibliographies and checksums visible", ["DataV", "Natural Earth", "GDP", "人口", "ETOPO1", "WRI", "MRDS", "OurAirports", "CAAC", "国家统计局", "人口普查年鉴", "普通高等学校", "双一流", "财政部", "退役军人", "行政区划代码", "SHA-256"].every((s) => sourceText.includes(s)));
+  check("source page has twenty-one documented source entries", await page.locator("#pedia-body h4").count() === 21);
   check("ETOPO final URL, metres and exact hash are documented", sourceText.includes("d90330fedcd183c5786d4b746636022424bffc8f28cadc7063fffa2ba4a2c0e2") && sourceText.includes("coastwatch.pfeg.noaa.gov/erddap") && sourceText.includes("metres"));
   await page.locator("#pedia [data-close]").click();
   check("sources dialog closes", !(await page.locator("#pedia").isVisible()));
@@ -378,7 +378,7 @@ try {
   await page.keyboard.press("Escape");
   await page.locator("#btn-pedia").click();
   await page.locator('#pedia-nav [data-page="高级模块"]').click();
-  check("Almanac documents Phase 4B sources and lenses", (await page.locator("#pedia-body").innerText()).includes("19 个来源") && (await page.locator("#pedia-body").innerText()).includes("19 个透镜"));
+  check("Almanac documents Phase 5A sources and lenses", (await page.locator("#pedia-body").innerText()).includes("21 个来源") && (await page.locator("#pedia-body").innerText()).includes("19 个透镜"));
   await page.keyboard.press("Escape");
 
   // Phase 4B: official Double First-Class designations and schematic, non-campus city-centre placement.
@@ -454,6 +454,71 @@ try {
   await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase4b-defence.png") });
   await page.locator(".adv-close").click();
 
+  // Required cities: stable Natural Earth IDs survive selection changes and both language paths open the city itself.
+  for (const spec of [
+    { key: "Nanjing", zh: "南京", en: "Nanjing", id: "ne-1159151385", adcode: "320100", province: "320000", gdp: "1850100", students: "834,347", doctors: "45,824", screenshot: "required-nanjing-cityview.png" },
+    { key: "Ningbo", zh: "宁波", en: "Ningbo", id: "ne-1159149925", adcode: "330200", province: "330000", gdp: "1814800", students: "193,807", doctors: "39,719", screenshot: "required-ningbo-cityview.png" },
+  ]) {
+    await search(spec.zh);
+    check(`${spec.key} Chinese search selects the exact city`, await page.evaluate((id) => window.__app.state.selectedCity?.id === id, spec.id));
+    const cityFrame = await page.evaluate((id) => {
+      const app = window.__app, city = app.data.cities.find((row) => row.id === id), point = app.cam.toScreen(city.x, city.y), canvas = document.getElementById("map");
+      return { x: point[0], y: point[1], width: canvas.width, height: canvas.height, cell: city.cell };
+    }, spec.id);
+    check(`${spec.key} search frames the selected city on the real map`, cityFrame.x >= 0 && cityFrame.x <= cityFrame.width && cityFrame.y >= 0 && cityFrame.y <= cityFrame.height, cityFrame);
+    await page.locator(".cv-open").click();
+    await page.waitForSelector(`[data-official-city="${spec.adcode}"]`, { timeout: 10000 });
+    check(`${spec.key} City View has exact official indicators`, await page.locator("[data-city-gdp]").getAttribute("data-city-gdp") === spec.gdp && (await page.locator(".cv-official-table").innerText()).includes(spec.students) && (await page.locator(".cv-official-table").innerText()).includes(spec.doctors));
+    check(`${spec.key} City View has the correct province census context`, await page.locator("[data-citizen-province]").getAttribute("data-citizen-province") === spec.province);
+    await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", spec.screenshot) });
+    await page.keyboard.press("Escape"); await page.waitForTimeout(300);
+    if (await page.locator("#city-panel").isVisible()) await page.keyboard.press("Escape");
+    await search(spec.en);
+    check(`${spec.key} English search selects the same city and reviewed adcode`, await page.evaluate(({ id, adcode }) => window.__app.state.selectedCity?.id === id && window.__app.state.selectedCity?.official_city?.adcode === adcode, { id: spec.id, adcode: spec.adcode }));
+    await page.keyboard.press("Escape");
+    if (spec.key === "Ningbo") {
+      const port = await page.evaluate(() => window.__app.data.infrastructure.ports.find((row) => row.id === "nbs16-25-ningbo_zhoushan"));
+      check("Ningbo-Zhoushan throughput stays separate with null port location", port.tons === 1377090000 && port.cell === null && port.x === null && port.y === null && port.coordinates === null && port.province_id === null, port);
+    }
+  }
+
+  // Phase 5A: scoped admin geometry, real outline selection and Explorer vertical slice.
+  const adminContract = await page.evaluate(() => {
+    const doc = window.__app.data.admin_areas;
+    return {
+      status: doc.status, features: doc.coverage.features, prefectures: doc.coverage.prefecture.included, counties: doc.coverage.county.included,
+      inventory: doc.coverage.mca_inventory, vertices: doc.areas.reduce((sum, area) => sum + area.source_vertex_count, 0),
+      nullStats: doc.areas.every((area) => area.population === null && area.gdp === null && area.land_cover === null),
+      worldCountyUntouched: window.__app.data.world.counties.length === 0 && window.__app.data.world.county.every((v) => v === -1),
+      paths: window.__app.adminAreas.pathCount,
+    };
+  });
+  check("Phase 5A has exact 11/22 subset, 9,056 vertices and null statistics", adminContract.status === "partial_phase_5a" && adminContract.features === 33 && adminContract.prefectures === 11 && adminContract.counties === 22 && adminContract.inventory.total === 3209 && adminContract.inventory.county === 2842 && adminContract.vertices === 9056 && adminContract.nullStats && adminContract.worldCountyUntouched && adminContract.paths === 33, adminContract);
+  await search("正定县");
+  check("county search selects exact adcode and source record", await page.evaluate(() => window.__app.state.selectedAdminArea?.adcode === "130123" && document.getElementById("city-panel").dataset.adcode === "130123"));
+  await page.waitForFunction(() => document.getElementById("map").dataset.adminSelection === "130123");
+  check("county selection draws and frames real geometry", await page.evaluate(() => window.__app.adminAreas.selected?.geometry_bbox?.length === 4 && window.__app.adminAreas.pathCount === 33));
+  check("county record preserves vertices and null statistics", (await page.locator("#city-panel").innerText()).includes("259") && (await page.locator("#city-panel").innerText()).includes("null / 未接入"));
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5a-county-selection.png") });
+  await page.keyboard.press("Escape");
+  await search("130100");
+  check("adcode search selects Shijiazhuang prefecture geometry", await page.evaluate(() => window.__app.state.selectedAdminArea?.adcode === "130100" && window.__app.state.selectedAdminArea?.level === "prefecture"));
+  await page.keyboard.press("Escape");
+
+  await page.locator("#btn-advisors").click(); await page.waitForTimeout(300);
+  await page.locator('.adv-tabs [data-adv="explorer"]').click(); await page.waitForTimeout(250);
+  await page.locator("[data-level]").selectOption("counties");
+  check("Explorer exposes all 22 scoped counties without numeric fabrication", await page.locator(".adv-main [data-id]").count() === 22 && (await page.locator("[data-metric]").innerText()).includes("无数值字段"));
+  await page.locator("[data-query]").fill("正定");
+  check("Explorer county query retains exact source row", await page.locator('[data-id="130123"]').count() === 1 && (await page.locator("[data-table]").innerText()).includes("正定县"));
+  await page.locator('[data-id="130123"]').click(); await page.waitForTimeout(800);
+  check("Explorer row click selects and frames the same real geometry", await page.evaluate(() => window.__app.state.selectedAdminArea?.adcode === "130123" && document.getElementById("map").dataset.adminSelection === "130123"));
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5a-explorer-desktop.png") });
+  await page.locator("[data-query]").fill("");
+  await page.locator("[data-level]").selectOption("prefectures");
+  check("Explorer exposes all 11 Hebei prefectures", await page.locator(".adv-main [data-id]").count() === 11);
+  await page.locator(".adv-close").click();
+
   check("optional counties contract is explicitly empty", await page.evaluate(async () => (await window.__app.loadCounties()).status === "empty_phase_1"));
   check("extension API exposes static and overlay layers", await page.evaluate(() => window.__app.staticLayers().some((l) => l.id === "china-source-outlines") && !!window.__app.china.inset));
   check("desktop has no JavaScript errors or failed resources", errors.length === 0 && failedRequests.length === 0, { errors, failedRequests });
@@ -465,6 +530,11 @@ try {
   check("390px mobile map renders without horizontal page overflow", await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   check("mobile South China Sea inset renders", await mobile.locator("#map").getAttribute("data-inset") === "rendered");
   await mobile.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase3-mobile.png") });
+  await mobile.locator("#search-input").fill("正定县"); await mobile.locator("#search-input").press("Enter"); await mobile.waitForTimeout(1100);
+  check("mobile county search selects exact geometry record", await mobile.evaluate(() => window.__app.state.selectedAdminArea?.adcode === "130123" && document.getElementById("city-panel").dataset.adcode === "130123"));
+  await mobile.waitForFunction(() => document.getElementById("map").dataset.adminSelection === "130123");
+  check("mobile real county outline is drawn after selection", await mobile.evaluate(() => window.__app.adminAreas.selected?.main?.length > 0 && window.__app.adminAreas.pathCount === 33));
+  await mobile.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5a-mobile-county.png") });
   await mobile.close();
 
   const art = await context.newPage({ viewport: { width: 1280, height: 800 } });
@@ -488,7 +558,7 @@ try {
   await trailer.close();
 
   const report = {
-    phase: "Phase 4B", browser: browser.version(), assertions: results.length, passed: results.filter((r) => r.pass).length,
+    phase: "Phase 5A", browser: browser.version(), assertions: results.length, passed: results.filter((r) => r.pass).length,
     failed: results.filter((r) => !r.pass).length, consoleErrors: errors, failedRequests, results,
   };
   await writeFile(path.join(ROOT, "docs", "browser-report.json"), JSON.stringify(report, null, 2) + "\n");

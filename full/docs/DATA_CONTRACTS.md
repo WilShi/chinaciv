@@ -1,4 +1,4 @@
-# ChinaCiv data contracts through Phase 4B
+# ChinaCiv data contracts through Phase 5A
 
 All JSON is deterministic UTF-8 with sorted keys and no generation timestamp. `null` means unavailable/not covered, never zero. Coordinates are projected map kilometres with y down unless a field explicitly says longitude/latitude.
 
@@ -6,7 +6,7 @@ All JSON is deterministic UTF-8 with sorted keys and no generation timestamp. `n
 
 Sources in `pipeline/sources/` implement the retained `Source`/`SourceInfo` API and produce `data/interim/<id>.json`. Builders in `pipeline/build/` declare `REQUIRES`/`PRODUCES` and run in dependency order. `_world` is a builder-produced shared interim. The root cache is read-only. `pipeline check` validates all files; builder-level `check(web_dir)` hooks and dependency helpers are preserved.
 
-For isolated builds set `CHINACIV_RAW`, `CHINACIV_CACHE`, `CHINACIV_INTERIM` and `CHINACIV_WEB_DATA`. New downloads are committed under `data/cache/<source>/` with request/final URL, retrieval UTC, content type, size and SHA-256 manifests; baseline root inputs remain immutable. The generic optional builder produces only currently empty layers and cannot overwrite populated Phase 3, Phase 4A or Phase 4B contracts.
+For isolated builds set `CHINACIV_RAW`, `CHINACIV_CACHE`, `CHINACIV_INTERIM` and `CHINACIV_WEB_DATA`. New downloads are committed under `data/cache/<source>/` with request/final URL, retrieval UTC, content type, size and SHA-256 manifests; baseline root inputs remain immutable. The generic optional builder produces only currently empty layers and cannot overwrite populated Phase 3, Phase 4A, Phase 4B or Phase 5A contracts.
 
 ## `world.json`
 
@@ -99,7 +99,7 @@ Version 2, `kind: "recorded_physical_earthquakes"`, `status: "partial_phase_3"`.
 
 ## `sources.json`
 
-Nineteen entries: the four baseline IDs, `etopo_china`, `natural_earth_hydro`, `wri_power`, `usgs_mrds`, `natural_earth_transport`, `ourairports`, `caac_2024`, `usgs_earthquakes`, `nbs_yearbook_2025`, `nbs_census_2020`, `datav_cities`, `moe_2026`, `double_first_class_2022`, `mof_defence_2025`, and `mva_veterans_2024`. Baseline files keep `retrieved: null` because the task cache has no recorded timestamp. The 31 preserved DataV city/municipality response files also have `retrieved: null`; their URLs, sizes and hashes are still checked. Other new files have actual retrieval UTC, content type, request/final URL and hashes. The frozen MOE XLS/PDF URLs use the publisher's recorded HTTP endpoints rather than being relabelled HTTPS. Source metadata includes units, vintages, CRS/datums and licence/source caveats. NBS entries also enumerate the exact reviewed JPG inventory and review provenance, including national active-duty appendix tables `fu0101` and `fu0103`. The Almanac renders these fields.
+Twenty-one entries: the four baseline IDs, `etopo_china`, `natural_earth_hydro`, `wri_power`, `usgs_mrds`, `natural_earth_transport`, `ourairports`, `caac_2024`, `usgs_earthquakes`, `nbs_yearbook_2025`, `nbs_census_2020`, `datav_cities`, `moe_2026`, `double_first_class_2022`, `mof_defence_2025`, `mva_veterans_2024`, `mca_2023_codes`, and `datav_admin_geometry`. Baseline files keep `retrieved: null` because the task cache has no recorded timestamp. The 31 preserved DataV city/municipality response files also have `retrieved: null`; their URLs, sizes and hashes are still checked. Other new files have actual retrieval UTC, content type, request/final URL and hashes. The frozen MOE XLS/PDF URLs use the publisher's recorded HTTP endpoints rather than being relabelled HTTPS. Source metadata includes units, vintages, CRS/datums and licence/source caveats. NBS entries also enumerate the exact reviewed JPG inventory and review provenance, including national active-duty appendix tables `fu0101` and `fu0103`. The Almanac renders these fields.
 
 ## `wonders.json` (Phase 4B populated contract)
 
@@ -114,6 +114,18 @@ Version 2, `status: "partial_phase_4b"`, with `sources: ["datav_cities", "datav_
 - Per-institution and national `rd_usd`, `r1`, and `enrollment` are null. `unavailable.campus_coordinates`, `rd_expenditure`, `r1`, and `enrollment` are null. No values are inferred from the NBS aggregate student/R&D tables.
 - `national.count == 143`, `national.unmapped == 4`, and the note/rule text preserve both the designation-not-ranking and schematic-centre-not-campus caveats.
 - The Culture advisor provides search and map links for all 143 records and lists all four unmapped names. Map glyphs, tooltips and click panels use the same source semantics. The checker rederives identities, disciplines, centres, projected positions, source IDs and unavailable fields; tamper tests prove it rejects rank/R&D/campus substitutions.
+
+## `admin_areas.json` (Phase 5A scoped geometry contract)
+
+Version 1, `status: "partial_phase_5a"`, with sources `mca_2023_codes` and `datav_admin_geometry`.
+
+- The official MCA HTML is parsed independently and exactly matches the prepared 3,209-row CSV. Unique codes have preliminary suffix classes 34 province/333 prefecture/2,842 county; the production subset additionally requires exact DataV name/level/parent agreement for every feature.
+- Coverage is exactly **11 Hebei prefecture features out of 333** and **22 Shijiazhuang county-level features out of 2,842**. These are complete local subsets, not national coverage. Hebei province itself is not emitted as a county. `world.county` remains `-1` and `world.counties` remains empty; statistical `counties.json` remains an empty contract.
+- Every source polygon/ring/vertex is projected with the shared China Albers configuration and rounded to 0.01 km without simplification. The 33 features contain **9,056 source vertices** and retain geometry type, counts, source file/hash, center/centroid and bounds. `130000_full.json` supplies the 11 prefectures and `130100_full.json` supplies the 22 counties.
+- `cell` is a representative grid cell only, never ownership, full coverage or area. Current production has 33 representative cells and zero no-cell rows. If no centre/DataV point or grid centre falls inside a feature, `cell` and point precision stay null with `representative_cell_semantics: "no_grid_cell_inside"`; real geometry can still be framed and selected.
+- Population, GDP, land area/density and land cover are null per feature and in `unavailable`. No statistic is inferred from geometry. `national_county_coverage` is null.
+- Dynamic search supports names and adcodes. Explorer exposes all 11/22 rows with no fabricated numeric metric. Selection clears other selection state, frames `geometry_bbox`, draws the actual outline and opens the source/adcode/level/vertex record. The checker rederives every mapping, projected vertex, representative cell, bound, coverage count and null field; tampering with geometry or statistics fails.
+- DataV is demonstration geometry, not approved standard-map evidence or official surveying. Public production use still needs approved standard-map data and applicable review.
 
 ## `military.json` (Phase 4B national-only populated contract)
 

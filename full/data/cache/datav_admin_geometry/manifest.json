@@ -1,0 +1,18 @@
+{
+  "130000_full.json": {
+    "bytes": 73454,
+    "content_type": "application/json",
+    "final_url": "https://geo.datav.aliyun.com/areas_v3/bound/130000_full.json",
+    "retrieved": "2026-11-27T10:14:16+00:00",
+    "sha256": "c7e8f6d81bf815b309e081b17325f73134bfa6929332e1c135398e82216f70f7",
+    "url": "https://geo.datav.aliyun.com/areas_v3/bound/130000_full.json"
+  },
+  "130100_full.json": {
+    "bytes": 142974,
+    "content_type": "application/json",
+    "final_url": "https://geo.datav.aliyun.com/areas_v3/bound/130100_full.json",
+    "retrieved": "2026-11-27T10:14:16+00:00",
+    "sha256": "556b51cd1f2b058e6e0b3f62939f68891f6f45c6284e6d3bb5fbf87ca4212e7b",
+    "url": "https://geo.datav.aliyun.com/areas_v3/bound/130100_full.json"
+  }
+}

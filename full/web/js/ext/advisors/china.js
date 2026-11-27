@@ -59,7 +59,8 @@ function installRowLinks(el, app, rows) {
   el.querySelectorAll("[data-id]").forEach((button) => {
     button.onclick = () => {
       const row = rows.find((r) => String(r.id ?? r.name) === button.dataset.id);
-      if (row) fly(app, row);
+      if (row?.main && (row.level === "prefecture" || row.level === "county") && app.adminAreas) app.adminAreas.select(row);
+      else if (row) fly(app, row);
     };
   });
 }
@@ -182,9 +183,12 @@ function explorer(ctx) {
   const resources = app.data.resources?.items || [];
   const airports = app.data.infrastructure?.airports || [];
   const earthquakes = app.data.disasters?.events || [];
+  const adminAreas = app.data.admin_areas?.areas || [];
   const levels = {
     provinces: { label: "省级区域", rows: data.levels.states.rows.map((r) => { const source = app.data.states[r.ref]; return { id: r.key, name: r.name, ...r.v, ...Object.fromEntries(Object.keys(SOCIO).map((key) => [key, socioValue(source, key)])) }; }), metrics: ["population", "gdp", ...Object.keys(SOCIO)] },
     cities: { label: "Natural Earth 城市点 + 审核行政区指标", rows: data.levels.metros.rows.map((r) => ({ id: r.key, name: r.name, x: r.ref.x, y: r.ref.y, cell: r.ref.cell, ...r.v, official_gdp: r.ref.official_city?.gdp_million_cny ?? null, official_students: r.ref.official_city?.higher_education_students ?? null, official_doctors: r.ref.official_city?.doctors ?? null })), metrics: ["population", "official_gdp", "official_students", "official_doctors"] },
+    prefectures: { label: "地级几何 · 河北11/333", rows: adminAreas.filter((r) => r.level === "prefecture").map((r) => ({ ...r, state: "河北省" })), metrics: [] },
+    counties: { label: "县级几何 · 石家庄22/2842", rows: adminAreas.filter((r) => r.level === "county").map((r) => ({ ...r, state: "河北省石家庄市" })), metrics: [] },
     power: { label: "WRI 电厂", rows: resources.filter((r) => r.source === "wri_power"), metrics: ["capacity_mw", "commissioning_year"] },
     deposits: { label: "MRDS 矿床记录", rows: resources.filter((r) => r.source === "usgs_mrds"), metrics: [] },
     airports: { label: "机场", rows: airports, metrics: ["passengers", "cargo_tonnes", "movements", "elevation_ft"] },
@@ -193,7 +197,7 @@ function explorer(ctx) {
   const state = { level: "provinces", metric: "population", query: "", min: "" };
   const metricLabel = (key) => SOCIO[key]?.label || ({ population: "人口（依记录口径）", gdp: "Wikipedia GDP 2024(r)", official_gdp: "NBS 行政区 GDP 2024 · 百万 CNY", official_students: "行政区本专科在校生 2024", official_doctors: "行政区医师 2024" }[key] || key);
   el.innerHTML = `<h3>Explorer · 真实可用字段</h3><div class="adv-row"><label>数据层级 <select data-level>${Object.entries(levels).map(([key, l]) => `<option value="${key}">${l.label}</option>`).join("")}</select></label><label>数值字段 <select data-metric></select></label></div>
-    <div class="adv-row"><label>搜索 <input type="search" data-query></label><label>最小数值 <input type="number" data-min min="0" placeholder="不限"></label></div><div data-chart></div><div data-table></div><p class="adv-note">无县级复制行；null 不转为 0。点击记录定位真实坐标。MRDS 不提供可加产量，因此不提供数值字段。</p>`;
+    <div class="adv-row"><label>搜索 <input type="search" data-query></label><label>最小数值 <input type="number" data-min min="0" placeholder="不限"></label></div><div data-chart></div><div data-table></div><p class="adv-note">县级仅为审核几何子集，不复制人口/经济值；null 不转为 0。点击记录按真实几何框选。MRDS 不提供可加产量，因此不提供数值字段。</p>`;
   const render = () => {
     const level = levels[state.level];
     if (!level.metrics.includes(state.metric)) state.metric = level.metrics[0] || "";

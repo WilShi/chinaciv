@@ -36,7 +36,7 @@ async function loadJSON(name, optional = false) {
 
 // Optional data files (docs/DATA_CONTRACTS.md). Small map-layer files are fetched right after the first frame; the
 // others only when something asks for them (app.loadData(name)). A missing file (404) loads as null.
-const EAGER_DATA = ["infrastructure", "military", "wonders", "trade"];
+const EAGER_DATA = ["infrastructure", "military", "wonders", "trade", "admin_areas"];
 const DATA_NAME = /^[a-z0-9_-]+$/;
 
 // render/snapshot.js draws a whole view into any canvas; optional, with a local fallback.
@@ -673,6 +673,7 @@ async function main() {
     states: w.raw.states.map((s, i) => ({ name: states?.[i]?.name || s.name, abbr: s.abbr, name_en: s.name_en, aliases: states?.[i]?.aliases, population: states?.[i]?.population })),
     onPick(r) {
       if (r.kind === "city") selectCity(r.city, { fly: true });
+      else if (r.kind === "admin") events.emit("adminpick", { area: r.area });
       else selectState(r.index, { fly: true });
     },
   });
@@ -1262,6 +1263,8 @@ async function main() {
     modeParams: { get: () => modes.modeParams, enumerable: true },
   });
   window.__app = app;
+  app.on("data", ({ name, data }) => { if (name === "admin_areas") search.setAdminAreas(data?.areas || []); });
+  if (app.data.admin_areas) search.setAdminAreas(app.data.admin_areas.areas || []);
   installChina(app);
   document.getElementById("notice-sources").onclick = () => pedia.open("Sources");
 
