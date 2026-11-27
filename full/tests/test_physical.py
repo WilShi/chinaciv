@@ -142,8 +142,10 @@ class PhysicalProductionTest(unittest.TestCase):
                 self.assertIsNotNone(w["relief"][i])
         self.assertIn(3, w["water"])
         self.assertTrue(any(name for name in w["lake_names"]))
-        self.assertEqual(w["physical"]["land_cover_status"], "not_ingested_esa_worldcover")
-        self.assertTrue(all(v == 0 for values in w["pct"].values() for v in values))
+        self.assertEqual(w["physical"]["land_cover_status"], "partial_phase_5b_jiangsu_zhejiang")
+        self.assertEqual(sum(v is not None for v in w["cover"]), 192)
+        self.assertEqual(sum(v is None for v in w["cover"]), 14448)
+        self.assertTrue(all(v is None for v in w["pct"]["pasture"]))
 
     def test_lake_name_comes_from_pinned_natural_earth(self):
         source_names = {lake["properties"].get(key) for lake in self.hydro["lakes"] for key in ("name", "name_en", "name_zh")}
@@ -173,10 +175,10 @@ class PhysicalProductionTest(unittest.TestCase):
 
     def test_physical_lenses_follow_full_grid_semantics(self):
         n = len(self.world["owner"])
-        self.assertEqual(set(self.lenses), {"gdp", "population", "city_population", "elevation", "water_depth", "relief", "earthquakes", "nbs_gdp_2024", "year_end_population_2024", "disposable_income_2024", "employment_tertiary_share_2024", "age_60_plus_share_2020", "college_plus_share_2020", "migration_outside_share_2020", "rd_expenditure_2024", "students_2024", "health_technicians_2024", "public_libraries_2024", "freight_2024"})
+        self.assertEqual(set(self.lenses), {"gdp", "population", "city_population", "elevation", "water_depth", "relief", "earthquakes", "nbs_gdp_2024", "year_end_population_2024", "disposable_income_2024", "employment_tertiary_share_2024", "age_60_plus_share_2020", "college_plus_share_2020", "migration_outside_share_2020", "rd_expenditure_2024", "students_2024", "health_technicians_2024", "public_libraries_2024", "freight_2024", "landcover_tree_share"})
         for key, lens in self.lenses.items():
             self.assertEqual(len(lens["values"]), n)
-            self.assertIn(lens["source"], {"etopo_china", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population", "usgs_earthquakes", "nbs_yearbook_2025", "nbs_census_2020"})
+            self.assertIn(lens["source"], {"etopo_china", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population", "usgs_earthquakes", "nbs_yearbook_2025", "nbs_census_2020", "worldcover_2021"})
             for i, value in enumerate(lens["values"]):
                 if key == "elevation":
                     self.assertEqual(value, self.world["elev"][i] if self.world["owner"][i] >= 0 else None)
@@ -186,6 +188,8 @@ class PhysicalProductionTest(unittest.TestCase):
                     self.assertEqual(value, self.world["relief"][i] if self.world["owner"][i] >= 0 else None)
                 elif key == "earthquakes":
                     self.assertTrue(value is None or isinstance(value, int) and value >= 0)
+                elif key == "landcover_tree_share":
+                    self.assertEqual(value, self.world["pct"]["forest"][i])
                 elif self.world["owner"][i] < 0:
                     self.assertIsNone(value)
         self.assertEqual(self.lenses["relief"]["domain"], [0, 3])

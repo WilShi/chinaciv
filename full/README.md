@@ -17,7 +17,7 @@ Current capabilities include:
 
 - 34 provincial features plus `100000_JD`, China Albers projection, a nominal 25 km hex grid and a separate South China Sea inset.
 - Real ETOPO1 elevation/relief/water depth, Natural Earth lakes/rivers, generalized roads/rail, WRI power facilities, MRDS deposits, OurAirports/CAAC airports and USGS recorded earthquakes.
-- 19 lenses covering geography, physical data, Wikipedia GDP/population, NBS yearbook GDP and 2024 official socioeconomic fields, and 2020 census groups.
+- 20 lenses covering geography, physical data, Wikipedia GDP/population, NBS yearbook GDP and 2024 official socioeconomic fields, 2020 census groups, and the scoped ESA WorldCover tree-share lens for Jiangsu/Zhejiang.
 - Bilingual province/city search, pan/zoom/reset, clickable records, source/vintage-aware panels, City View, nine Advisors + Explorer, sharing, mobile layout and an Almanac with exact source provenance.
 - Official NBS 2025 yearbook and 2020 census data: 31 provincial citizen contexts, 33 reviewed administrative-city joins and 3 explicitly unmapped source rows. Province census context is never relabelled as city/county observations.
 - Official 2022 second-round Double First-Class designations: 143 institutions exactly matched to the MOE 2026 ordinary higher-education list and 4 explicitly unmapped names. All displayed points are schematic DataV city/municipality centres, never campus coordinates; designation order is not an R&D, R1, enrollment or commercial ranking.
@@ -25,6 +25,7 @@ Current capabilities include:
 - NBS 16-25 named coastal-port throughput for 2024: 23 port rows plus the separate national control, with double-verified 万吨 values and exact metric-tonne conversion. Every coordinate/cell/province is explicitly null pending independent location review, so Commerce lists records without inventing map glyphs.
 - Phase 5A scoped admin geometry: all 11 Hebei prefecture features and all 22 Shijiazhuang county-level features, with exact MCA 2023 adcode/name/level/parent mappings and 9,056 preserved vertices. Search, Explorer and real-geometry selection/framing are available. Representative cells are not ownership; no-cell cases remain explicit. This is not national county coverage or approved standard-map evidence.
 - Required-city build guards keep Nanjing (`ne-1159151385` / adcode 320100) and Ningbo (`ne-1159149925` / adcode 330200) present even when the Natural Earth selection size changes, with Chinese/English search and City View acceptance.
+- Phase 5B scoped ESA WorldCover 2021 land cover: seven exact tiles, 192 covered cells and 4,588,441 valid 250 m source-pixel-centre samples across Jiangsu/Zhejiang. Real class shares drive the tree-share lens, Land advisor, City View context and source-backed terrain symbols. Uncovered cells remain null; this is not national land cover.
 - Original development art gallery and a China-specific 30-second trailer storyboard with the original synthesized soundtrack. A full 900-frame MP4 release encode is a separate release-gate task, not claimed here.
 
 ## Rebuild from immutable inputs
@@ -48,7 +49,7 @@ Generated browser JSON is committed. Interim JSON is deterministic and ignored b
 
 - Source code, documentation, tests, generated browser JSON, and reviewed transcriptions/OCR evidence under `data/reviewed/`.
 - Immutable open-data snapshots already in the working tree may remain in a full source repository but are not required in the deploy bundle.
-- Local `.ocr-tools/` (about 495 MB) is ignored by git. Official NBS/census source JPGs are also ignored by git; reviewed CSVs, OCR evidence and SHA-256 manifests are retained instead.
+- Local `.ocr-tools/` (about 495 MB) is ignored by git. Official NBS/census source JPGs are also ignored by git; reviewed CSVs, OCR evidence and SHA-256 manifests are retained instead. ESA WorldCover GeoTIFFs remain in the local verified cache and are ignored by git because several exceed GitHub's 100 MB/file limit; the official manifest, source hashes and derived cell statistics are retained.
 
 For a fresh checkout, run the pipeline **online once** so source downloads can be cached and verified, then use `--offline` for deterministic rebuilds. Some official JPG sources have separate publication terms; do not redistribute them as if they were CC0/open data.
 
@@ -89,14 +90,14 @@ node tests/browser_smoke.mjs
 node web/dev/trailer/mp4.test.js
 ```
 
-Current Phase 5A verification:
+Current Phase 5B verification:
 
-- Full Python: **99/99 tests pass** in 195.122 s, including source/OCR provenance, exact MCA/DataV geometry, representative/no-cell semantics, required-city anchors and a 60-city integration build, tamper cases and two deterministic builds. The separate root MVP suite also passes **15/15**.
-- Deterministic integration: two independent offline builds produce identical SHA-256 hashes for **38 JSON outputs**, with root raw inputs and every cache file unchanged. A fresh `python3 -m pipeline all --offline` also passes **15 PASS / 0 WARN / 0 FAIL** across 21 sources.
+- Full Python: **108/108 tests pass** in 677.266 s, including WorldCover source/raster recomputation, exact coverage/null semantics, tamper rejection, required-city anchors and a 60-city integration build. The separate root MVP suite also passes **15/15**.
+- Deterministic integration: two independent offline builds produce identical SHA-256 hashes for **40 JSON outputs**, with root raw inputs and every cache file unchanged. A fresh `python3 -m pipeline all --offline` also passes **16 PASS / 0 WARN / 0 FAIL** across 22 sources.
 - JavaScript unit tests: **6/6 pass**; syntax checks cover **83/83** browser/development modules. The trailer MP4 muxer test exits successfully.
-- HTTP smoke: **104/104 requests pass** with nonempty valid content.
-- Real Chromium/Playwright: **160/160 assertions pass** in Chromium 149.0.7827.55, with zero console errors and failed resource responses. Coverage includes 11/22 admin geometry search/selection/Explorer on desktop and mobile, Nanjing/Ningbo Chinese/English search and City View, 143/4 designation reconciliation, national defence/census aggregates, 23 throughput-only ports, airport/wonder z-order, NBS/Wikipedia separation, City View, physical/resource layers, share images, art gallery and trailer preview/soundtrack.
-- `python3 -m pipeline package` validates the static site and source archive; generated `dist/` and `chinaciv.zip` are ignored by git.
+- HTTP smoke: **105/105 requests pass** with nonempty valid content, including `land_cover.json`.
+- Real Chromium/Playwright: **178/178 assertions pass** in Chromium 149.0.7827.55, with zero console errors and failed resource responses. Coverage includes the scoped Land advisor, real tree-share lens/nulls, Nanjing/Ningbo land-cover City View on desktop and mobile, all previous admin geometry, required-city, defence, port and university interactions, art gallery and trailer preview/soundtrack.
+- `python3 -m pipeline package` validates the static site and source archive; generated `dist/` and `chinaciv.zip` are ignored by git. Raw WorldCover GeoTIFFs and NBS source JPGs are excluded from git to avoid oversized or restricted source redistribution.
 
 Check every JavaScript file:
 
@@ -125,7 +126,8 @@ python3 -m pipeline package
 - **Transport/airports:** Natural Earth roads/rail are generalized lines, not navigation or traffic statistics. CAAC passenger journeys, cargo/mail tonnes and movements are preserved separately; 65 reviewed joins are used and 198 unmatched rows remain explicit.
 - **Coastal ports:** NBS 16-25 supplies 23 named-port 2024 throughput rows and a separate national control in 万吨. Names retain printed order, not a ranking. The national control is not a sum of the 23 rows. Throughput is not trade value, foreign/domestic/import/export breakdowns are null, and no coordinates are inferred from port names. `ports_status` is `throughput_only_locations_unavailable`; the map model has zero port glyphs.
 - **Earthquakes:** USGS catalogue events are physical records, not disaster declarations, casualties, losses or hazard ratings. Offshore counts, true land zeros and other-water nulls have distinct meanings.
-- **Still unavailable:** nationwide county/subprovince geometry and statistics beyond the verified Phase 5A subset, military installations/ranges, freight OD, shale polygons and operating-mine production remain explicit empty states, not zero. Rail-only province OD remains unimplemented. ESA WorldCover is a separate later module; no tiles were downloaded and cover placeholders are not measured zero coverage.
+- **Land cover (Phase 5B):** ESA WorldCover 2021 v200 is ingested only for the exact Jiangsu/Zhejiang scope using seven polygon-intersecting tiles. The 250 m rule samples every 25th source pixel in both raster directions; equal sample-count shares are an area proxy, not geodesic polygon area or a full 10 m census. `0` is source no-data and is excluded from denominators; cells without valid samples are null. WorldCover supplies no forest subtype or separate pasture class. Permanent water class 80 does not replace ETOPO depth or Natural Earth lake semantics.
+- **Still unavailable:** nationwide county/subprovince geometry and statistics beyond the verified Phase 5A subset, land cover outside the verified Jiangsu/Zhejiang Phase 5B scope, military installations/ranges, freight OD, shale polygons and operating-mine production remain explicit empty states, not zero. Rail-only province OD remains unimplemented.
 - **Map compliance:** DataV is technical demonstration geometry, not approved standard-map data. Public production deployment requires approved standard-map data and applicable Chinese map review/compliance.
 - **Trailer:** preview, soundtrack synthesis and MP4 muxer checks pass; a complete 900-frame release encode has not yet been performed.
 
@@ -133,4 +135,4 @@ python3 -m pipeline package
 
 USACIV architecture and original code/art: Andrej Karpathy, MIT; see `LICENSE`. China-specific pipeline, data adaptation, labels and caveats are in this directory. DataV/Alibaba Cloud, Natural Earth, NBS/China Statistics Press, WRI, USGS, OurAirports, CAAC and secondary table maintainers retain their respective data rights. No game publisher affiliation or endorsement is implied.
 
-Evidence: `docs/PHASE1_REPORT.md`, `docs/PHASE2_REPORT.md`, `docs/PHASE3_REPORT.md`, `docs/PHASE4A_REPORT.md`, `docs/PHASE4B_REPORT.md`, `docs/PHASE4B_DEFENCE_REPORT.md`, `docs/PHASE4B_PORTS_REPORT.md`, `docs/PHASE5A_REPORT.md`, `docs/browser-report.json`, `docs/DATA_CONTRACTS.md`, and `docs/NBS_GDP_2024_REVIEW.md`.
+Evidence: `docs/PHASE1_REPORT.md`, `docs/PHASE2_REPORT.md`, `docs/PHASE3_REPORT.md`, `docs/PHASE4A_REPORT.md`, `docs/PHASE4B_REPORT.md`, `docs/PHASE4B_DEFENCE_REPORT.md`, `docs/PHASE4B_PORTS_REPORT.md`, `docs/PHASE5A_REPORT.md`, `docs/PHASE5B_REPORT.md`, `docs/browser-report.json`, `docs/DATA_CONTRACTS.md`, and `docs/NBS_GDP_2024_REVIEW.md`.

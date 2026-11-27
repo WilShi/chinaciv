@@ -1,4 +1,4 @@
-// Real Chromium/Playwright acceptance through Phase 5A, including admin geometry, required cities, university designations, official statistics and advanced modules.
+// Real Chromium/Playwright acceptance through Phase 5B, including admin geometry, required cities, university designations, official statistics and advanced modules.
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
@@ -54,7 +54,13 @@ try {
   check("water has negative ETOPO depths and honest null coverage", physical.negativeDepths === physical.water_with_depth && physical.nullDepths > 0, physical);
   check("water and relief classes are real and separated", [0, 1, 2, 3].every((v) => physical.waterClasses.includes(v)) && [0, 1, 2, 3].every((v) => physical.reliefClasses.includes(v)), physical);
   check("Natural Earth lake names and river geometry load", physical.lakeNames.includes("青海湖") && physical.river_parts > 0 && physical.riverPointsValid && physical.riverSources, physical);
-  check("land cover remains explicitly uningested", physical.land_cover_status === "not_ingested_esa_worldcover");
+  check("Phase 5B land cover is real, scoped and null outside coverage", physical.land_cover_status === "partial_phase_5b_jiangsu_zhejiang");
+  const landContract = await page.evaluate(() => {
+    const d = window.__app.data.land_cover, w = window.__app.data.world;
+    return { status: d.status, provinces: d.province_adcodes, tiles: d.coverage.tile_count, covered: d.coverage.covered_cells, valid: d.coverage.valid_samples, noData: d.coverage.no_data_samples, cache: d.coverage.cache_bytes, budget: d.coverage.cache_budget_bytes, classes: d.crosswalk.length, nullOutside: w.cover.every((v, i) => v !== null || (w.pct.forest[i] === null && w.pct.crop[i] === null && w.pct.developed[i] === null)), nanjing: d.cells["8635"], ningbo: d.cells["9373"] };
+  });
+  check("WorldCover contract has exact seven-tile Jiangsu/Zhejiang coverage", landContract.status === "partial_phase_5b" && landContract.provinces.join(",") === "320000,330000" && landContract.tiles === 7 && landContract.covered === 192 && landContract.valid === 4588441 && landContract.noData === 0 && landContract.cache <= landContract.budget && landContract.classes === 11 && landContract.nullOutside, { ...landContract, nanjing: undefined, ningbo: undefined });
+  check("Nanjing and Ningbo have measured source-sample class shares", landContract.nanjing.valid_samples === 35721 && landContract.nanjing.class_shares["10"] === 0.36692702 && landContract.ningbo.valid_samples === 34859 && landContract.ningbo.class_shares["10"] === 0.56349865, { nanjing: landContract.nanjing, ningbo: landContract.ningbo });
   const pixels = await page.locator("#map").evaluate((cv) => {
     const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
     const colors = new Set(); let nonblank = 0;
@@ -82,7 +88,7 @@ try {
     check(`lens ${id} legend is visible`, await page.locator("#legend").isVisible());
   }
   await page.locator('#lens-quick [data-id=""]').click();
-  check("nineteen full-grid lenses are available", await page.evaluate(() => window.__app.data.lenses.lenses.length === 19));
+  check("twenty full-grid lenses are available", await page.evaluate(() => window.__app.data.lenses.lenses.length === 20));
   for (const id of ["elevation", "water_depth", "relief"]) {
     await page.locator("#btn-lenses").click();
     await page.locator(`#lens-picker [data-id="${id}"]`).click(); await page.waitForTimeout(400);
@@ -164,15 +170,15 @@ try {
   await page.waitForSelector("[data-citizen-province]", { timeout: 10000 });
   check("City View renders reviewed province census context", await page.locator("[data-citizen-province]").getAttribute("data-citizen-province") === "440000");
   check("City View does not invent job districts", await page.locator("[data-no-job-districts]").count() > 0);
-  check("City View six retained tabs", await page.locator(".cv-dock [data-tab]").count() === 6);
+  check("City View retains six original sections plus Phase 5B land cover", await page.locator(".cv-dock [data-tab]").count() === 7 && ["citizens", "districts", "economy", "workforce", "resources", "compare", "landcover"].every(async (id) => await page.locator(`.cv-dock [data-tab="${id}"]`).count() === 1));
   await page.keyboard.press("Escape"); await page.waitForTimeout(400);
   if (await page.locator("#city-panel").isVisible()) await page.keyboard.press("Escape");
 
   await page.locator("#notice-sources").click();
   check("sources dialog opens", await page.locator("#pedia").isVisible());
   const sourceText = await page.locator("#pedia-body").innerText();
-  check("all twenty-one source bibliographies and checksums visible", ["DataV", "Natural Earth", "GDP", "人口", "ETOPO1", "WRI", "MRDS", "OurAirports", "CAAC", "国家统计局", "人口普查年鉴", "普通高等学校", "双一流", "财政部", "退役军人", "行政区划代码", "SHA-256"].every((s) => sourceText.includes(s)));
-  check("source page has twenty-one documented source entries", await page.locator("#pedia-body h4").count() === 21);
+  check("all twenty-two source bibliographies and checksums visible", ["DataV", "Natural Earth", "GDP", "人口", "ETOPO1", "WRI", "MRDS", "OurAirports", "CAAC", "国家统计局", "人口普查年鉴", "普通高等学校", "双一流", "财政部", "退役军人", "行政区划代码", "SHA-256"].every((s) => sourceText.includes(s)));
+  check("source page has twenty-two documented source entries", await page.locator("#pedia-body h4").count() === 22);
   check("ETOPO final URL, metres and exact hash are documented", sourceText.includes("d90330fedcd183c5786d4b746636022424bffc8f28cadc7063fffa2ba4a2c0e2") && sourceText.includes("coastwatch.pfeg.noaa.gov/erddap") && sourceText.includes("metres"));
   await page.locator("#pedia [data-close]").click();
   check("sources dialog closes", !(await page.locator("#pedia").isVisible()));
@@ -335,6 +341,12 @@ try {
   await page.locator("[data-query]").fill("广东");
   check("Explorer preserves exact province data", (await page.locator(".adv-main").innerText()).includes("126,012,510"));
   await page.locator('.adv-tabs [data-adv="land"]').click(); await page.waitForTimeout(300);
+  check("Land advisor exposes scoped tile/cell/class evidence", (await page.locator("[data-landcover-scope]").innerText()).includes("192 / 14640") && (await page.locator("[data-landcover-scope]").innerText()).includes("4,588,441") && await page.locator("[data-cover-class]").count() === 11, await page.locator(".adv-main").innerText());
+  check("Land advisor shows exact Nanjing/Ningbo cell samples", await page.locator('[data-city-landcover="ne-1159151385"]').getAttribute("data-valid-samples") === "35721" && await page.locator('[data-city-landcover="ne-1159149925"]').getAttribute("data-valid-samples") === "34859");
+  await page.locator("[data-tree-lens]").click(); await page.waitForTimeout(500);
+  check("Land advisor activates real scoped tree-cover lens", await page.evaluate(() => window.__app.state.lens?.id === "landcover_tree_share" && window.__app.state.lens.values[8635] === 0.36692702 && window.__app.state.lens.values[9373] === 0.56349865));
+  check("tree-cover lens colours covered cells and keeps uncovered null", await page.evaluate(() => window.__app.w.rgb[8635].some((v, i) => Math.abs(v - window.__app.w.terrainColors[8635][i]) > 2) && window.__app.state.lens.values[0] === null));
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5b-landcover-desktop.png") });
   await page.locator("[data-relief]").click();
   check("Land advisor links to actual relief lens", await page.evaluate(() => window.__app.state.lens?.id === "relief"));
   await page.locator(".adv-close").click();
@@ -378,7 +390,7 @@ try {
   await page.keyboard.press("Escape");
   await page.locator("#btn-pedia").click();
   await page.locator('#pedia-nav [data-page="高级模块"]').click();
-  check("Almanac documents Phase 5A sources and lenses", (await page.locator("#pedia-body").innerText()).includes("21 个来源") && (await page.locator("#pedia-body").innerText()).includes("19 个透镜"));
+  check("Almanac documents Phase 5B sources and lenses", (await page.locator("#pedia-body").innerText()).includes("22 个来源") && (await page.locator("#pedia-body").innerText()).includes("20 个透镜"));
   await page.keyboard.press("Escape");
 
   // Phase 4B: official Double First-Class designations and schematic, non-campus city-centre placement.
@@ -468,9 +480,15 @@ try {
     check(`${spec.key} search frames the selected city on the real map`, cityFrame.x >= 0 && cityFrame.x <= cityFrame.width && cityFrame.y >= 0 && cityFrame.y <= cityFrame.height, cityFrame);
     await page.locator(".cv-open").click();
     await page.waitForSelector(`[data-official-city="${spec.adcode}"]`, { timeout: 10000 });
-    check(`${spec.key} City View has exact official indicators`, await page.locator("[data-city-gdp]").getAttribute("data-city-gdp") === spec.gdp && (await page.locator(".cv-official-table").innerText()).includes(spec.students) && (await page.locator(".cv-official-table").innerText()).includes(spec.doctors));
+    check(`${spec.key} City View has exact official indicators`, await page.locator("[data-city-gdp]").getAttribute("data-city-gdp") === spec.gdp && (await page.locator(`[data-official-city="${spec.adcode}"] .cv-official-table`).innerText()).includes(spec.students) && (await page.locator(`[data-official-city="${spec.adcode}"] .cv-official-table`).innerText()).includes(spec.doctors));
     check(`${spec.key} City View has the correct province census context`, await page.locator("[data-citizen-province]").getAttribute("data-citizen-province") === spec.province);
     await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", spec.screenshot) });
+    await page.locator('[data-tab="landcover"]').click();
+    await page.waitForSelector(`[data-city-landcover="${spec.id}"]`, { timeout: 10000 });
+    const lc = await page.locator(`[data-city-landcover="${spec.id}"]`);
+    check(`${spec.key} City View shows sourced land-cover cell and sample counts`, await lc.getAttribute("data-cell") === String(spec.key === "Nanjing" ? 8635 : 9373) && await lc.getAttribute("data-valid-samples") === (spec.key === "Nanjing" ? "35721" : "34859") && (await lc.innerText()).includes("CC BY 4.0") && (await lc.innerText()).includes("不是行政市"));
+    check(`${spec.key} City View tree share equals source-pixel aggregate`, await page.locator('[data-city-cover-class="10"]').getAttribute("data-share") === (spec.key === "Nanjing" ? "0.36692702" : "0.56349865"));
+    await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", `phase5b-${spec.key.toLowerCase()}-landcover.png`) });
     await page.keyboard.press("Escape"); await page.waitForTimeout(300);
     if (await page.locator("#city-panel").isVisible()) await page.keyboard.press("Escape");
     await search(spec.en);
@@ -535,6 +553,20 @@ try {
   await mobile.waitForFunction(() => document.getElementById("map").dataset.adminSelection === "130123");
   check("mobile real county outline is drawn after selection", await mobile.evaluate(() => window.__app.adminAreas.selected?.main?.length > 0 && window.__app.adminAreas.pathCount === 33));
   await mobile.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5a-mobile-county.png") });
+  for (const spec of [{ zh: "南京", en: "Nanjing", id: "ne-1159151385", cell: "8635", samples: "35721" }, { zh: "宁波", en: "Ningbo", id: "ne-1159149925", cell: "9373", samples: "34859" }]) {
+    await mobile.locator("#search-input").fill(spec.zh); await mobile.locator("#search-input").press("Enter"); await mobile.waitForTimeout(1100);
+    check(`mobile ${spec.en} search opens the required city`, await mobile.evaluate((id) => window.__app.state.selectedCity?.id === id, spec.id));
+    await mobile.locator(".cv-open").click(); await mobile.waitForSelector(`[data-city-landcover="${spec.id}"]`, { timeout: 10000 });
+    await mobile.locator('[data-tab="landcover"]').click();
+    check(`mobile ${spec.en} City View shows sourced land-cover details`, await mobile.locator(`[data-city-landcover="${spec.id}"]`).getAttribute("data-cell") === spec.cell && await mobile.locator(`[data-city-landcover="${spec.id}"]`).getAttribute("data-valid-samples") === spec.samples && (await mobile.locator(".cv-dock").innerText()).includes("CC BY 4.0"));
+    check(`mobile ${spec.en} land-cover view has no page overflow`, await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    if (spec.en === "Ningbo") await mobile.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5b-mobile-ningbo.png") });
+    await mobile.keyboard.press("Escape"); await mobile.waitForTimeout(300);
+    if (await mobile.locator("#city-panel").isVisible()) await mobile.keyboard.press("Escape");
+    await mobile.locator("#search-input").fill(spec.en); await mobile.locator("#search-input").press("Enter"); await mobile.waitForTimeout(900);
+    check(`mobile ${spec.en} English search retains the same city`, await mobile.evaluate((id) => window.__app.state.selectedCity?.id === id, spec.id));
+    await mobile.keyboard.press("Escape");
+  }
   await mobile.close();
 
   const art = await context.newPage({ viewport: { width: 1280, height: 800 } });
@@ -558,7 +590,7 @@ try {
   await trailer.close();
 
   const report = {
-    phase: "Phase 5A", browser: browser.version(), assertions: results.length, passed: results.filter((r) => r.pass).length,
+    phase: "Phase 5B", browser: browser.version(), assertions: results.length, passed: results.filter((r) => r.pass).length,
     failed: results.filter((r) => !r.pass).length, consoleErrors: errors, failedRequests, results,
   };
   await writeFile(path.join(ROOT, "docs", "browser-report.json"), JSON.stringify(report, null, 2) + "\n");

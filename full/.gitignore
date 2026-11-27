@@ -13,3 +13,9 @@ chinaciv.zip
 # Publish reviewed transcriptions, OCR evidence and manifests, not the source JPGs.
 data/cache/nbs_yearbook_2025/*.jpg
 data/cache/nbs_census_2020/*.jpg
+
+# ESA WorldCover GeoTIFFs are retained only in the local verified cache.
+# Publish the official manifest, hashes and derived cell statistics; several
+# source rasters exceed GitHub's 100 MB/file limit. Fetch them on the first
+# online build instead of committing them.
+data/cache/worldcover_2021/*.tif

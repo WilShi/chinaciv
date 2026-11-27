@@ -20,7 +20,7 @@ from .core.paths import CACHE, INTERIM, RAW, WEB_DATA
 from .core.fetch import read_manifest
 
 REQUIRED = ["world.json", "cities.json", "states.json", "nation.json", "lenses.json", "sources.json", "counties.json"]
-OPTIONAL = ["resources.json", "infrastructure.json", "military.json", "wonders.json", "trade.json", "citizens.json", "districts.json", "disasters.json", "admin_areas.json"]
+OPTIONAL = ["resources.json", "infrastructure.json", "military.json", "wonders.json", "trade.json", "citizens.json", "districts.json", "disasters.json", "admin_areas.json", "land_cover.json"]
 YIELD_KEYS = ["food", "production", "gold", "science", "culture"]
 LEVELS = ("PASS", "NOTE", "WARN", "FAIL")
 BASELINE_SOURCES = {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population"}
@@ -28,8 +28,9 @@ PHASE3_SOURCES = {"etopo_china", "natural_earth_hydro", "natural_earth_transport
 PHASE4A_SOURCES = {"nbs_yearbook_2025", "nbs_census_2020"}
 PHASE4B_SOURCES = {"datav_cities", "moe_2026", "double_first_class_2022", "mof_defence_2025", "mva_veterans_2024"}
 PHASE5A_SOURCES = {"mca_2023_codes", "datav_admin_geometry"}
-EXPECTED_SOURCES = BASELINE_SOURCES | PHASE3_SOURCES | PHASE4A_SOURCES | PHASE4B_SOURCES | PHASE5A_SOURCES
-CORE_LENSES = {"gdp", "population", "city_population", "elevation", "water_depth", "relief", "earthquakes"}
+PHASE5B_SOURCES = {"worldcover_2021"}
+EXPECTED_SOURCES = BASELINE_SOURCES | PHASE3_SOURCES | PHASE4A_SOURCES | PHASE4B_SOURCES | PHASE5A_SOURCES | PHASE5B_SOURCES
+CORE_LENSES = {"gdp", "population", "city_population", "elevation", "water_depth", "relief", "earthquakes", "landcover_tree_share"}
 # Every official lens is a cell expansion of one explicitly named province field.
 # Keeping the paths here makes the checker recompute values instead of merely counting lenses.
 OFFICIAL_LENSES = {
@@ -125,8 +126,23 @@ def check_world(r, world):
             r.fail(f"world.json geography {g.get('id')}: missing polygon arrays")
         if g.get("kind") == "province" and not g["main"] and not g["inset"]:
             r.fail(f"world.json geography {g.get('id')}: empty province")
-    for key, lo, hi in (("owner", -1, 33), ("county", -1, -1), ("water", 0, 3), ("cover", 0, 11)):
+    for key, lo, hi in (("owner", -1, 33), ("county", -1, -1), ("water", 0, 3)):
         check_cells(r, f"world.json {key}", world[key], n, lo, hi)
+    if not isinstance(world["cover"], list) or len(world["cover"]) != n or any(v is not None and (not isinstance(v, int) or isinstance(v, bool) or not 1 <= v <= 14) for v in world["cover"]):
+        r.fail("world.json cover: expected nullable published WorldCover renderer IDs 1–14")
+    expected_pct_keys = {"forest", "crop", "pasture", "grass", "shrub", "developed", "barren", "snow_ice", "water", "wetland", "mangroves", "moss_lichen"}
+    if set(world["pct"]) != expected_pct_keys:
+        r.fail("world.json pct: published class crosswalk keys are incomplete/unsupported")
+    for key, values in world["pct"].items():
+        if not isinstance(values, list) or len(values) != n or any(v is not None and (not is_num(v) or not 0 <= v <= 1) for v in values):
+            r.fail(f"world.json pct {key}: expected full-grid null or measured shares in [0,1]")
+    for i, cover in enumerate(world["cover"]):
+        if cover is None and any(world["pct"][key][i] is not None for key in expected_pct_keys):
+            r.fail(f"world.json land cover: uncovered cell {i} must remain null, never measured zero")
+            break
+        if cover is not None and (world["pct"]["forest"][i] is None or world["pct"]["pasture"][i] is not None):
+            r.fail(f"world.json land cover: covered cell {i} needs measured classes and null pasture")
+            break
     for key, lo, hi in (("elev", -12000, 10000), ("elev_max", -12000, 10000), ("relief", 0, 3)):
         values = world[key]
         if not isinstance(values, list) or len(values) != n or any(v is not None and (not isinstance(v, int) or isinstance(v, bool) or v < lo or v > hi) for v in values):
@@ -145,8 +161,8 @@ def check_world(r, world):
         r.fail("world.json physical: land elevation coverage total is wrong")
     if any(v != -1 for v in world["county"]) or world["counties"]:
         r.fail("world.json: provinces must not be relabelled as counties")
-    if not all(set(world["pct"][k]) == {0} for k in world["pct"]):
-        r.fail("world.json: unavailable land cover must not contain invented shares")
+    if world.get("physical", {}).get("land_cover_status") != "partial_phase_5b_jiangsu_zhejiang" or world.get("land_cover", {}).get("source") != "worldcover_2021":
+        r.fail("world.json: Phase 5B must declare scoped WorldCover source/status")
     river_ids = [river.get("id") for river in world.get("rivers", [])]
     if len(river_ids) != len(set(river_ids)):
         r.fail("world.json rivers: IDs are not unique")
@@ -163,7 +179,7 @@ def check_world(r, world):
         r.fail("world.json: inset needs title and map-compliance caveat")
     r.ok(f"world.json: {grid['cols']}×{grid['rows']} 25 km grid, {len(states)} provinces, 34+1 preserved features")
     return {"n": n, "grid": grid, "owner": world["owner"], "china_mask": world["china_mask"], "states": states,
-            "elev": world["elev"], "relief": world["relief"], "width": world["width"], "height": world["height"]}
+            "elev": world["elev"], "relief": world["relief"], "pct": world["pct"], "width": world["width"], "height": world["height"]}
 
 
 def check_econ(r, what, row, city=False):
@@ -451,7 +467,7 @@ def check_lenses(r, doc, ctx, source_ids, states, cities):
         if city.get("province_id"):
             city_totals[city["province_id"]] = city_totals.get(city["province_id"], 0) + city["population"]
     core_sources = {"gdp": "wikipedia_gdp", "population": "wikipedia_population", "city_population": "natural_earth_cities",
-                    "elevation": "etopo_china", "water_depth": "etopo_china", "relief": "etopo_china", "earthquakes": "usgs_earthquakes"}
+                    "elevation": "etopo_china", "water_depth": "etopo_china", "relief": "etopo_china", "earthquakes": "usgs_earthquakes", "landcover_tree_share": "worldcover_2021"}
     for lens in doc["lenses"]:
         key = lens.get("id")
         vals = lens.get("values")
@@ -460,7 +476,7 @@ def check_lenses(r, doc, ctx, source_ids, states, cities):
             continue
         if any(v is not None and not is_num(v) for v in vals):
             r.fail(f"lenses.json {key}: non-finite/non-numeric cell value")
-        expected_scope = "water" if key == "water_depth" else "coverage" if key == "earthquakes" else "land"
+        expected_scope = "water" if key == "water_depth" else "coverage" if key in {"earthquakes", "landcover_tree_share"} else "land"
         if lens.get("scope") != expected_scope:
             r.fail(f"lenses.json {key}: wrong geographic scope")
         if key != "earthquakes":
@@ -479,6 +495,8 @@ def check_lenses(r, doc, ctx, source_ids, states, cities):
                     value = ctx["elev"][i] if owner < 0 else None
                 elif key == "relief":
                     value = ctx["relief"][i] if owner >= 0 else None
+                elif key == "landcover_tree_share":
+                    value = ctx["pct"]["forest"][i]
                 elif key in OFFICIAL_LENSES:
                     value = value_at(state, OFFICIAL_LENSES[key][0]) if state else None
                 else:
@@ -492,6 +510,8 @@ def check_lenses(r, doc, ctx, source_ids, states, cities):
                 r.fail("lenses.json water_depth: values must be nonpositive and restricted to water")
         if key == "earthquakes" and any(v is not None and (not isinstance(v, int) or isinstance(v, bool) or v < 0) for v in vals):
             r.fail("lenses.json earthquakes: expected nonnegative integer catalogue counts or null")
+        if key == "landcover_tree_share" and ((lens.get("group"), lens.get("format")) != ("physical", "pct") or any(v is not None and not 0 <= v <= 1 for v in vals)):
+            r.fail("lenses.json landcover_tree_share: expected physical measured shares in [0,1] with null outside coverage")
         if key == "relief":
             if lens.get("format") != "category" or len(lens.get("categories", [])) != 4 or any(v is not None and (not isinstance(v, int) or not 0 <= v <= 3) for v in vals):
                 r.fail("lenses.json relief: expected four categorical classes and nullable integer indices")
@@ -539,7 +559,7 @@ def check_sources(r, sources):
     if set(source_list_ids) != EXPECTED_SOURCES or len(source_list_ids) != len(EXPECTED_SOURCES):
         missing = sorted(EXPECTED_SOURCES - set(source_list_ids))
         extra = sorted(set(source_list_ids) - EXPECTED_SOURCES)
-        r.fail(f"sources.json: expected 4 baseline + 8 physical/Phase 3 + 2 Phase 4A + 5 Phase 4B + 2 Phase 5A sources; missing={missing}, extra={extra}")
+        r.fail(f"sources.json: expected 4 baseline + 8 physical/Phase 3 + 2 Phase 4A + 5 Phase 4B + 2 Phase 5A + 1 Phase 5B sources; missing={missing}, extra={extra}")
     for source in sources:
         if not need_keys(r, f"sources.json {source.get('id')}", source, ["id", "title", "publisher", "homepage", "license", "description", "used_for", "vintage", "files"]):
             continue
@@ -1008,6 +1028,82 @@ def check_admin_areas(r, doc, world):
     r.ok(f"admin_areas.json: 11 Hebei prefectures + 22 Shijiazhuang counties; exact codes/levels, 9,056 vertices, {with_cell} representative cells")
 
 
+def check_landcover(r, doc, world, lenses):
+    """Recompute every scoped cell from source-class counts and enforce null coverage."""
+    if not isinstance(doc, dict) or doc.get("status") != "partial_phase_5b" or doc.get("source") != "worldcover_2021":
+        r.fail("land_cover.json: wrong Phase 5B status/source")
+        return
+    if doc.get("province_adcodes") != ["320000", "330000"] or doc.get("reference_year") != 2021 or doc.get("source_resolution_m") != 10 or doc.get("sample_step_pixels") != 25 or doc.get("sample_spacing_m_nominal") != 250:
+        r.fail("land_cover.json: scope, vintage, source resolution or sampling grid changed")
+    if doc.get("no_data", {}).get("value") != 0 or "not" not in doc.get("no_data", {}).get("rule", "") or "CC BY 4.0" != doc.get("license") or "ESA WorldCover project 2021" not in doc.get("attribution", ""):
+        r.fail("land_cover.json: no-data or CC BY 4.0 attribution semantics missing")
+    crosswalk = doc.get("crosswalk", [])
+    ids = [row.get("source_class") for row in crosswalk]
+    if ids != [10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 100] or len({row.get("key") for row in crosswalk}) != 11:
+        r.fail("land_cover.json: published 11-class crosswalk mismatch")
+    if any(row.get("key") in {"pasture", "forest_deciduous", "forest_evergreen"} for row in crosswalk):
+        r.fail("land_cover.json: unsupported forest subtypes/pasture invented")
+    from .build.landcover import PCT_KEYS, empty_counts, finish_counts
+    n = len(world["cover"])
+    if len(doc.get("valid_samples", [])) != n or len(doc.get("no_data_samples", [])) != n or len(doc.get("matched_samples", [])) != n:
+        r.fail("land_cover.json: full-grid sample arrays have wrong lengths")
+        return
+    class_totals = {str(code): 0 for code in ids}
+    valid_total = matched_total = nodata_total = 0
+    for i in range(n):
+        row = doc.get("cells", {}).get(str(i))
+        if row is None:
+            if world["cover"][i] is not None or any(world["pct"][key][i] is not None for key in PCT_KEYS) or any(doc[key][i] is not None for key in ("valid_samples", "matched_samples", "no_data_samples")):
+                r.fail(f"land_cover.json: uncovered cell {i} became measured zero/non-null")
+                break
+            continue
+        expected = finish_counts(row.get("class_counts", {}))
+        if expected is None or row.get("valid_samples") != expected["valid_samples"] or row.get("class_shares") != expected["class_shares"] or row.get("dominant_class") != expected["dominant_class"] or row.get("cover") != expected["cover"] or row.get("pct") != expected["pct"]:
+            r.fail(f"land_cover.json: cell {i} shares/dominant class do not recompute from source-pixel counts")
+            break
+        if world["cover"][i] != row["cover"] or any(world["pct"][key][i] != row["pct"][key] for key in PCT_KEYS):
+            r.fail(f"land_cover.json: cell {i} world cover/pct arrays differ from sourced aggregate")
+            break
+        if not isinstance(row["valid_samples"], int) or row["valid_samples"] <= 0 or sum(row["class_counts"].values()) != row["valid_samples"] or abs(sum(row["class_shares"].values()) - 1) > 1e-7:
+            r.fail(f"land_cover.json: cell {i} sample/share totals do not reconcile")
+            break
+        valid = row["valid_samples"]
+        matched = doc["matched_samples"][i]
+        nodata = doc["no_data_samples"][i]
+        if not isinstance(matched, int) or not isinstance(nodata, int) or matched != valid + nodata or doc["valid_samples"][i] != valid:
+            r.fail(f"land_cover.json: cell {i} valid/no-data sample accounting mismatch")
+            break
+        for code in ids:
+            class_totals[str(code)] += row["class_counts"][str(code)]
+        valid_total += valid
+        matched_total += matched
+        nodata_total += nodata
+    coverage = doc.get("coverage", {})
+    covered = {int(key) for key in doc.get("cells", {})}
+    checks = {
+        "grid_cells": n, "covered_cells": len(covered), "uncovered_cells": n - len(covered),
+        "covered_land_cells": sum(world["owner"][i] >= 0 for i in covered),
+        "covered_water_cells": sum(world["owner"][i] < 0 for i in covered),
+        "no_data_only_cells": sum(doc["matched_samples"][i] is not None and i not in covered for i in range(n)),
+        "valid_samples": valid_total, "matched_samples": matched_total, "no_data_samples": nodata_total,
+    }
+    for key, expected in checks.items():
+        if coverage.get(key) != expected:
+            r.fail(f"land_cover.json coverage {key}: {coverage.get(key)} != recomputed {expected}")
+    if coverage.get("class_samples") != class_totals:
+        r.fail("land_cover.json: class sample totals do not recompute")
+    state_ids = [state["fips"] for state in world["states"]]
+    if coverage.get("province_cells") != {code: sum(world["owner"][i] == state_ids.index(code) for i in covered) for code in doc["province_adcodes"]}:
+        r.fail("land_cover.json: province-owned cell coverage does not recompute")
+    if coverage.get("tile_count") != 7 or coverage.get("tile_bytes") != 609523802 or coverage.get("cache_budget_bytes") != 4 * 1024 ** 3 or coverage.get("cache_bytes", 0) > 4 * 1024 ** 3:
+        r.fail("land_cover.json: exact seven-tile/4 GiB budget contract mismatch")
+    tree = next((lens for lens in lenses.get("lenses", []) if lens.get("id") == "landcover_tree_share"), None)
+    if tree is None or tree.get("values") != world["pct"]["forest"]:
+        r.fail("land_cover.json: tree-cover lens is not the sourced per-cell forest share")
+    if r.count("FAIL") == 0 or not any("land_cover" in message for _, message in r.lines):
+        r.ok("land_cover.json: 7 exact tiles; every covered cell recomputes from class counts, no-data/null coverage and world/lens arrays reconcile")
+
+
 def check_empty(r, name, doc):
     if name in {"resources.json", "infrastructure.json", "disasters.json", "citizens.json", "districts.json"}:
         r.fail(f"{name}: populated contract was replaced by an empty/legacy output")
@@ -1093,6 +1189,8 @@ def run(web_dir=WEB_DATA, interim_dir=INTERIM, quiet=False, builder_checks_=None
             check_districts(r, doc, docs["cities.json"], docs["nation.json"])
         elif name == "admin_areas.json" and doc.get("status") == "partial_phase_5a":
             check_admin_areas(r, doc, docs["world.json"])
+        elif name == "land_cover.json" and doc.get("status") == "partial_phase_5b":
+            check_landcover(r, doc, docs["world.json"], docs["lenses.json"])
         elif name == "infrastructure.json" and doc.get("status") == "partial_phase_4b":
             check_infrastructure(r, doc, ctx)
         elif name == "military.json" and doc.get("status") == "partial_phase_4b":

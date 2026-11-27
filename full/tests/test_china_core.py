@@ -114,7 +114,7 @@ class ChinaCoreTest(unittest.TestCase):
         self.assertEqual(len(self.nation["yields"]), 5)
 
     def test_all_lens_arrays_match_owner_and_sources(self):
-        self.assertEqual({l["id"] for l in self.lenses["lenses"]}, {"gdp", "population", "city_population", "elevation", "water_depth", "relief", "earthquakes", "nbs_gdp_2024", "year_end_population_2024", "disposable_income_2024", "employment_tertiary_share_2024", "age_60_plus_share_2020", "college_plus_share_2020", "migration_outside_share_2020", "rd_expenditure_2024", "students_2024", "health_technicians_2024", "public_libraries_2024", "freight_2024"})
+        self.assertEqual({l["id"] for l in self.lenses["lenses"]}, {"gdp", "population", "city_population", "elevation", "water_depth", "relief", "earthquakes", "nbs_gdp_2024", "year_end_population_2024", "disposable_income_2024", "employment_tertiary_share_2024", "age_60_plus_share_2020", "college_plus_share_2020", "migration_outside_share_2020", "rd_expenditure_2024", "students_2024", "health_technicians_2024", "public_libraries_2024", "freight_2024", "landcover_tree_share"})
         n = len(self.world["owner"])
         source_ids = {s["id"] for s in self.sources}
         for lens in self.lenses["lenses"]:
@@ -122,7 +122,7 @@ class ChinaCoreTest(unittest.TestCase):
             self.assertIn(lens["source"], source_ids)
             self.assertLess(lens["domain"][0], lens["domain"][1])
             for value, owner in zip(lens["values"], self.world["owner"]):
-                if owner < 0 and lens["id"] not in {"water_depth", "earthquakes"}:
+                if owner < 0 and lens["id"] not in {"water_depth", "earthquakes", "landcover_tree_share"}:
                     self.assertIsNone(value)
                 else:
                     state = self.states[owner]
@@ -138,8 +138,8 @@ class ChinaCoreTest(unittest.TestCase):
             self.assertIn("null", lens["note"])
 
     def test_sources_have_real_cache_checksums(self):
-        self.assertEqual(len(self.sources), 21)
-        self.assertEqual({s["id"] for s in self.sources}, {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population", "etopo_china", "natural_earth_hydro", "wri_power", "usgs_mrds", "natural_earth_transport", "ourairports", "caac_2024", "usgs_earthquakes", "nbs_yearbook_2025", "nbs_census_2020", "datav_cities", "moe_2026", "double_first_class_2022", "mof_defence_2025", "mva_veterans_2024", "mca_2023_codes", "datav_admin_geometry"})
+        self.assertEqual(len(self.sources), 22)
+        self.assertEqual({s["id"] for s in self.sources}, {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population", "etopo_china", "natural_earth_hydro", "wri_power", "usgs_mrds", "natural_earth_transport", "ourairports", "caac_2024", "usgs_earthquakes", "nbs_yearbook_2025", "nbs_census_2020", "datav_cities", "moe_2026", "double_first_class_2022", "mof_defence_2025", "mva_veterans_2024", "mca_2023_codes", "datav_admin_geometry", "worldcover_2021"})
         for source in self.sources:
             self.assertTrue(source["homepage"].startswith("https://"))
             self.assertGreaterEqual(len(source["files"]), 1)

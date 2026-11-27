@@ -147,6 +147,8 @@ const TEX_ALPHA = { far: 0.55, mid: 0.8, near: 1, close: 1 };
 
 function texFamily(w, i) {
   const cv = w.cover[i], rel = w.relief[i];
+  if (cv === COVER.PERMANENT_WATER || cv === COVER.WETLAND) return "marsh";
+  if (cv === COVER.MANGROVE || cv === COVER.MOSS_LICHEN) return "canopy";
   if (cv === COVER.ICE) return "snow";
   if (rel >= 2) return rel === 3 || w.raw.elev[i] > 2600 ? "snowrock" : "rock";
   switch (cv) {
@@ -654,13 +656,14 @@ const RIDGE_BIAS = -0.45; // SW–NE, the trend of the Appalachians, used where 
 
 function planCell(env, i) {
   const { w, R, lod } = env;
-  if (w.water[i]) return;
+  const cv = w.cover[i];
+  if (w.water[i] || cv === COVER.PERMANENT_WATER) return; // hydrography/water arrays retain their separate semantics
   const city = w.cityByCell.get(i);
   const spill = metroSpill(w).get(i);
   const tiled = (city && !cityIsDot(city, env.Rpx)) || (spill && !cityIsDot(spill, env.Rpx) && !cityIsDot(spill.of, env.Rpx));
   const x = w.grid.cx(i), y = w.grid.cy(i);
   const a = w.raw.owner[i] === FOREIGN ? FOREIGN_ALPHA : 1;
-  const rel = w.relief[i], cv = w.cover[i];
+  const rel = w.relief[i];
   const elev = w.raw.elev[i];
   const h = (salt) => hash01(i, salt);
   const vary = (salt, n) => Math.floor(h(salt) * n) % n;

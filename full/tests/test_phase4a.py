@@ -178,7 +178,18 @@ class Phase4ADataTest(unittest.TestCase):
         self.assertEqual(self.districts["industries"], {})
 
     def test_official_lenses_recompute_from_states_and_keep_water_null(self):
-        self.assertEqual(len(self.lenses), 19)
+        # Phase 5B adds one separately sourced tree-cover lens. Preserve every
+        # Phase 4A official lens and its exact cell semantics; do not weaken this
+        # inventory to a mere lower bound when the module count changes.
+        self.assertEqual(len(self.lenses), 20)
+        self.assertIn("landcover_tree_share", self.lenses)
+        self.assertEqual(self.lenses["landcover_tree_share"]["scope"], "coverage")
+        self.assertEqual(self.lenses["landcover_tree_share"]["values"], self.world["pct"]["forest"])
+        expected_lens_ids = set(OFFICIAL_LENSES) | {
+            "gdp", "population", "city_population", "elevation", "water_depth", "relief", "earthquakes",
+            "landcover_tree_share",
+        }
+        self.assertEqual(expected_lens_ids, set(self.lenses))
         for lens_id, path in OFFICIAL_LENSES.items():
             lens = self.lenses[lens_id]
             self.assertEqual(lens["scope"], "land")

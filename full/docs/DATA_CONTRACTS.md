@@ -1,4 +1,4 @@
-# ChinaCiv data contracts through Phase 5A
+# ChinaCiv data contracts through Phase 5B
 
 All JSON is deterministic UTF-8 with sorted keys and no generation timestamp. `null` means unavailable/not covered, never zero. Coordinates are projected map kilometres with y down unless a field explicitly says longitude/latitude.
 
@@ -6,7 +6,7 @@ All JSON is deterministic UTF-8 with sorted keys and no generation timestamp. `n
 
 Sources in `pipeline/sources/` implement the retained `Source`/`SourceInfo` API and produce `data/interim/<id>.json`. Builders in `pipeline/build/` declare `REQUIRES`/`PRODUCES` and run in dependency order. `_world` is a builder-produced shared interim. The root cache is read-only. `pipeline check` validates all files; builder-level `check(web_dir)` hooks and dependency helpers are preserved.
 
-For isolated builds set `CHINACIV_RAW`, `CHINACIV_CACHE`, `CHINACIV_INTERIM` and `CHINACIV_WEB_DATA`. New downloads are committed under `data/cache/<source>/` with request/final URL, retrieval UTC, content type, size and SHA-256 manifests; baseline root inputs remain immutable. The generic optional builder produces only currently empty layers and cannot overwrite populated Phase 3, Phase 4A, Phase 4B or Phase 5A contracts.
+For isolated builds set `CHINACIV_RAW`, `CHINACIV_CACHE`, `CHINACIV_INTERIM` and `CHINACIV_WEB_DATA`. New downloads are cached under `data/cache/<source>/` with request/final URL, retrieval UTC, content type, size and SHA-256 manifests; baseline root inputs remain immutable. Large official NBS JPGs and ESA GeoTIFFs stay local-only and are fetched on the first online build, while manifests, hashes and reviewed/derived outputs are committed. The generic optional builder produces only currently empty layers and cannot overwrite populated Phase 3, Phase 4A, Phase 4B, Phase 5A or Phase 5B contracts.
 
 ## `world.json`
 
@@ -19,7 +19,7 @@ The original v2 per-cell browser contract is retained, with China additions:
 - `elev`: nullable integer metres. Land is the mean of ETOPO1 samples in the cell; water is the mean of negative samples, therefore nonpositive. No sample is null, never zero.
 - `elev_max`: highest ETOPO1 land sample, null on water/no sample. `relief`: null on water/no sample; land classes are flat 0 (<85 m SD), hills 1 (≥85 m), mountains 2 (≥260 m SD or mean ≥2300 m), alpine 3 (mean ≥2700 m).
 - `water`: 0 land, 1 ocean, 2 coast/shallow, 3 Natural Earth lake. `lake_names` is a full-grid nullable array using source-provided Chinese/English names.
-- `cover` remains 0 and `pct` arrays zero only as explicitly unavailable land-cover renderer placeholders; they are not measured zero shares. ESA WorldCover status is `not_ingested_esa_worldcover`.
+- `cover` and the numeric `pct` arrays are null outside the verified Jiangsu/Zhejiang WorldCover scope, never measured zero there. Inside the 192 covered cells they come from the real class shares in `land_cover.json`; `pct.pasture` remains null because WorldCover has no separate pasture class. `world.land_cover` publishes the exact scope, tile/sample/cache totals, CC BY 4.0 attribution and `partial_phase_5b` status; `physical.land_cover_status` is `partial_phase_5b_jiangsu_zhejiang`.
 - `physical`: ETOPO source row/window/units/datum and exact land/water coverage totals, lake/river counts and land-cover status.
 - `tables` publishes relief/water formulas and global-model/land-cover caveats.
 - `geography`: exactly 35 entries, 34 `kind: "province"` plus one `kind: "boundary"` with `id: "100000_JD"`. Each has `main` and `inset` arrays of projected rings. All source rings/vertices survive, with coordinates rounded to 0.01 km.
@@ -63,11 +63,13 @@ An 80-row array sorted by Natural Earth `pop_max` descending. Each row has:
 
 ## `lenses.json`
 
-Nineteen full-grid lenses: the seven baseline `gdp`, `population`, `city_population`, `elevation`, `water_depth`, `relief`, `earthquakes`, plus `nbs_gdp_2024`, `year_end_population_2024`, `disposable_income_2024`, `employment_tertiary_share_2024`, `age_60_plus_share_2020`, `college_plus_share_2020`, `migration_outside_share_2020`, `rd_expenditure_2024`, `students_2024`, `health_technicians_2024`, `public_libraries_2024`, and `freight_2024`. Each has group/name/icon/unit/format/scale/domain/ramp/source/description/note/scope and exactly `cols*rows` number|null values.
+Twenty full-grid lenses: the seven baseline `gdp`, `population`, `city_population`, `elevation`, `water_depth`, `relief`, `earthquakes`, the Phase 5B `landcover_tree_share`, plus `nbs_gdp_2024`, `year_end_population_2024`, `disposable_income_2024`, `employment_tertiary_share_2024`, `age_60_plus_share_2020`, `college_plus_share_2020`, `migration_outside_share_2020`, `rd_expenditure_2024`, `students_2024`, `health_technicians_2024`, `public_libraries_2024`, and `freight_2024`. Each has group/name/icon/unit/format/scale/domain/ramp/source/description/note/scope and exactly `cols*rows` number|null values.
 
 GDP/population/city estimates, elevation, relief and all official socioeconomic lenses are land-scoped and null on water. Water depth is water-scoped, nonpositive and null on land/no sample. Relief is categorical with four classes and domain [0,3]. Official percentage lenses use 0–1 shares, not percentages 0–100, and are never computed by mixing 2024 with 2020 populations.
 
 `earthquakes` uses `scope: "coverage"`. Values equal the USGS per-cell counts wherever an event exists, including offshore event cells; other original-mask land cells have a true zero; other water is null. Zero means no catalogue event matching the fixed query, not zero hazard. The renderer applies both water and coverage scopes to actual water pixel colours. The contract checker recomputes the entire earthquake lens from `world.china_mask` and `disasters.summary.cell_counts`.
+
+`landcover_tree_share` also uses `scope: "coverage"` and source `worldcover_2021`. Its values are exactly `world.pct.forest`: measured tree-cover shares for the 192 Jiangsu/Zhejiang cells and null elsewhere. It is not a national tree-cover lens and makes no forest-subtype claim.
 
 ## `resources.json`
 
@@ -99,7 +101,7 @@ Version 2, `kind: "recorded_physical_earthquakes"`, `status: "partial_phase_3"`.
 
 ## `sources.json`
 
-Twenty-one entries: the four baseline IDs, `etopo_china`, `natural_earth_hydro`, `wri_power`, `usgs_mrds`, `natural_earth_transport`, `ourairports`, `caac_2024`, `usgs_earthquakes`, `nbs_yearbook_2025`, `nbs_census_2020`, `datav_cities`, `moe_2026`, `double_first_class_2022`, `mof_defence_2025`, `mva_veterans_2024`, `mca_2023_codes`, and `datav_admin_geometry`. Baseline files keep `retrieved: null` because the task cache has no recorded timestamp. The 31 preserved DataV city/municipality response files also have `retrieved: null`; their URLs, sizes and hashes are still checked. Other new files have actual retrieval UTC, content type, request/final URL and hashes. The frozen MOE XLS/PDF URLs use the publisher's recorded HTTP endpoints rather than being relabelled HTTPS. Source metadata includes units, vintages, CRS/datums and licence/source caveats. NBS entries also enumerate the exact reviewed JPG inventory and review provenance, including national active-duty appendix tables `fu0101` and `fu0103`. The Almanac renders these fields.
+Twenty-two entries: the four baseline IDs, `etopo_china`, `natural_earth_hydro`, `wri_power`, `usgs_mrds`, `natural_earth_transport`, `ourairports`, `caac_2024`, `usgs_earthquakes`, `nbs_yearbook_2025`, `nbs_census_2020`, `datav_cities`, `moe_2026`, `double_first_class_2022`, `mof_defence_2025`, `mva_veterans_2024`, `mca_2023_codes`, `datav_admin_geometry`, and `worldcover_2021`. Baseline files keep `retrieved: null` because the task cache has no recorded timestamp. The 31 preserved DataV city/municipality response files also have `retrieved: null`; their URLs, sizes and hashes are still checked. Other new files have actual retrieval UTC, content type, request/final URL and hashes. The frozen MOE XLS/PDF URLs use the publisher's recorded HTTP endpoints rather than being relabelled HTTPS. Source metadata includes units, vintages, CRS/datums and licence/source caveats. NBS entries also enumerate the exact reviewed JPG inventory and review provenance, including national active-duty appendix tables `fu0101` and `fu0103`. The WorldCover entry records the seven exact tile URLs/hashes, three S3 index snapshots, EPSG:4326, 10 m source resolution, CC BY 4.0 and the scoped 250 m sampling rule. Raw GeoTIFFs are local-only; the manifest and derived outputs are committed. The Almanac renders these fields.
 
 ## `wonders.json` (Phase 4B populated contract)
 
@@ -126,6 +128,17 @@ Version 1, `status: "partial_phase_5a"`, with sources `mca_2023_codes` and `data
 - Population, GDP, land area/density and land cover are null per feature and in `unavailable`. No statistic is inferred from geometry. `national_county_coverage` is null.
 - Dynamic search supports names and adcodes. Explorer exposes all 11/22 rows with no fabricated numeric metric. Selection clears other selection state, frames `geometry_bbox`, draws the actual outline and opens the source/adcode/level/vertex record. The checker rederives every mapping, projected vertex, representative cell, bound, coverage count and null field; tampering with geometry or statistics fails.
 - DataV is demonstration geometry, not approved standard-map evidence or official surveying. Public production use still needs approved standard-map data and applicable review.
+
+## `land_cover.json` (Phase 5B scoped raster contract)
+
+Version/status `partial_phase_5b`, source `worldcover_2021`, reference year 2021, EPSG:4326 and 10 m source pixels.
+
+- Scope is exactly Jiangsu/Zhejiang province polygons, selected through exact polygon-rectangle intersection rather than bbox-only matching. Seven official v200 tiles are required; their URLs, byte counts and SHA-256 values are frozen in the manifest. Total selected tile bytes are 609,523,802; total cache bytes including three index XML files are 610,218,951, below the 4 GiB hard budget.
+- The production rule samples source pixel centres whose global row and column indices are divisible by 25, nominally 250 m spacing. Equal sample-count class shares are an approximate area proxy, not geodesic polygon area or an exhaustive 10 m census. There are 4,588,441 matched and valid samples and zero no-data samples in the selected province scope.
+- Exactly 192 grid cells are covered: 162 original-mask land cells and 30 water cells, with 62 Jiangsu-owned and 66 Zhejiang-owned cells (some covered cells are water/unowned). The other 14,448 cells are null, not measured zero. Province coverage and tile/sample counts are published explicitly and are not a national claim.
+- Every cell records class counts/shares, dominant class, renderer cover and `pct`. Counts sum to valid samples and shares recompute from counts. Source class 0 is no-data and excluded from denominators; class 80 remains source permanent water and does not replace ETOPO depth or Natural Earth lake semantics. `pct.pasture` is null and tree symbols are generic mixed canopy rather than an unsupported forest subtype.
+- `world.cover` and numeric `world.pct` match the cell records exactly, with null outside coverage. `landcover_tree_share.values` matches `world.pct.forest`. The checker independently rereads source pixels for representative cells and rejects altered counts, class mappings, fake uncovered zeros and coverage claims.
+- The Land advisor, City View context, tooltips and source-backed terrain symbols display the same scope and caveats. Nanjing and Ningbo have independent source-pixel recomputation fixtures and real desktop/mobile Chromium acceptance.
 
 ## `military.json` (Phase 4B national-only populated contract)
 

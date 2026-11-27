@@ -60,6 +60,7 @@ def build():
         "health_technicians_2024": official_series(lambda s: pick(s, "health_2024", "technicians_per_1000")),
         "public_libraries_2024": official_series(lambda s: pick(s, "culture_2024", "public_libraries")),
         "freight_2024": official_series(lambda s: pick(s, "freight_2024", "volume_10k_tonnes")),
+        "landcover_tree_share": list(world["pct"]["forest"]),
         "earthquakes": [0 if covered or i in event_cells else None for i, covered in enumerate(world["china_mask"])],
     }
     for cell, count in disasters["summary"]["cell_counts"].items():
@@ -119,6 +120,9 @@ def build():
         ("freight_2024", "commerce", "货运量 · 2024", "i-transportation", "🚚", "万吨", "nbs_yearbook_2025", "log", "int",
          ["#28353e", "#3f5963", "#5f7f83", "#94aaa0", "#d1d7b5"],
          "NBS 16-13 分地区货运总量，万吨；不是 OD 流、贸易额或观测路径。不分地区行不归入任何省。"),
+        ("landcover_tree_share", "physical", "树木覆盖 · 江苏/浙江 · ESA 2021", "terrain", "🌳", "有效抽样中树木覆盖比例", "worldcover_2021", "linear", "pct",
+         ["#25372b", "#365c3b", "#4f7f48", "#77a85e", "#c0d99a"],
+         "ESA WorldCover 2021 v200 类别10，仅在江苏/浙江省级多边形内按250 m规则抽取10 m源像素并归入现有25 km六边形。192个具有效样本的网格有值，其余为null；0仅表示覆盖网格中没有抽到类别10。抽样比例是面积近似，不是森林亚类、法定面积或全国覆盖。"),
         ("earthquakes", "events", "记录地震数 · USGS", "l-disasters", "⚠️", "次（M≥4.5，2020–2024）", "usgs_earthquakes", "linear", "int",
          ["#efe3c0", "#e7ad62", "#d5734d", "#a84050", "#4c203a"],
          "中国陆地网格及有目录事件的近海网格内 USGS 记录地震数，M≥4.5，2020–2024。陆地 0 表示无符合筛选条件的目录事件；无事件的水面为 null。不是灾害声明、损失、死亡或风险等级。"),
@@ -130,7 +134,7 @@ def build():
             "id": key, "group": group, "name": name, "icon": icon, "emoji": emoji, "unit": unit, "format": fmt,
             "scale": scale, "domain": domain(vals, scale == "log"), "ramp": ramp, "higher_is": "neutral", "source": source,
             "description": description + (" 色域取非空六边形的第 2–98 百分位。" if fmt != "category" else ""),
-            "note": "灰色 = null / 无样本 / 不适用，绝不表示 0。", "scope": "water" if key == "water_depth" else "coverage" if key == "earthquakes" else "land", "values": vals,
+            "note": "灰色 = null / 无样本 / 不适用，绝不表示 0。", "scope": "water" if key == "water_depth" else "coverage" if key in {"earthquakes", "landcover_tree_share"} else "land", "values": vals,
         }
         if key == "earthquakes":
             lens["domain"] = [0, max(v for v in vals if v is not None)]
@@ -142,7 +146,7 @@ def build():
             ]
         lenses.append(lens)
     write_web("lenses.json", {
-        "vintage": "NBS 2025 年鉴（2024 参考期）；2020 普查；Wikipedia GDP 2024(r)；人口 2020；ETOPO1/Natural Earth；USGS 2020–2024",
+        "vintage": "NBS 2025 年鉴（2024 参考期）；2020 普查；Wikipedia GDP 2024(r)；人口 2020；ETOPO1/Natural Earth；USGS 2020–2024；ESA WorldCover 2021 江苏/浙江",
         "groups": [{"id": "economy", "name": "经济"}, {"id": "people", "name": "人口"}, {"id": "cities", "name": "主要城市"}, {"id": "prosperity", "name": "民生"}, {"id": "work", "name": "就业"}, {"id": "knowledge", "name": "教育科研"}, {"id": "culture", "name": "文化设施"}, {"id": "commerce", "name": "货运"}, {"id": "physical", "name": "自然地理"}, {"id": "events", "name": "物理事件"}],
         "lenses": lenses,
     })

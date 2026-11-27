@@ -11,7 +11,7 @@ export function initPedia(data) {
   const h2 = (text) => `<h2>${icon("pedia", "📖", { size: 24 })}<span>${esc(text)}</span></h2>`;
   const pages = {
     "关于本图": () => `${h2("关于 ChinaCiv / 中华方略图")}
-      <p><b>这是数据可视化，不是完整回合制游戏。</b>Phase 5A 保留 USACIV 的完整前端架构与高级模块，展示真实中国地理、资源、交通、官方社会经济、人口普查、双一流高校、全国公开国防背景与审核县级几何子集。</p>
+      <p><b>这是数据可视化，不是完整回合制游戏。</b>Phase 5B 保留 USACIV 的完整前端架构与高级模块，展示真实中国地理、资源、交通、官方社会经济、人口普查、双一流高校、全国公开国防背景、审核县级几何子集与江苏/浙江 ESA 土地覆盖。</p>
       <p>34 个省级命名区域和 <code>100000_JD</code> 几何全部保留。主图是中国 Albers 等积投影（中央经线 105°E、原点 35°N、标准纬线 25°N/47°N）上的标称 25 km 六边形；南海使用独立比例尺插图。</p>
       <p>香港、澳门、台湾在指定 GDP 与人口表中为 <b>null</b>，不是 0。GDP 为 2024(r)，人口为 2020 普查，绝不混算人均 GDP。</p>
       <p><b>地图声明：</b>${esc(data.nation.map_notice)}</p>
@@ -24,7 +24,7 @@ export function initPedia(data) {
       <p><code>100000_JD</code> 是南海边界几何，不是省份，不生成省份面板或六边形归属。</p>`,
     "地形与网格": () => `${h2("地形与网格")}
       <p>Phase 2 使用真实 ETOPO1 中国窗口样本计算陆地平均/最高高程、起伏与可用水深；缺失为 null，水深为负值。Natural Earth v5.1.2 提供概化湖泊和河流中心线，不推断完整水系或流向。</p>
-      <p>土地覆盖与县界尚未接入。cover=0/pct=0 仍只是无土地覆盖数据的渲染占位，不表示实测比例。</p>
+      <p>Phase 5B 已接入 ESA WorldCover 2021 v200：江苏/浙江7个精确相交3°瓦片，192个网格、4,588,441个有效源样本。10 m 栅格按250 m中心网格抽样；无有效样本的网格为 null，类别0=no-data且不进分母。份额是面积近似，不是法定面积或全国覆盖。永久水体80不改写 ETOPO 水深；无森林亚类或独立牧场。</p>
       <p>尖顶六边形的标称尺寸为中心到顶点 25 km，名义面积为 ${data.world.methodology.hex_nominal_area_km2.toLocaleString()} km²。按中心点做点在面内归属，不沿省界裁切；极小区域可分配一个未占用锚点以便选择。</p>
       <p>原始 feature、polygon、ring 和顶点均保留；投影坐标量化到 0.01 km。完全位于 18°N 以南的多边形与南海边界进入独立插图。</p>`,
     "数据透镜": () => `${h2("数据透镜")}
@@ -44,9 +44,10 @@ export function initPedia(data) {
       <p>Phase 4B 共有 19 个来源和 19 个透镜。高校模块加入 147 所第二轮双一流建设高校的官方 designation：143 所经教育部 2026 名单精确核验并以 DataV 城市中心示意定位，4 所名称不一致或军事院校保持未映射。点位不是校园坐标，名单按学校代码排序，不是 R&D、R1、在校生或商业排名。</p>
       <p>全国国防背景另有财政部 2025 决算、退役军人事务部 2024 约数和 2020 普查全国现役军人年龄/教育附录。军事点位、训练区、地区人员和县级退役军人仍不可用，空数组不表示零。</p>
       <p>Phase 5A 共有 21 个来源，新增 MCA 2023 代码与 DataV 河北/石家庄几何的逐项交叉审核：河北11个地级和石家庄22个县级 feature，完整保留9,056个顶点。它们只是明确范围的子集，不是全国县级覆盖；人口、GDP、面积与土地覆盖保持 null，DataV 不是批准标准地图。搜索、Explorer 与地图均按真实几何选择/框选，代表网格不是归属。</p>
+      <p>Phase 5B 共有 22 个来源和 20 个透镜。新增 ESA WorldCover 2021 v200 江苏/浙江垂直切片：7个真实S3瓦片、192个有样本网格，南京网格8635与宁波网格9373均有独立源像素重算。土地覆盖透镜、Land顾问、City View与地形着色只使用有效样本；其他区域保持 null。DataV GCJ-02与ESA WGS84直接对齐的偏移未消除，仅作研究演示。</p>
       <p>全国完整县级几何与统计、货运 OD、页岩、军事点位等仍未接入；相关界面显示“待接入”而不是生成演示值。开发艺术画廊与 trailer maker（含原合成音轨）位于 <code>dev/art.html</code> 和 <code>dev/trailer.html</code>。</p>`,
     "来源": () => `${h2("数据来源与缓存校验")}
-      <p>当前共有 21 个来源：4 个初始只读缓存、Phase 2/3 的物理与设施来源、Phase 4A 的国家统计年鉴和人口普查年鉴、Phase 4B 的高校/城市中心与全国公开国防背景来源，以及 Phase 5A 的 MCA 区划代码与 DataV 审核几何子集。初始缓存取得时间为 null；后续下载与官方 JPG 均记录真实取得时间。以下 SHA-256 均在构建与检查中重新计算。</p>
+      <p>当前共有 22 个来源：4 个初始只读缓存、Phase 2/3 的物理与设施来源、Phase 4A 的国家统计年鉴和人口普查年鉴、Phase 4B 的高校/城市中心与全国公开国防背景来源，以及 Phase 5A 的 MCA 区划代码与 DataV 审核几何子集、Phase 5B 的 ESA WorldCover 江苏/浙江栅格。初始缓存取得时间为 null；后续下载与官方 JPG 均记录真实取得时间。以下 SHA-256 均在构建与检查中重新计算。</p>
       ${data.sources.map((s) => `<h4>${esc(s.title)}</h4><p>${esc(s.description)}<br><span class="muted">${esc(s.publisher)} · ${esc(s.license)}${s.vintage ? " · " + esc(s.vintage) : ""} · <a href="${esc(s.homepage)}" target="_blank" rel="noopener">产品/发布页</a></span></p>
         ${s.metadata?.units ? `<p class="muted">规范化单位：<code>${esc(JSON.stringify(s.metadata.units))}</code>${s.metadata.vertical_datum ? `；${esc(s.metadata.vertical_datum)}` : ""}${s.metadata.crs ? `；${esc(s.metadata.crs)}` : ""}</p>` : ""}
         ${(s.files || []).map((f) => `<table><tr><td><code>${esc(f.file)}</code><br>请求 URL：<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.url)}</a>${f.final_url && f.final_url !== f.url ? `<br>最终 URL：<a href="${esc(f.final_url)}" target="_blank" rel="noopener">${esc(f.final_url)}</a>` : "<br>最终 URL 与请求一致"}<br><span class="muted">取得时间：${esc(f.retrieved ?? "null / 未记录")} · 内容类型：${esc(f.content_type ?? "null / 未记录")}</span></td><td>${f.bytes.toLocaleString()} bytes<br><code>${esc(f.sha256)}</code></td></tr></table>`).join("")}`).join("")}`,

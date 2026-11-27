@@ -1,8 +1,8 @@
 {
-  "phase": "Phase 5A",
+  "phase": "Phase 5B",
   "browser": "149.0.7827.55",
-  "assertions": 160,
-  "passed": 160,
+  "assertions": 178,
+  "passed": 178,
   "failed": 0,
   "consoleErrors": [],
   "failedRequests": [],
@@ -52,12 +52,13 @@
         },
         "lake_cells": 72,
         "land_cells": 5837,
-        "land_cover_status": "not_ingested_esa_worldcover",
+        "land_cover_status": "partial_phase_5b_jiangsu_zhejiang",
         "land_with_elevation": 5837,
         "river_parts": 68,
         "source_ids": [
           "etopo_china",
-          "natural_earth_hydro"
+          "natural_earth_hydro",
+          "worldcover_2021"
         ],
         "vertical_datum": "ETOPO1 global relief model; metres relative to mean sea level",
         "water_cells": 8803,
@@ -132,12 +133,13 @@
         },
         "lake_cells": 72,
         "land_cells": 5837,
-        "land_cover_status": "not_ingested_esa_worldcover",
+        "land_cover_status": "partial_phase_5b_jiangsu_zhejiang",
         "land_with_elevation": 5837,
         "river_parts": 68,
         "source_ids": [
           "etopo_china",
-          "natural_earth_hydro"
+          "natural_earth_hydro",
+          "worldcover_2021"
         ],
         "vertical_datum": "ETOPO1 global relief model; metres relative to mean sea level",
         "water_cells": 8803,
@@ -212,12 +214,13 @@
         },
         "lake_cells": 72,
         "land_cells": 5837,
-        "land_cover_status": "not_ingested_esa_worldcover",
+        "land_cover_status": "partial_phase_5b_jiangsu_zhejiang",
         "land_with_elevation": 5837,
         "river_parts": 68,
         "source_ids": [
           "etopo_china",
-          "natural_earth_hydro"
+          "natural_earth_hydro",
+          "worldcover_2021"
         ],
         "vertical_datum": "ETOPO1 global relief model; metres relative to mean sea level",
         "water_cells": 8803,
@@ -292,12 +295,13 @@
         },
         "lake_cells": 72,
         "land_cells": 5837,
-        "land_cover_status": "not_ingested_esa_worldcover",
+        "land_cover_status": "partial_phase_5b_jiangsu_zhejiang",
         "land_with_elevation": 5837,
         "river_parts": 68,
         "source_ids": [
           "etopo_china",
-          "natural_earth_hydro"
+          "natural_earth_hydro",
+          "worldcover_2021"
         ],
         "vertical_datum": "ETOPO1 global relief model; metres relative to mean sea level",
         "water_cells": 8803,
@@ -352,15 +356,132 @@
       }
     },
     {
-      "name": "land cover remains explicitly uningested",
+      "name": "Phase 5B land cover is real, scoped and null outside coverage",
       "pass": true,
       "evidence": null
+    },
+    {
+      "name": "WorldCover contract has exact seven-tile Jiangsu/Zhejiang coverage",
+      "pass": true,
+      "evidence": {
+        "status": "partial_phase_5b",
+        "provinces": [
+          "320000",
+          "330000"
+        ],
+        "tiles": 7,
+        "covered": 192,
+        "valid": 4588441,
+        "noData": 0,
+        "cache": 610218951,
+        "budget": 4294967296,
+        "classes": 11,
+        "nullOutside": true
+      }
+    },
+    {
+      "name": "Nanjing and Ningbo have measured source-sample class shares",
+      "pass": true,
+      "evidence": {
+        "nanjing": {
+          "class_counts": {
+            "10": 13107,
+            "20": 0,
+            "30": 2302,
+            "40": 9100,
+            "50": 8141,
+            "60": 878,
+            "70": 0,
+            "80": 2184,
+            "90": 9,
+            "95": 0,
+            "100": 0
+          },
+          "class_shares": {
+            "10": 0.36692702,
+            "20": 0,
+            "30": 0.06444388,
+            "40": 0.25475211,
+            "50": 0.22790515,
+            "60": 0.02457938,
+            "70": 0,
+            "80": 0.06114051,
+            "90": 0.00025195,
+            "95": 0,
+            "100": 0
+          },
+          "cover": 3,
+          "dominant_class": 10,
+          "pct": {
+            "barren": 0.02457938,
+            "crop": 0.25475211,
+            "developed": 0.22790515,
+            "forest": 0.36692702,
+            "grass": 0.06444388,
+            "mangroves": 0,
+            "moss_lichen": 0,
+            "pasture": null,
+            "shrub": 0,
+            "snow_ice": 0,
+            "water": 0.06114051,
+            "wetland": 0.00025195
+          },
+          "tree_cover_symbol": "generic_mixed_canopy_not_forest_subtype",
+          "valid_samples": 35721
+        },
+        "ningbo": {
+          "class_counts": {
+            "10": 19643,
+            "20": 0,
+            "30": 1488,
+            "40": 6543,
+            "50": 5617,
+            "60": 687,
+            "70": 0,
+            "80": 873,
+            "90": 8,
+            "95": 0,
+            "100": 0
+          },
+          "class_shares": {
+            "10": 0.56349865,
+            "20": 0,
+            "30": 0.04268625,
+            "40": 0.18769902,
+            "50": 0.16113486,
+            "60": 0.01970797,
+            "70": 0,
+            "80": 0.02504375,
+            "90": 0.0002295,
+            "95": 0,
+            "100": 0
+          },
+          "cover": 3,
+          "dominant_class": 10,
+          "pct": {
+            "barren": 0.01970797,
+            "crop": 0.18769902,
+            "developed": 0.16113486,
+            "forest": 0.56349865,
+            "grass": 0.04268625,
+            "mangroves": 0,
+            "moss_lichen": 0,
+            "pasture": null,
+            "shrub": 0,
+            "snow_ice": 0,
+            "water": 0.02504375,
+            "wetland": 0.0002295
+          },
+          "tree_cover_symbol": "generic_mixed_canopy_not_forest_subtype",
+          "valid_samples": 34859
+        }
+      }
     },
     {
       "name": "Canvas map is nonblank and colourful",
       "pass": true,
       "evidence": {
-        "uniqueColors": 1380,
+        "uniqueColors": 1382,
         "nonblank": 3240
       }
     },
@@ -415,7 +536,7 @@
       "evidence": null
     },
     {
-      "name": "nineteen full-grid lenses are available",
+      "name": "twenty full-grid lenses are available",
       "pass": true,
       "evidence": null
     },
@@ -452,13 +573,13 @@
     {
       "name": "real highland tooltip shows ETOPO mean and relief",
       "pass": true,
-      "evidence": "新疆维吾尔自治区\nETOPO1 网格均值 5,371 m · 高山\n土地覆盖待接入\n点击查看新疆维吾尔自治区"
+      "evidence": "新疆维吾尔自治区\nETOPO1 网格均值 5,371 m · 高山\n土地覆盖 null / 江苏浙江以外或未覆盖；不是 0\n点击查看新疆维吾尔自治区"
     },
     {
       "name": "highland painted frame is nonuniform",
       "pass": true,
       "evidence": {
-        "uniqueColors": 1415
+        "uniqueColors": 1422
       }
     },
     {
@@ -517,7 +638,7 @@
       "evidence": null
     },
     {
-      "name": "City View six retained tabs",
+      "name": "City View retains six original sections plus Phase 5B land cover",
       "pass": true,
       "evidence": null
     },
@@ -527,12 +648,12 @@
       "evidence": null
     },
     {
-      "name": "all twenty-one source bibliographies and checksums visible",
+      "name": "all twenty-two source bibliographies and checksums visible",
       "pass": true,
       "evidence": null
     },
     {
-      "name": "source page has twenty-one documented source entries",
+      "name": "source page has twenty-two documented source entries",
       "pass": true,
       "evidence": null
     },
@@ -1021,6 +1142,26 @@
       "evidence": null
     },
     {
+      "name": "Land advisor exposes scoped tile/cell/class evidence",
+      "pass": true,
+      "evidence": "土地顾问\n土地\n\nESA 江苏/浙江土地覆盖、真实高程、起伏与水文。\n\nESA WorldCover 2021 · 江苏/浙江垂直切片\n\n192 / 14640 个网格有真实源样本；4,588,441 个有效样本，7 个精确相交瓦片。仅江苏/浙江，不是全国土地覆盖。\n\n10 m 源栅格按 250 m 中心网格抽样，归入25 km六边形。有效类别份额以非no-data样本为分母；抽样是面积近似，不是逐像元全量统计或法定面积。当前覆盖样本中 no-data=0。© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium · CC BY 4.0。\n\n显示树木覆盖透镜\n显示地形起伏透镜\n南京 / 宁波所在城市锚点网格\n城市\t有效样本\t树木覆盖\t建成区\n南京\t35,721\t36.69%\t22.79%\n宁波\t34,859\t56.35%\t16.11%\n\n这是城市点所在的单个25 km网格，不是行政市或都市区统计。\n\n11个已发布类别（0是有效样本中的真实零）\n源类别\t有效样本\t作为主导的网格\n树木覆盖\t1,821,311\t86\n灌木地\t5,872\t0\n草地（不含牧场细分）\t225,789\t0\n耕地\t1,496,158\t79\n建成区\t552,460\t8\n裸地/稀疏植被\t70,334\t0\n冰雪\t0\t0\n永久水体\t404,003\t19\n草本湿地\t12,514\t0\n红树林\t0\t0\n苔藓/地衣\t0\t0\n\n没有森林亚类或独立牧场；pasture=null。永久水体80保留为源类别，不改写ETOPO水深/Natural Earth湖泊。\n\nETOPO1 地形\n\n陆地均值 -364–5,904 m；水面 relief=null。\n\n平缓\n1,789 个陆地网格\n丘陵\n1,709 个陆地网格\n山地\n720 个陆地网格\n高山\n1,619 个陆地网格\n\nNatural Earth：72 个湖泊网格、68 段有界河线。DataV GCJ-02与ESA WGS84直接对齐的偏移未消除；仅作研究演示。"
+    },
+    {
+      "name": "Land advisor shows exact Nanjing/Ningbo cell samples",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Land advisor activates real scoped tree-cover lens",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "tree-cover lens colours covered cells and keeps uncovered null",
+      "pass": true,
+      "evidence": null
+    },
+    {
       "name": "Land advisor links to actual relief lens",
       "pass": true,
       "evidence": null
@@ -1071,7 +1212,7 @@
       "evidence": null
     },
     {
-      "name": "Almanac documents Phase 5A sources and lenses",
+      "name": "Almanac documents Phase 5B sources and lenses",
       "pass": true,
       "evidence": null
     },
@@ -1238,6 +1379,16 @@
       "evidence": null
     },
     {
+      "name": "Nanjing City View shows sourced land-cover cell and sample counts",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Nanjing City View tree share equals source-pixel aggregate",
+      "pass": true,
+      "evidence": null
+    },
+    {
       "name": "Nanjing English search selects the same city and reviewed adcode",
       "pass": true,
       "evidence": null
@@ -1265,6 +1416,16 @@
     },
     {
       "name": "Ningbo City View has the correct province census context",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Ningbo City View shows sourced land-cover cell and sample counts",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Ningbo City View tree share equals source-pixel aggregate",
       "pass": true,
       "evidence": null
     },
@@ -1403,6 +1564,46 @@
       "evidence": null
     },
     {
+      "name": "mobile Nanjing search opens the required city",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "mobile Nanjing City View shows sourced land-cover details",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "mobile Nanjing land-cover view has no page overflow",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "mobile Nanjing English search retains the same city",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "mobile Ningbo search opens the required city",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "mobile Ningbo City View shows sourced land-cover details",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "mobile Ningbo land-cover view has no page overflow",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "mobile Ningbo English search retains the same city",
+      "pass": true,
+      "evidence": null
+    },
+    {
       "name": "art gallery renders original modules",
       "pass": true,
       "evidence": {
@@ -1430,7 +1631,7 @@
         "lufs": -16.02,
         "truePeakDb": -1.44,
         "samplePeakDb": -1.45,
-        "renderMs": 12120,
+        "renderMs": 12016,
         "nodes": 1164,
         "chords": [
           0,

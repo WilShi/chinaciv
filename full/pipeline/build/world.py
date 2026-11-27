@@ -7,14 +7,16 @@ from ..china_mapping import PROVINCE_BY_ID, PROVINCES
 from ..core.geo import Albers, MapProjection, Shape, ShapeIndex, polygons, rounded_rings
 from ..core.hexgrid import HexGrid
 from ..core.store import load_interim, save_interim, write_web
+from ..core.worldcover import CLASS_CROSSWALK
+from .landcover import PCT_KEYS as LANDCOVER_PCT_KEYS, aggregate_worldcover
 from .physical import aggregate_etopo, clip_polyline, physical_cells, river_runs
 
-REQUIRES = ["datav_provinces", "etopo_china", "natural_earth_hydro"]
-PRODUCES = ["_world", "world.json"]
+REQUIRES = ["datav_provinces", "etopo_china", "natural_earth_hydro", "worldcover_2021"]
+PRODUCES = ["_world", "world.json", "land_cover.json"]
 HEX_RADIUS_KM = 25.0
 MARGIN_KM = 200.0
 WATER, FOREIGN = -1, -2
-PCT_KEYS = ["forest", "crop", "pasture", "grass", "shrub", "wetland", "developed"]
+PCT_KEYS = LANDCOVER_PCT_KEYS
 COVER_KEYS = ["none", "forest_deciduous", "forest_evergreen", "forest_mixed", "scrub", "grassland", "pasture", "cropland", "wetland", "urban", "barren", "ice"]
 
 
@@ -79,6 +81,7 @@ def build():
     source = load_interim("datav_provinces")
     etopo = load_interim("etopo_china")
     hydro = load_interim("natural_earth_hydro")
+    worldcover = load_interim("worldcover_2021")
     raw = {f["id"]: f for f in source["features"]}
     split = {key: split_feature(f) for key, f in raw.items()}
     albers = Albers()
@@ -137,7 +140,11 @@ def build():
             elev[cell] = round(mean) if mean is not None else None
     rivers = build_rivers(hydro, proj, grid, width, height, index)
     n = grid.size
-    unknown = [0] * n
+    landcover = aggregate_worldcover(worldcover, {
+        "grid": grid.to_dict(), "projection": proj.to_dict(), "states": [s["fips"] for s in states], "owner": owner,
+    }, source)
+    cover, pct, landcover_doc = landcover["cover"], landcover["pct"], landcover["document"]
+    write_web("land_cover.json", landcover_doc)
     tables = {
         "water": [
             {"id": 0, "name": "陆地"}, {"id": 1, "name": "海洋", "color": "#1b4266", "rule": "ETOPO1 平均水深；无样本时 null，不写 0。"},
@@ -148,10 +155,26 @@ def build():
             {"id": 0, "name": "平缓", "rule": "ETOPO1 样本高程标准差 <85 m。"}, {"id": 1, "name": "丘陵", "rule": "标准差 ≥85 m。"},
             {"id": 2, "name": "山地", "rule": "标准差 ≥260 m 或平均高程 ≥2300 m。"}, {"id": 3, "name": "高山", "rule": "平均高程 ≥2700 m。"},
         ],
-        "cover": [{"id": i, "key": key, "name": "土地覆盖待接入（不是无植被）" if i == 0 else key, **({"color": "#68785b"} if i else {})} for i, key in enumerate(COVER_KEYS)],
+        "cover": [
+            {"id": 0, "key": "none", "name": "未覆盖 / null（不是无植被）"},
+            {"id": 1, "key": "forest_deciduous", "name": "落叶林（未由WorldCover提供）"},
+            {"id": 2, "key": "forest_evergreen", "name": "常绿林（未由WorldCover提供）"},
+            {"id": 3, "key": "tree_cover", "name": "树木覆盖（通用树冠符号，不分森林亚类）", "color": CLASS_CROSSWALK[10]["color"]},
+            {"id": 4, "key": "shrubland", "name": "灌木地", "color": CLASS_CROSSWALK[20]["color"]},
+            {"id": 5, "key": "grassland", "name": "草地（不含牧场细分）", "color": CLASS_CROSSWALK[30]["color"]},
+            {"id": 6, "key": "pasture", "name": "牧场（WorldCover不提供，保持null）"},
+            {"id": 7, "key": "cropland", "name": "耕地", "color": CLASS_CROSSWALK[40]["color"]},
+            {"id": 8, "key": "herbaceous_wetland", "name": "草本湿地", "color": CLASS_CROSSWALK[90]["color"]},
+            {"id": 9, "key": "built_up", "name": "建成区", "color": CLASS_CROSSWALK[50]["color"]},
+            {"id": 10, "key": "barren", "name": "裸地/稀疏植被", "color": CLASS_CROSSWALK[60]["color"]},
+            {"id": 11, "key": "ice", "name": "冰雪", "color": CLASS_CROSSWALK[70]["color"]},
+            {"id": 12, "key": "permanent_water", "name": "永久水体（WorldCover 80）", "color": CLASS_CROSSWALK[80]["color"]},
+            {"id": 13, "key": "mangroves", "name": "红树林", "color": CLASS_CROSSWALK[95]["color"]},
+            {"id": 14, "key": "moss_lichen", "name": "苔藓/地衣", "color": CLASS_CROSSWALK[100]["color"]},
+        ],
         "notes": {
             "terrain": "ETOPO1 中国窗口 stride 5（约 9 km）全球模型；25 km 网格仅显示示意均值和起伏，不用于精确峰顶或工程。",
-            "land_cover": "Phase 2 未接入 ESA WorldCover；cover=0 与 pct=0 仅是无土地覆盖数据的渲染占位，不是观测比例。",
+            "land_cover": "Phase 5B：ESA WorldCover 2021 v200，江苏/浙江7个精确相交3°瓦片；250m源像素中心抽样，10m原始分辨率。只有具有效源像素的网格有cover/pct；其余全部为null。0=no-data且不进分母。抽样比例是面积近似，不是法定面积或全像元统计；DataV GCJ-02与ESA WGS84直接对齐的偏移未消除。",
             "hydrography": "Natural Earth v5.1.2 1:50m 为概化几何；河流仅保留原线的省内片段，不推断连接或流向。",
         },
     }
@@ -160,22 +183,22 @@ def build():
     write_web("world.json", {
         "version": 2, "country": "CN", "grid": grid.to_dict(), "width": round(width, 1), "height": round(height, 1), "margin": MARGIN_KM,
         "projection": proj.to_dict(), "owner": owner, "china_mask": [1 if o >= 0 else 0 for o in original_owner], "county": [-1] * n, "elev": elev, "elev_max": elev_max, "water": water, "relief": relief,
-        "cover": unknown, "pct": {k: unknown.copy() for k in PCT_KEYS}, "tables": tables, "states": states, "counties": [], "rivers": rivers,
+        "cover": cover, "pct": pct, "land_cover": {"status": "partial_phase_5b", "source": "worldcover_2021", "coverage": landcover_doc["coverage"], "attribution": landcover_doc["attribution"], "license": "CC BY 4.0", "license_url": landcover_doc["license_url"], "scope": landcover_doc["scope"]}, "tables": tables, "states": states, "counties": [], "rivers": rivers,
         "lake_names": lake_names, "geography": geography,
         "inset": {"title": "南海诸岛及边界几何", "note": "独立比例尺；100000_JD 不是省份。DataV 仅用于技术演示，不是官方测绘边界。插图不推断高程或水文数据。"},
         "physical": {
-            "source_ids": ["etopo_china", "natural_earth_hydro"], "elevation_unit": "metres", "depth_unit": "metres below sea level (negative values)",
+            "source_ids": ["etopo_china", "natural_earth_hydro", "worldcover_2021"], "elevation_unit": "metres", "depth_unit": "metres below sea level (negative values)",
             "etopo_rows": etopo["rows"], "etopo_window": etopo["window"], "vertical_datum": etopo["vertical_datum"],
             "land_cells": len(land_cells), "land_with_elevation": sum(elev[i] is not None for i in land_cells),
             "water_cells": len(water_cells), "water_with_depth": sum(elev[i] is not None for i in water_cells),
-            "lake_cells": water.count(3), "river_parts": len(rivers), "land_cover_status": "not_ingested_esa_worldcover",
+            "lake_cells": water.count(3), "river_parts": len(rivers), "land_cover_status": "partial_phase_5b_jiangsu_zhejiang",
         },
         "methodology": {"projection": proj.to_dict(), "hex_assignment": "point-in-polygon at each centre; small unrepresented provinces get the nearest unowned non-lake anchor cell", "hex_nominal_area_km2": round(1.5 * 3 ** 0.5 * HEX_RADIUS_KM ** 2, 2)},
     })
     save_interim("_world", {
         "grid": grid.to_dict(), "projection": proj.to_dict(), "width": round(width, 1), "height": round(height, 1), "owner": owner, "china_mask": [1 if o >= 0 else 0 for o in original_owner], "county": [-1] * n, "county_samples": [[] for _ in range(n)],
         "states": [s["fips"] for s in states], "counties": [], "water": water, "elev": elev, "elev_max": elev_max, "relief": relief,
-        "cover": unknown, "pct": {k: unknown.copy() for k in PCT_KEYS}, "geography": geography, "rivers": rivers, "lake_names": lake_names,
+        "cover": cover, "pct": pct, "geography": geography, "rivers": rivers, "lake_names": lake_names,
     })
     print(f"    grid {grid.cols}×{grid.rows} = {n}; {len(land_cells)} land/{len(water_cells)} water; {len(rivers)} river parts; {water.count(3)} lake cells")
     print(f"    elevation: {sum(elev[i] is not None for i in land_cells)}/{len(land_cells)} land, depth: {sum(elev[i] is not None for i in water_cells)}/{len(water_cells)} water")
