@@ -149,8 +149,10 @@ class ChinaCoreTest(unittest.TestCase):
                 self.assertEqual(f["sha256"], hashlib.sha256(body).hexdigest())
                 self.assertEqual(f["bytes"], len(body))
                 if source["id"] not in {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population"}:
-                    if source["id"] == "datav_cities":
+                    if source["id"] == "datav_cities" or f.get("reused_from_cache") == "datav_cities":
                         self.assertIsNone(f["retrieved"])
+                        if f.get("reused_from_cache"):
+                            self.assertIn("逐字节复用 datav_cities", f["retrieval_provenance"])
                     else:
                         self.assertIsNotNone(f["retrieved"])
                     if f["final_url"].startswith("http://"):
@@ -197,9 +199,9 @@ class ChinaCoreTest(unittest.TestCase):
         self.assertEqual(infrastructure["ports_status"], "throughput_only_locations_unavailable")
         self.assertTrue(all(port["cell"] is None for port in infrastructure["ports"]))
         admin = load("admin_areas")
-        self.assertEqual(admin["status"], "partial_phase_5a")
-        self.assertEqual(admin["coverage"]["features"], 33)
-        self.assertEqual(admin["coverage"]["county"]["included"], 22)
+        self.assertEqual(admin["status"], "partial_phase_5c")
+        self.assertEqual(admin["coverage"]["features"], 78)
+        self.assertEqual(admin["coverage"]["county"]["included"], 43)
         self.assertTrue(all(area["population"] is None for area in admin["areas"]))
 
     def test_no_us_production_metrics_or_labels_in_china_data(self):

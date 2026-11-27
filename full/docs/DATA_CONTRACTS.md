@@ -1,4 +1,4 @@
-# ChinaCiv data contracts through Phase 5B
+# ChinaCiv data contracts through Phase 5C
 
 All JSON is deterministic UTF-8 with sorted keys and no generation timestamp. `null` means unavailable/not covered, never zero. Coordinates are projected map kilometres with y down unless a field explicitly says longitude/latitude.
 
@@ -6,7 +6,7 @@ All JSON is deterministic UTF-8 with sorted keys and no generation timestamp. `n
 
 Sources in `pipeline/sources/` implement the retained `Source`/`SourceInfo` API and produce `data/interim/<id>.json`. Builders in `pipeline/build/` declare `REQUIRES`/`PRODUCES` and run in dependency order. `_world` is a builder-produced shared interim. The root cache is read-only. `pipeline check` validates all files; builder-level `check(web_dir)` hooks and dependency helpers are preserved.
 
-For isolated builds set `CHINACIV_RAW`, `CHINACIV_CACHE`, `CHINACIV_INTERIM` and `CHINACIV_WEB_DATA`. New downloads are cached under `data/cache/<source>/` with request/final URL, retrieval UTC, content type, size and SHA-256 manifests; baseline root inputs remain immutable. Large official NBS JPGs and ESA GeoTIFFs stay local-only and are fetched on the first online build, while manifests, hashes and reviewed/derived outputs are committed. The generic optional builder produces only currently empty layers and cannot overwrite populated Phase 3, Phase 4A, Phase 4B, Phase 5A or Phase 5B contracts.
+For isolated builds set `CHINACIV_RAW`, `CHINACIV_CACHE`, `CHINACIV_INTERIM` and `CHINACIV_WEB_DATA`. New downloads are cached under `data/cache/<source>/` with request/final URL, retrieval UTC, content type, size and SHA-256 manifests; baseline root inputs remain immutable. Large official NBS JPGs and ESA GeoTIFFs stay local-only and are fetched on the first online build, while manifests, hashes and reviewed/derived outputs are committed. The generic optional builder produces only currently empty layers and cannot overwrite populated Phase 3, Phase 4A, Phase 4B, Phase 5A, Phase 5B or Phase 5C contracts.
 
 ## `world.json`
 
@@ -117,16 +117,16 @@ Version 2, `status: "partial_phase_4b"`, with `sources: ["datav_cities", "datav_
 - `national.count == 143`, `national.unmapped == 4`, and the note/rule text preserve both the designation-not-ranking and schematic-centre-not-campus caveats.
 - The Culture advisor provides search and map links for all 143 records and lists all four unmapped names. Map glyphs, tooltips and click panels use the same source semantics. The checker rederives identities, disciplines, centres, projected positions, source IDs and unavailable fields; tamper tests prove it rejects rank/R&D/campus substitutions.
 
-## `admin_areas.json` (Phase 5A scoped geometry contract)
+## `admin_areas.json` (Phase 5A/5C scoped geometry contract)
 
-Version 1, `status: "partial_phase_5a"`, with sources `mca_2023_codes` and `datav_admin_geometry`.
+Version 2, `status: "partial_phase_5c"`, with sources `mca_2023_codes` and `datav_admin_geometry`.
 
 - The official MCA HTML is parsed independently and exactly matches the prepared 3,209-row CSV. Unique codes have preliminary suffix classes 34 province/333 prefecture/2,842 county; the production subset additionally requires exact DataV name/level/parent agreement for every feature.
-- Coverage is exactly **11 Hebei prefecture features out of 333** and **22 Shijiazhuang county-level features out of 2,842**. These are complete local subsets, not national coverage. Hebei province itself is not emitted as a county. `world.county` remains `-1` and `world.counties` remains empty; statistical `counties.json` remains an empty contract.
-- Every source polygon/ring/vertex is projected with the shared China Albers configuration and rounded to 0.01 km without simplification. The 33 features contain **9,056 source vertices** and retain geometry type, counts, source file/hash, center/centroid and bounds. `130000_full.json` supplies the 11 prefectures and `130100_full.json` supplies the 22 counties.
-- `cell` is a representative grid cell only, never ownership, full coverage or area. Current production has 33 representative cells and zero no-cell rows. If no centre/DataV point or grid centre falls inside a feature, `cell` and point precision stay null with `representative_cell_semantics: "no_grid_cell_inside"`; real geometry can still be framed and selected.
+- Coverage is exactly **35 Hebei/Jiangsu/Zhejiang prefecture features out of 333** (11+13+11) and **43 Shijiazhuang/Nanjing/Ningbo county-level features out of 2,842** (22+11+10). These are six complete local subsets, not national coverage. Province rows themselves are not emitted as counties. `world.county` remains `-1` and `world.counties` remains empty; statistical `counties.json` remains an empty contract.
+- Every source polygon/ring/vertex is projected with the shared China Albers configuration and rounded to 0.01 km without simplification. The 78 features contain **24,387 source vertices** and retain geometry type, counts, source file/hash, center/centroid, full parent path and bounds. The six responses are `130000_full.json`, `320000_full.json`, `330000_full.json`, `130100_full.json`, `320100_full.json`, and `330200_full.json`. Jiangsu/Zhejiang prefecture bytes are identical to the previously frozen `datav_cities` responses; the two new county responses have independent retrieval UTC and SHA-256 entries.
+- `cell` is a representative grid cell only, never ownership, full coverage or area. Current production has 78 representative cells and zero no-cell rows. If no centre/DataV point or grid centre falls inside a feature, `cell` and point precision stay null with `representative_cell_semantics: "no_grid_cell_inside"`; real geometry can still be framed and selected.
 - Population, GDP, land area/density and land cover are null per feature and in `unavailable`. No statistic is inferred from geometry. `national_county_coverage` is null.
-- Dynamic search supports names and adcodes. Explorer exposes all 11/22 rows with no fabricated numeric metric. Selection clears other selection state, frames `geometry_bbox`, draws the actual outline and opens the source/adcode/level/vertex record. The checker rederives every mapping, projected vertex, representative cell, bound, coverage count and null field; tampering with geometry or statistics fails.
+- Dynamic search supports names and adcodes. Explorer exposes all 35/43 rows with no fabricated numeric metric and correct province/parent paths. Selection clears other selection state, frames `geometry_bbox`, draws the actual outline and opens the source/adcode/level/vertex record. Direct canvas clicks choose the smallest containing county/prefecture geometry after site/city/layer priorities. Nanjing and Ningbo admin details link to the protected Natural Earth city City View. The checker rederives every mapping, projected vertex, representative cell, bound, coverage count and null field; tampering with geometry or statistics fails.
 - DataV is demonstration geometry, not approved standard-map evidence or official surveying. Public production use still needs approved standard-map data and applicable review.
 
 ## `land_cover.json` (Phase 5B scoped raster contract)

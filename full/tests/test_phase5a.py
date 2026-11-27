@@ -40,7 +40,7 @@ class Phase5ASourceTest(unittest.TestCase):
         self.assertEqual(mca["source_sha256"], EXPECTED_HASHES["mca_2023_codes/202301xzqh.html"])
 
     def test_datav_inventory_and_exact_subset_crosswalk(self):
-        features = interim("datav_admin_geometry")["features"]
+        features = [feature for feature in interim("datav_admin_geometry")["features"] if feature["source_file"] in {"130000_full.json", "130100_full.json"}]
         mca = {row["adcode"]: row for row in interim("mca_2023_codes")["rows"]}
         self.assertEqual(len(features), 33)
         self.assertEqual(sum(feature["source_level"] == "city" for feature in features), 11)
@@ -58,18 +58,24 @@ class Phase5AOutputTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.doc = web("admin_areas")
+        cls.areas = [area for area in cls.doc["areas"] if area["adcode"].startswith("13")]
         cls.world = web("world")
         cls.source = {feature["adcode"]: feature for feature in interim("datav_admin_geometry")["features"]}
         cls.proj = MapProjection(**cls.world["projection"])
         cls.grid = HexGrid(**cls.world["grid"])
 
     def test_scoped_coverage_and_no_province_relabel(self):
-        self.assertEqual(self.doc["status"], "partial_phase_5a")
+        self.assertEqual(self.doc["status"], "partial_phase_5c")
         self.assertEqual(self.doc["sources"], ["mca_2023_codes", "datav_admin_geometry"])
         coverage = self.doc["coverage"]
-        self.assertEqual(coverage["features"], 33)
-        self.assertEqual(coverage["prefecture"], {"included": 11, "inventory": 333, "scope": "河北省完整地级子集"})
-        self.assertEqual(coverage["county"], {"included": 22, "inventory": 2842, "scope": "石家庄市完整县级子集"})
+        self.assertEqual(coverage["features"], 78)
+        self.assertEqual(coverage["prefecture"]["included"], 35)
+        self.assertEqual(coverage["county"]["included"], 43)
+        self.assertEqual(len(self.areas), 33)
+        self.assertEqual(sum(area["level"] == "prefecture" for area in self.areas), 11)
+        self.assertEqual(sum(area["level"] == "county" for area in self.areas), 22)
+        self.assertEqual(coverage["prefecture_scopes"]["130000"], 11)
+        self.assertEqual(coverage["county_scopes"]["130100"], 22)
         self.assertEqual(coverage["mca_inventory"], {"total": 3209, "province": 34, "prefecture": 333, "county": 2842})
         self.assertNotIn("130000", {area["adcode"] for area in self.doc["areas"]})
         self.assertEqual(self.world["counties"], [])
@@ -78,8 +84,8 @@ class Phase5AOutputTest(unittest.TestCase):
         self.assertIn("不是批准标准地图", self.doc["note"])
 
     def test_every_projected_ring_and_vertex_is_preserved(self):
-        self.assertEqual(sum(area["source_vertex_count"] for area in self.doc["areas"]), 9056)
-        for area in self.doc["areas"]:
+        self.assertEqual(sum(area["source_vertex_count"] for area in self.areas), 9056)
+        for area in self.areas:
             feature = self.source[area["adcode"]]
             source_polygons = polygons(feature["geometry"])
             expected = [[[round(x, 2), round(y, 2)] for x, y in (self.proj(lon, lat) for lon, lat in ring)] for polygon in source_polygons for ring in polygon]
@@ -93,7 +99,7 @@ class Phase5AOutputTest(unittest.TestCase):
 
     def test_representative_cells_recompute_and_no_cell_fixture_is_explicit(self):
         with_cell = 0
-        for area in self.doc["areas"]:
+        for area in self.areas:
             feature = self.source[area["adcode"]]
             expected = representative(feature, area["main"], self.grid, self.proj)
             for key in ("x", "y", "cell", "representative_point_source", "representative_cell_semantics", "cell_note"):
@@ -105,7 +111,7 @@ class Phase5AOutputTest(unittest.TestCase):
             else:
                 self.assertEqual(area["representative_cell_semantics"], "no_grid_cell_inside")
         self.assertEqual(with_cell, 33)
-        self.assertEqual(self.doc["coverage"]["with_representative_cell"], 33)
+        self.assertEqual(self.doc["coverage"]["with_representative_cell"], 78)
         self.assertEqual(self.doc["coverage"]["without_representative_cell"], 0)
         grid = HexGrid(radius=25, cols=1, rows=1)
         square = [[10, 10], [11, 10], [11, 11], [10, 11], [10, 10]]

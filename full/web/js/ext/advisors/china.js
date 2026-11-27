@@ -204,8 +204,8 @@ function explorer(ctx) {
   const levels = {
     provinces: { label: "省级区域", rows: data.levels.states.rows.map((r) => { const source = app.data.states[r.ref]; return { id: r.key, name: r.name, ...r.v, ...Object.fromEntries(Object.keys(SOCIO).map((key) => [key, socioValue(source, key)])) }; }), metrics: ["population", "gdp", ...Object.keys(SOCIO)] },
     cities: { label: "Natural Earth 城市点 + 审核行政区指标", rows: data.levels.metros.rows.map((r) => ({ id: r.key, name: r.name, x: r.ref.x, y: r.ref.y, cell: r.ref.cell, ...r.v, official_gdp: r.ref.official_city?.gdp_million_cny ?? null, official_students: r.ref.official_city?.higher_education_students ?? null, official_doctors: r.ref.official_city?.doctors ?? null })), metrics: ["population", "official_gdp", "official_students", "official_doctors"] },
-    prefectures: { label: "地级几何 · 河北11/333", rows: adminAreas.filter((r) => r.level === "prefecture").map((r) => ({ ...r, state: "河北省" })), metrics: [] },
-    counties: { label: "县级几何 · 石家庄22/2842", rows: adminAreas.filter((r) => r.level === "county").map((r) => ({ ...r, state: "河北省石家庄市" })), metrics: [] },
+    prefectures: { label: "地级几何 · 冀苏浙35/333", rows: adminAreas.filter((r) => r.level === "prefecture").map((r) => ({ ...r, state: r.province_name })), metrics: [] },
+    counties: { label: "县级几何 · 石家庄/南京/宁波43/2842", rows: adminAreas.filter((r) => r.level === "county").map((r) => ({ ...r, state: `${r.province_name}${r.parent_name}` })), metrics: [] },
     power: { label: "WRI 电厂", rows: resources.filter((r) => r.source === "wri_power"), metrics: ["capacity_mw", "commissioning_year"] },
     deposits: { label: "MRDS 矿床记录", rows: resources.filter((r) => r.source === "usgs_mrds"), metrics: [] },
     airports: { label: "机场", rows: airports, metrics: ["passengers", "cargo_tonnes", "movements", "elevation_ft"] },

@@ -241,6 +241,18 @@ button.chip:hover { background: rgba(201,164,92,.2); }
 .cp-pop .growth .since { color: var(--ink-dim); font-size: 12px; }
 .cp-close { position: absolute; top: 10px; right: 10px; }
 .cp-section { padding: 10px 16px 4px; }
+#city-panel .cp-section button[data-sources],
+#city-panel .cp-section button[data-admin-city-view] {
+  appearance: none; display: block; width: 100%; margin: 8px 0 0; padding: 9px 11px;
+  border: 1px solid #c9a45c; border-radius: 4px; background: #17354a; color: #fff3cf;
+  font: 600 12px/1.4 var(--sans); text-align: left; cursor: pointer;
+}
+#city-panel .cp-section button[data-sources]:hover,
+#city-panel .cp-section button[data-admin-city-view]:hover,
+#city-panel .cp-section button[data-sources]:focus-visible,
+#city-panel .cp-section button[data-admin-city-view]:focus-visible {
+  background: #24516a; color: #ffffff; border-color: #ecd08e;
+}
 .cp-section h3 {
   margin: 4px 0 8px; font-family: var(--serif); font-weight: normal; font-size: 12px; letter-spacing: .18em;
   text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 8px;

@@ -238,9 +238,9 @@ class Phase5BOutputTest(unittest.TestCase):
     def test_prior_guards_admin_geometry_and_rail_od_remain_preserved(self):
         validate_required_cities(web("cities"))
         admin = web("admin_areas")
-        self.assertEqual(admin["status"], "partial_phase_5a")
-        self.assertEqual(admin["coverage"]["features"], 33)
-        self.assertEqual(admin["coverage"]["county"]["included"], 22)
+        self.assertEqual(admin["status"], "partial_phase_5c")
+        self.assertEqual(admin["coverage"]["features"], 78)
+        self.assertEqual(admin["coverage"]["county"]["included"], 43)
         self.assertTrue(all(value == -1 for value in self.world["county"]))
         self.assertEqual(self.world["counties"], [])
         trade = web("trade")

@@ -11,7 +11,7 @@ export function initPedia(data) {
   const h2 = (text) => `<h2>${icon("pedia", "📖", { size: 24 })}<span>${esc(text)}</span></h2>`;
   const pages = {
     "关于本图": () => `${h2("关于 ChinaCiv / 中华方略图")}
-      <p><b>这是数据可视化，不是完整回合制游戏。</b>Phase 5B 保留 USACIV 的完整前端架构与高级模块，展示真实中国地理、资源、交通、官方社会经济、人口普查、双一流高校、全国公开国防背景、审核县级几何子集与江苏/浙江 ESA 土地覆盖。</p>
+      <p><b>这是数据可视化，不是完整回合制游戏。</b>Phase 5C 保留 USACIV 的完整前端架构与高级模块，展示真实中国地理、资源、交通、官方社会经济、人口普查、双一流高校、全国公开国防背景、冀苏浙地级与石家庄/南京/宁波县级几何子集，以及江苏/浙江 ESA 土地覆盖。</p>
       <p>34 个省级命名区域和 <code>100000_JD</code> 几何全部保留。主图是中国 Albers 等积投影（中央经线 105°E、原点 35°N、标准纬线 25°N/47°N）上的标称 25 km 六边形；南海使用独立比例尺插图。</p>
       <p>香港、澳门、台湾在指定 GDP 与人口表中为 <b>null</b>，不是 0。GDP 为 2024(r)，人口为 2020 普查，绝不混算人均 GDP。</p>
       <p><b>地图声明：</b>${esc(data.nation.map_notice)}</p>
@@ -45,12 +45,13 @@ export function initPedia(data) {
       <p>全国国防背景另有财政部 2025 决算、退役军人事务部 2024 约数和 2020 普查全国现役军人年龄/教育附录。军事点位、训练区、地区人员和县级退役军人仍不可用，空数组不表示零。</p>
       <p>Phase 5A 共有 21 个来源，新增 MCA 2023 代码与 DataV 河北/石家庄几何的逐项交叉审核：河北11个地级和石家庄22个县级 feature，完整保留9,056个顶点。它们只是明确范围的子集，不是全国县级覆盖；人口、GDP、面积与土地覆盖保持 null，DataV 不是批准标准地图。搜索、Explorer 与地图均按真实几何选择/框选，代表网格不是归属。</p>
       <p>Phase 5B 共有 22 个来源和 20 个透镜。新增 ESA WorldCover 2021 v200 江苏/浙江垂直切片：7个真实S3瓦片、192个有样本网格，南京网格8635与宁波网格9373均有独立源像素重算。土地覆盖透镜、Land顾问、City View与地形着色只使用有效样本；其他区域保持 null。DataV GCJ-02与ESA WGS84直接对齐的偏移未消除，仅作研究演示。</p>
+      <p>Phase 5C 沿用相同22个来源，将审核几何扩展为河北/江苏/浙江35个地级 feature，以及石家庄/南京/宁波43个县级 feature，共78个 feature、24,387个源顶点。江苏/浙江地级响应复用既有冻结字节，南京11个与宁波10个县级响应有独立SHA-256清单。搜索、Explorer、地图真实包含点拾取、几何框选、详情及南京/宁波 City View 跳转均使用同一记录；仍不是全国覆盖或批准标准地图。</p>
       <p>全国完整县级几何与统计、货运 OD、页岩、军事点位等仍未接入；相关界面显示“待接入”而不是生成演示值。开发艺术画廊与 trailer maker（含原合成音轨）位于 <code>dev/art.html</code> 和 <code>dev/trailer.html</code>。</p>`,
     "来源": () => `${h2("数据来源与缓存校验")}
-      <p>当前共有 22 个来源：4 个初始只读缓存、Phase 2/3 的物理与设施来源、Phase 4A 的国家统计年鉴和人口普查年鉴、Phase 4B 的高校/城市中心与全国公开国防背景来源，以及 Phase 5A 的 MCA 区划代码与 DataV 审核几何子集、Phase 5B 的 ESA WorldCover 江苏/浙江栅格。初始缓存取得时间为 null；后续下载与官方 JPG 均记录真实取得时间。以下 SHA-256 均在构建与检查中重新计算。</p>
+      <p>当前共有 22 个来源：4 个初始只读缓存、Phase 2/3 的物理与设施来源、Phase 4A 的国家统计年鉴和人口普查年鉴、Phase 4B 的高校/城市中心与全国公开国防背景来源，以及 Phase 5A/5C 的 MCA 区划代码与 DataV 审核几何子集、Phase 5B 的 ESA WorldCover 江苏/浙江栅格。初始缓存取得时间为 null；后续下载与官方 JPG 均记录真实取得时间。以下 SHA-256 均在构建与检查中重新计算。</p>
       ${data.sources.map((s) => `<h4>${esc(s.title)}</h4><p>${esc(s.description)}<br><span class="muted">${esc(s.publisher)} · ${esc(s.license)}${s.vintage ? " · " + esc(s.vintage) : ""} · <a href="${esc(s.homepage)}" target="_blank" rel="noopener">产品/发布页</a></span></p>
         ${s.metadata?.units ? `<p class="muted">规范化单位：<code>${esc(JSON.stringify(s.metadata.units))}</code>${s.metadata.vertical_datum ? `；${esc(s.metadata.vertical_datum)}` : ""}${s.metadata.crs ? `；${esc(s.metadata.crs)}` : ""}</p>` : ""}
-        ${(s.files || []).map((f) => `<table><tr><td><code>${esc(f.file)}</code><br>请求 URL：<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.url)}</a>${f.final_url && f.final_url !== f.url ? `<br>最终 URL：<a href="${esc(f.final_url)}" target="_blank" rel="noopener">${esc(f.final_url)}</a>` : "<br>最终 URL 与请求一致"}<br><span class="muted">取得时间：${esc(f.retrieved ?? "null / 未记录")} · 内容类型：${esc(f.content_type ?? "null / 未记录")}</span></td><td>${f.bytes.toLocaleString()} bytes<br><code>${esc(f.sha256)}</code></td></tr></table>`).join("")}`).join("")}`,
+        ${(s.files || []).map((f) => `<table><tr><td><code>${esc(f.file)}</code><br>请求 URL：<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.url)}</a>${f.final_url && f.final_url !== f.url ? `<br>最终 URL：<a href="${esc(f.final_url)}" target="_blank" rel="noopener">${esc(f.final_url)}</a>` : "<br>最终 URL 与请求一致"}<br><span class="muted">取得时间：${esc(f.retrieved ?? "null / 未记录")} · 内容类型：${esc(f.content_type ?? "null / 未记录")}<br>缓存审计：${esc(f.retrieval_provenance || "未记录")}${f.reused_from_cache ? ` · reused_from_cache=${esc(f.reused_from_cache)}` : ""}</span></td><td>${f.bytes.toLocaleString()} bytes<br><code>${esc(f.sha256)}</code></td></tr></table>`).join("")}`).join("")}`,
   };
   const aliases = { Sources: "来源", Yields: "核心指标", States: "省级区域", Terrain: "地形与网格", Lenses: "数据透镜", "About this map": "关于本图" };
   const show = (name) => {

@@ -1,8 +1,8 @@
 {
-  "phase": "Phase 5B",
+  "phase": "Phase 5C",
   "browser": "149.0.7827.55",
-  "assertions": 178,
-  "passed": 178,
+  "assertions": 200,
+  "passed": 200,
   "failed": 0,
   "consoleErrors": [],
   "failedRequests": [],
@@ -658,6 +658,11 @@
       "evidence": null
     },
     {
+      "name": "source page exposes exact Jiangsu/Zhejiang cache reuse audit",
+      "pass": true,
+      "evidence": null
+    },
+    {
       "name": "ETOPO final URL, metres and exact hash are documented",
       "pass": true,
       "evidence": null
@@ -1217,6 +1222,11 @@
       "evidence": null
     },
     {
+      "name": "Almanac documents Phase 5C exact expanded geometry scope",
+      "pass": true,
+      "evidence": null
+    },
+    {
       "name": "143 mapped and four reviewed unmapped designations load",
       "pass": true,
       "evidence": {
@@ -1466,24 +1476,106 @@
       }
     },
     {
-      "name": "Phase 5A has exact 11/22 subset, 9,056 vertices and null statistics",
+      "name": "Phase 5C has exact 35/43 scopes, 24,387 vertices and null statistics",
       "pass": true,
       "evidence": {
-        "status": "partial_phase_5a",
-        "features": 33,
-        "prefectures": 11,
-        "counties": 22,
+        "status": "partial_phase_5c",
+        "features": 78,
+        "prefectures": 35,
+        "counties": 43,
         "inventory": {
           "county": 2842,
           "prefecture": 333,
           "province": 34,
           "total": 3209
         },
-        "vertices": 9056,
+        "vertices": 24387,
         "nullStats": true,
         "worldCountyUntouched": true,
-        "paths": 33
+        "paths": 78,
+        "prefScopes": {
+          "130000": 11,
+          "320000": 13,
+          "330000": 11
+        },
+        "countyScopes": {
+          "130100": 22,
+          "320100": 11,
+          "330200": 10
+        },
+        "requiredPaths": [
+          {
+            "adcode": "320100",
+            "full": "江苏省南京市",
+            "parent": "320000",
+            "source": "320000_full.json"
+          },
+          {
+            "adcode": "330200",
+            "full": "浙江省宁波市",
+            "parent": "330000",
+            "source": "330000_full.json"
+          },
+          {
+            "adcode": "320102",
+            "full": "江苏省南京市玄武区",
+            "parent": "320100",
+            "source": "320100_full.json"
+          },
+          {
+            "adcode": "330203",
+            "full": "浙江省宁波市海曙区",
+            "parent": "330200",
+            "source": "330200_full.json"
+          }
+        ]
       }
+    },
+    {
+      "name": "all six admin scope inventories reconcile",
+      "pass": true,
+      "evidence": {
+        "pref": {
+          "130000": 11,
+          "320000": 13,
+          "330000": 11
+        },
+        "county": {
+          "130100": 22,
+          "320100": 11,
+          "330200": 10
+        }
+      }
+    },
+    {
+      "name": "Nanjing/Ningbo geometry records retain full parent paths and sources",
+      "pass": true,
+      "evidence": [
+        {
+          "adcode": "320100",
+          "full": "江苏省南京市",
+          "parent": "320000",
+          "source": "320000_full.json"
+        },
+        {
+          "adcode": "330200",
+          "full": "浙江省宁波市",
+          "parent": "330000",
+          "source": "330000_full.json"
+        },
+        {
+          "adcode": "320102",
+          "full": "江苏省南京市玄武区",
+          "parent": "320100",
+          "source": "320100_full.json"
+        },
+        {
+          "adcode": "330203",
+          "full": "浙江省宁波市海曙区",
+          "parent": "330200",
+          "source": "330200_full.json"
+        }
+      ]
     },
     {
       "name": "county search selects exact adcode and source record",
@@ -1506,7 +1598,147 @@
       "evidence": null
     },
     {
-      "name": "Explorer exposes all 22 scoped counties without numeric fabrication",
+      "name": "Nanjing prefecture search selects real 320100 geometry",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Nanjing geometry detail exposes source, parent and City View link",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Nanjing source button is visibly rendered with WCAG AA text contrast",
+      "pass": true,
+      "evidence": {
+        "color": "rgb(255, 243, 207)",
+        "background": "rgb(23, 53, 74)",
+        "ratio": 11.537,
+        "width": 336,
+        "height": 36.796875,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "rect": {
+          "left": 1075,
+          "top": 504.8125,
+          "right": 1411,
+          "bottom": 541.609375
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "inViewport": true,
+        "hit": true
+      }
+    },
+    {
+      "name": "Nanjing City View button is visibly rendered with WCAG AA text contrast",
+      "pass": true,
+      "evidence": {
+        "color": "rgb(255, 243, 207)",
+        "background": "rgb(23, 53, 74)",
+        "ratio": 11.537,
+        "width": 336,
+        "height": 36.796875,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "rect": {
+          "left": 1075,
+          "top": 549.609375,
+          "right": 1411,
+          "bottom": 586.40625
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "inViewport": true,
+        "hit": true
+      }
+    },
+    {
+      "name": "Nanjing admin detail opens the protected city City View",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Ningbo county adcode search selects exact parent geometry",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Ningbo county detail retains full path and frozen source",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Ningbo source button is visibly rendered with WCAG AA text contrast",
+      "pass": true,
+      "evidence": {
+        "color": "rgb(255, 243, 207)",
+        "background": "rgb(23, 53, 74)",
+        "ratio": 11.537,
+        "width": 336,
+        "height": 36.796875,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "rect": {
+          "left": 1075,
+          "top": 504.8125,
+          "right": 1411,
+          "bottom": 541.609375
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "inViewport": true,
+        "hit": true
+      }
+    },
+    {
+      "name": "Ningbo City View button is visibly rendered with WCAG AA text contrast",
+      "pass": true,
+      "evidence": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(36, 81, 106)",
+        "ratio": 8.536,
+        "width": 336,
+        "height": 36.796875,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "rect": {
+          "left": 1075,
+          "top": 549.609375,
+          "right": 1411,
+          "bottom": 586.40625
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "inViewport": true,
+        "hit": true
+      }
+    },
+    {
+      "name": "real canvas click picks the smallest containing county geometry",
+      "pass": true,
+      "evidence": {
+        "point": [
+          522.9999999999991,
+          469.99999999999955
+        ],
+        "selected": "320118"
+      }
+    },
+    {
+      "name": "Explorer exposes all 43 scoped counties without numeric fabrication",
       "pass": true,
       "evidence": null
     },
@@ -1521,7 +1753,27 @@
       "evidence": null
     },
     {
-      "name": "Explorer exposes all 11 Hebei prefectures",
+      "name": "Explorer isolates Ningbo Haishu with its real parent path",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Explorer Ningbo row opens the same real geometry detail",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Explorer exposes all 35 Hebei/Jiangsu/Zhejiang prefectures",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Explorer province path filters exactly 11 Zhejiang prefectures",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Explorer isolates Nanjing prefecture by exact name",
       "pass": true,
       "evidence": null
     },
@@ -1562,6 +1814,68 @@
       "name": "mobile real county outline is drawn after selection",
       "pass": true,
       "evidence": null
+    },
+    {
+      "name": "mobile Nanjing prefecture search draws expanded real geometry",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "mobile Nanjing geometry detail and City View link have no overflow",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "mobile Nanjing source button is visibly rendered with WCAG AA text contrast",
+      "pass": true,
+      "evidence": {
+        "color": "rgb(255, 243, 207)",
+        "background": "rgb(23, 53, 74)",
+        "ratio": 11.537,
+        "width": 358,
+        "height": 36.796875,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "rect": {
+          "left": 16,
+          "top": 746.625,
+          "right": 374,
+          "bottom": 783.421875
+        },
+        "viewport": [
+          390,
+          844
+        ],
+        "inViewport": true,
+        "hit": true
+      }
+    },
+    {
+      "name": "mobile Nanjing City View button is visibly rendered with WCAG AA text contrast",
+      "pass": true,
+      "evidence": {
+        "color": "rgb(255, 243, 207)",
+        "background": "rgb(23, 53, 74)",
+        "ratio": 11.537,
+        "width": 358,
+        "height": 36.796875,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "rect": {
+          "left": 16,
+          "top": 791.421875,
+          "right": 374,
+          "bottom": 828.21875
+        },
+        "viewport": [
+          390,
+          844
+        ],
+        "inViewport": true,
+        "hit": true
+      }
     },
     {
       "name": "mobile Nanjing search opens the required city",
@@ -1631,7 +1945,7 @@
         "lufs": -16.02,
         "truePeakDb": -1.44,
         "samplePeakDb": -1.45,
-        "renderMs": 12016,
+        "renderMs": 13858,
         "nodes": 1164,
         "chords": [
           0,

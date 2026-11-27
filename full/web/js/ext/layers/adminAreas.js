@@ -1,4 +1,4 @@
-// Phase 5A admin geometry: real subset outlines, selection and framing, never province/county-statistic relabelling.
+// Phase 5A/5C admin geometry: real subset outlines, selection and framing, never province/county-statistic relabelling.
 import { showChinaRecord } from "../../app/china.js";
 
 function pathFor(area) {
@@ -14,6 +14,7 @@ export function installAdminAreas(app) {
   let areas = [], selected = null;
   const paths = new Map();
   const canvas = document.getElementById("map");
+  const hitContext = document.createElement("canvas").getContext("2d");
 
   function select(area) {
     if (!area) return;
@@ -25,6 +26,7 @@ export function installAdminAreas(app) {
     app.fitBounds(x0, y0, x1, y1, { maxScale: 5, ms: 650 });
     showChinaRecord(app, `${area.name} · ${area.adcode}`, [
       ["层级", area.level === "prefecture" ? "地级（prefecture）" : "县级（county-level）"],
+      ["完整行政路径", area.full],
       ["上级 adcode", area.parent_adcode],
       ["覆盖范围", app.data.admin_areas?.scope?.description],
       ["代表网格", area.cell == null ? "null / 无网格中心落入几何" : `${area.cell}（仅代表，不是归属）`],
@@ -35,11 +37,36 @@ export function installAdminAreas(app) {
     const panel = app.panels.element;
     panel.dataset.kind = "admin-area";
     panel.dataset.adcode = area.adcode;
+    panel.dataset.province = area.province_id;
+    panel.dataset.parent = area.parent_adcode;
+    const cityAdcode = area.level === "prefecture" ? area.adcode : area.parent_adcode;
+    const city = app.data.cities.find((row) => row.official_city?.adcode === cityAdcode);
+    if (city && ["320100", "330200"].includes(cityAdcode)) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.adminCityView = city.id;
+      button.textContent = `打开${city.name} City View ›`;
+      button.onclick = () => app.setMode("city", { id: city.id });
+      panel.querySelector(".cp-section")?.appendChild(button);
+    }
     app.emit("select", { kind: "admin", area });
     app.requestDraw();
   }
 
   app.on("adminpick", ({ area }) => select(area));
+  app.on("mapclick", (ev) => {
+    // Site/city/layer interactions retain priority; otherwise the smallest real containing admin geometry wins.
+    if (ev.city || ev.resource || ev.layer || ev.item) return false;
+    const [x, y] = app.cam.toWorld(ev.x, ev.y);
+    const hits = areas.filter((area) => {
+      const [x0, y0, x1, y1] = area.geometry_bbox;
+      return x >= x0 && x <= x1 && y >= y0 && y <= y1 && hitContext.isPointInPath(paths.get(area.adcode), x, y, "evenodd");
+    });
+    hits.sort((a, b) => (a.level === b.level ? 0 : a.level === "county" ? -1 : 1) || a.adcode.localeCompare(b.adcode));
+    if (!hits.length) return false;
+    select(hits[0]);
+    return true;
+  });
   app.on("select", (selection) => {
     if (selection?.kind === "admin") return;
     if (selected) {

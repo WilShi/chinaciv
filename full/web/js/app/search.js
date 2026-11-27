@@ -14,7 +14,7 @@ export function initSearch(opts) {
   if (!input || !box) return { focus() {}, close() {}, get isOpen() { return false; } };
   // The full placeholder only fits the wide search box; narrower ones say just "Search".
   const narrow = matchMedia("(max-width: 1120px)");
-  const setPlaceholder = () => (input.placeholder = narrow.matches ? "搜索" : "搜索省份、城市与河北县级几何");
+  const setPlaceholder = () => (input.placeholder = narrow.matches ? "搜索" : "搜索省份、城市与地级/县级几何");
   setPlaceholder();
   narrow.addEventListener?.("change", setPlaceholder);
 
@@ -33,7 +33,7 @@ export function initSearch(opts) {
   function setAdminAreas(rows) {
     adminEntries.splice(0, adminEntries.length, ...(rows || []).map((area) => ({
       kind: "admin", area, name: area.name, n: norm(area.name), full: norm([area.full, area.adcode, area.level].join(" ")),
-      abbr: area.adcode, pop: 0, sub: `${area.level === "prefecture" ? "地级" : "县级"} · ${area.adcode} · 河北/石家庄子集`, label: area.name,
+      abbr: area.adcode, pop: 0, sub: `${area.level === "prefecture" ? "地级" : "县级"} · ${area.adcode} · ${area.full}`, label: area.name,
     })));
   }
 

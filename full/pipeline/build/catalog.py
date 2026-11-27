@@ -27,11 +27,15 @@ def build():
                 sha = hashlib.sha256(body).hexdigest()
                 if sha != entry["sha256"] or len(body) != entry["bytes"]:
                     raise ValueError(f"cache/manifest mismatch: {source.id}/{name}")
-                files.append({
+                file_row = {
                     "file": name, "url": entry["url"], "final_url": entry.get("final_url"), "retrieved": entry.get("retrieved"),
                     "content_type": entry.get("content_type"), "retrieval_provenance": "full-version cache；原始响应字节冻结并校验",
                     "sha256": sha, "bytes": len(body),
-                })
+                }
+                if entry.get("reused_from_cache"):
+                    file_row["reused_from_cache"] = entry["reused_from_cache"]
+                    file_row["retrieval_provenance"] = f"逐字节复用 {entry['reused_from_cache']} 的冻结响应；原始取得时间未记录，哈希与字节数一致"
+                files.append(file_row)
             else:
                 path = RAW / name
                 body = path.read_bytes()

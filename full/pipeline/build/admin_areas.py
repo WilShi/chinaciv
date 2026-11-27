@@ -1,4 +1,4 @@
-"""Phase 5A verified Hebei prefecture + Shijiazhuang county geometry vertical slice."""
+"""Phase 5A/5C verified prefecture + county geometry vertical slices."""
 
 from ..core.geo import MapProjection, Shape, polygons, rounded_rings
 from ..core.hexgrid import HexGrid
@@ -10,6 +10,9 @@ PRODUCES = ["admin_areas.json"]
 SOURCE_IDS = ["mca_2023_codes", "datav_admin_geometry"]
 LEVEL = {"city": "prefecture", "district": "county"}
 NULL_STATISTICS = {"population": None, "gdp": None, "land_km2": None, "density": None, "land_cover": None}
+PROVINCES = {"13": "河北省", "32": "江苏省", "33": "浙江省"}
+EXPECTED_PREFECTURES = 35
+EXPECTED_COUNTIES = 43
 
 
 def project_geometry(feature, proj):
@@ -75,6 +78,7 @@ def build():
     proj = MapProjection(**world["projection"])
     grid = HexGrid(**world["grid"])
     codes = {row["adcode"]: row for row in mca["rows"]}
+    prefecture_names = {feature["adcode"]: feature["name"] for feature in source["features"] if feature["source_level"] == "city"}
     areas = []
     for feature in source["features"]:
         code = feature["adcode"]
@@ -83,8 +87,12 @@ def build():
         assert feature["name"] == mca_row["name"]
         assert mca_row["preliminary_level"] == level
         parent = str(feature["parent"]["adcode"])
-        expected_parent = "130000" if level == "prefecture" else "130100"
+        expected_parent = code[:2] + "0000" if level == "prefecture" else feature["source_file"].split("_")[0]
         assert parent == expected_parent
+        province_id = code[:2] + "0000"
+        assert province_id[:2] in PROVINCES
+        if level == "county":
+            assert parent in prefecture_names
         main = project_geometry(feature, proj)
         source_polygons = polygons(feature["geometry"])
         point = representative(feature, main, grid, proj)
@@ -92,8 +100,10 @@ def build():
         ys = [point[1] for ring in main for point in ring]
         areas.append({
             "id": code, "adcode": code, "name": feature["name"], "level": level,
-            "parent_adcode": parent, "province_id": "130000",
-            "full": "河北省" + ("石家庄市" if level == "county" else "") + feature["name"],
+            "parent_adcode": parent, "province_id": province_id,
+            "province_name": PROVINCES[province_id[:2]],
+            "parent_name": PROVINCES[province_id[:2]] if level == "prefecture" else prefecture_names[parent],
+            "full": PROVINCES[province_id[:2]] + (prefecture_names[parent] if level == "county" else "") + feature["name"],
             **point, "geometry_bbox": [round(min(xs), 2), round(min(ys), 2), round(max(xs), 2), round(max(ys), 2)],
             "main": main, "source_file": feature["source_file"], "source_sha256": feature["source_sha256"],
             "source_geometry_type": feature["geometry"]["type"], "source_polygon_count": len(source_polygons),
@@ -102,28 +112,32 @@ def build():
             "source_center": feature.get("center"), "source_centroid": feature.get("centroid"),
             "source_ids": SOURCE_IDS, **NULL_STATISTICS,
         })
-    assert len(areas) == 33
-    assert sum(area["level"] == "prefecture" for area in areas) == 11
-    assert sum(area["level"] == "county" for area in areas) == 22
-    assert all(area["adcode"].startswith("13") for area in areas)
-    assert all(area["adcode"] != "130000" for area in areas)
+    assert len(areas) == EXPECTED_PREFECTURES + EXPECTED_COUNTIES
+    assert sum(area["level"] == "prefecture" for area in areas) == EXPECTED_PREFECTURES
+    assert sum(area["level"] == "county" for area in areas) == EXPECTED_COUNTIES
+    assert all(area["adcode"][:2] in PROVINCES for area in areas)
+    assert all(area["adcode"] != area["province_id"] for area in areas)
     areas.sort(key=lambda area: (area["level"] != "prefecture", area["adcode"]))
     with_cell = sum(area["cell"] is not None for area in areas)
     write_web("admin_areas.json", {
-        "version": 1, "status": "partial_phase_5a", "sources": SOURCE_IDS,
+        "version": 2, "status": "partial_phase_5c", "sources": SOURCE_IDS,
         "vintage": {"codes": mca["vintage"], "geometry": source["vintage"]},
         "scope": {
-            "province_adcode": "130000", "prefecture_parent_adcode": "130000", "county_parent_adcode": "130100",
-            "description": "河北省全部11个地级 feature + 石家庄市全部22个县级 feature；不是全国县级完整覆盖。",
+            "province_adcodes": ["130000", "320000", "330000"],
+            "prefecture_parent_adcodes": ["130000", "320000", "330000"],
+            "county_parent_adcodes": ["130100", "320100", "330200"],
+            "description": "河北、江苏、浙江全部35个地级 feature + 石家庄、南京、宁波全部43个县级 feature；不是全国县级完整覆盖。",
         },
         "coverage": {
             "mca_inventory": mca["inventory"], "features": len(areas),
-            "prefecture": {"included": 11, "inventory": 333, "scope": "河北省完整地级子集"},
-            "county": {"included": 22, "inventory": 2842, "scope": "石家庄市完整县级子集"},
+            "prefecture": {"included": EXPECTED_PREFECTURES, "inventory": 333, "scope": "河北、江苏、浙江完整地级子集"},
+            "county": {"included": EXPECTED_COUNTIES, "inventory": 2842, "scope": "石家庄、南京、宁波完整县级子集"},
+            "prefecture_scopes": {"130000": 11, "320000": 13, "330000": 11},
+            "county_scopes": {"130100": 22, "320100": 11, "330200": 10},
             "with_representative_cell": with_cell, "without_representative_cell": len(areas) - with_cell,
         },
         "areas": areas,
         "unavailable": {**NULL_STATISTICS, "national_county_coverage": None},
         "note": "MCA 2023 代码与 DataV name/level/parent 逐项审核。DataV 仅供技术演示，不是批准标准地图、官方测绘或人口经济/土地覆盖证据。代表网格不是归属；无网格时为 null，完整几何始终保留。",
     })
-    print(f"    {len(areas)} admin features: 11 Hebei prefectures + 22 Shijiazhuang counties; {with_cell} representative cells, {len(areas) - with_cell} explicit no-cell")
+    print(f"    {len(areas)} admin features: {EXPECTED_PREFECTURES} prefectures + {EXPECTED_COUNTIES} counties; {with_cell} representative cells, {len(areas) - with_cell} explicit no-cell")
