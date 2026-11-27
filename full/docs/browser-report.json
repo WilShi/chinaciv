@@ -1,8 +1,8 @@
 {
-  "phase": "Phase 2",
+  "phase": "Phase 3",
   "browser": "149.0.7827.55",
-  "assertions": 67,
-  "passed": 67,
+  "assertions": 106,
+  "passed": 106,
   "failed": 0,
   "consoleErrors": [],
   "failedRequests": [],
@@ -360,7 +360,7 @@
       "name": "Canvas map is nonblank and colourful",
       "pass": true,
       "evidence": {
-        "uniqueColors": 1371,
+        "uniqueColors": 1375,
         "nonblank": 3240
       }
     },
@@ -415,7 +415,7 @@
       "evidence": null
     },
     {
-      "name": "six full-grid lenses are available",
+      "name": "seven full-grid lenses are available",
       "pass": true,
       "evidence": null
     },
@@ -458,7 +458,7 @@
       "name": "highland painted frame is nonuniform",
       "pass": true,
       "evidence": {
-        "uniqueColors": 1396
+        "uniqueColors": 1415
       }
     },
     {
@@ -522,7 +522,7 @@
       "evidence": null
     },
     {
-      "name": "all six source bibliographies and checksums visible",
+      "name": "all twelve source bibliographies and checksums visible",
       "pass": true,
       "evidence": null
     },
@@ -533,6 +533,16 @@
     },
     {
       "name": "sources dialog closes",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Almanac documents WRI/MRDS/transport/airport semantics",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Almanac distinguishes earthquakes from declarations",
       "pass": true,
       "evidence": null
     },
@@ -549,6 +559,308 @@
         "height": 900,
         "nonblank": 1440
       }
+    },
+    {
+      "name": "real WRI/MRDS resource inventory and MRDS nulls",
+      "pass": true,
+      "evidence": {
+        "resources": 1905,
+        "wri": 852,
+        "mrds": 1053,
+        "mrdsNull": true,
+        "roads": 6657,
+        "rail": 1642,
+        "airports": 585,
+        "caac": 65,
+        "events": 851,
+        "ports": 0,
+        "portStatus": "unavailable_not_zero"
+      }
+    },
+    {
+      "name": "real transport, airport and event inventories",
+      "pass": true,
+      "evidence": {
+        "resources": 1905,
+        "wri": 852,
+        "mrds": 1053,
+        "mrdsNull": true,
+        "roads": 6657,
+        "rail": 1642,
+        "airports": 585,
+        "caac": 65,
+        "events": 851,
+        "ports": 0,
+        "portStatus": "unavailable_not_zero"
+      }
+    },
+    {
+      "name": "ports remain unavailable, not invented",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "earthquake lens reconciles land zeros, offshore events and null water",
+      "pass": true,
+      "evidence": {
+        "exact": true,
+        "offshoreCells": 9,
+        "offshoreCounts": true,
+        "nullWater": true
+      }
+    },
+    {
+      "name": "resource toggle is enabled with populated data",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "real resource glyph is hit-tested",
+      "pass": true,
+      "evidence": [
+        696,
+        481.99999999999955
+      ]
+    },
+    {
+      "name": "resource tooltip identifies WRI semantics",
+      "pass": true,
+      "evidence": {
+        "text": "Three Gorges Dam\n水电站 · 22,500 MW\n装机容量 22500 MW（容量数据年 null）；投运年 2003.0；业主 null；位置来源 null；报告发电量为 null；2013–2017 模型估计 GWh 与报告值分列；均不是当前实时发电\n来源：wri_power · 仅为映射记录",
+        "hidden": false
+      }
+    },
+    {
+      "name": "resource click opens exact record panel",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "R hides resources",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "R restores resources",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "map switch roads changes layer state",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "map switch roads restores prior state",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "map switch rail changes layer state",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "map switch rail restores prior state",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "map switch hubs changes layer state",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "map switch hubs restores prior state",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "map switch earthquakes changes layer state",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "map switch earthquakes restores prior state",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Natural Earth paths feed the actual road/rail renderer",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "PVG airport is present in the placement model",
+      "pass": true,
+      "evidence": {
+        "caac_name": "上海/浦东",
+        "cargo_change_pct": 9.8,
+        "cargo_previous": 3440084.325,
+        "cargo_tonnes": 3778331.004,
+        "cbsa": null,
+        "cell": 8885,
+        "city": "Shanghai (Pudong)",
+        "county": null,
+        "elevation_ft": 13,
+        "home_link": "https://www.shairport.com/enpd/",
+        "hub": "L",
+        "iata": "PVG",
+        "icao": "ZSPD",
+        "id": "ourairports-27223",
+        "ident": "ZSPD",
+        "join_method": "reviewed_iata",
+        "movements": 528074,
+        "movements_change_pct": 21.7,
+        "movements_previous": 433867,
+        "name": "Shanghai Pudong International Airport",
+        "passengers": 76787039,
+        "passengers_change_pct": 41,
+        "passengers_previous": 54476397,
+        "province_id": "310000",
+        "rank": 1,
+        "scheduled_service": true,
+        "source": "ourairports",
+        "state": "SH",
+        "statistics_source": "caac_2024",
+        "tier_note": "hub 仅决定地图图形；L/M/S 按已连接 CAAC 2024 旅客总量 2000万/500万展示，不是 FAA 分类",
+        "type": "large_airport",
+        "wikipedia_link": "https://en.wikipedia.org/wiki/Shanghai_Pudong_International_Airport",
+        "x": 4388.5,
+        "y": 2690.9,
+        "year": 2024,
+        "renderedX": 4341.385349171391,
+        "renderedY": 2706.5
+      }
+    },
+    {
+      "name": "airport glyph is hit-tested",
+      "pass": true,
+      "evidence": {
+        "layer": "hubs",
+        "item": {
+          "kind": "airport",
+          "data": {
+            "caac_name": "上海/浦东",
+            "cargo_change_pct": 9.8,
+            "cargo_previous": 3440084.325,
+            "cargo_tonnes": 3778331.004,
+            "cbsa": null,
+            "cell": 8885,
+            "city": "Shanghai (Pudong)",
+            "county": null,
+            "elevation_ft": 13,
+            "home_link": "https://www.shairport.com/enpd/",
+            "hub": "L",
+            "iata": "PVG",
+            "icao": "ZSPD",
+            "id": "ourairports-27223",
+            "ident": "ZSPD",
+            "join_method": "reviewed_iata",
+            "movements": 528074,
+            "movements_change_pct": 21.7,
+            "movements_previous": 433867,
+            "name": "Shanghai Pudong International Airport",
+            "passengers": 76787039,
+            "passengers_change_pct": 41,
+            "passengers_previous": 54476397,
+            "province_id": "310000",
+            "rank": 1,
+            "scheduled_service": true,
+            "source": "ourairports",
+            "state": "SH",
+            "statistics_source": "caac_2024",
+            "tier_note": "hub 仅决定地图图形；L/M/S 按已连接 CAAC 2024 旅客总量 2000万/500万展示，不是 FAA 分类",
+            "type": "large_airport",
+            "wikipedia_link": "https://en.wikipedia.org/wiki/Shanghai_Pudong_International_Airport",
+            "x": 4388.5,
+            "y": 2690.9,
+            "year": 2024
+          },
+          "cell": 8885,
+          "tier": 0,
+          "prio": 400,
+          "minRpx": 10,
+          "pref": -31.12274624481015,
+          "drawCell": 8884,
+          "nudged": true,
+          "k": 0.6,
+          "x": 4341.385349171391,
+          "y": 2706.5,
+          "slot": 1
+        }
+      }
+    },
+    {
+      "name": "airport record has exact CAAC passengers/cargo/movements",
+      "pass": true,
+      "evidence": "✕\n真实来源记录\nShanghai Pudong International Airport\nOurAirports ID\tourairports-27223\nIATA\tPVG\nICAO\tZSPD\n海拔\t13 ft\nCAAC 名称\t上海/浦东\n连接方式\treviewed_iata\n2024 旅客吞吐量\t76,787,039 人次（非登机人数）\n2024 货邮吞吐量\t3,778,331.004 吨\n2024 起降\t528,074 架次\n\nhub 仅决定地图图形；L/M/S 按已连接 CAAC 2024 旅客总量 2000万/500万展示，不是 FAA 分类\n\n来源与方法 ›"
+    },
+    {
+      "name": "airport record does not confuse enplanements",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "earthquake glyph is hit-tested",
+      "pass": true,
+      "evidence": {
+        "layer": "earthquake-events",
+        "item": {
+          "cell": 11450,
+          "coordinates": [
+            121.5976,
+            23.8356
+          ],
+          "depth_km": 40,
+          "event_kind": "recorded_earthquake",
+          "id": "us7000m9g4",
+          "location_source": "us",
+          "magnitude": 7.4,
+          "magnitude_source": "us",
+          "magnitude_type": "mww",
+          "network": "us",
+          "place": "15 km S of Hualien City, Taiwan",
+          "province_id": "710000",
+          "source": "usgs_earthquakes",
+          "source_record": {
+            "depth": "40",
+            "depthError": "1.877",
+            "dmin": "0.337",
+            "gap": "17",
+            "horizontalError": "4.73",
+            "id": "us7000m9g4",
+            "latitude": "23.8356",
+            "locationSource": "us",
+            "longitude": "121.5976",
+            "mag": "7.4",
+            "magError": "0.027",
+            "magNst": "133",
+            "magSource": "us",
+            "magType": "mww",
+            "net": "us",
+            "nst": "322",
+            "place": "15 km S of Hualien City, Taiwan",
+            "rms": "0.93",
+            "status": "reviewed",
+            "time": "2024-04-02T23:58:12.173Z",
+            "type": "earthquake",
+            "updated": "2026-09-27T23:41:04.477Z"
+          },
+          "state": "TW",
+          "status": "reviewed",
+          "time": "2024-04-02T23:58:12.173Z",
+          "updated": "2026-09-27T23:41:04.477Z",
+          "x": 4505.3,
+          "y": 3500.5,
+          "year": 2024
+        }
+      }
+    },
+    {
+      "name": "earthquake record has real magnitude/depth and physical caveat",
+      "pass": true,
+      "evidence": "✕\n真实来源记录\nUSGS 地震 us7000m9g4\n时间\t2024-04-02T23:58:12.173Z\n地点\t15 km S of Hualien City, Taiwan\n震级\t7.4 (mww)\n深度\t40 km\n坐标\t121.5976, 23.8356\n省份\tTW\n目录状态\treviewed\n\nM≥4.5、2020–2024 的记录物理事件；不是灾害声明、损失或死亡。\n\n来源与方法 ›"
     },
     {
       "name": "advisor energy renders without fabricated data",
@@ -602,6 +914,66 @@
     },
     {
       "name": "economy advisor has exact Guangdong GDP",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Energy advisor uses real WRI/MRDS source text",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Energy minimum-MW filter updates actual map filter",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Energy site table and capacity chart remain populated",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Commerce CAAC metric/search shows exact PVG cargo tonnes",
+      "pass": true,
+      "evidence": "商贸顾问\n商贸\n\n贸易流、港口与机场数据待接入。\n\n机场与概化交通\n\nOurAirports 585 个点位；CAAC 审核连接 65/263。港口、货运 OD 保持不可用，不生成示意记录。\n\n旅客吞吐量\n货邮吞吐量\n起降量\n搜索机场/IATA/ICAO\n仅显示已连接 CAAC 的机场\n切换道路\n切换铁路\n切换机场\n\n道路 6,657 条相邻网格连接 · 铁路 1,642 条；Natural Earth v5.1.2 概化线，不是导航或交通量。\n\n上海/浦东\n3,778,331.004 吨\n机场\tIATA/ICAO\t货邮吞吐量\n上海/浦东\tPVG/ZSPD\t3,778,331.004 吨\n\nCAAC 2024：旅客为人次，货邮为吨，起降为架次；不使用 enplanements、cargo_lbs 或 FAA 等级。"
+    },
+    {
+      "name": "Commerce retains honest port/freight gaps",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Culture filters real 2024 M≥6 physical events",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Culture opens real earthquake-count lens",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "earthquake lens paints actual offshore event cells",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Explorer power level has real capacity table/chart",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Explorer filters physical events without zero coercion",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Explorer preserves exact province data",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Land advisor links to actual relief lens",
       "pass": true,
       "evidence": null
     },
@@ -661,7 +1033,7 @@
         "lufs": -16.02,
         "truePeakDb": -1.44,
         "samplePeakDb": -1.45,
-        "renderMs": 11210,
+        "renderMs": 12292,
         "nodes": 1164,
         "chords": [
           0,

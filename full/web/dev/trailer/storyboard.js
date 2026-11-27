@@ -4,7 +4,7 @@
 // To re-render with the site's name, edit CONFIG and press Render again.
 export const CONFIG = {
   title: "ChinaCiv · 中华方略图",
-  subtitle: "Phase 2 — real ETOPO1 terrain and Natural Earth hydrography",
+  subtitle: "Phase 3 — real resources, transport and recorded events",
   url: "",
   cta: "Local technical demonstration · MIT architecture",  // shown on the end card instead while url is empty ("" hides the line)
 };
@@ -115,7 +115,7 @@ function buildChinaStoryboard(stage, cfg) {
   add("rockies", 3.1, 5.8, wide, { kicker: "Geography", title: "34 provincial features + 100000_JD", sub: "China Albers · nominal 25 km hexes · South China Sea inset", source: "DataV geometry · ETOPO1 metres · Natural Earth v5.1.2 hydrography" }, "dip");
   add("cities", 5.8, 9.8, { x: city.x, y: city.y, rpx: 48, resources: false }, { kicker: "Major populated places", title: city.name, sub: `${int(city.population)} Natural Earth estimated residents`, source: "Natural Earth pop_max · varying definitions and vintages" }, "punch");
   add("lenses", 9.8, 15.3, (t) => ({ ...wide, lens: lenses[Math.min(lenses.length - 1, Math.floor(t / 1.8))].id }), { kicker: "Three honest core lenses", title: "GDP 2024(r) · population 2020 · city estimates", sub: "Missing Hong Kong, Macau and Taiwan economic values stay null", source: "Cached historical tables and Natural Earth" }, "cut");
-  add("improvements", 15.3, 19.9, wide, { kicker: "Advanced map layers", title: "Architecture retained · China data pending", sub: "Roads, rail, hubs and resources are empty, not fabricated", source: "Phase 2 explicit empty contracts" }, "cut");
+  add("improvements", 15.3, 19.9, wide, { kicker: "Real resources and transport", title: `${stage.data.infrastructure.roads.length.toLocaleString()} road links · ${stage.data.resources.items.length.toLocaleString()} resource records`, sub: "Natural Earth transport · WRI power · USGS MRDS deposits · OurAirports/CAAC", source: "Selected real records; no shale, ports, freight OD or military fabrication" }, "cut");
   add("city", 19.9, 24.6, { x: city.x, y: city.y, rpx: 58, city: city.id, resources: false }, { kicker: "City View", title: city.name, sub: "Real location and Natural Earth population; citizens and districts pending", source: "Original City View extension API preserved" }, "cut");
   add("trade", 24.6, 27.4, wide, { kicker: "Advisors and trade", title: "Nine Advisors + Explorer remain available", sub: "Trade, military and wonders show honest work-in-progress states", source: "No US production data ships as China data" }, "cut");
   add("end", 27.4, 30, wide, null, "cut");

@@ -190,7 +190,7 @@ export function applyLens(w, lens, band = null) {
     const { owner } = w.raw;
     for (let i = 0; i < n; i++) {
       const base = w.terrainColors[i];
-      if (owner[i] < 0 && lens.scope !== "water") {
+      if (owner[i] < 0 && lens.scope !== "water" && lens.scope !== "coverage") {
         rgb[i] = w.water[i] ? base : shade(desaturate(base, 0.7), -0.2);
         continue;
       }

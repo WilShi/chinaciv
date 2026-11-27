@@ -119,7 +119,7 @@ export function composeImage(info, { height = IMG_H } = {}) {
   spaced(ctx, 0);
   ctx.fillStyle = "#b9ab88";
   ctx.font = `italic 17px ${SERIF}`;
-  ctx.fillText("Phase 2 · real China terrain and hydrography", 114, cy + 28);
+  ctx.fillText("Phase 3 · resources, transport and recorded events", 114, cy + 28);
 
   // Lens + legend ramp
   const mx = 640;

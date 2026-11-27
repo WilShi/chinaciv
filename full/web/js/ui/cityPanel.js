@@ -16,7 +16,7 @@ export function openCityPanel(city, ctx) {
     sub: `${esc(city.full || city.name_en || "")}<div class="chips">${states}</div>`,
     sections: [
       { title: "Natural Earth 估计人口", html: `<div class="cp-pop"><b data-city-population="${city.population}">${int(city.population)} 人</b></div><p class="muted">pop_max；都市定义与年份不一，不是当前官方城市人口。坐标：${city.coordinates.map((v) => v.toFixed(4)).join(", ")}</p>` },
-      { title: "Phase 2 数据边界", html: `<p class="muted">该缓存没有城市 GDP、就业、行业、公民或县级成员数据，均保持 null。这里是一座 Natural Earth 人口聚居地，不是美国 CBSA 都市区。</p>` },
+      { title: "Phase 3 数据边界", html: `<p class="muted">该缓存没有城市 GDP、就业、行业、公民或县级成员数据，均保持 null。这里是一座 Natural Earth 人口聚居地，不是美国 CBSA 都市区。</p>` },
     ],
     foot: "来源：Natural Earth 1:10m populated places。中文名仅使用显式映射，未映射时保留英文源名。",
     onClose: ctx.onClose, onPedia: () => ctx.onPedia?.("Sources"),

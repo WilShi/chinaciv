@@ -27,7 +27,7 @@ class IntegrationTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
             first = self.build(Path(a))
             second = self.build(Path(b))
-        self.assertEqual(len(first), 22)
+        self.assertEqual(len(first), 28)
         self.assertEqual(first, second)
         raw_after = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in RAW.iterdir() if p.is_file()}
         self.assertEqual(raw_before, raw_after)

@@ -12,6 +12,7 @@ import { emblem } from "./core/emblems.js";
 import { frameNation } from "./core/frame.js";
 import { esc, el } from "./core/util.js";
 import { icon } from "../../ui/icon.js";
+import { mountChinaAdvisor } from "./china.js";
 
 export const ADVISORS = [
   { id: "energy", name: "能源与资源", role: "能源顾问", color: "#d98a2b", dark: "#3a1f08", blurb: "中国能源与资源数据待接入。", load: () => import("./views/energy.js") },
@@ -215,7 +216,7 @@ export function install(app) {
       cleanup: (fn) => a.cleanup.push(fn),
     };
     try {
-      a.api = app.data.nation.country === "CN" ? mountChinaAdvisor(ctx, adv) : (await mod.mount(ctx)) || {};
+      a.api = app.data.nation.country === "CN" ? await mountChinaAdvisor(ctx, adv, mod) : (await mod.mount(ctx)) || {};
     } catch (err) {
       console.error(`advisor "${adv.id}" failed`, err);
       body.insertAdjacentHTML("beforeend", `<p class="adv-empty pad">Something went wrong drawing this advisor.</p>`);
@@ -229,7 +230,7 @@ export function install(app) {
       return;
     }
     // Map hover → dashboard, only while a view that wants it is open (the app skips hover work without listeners).
-    if (a.api.onMapHover && active === a) {
+    if (a.api?.onMapHover && active === a) {
       a.cleanup.push(app.on("hover", (h) => {
         try { a.api.onMapHover(h); } catch (err) { console.error(err); }
       }));
@@ -245,25 +246,10 @@ export function install(app) {
 
   function councilHtml() {
     return `<div class="adv-title council"><div class="adv-titles"><div class="adv-kind">ChinaCiv</div><h2>顾问团</h2>
-      <p>九位顾问与 Explorer 全部保留。Phase 2 显示真实核心数据或明确的待接入状态。</p></div></div>
+      <p>九位顾问与 Explorer 全部保留。Phase 3 显示真实核心、资源、交通与物理事件数据或明确的待接入状态。</p></div></div>
       ${COUNCIL.map((g) => `<h4 class="adv-council-h">${esc(g.label)}</h4><div class="adv-council">${g.ids.map((id) => byId.get(id)).filter(Boolean).map((a) => `<button type="button" class="adv-card" data-adv="${a.id}" style="--adv:${a.color}">
         ${emblem(a, 48)}<span class="t"><span class="r">${esc(a.role)}</span><b>${esc(a.name)}</b><span class="d">${esc(a.blurb)}</span></span></button>`).join("")}</div>`).join("")}
-      <p class="adv-note pad">当前来源仅为 DataV、Natural Earth 与两个指定中国历史二手表。各顾问保留原界面入口；尚未接入的数据明确显示待接入，不沿用美国指标。</p>`;
-  }
-
-  function mountChinaAdvisor(ctx, adv) {
-    const { app, data, el } = ctx;
-    const states = data.levels.states.rows;
-    const cities = data.levels.metros.rows;
-    const money = (v) => v == null ? "null / 未覆盖" : `${v.toLocaleString("zh-CN")} 百万 CNY`;
-    const number = (v) => v == null ? "null / 未覆盖" : `${Math.round(v).toLocaleString("zh-CN")} 人`;
-    const table = (rows, key, fmt) => `<table><thead><tr><th>名称</th><th>${key === "gdp" ? "GDP · 2024(r)" : "人口"}</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${esc(r.name)}</td><td>${fmt(r.v[key])}</td></tr>`).join("")}</tbody></table>`;
-    let content = `<p class="adv-empty pad" data-wip="${adv.id}">${esc(adv.name)}模块已保留；除下方核心数据外，其余指标待接入。空值不表示 0。</p>`;
-    if (adv.id === "economy") content += `<h3>省级 GDP</h3>${table(states, "gdp", money)}<p class="adv-note pad">香港、澳门、台湾为 null；不计算跨年份人均 GDP。</p>`;
-    else if (adv.id === "people") content += `<h3>省级人口 · 2020 普查</h3>${table(states, "population", number)}<h3>主要城市 · Natural Earth 估计</h3>${table(cities, "population", number)}`;
-    else if (adv.id === "explorer") content += `<h3>省级核心表</h3>${table(states, "population", number)}<h3>80 个入选主要城市</h3>${table(cities, "population", number)}<p class="adv-note pad">原始 Explorer 图表代码保留；本阶段仅列出有真实来源的核心字段。</p>`;
-    el.innerHTML = content;
-    return {};
+      <p class="adv-note pad">当前来源包括 DataV、Natural Earth、NOAA、WRI、USGS、OurAirports、CAAC 与指定历史二手表。端口、货运、军事等未接入维度明确留空，不沿用美国指标。</p>`;
   }
 
   // --- map → dashboard --------------------------------------------------------------------------------------------

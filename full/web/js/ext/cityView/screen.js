@@ -367,7 +367,7 @@ export function goToSection(el, id) {
 function renderChina(el, m, h) {
   const c = m.city;
   const tabs = [["citizens", "居民"], ["districts", "城区"], ["economy", "经济"], ["workforce", "就业"], ["resources", "资源"], ["compare", "比较"]];
-  const missing = "Phase 2 尚无经过审核的中国数据；保持 null，不生成演示值。";
+  const missing = "Phase 3 尚无经过审核的中国数据；保持 null，不生成演示值。";
   const sections = tabs.map(([id, label]) => {
     if (id === "citizens") return `<section class="cv-sec" data-sec="${id}"><h3>居民与位置</h3><div class="cv-big"><span class="lbl">Natural Earth 估计人口</span><b>${int(c.population)}</b></div><p class="cv-note">pop_max；年份与都市定义不一，不是当前官方人口。真实坐标：${c.coordinates.map((v) => v.toFixed(4)).join(", ")}。</p><p class="cv-note">人口序列、年龄、通勤、教育与来源结构待接入。</p></section>`;
     if (id === "compare") return `<section class="cv-sec" data-sec="${id}"><h3>相近人口城市</h3><div class="city-list">${m.peers.map((p) => `<button class="city-row" data-peer="${esc(p.id)}"><span>${esc(p.name)}</span><b>${int(p.population)}</b></button>`).join("")}</div></section>`;

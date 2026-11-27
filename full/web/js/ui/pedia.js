@@ -30,9 +30,17 @@ export function initPedia(data) {
     "数据透镜": () => `${h2("数据透镜")}
       <p>GDP 与人口透镜按省份扩展到其六边形。主要城市透镜是每省入选 80 城的 Natural Earth pop_max 合计，只是筛选子集；没有入选城市时为 null，不写 0。</p>
       ${data.lenses.lenses.map((l) => `<h4>${esc(l.name)}</h4><p>${esc(l.description)}<br><span class="muted">${esc(l.note || "")}</span></p>`).join("")}`,
+    "资源与设施": () => `${h2("资源与交通设施")}
+      <p>WRI v1.3.0 只展示容量 ≥500 MW 的中国电厂；容量 MW 与历史报告/估计 GWh 分开。MRDS 是矿床/地点记录，value=null，绝不作为运营矿山或产量。</p>
+      <p>Natural Earth v5.1.2 道路/铁路为概化线，不是导航网络。OurAirports 提供机场点和英尺海拔；CAAC 2024 经审核 IATA 或唯一源中文名连接，旅客为人次、货邮为吨、起降为架次。</p>
+      <p>港口、货运 OD、页岩与军事点位保持不可用，不生成演示记录。</p>
+      <table>${(data.resources?.types || []).map((t) => `<tr><td>${glyph(t, 20)}</td><td><b>${esc(t.name)}</b><br>${esc(t.description)}</td></tr>`).join("")}</table>`,
+    "物理事件": () => `${h2("USGS 记录地震事件")}
+      <p>固定查询为 M≥4.5、2020-01-01 至 2025-01-01（排他结束边界），17–55°N、72–136°E。只保留落入现有中国省级几何的事件点。</p>
+      <p>震级使用事件发布的 scale，深度单位为 km。事件不是灾害声明、损失、死亡或风险等级；0 只表示没有符合筛选条件的目录记录。缺失深度为 null。</p>`,
     "高级模块": () => `${h2("高级模块状态")}
-      <p>City View、九位 Advisors 与 Explorer、资源、道路铁路、军事、奇观、贸易、公民与城区模块仍保留并通过扩展 API 加载。</p>
-      <p>当前没有经审核的中国县级、资源、贸易、军事、奇观、公民或城区数据；相关界面显示“待接入”而不是生成演示值。开发艺术画廊与 trailer maker（含原合成音轨）位于 <code>dev/art.html</code> 和 <code>dev/trailer.html</code>。</p>`,
+      <p>City View、九位 Advisors 与 Explorer、资源、道路铁路、军事、奇观、贸易、公民与城区模块仍保留并通过扩展 API 加载。Phase 3 已填充真实资源、交通、机场与物理事件。</p>
+      <p>县级、港口、货运、页岩、军事、奇观、公民或城区完整数据仍未接入；相关界面显示“待接入”而不是生成演示值。开发艺术画廊与 trailer maker（含原合成音轨）位于 <code>dev/art.html</code> 和 <code>dev/trailer.html</code>。</p>`,
     "来源": () => `${h2("数据来源与缓存校验")}
       <p>四个初始输入来自任务提供的只读缓存，原始取得时间为 null；Phase 2 新下载保存在独立缓存并记录真实取得时间。以下 SHA-256 均在构建与检查中重新计算。</p>
       ${data.sources.map((s) => `<h4>${esc(s.title)}</h4><p>${esc(s.description)}<br><span class="muted">${esc(s.publisher)} · ${esc(s.license)}${s.vintage ? " · " + esc(s.vintage) : ""} · <a href="${esc(s.homepage)}" target="_blank" rel="noopener">产品/发布页</a></span></p>

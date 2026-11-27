@@ -34,6 +34,17 @@ export const tips = {
     return lines.join("<br>");
   },
   airport(a) {
+    if (a.source === "ourairports") {
+      const lines = [`<b>${esc(a.name)}</b> ${muted(esc([a.city, a.state].filter(Boolean).join(", ")))}`];
+      lines.push(`OurAirports ${esc(a.ident)} · IATA ${esc(a.iata || "null")} · ICAO ${esc(a.icao || "null")}`);
+      lines.push(`海拔 ${a.elevation_ft == null ? "null" : int(a.elevation_ft) + " ft"} · 类型 ${esc(a.type)}`);
+      if (a.caac_name) {
+        lines.push(`CAAC ${esc(a.caac_name)} · 2024 官方旅客吞吐量 <b>${a.passengers == null ? "null" : int(a.passengers) + " 人次"}</b>`);
+        lines.push(`货邮 ${a.cargo_tonnes == null ? "null" : a.cargo_tonnes.toLocaleString("zh-CN") + " 吨"} · 起降 ${a.movements == null ? "null" : int(a.movements) + " 架次"}`);
+        lines.push(muted(`连接方式：${a.join_method}；旅客不是登机人数，货邮不是货物重量估值。`));
+      } else lines.push(muted("未连接 CAAC 2024 数据；不推定吞吐量或 FAA 等级。"));
+      return lines.join("<br>");
+    }
     const lines = [`<b>${esc(a.id)} · ${esc(a.name)}</b> ${muted(esc([a.city, a.state].filter(Boolean).join(", ")))}`];
     lines.push(a.hub ? esc(HUB_NAME[a.hub] || a.hub) : "All-cargo airport (not a primary passenger airport)");
     if (a.enplanements != null) {
@@ -89,6 +100,13 @@ export const tips = {
     }
     if (rule?.text) lines.push(muted(esc(rule.text)));
     return lines.join("<br>");
+  },
+  earthquake(e) {
+    return [
+      `<b>USGS ${esc(e.id)}</b>`, `记录地震 · ${esc(e.time)} · ${esc(e.place || "null")}`,
+      `震级 <b>${esc(e.magnitude)} ${esc(e.magnitude_type || "")}</b> · 深度 ${e.depth_km == null ? "null" : esc(e.depth_km) + " km"}`,
+      muted("M≥4.5，2020–2024；物理事件，不是灾害声明、损失或死亡。"),
+    ].join("<br>");
   },
   route(rt, m) {
     const r = rt.route;

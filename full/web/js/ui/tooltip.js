@@ -57,6 +57,8 @@ export function showCellTooltip(mx, my, w, i, lens, showResources = true) {
       const val = num ? ` · ${num}${t.unit ? " " + esc(t.unit) : ""}` : "";
       const kind = it.name && it.name !== t.name ? ` <span class="muted">· ${esc(t.name)}${val}</span>` : `<span class="muted">${val}</span>`;
       lines.push(`<span style="color:${esc(t.color || "#efe4c6")}">${glyph(t, 13)}</span> ${esc(it.name || t.name)}${kind}`);
+      if (it.detail) lines.push(`<span class="muted">${esc(it.detail)}</span>`);
+      if (it.source) lines.push(`<span class="muted">来源：${esc(it.source)} · 仅为映射记录</span>`);
     }
     if (res.length > 4) lines.push(`<span class="muted">+${res.length - 4} more</span>`);
   }
@@ -73,6 +75,14 @@ export function showHtmlTooltip(mx, my, content) {
   if (content == null || content === "") return hideTooltip();
   const html = typeof content === "string" ? content : esc(content.text ?? "");
   show(mx, my, html);
+}
+
+export function showResourceTooltip(mx, my, item, type) {
+  const unit = type?.unit || "";
+  const lines = [`<b>${esc(item.name)}</b>`, `${esc(type?.name || item.type)} · <b>${item.value == null ? "null / 未覆盖" : `${int(item.value)} ${esc(unit)}`}</b>`];
+  if (item.detail) lines.push(`<span class="muted">${esc(item.detail)}</span>`);
+  lines.push(`<span class="muted">来源：${esc(item.source || "unknown")} · 仅为映射记录</span>`);
+  show(mx, my, lines.join("<br>"));
 }
 
 export function showCityTooltip(mx, my, city) {

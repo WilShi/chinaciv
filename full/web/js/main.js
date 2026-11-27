@@ -3,7 +3,7 @@ import { prepareWorld, applyLens, stateIndex } from "./world.js";
 import * as mapRender from "./render/map.js";
 import { drawBanners } from "./render/banners.js";
 import { renderTopbar } from "./ui/topbar.js";
-import { showCellTooltip, showCityTooltip, showHtmlTooltip, hideTooltip } from "./ui/tooltip.js";
+import { showCellTooltip, showCityTooltip, showHtmlTooltip, showResourceTooltip, hideTooltip } from "./ui/tooltip.js";
 import { initLensDock, formatLensValue, lensValueAt } from "./ui/lenses.js";
 import { openCityPanel, closeCityPanel } from "./ui/cityPanel.js";
 import { openStatePanel } from "./ui/statePanel.js";
@@ -19,7 +19,7 @@ import { resourceFilterSig, layerActive, layerError, Z as LAYER_Z } from "./rend
 import { installExtensions } from "./ext/index.js";
 import { initShare } from "./app/share.js";
 import { initHelp } from "./app/help.js";
-import { installChina } from "./app/china.js";
+import { installChina, showChinaRecord } from "./app/china.js";
 
 const { drawStatic, drawOverlay, OCEAN_BG } = mapRender;
 
@@ -820,8 +820,9 @@ async function main() {
   const resBtn = document.getElementById("btn-res");
   if (resBtn) {
     resBtn.hidden = !w.resources;
-    resBtn.innerHTML = `${icon("resources", "⛏️", { size: 15 })}<span>资源（待接入）</span>`;
+    resBtn.innerHTML = `${icon("resources", "⛏️", { size: 15 })}<span>${w.resources.count ? "资源" : "资源（待接入）"}</span>`;
     resBtn.disabled = !w.resources.count;
+    resBtn.title = w.resources.count ? `${w.resources.count} 条真实 WRI/MRDS 记录` : "资源数据待接入";
     const sync = () => {
       resBtn.classList.toggle("active", state.showResources);
       resBtn.setAttribute("aria-pressed", String(state.showResources));
@@ -937,8 +938,10 @@ async function main() {
         layerError(lh.layer, "tooltip", err);
       }
     }
+    const resource = hitResource(mx, my);
     if (city) showCityTooltip(mx, my, city);
     else if (tip != null && tip !== "") showHtmlTooltip(mx, my, tip);
+    else if (resource) showResourceTooltip(mx, my, resource, w.resources?.typeById.get(resource.type));
     else if (cell >= 0) showCellTooltip(mx, my, w, cell, state.lens, state.showResources);
     else hideTooltip();
     if (events.has("hover")) emitHover(cell, city || w.cityByCell.get(cell) || null, hitResource(mx, my), mx, my, lh);
@@ -1036,6 +1039,10 @@ async function main() {
       if (!modes.mode && layerClick()) return;
       if (events.emit("mapclick", ev)) return;
       if (modes.mode && layerClick()) return;
+      if (resource) {
+        showChinaRecord(app, resource.name, [["类型", resource.type], ["数值", resource.value == null ? "null" : `${resource.value} ${w.resources?.typeById.get(resource.type)?.unit || ""}`], ["来源", resource.source], ["省份", resource.state], ["详情", resource.detail]], "映射记录不是省级/全国总量；未知值保持 null。");
+        return;
+      }
       if (city) selectCity(city);
       else if (owner >= 0) {
         // On phones the bottom sheet would hide the state, so bring it into the visible part of the map.

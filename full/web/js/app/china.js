@@ -1,5 +1,18 @@
 // China-specific exact source outlines and a screen-space South China Sea inset.
 // This supplements, rather than replaces, USACIV's extension and painted-hex renderer.
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+export function showChinaRecord(app, title, fields, note = "") {
+  const panel = app.panels.element;
+  panel.dataset.kind = "record";
+  panel.hidden = false;
+  document.body.classList.add("panel-open");
+  panel.innerHTML = `<div class="cp-head"><button class="icon-btn cp-close" aria-label="关闭记录">✕</button><div class="cp-kind">真实来源记录</div><h2>${escapeHtml(title)}</h2></div>
+    <div class="cp-section"><table>${fields.map(([label, value]) => `<tr><th>${escapeHtml(label)}</th><td>${escapeHtml(value ?? "null / 未覆盖")}</td></tr>`).join("")}</table>${note ? `<p class="muted">${escapeHtml(note)}</p>` : ""}<button type="button" data-sources>来源与方法 ›</button></div>`;
+  panel.querySelector(".cp-close").onclick = () => app.clearSelection();
+  panel.querySelector("[data-sources]").onclick = () => app.pedia.open("Sources");
+}
+
 export function installChina(app) {
   const paths = new Map();
   for (const feature of app.data.world.geography || []) {

@@ -1,0 +1,10 @@
+{
+  "airports.csv": {
+    "bytes": 12764821,
+    "content_type": "text/csv; charset=utf-8",
+    "final_url": "https://davidmegginson.github.io/ourairports-data/airports.csv",
+    "retrieved": "2026-11-27T01:05:51+00:00",
+    "sha256": "87a8ff07a823702153d4e5d4caa72148633812fb8c9a9cd81fca610ff3c112bf",
+    "url": "https://davidmegginson.github.io/ourairports-data/airports.csv"
+  }
+}

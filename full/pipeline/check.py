@@ -1,4 +1,4 @@
-"""Validate every Phase 2 China contract and its provenance.
+"""Validate every implemented China contract and its provenance.
 
 Every diagnostic is PASS, NOTE, WARN or FAIL; any FAIL exits 1.
 """
@@ -135,7 +135,7 @@ def check_world(r, world):
     if not world["inset"].get("title") or "官方" not in world["inset"].get("note", ""):
         r.fail("world.json: inset needs title and map-compliance caveat")
     r.ok(f"world.json: {grid['cols']}×{grid['rows']} 25 km grid, {len(states)} provinces, 34+1 preserved features")
-    return {"n": n, "grid": grid, "owner": world["owner"], "states": states, "width": world["width"], "height": world["height"]}
+    return {"n": n, "grid": grid, "owner": world["owner"], "china_mask": world["china_mask"], "states": states, "width": world["width"], "height": world["height"]}
 
 
 def check_econ(r, what, row, city=False):
@@ -230,7 +230,7 @@ def check_lenses(r, doc, ctx, source_ids):
     if not need_keys(r, "lenses.json", doc, ["vintage", "groups", "lenses"]):
         return
     ids = Counter(l.get("id") for l in doc["lenses"])
-    expected = {"gdp", "population", "city_population", "elevation", "water_depth", "relief"}
+    expected = {"gdp", "population", "city_population", "elevation", "water_depth", "relief", "earthquakes"}
     if set(ids) != expected or any(n != 1 for n in ids.values()):
         r.fail(f"lenses.json: expected {sorted(expected)}")
     for lens in doc["lenses"]:
@@ -245,6 +245,8 @@ def check_lenses(r, doc, ctx, source_ids):
         if lens["id"] == "water_depth":
             if any(v is not None and o >= 0 for v, o in zip(vals, ctx["owner"])) or any(v is not None and v > 0 for v in vals):
                 r.fail("lenses.json water_depth: values must be nonpositive and restricted to water")
+        if lens["id"] == "earthquakes" and any(v is not None and (not isinstance(v, int) or isinstance(v, bool) or v < 0) for v in vals):
+            r.fail("lenses.json earthquakes: expected nonnegative integer catalogue counts or null")
         if lens["id"] == "relief":
             if lens.get("format") != "category" or len(lens.get("categories", [])) != 4 or any(v is not None and (not isinstance(v, int) or not 0 <= v <= 3) for v in vals):
                 r.fail("lenses.json relief: expected four categorical classes and nullable integer indices")
@@ -259,9 +261,23 @@ def check_lenses(r, doc, ctx, source_ids):
         r.ok(f"lenses.json: {len(doc['lenses'])} sourced, full-grid, null-safe lenses pass")
 
 
+def check_earthquake_lens(r, lenses, disasters, ctx):
+    if not isinstance(disasters, dict) or disasters.get("status") != "partial_phase_3":
+        return
+    lens = next((item for item in lenses.get("lenses", []) if item.get("id") == "earthquakes"), None)
+    if lens is None:
+        return
+    counts = {int(cell): count for cell, count in disasters["summary"]["cell_counts"].items()}
+    expected = [counts.get(i, 0) if covered or i in counts else None for i, covered in enumerate(ctx["china_mask"])]
+    if lens.get("values") != expected:
+        r.fail("lenses.json earthquakes: values must equal catalogue counts on land/event water cells and null elsewhere")
+    else:
+        r.ok("lenses.json earthquakes: land zeros, offshore event cells and null water reconcile exactly")
+
+
 def check_sources(r, sources):
-    if not isinstance(sources, list) or len(sources) != 6:
-        r.fail("sources.json: expected four baseline plus two physical-data sources")
+    if not isinstance(sources, list) or len(sources) != 12:
+        r.fail("sources.json: expected four baseline plus eight physical/Phase 3 sources")
         return set()
     ids = set()
     for source in sources:
@@ -273,7 +289,7 @@ def check_sources(r, sources):
             continue
         manifest = read_manifest(source["id"])
         for file in source["files"]:
-            is_new = source["id"] in {"etopo_china", "natural_earth_hydro"}
+            is_new = source["id"] not in {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population"}
             path = CACHE / source["id"] / file["file"] if is_new else RAW / file["file"]
             if not path.is_file():
                 r.fail(f"sources.json {source['id']}: cached file missing")
@@ -289,11 +305,118 @@ def check_sources(r, sources):
                 r.fail(f"sources.json {source['id']}: unknown retrieval time must be null")
         if source["id"] == "etopo_china" and source.get("metadata", {}).get("units", {}).get("alt") != "metres":
             r.fail("sources.json etopo_china: altitude unit must be metres")
-    r.ok("sources.json: six sources, final URLs, cache sizes and SHA-256 hashes verified")
+    r.ok("sources.json: twelve sources, final URLs, cache sizes and SHA-256 hashes verified")
     return ids
 
 
+def check_resources(r, doc, ctx):
+    if not need_keys(r, "resources.json", doc, ["types", "items", "summary", "selection", "sources"]):
+        return
+    types = {t.get("id"): t for t in doc["types"]}
+    items = doc["items"]
+    if len(types) != len(doc["types"]) or len({i.get("id") for i in items}) != len(items):
+        r.fail("resources.json: duplicate type or item IDs")
+    state_abbrs = {s["abbr"] for s in ctx["states"]}
+    for item in items:
+        if item.get("type") not in types or item.get("source") not in {"wri_power", "usgs_mrds"}:
+            r.fail(f"resources.json {item.get('id')}: unknown type/source")
+        if item.get("state") is not None and item["state"] not in state_abbrs:
+            r.fail(f"resources.json {item.get('id')}: invalid province")
+        if item.get("cell") is not None and not 0 <= item["cell"] < ctx["n"]:
+            r.fail(f"resources.json {item.get('id')}: invalid cell")
+        if item.get("source") == "wri_power":
+            value = item.get("value")
+            if not is_num(value) or value < doc["selection"]["wri_min_capacity_mw"] or item.get("capacity_mw") != value:
+                r.fail(f"resources.json {item.get('id')}: invalid WRI capacity/threshold")
+        elif item.get("value") is not None:
+            r.fail(f"resources.json {item.get('id')}: MRDS value must be null")
+    for key, type_def in types.items():
+        selected = [i for i in items if i["type"] == key]
+        values = [i["value"] for i in selected if i["value"] is not None]
+        summary = doc["summary"]["national"].get(key)
+        if not summary or summary["count"] != len(selected) or summary["value"] != (sum(values) if values else None) or summary["unit"] != type_def.get("unit"):
+            r.fail(f"resources.json summary {key}: count/value/unit mismatch")
+    for abbr, rows in doc["summary"]["states"].items():
+        for key, summary in rows.items():
+            selected = [i for i in items if i["state"] == abbr and i["type"] == key]
+            values = [i["value"] for i in selected if i["value"] is not None]
+            if summary["count"] != len(selected) or summary["value"] != (sum(values) if values else None):
+                r.fail(f"resources.json state summary {abbr}/{key}: mismatch")
+    r.ok(f"resources.json: {len(items)} real records, {len(types)} types, summary arithmetic passes")
+
+
+def check_infrastructure(r, doc, ctx):
+    if not need_keys(r, "infrastructure.json", doc, ["roads", "rail", "airports", "ports", "rules", "caac"]):
+        return
+    grid = HexGrid(**ctx["grid"])
+    for key, classes in (("roads", {0, 1}), ("rail", {0, 1})):
+        seen = set()
+        for link in doc[key]:
+            if len(link) < 3 or link[2] not in classes:
+                r.fail(f"infrastructure.json {key}: invalid class/tier")
+                continue
+            a, b = link[:2]
+            pair = tuple(sorted((a, b)))
+            if not (0 <= a < ctx["n"] and 0 <= b < ctx["n"]) or a == b or b not in grid.neighbours(a) or pair in seen:
+                r.fail(f"infrastructure.json {key}: nonadjacent/self/duplicate link {pair}")
+            seen.add(pair)
+    if doc["ports"] != [] or doc.get("ports_status") != "unavailable_not_zero":
+        r.fail("infrastructure.json: ports must remain explicitly unavailable without a sourced join")
+    airport_ids = set()
+    for airport in doc["airports"]:
+        if airport.get("id") in airport_ids:
+            r.fail(f"infrastructure.json airport duplicate {airport.get('id')}")
+        airport_ids.add(airport.get("id"))
+        if not is_num(airport.get("x")) or not is_num(airport.get("y")) or airport.get("cell") is not None and not 0 <= airport["cell"] < ctx["n"]:
+            r.fail(f"infrastructure.json airport {airport.get('id')}: invalid point/cell")
+        if airport.get("elevation_ft") is not None and not is_num(airport["elevation_ft"]):
+            r.fail(f"infrastructure.json airport {airport.get('id')}: elevation_ft invalid")
+        for forbidden in ("enplanements", "enplanements_prev", "cargo_lbs"):
+            if forbidden in airport:
+                r.fail(f"infrastructure.json airport {airport.get('id')}: forbidden FAA field {forbidden}")
+        for key in ("passengers", "cargo_tonnes", "movements"):
+            if airport.get(key) is not None and not is_num(airport[key]):
+                r.fail(f"infrastructure.json airport {airport.get('id')}: {key} invalid")
+        if airport.get("caac_name") and airport.get("join_method") not in {"reviewed_iata", "unique_source_chinese_name"}:
+            r.fail(f"infrastructure.json airport {airport.get('id')}: unreviewed CAAC join")
+    joined = sum(a.get("caac_name") is not None for a in doc["airports"])
+    if doc["caac"]["joined"] != joined or doc["caac"]["source_rows"] != joined + len(doc["caac"]["unmatched"]):
+        r.fail("infrastructure.json: CAAC join coverage does not reconcile")
+    r.ok(f"infrastructure.json: {len(doc['roads'])} roads, {len(doc['rail'])} rail links, {len(doc['airports'])} airports, {joined} CAAC joins")
+
+
+def check_disasters(r, doc, ctx):
+    if not need_keys(r, "disasters.json", doc, ["kind", "query", "units", "events", "summary", "unavailable"]):
+        return
+    if doc["kind"] != "recorded_physical_earthquakes" or any(v is not None for v in doc["unavailable"].values()):
+        r.fail("disasters.json: physical events must not acquire declaration/loss values")
+    ids = set()
+    by_year, cells = Counter(), Counter()
+    for event in doc["events"]:
+        if event["id"] in ids:
+            r.fail(f"disasters.json: duplicate event {event['id']}")
+        ids.add(event["id"])
+        if not is_num(event.get("magnitude")) or event["magnitude"] < doc["query"]["min_magnitude"]:
+            r.fail(f"disasters.json {event['id']}: magnitude below query")
+        if not 2020 <= event.get("year", 0) <= 2024 or not event.get("time", "").startswith(str(event.get("year"))):
+            r.fail(f"disasters.json {event['id']}: wrong year/time")
+        if event.get("depth_km") is not None and not is_num(event["depth_km"]):
+            r.fail(f"disasters.json {event['id']}: invalid depth")
+        if event.get("cell") is not None:
+            if not 0 <= event["cell"] < ctx["n"]:
+                r.fail(f"disasters.json {event['id']}: invalid cell")
+            cells[event["cell"]] += 1
+        by_year[event["year"]] += 1
+    if sum(by_year.values()) != len(doc["events"]) or doc["summary"]["count"] != len(doc["events"]) or doc["summary"]["by_year"] != {str(k): v for k, v in sorted(by_year.items())}:
+        r.fail("disasters.json: event/year summary mismatch")
+    if doc["summary"]["cell_counts"] != {str(k): cells[k] for k in sorted(cells)}:
+        r.fail("disasters.json: cell count summary mismatch")
+    r.ok(f"disasters.json: {len(doc['events'])} recorded physical events, no declaration/loss semantics")
+
+
 def check_empty(r, name, doc):
+    if name in {"resources.json", "infrastructure.json", "disasters.json"}:
+        r.fail(f"{name}: Phase 3 populated contract was replaced by an empty/legacy output")
     if not isinstance(doc, dict) or doc.get("status") != "empty_phase_1" or not doc.get("note"):
         r.fail(f"{name}: optional layer needs explicit empty_phase_1 status and explanation")
         return
@@ -367,8 +490,20 @@ def run(web_dir=WEB_DATA, interim_dir=INTERIM, quiet=False, builder_checks_=None
     check_empty(r, "counties.json", docs["counties.json"])
     r.section("optional layers")
     for name in OPTIONAL:
-        if docs[name] is not None:
-            check_empty(r, name, docs[name])
+        doc = docs[name]
+        if doc is None:
+            continue
+        if doc.get("status") == "partial_phase_3":
+            if name == "resources.json":
+                check_resources(r, doc, ctx)
+            elif name == "infrastructure.json":
+                check_infrastructure(r, doc, ctx)
+            elif name == "disasters.json":
+                check_disasters(r, doc, ctx)
+        else:
+            check_empty(r, name, doc)
+    if ctx:
+        check_earthquake_lens(r, docs["lenses.json"], docs["disasters.json"], ctx)
     r.section("builder checks")
     run_builder_checks(r, web_dir, builder_checks_)
     return r

@@ -173,10 +173,10 @@ class PhysicalProductionTest(unittest.TestCase):
 
     def test_physical_lenses_follow_full_grid_semantics(self):
         n = len(self.world["owner"])
-        self.assertEqual(set(self.lenses), {"gdp", "population", "city_population", "elevation", "water_depth", "relief"})
+        self.assertEqual(set(self.lenses), {"gdp", "population", "city_population", "elevation", "water_depth", "relief", "earthquakes"})
         for key, lens in self.lenses.items():
             self.assertEqual(len(lens["values"]), n)
-            self.assertIn(lens["source"], {"etopo_china", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population"})
+            self.assertIn(lens["source"], {"etopo_china", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population", "usgs_earthquakes"})
             for i, value in enumerate(lens["values"]):
                 if key == "elevation":
                     self.assertEqual(value, self.world["elev"][i] if self.world["owner"][i] >= 0 else None)
@@ -184,6 +184,8 @@ class PhysicalProductionTest(unittest.TestCase):
                     self.assertEqual(value, self.world["elev"][i] if self.world["owner"][i] < 0 else None)
                 elif key == "relief":
                     self.assertEqual(value, self.world["relief"][i] if self.world["owner"][i] >= 0 else None)
+                elif key == "earthquakes":
+                    self.assertTrue(value is None or isinstance(value, int) and value >= 0)
                 elif self.world["owner"][i] < 0:
                     self.assertIsNone(value)
         self.assertEqual(self.lenses["relief"]["domain"], [0, 3])

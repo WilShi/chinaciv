@@ -100,7 +100,7 @@ def build():
     nation["yields"]["gold"] = gdp_total
     nation["population_year"] = 2020
     write_web("nation.json", {
-        "country": "CN", "phase": "Phase 2 · 中国核心数据与自然地理", "vintage": "2020 年人口普查；Natural Earth 城市估计（年份不一）", "year": 2024,
+        "country": "CN", "phase": "Phase 3 · 资源、交通与物理事件", "vintage": "2020 年人口普查；Natural Earth 城市估计（年份不一）", "year": 2024,
         "gdp_vintage": "2024(r)，百万 CNY；Wikipedia 二手汇编，原始发布为国家统计局（NBS）",
         "nation": nation,
         "yields": [
@@ -113,6 +113,6 @@ def build():
         "industries": {}, "units": {"gdp": "million CNY", "population": "people"},
         "coverage": {"mainland_provinces": 31, "map_provinces": 34, "selected_cities": len(cities), "available_china_places": source["available_china_places"]},
         "map_notice": "技术演示；DataV 几何不是官方测绘边界。公开生产部署须使用经批准的标准地图并完成适用的中国地图审核/合规程序。",
-        "data_gaps": ["县级、资源、贸易、军事、奇观、公民与城区数据尚未接入", "不计算 2024 GDP / 2020 人口的跨年份人均指标"],
+        "data_gaps": ["县级、港口、货运 OD、页岩、军事、奇观、公民与城区完整数据尚未接入", "WRI/MRDS 仅为筛选记录；CAAC 只连接审核通过的机场", "不计算 2024 GDP / 2020 人口的跨年份人均指标"],
     })
     print(f"    {len(cities)} cities; nation totals explicitly cover 31 mainland provinces")

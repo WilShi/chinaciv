@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { makeGrid } from "../web/js/hex.js";
 import { millionCny, yieldValue } from "../web/js/format.js";
 import { prepareWorld, applyLens, stateIndex } from "../web/js/world.js";
+import { resourcePredicate, resourceFilterSig } from "../web/js/render/map.js";
 
 const fixture = JSON.parse(readFileSync(new URL("fixtures/hex_cases.json", import.meta.url), "utf8"));
 
@@ -22,6 +23,24 @@ test("million CNY formatting keeps units and missing values distinct", () => {
   assert.equal(yieldValue({ unit: "workers" }, null), "–");
 });
 
+test("resource filters exclude null MRDS values and have deterministic cache keys", () => {
+  const coal = { type: "coal_plant", value: 500 };
+  const small = { type: "coal_plant", value: 499 };
+  const deposit = { type: "mineral_deposit", value: null };
+  const minimum = resourcePredicate({ minValue: 500 });
+  assert.equal(minimum(coal), true);
+  assert.equal(minimum(small), false);
+  assert.equal(minimum(deposit), false);
+  const typed = resourcePredicate({ types: new Set(["mineral_deposit"]) });
+  assert.equal(typed(deposit), true);
+  assert.equal(typed(coal), false);
+  assert.equal(resourcePredicate(null), null);
+  assert.equal(resourcePredicate({}), null);
+  assert.equal(resourceFilterSig({ types: new Set(["wind", "coal_plant"]), minValue: 500 }), "coal_plant,wind|500");
+  assert.equal(resourceFilterSig({ types: new Set(["coal_plant", "wind"]), minValue: 500 }), "coal_plant,wind|500");
+  assert.equal(resourceFilterSig(null), "");
+});
+
 test("China null lens and adcode state resolution", () => {
   const world = {
     version: 2, grid: { radius: 25, cols: 2, rows: 1 }, width: 100, height: 50, margin: 0,
@@ -34,4 +53,6 @@ test("China null lens and adcode state resolution", () => {
   assert.equal(w.colors.length, 2);
   assert.equal(stateIndex(w, "440000"), 0);
   assert.equal(stateIndex(w, "GD"), 0);
+  applyLens(w, { domain: [0, 2], scale: "linear", ramp: ["#000000", "#ffffff"], scope: "coverage", values: [0, 2] });
+  assert.notDeepEqual(w.rgb[1], w.terrainColors[1]);
 });

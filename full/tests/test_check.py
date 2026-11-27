@@ -43,6 +43,43 @@ class CheckTest(unittest.TestCase):
             report = check.run(web, quiet=True, builder_checks_=[])
             self.assertTrue(report.failed)
 
+    def test_tampered_mrds_value_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            web = Path(tmp) / "web"
+            shutil.copytree(DATA, web)
+            resources = json.loads((web / "resources.json").read_text())
+            deposit = next(i for i in resources["items"] if i["source"] == "usgs_mrds")
+            deposit["value"] = 0
+            (web / "resources.json").write_text(json.dumps(resources))
+            report = check.run(web, quiet=True, builder_checks_=[])
+            self.assertTrue(report.failed)
+            self.assertTrue(any("MRDS value must be null" in message for _, message in report.lines))
+
+    def test_tampered_transport_link_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            web = Path(tmp) / "web"
+            shutil.copytree(DATA, web)
+            infrastructure = json.loads((web / "infrastructure.json").read_text())
+            infrastructure["roads"][0][1] = infrastructure["roads"][0][0]
+            infrastructure["rail"].append(list(infrastructure["rail"][0]))
+            (web / "infrastructure.json").write_text(json.dumps(infrastructure))
+            report = check.run(web, quiet=True, builder_checks_=[])
+            self.assertTrue(report.failed)
+            self.assertTrue(any("nonadjacent/self/duplicate link" in message for _, message in report.lines))
+
+    def test_tampered_earthquake_semantics_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            web = Path(tmp) / "web"
+            shutil.copytree(DATA, web)
+            disasters = json.loads((web / "disasters.json").read_text())
+            disasters["events"][0]["magnitude"] = 4.4
+            disasters["unavailable"]["declarations"] = 0
+            (web / "disasters.json").write_text(json.dumps(disasters))
+            report = check.run(web, quiet=True, builder_checks_=[])
+            self.assertTrue(report.failed)
+            self.assertTrue(any("magnitude below query" in message for _, message in report.lines))
+            self.assertTrue(any("declaration/loss" in message for _, message in report.lines))
+
     def test_builder_check_protocol(self):
         report = check.run(quiet=True, builder_checks_=[("demo", lambda wd: [("PASS", "ok"), ("note", "note")])])
         self.assertIn(("PASS", "demo: ok"), report.lines)

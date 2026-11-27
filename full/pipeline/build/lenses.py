@@ -2,7 +2,7 @@
 
 from ..core.store import load_interim, load_web, write_web
 
-REQUIRES = ["_world", "cities.json", "wikipedia_gdp", "wikipedia_population"]
+REQUIRES = ["_world", "cities.json", "wikipedia_gdp", "wikipedia_population", "disasters.json"]
 PRODUCES = ["lenses.json"]
 
 
@@ -26,6 +26,8 @@ def build():
     for city in cities:
         if city.get("province_id"):
             city_totals[city["province_id"]] = city_totals.get(city["province_id"], 0) + city["population"]
+    disasters = load_web("disasters.json")
+    event_cells = {int(cell) for cell in disasters["summary"]["cell_counts"]}
     series = {
         "gdp": [gdp.get(world["states"][o]) if o >= 0 else None for o in owner],
         "population": [pop.get(world["states"][o]) if o >= 0 else None for o in owner],
@@ -33,7 +35,10 @@ def build():
         "elevation": [world["elev"][i] if o >= 0 else None for i, o in enumerate(owner)],
         "water_depth": [world["elev"][i] if o < 0 else None for i, o in enumerate(owner)],
         "relief": [world["relief"][i] if o >= 0 else None for i, o in enumerate(owner)],
+        "earthquakes": [0 if covered or i in event_cells else None for i, covered in enumerate(world["china_mask"])],
     }
+    for cell, count in disasters["summary"]["cell_counts"].items():
+        series["earthquakes"][int(cell)] = count
     definitions = [
         ("gdp", "economy", "省级 GDP · 2024 修订", "y-gold", "💰", "百万 CNY", "wikipedia_gdp", "log", "int",
          ["#30210e", "#675019", "#a77b25", "#d7ae45", "#f3d77b"],
@@ -53,6 +58,9 @@ def build():
         ("relief", "physical", "地形起伏 · ETOPO1", "terrain", "⛰️", "地形类别", "etopo_china", "linear", "category",
          ["#77915b", "#a68c55", "#795f50", "#e1e6e8"],
          "由 ETOPO1 网格内平均高程和标准差分类：平缓 <85 m；丘陵 ≥85 m；山地标准差 ≥260 m 或均值 ≥2300 m；高山均值 ≥2700 m。水面为 null。"),
+        ("earthquakes", "events", "记录地震数 · USGS", "l-disasters", "⚠️", "次（M≥4.5，2020–2024）", "usgs_earthquakes", "linear", "int",
+         ["#efe3c0", "#e7ad62", "#d5734d", "#a84050", "#4c203a"],
+         "中国陆地网格及有目录事件的近海网格内 USGS 记录地震数，M≥4.5，2020–2024。陆地 0 表示无符合筛选条件的目录事件；无事件的水面为 null。不是灾害声明、损失、死亡或风险等级。"),
     ]
     lenses = []
     for key, group, name, icon, emoji, unit, source, scale, fmt, ramp, description in definitions:
@@ -61,8 +69,10 @@ def build():
             "id": key, "group": group, "name": name, "icon": icon, "emoji": emoji, "unit": unit, "format": fmt,
             "scale": scale, "domain": domain(vals, scale == "log"), "ramp": ramp, "higher_is": "neutral", "source": source,
             "description": description + (" 色域取非空六边形的第 2–98 百分位。" if fmt != "category" else ""),
-            "note": "灰色 = null / 无样本 / 不适用，绝不表示 0。", "scope": "water" if key == "water_depth" else "land", "values": vals,
+            "note": "灰色 = null / 无样本 / 不适用，绝不表示 0。", "scope": "water" if key == "water_depth" else "coverage" if key == "earthquakes" else "land", "values": vals,
         }
+        if key == "earthquakes":
+            lens["domain"] = [0, max(v for v in vals if v is not None)]
         if key == "relief":
             lens["domain"] = [0, 3]
             lens["categories"] = [
@@ -72,6 +82,6 @@ def build():
         lenses.append(lens)
     write_web("lenses.json", {
         "vintage": "GDP 2024(r)；人口 2020 普查；ETOPO1 缓存快照；Natural Earth 城市估计年份不一",
-        "groups": [{"id": "economy", "name": "经济"}, {"id": "people", "name": "人口"}, {"id": "cities", "name": "主要城市"}, {"id": "physical", "name": "自然地理"}],
+        "groups": [{"id": "economy", "name": "经济"}, {"id": "people", "name": "人口"}, {"id": "cities", "name": "主要城市"}, {"id": "physical", "name": "自然地理"}, {"id": "events", "name": "物理事件"}],
         "lenses": lenses,
     })

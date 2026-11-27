@@ -10,7 +10,8 @@
 import { drawRoads, drawRail, drawPort, drawAirport, drawTradeRoutes, hitRoute, ROAD_MIN_RPX } from "../../render/art/improvements.js";
 import { drawFort, drawRestricted, drawProtected, drawWonder, drawPlaque } from "../../render/art/sites.js";
 import { visibleSites, siteSize, hitSites } from "./model.js";
-import { esc } from "../../format.js";
+import { esc, int } from "../../format.js";
+import { showChinaRecord } from "../../app/china.js";
 
 const inVp = (it, vp, padKm) => it.x > vp.x0 - padKm && it.x < vp.x1 + padKm && it.y > vp.y0 - padKm && it.y < vp.y1 + padKm;
 
@@ -98,6 +99,12 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
     warm(ctx, vp, w, o) { hubs.draw(ctx, vp, w, o); },
     hit: (x, y, Rpx) => hitSites(hubs.list(Rpx), x, y, Rpx, grid()),
     tooltip: (it) => moved(it, (it.kind === "port" ? tips.port?.(it.data, m) : tips.airport?.(it.data, m)) ?? null),
+    click(it) {
+      if (it.kind !== "airport") return false;
+      const a = it.data;
+      showChinaRecord(app, a.name, [["OurAirports ID", a.id], ["IATA", a.iata], ["ICAO", a.icao], ["海拔", a.elevation_ft == null ? null : `${a.elevation_ft} ft`], ["CAAC 名称", a.caac_name], ["连接方式", a.join_method], ["2024 旅客吞吐量", a.passengers == null ? null : `${int(a.passengers)} 人次（非登机人数）`], ["2024 货邮吞吐量", a.cargo_tonnes == null ? null : `${a.cargo_tonnes.toLocaleString("zh-CN")} 吨`], ["2024 起降", a.movements == null ? null : `${int(a.movements)} 架次`]], a.tier_note || "OurAirports 点位；CAAC 仅在审核连接后显示。");
+      return true;
+    },
   };
   const forts = {
     id: "forts", z: 66, minRpx: 8,

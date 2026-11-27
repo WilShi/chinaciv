@@ -159,7 +159,7 @@ def build():
     water_cells = [i for i, o in enumerate(owner) if o < 0]
     write_web("world.json", {
         "version": 2, "country": "CN", "grid": grid.to_dict(), "width": round(width, 1), "height": round(height, 1), "margin": MARGIN_KM,
-        "projection": proj.to_dict(), "owner": owner, "county": [-1] * n, "elev": elev, "elev_max": elev_max, "water": water, "relief": relief,
+        "projection": proj.to_dict(), "owner": owner, "china_mask": [1 if o >= 0 else 0 for o in original_owner], "county": [-1] * n, "elev": elev, "elev_max": elev_max, "water": water, "relief": relief,
         "cover": unknown, "pct": {k: unknown.copy() for k in PCT_KEYS}, "tables": tables, "states": states, "counties": [], "rivers": rivers,
         "lake_names": lake_names, "geography": geography,
         "inset": {"title": "南海诸岛及边界几何", "note": "独立比例尺；100000_JD 不是省份。DataV 仅用于技术演示，不是官方测绘边界。插图不推断高程或水文数据。"},
@@ -173,7 +173,7 @@ def build():
         "methodology": {"projection": proj.to_dict(), "hex_assignment": "point-in-polygon at each centre; small unrepresented provinces get the nearest unowned non-lake anchor cell", "hex_nominal_area_km2": round(1.5 * 3 ** 0.5 * HEX_RADIUS_KM ** 2, 2)},
     })
     save_interim("_world", {
-        "grid": grid.to_dict(), "projection": proj.to_dict(), "owner": owner, "county": [-1] * n, "county_samples": [[] for _ in range(n)],
+        "grid": grid.to_dict(), "projection": proj.to_dict(), "width": round(width, 1), "height": round(height, 1), "owner": owner, "china_mask": [1 if o >= 0 else 0 for o in original_owner], "county": [-1] * n, "county_samples": [[] for _ in range(n)],
         "states": [s["fips"] for s in states], "counties": [], "water": water, "elev": elev, "elev_max": elev_max, "relief": relief,
         "cover": unknown, "pct": {k: unknown.copy() for k in PCT_KEYS}, "geography": geography, "rivers": rivers, "lake_names": lake_names,
     })

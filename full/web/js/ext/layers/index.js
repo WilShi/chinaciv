@@ -9,14 +9,16 @@
 import { createModel } from "./model.js";
 import { makeLayers } from "./layers.js";
 import { tips } from "./tips.js";
+import { showChinaRecord } from "../../app/china.js";
 
 const TOGGLES = [
-  { id: "roads", label: "Roads", icon: "t-road", def: true, title: "Interstates and major highways (Natural Earth, as map art)", layers: ["roads"] },
-  { id: "rail", label: "Railroads", icon: "t-rail", def: true, title: "Main and secondary rail lines (Natural Earth, as map art)", layers: ["rail"] },
-  { id: "hubs", label: "Ports & airports", icon: "d-harbor", def: true, title: "USACE principal ports by tonnage, FAA primary and cargo airports", layers: ["hubs"] },
-  { id: "military", label: "Military", icon: "m-army", def: true, title: "DoD installations as forts, the largest ranges as restricted ground", layers: ["forts", "restricted", "plates"] },
-  { id: "wonders", label: "Wonders", icon: "w-landmark", def: true, title: "Most-visited parks, top research universities and curated landmarks", layers: ["wonders", "protected", "plates"] },
-  { id: "trade", label: "Trade routes", icon: "t-trade", def: false, title: "The 40 largest freight flows between states (FAF5 estimates)", layers: ["trade"] },
+  { id: "roads", label: "道路", icon: "t-road", def: true, title: "Natural Earth v5.1.2 概化道路；非导航或流量数据", layers: ["roads"] },
+  { id: "rail", label: "铁路", icon: "t-rail", def: true, title: "Natural Earth v5.1.2 概化铁路；非完整当前网络", layers: ["rail"] },
+  { id: "hubs", label: "机场", icon: "d-harbor", def: true, title: "OurAirports 机场点与审核连接的 CAAC 2024 吞吐量；港口待接入", layers: ["hubs"] },
+  { id: "military", label: "军事", icon: "m-army", def: true, title: "没有合法审核的中国军事点位；保持空状态", layers: ["forts", "restricted", "plates"] },
+  { id: "wonders", label: "奇观", icon: "w-landmark", def: true, title: "中国奇观数据待接入；不生成演示记录", layers: ["wonders", "protected", "plates"] },
+  { id: "trade", label: "货运路径", icon: "t-trade", def: false, title: "货运 OD 尚未审核接入；没有示意弧线", layers: ["trade"] },
+  { id: "earthquakes", label: "地震事件", icon: "l-disasters", def: false, title: "USGS M≥4.5、2020–2024 记录物理事件；不是灾害声明", layers: [] },
 ];
 
 export function install(app) {
@@ -45,6 +47,39 @@ export function install(app) {
     else app.loadData(name).then((d) => apply(name, d), (err) => console.warn(`map layers: ${name} failed to load`, err));
   }
 
+  let earthquakeEvents = [];
+  let earthquakeVersion = 0;
+  const earthquakeLayer = {
+    id: "earthquake-events", z: 82, minRpx: 1.5,
+    visible: () => !!on.earthquakes && earthquakeEvents.length > 0,
+    sig: () => `v${earthquakeVersion}`,
+    draw(ctx, vp, w, o) {
+      for (const event of earthquakeEvents) {
+        if (event.x < vp.x0 || event.x > vp.x1 || event.y < vp.y0 || event.y > vp.y1) continue;
+        const radius = (2.4 + Math.max(0, event.magnitude - 4.5) * 1.5) / vp.s;
+        ctx.beginPath(); ctx.arc(event.x, event.y, radius, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(221,99,64,.55)"; ctx.fill();
+        ctx.strokeStyle = "#ffd39a"; ctx.lineWidth = 0.8 / vp.s; ctx.stroke();
+      }
+    },
+    hit(x, y, Rpx) {
+      let best = null, distance = Infinity;
+      const tolerance = Math.max(5, Rpx * 0.7) * model.w.grid.R / Math.max(Rpx, 0.001);
+      for (const event of earthquakeEvents) {
+        const d = Math.hypot(event.x - x, event.y - y);
+        if (d <= tolerance && d < distance) { best = event; distance = d; }
+      }
+      return best;
+    },
+    tooltip: (event) => tips.earthquake?.(event) ?? null,
+    click(event) {
+      showChinaRecord(app, `USGS 地震 ${event.id}`, [["时间", event.time], ["地点", event.place], ["震级", `${event.magnitude} (${event.magnitude_type || "null"})`], ["深度", event.depth_km == null ? null : `${event.depth_km} km`], ["坐标", event.coordinates.join(", ")], ["省份", event.state], ["目录状态", event.status]], "M≥4.5、2020–2024 的记录物理事件；不是灾害声明、损失或死亡。");
+      return true;
+    },
+  };
+  app.registerStaticLayer(earthquakeLayer);
+  app.loadData("disasters").then((doc) => { earthquakeEvents = doc?.events || []; earthquakeVersion++; app.requestDraw(); });
+
   // For debugging and the gallery: the model and switches.
-  app.mapArt = { model, on, layers };
+  app.mapArt = { model, on, layers, earthquakeLayer, get earthquakeEvents() { return earthquakeEvents; } };
 }

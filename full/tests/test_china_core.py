@@ -105,7 +105,7 @@ class ChinaCoreTest(unittest.TestCase):
         self.assertEqual(len(self.nation["yields"]), 5)
 
     def test_all_lens_arrays_match_owner_and_sources(self):
-        self.assertEqual({l["id"] for l in self.lenses["lenses"]}, {"gdp", "population", "city_population", "elevation", "water_depth", "relief"})
+        self.assertEqual({l["id"] for l in self.lenses["lenses"]}, {"gdp", "population", "city_population", "elevation", "water_depth", "relief", "earthquakes"})
         n = len(self.world["owner"])
         source_ids = {s["id"] for s in self.sources}
         for lens in self.lenses["lenses"]:
@@ -129,32 +129,31 @@ class ChinaCoreTest(unittest.TestCase):
             self.assertIn("null", lens["note"])
 
     def test_sources_have_real_cache_checksums(self):
-        self.assertEqual(len(self.sources), 6)
-        self.assertEqual({s["id"] for s in self.sources}, {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population", "etopo_china", "natural_earth_hydro"})
+        self.assertEqual(len(self.sources), 12)
+        self.assertEqual({s["id"] for s in self.sources}, {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population", "etopo_china", "natural_earth_hydro", "wri_power", "usgs_mrds", "natural_earth_transport", "ourairports", "caac_2024", "usgs_earthquakes"})
         for source in self.sources:
             self.assertTrue(source["homepage"].startswith("https://"))
             self.assertGreaterEqual(len(source["files"]), 1)
             for f in source["files"]:
-                path = ROOT / "data" / "cache" / source["id"] / f["file"] if source["id"] in {"etopo_china", "natural_earth_hydro"} else RAW / f["file"]
+                path = ROOT / "data" / "cache" / source["id"] / f["file"] if source["id"] not in {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population"} else RAW / f["file"]
                 body = path.read_bytes()
                 self.assertEqual(f["sha256"], hashlib.sha256(body).hexdigest())
                 self.assertEqual(f["bytes"], len(body))
-                if source["id"] in {"etopo_china", "natural_earth_hydro"}:
+                if source["id"] not in {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population"}:
                     self.assertIsNotNone(f["retrieved"])
                     self.assertTrue(f["final_url"].startswith("https://"))
                 else:
                     self.assertIsNone(f["retrieved"])
 
     def test_optional_layers_are_explicitly_empty_not_zero(self):
-        expected = {
-            "resources": "items", "counties": "rows", "infrastructure": "roads", "military": "installations",
-            "wonders": "wonders", "trade": "routes", "disasters": "events",
-        }
-        for name, key in expected.items():
+        for name, key in {"counties": "rows", "military": "installations", "wonders": "wonders", "trade": "routes"}.items():
             doc = load(name)
             self.assertEqual(doc["status"], "empty_phase_1")
             self.assertEqual(doc[key], [])
             self.assertIn("不表示", doc["note"])
+        for name, key in {"resources": "items", "infrastructure": "roads", "disasters": "events"}.items():
+            self.assertEqual(load(name)["status"], "partial_phase_3")
+            self.assertTrue(load(name)[key])
         for name in ("citizens", "districts"):
             self.assertEqual(load(name)["cities"], {})
         self.assertEqual(load("counties")["rows"], [])

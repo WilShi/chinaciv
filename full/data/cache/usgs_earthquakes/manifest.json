@@ -1,0 +1,10 @@
+{
+  "usgs_earthquakes_2020_2024_m4_5_china_window.csv": {
+    "bytes": 483817,
+    "content_type": "text/csv; charset=utf-8",
+    "final_url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2020-01-01&endtime=2025-01-01&minlatitude=17&maxlatitude=55&minlongitude=72&maxlongitude=136&minmagnitude=4.5&orderby=time-asc",
+    "retrieved": "2026-11-27T01:05:55+00:00",
+    "sha256": "2a0c1338769cfb03ad809d9b1d3eb16813d3256727499a0f5dad5bc4c7e9e109",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2020-01-01&endtime=2025-01-01&minlatitude=17&maxlatitude=55&minlongitude=72&maxlongitude=136&minmagnitude=4.5&orderby=time-asc"
+  }
+}

@@ -179,7 +179,12 @@ export function mount(ctx) {
       <p>${esc(ty.description)}</p><span class="src">Source: ${esc(src ? `${src.title} (${src.vintage || src.publisher})` : ty.source)}</span></div></div>`;
   }).join("")}`).join("");
 
-  el.insertAdjacentHTML("beforeend", sourcesHtml(data, ["eia_860m", "eia_coal", "msha_mines", "eia_shale_plays"], [
+  el.insertAdjacentHTML("beforeend", app.data.nation.country === "CN" ? sourcesHtml(data, ["wri_power", "usgs_mrds"], [
+    "WRI 仅展示容量 ≥500 MW 的中国设施；汇总不是省级或全国总装机。容量 MW 与历史 GWh 不混用。",
+    "WRI 的 2013–2017 估计发电量与 2013–2019 报告发电量分列；缺失为 null，位置/燃料可能为估计。",
+    "MRDS 是矿床/地点记录，不是运营矿山或生产；value=null，记录数不是产量。",
+    "页岩、油气管线和军事点位保持不可用，不用装饰图标补空。",
+  ]) : sourcesHtml(data, ["eia_860m", "eia_coal", "msha_mines", "eia_shale_plays"], [
     "Only sites above each type's threshold are mapped (e.g. gas plants of 1,500 MW or more, wind clustered per hex at 500 MW or more), so totals are <b>not</b> state or national capacity.",
     "Capacity is nameplate-style net summer capacity (MW), not how much electricity a site produces: a 1,000 MW solar farm generates far less in a year than a 1,000 MW nuclear plant.",
     "Mines are sized by employees (MSHA) or coal output (EIA); oil and gas plays by area. These units cannot be added to MW.",

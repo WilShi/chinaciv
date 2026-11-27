@@ -1,4 +1,4 @@
-// Real Chromium/Playwright acceptance for Phase 1, including advanced modules and dev pages.
+// Real Chromium/Playwright acceptance through Phase 3, including advanced modules and dev pages.
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
@@ -64,7 +64,7 @@ try {
   check("Canvas map is nonblank and colourful", pixels.uniqueColors > 30 && pixels.nonblank > 100, pixels);
   check("South China Sea inset drawn", await page.locator("#map").getAttribute("data-inset") === "rendered");
   await mkdir(path.join(ROOT, "docs", "screenshots"), { recursive: true });
-  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase2-home.png") });
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase3-home.png") });
 
   const scale0 = await page.evaluate(() => window.__app.cam.scale);
   await page.keyboard.press("+"); await page.waitForTimeout(300);
@@ -82,7 +82,7 @@ try {
     check(`lens ${id} legend is visible`, await page.locator("#legend").isVisible());
   }
   await page.locator('#lens-quick [data-id=""]').click();
-  check("six full-grid lenses are available", await page.evaluate(() => window.__app.data.lenses.lenses.length === 6));
+  check("seven full-grid lenses are available", await page.evaluate(() => window.__app.data.lenses.lenses.length === 7));
   for (const id of ["elevation", "water_depth", "relief"]) {
     await page.locator("#btn-lenses").click();
     await page.locator(`#lens-picker [data-id="${id}"]`).click(); await page.waitForTimeout(400);
@@ -115,7 +115,7 @@ try {
     return { uniqueColors: colors.size };
   });
   check("highland painted frame is nonuniform", highlandPixels.uniqueColors > 30, highlandPixels);
-  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase2-highland.png") });
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase3-highland.png") });
   const depthCell = await page.evaluate(() => window.__app.data.world.water.findIndex((w, i) => w === 1 && window.__app.data.world.elev[i] < -1000));
   await page.locator("#btn-lenses").click(); await page.locator('#lens-picker [data-id="water_depth"]').click(); await page.waitForTimeout(400);
   check("water-depth lens changes actual water pixel colours", await page.evaluate((cell) => {
@@ -125,12 +125,25 @@ try {
   }, depthCell));
   const depthTip = await hoverCell(depthCell);
   check("real ocean tooltip shows source-derived depth", depthTip.includes("平均水深") && depthTip.includes("ETOPO1"), depthTip);
-  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase2-ocean.png") });
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase3-ocean.png") });
   const lakeCell = await page.evaluate(() => window.__app.data.world.lake_names.findIndex((n) => n === "青海湖"));
   const lakeTip = await hoverCell(lakeCell);
   check("Natural Earth lake is rendered and named in tooltip", lakeTip.includes("青海湖") && lakeTip.includes("ETOPO1"), lakeTip);
-  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase2-lake.png") });
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase3-lake.png") });
   await page.keyboard.press("0"); await page.waitForTimeout(900);
+
+  async function findNearbyHit(point, kind, id) {
+    return page.evaluate(({ point, kind, id }) => {
+      const app = window.__app;
+      for (let dy = -80; dy <= 80; dy += 4) for (let dx = -80; dx <= 80; dx += 4) {
+        const x = point[0] + dx, y = point[1] + dy;
+        if (kind === "resource" && app.hitResource(x, y)?.name === id) return [x, y];
+        if (kind === "airport" && (app.hitLayer(x, y)?.item?.iata === id || app.hitLayer(x, y)?.item?.data?.iata === id)) return [x, y];
+        if (kind === "earthquake" && app.hitLayer(x, y)?.item?.id === id) return [x, y];
+      }
+      return null;
+    }, { point, kind, id });
+  }
 
   async function search(q) {
     await page.locator("#search-input").fill(q); await page.locator("#search-input").press("Enter"); await page.waitForTimeout(950);
@@ -155,10 +168,16 @@ try {
   await page.locator("#notice-sources").click();
   check("sources dialog opens", await page.locator("#pedia").isVisible());
   const sourceText = await page.locator("#pedia-body").innerText();
-  check("all six source bibliographies and checksums visible", ["DataV", "Natural Earth", "GDP", "人口", "ETOPO1", "SHA-256"].every((s) => sourceText.includes(s)));
+  check("all twelve source bibliographies and checksums visible", ["DataV", "Natural Earth", "GDP", "人口", "ETOPO1", "WRI", "MRDS", "OurAirports", "CAAC", "SHA-256"].every((s) => sourceText.includes(s)));
   check("ETOPO final URL, metres and exact hash are documented", sourceText.includes("d90330fedcd183c5786d4b746636022424bffc8f28cadc7063fffa2ba4a2c0e2") && sourceText.includes("coastwatch.pfeg.noaa.gov/erddap") && sourceText.includes("metres"));
   await page.locator("#pedia [data-close]").click();
   check("sources dialog closes", !(await page.locator("#pedia").isVisible()));
+  await page.locator("#btn-pedia").click();
+  await page.locator('#pedia-nav [data-page="资源与设施"]').click();
+  check("Almanac documents WRI/MRDS/transport/airport semantics", (await page.locator("#pedia-body").innerText()).includes("500 MW") && (await page.locator("#pedia-body").innerText()).includes("不是运营矿山"));
+  await page.locator('#pedia-nav [data-page="物理事件"]').click();
+  check("Almanac distinguishes earthquakes from declarations", (await page.locator("#pedia-body").innerText()).includes("不是灾害声明"));
+  await page.keyboard.press("Escape");
   await page.locator("#btn-share").click();
   check("share dialog preserved", await page.locator("#share-pop").isVisible());
   const sharePixels = await page.evaluate(async () => {
@@ -171,6 +190,92 @@ try {
   check("share image renders a real China map", sharePixels.width === 1600 && sharePixels.height === 900 && sharePixels.nonblank > 1000, sharePixels);
   await page.keyboard.press("Escape");
 
+  // Phase 3: real resources, transport, airports and physical events.
+  const phase3 = await page.evaluate(() => ({
+    resources: window.__app.data.resources.items.length,
+    wri: window.__app.data.resources.items.filter((r) => r.source === "wri_power").length,
+    mrds: window.__app.data.resources.items.filter((r) => r.source === "usgs_mrds").length,
+    mrdsNull: window.__app.data.resources.items.filter((r) => r.source === "usgs_mrds").every((r) => r.value === null),
+    roads: window.__app.data.infrastructure.roads.length,
+    rail: window.__app.data.infrastructure.rail.length,
+    airports: window.__app.data.infrastructure.airports.length,
+    caac: window.__app.data.infrastructure.caac.joined,
+    events: window.__app.data.disasters.events.length,
+    ports: window.__app.data.infrastructure.ports.length,
+    portStatus: window.__app.data.infrastructure.ports_status,
+  }));
+  check("real WRI/MRDS resource inventory and MRDS nulls", phase3.resources === 1905 && phase3.wri === 852 && phase3.mrds === 1053 && phase3.mrdsNull, phase3);
+  check("real transport, airport and event inventories", phase3.roads === 6657 && phase3.rail === 1642 && phase3.airports === 585 && phase3.caac === 65 && phase3.events === 851, phase3);
+  check("ports remain unavailable, not invented", phase3.ports === 0 && phase3.portStatus === "unavailable_not_zero");
+  const earthquakeCoverage = await page.evaluate(() => {
+    const app = window.__app, w = app.data.world;
+    const lens = app.data.lenses.lenses.find((l) => l.id === "earthquakes");
+    const counts = new Map(Object.entries(app.data.disasters.summary.cell_counts).map(([cell, count]) => [Number(cell), count]));
+    const exact = lens.values.every((value, cell) => value === (w.china_mask[cell] || counts.has(cell) ? counts.get(cell) || 0 : null));
+    const offshore = [...counts.keys()].filter((cell) => w.water[cell]);
+    return { exact, offshoreCells: offshore.length, offshoreCounts: offshore.every((cell) => lens.values[cell] === counts.get(cell)), nullWater: lens.values.some((value, cell) => w.water[cell] && value === null) };
+  });
+  check("earthquake lens reconciles land zeros, offshore events and null water", earthquakeCoverage.exact && earthquakeCoverage.offshoreCells > 0 && earthquakeCoverage.offshoreCounts && earthquakeCoverage.nullWater, earthquakeCoverage);
+  check("resource toggle is enabled with populated data", await page.locator("#btn-res").isEnabled());
+  const resource = await page.evaluate(() => {
+    const rows = window.__app.data.resources.items.filter((r) => r.source === "wri_power" && r.cell != null);
+    return { ...rows.sort((a, b) => b.value - a.value)[0] };
+  });
+  await page.evaluate((r) => window.__app.flyTo(r.x, r.y, 3, 0), resource);
+  await page.waitForFunction(() => !window.__app.cam.moving); await page.waitForTimeout(500);
+  const resourcePoint = await findNearbyHit(await page.evaluate((r) => window.__app.cam.toScreen(r.x, r.y), resource), "resource", resource.name);
+  check("real resource glyph is hit-tested", !!resourcePoint, resourcePoint);
+  await page.mouse.move(resourcePoint[0], resourcePoint[1]); await page.waitForTimeout(200);
+  const resourceTip = await page.locator("#tooltip").innerText();
+  check("resource tooltip identifies WRI semantics", resourceTip.includes("WRI") || resourceTip.includes("wri_power"), { text: resourceTip, hidden: await page.locator("#tooltip").isHidden() });
+  await page.mouse.click(resourcePoint[0], resourcePoint[1]); await page.waitForTimeout(450);
+  check("resource click opens exact record panel", (await page.locator("#city-panel").innerText()).includes(resource.name));
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("r"); check("R hides resources", await page.evaluate(() => !window.__app.state.showResources));
+  await page.keyboard.press("r"); check("R restores resources", await page.evaluate(() => window.__app.state.showResources));
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase3-resource.png") });
+
+  for (const id of ["roads", "rail", "hubs", "earthquakes"]) {
+    const before = await page.evaluate((id) => !!window.__app.mapArt.on[id], id);
+    await page.locator("#btn-maplayers").click();
+    await page.locator(`[data-toggle="${id}"]`).click();
+    check(`map switch ${id} changes layer state`, await page.evaluate(({ id, before }) => !!window.__app.mapArt.on[id] !== before, { id, before }));
+    await page.locator(`[data-toggle="${id}"]`).click();
+    check(`map switch ${id} restores prior state`, await page.evaluate(({ id, before }) => !!window.__app.mapArt.on[id] === before, { id, before }));
+    await page.keyboard.press("Escape");
+  }
+  check("Natural Earth paths feed the actual road/rail renderer", await page.evaluate(() => window.__app.mapArt.model.net.counts.roads === 6657 && window.__app.mapArt.model.net.counts.rail === 1642));
+  const airport = await page.evaluate(() => {
+    const data = window.__app.data.infrastructure.airports.find((a) => a.iata === "PVG");
+    const drawn = window.__app.mapArt.model.airports.find((a) => a.data.iata === "PVG");
+    return { ...data, renderedX: drawn?.x, renderedY: drawn?.y };
+  });
+  check("PVG airport is present in the placement model", Number.isFinite(airport.renderedX) && Number.isFinite(airport.renderedY), airport);
+  await page.evaluate((a) => window.__app.flyTo(a.renderedX, a.renderedY, 3.5, 0), airport);
+  await page.waitForFunction(() => !window.__app.cam.moving); await page.waitForTimeout(500);
+  const airportPoint = await findNearbyHit(await page.evaluate((a) => window.__app.cam.toScreen(a.renderedX, a.renderedY), airport), "airport", "PVG");
+  const airportHit = await page.evaluate(([x, y]) => window.__app.hitLayer(x, y), airportPoint);
+  check("airport glyph is hit-tested", airportHit?.item?.data?.iata === "PVG", airportHit);
+  await page.mouse.click(airportPoint[0], airportPoint[1]); await page.waitForTimeout(450);
+  const airportPanel = await page.locator("#city-panel").innerText();
+  check("airport record has exact CAAC passengers/cargo/movements", airportPanel.includes("76,787,039") && airportPanel.includes("3,778,331.004") && airportPanel.includes("528,074"), airportPanel);
+  check("airport record does not confuse enplanements", !airportPanel.includes("enplanements") && airportPanel.includes("非登机人数"));
+  await page.keyboard.press("Escape");
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase3-airport.png") });
+  await page.locator("#btn-maplayers").click(); await page.locator('[data-toggle="earthquakes"]').click(); await page.keyboard.press("Escape");
+
+  const earthquake = await page.evaluate(() => ({ ...[...window.__app.data.disasters.events].sort((a, b) => b.magnitude - a.magnitude)[0] }));
+  await page.evaluate((e) => window.__app.flyTo(e.x, e.y, 3, 0), earthquake);
+  await page.waitForFunction(() => !window.__app.cam.moving); await page.waitForTimeout(500);
+  const eventPoint = await findNearbyHit(await page.evaluate((e) => window.__app.cam.toScreen(e.x, e.y), earthquake), "earthquake", earthquake.id);
+  const eventHit = await page.evaluate(([x, y]) => window.__app.hitLayer(x, y), eventPoint);
+  check("earthquake glyph is hit-tested", eventHit?.item?.id === earthquake.id, eventHit);
+  await page.mouse.click(eventPoint[0], eventPoint[1]); await page.waitForTimeout(450);
+  const eventPanel = await page.locator("#city-panel").innerText();
+  check("earthquake record has real magnitude/depth and physical caveat", eventPanel.includes(earthquake.id) && eventPanel.includes("物理事件") && eventPanel.includes("不是灾害声明"), eventPanel);
+  await page.keyboard.press("Escape");
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase3-earthquake.png") });
+
   await page.locator("#btn-advisors").click(); await page.waitForTimeout(400);
   const advisors = ["energy", "economy", "people", "prosperity", "knowledge", "land", "military", "commerce", "culture", "explorer"];
   for (const id of advisors) {
@@ -180,6 +285,45 @@ try {
   }
   await page.locator('.adv-tabs [data-adv="economy"]').click(); await page.waitForTimeout(250);
   check("economy advisor has exact Guangdong GDP", (await page.locator(".adv-main").innerText()).includes("14,148,890 百万 CNY"));
+  await page.locator('.adv-tabs [data-adv="energy"]').click(); await page.waitForTimeout(500);
+  const energyText = await page.locator(".adv-main").innerText();
+  check("Energy advisor uses real WRI/MRDS source text", energyText.includes("WRI") && energyText.includes("MRDS") && !energyText.includes("EIA-860"));
+  await page.locator('input[aria-label="Minimum power-site capacity in MW"]').evaluate((input) => { input.value = "1000"; input.dispatchEvent(new Event("input", { bubbles: true })); });
+  check("Energy minimum-MW filter updates actual map filter", await page.evaluate(() => window.__app.state.resourceFilter?.minValue === 1000 && ![...window.__app.state.resourceFilter.types].includes("mineral_deposit")));
+  check("Energy site table and capacity chart remain populated", await page.locator('.adv-main [role="row"]').count() > 0 && await page.locator(".adv-main .adv-bar").count() > 0);
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase3-energy.png") });
+  await page.locator('.adv-tabs [data-adv="commerce"]').click(); await page.waitForTimeout(400);
+  await page.locator('[data-metric="cargo_tonnes"]').click();
+  await page.locator("[data-query]").fill("PVG");
+  const commerceText = await page.locator(".adv-main").innerText();
+  check("Commerce CAAC metric/search shows exact PVG cargo tonnes", commerceText.includes("3,778,331.004") && commerceText.includes("吨"), commerceText.slice(0, 500));
+  check("Commerce retains honest port/freight gaps", commerceText.includes("港口") && commerceText.includes("货运 OD"));
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase3-commerce.png") });
+  await page.locator('.adv-tabs [data-adv="culture"]').click(); await page.waitForTimeout(400);
+  await page.locator("[data-year]").selectOption("2024");
+  await page.locator("[data-min]").selectOption("6");
+  check("Culture filters real 2024 M≥6 physical events", (await page.locator(".adv-main").innerText()).includes("当前") && await page.locator(".adv-main tbody tr").count() > 0);
+  await page.locator("[data-lens]").click();
+  check("Culture opens real earthquake-count lens", await page.evaluate(() => window.__app.state.lens?.id === "earthquakes"));
+  check("earthquake lens paints actual offshore event cells", await page.evaluate(() => {
+    const app = window.__app, w = app.w;
+    const cell = Object.keys(app.data.disasters.summary.cell_counts).map(Number).find((cell) => app.data.world.water[cell]);
+    return w.rgb[cell].some((value, channel) => Math.abs(value - w.terrainColors[cell][channel]) > 2);
+  }));
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase3-culture.png") });
+  await page.locator('.adv-tabs [data-adv="explorer"]').click(); await page.waitForTimeout(300);
+  await page.locator("[data-level]").selectOption("power");
+  await page.locator("[data-metric]").selectOption("capacity_mw");
+  check("Explorer power level has real capacity table/chart", await page.locator(".adv-main .china-bar").count() > 0 && (await page.locator(".adv-main").innerText()).includes("capacity_mw"));
+  await page.locator("[data-level]").selectOption("earthquakes");
+  await page.locator("[data-min]").fill("6");
+  check("Explorer filters physical events without zero coercion", await page.locator(".adv-main tbody tr").count() > 0 && (await page.locator(".adv-main").innerText()).includes("USGS 地震"));
+  await page.locator("[data-level]").selectOption("provinces");
+  await page.locator("[data-query]").fill("广东");
+  check("Explorer preserves exact province data", (await page.locator(".adv-main").innerText()).includes("126,012,510"));
+  await page.locator('.adv-tabs [data-adv="land"]').click(); await page.waitForTimeout(300);
+  await page.locator("[data-relief]").click();
+  check("Land advisor links to actual relief lens", await page.evaluate(() => window.__app.state.lens?.id === "relief"));
   await page.locator(".adv-close").click();
   check("optional counties contract is explicitly empty", await page.evaluate(async () => (await window.__app.loadCounties()).status === "empty_phase_1"));
   check("extension API exposes static and overlay layers", await page.evaluate(() => window.__app.staticLayers().some((l) => l.id === "china-source-outlines") && !!window.__app.china.inset));
@@ -191,7 +335,7 @@ try {
   await mobile.waitForFunction(() => window.__app?.extensions?.length === 3);
   check("390px mobile map renders without horizontal page overflow", await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   check("mobile South China Sea inset renders", await mobile.locator("#map").getAttribute("data-inset") === "rendered");
-  await mobile.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase2-mobile.png") });
+  await mobile.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase3-mobile.png") });
   await mobile.close();
 
   const art = await context.newPage({ viewport: { width: 1280, height: 800 } });
@@ -215,7 +359,7 @@ try {
   await trailer.close();
 
   const report = {
-    phase: "Phase 2", browser: browser.version(), assertions: results.length, passed: results.filter((r) => r.pass).length,
+    phase: "Phase 3", browser: browser.version(), assertions: results.length, passed: results.filter((r) => r.pass).length,
     failed: results.filter((r) => !r.pass).length, consoleErrors: errors, failedRequests, results,
   };
   await writeFile(path.join(ROOT, "docs", "browser-report.json"), JSON.stringify(report, null, 2) + "\n");
