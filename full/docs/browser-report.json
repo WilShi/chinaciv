@@ -1,8 +1,8 @@
 {
-  "phase": "Phase 5C",
+  "phase": "Phase 5D",
   "browser": "149.0.7827.55",
-  "assertions": 205,
-  "passed": 205,
+  "assertions": 219,
+  "passed": 219,
   "failed": 0,
   "consoleErrors": [],
   "failedRequests": [],
@@ -481,12 +481,17 @@
       "name": "Canvas map is nonblank and colourful",
       "pass": true,
       "evidence": {
-        "uniqueColors": 1382,
+        "uniqueColors": 1397,
         "nonblank": 3240
       }
     },
     {
       "name": "South China Sea inset drawn",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "nationwide desktop map draws all 376 real admin paths",
       "pass": true,
       "evidence": null
     },
@@ -579,7 +584,7 @@
       "name": "highland painted frame is nonuniform",
       "pass": true,
       "evidence": {
-        "uniqueColors": 1422
+        "uniqueColors": 1426
       }
     },
     {
@@ -658,7 +663,7 @@
       "evidence": null
     },
     {
-      "name": "source page exposes exact Jiangsu/Zhejiang cache reuse audit",
+      "name": "source page exposes exact national cache reuse audit",
       "pass": true,
       "evidence": null
     },
@@ -1222,7 +1227,7 @@
       "evidence": null
     },
     {
-      "name": "Almanac documents Phase 5C exact expanded geometry scope",
+      "name": "Almanac documents Phase 5D exact nationwide geometry scope and exclusions",
       "pass": true,
       "evidence": null
     },
@@ -1476,12 +1481,12 @@
       }
     },
     {
-      "name": "Phase 5C has exact 35/43 scopes, 24,387 vertices and null statistics",
+      "name": "Phase 5D has exact 333/43 scopes, 150,736 vertices and null statistics",
       "pass": true,
       "evidence": {
-        "status": "partial_phase_5c",
-        "features": 78,
-        "prefectures": 35,
+        "status": "partial_phase_5d",
+        "features": 376,
+        "prefectures": 333,
         "counties": 43,
         "inventory": {
           "county": 2842,
@@ -1489,19 +1494,61 @@
           "province": 34,
           "total": 3209
         },
-        "vertices": 24387,
+        "vertices": 150736,
         "nullStats": true,
         "worldCountyUntouched": true,
-        "paths": 78,
+        "paths": 376,
         "prefScopes": {
           "130000": 11,
+          "140000": 11,
+          "150000": 12,
+          "210000": 14,
+          "220000": 9,
+          "230000": 13,
           "320000": 13,
-          "330000": 11
+          "330000": 11,
+          "340000": 16,
+          "350000": 9,
+          "360000": 11,
+          "370000": 16,
+          "410000": 17,
+          "420000": 13,
+          "430000": 14,
+          "440000": 21,
+          "450000": 14,
+          "460000": 4,
+          "510000": 21,
+          "520000": 9,
+          "530000": 16,
+          "540000": 7,
+          "610000": 10,
+          "620000": 14,
+          "630000": 8,
+          "640000": 5,
+          "650000": 14
         },
         "countyScopes": {
           "130100": 22,
           "320100": 11,
           "330200": 10
+        },
+        "provinceResponses": 31,
+        "sourceRecords": 449,
+        "excluded": 30,
+        "noCell": 1,
+        "targetFailures": [],
+        "geometryFailures": [],
+        "forbiddenConflictsPresent": false,
+        "sansha": {
+          "cell": null,
+          "vertices": 599,
+          "rings": 112
+        },
+        "urumqi": {
+          "full": "新疆维吾尔自治区乌鲁木齐市",
+          "cell": 4181,
+          "vertices": 137,
+          "source": "650000_full.json"
         },
         "requiredPaths": [
           {
@@ -1532,19 +1579,70 @@
       }
     },
     {
-      "name": "all six admin scope inventories reconcile",
+      "name": "31 province responses and all national scope inventories reconcile",
       "pass": true,
       "evidence": {
         "pref": {
           "130000": 11,
+          "140000": 11,
+          "150000": 12,
+          "210000": 14,
+          "220000": 9,
+          "230000": 13,
           "320000": 13,
-          "330000": 11
+          "330000": 11,
+          "340000": 16,
+          "350000": 9,
+          "360000": 11,
+          "370000": 16,
+          "410000": 17,
+          "420000": 13,
+          "430000": 14,
+          "440000": 21,
+          "450000": 14,
+          "460000": 4,
+          "510000": 21,
+          "520000": 9,
+          "530000": 16,
+          "540000": 7,
+          "610000": 10,
+          "620000": 14,
+          "630000": 8,
+          "640000": 5,
+          "650000": 14
         },
         "county": {
           "130100": 22,
           "320100": 11,
           "330200": 10
         }
+      }
+    },
+    {
+      "name": "all target crosswalk/geometry checks pass and 30 county-level conflicts stay excluded",
+      "pass": true,
+      "evidence": {
+        "targetFailures": [],
+        "geometryFailures": []
+      }
+    },
+    {
+      "name": "Sansha keeps real geometry with an honest null representative cell",
+      "pass": true,
+      "evidence": {
+        "cell": null,
+        "vertices": 599,
+        "rings": 112
+      }
+    },
+    {
+      "name": "Urumqi nationwide geometry has exact path, source and representative cell",
+      "pass": true,
+      "evidence": {
+        "full": "新疆维吾尔自治区乌鲁木齐市",
+        "cell": 4181,
+        "vertices": 137,
+        "source": "650000_full.json"
       }
     },
     {
@@ -1598,6 +1696,36 @@
       "evidence": null
     },
     {
+      "name": "nationwide adcode search selects Urumqi real geometry",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Urumqi geometry detail exposes national source and Xinjiang parent path",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "English Urumqi search retains protected Natural Earth/admin identity",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Urumqi City View opens official 650100 record",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Sansha search frames real geometry despite null representative cell",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Sansha detail reports no grid cell without geometry substitution",
+      "pass": true,
+      "evidence": null
+    },
+    {
       "name": "Nanjing prefecture search selects real 320100 geometry",
       "pass": true,
       "evidence": null
@@ -1622,9 +1750,9 @@
         "opacity": "1",
         "rect": {
           "left": 1075,
-          "top": 504.8125,
+          "top": 536.8125,
           "right": 1411,
-          "bottom": 541.609375
+          "bottom": 573.609375
         },
         "viewport": [
           1440,
@@ -1649,9 +1777,9 @@
         "opacity": "1",
         "rect": {
           "left": 1075,
-          "top": 549.609375,
+          "top": 581.609375,
           "right": 1411,
-          "bottom": 586.40625
+          "bottom": 618.40625
         },
         "viewport": [
           1440,
@@ -1691,9 +1819,9 @@
         "opacity": "1",
         "rect": {
           "left": 1075,
-          "top": 504.8125,
+          "top": 536.8125,
           "right": 1411,
-          "bottom": 541.609375
+          "bottom": 573.609375
         },
         "viewport": [
           1440,
@@ -1718,9 +1846,9 @@
         "opacity": "1",
         "rect": {
           "left": 1075,
-          "top": 549.609375,
+          "top": 581.609375,
           "right": 1411,
-          "bottom": 586.40625
+          "bottom": 618.40625
         },
         "viewport": [
           1440,
@@ -1883,7 +2011,7 @@
       }
     },
     {
-      "name": "Explorer exposes all 35 Hebei/Jiangsu/Zhejiang prefectures",
+      "name": "Explorer exposes all 333 national prefectures without the old 200-row cap",
       "pass": true,
       "evidence": null
     },
@@ -1894,6 +2022,16 @@
     },
     {
       "name": "Explorer isolates Nanjing prefecture by exact name",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Explorer province path filters exactly 14 Xinjiang prefectures",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Explorer Xinjiang row selects the same nationwide real geometry",
       "pass": true,
       "evidence": null
     },
@@ -2000,6 +2138,16 @@
       }
     },
     {
+      "name": "mobile nationwide adcode search selects Urumqi geometry",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "mobile Urumqi geometry detail has no horizontal overflow",
+      "pass": true,
+      "evidence": null
+    },
+    {
       "name": "mobile Nanjing search opens the required city",
       "pass": true,
       "evidence": null
@@ -2067,7 +2215,7 @@
         "lufs": -16.02,
         "truePeakDb": -1.44,
         "samplePeakDb": -1.45,
-        "renderMs": 11270,
+        "renderMs": 11701,
         "nodes": 1164,
         "chords": [
           0,

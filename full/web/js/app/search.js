@@ -72,7 +72,7 @@ export function initSearch(opts) {
 
   function render() {
     if (!results.length) {
-      box.innerHTML = input.value.trim() ? `<div class="sr-empty">没有匹配“${esc(input.value.trim())}”的省份、城市或已接入县级几何</div>` : "";
+      box.innerHTML = input.value.trim() ? `<div class="sr-empty">没有匹配“${esc(input.value.trim())}”的省份、城市或已接入地级/县级几何</div>` : "";
       box.hidden = !input.value.trim();
       input.setAttribute("aria-expanded", String(!box.hidden));
       input.removeAttribute("aria-activedescendant");

@@ -1,4 +1,4 @@
-// Phase 5A/5C admin geometry: real subset outlines, selection and framing, never province/county-statistic relabelling.
+// Phase 5D: all 333 MCA prefectures + preserved county slices; real outlines only, never statistical relabelling.
 import { showChinaRecord } from "../../app/china.js";
 
 function pathFor(area) {
@@ -33,7 +33,7 @@ export function installAdminAreas(app) {
       ["源 polygon / ring / vertex", `${area.source_polygon_count} / ${area.source_ring_count} / ${area.source_vertex_count}`],
       ["源文件", area.source_file],
       ["人口 / GDP / 土地覆盖", "null / 未接入，不从几何推断"],
-    ], "MCA 2023 代码与 DataV name/level/parent 交叉审核。DataV 仅供技术演示，不是批准标准地图；按完整几何框选，不代表全国县级覆盖。");
+    ], "MCA 2023 全国333个地级代码与 DataV name/level/parent/真实几何逐项交叉审核；县级仍仅43个既有子集。DataV 仅供技术演示，不是批准标准地图；按完整几何框选，不代表全国县级覆盖。");
     const panel = app.panels.element;
     panel.dataset.kind = "admin-area";
     panel.dataset.adcode = area.adcode;

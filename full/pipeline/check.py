@@ -963,20 +963,24 @@ def check_military(r, doc):
 
 
 def check_admin_areas(r, doc, world):
-    keys = ["version", "status", "sources", "vintage", "scope", "coverage", "areas", "unavailable", "note"]
+    keys = ["version", "status", "sources", "vintage", "scope", "coverage", "audit", "areas", "unavailable", "note"]
     if not need_keys(r, "admin_areas.json", doc, keys):
         return
-    if doc["version"] != 2 or doc["status"] != "partial_phase_5c" or doc["sources"] != ["mca_2023_codes", "datav_admin_geometry"]:
-        r.fail("admin_areas.json: wrong Phase 5C provenance contract")
+    if doc["version"] != 2 or doc["status"] != "partial_phase_5d" or doc["sources"] != ["mca_2023_codes", "datav_admin_geometry"]:
+        r.fail("admin_areas.json: wrong Phase 5D provenance contract")
     coverage = doc["coverage"]
-    if coverage.get("features") != 78 or coverage.get("prefecture", {}).get("included") != 35 or coverage.get("county", {}).get("included") != 43:
-        r.fail("admin_areas.json: expected 35 prefectures and 43 counties across the six reviewed scopes")
-    if coverage.get("prefecture_scopes") != {"130000": 11, "320000": 13, "330000": 11} or coverage.get("county_scopes") != {"130100": 22, "320100": 11, "330200": 10}:
-        r.fail("admin_areas.json: exact province/prefecture scope inventories mismatch")
+    if coverage.get("features") != 376 or coverage.get("prefecture", {}).get("included") != 333 or coverage.get("county", {}).get("included") != 43:
+        r.fail("admin_areas.json: expected all 333 MCA prefectures plus the preserved 43-county subset")
+    if (sum(coverage.get("prefecture_scopes", {}).values()) != 333 or len(coverage.get("prefecture_scopes", {})) != 27 or
+            coverage.get("prefecture_scopes", {}).get("130000") != 11 or coverage.get("prefecture_scopes", {}).get("320000") != 13 or
+            coverage.get("prefecture_scopes", {}).get("650000") != 14 or coverage.get("county_scopes") != {"130100": 22, "320100": 11, "330200": 10}):
+        r.fail("admin_areas.json: exact national province/prefecture or county scope inventories mismatch")
     if coverage.get("mca_inventory") != {"total": 3209, "province": 34, "prefecture": 333, "county": 2842}:
         r.fail("admin_areas.json: MCA inventory/coverage mismatch")
     if coverage.get("prefecture", {}).get("inventory") != 333 or coverage.get("county", {}).get("inventory") != 2842:
-        r.fail("admin_areas.json: subset must not claim national prefecture/county coverage")
+        r.fail("admin_areas.json: MCA national prefecture inventory or partial county denominator mismatch")
+    if coverage.get("province_responses") != 31 or coverage.get("source_records") != 449 or coverage.get("excluded_county_level_source_conflicts") != 30:
+        r.fail("admin_areas.json: 31-response/449-record audit or 30 excluded county-level conflicts missing")
     if any(value is not None for value in doc["unavailable"].values()) or "技术演示" not in doc["note"] or "不是批准标准地图" not in doc["note"]:
         r.fail("admin_areas.json: null-statistics or demonstration-map caveat missing")
     try:
@@ -988,8 +992,16 @@ def check_admin_areas(r, doc, world):
     from .build.admin_areas import representative
     codes = {row["adcode"]: row for row in mca["rows"]}
     features = {feature["adcode"]: feature for feature in source["features"]}
-    if set(features) != {area.get("adcode") for area in doc["areas"]}:
+    if len(features) != 376 or set(features) != {area.get("adcode") for area in doc["areas"]}:
         r.fail("admin_areas.json: output/source adcode inventory mismatch")
+    mca_prefectures = {code for code, row in codes.items() if row["preliminary_level"] == "prefecture"}
+    if {code for code, feature in features.items() if feature["source_level"] == "city"} != mca_prefectures:
+        r.fail("admin_areas.json: source/output does not exactly equal all 333 MCA prefecture codes")
+    if doc.get("audit") != source.get("audit") or source.get("audit", {}).get("target_failures") or source.get("audit", {}).get("geometry_failures"):
+        r.fail("admin_areas.json: province/crosswalk/geometry audit is missing, altered or failed")
+    excluded = source.get("audit", {}).get("excluded_county_level_source_conflicts", [])
+    if len(excluded) != 30 or any(row["mca_level"] != "county" or row["source_level"] != "city" for row in excluded):
+        r.fail("admin_areas.json: county-level DataV city conflicts must remain explicit and excluded")
     proj = MapProjection(**world["projection"])
     grid = HexGrid(**world["grid"])
     with_cell = 0
@@ -1029,7 +1041,7 @@ def check_admin_areas(r, doc, world):
     if coverage.get("with_representative_cell") != with_cell or coverage.get("without_representative_cell") != len(doc["areas"]) - with_cell:
         r.fail("admin_areas.json: representative-cell coverage mismatch")
     vertices = sum(area.get("source_vertex_count", 0) for area in doc["areas"])
-    r.ok(f"admin_areas.json: 35 Hebei/Jiangsu/Zhejiang prefectures + 43 Shijiazhuang/Nanjing/Ningbo counties; exact codes/levels, {vertices:,} vertices, {with_cell} representative cells")
+    r.ok(f"admin_areas.json: 333/333 national MCA prefectures + 43/2842 preserved county subset; exact codes/levels, {vertices:,} vertices, {with_cell} representative cells, {len(doc['areas']) - with_cell} explicit no-cell")
 
 
 def check_landcover(r, doc, world, lenses):
@@ -1191,7 +1203,7 @@ def run(web_dir=WEB_DATA, interim_dir=INTERIM, quiet=False, builder_checks_=None
             check_citizens(r, doc, docs["states.json"], docs["nation.json"])
         elif name == "districts.json" and doc.get("status") == "partial_phase_4a":
             check_districts(r, doc, docs["cities.json"], docs["nation.json"])
-        elif name == "admin_areas.json" and doc.get("status") == "partial_phase_5c":
+        elif name == "admin_areas.json" and doc.get("status") == "partial_phase_5d":
             check_admin_areas(r, doc, docs["world.json"])
         elif name == "land_cover.json" and doc.get("status") == "partial_phase_5b":
             check_landcover(r, doc, docs["world.json"], docs["lenses.json"])

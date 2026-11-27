@@ -1,4 +1,4 @@
-// Real Chromium/Playwright acceptance through Phase 5C, including expanded admin geometry, required cities, official statistics and advanced modules.
+// Real Chromium/Playwright acceptance through Phase 5D, including nationwide prefecture geometry, preserved counties/cities and all advanced modules.
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
@@ -71,6 +71,9 @@ try {
   check("South China Sea inset drawn", await page.locator("#map").getAttribute("data-inset") === "rendered");
   await mkdir(path.join(ROOT, "docs", "screenshots"), { recursive: true });
   await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase3-home.png") });
+  await page.waitForFunction(() => document.getElementById("map").dataset.adminBoundaries === "376");
+  check("nationwide desktop map draws all 376 real admin paths", await page.evaluate(() => window.__app.adminAreas.pathCount === 376 && document.getElementById("map").dataset.adminBoundaries === "376"));
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5d-nationwide-desktop.png") });
 
   const scale0 = await page.evaluate(() => window.__app.cam.scale);
   await page.keyboard.press("+"); await page.waitForTimeout(300);
@@ -203,7 +206,7 @@ try {
   const sourceText = await page.locator("#pedia-body").innerText();
   check("all twenty-two source bibliographies and checksums visible", ["DataV", "Natural Earth", "GDP", "人口", "ETOPO1", "WRI", "MRDS", "OurAirports", "CAAC", "国家统计局", "人口普查年鉴", "普通高等学校", "双一流", "财政部", "退役军人", "行政区划代码", "SHA-256"].every((s) => sourceText.includes(s)));
   check("source page has twenty-two documented source entries", await page.locator("#pedia-body h4").count() === 22);
-  check("source page exposes exact Jiangsu/Zhejiang cache reuse audit", sourceText.includes("逐字节复用 datav_cities") && sourceText.includes("reused_from_cache=datav_cities") && sourceText.includes("320000_full.json") && sourceText.includes("330200_full.json"));
+  check("source page exposes exact national cache reuse audit", sourceText.includes("逐字节复用 datav_cities") && sourceText.includes("reused_from_cache=datav_cities") && sourceText.includes("320000_full.json") && sourceText.includes("650000_full.json") && sourceText.includes("330200_full.json") && sourceText.includes("31 个大陆省级响应"));
   check("ETOPO final URL, metres and exact hash are documented", sourceText.includes("d90330fedcd183c5786d4b746636022424bffc8f28cadc7063fffa2ba4a2c0e2") && sourceText.includes("coastwatch.pfeg.noaa.gov/erddap") && sourceText.includes("metres"));
   await page.locator("#pedia [data-close]").click();
   check("sources dialog closes", !(await page.locator("#pedia").isVisible()));
@@ -416,7 +419,7 @@ try {
   await page.locator("#btn-pedia").click();
   await page.locator('#pedia-nav [data-page="高级模块"]').click();
   check("Almanac documents Phase 5B sources and lenses", (await page.locator("#pedia-body").innerText()).includes("22 个来源") && (await page.locator("#pedia-body").innerText()).includes("20 个透镜"));
-  check("Almanac documents Phase 5C exact expanded geometry scope", (await page.locator("#pedia-body").innerText()).includes("35个地级") && (await page.locator("#pedia-body").innerText()).includes("43个县级") && (await page.locator("#pedia-body").innerText()).includes("24,387个源顶点") && (await page.locator("#pedia-body").innerText()).includes("不是全国覆盖"));
+  check("Almanac documents Phase 5D exact nationwide geometry scope and exclusions", (await page.locator("#pedia-body").innerText()).includes("333/333") && (await page.locator("#pedia-body").innerText()).includes("43个县级") && (await page.locator("#pedia-body").innerText()).includes("150,736个源顶点") && (await page.locator("#pedia-body").innerText()).includes("30个 DataV") && (await page.locator("#pedia-body").innerText()).includes("不是全国县级覆盖"));
   await page.keyboard.press("Escape");
 
   // Phase 4B: official Double First-Class designations and schematic, non-campus city-centre placement.
@@ -526,7 +529,7 @@ try {
     }
   }
 
-  // Phase 5A/5C: scoped admin geometry, real outline selection/map picking and Explorer vertical slices.
+  // Phase 5D: all 333 national prefectures, preserved county slices, real outline selection/map picking and Explorer.
   const adminContract = await page.evaluate(() => {
     const doc = window.__app.data.admin_areas;
     return {
@@ -536,24 +539,51 @@ try {
       worldCountyUntouched: window.__app.data.world.counties.length === 0 && window.__app.data.world.county.every((v) => v === -1),
       paths: window.__app.adminAreas.pathCount,
       prefScopes: doc.coverage.prefecture_scopes, countyScopes: doc.coverage.county_scopes,
+      provinceResponses: doc.coverage.province_responses, sourceRecords: doc.coverage.source_records,
+      excluded: doc.coverage.excluded_county_level_source_conflicts, noCell: doc.coverage.without_representative_cell,
+      targetFailures: doc.audit.target_failures, geometryFailures: doc.audit.geometry_failures,
+      forbiddenConflictsPresent: ["419001", "429004", "469001", "659001"].some((adcode) => doc.areas.some((area) => area.adcode === adcode)),
+      sansha: (() => { const area = doc.areas.find((row) => row.adcode === "460300"); return { cell: area.cell, vertices: area.source_vertex_count, rings: area.main.length }; })(),
+      urumqi: (() => { const area = doc.areas.find((row) => row.adcode === "650100"); return { full: area.full, cell: area.cell, vertices: area.source_vertex_count, source: area.source_file }; })(),
       requiredPaths: ["320100", "330200", "320102", "330203"].map((adcode) => {
         const area = doc.areas.find((row) => row.adcode === adcode);
         return { adcode, full: area.full, parent: area.parent_adcode, source: area.source_file };
       }),
     };
   });
-  check("Phase 5C has exact 35/43 scopes, 24,387 vertices and null statistics", adminContract.status === "partial_phase_5c" && adminContract.features === 78 && adminContract.prefectures === 35 && adminContract.counties === 43 && adminContract.inventory.total === 3209 && adminContract.inventory.county === 2842 && adminContract.vertices === 24387 && adminContract.nullStats && adminContract.worldCountyUntouched && adminContract.paths === 78, adminContract);
-  check("all six admin scope inventories reconcile", JSON.stringify(adminContract.prefScopes) === JSON.stringify({ "130000": 11, "320000": 13, "330000": 11 }) && JSON.stringify(adminContract.countyScopes) === JSON.stringify({ "130100": 22, "320100": 11, "330200": 10 }), { pref: adminContract.prefScopes, county: adminContract.countyScopes });
+  check("Phase 5D has exact 333/43 scopes, 150,736 vertices and null statistics", adminContract.status === "partial_phase_5d" && adminContract.features === 376 && adminContract.prefectures === 333 && adminContract.counties === 43 && adminContract.inventory.total === 3209 && adminContract.inventory.county === 2842 && adminContract.vertices === 150736 && adminContract.nullStats && adminContract.worldCountyUntouched && adminContract.paths === 376, adminContract);
+  check("31 province responses and all national scope inventories reconcile", adminContract.provinceResponses === 31 && adminContract.sourceRecords === 449 && adminContract.excluded === 30 && Object.keys(adminContract.prefScopes).length === 27 && Object.values(adminContract.prefScopes).reduce((a, b) => a + b, 0) === 333 && adminContract.prefScopes["130000"] === 11 && adminContract.prefScopes["320000"] === 13 && adminContract.prefScopes["650000"] === 14 && JSON.stringify(adminContract.countyScopes) === JSON.stringify({ "130100": 22, "320100": 11, "330200": 10 }), { pref: adminContract.prefScopes, county: adminContract.countyScopes });
+  check("all target crosswalk/geometry checks pass and 30 county-level conflicts stay excluded", adminContract.targetFailures.length === 0 && adminContract.geometryFailures.length === 0 && !adminContract.forbiddenConflictsPresent, { targetFailures: adminContract.targetFailures, geometryFailures: adminContract.geometryFailures });
+  check("Sansha keeps real geometry with an honest null representative cell", adminContract.noCell === 1 && adminContract.sansha.cell === null && adminContract.sansha.vertices === 599 && adminContract.sansha.rings > 0, adminContract.sansha);
+  check("Urumqi nationwide geometry has exact path, source and representative cell", adminContract.urumqi.full === "新疆维吾尔自治区乌鲁木齐市" && adminContract.urumqi.cell === 4181 && adminContract.urumqi.vertices === 137 && adminContract.urumqi.source === "650000_full.json", adminContract.urumqi);
   check("Nanjing/Ningbo geometry records retain full parent paths and sources", adminContract.requiredPaths.map((row) => row.full).join("|") === "江苏省南京市|浙江省宁波市|江苏省南京市玄武区|浙江省宁波市海曙区" && adminContract.requiredPaths.map((row) => row.source).join("|") === "320000_full.json|330000_full.json|320100_full.json|330200_full.json", adminContract.requiredPaths);
   await search("正定县");
   check("county search selects exact adcode and source record", await page.evaluate(() => window.__app.state.selectedAdminArea?.adcode === "130123" && document.getElementById("city-panel").dataset.adcode === "130123"));
   await page.waitForFunction(() => document.getElementById("map").dataset.adminSelection === "130123");
-  check("county selection draws and frames real geometry", await page.evaluate(() => window.__app.adminAreas.selected?.geometry_bbox?.length === 4 && window.__app.adminAreas.pathCount === 78));
+  check("county selection draws and frames real geometry", await page.evaluate(() => window.__app.adminAreas.selected?.geometry_bbox?.length === 4 && window.__app.adminAreas.pathCount === 376));
   check("county record preserves vertices and null statistics", (await page.locator("#city-panel").innerText()).includes("259") && (await page.locator("#city-panel").innerText()).includes("null / 未接入"));
   await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5a-county-selection.png") });
   await page.keyboard.press("Escape");
   await search("130100");
   check("adcode search selects Shijiazhuang prefecture geometry", await page.evaluate(() => window.__app.state.selectedAdminArea?.adcode === "130100" && window.__app.state.selectedAdminArea?.level === "prefecture"));
+  await page.keyboard.press("Escape");
+
+  await search("650100");
+  check("nationwide adcode search selects Urumqi real geometry", await page.evaluate(() => window.__app.state.selectedAdminArea?.adcode === "650100" && window.__app.state.selectedAdminArea?.level === "prefecture" && document.getElementById("map").dataset.adminSelection === "650100"));
+  check("Urumqi geometry detail exposes national source and Xinjiang parent path", (await page.locator("#city-panel").innerText()).includes("650000_full.json") && (await page.locator("#city-panel").innerText()).includes("新疆维吾尔自治区乌鲁木齐市") && (await page.locator("#city-panel").innerText()).includes("137"));
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5d-urumqi-desktop.png") });
+  await page.keyboard.press("Escape");
+  await search("Urumqi");
+  check("English Urumqi search retains protected Natural Earth/admin identity", await page.evaluate(() => window.__app.state.selectedCity?.id === "ne-1159151531" && window.__app.state.selectedCity?.official_city?.adcode === "650100"));
+  await page.locator(".cv-open").click();
+  await page.waitForSelector('[data-official-city="650100"]', { timeout: 10000 });
+  check("Urumqi City View opens official 650100 record", await page.locator('[data-official-city="650100"]').count() === 1);
+  await page.keyboard.press("Escape"); await page.waitForTimeout(300);
+  if (await page.locator("#city-panel").isVisible()) await page.keyboard.press("Escape");
+  await search("460300");
+  check("Sansha search frames real geometry despite null representative cell", await page.evaluate(() => window.__app.state.selectedAdminArea?.adcode === "460300" && window.__app.state.selectedAdminArea?.cell === null && window.__app.state.selectedAdminArea?.source_vertex_count === 599 && document.getElementById("map").dataset.adminSelection === "460300"));
+  check("Sansha detail reports no grid cell without geometry substitution", (await page.locator("#city-panel").innerText()).includes("无网格中心落入几何") && (await page.locator("#city-panel").innerText()).includes("599"));
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5d-sansha-no-cell.png") });
   await page.keyboard.press("Escape");
 
   await search("南京市");
@@ -610,11 +640,17 @@ try {
   await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5c-explorer-desktop.png") });
   await page.locator("[data-query]").fill("");
   await page.locator("[data-level]").selectOption("prefectures");
-  check("Explorer exposes all 35 Hebei/Jiangsu/Zhejiang prefectures", await page.locator(".adv-main [data-id]").count() === 35);
+  check("Explorer exposes all 333 national prefectures without the old 200-row cap", await page.locator(".adv-main [data-id]").count() === 333 && (await page.locator("[data-level]").innerText()).includes("全国地级几何 · 333/333"));
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5d-explorer-nationwide.png") });
   await page.locator("[data-query]").fill("浙江省");
   check("Explorer province path filters exactly 11 Zhejiang prefectures", await page.locator(".adv-main [data-id]").count() === 11);
   await page.locator("[data-query]").fill("南京市");
   check("Explorer isolates Nanjing prefecture by exact name", await page.locator(".adv-main [data-id]").count() === 1 && await page.locator('[data-id="320100"]').count() === 1);
+  await page.locator("[data-query]").fill("新疆维吾尔自治区");
+  check("Explorer province path filters exactly 14 Xinjiang prefectures", await page.locator(".adv-main [data-id]").count() === 14 && await page.locator('[data-id="650100"]').count() === 1);
+  await page.locator('[data-id="650100"]').click(); await page.waitForTimeout(800);
+  check("Explorer Xinjiang row selects the same nationwide real geometry", await page.evaluate(() => window.__app.state.selectedAdminArea?.adcode === "650100" && document.getElementById("map").dataset.adminSelection === "650100"));
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5d-explorer-xinjiang.png") });
   await page.locator(".adv-close").click();
 
   check("optional counties contract is explicitly empty", await page.evaluate(async () => (await window.__app.loadCounties()).status === "empty_phase_1"));
@@ -631,14 +667,20 @@ try {
   await mobile.locator("#search-input").fill("正定县"); await mobile.locator("#search-input").press("Enter"); await mobile.waitForTimeout(1100);
   check("mobile county search selects exact geometry record", await mobile.evaluate(() => window.__app.state.selectedAdminArea?.adcode === "130123" && document.getElementById("city-panel").dataset.adcode === "130123"));
   await mobile.waitForFunction(() => document.getElementById("map").dataset.adminSelection === "130123");
-  check("mobile real county outline is drawn after selection", await mobile.evaluate(() => window.__app.adminAreas.selected?.main?.length > 0 && window.__app.adminAreas.pathCount === 78));
+  check("mobile real county outline is drawn after selection", await mobile.evaluate(() => window.__app.adminAreas.selected?.main?.length > 0 && window.__app.adminAreas.pathCount === 376));
   await mobile.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5a-mobile-county.png") });
   await mobile.locator("#search-input").fill("南京市"); await mobile.locator("#search-input").press("Enter"); await mobile.waitForTimeout(1100);
-  check("mobile Nanjing prefecture search draws expanded real geometry", await mobile.evaluate(() => window.__app.state.selectedAdminArea?.adcode === "320100" && window.__app.adminAreas.pathCount === 78 && document.getElementById("map").dataset.adminSelection === "320100"));
+  check("mobile Nanjing prefecture search draws expanded real geometry", await mobile.evaluate(() => window.__app.state.selectedAdminArea?.adcode === "320100" && window.__app.adminAreas.pathCount === 376 && document.getElementById("map").dataset.adminSelection === "320100"));
   check("mobile Nanjing geometry detail and City View link have no overflow", await mobile.locator('[data-admin-city-view="ne-1159151385"]').count() === 1 && await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   await checkButtonContrast(mobile, '#city-panel [data-sources]', "mobile Nanjing source button");
   await checkButtonContrast(mobile, '#city-panel [data-admin-city-view="ne-1159151385"]', "mobile Nanjing City View button");
   await mobile.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5c-mobile-nanjing.png") });
+  await mobile.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5d-mobile-nanjing.png") });
+  await mobile.keyboard.press("Escape");
+  await mobile.locator("#search-input").fill("650100"); await mobile.locator("#search-input").press("Enter"); await mobile.waitForTimeout(1100);
+  check("mobile nationwide adcode search selects Urumqi geometry", await mobile.evaluate(() => window.__app.state.selectedAdminArea?.adcode === "650100" && window.__app.adminAreas.pathCount === 376 && document.getElementById("map").dataset.adminSelection === "650100"));
+  check("mobile Urumqi geometry detail has no horizontal overflow", (await mobile.locator("#city-panel").innerText()).includes("新疆维吾尔自治区乌鲁木齐市") && await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  await mobile.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5d-mobile-urumqi.png") });
   await mobile.keyboard.press("Escape");
   for (const spec of [{ zh: "南京", en: "Nanjing", id: "ne-1159151385", cell: "8635", samples: "35721" }, { zh: "宁波", en: "Ningbo", id: "ne-1159149925", cell: "9373", samples: "34859" }]) {
     await mobile.locator("#search-input").fill(spec.zh); await mobile.locator("#search-input").press("Enter"); await mobile.waitForTimeout(1100);
@@ -677,7 +719,7 @@ try {
   await trailer.close();
 
   const report = {
-    phase: "Phase 5C", browser: browser.version(), assertions: results.length, passed: results.filter((r) => r.pass).length,
+    phase: "Phase 5D", browser: browser.version(), assertions: results.length, passed: results.filter((r) => r.pass).length,
     failed: results.filter((r) => !r.pass).length, consoleErrors: errors, failedRequests, results,
   };
   await writeFile(path.join(ROOT, "docs", "browser-report.json"), JSON.stringify(report, null, 2) + "\n");

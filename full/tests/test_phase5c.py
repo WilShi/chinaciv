@@ -62,7 +62,7 @@ class Phase5CSourceTest(unittest.TestCase):
             self.assertIsNotNone(manifest[name]["retrieved"])
 
     def test_exact_mca_crosswalk_and_scope_inventories(self):
-        source = interim("datav_admin_geometry")["features"]
+        source = [feature for feature in interim("datav_admin_geometry")["features"] if feature["source_file"] in SCOPES]
         mca = {row["adcode"]: row for row in interim("mca_2023_codes")["rows"]}
         self.assertEqual(len(source), 78)
         self.assertEqual(len({feature["adcode"] for feature in source}), 78)
@@ -83,6 +83,7 @@ class Phase5COutputTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.doc = web("admin_areas")
+        cls.areas = [area for area in cls.doc["areas"] if area["source_file"] in SCOPES]
         cls.world = web("world")
         cls.source = {feature["adcode"]: feature for feature in interim("datav_admin_geometry")["features"]}
         cls.proj = MapProjection(**cls.world["projection"])
@@ -90,12 +91,15 @@ class Phase5COutputTest(unittest.TestCase):
 
     def test_scope_coverage_full_paths_and_no_national_claim(self):
         self.assertEqual(self.doc["version"], 2)
-        self.assertEqual(self.doc["status"], "partial_phase_5c")
-        self.assertEqual(self.doc["scope"]["province_adcodes"], ["130000", "320000", "330000"])
+        self.assertEqual(self.doc["status"], "partial_phase_5d")
+        self.assertEqual(len(self.doc["scope"]["province_adcodes"]), 31)
         self.assertEqual(self.doc["scope"]["county_parent_adcodes"], ["130100", "320100", "330200"])
         self.assertIn("不是全国县级完整覆盖", self.doc["scope"]["description"])
-        self.assertEqual(self.doc["coverage"]["features"], 78)
-        self.assertEqual(self.doc["coverage"]["prefecture_scopes"], {"130000": 11, "320000": 13, "330000": 11})
+        self.assertEqual(self.doc["coverage"]["features"], 376)
+        self.assertEqual(self.doc["coverage"]["prefecture"], {"included": 333, "inventory": 333, "scope": "MCA 2023 全国333个地级单位完整覆盖"})
+        self.assertEqual(self.doc["coverage"]["prefecture_scopes"]["130000"], 11)
+        self.assertEqual(self.doc["coverage"]["prefecture_scopes"]["320000"], 13)
+        self.assertEqual(self.doc["coverage"]["prefecture_scopes"]["330000"], 11)
         self.assertEqual(self.doc["coverage"]["county_scopes"], {"130100": 22, "320100": 11, "330200": 10})
         self.assertEqual(self.doc["coverage"]["prefecture"]["inventory"], 333)
         self.assertEqual(self.doc["coverage"]["county"]["inventory"], 2842)
@@ -113,8 +117,9 @@ class Phase5COutputTest(unittest.TestCase):
             self.assertEqual((area["full"], area["province_name"], area["parent_name"], area["parent_adcode"]), (full, province, parent_name, parent))
 
     def test_every_ring_vertex_bbox_and_null_statistic_recomputes(self):
-        self.assertEqual(sum(area["source_vertex_count"] for area in self.doc["areas"]), 24387)
-        for area in self.doc["areas"]:
+        self.assertEqual(len(self.areas), 78)
+        self.assertEqual(sum(area["source_vertex_count"] for area in self.areas), 24387)
+        for area in self.areas:
             feature = self.source[area["adcode"]]
             source_polygons = polygons(feature["geometry"])
             expected = [[[round(x, 2), round(y, 2)] for x, y in (self.proj(lon, lat) for lon, lat in ring)] for polygon in source_polygons for ring in polygon]
@@ -129,12 +134,12 @@ class Phase5COutputTest(unittest.TestCase):
                 self.assertIsNone(area[key], (area["adcode"], key))
 
     def test_representative_cells_and_required_city_protection(self):
-        for area in self.doc["areas"]:
+        for area in self.areas:
             expected = representative(self.source[area["adcode"]], area["main"], self.grid, self.proj)
             for key in ("x", "y", "cell", "representative_point_source", "representative_cell_semantics", "cell_note"):
                 self.assertEqual(area[key], expected[key], (area["adcode"], key))
-        self.assertEqual(self.doc["coverage"]["with_representative_cell"], 78)
-        self.assertEqual(self.doc["coverage"]["without_representative_cell"], 0)
+        self.assertEqual(self.doc["coverage"]["with_representative_cell"], 375)
+        self.assertEqual(self.doc["coverage"]["without_representative_cell"], 1)
         cities = web("cities")
         validate_required_cities(cities)
         for city_id, adcode, cell in (("ne-1159151385", "320100", 8635), ("ne-1159149925", "330200", 9373)):

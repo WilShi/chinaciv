@@ -65,11 +65,11 @@ class Phase5AOutputTest(unittest.TestCase):
         cls.grid = HexGrid(**cls.world["grid"])
 
     def test_scoped_coverage_and_no_province_relabel(self):
-        self.assertEqual(self.doc["status"], "partial_phase_5c")
+        self.assertEqual(self.doc["status"], "partial_phase_5d")
         self.assertEqual(self.doc["sources"], ["mca_2023_codes", "datav_admin_geometry"])
         coverage = self.doc["coverage"]
-        self.assertEqual(coverage["features"], 78)
-        self.assertEqual(coverage["prefecture"]["included"], 35)
+        self.assertEqual(coverage["features"], 376)
+        self.assertEqual(coverage["prefecture"]["included"], 333)
         self.assertEqual(coverage["county"]["included"], 43)
         self.assertEqual(len(self.areas), 33)
         self.assertEqual(sum(area["level"] == "prefecture" for area in self.areas), 11)
@@ -111,8 +111,8 @@ class Phase5AOutputTest(unittest.TestCase):
             else:
                 self.assertEqual(area["representative_cell_semantics"], "no_grid_cell_inside")
         self.assertEqual(with_cell, 33)
-        self.assertEqual(self.doc["coverage"]["with_representative_cell"], 78)
-        self.assertEqual(self.doc["coverage"]["without_representative_cell"], 0)
+        self.assertEqual(self.doc["coverage"]["with_representative_cell"], 375)
+        self.assertEqual(self.doc["coverage"]["without_representative_cell"], 1)
         grid = HexGrid(radius=25, cols=1, rows=1)
         square = [[10, 10], [11, 10], [11, 11], [10, 11], [10, 10]]
         no_cell = representative({"center": [0, 0], "centroid": [0, 0]}, [square], grid, lambda lon, lat: (lon, lat))

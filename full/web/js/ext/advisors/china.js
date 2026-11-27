@@ -201,11 +201,12 @@ function explorer(ctx) {
   const airports = app.data.infrastructure?.airports || [];
   const earthquakes = app.data.disasters?.events || [];
   const adminAreas = app.data.admin_areas?.areas || [];
+  const adminCoverage = app.data.admin_areas?.coverage || {};
   const levels = {
     provinces: { label: "省级区域", rows: data.levels.states.rows.map((r) => { const source = app.data.states[r.ref]; return { id: r.key, name: r.name, ...r.v, ...Object.fromEntries(Object.keys(SOCIO).map((key) => [key, socioValue(source, key)])) }; }), metrics: ["population", "gdp", ...Object.keys(SOCIO)] },
     cities: { label: "Natural Earth 城市点 + 审核行政区指标", rows: data.levels.metros.rows.map((r) => ({ id: r.key, name: r.name, x: r.ref.x, y: r.ref.y, cell: r.ref.cell, ...r.v, official_gdp: r.ref.official_city?.gdp_million_cny ?? null, official_students: r.ref.official_city?.higher_education_students ?? null, official_doctors: r.ref.official_city?.doctors ?? null })), metrics: ["population", "official_gdp", "official_students", "official_doctors"] },
-    prefectures: { label: "地级几何 · 冀苏浙35/333", rows: adminAreas.filter((r) => r.level === "prefecture").map((r) => ({ ...r, state: r.province_name })), metrics: [] },
-    counties: { label: "县级几何 · 石家庄/南京/宁波43/2842", rows: adminAreas.filter((r) => r.level === "county").map((r) => ({ ...r, state: `${r.province_name}${r.parent_name}` })), metrics: [] },
+    prefectures: { label: `全国地级几何 · ${adminCoverage.prefecture?.included ?? 0}/${adminCoverage.prefecture?.inventory ?? 333}`, rows: adminAreas.filter((r) => r.level === "prefecture").map((r) => ({ ...r, state: r.province_name })), metrics: [] },
+    counties: { label: `县级几何 · 石家庄/南京/宁波${adminCoverage.county?.included ?? 0}/${adminCoverage.county?.inventory ?? 2842}`, rows: adminAreas.filter((r) => r.level === "county").map((r) => ({ ...r, state: `${r.province_name}${r.parent_name}` })), metrics: [] },
     power: { label: "WRI 电厂", rows: resources.filter((r) => r.source === "wri_power"), metrics: ["capacity_mw", "commissioning_year"] },
     deposits: { label: "MRDS 矿床记录", rows: resources.filter((r) => r.source === "usgs_mrds"), metrics: [] },
     airports: { label: "机场", rows: airports, metrics: ["passengers", "cargo_tonnes", "movements", "elevation_ft"] },
@@ -224,8 +225,10 @@ function explorer(ctx) {
     const rows = level.rows.filter((r) => (!q || `${r.name || ""} ${r.state || ""} ${r.id || ""}`.toLocaleLowerCase().includes(q)) && (!state.metric || state.min === "" || !Number.isFinite(r[state.metric]) || r[state.metric] >= state.min));
     rows.sort((a, b) => state.metric ? (b[state.metric] ?? -Infinity) - (a[state.metric] ?? -Infinity) : String(a.name).localeCompare(String(b.name)));
     const max = Math.max(...rows.map((r) => r[state.metric]).filter(Number.isFinite), 1);
+    // The nationwide prefecture release must expose all 333 rows, not hide 133 behind a display cap.
+    const pageRows = state.level === "prefectures" ? rows : rows.slice(0, 200);
     el.querySelector("[data-chart]").innerHTML = state.metric ? rows.slice(0, 10).map((r) => bar(r.name, r[state.metric], max, fmt(r[state.metric]), r.id)).join("") : "";
-    el.querySelector("[data-table]").innerHTML = `<p class="adv-note">${rows.length.toLocaleString()} / ${level.rows.length.toLocaleString()} 条真实记录</p><table><thead><tr><th>名称</th><th>省份</th><th>${esc(state.metric ? metricLabel(state.metric) : "数值不可用")}</th></tr></thead><tbody>${rows.slice(0, 200).map((r) => `<tr><td><button type="button" data-id="${esc(r.id)}">${esc(r.name)}</button></td><td>${txt(r.state)}</td><td>${state.metric ? fmt(r[state.metric]) : "null / 不适用"}</td></tr>`).join("")}</tbody></table>`;
+    el.querySelector("[data-table]").innerHTML = `<p class="adv-note">${rows.length.toLocaleString()} / ${level.rows.length.toLocaleString()} 条真实记录</p><table><thead><tr><th>名称</th><th>省份</th><th>${esc(state.metric ? metricLabel(state.metric) : "数值不可用")}</th></tr></thead><tbody>${pageRows.map((r) => `<tr><td><button type="button" data-id="${esc(r.id)}">${esc(r.name)}</button></td><td>${txt(r.state)}</td><td>${state.metric ? fmt(r[state.metric]) : "null / 不适用"}</td></tr>`).join("")}</tbody></table>`;
     installRowLinks(el, app, rows);
   };
   el.querySelector("[data-level]").onchange = (e) => { state.level = e.target.value; state.metric = levels[state.level].metrics[0] || ""; render(); };
