@@ -167,7 +167,7 @@ class ChinaCoreTest(unittest.TestCase):
             self.assertEqual(doc["status"], "empty_phase_1")
             self.assertEqual(doc[key], [])
             self.assertIn("不表示", doc["note"])
-        for name, key in {"resources": "items", "infrastructure": "roads", "disasters": "events"}.items():
+        for name, key in {"resources": "items", "disasters": "events"}.items():
             self.assertEqual(load(name)["status"], "partial_phase_3")
             self.assertTrue(load(name)[key])
         citizens = load("citizens")
@@ -191,6 +191,11 @@ class ChinaCoreTest(unittest.TestCase):
         self.assertEqual(military["national"]["active_duty_census_2020"]["total"], 2000000)
         self.assertEqual(military["installations"], [])
         self.assertEqual(military["ranges"], [])
+        infrastructure = load("infrastructure")
+        self.assertEqual(infrastructure["status"], "partial_phase_4b")
+        self.assertEqual(len(infrastructure["ports"]), 23)
+        self.assertEqual(infrastructure["ports_status"], "throughput_only_locations_unavailable")
+        self.assertTrue(all(port["cell"] is None for port in infrastructure["ports"]))
 
     def test_no_us_production_metrics_or_labels_in_china_data(self):
         text = "\n".join(p.read_text(encoding="utf-8") for p in DATA.glob("*.json"))

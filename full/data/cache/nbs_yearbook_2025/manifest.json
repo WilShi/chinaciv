@@ -39,6 +39,14 @@
     "sha256": "c6e1cae36a5281de04fc046b89557403a13239dee1511262f6e2861057a4aae1",
     "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-13.jpg"
   },
+  "C16-25.jpg": {
+    "bytes": 227715,
+    "content_type": "image/jpeg",
+    "final_url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-25.jpg",
+    "retrieved": "2026-11-27T09:40:28+00:00",
+    "sha256": "c4d8e1b11221e467141caf6d4092bcdb4a8c07d57e140be9bcc6e1bb97c92e68",
+    "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-25.jpg"
+  },
   "C20-07.jpg": {
     "bytes": 163716,
     "content_type": "image/jpeg",

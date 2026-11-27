@@ -10,7 +10,7 @@ from ..core.store import load_interim, write_web
 from .physical import clip_polyline, river_runs
 from .spatial import load_source, place_point, province_shapes
 
-REQUIRES = ["_world", "natural_earth_transport", "ourairports", "caac_2024"]
+REQUIRES = ["_world", "natural_earth_transport", "ourairports", "caac_2024", "nbs_yearbook_2025"]
 PRODUCES = ["infrastructure.json"]
 
 # Reviewed CAAC row name → IATA. Every IATA is checked against OurAirports;
@@ -29,6 +29,7 @@ CAAC_IATA = {
     "桂林/两江": "KWL", "丽江/三义": "LJG", "西双版纳/嘎洒": "JHG", "喀什/徕宁": "KHG", "长春/龙嘉": "CGQ",
 }
 MILITARY_NAME = re.compile(r"\b(air base|military|army|navy|air force|pla|garrison)\b", re.I)
+PORT_ORDER = ["dalian", "yingkou", "qinhuangdao", "tianjin", "yantai", "weihai", "qingdao", "rizhao", "shanghai", "lianyungang", "ningbo_zhoushan", "taizhou", "wenzhou", "fuzhou", "xiamen", "shantou", "shenzhen", "guangzhou", "zhanjiang", "beihai", "fangcheng", "haikou", "basuo"]
 
 
 def norm(text):
@@ -106,6 +107,7 @@ def build():
     transport = load_source("natural_earth_transport")
     our = load_source("ourairports")
     caac = load_source("caac_2024")
+    nbs = load_source("nbs_yearbook_2025")
     grid = HexGrid(**world["grid"])
     proj = MapProjection(**world["projection"])
     shape_index, geo_ids = province_shapes(world)
@@ -135,22 +137,43 @@ def build():
             "home_link": source["home_link"], "wikipedia_link": source["wikipedia_link"],
         })
     airports.sort(key=lambda a: (-(a["passengers"] if a["passengers"] is not None else -1), a["id"]))
+    port_values = nbs["tables"]["C16-25"]["values"]
+    port_total = port_values["total"]["values"]["coastal_cargo_throughput_10k_tonnes"]
+    ports = []
+    for list_order, port_id in enumerate(PORT_ORDER, 1):
+        row = port_values[port_id]
+        value = row["values"]["coastal_cargo_throughput_10k_tonnes"]
+        ports.append({
+            "id": f"nbs16-25-{port_id}", "name": row["name"], "type": "coastal", "year": 2024,
+            "source": "nbs_yearbook_2025", "source_ids": ["nbs_yearbook_2025"], "source_table": "C16-25",
+            "rank": None, "list_order": list_order, "tons_10k": value, "tons": value * 10000,
+            "foreign": None, "domestic": None, "imports": None, "exports": None,
+            "state": None, "province_id": None, "coordinates": None, "x": None, "y": None, "cell": None,
+            "location_status": "unavailable_not_reviewed", "point_accuracy": None,
+        })
+    assert len(ports) == 23 and port_total == 1121779
+    port_statistics = {
+        "year": 2024, "source_table": "C16-25", "unit": "10,000 metric tonnes",
+        "total_10k_tonnes": port_total, "total_tonnes": port_total * 10000,
+        "named_ports": len(ports), "reviewed_locations": 0,
+        "note": "全国沿海规模以上港口总计为发布控制行，不是23个列出港口求和；吞吐量不是贸易额。坐标未独立审核，全部为 null，不生成地图点位。",
+    }
     roads = transport_links(transport, "roads", proj, grid, world["width"], world["height"], shape_index)
     rail = transport_links(transport, "rail", proj, grid, world["width"], world["height"], shape_index)
     write_web("infrastructure.json", {
-        "version": 2, "status": "partial_phase_3",
-        "vintage": {"transport": transport["vintage"], "airports": our["vintage"], "caac": caac["vintage"]},
-        "sources": ["natural_earth_transport", "ourairports", "caac_2024"],
+        "version": 2, "status": "partial_phase_4b",
+        "vintage": {"transport": transport["vintage"], "airports": our["vintage"], "caac": caac["vintage"], "ports": nbs["vintage"]},
+        "sources": ["natural_earth_transport", "ourairports", "caac_2024", "nbs_yearbook_2025"],
         "rules": {
             "roads": "Natural Earth v5.1.2 道路按 4 km 采样并吸附到相邻六边形中心。expressway/主要公路为 class 0，其余为 class 1；不是 Interstate、导航网络或交通量。",
             "rail": "Natural Earth v5.1.2 铁路按 4 km 采样吸附。scale rank ≤5 为展示 tier 0，其余 tier 1；不是完整、当前铁路网。",
             "airports": "OurAirports 非关闭机场点，排除名称明确为军事基地的记录。海拔只用英尺。CAAC 通过审核 IATA 或唯一源中文名连接；不匹配不猜坐标。",
-            "ports": "没有审核完成的港口点位与吞吐量交叉表，保持空列表，不表示零港口。",
+            "ports": "NBS 16-25 的2024年沿海港口货物吞吐量，23个名称行加全国控制；万吨转换为公吨。点位未独立审核，坐标/网格/省份均为 null，不排名、不生成地图 glyph。",
         },
         "road_classes": [{"id": "expressway", "name": "高速/主要公路（Natural Earth）"}, {"id": "other_road", "name": "其他概化道路"}],
         "rail_tiers": [{"id": "prominent", "name": "较显著铁路（源 scale rank ≤5）"}, {"id": "other_rail", "name": "其他概化铁路"}],
         "hubs": {"L": "CAAC 旅客 ≥2000万（展示）", "M": "CAAC 旅客 ≥500万（展示）", "S": "CAAC 旅客 >0（展示）", "N": "无已连接 CAAC 数据"},
-        "roads": roads, "rail": rail, "ports": [], "ports_status": "unavailable_not_zero", "airports": airports,
+        "roads": roads, "rail": rail, "ports": ports, "ports_status": "throughput_only_locations_unavailable", "port_statistics": port_statistics, "airports": airports,
         "caac": {"title": caac["title"], "period": caac["period"], "source_rows": len(caac["airports"]), "joined": len(joins), "unmatched": unmatched, "published_total": caac["total"], "notes": caac["notes"], "units": caac["units"]},
     })
-    print(f"    roads {len(roads)}, rail {len(rail)}, airports {len(airports)}, CAAC joined {len(joins)}/{len(caac['airports'])}")
+    print(f"    roads {len(roads)}, rail {len(rail)}, airports {len(airports)}, ports {len(ports)} throughput-only, CAAC joined {len(joins)}/{len(caac['airports'])}")

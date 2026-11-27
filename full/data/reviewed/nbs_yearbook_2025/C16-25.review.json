@@ -1,0 +1,12 @@
+{
+  "table_title": "沿海港口货物吞吐量",
+  "row_order_reviewed": true,
+  "verification": "two independent RapidOCR passes: original and autocontrast/sharpened image; exact normalized numeric token agreement",
+  "accepted_rows": 24,
+  "source_sha256": "c4d8e1b11221e467141caf6d4092bcdb4a8c07d57e140be9bcc6e1bb97c92e68",
+  "csv_sha256": "fa50593914ca70ab9e2f4ea65411d652b3def0e8647c9710402200bf8edbdc5b",
+  "ocr_original_sha256": "794c02bf07938ba2a37b4c44d965bde23e3ac28933113cbb8f206f5929d6ab34",
+  "ocr_enhanced_sha256": "937ab1b73fb94f1787b122fc60751741d04698ca71befe39c8aff62bf471acd6",
+  "notes": "2024 column only: national total plus 23 named coastal ports, source unit 万吨 (10,000 metric tonnes). The national total is a published control, not a required sum of the 23 displayed ports. Historical columns are not used. Names preserve the printed row order and are not a throughput rank. Coordinates are independently unreviewed and remain null downstream. Footnotes on Ningbo-Zhoushan/Yantai/Xiamen historical scope do not alter the selected 2024 values.",
+  "rejected_fields": []
+}

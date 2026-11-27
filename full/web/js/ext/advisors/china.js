@@ -69,6 +69,8 @@ function commerce(ctx) {
   const infra = app.data.infrastructure;
   const freightRows = app.data.states.filter((row) => row.freight_2024?.volume_10k_tonnes != null).sort((a, b) => b.freight_2024.volume_10k_tonnes - a.freight_2024.volume_10k_tonnes);
   const freightMax = freightRows[0]?.freight_2024.volume_10k_tonnes || 1;
+  const ports = infra?.ports || [];
+  const portStats = infra?.port_statistics;
   if (!infra) { el.innerHTML = `<p class="adv-empty pad">infrastructure.json 不可用。</p>`; return; }
   const fields = {
     passengers: { label: "旅客吞吐量", unit: "人次（非登机人数）" },
@@ -76,13 +78,21 @@ function commerce(ctx) {
     movements: { label: "起降量", unit: "架次" },
   };
   const state = { metric: "passengers", query: "", caacOnly: false };
-  el.innerHTML = `<h3>省级货运 · NBS 2024</h3><p class="adv-note">货运总量单位为万吨，不是 OD 流、贸易额或运输路径；不分地区行未分配给省份。</p><div data-freight-chart>${freightRows.slice(0, 10).map((row) => `<div data-freight-value="${row.freight_2024.volume_10k_tonnes}">${bar(row.name, row.freight_2024.volume_10k_tonnes, freightMax, fmt(row.freight_2024.volume_10k_tonnes, "万吨"), row.abbr)}</div>`).join("")}</div><h3>机场与概化交通</h3><p class="adv-note">OurAirports ${infra.airports.length} 个点位；CAAC 审核连接 ${infra.caac.joined}/${infra.caac.source_rows}。港口、货运 OD 保持不可用，不生成示意记录。</p>
+  let portQuery = "";
+  el.innerHTML = `<h3>省级货运 · NBS 2024</h3><p class="adv-note">货运总量单位为万吨，不是 OD 流、贸易额或运输路径；不分地区行未分配给省份。</p><div data-freight-chart>${freightRows.slice(0, 10).map((row) => `<div data-freight-value="${row.freight_2024.volume_10k_tonnes}">${bar(row.name, row.freight_2024.volume_10k_tonnes, freightMax, fmt(row.freight_2024.volume_10k_tonnes, "万吨"), row.abbr)}</div>`).join("")}</div><section data-ports><h3>沿海港口货物吞吐量 · NBS 16-25</h3><p class="adv-note">2024 年，源单位万吨。全国控制 ${fmt(portStats?.total_10k_tonnes, "万吨")}，不是 ${ports.length} 个列出港口求和；吞吐量不是贸易额。表内顺序不是排名，坐标未审核，全部为 null，不生成地图 glyph。</p><label class="china-filter">搜索沿海港口 <input type="search" data-port-query aria-label="搜索沿海港口"></label><div data-port-table></div></section><h3>机场与概化交通</h3><p class="adv-note">OurAirports ${infra.airports.length} 个点位；CAAC 审核连接 ${infra.caac.joined}/${infra.caac.source_rows}。货运 OD 保持不可用，不生成示意路径。</p>
     <div class="adv-row" role="group" aria-label="机场指标">${Object.entries(fields).map(([key, f]) => `<button type="button" data-metric="${key}" aria-pressed="${key === state.metric}">${f.label}</button>`).join("")}</div>
     <label class="china-filter">搜索机场/IATA/ICAO <input type="search" data-query aria-label="搜索机场"></label>
     <label class="china-filter"><input type="checkbox" data-caac> 仅显示已连接 CAAC 的机场</label>
     <div class="adv-row"><button type="button" data-toggle="roads">切换道路</button><button type="button" data-toggle="rail">切换铁路</button><button type="button" data-toggle="hubs">切换机场</button></div>
     <p class="adv-note">道路 ${infra.roads.length.toLocaleString()} 条相邻网格连接 · 铁路 ${infra.rail.length.toLocaleString()} 条；Natural Earth v5.1.2 概化线，不是导航或交通量。</p>
     <div data-chart></div><div data-table></div><p class="adv-note">CAAC 2024：旅客为人次，货邮为吨，起降为架次；不使用 enplanements、cargo_lbs 或 FAA 等级。</p>`;
+  const renderPorts = () => {
+    const query = portQuery.toLocaleLowerCase();
+    const rows = ports.filter((port) => !query || port.name.toLocaleLowerCase().includes(query));
+    el.querySelector("[data-port-table]").innerHTML = `<p class="adv-note">${rows.length} / ${ports.length} 个名称行；全国控制 ${fmt(portStats?.total_tonnes, "吨")}。</p><table><thead><tr><th>港口</th><th>2024 吞吐量</th><th>换算</th><th>位置</th></tr></thead><tbody>${rows.map((port) => `<tr data-port-row="${port.id}" data-port-tonnes="${port.tons}"><td>${esc(port.name)}</td><td>${fmt(port.tons_10k, "万吨")}</td><td>${fmt(port.tons, "吨")}</td><td>null / 未审核</td></tr>`).join("")}</tbody></table>`;
+  };
+  el.querySelector("[data-port-query]").oninput = (event) => { portQuery = event.target.value; renderPorts(); };
+  renderPorts();
   const render = () => {
     const query = state.query.toLocaleLowerCase();
     const rows = infra.airports.filter((a) => (!state.caacOnly || a.caac_name) && (!query || `${a.name} ${a.iata || ""} ${a.icao || ""} ${a.caac_name || ""}`.toLocaleLowerCase().includes(query)));

@@ -54,6 +54,19 @@ test("Double First-Class tooltip is designation-based, not an R&D ranking or cam
   assert.equal(university.rank, null);
 });
 
+test("NBS coastal-port tooltip preserves metric tonnes and null-location semantics", () => {
+  const doc = JSON.parse(readFileSync(new URL("../web/data/infrastructure.json", import.meta.url), "utf8"));
+  const port = doc.ports.find((p) => p.id === "nbs16-25-shanghai");
+  const html = tips.port(port, { data: { infrastructure: doc } });
+  assert.match(html, /789,590,000/);
+  assert.match(html, /78,959 万吨/);
+  assert.match(html, /不是排名/);
+  assert.match(html, /坐标未独立审核/);
+  assert.doesNotMatch(html, /short tons|USACE|by tonnage/);
+  assert.equal(port.cell, null);
+  assert.equal(port.rank, null);
+});
+
 test("China null lens and adcode state resolution", () => {
   const world = {
     version: 2, grid: { radius: 25, cols: 2, rows: 1 }, width: 100, height: 50, margin: 0,

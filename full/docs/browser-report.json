@@ -1,8 +1,8 @@
 {
   "phase": "Phase 4B",
   "browser": "149.0.7827.55",
-  "assertions": 135,
-  "passed": 135,
+  "assertions": 138,
+  "passed": 138,
   "failed": 0,
   "consoleErrors": [],
   "failedRequests": [],
@@ -583,8 +583,10 @@
         "airports": 585,
         "caac": 65,
         "events": 851,
-        "ports": 0,
-        "portStatus": "unavailable_not_zero"
+        "ports": 23,
+        "portStatus": "throughput_only_locations_unavailable",
+        "portLocationsNull": true,
+        "mappedPorts": 0
       }
     },
     {
@@ -600,14 +602,30 @@
         "airports": 585,
         "caac": 65,
         "events": 851,
-        "ports": 0,
-        "portStatus": "unavailable_not_zero"
+        "ports": 23,
+        "portStatus": "throughput_only_locations_unavailable",
+        "portLocationsNull": true,
+        "mappedPorts": 0
       }
     },
     {
-      "name": "ports remain unavailable, not invented",
+      "name": "23 throughput-only ports have null locations and zero map glyphs",
       "pass": true,
-      "evidence": null
+      "evidence": {
+        "resources": 1905,
+        "wri": 852,
+        "mrds": 1053,
+        "mrdsNull": true,
+        "roads": 6657,
+        "rail": 1642,
+        "airports": 585,
+        "caac": 65,
+        "events": 851,
+        "ports": 23,
+        "portStatus": "throughput_only_locations_unavailable",
+        "portLocationsNull": true,
+        "mappedPorts": 0
+      }
     },
     {
       "name": "earthquake lens reconciles land zeros, offshore events and null water",
@@ -950,10 +968,25 @@
     {
       "name": "Commerce CAAC metric/search shows exact PVG cargo tonnes",
       "pass": true,
-      "evidence": "商贸顾问\n商贸\n\n机场、货运与概化交通。\n\n省级货运 · NBS 2024\n\n货运总量单位为万吨，不是 OD 流、贸易额或运输路径；不分地区行未分配给省份。\n\n安徽省\n441,542 万吨\n广东省\n371,959 万吨\n浙江省\n371,158 万吨\n山东省\n355,666 万吨\n江苏省\n319,944 万吨\n河南省\n293,441 万吨\n河北省\n270,712 万吨\n湖北省\n267,173 万吨\n内蒙古自治区\n251,474 万吨\n湖南省\n237,819 万吨\n机场与概化交通\n\nOurAirports 585 个点位；CAAC 审核连接 65/263。港口、货运 OD 保持不可用，不生成示意记录。\n\n旅客吞吐量\n货邮吞吐量\n起降量\n搜索机场/IATA/ICAO\n仅显示已连接 CAAC 的机场\n切换道路\n切换铁路\n切换机场\n\n道路 6,657 条相邻网格连接 · 铁路 1,642 条；Natural Earth v5.1.2 概化线，不是导航或交通量。\n\n上海/浦东\n3,778,331.004 吨\n机场\tIATA/ICAO\t货邮吞吐量\n上海/浦东\tPVG/ZSPD\t3,778,331.0"
+      "evidence": "商贸顾问\n商贸\n\n机场、货运与概化交通。\n\n省级货运 · NBS 2024\n\n货运总量单位为万吨，不是 OD 流、贸易额或运输路径；不分地区行未分配给省份。\n\n安徽省\n441,542 万吨\n广东省\n371,959 万吨\n浙江省\n371,158 万吨\n山东省\n355,666 万吨\n江苏省\n319,944 万吨\n河南省\n293,441 万吨\n河北省\n270,712 万吨\n湖北省\n267,173 万吨\n内蒙古自治区\n251,474 万吨\n湖南省\n237,819 万吨\n沿海港口货物吞吐量 · NBS 16-25\n\n2024 年，源单位万吨。全国控制 1,121,779 万吨，不是 23 个列出港口求和；吞吐量不是贸易额。表内顺序不是排名，坐标未审核，全部为 null，不生成地图 glyph。\n\n搜索沿海港口\n\n23 / 23 个名称行；全国控制 11,217,790,000 吨。\n\n港口\t2024 吞吐量\t换算\t位置\n大连\t31,930 万吨\t319,300,000 吨\tnull / 未审核\n营口\t21,858 万吨\t218,580,000 吨\tnull / 未审核\n秦皇岛\t18,740 万吨"
     },
     {
       "name": "Commerce retains honest port/freight gaps",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Commerce lists 23 NBS coastal ports and national control",
+      "pass": true,
+      "evidence": "商贸顾问\n商贸\n\n机场、货运与概化交通。\n\n省级货运 · NBS 2024\n\n货运总量单位为万吨，不是 OD 流、贸易额或运输路径；不分地区行未分配给省份。\n\n安徽省\n441,542 万吨\n广东省\n371,959 万吨\n浙江省\n371,158 万吨\n山东省\n355,666 万吨\n江苏省\n319,944 万吨\n河南省\n293,441 万吨\n河北省\n270,712 万吨\n湖北省\n267,173 万吨\n内蒙古自治区\n251,474 万吨\n湖南省\n237,819 万吨\n沿海港口货物吞吐量 · NBS 16-25\n\n2024 年，源单位万吨。全国控制 1,121,779 万吨，不是 23 个列出港口求和；吞吐量不是贸易额。表内顺序不是排名，坐标未审核，全部为 null，不生成地图 glyph。\n\n搜索沿海港口\n\n23 / 23 个名称行；全国控制 11,217,790,000 吨。\n\n港口\t2024 吞吐量\t换算\t位置\n大连\t31,930 万吨\t319,300,000 吨\tnull / 未审核\n营口\t21,858 万吨\t218,580,000 吨\tnull / 未审核\n秦皇岛\t18,740 万吨\t187,400,000 吨\tnull / 未审核\n天津\t57,931 万吨\t579,310,000 吨\tnull / 未审核\n烟台\t50,199 万吨\t501,990,000 吨\tnull / 未审核\n威海\t5,162 万吨\t51,620,000 吨\tnull / 未审核\n青岛\t71,227 万吨\t712,270,000 吨\tnull / 未审核\n日照\t62,270 万吨\t622,700,000 吨\tnull / 未审核\n上海\t78,959 万吨\t789,590,000 吨\tnull / 未审核\n连云港\t34,620 万吨\t346,200,000 吨\tnull / 未审核\n宁波-舟山\t137,709 万吨\t1,377,090,000 吨\tnull / 未审核\n台州\t8,518 万吨\t85,180,000 吨\tnull / 未审核\n温州\t9,021 万吨\t90,210,000 吨\tnull / 未审核\n福州\t33,512 万吨\t335,120,000 吨\tnull / 未审核\n厦门\t21,074 万吨\t210,740,000 吨\tnull / 未审核\n汕头\t3,804 万吨\t38,04"
+    },
+    {
+      "name": "Commerce port search shows exact Shanghai tonnes and null location",
+      "pass": true,
+      "evidence": "上海\t78,959 万吨\t789,590,000 吨\tnull / 未审核"
+    },
+    {
+      "name": "Commerce ports do not imply observed freight routes",
       "pass": true,
       "evidence": null
     },
@@ -1234,7 +1267,7 @@
         "lufs": -16.02,
         "truePeakDb": -1.44,
         "samplePeakDb": -1.45,
-        "renderMs": 12879,
+        "renderMs": 13148,
         "nodes": 1164,
         "chords": [
           0,

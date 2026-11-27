@@ -203,8 +203,9 @@ class TransportTest(unittest.TestCase):
     def test_transport_scope_and_no_navigation_or_ports_claim(self):
         self.assertIn("不是 Interstate", self.doc["rules"]["roads"])
         self.assertIn("不是完整", self.doc["rules"]["rail"])
-        self.assertEqual(self.doc["ports"], [])
-        self.assertEqual(self.doc["ports_status"], "unavailable_not_zero")
+        self.assertEqual(self.doc["ports_status"], "throughput_only_locations_unavailable")
+        self.assertEqual(len(self.doc["ports"]), 23)
+        self.assertEqual(self.doc["status"], "partial_phase_4b")
         self.assertEqual(self.doc["vintage"]["transport"], "Natural Earth v5.1.2（固定发布）")
 
 

@@ -207,10 +207,12 @@ try {
     events: window.__app.data.disasters.events.length,
     ports: window.__app.data.infrastructure.ports.length,
     portStatus: window.__app.data.infrastructure.ports_status,
+    portLocationsNull: window.__app.data.infrastructure.ports.every((p) => p.cell === null && p.x === null && p.y === null && p.coordinates === null && p.province_id === null),
+    mappedPorts: window.__app.mapArt.model.ports.length,
   }));
   check("real WRI/MRDS resource inventory and MRDS nulls", phase3.resources === 1905 && phase3.wri === 852 && phase3.mrds === 1053 && phase3.mrdsNull, phase3);
   check("real transport, airport and event inventories", phase3.roads === 6657 && phase3.rail === 1642 && phase3.airports === 585 && phase3.caac === 65 && phase3.events === 851, phase3);
-  check("ports remain unavailable, not invented", phase3.ports === 0 && phase3.portStatus === "unavailable_not_zero");
+  check("23 throughput-only ports have null locations and zero map glyphs", phase3.ports === 23 && phase3.portStatus === "throughput_only_locations_unavailable" && phase3.portLocationsNull && phase3.mappedPorts === 0, phase3);
   const earthquakeCoverage = await page.evaluate(() => {
     const app = window.__app, w = app.data.world;
     const lens = app.data.lenses.lenses.find((l) => l.id === "earthquakes");
@@ -303,6 +305,12 @@ try {
   const commerceText = await page.locator(".adv-main").innerText();
   check("Commerce CAAC metric/search shows exact PVG cargo tonnes", commerceText.includes("3,778,331.004") && commerceText.includes("吨"), commerceText.slice(0, 500));
   check("Commerce retains honest port/freight gaps", commerceText.includes("港口") && commerceText.includes("货运 OD"));
+  check("Commerce lists 23 NBS coastal ports and national control", await page.locator("[data-port-row]").count() === 23 && commerceText.includes("1,121,779 万吨") && commerceText.includes("不是 23 个列出港口求和"), commerceText.slice(0, 1000));
+  await page.locator("[data-port-query]").fill("上海");
+  const shanghaiPort = await page.locator('[data-port-row="nbs16-25-shanghai"]');
+  check("Commerce port search shows exact Shanghai tonnes and null location", await page.locator("[data-port-row]").count() === 1 && (await shanghaiPort.innerText()).includes("78,959 万吨") && (await shanghaiPort.innerText()).includes("789,590,000 吨") && (await shanghaiPort.innerText()).includes("null / 未审核"), await shanghaiPort.innerText());
+  check("Commerce ports do not imply observed freight routes", (await page.locator("[data-ports]").innerText()).includes("不是贸易额") && (await page.locator(".adv-main").innerText()).includes("货运 OD 保持不可用"));
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase4b-ports.png") });
   await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase3-commerce.png") });
   await page.locator('.adv-tabs [data-adv="culture"]').click(); await page.waitForTimeout(400);
   await page.locator("[data-year]").selectOption("2024");

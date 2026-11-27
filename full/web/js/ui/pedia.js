@@ -33,7 +33,7 @@ export function initPedia(data) {
     "资源与设施": () => `${h2("资源与交通设施")}
       <p>WRI v1.3.0 只展示容量 ≥500 MW 的中国电厂；容量 MW 与历史报告/估计 GWh 分开。MRDS 是矿床/地点记录，value=null，绝不作为运营矿山或产量。</p>
       <p>Natural Earth v5.1.2 道路/铁路为概化线，不是导航网络。OurAirports 提供机场点和英尺海拔；CAAC 2024 经审核 IATA 或唯一源中文名连接，旅客为人次、货邮为吨、起降为架次。</p>
-      <p>港口、货运 OD、页岩与军事点位保持不可用，不生成演示记录。</p>
+      <p>NBS 16-25 提供 23 个沿海港口名称行的 2024 货物吞吐量与全国控制；单位为万吨并换算公吨，位置未审核、全部为 null，不绘制港口点。货运 OD、页岩与军事点位保持不可用，不生成演示记录。</p>
       <table>${(data.resources?.types || []).map((t) => `<tr><td>${glyph(t, 20)}</td><td><b>${esc(t.name)}</b><br>${esc(t.description)}</td></tr>`).join("")}</table>`,
     "物理事件": () => `${h2("USGS 记录地震事件")}
       <p>固定查询为 M≥4.5、2020-01-01 至 2025-01-01（排他结束边界），17–55°N、72–136°E。只保留落入现有中国省级几何的事件点。</p>
@@ -43,7 +43,7 @@ export function initPedia(data) {
       <p>Phase 4A 加入 NBS 2025 年鉴与 2020 人口普查的官方核验字段：31 个省级公民背景、33 个行政区城市指标和 3 个未映射来源行。市民与城区只呈现有依据的省级背景，不生成就业城区、LQ 或徽章。</p>
       <p>Phase 4B 共有 19 个来源和 19 个透镜。高校模块加入 147 所第二轮双一流建设高校的官方 designation：143 所经教育部 2026 名单精确核验并以 DataV 城市中心示意定位，4 所名称不一致或军事院校保持未映射。点位不是校园坐标，名单按学校代码排序，不是 R&D、R1、在校生或商业排名。</p>
       <p>全国国防背景另有财政部 2025 决算、退役军人事务部 2024 约数和 2020 普查全国现役军人年龄/教育附录。军事点位、训练区、地区人员和县级退役军人仍不可用，空数组不表示零。</p>
-      <p>县级、港口、货运 OD、页岩、军事点位等仍未接入；相关界面显示“待接入”而不是生成演示值。开发艺术画廊与 trailer maker（含原合成音轨）位于 <code>dev/art.html</code> 和 <code>dev/trailer.html</code>。</p>`,
+      <p>县级、货运 OD、页岩、军事点位等仍未接入；相关界面显示“待接入”而不是生成演示值。开发艺术画廊与 trailer maker（含原合成音轨）位于 <code>dev/art.html</code> 和 <code>dev/trailer.html</code>。</p>`,
     "来源": () => `${h2("数据来源与缓存校验")}
       <p>当前共有 19 个来源：4 个初始只读缓存、Phase 2/3 的物理与设施来源、Phase 4A 的国家统计年鉴和人口普查年鉴，以及 Phase 4B 的高校/城市中心与全国公开国防背景来源。初始缓存取得时间为 null；后续下载与官方 JPG 均记录真实取得时间。以下 SHA-256 均在构建与检查中重新计算。</p>
       ${data.sources.map((s) => `<h4>${esc(s.title)}</h4><p>${esc(s.description)}<br><span class="muted">${esc(s.publisher)} · ${esc(s.license)}${s.vintage ? " · " + esc(s.vintage) : ""} · <a href="${esc(s.homepage)}" target="_blank" rel="noopener">产品/发布页</a></span></p>

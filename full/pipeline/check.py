@@ -46,7 +46,7 @@ OFFICIAL_LENSES = {
     "freight_2024": (("freight_2024", "volume_10k_tonnes"), "nbs_yearbook_2025", "commerce", "万吨", "int"),
 }
 EXPECTED_LENSES = CORE_LENSES | set(OFFICIAL_LENSES)
-NBS_YEARBOOK_FILES = {"left.htm", "C03-09.jpg", "C02-05.jpg", "C04-03.jpg", "C06-18.jpg", "C25-02.jpg", "C20-07.jpg", "C21-14.jpg", "C22-03.jpg", "C23-25.jpg", "C16-13.jpg"}
+NBS_YEARBOOK_FILES = {"left.htm", "C03-09.jpg", "C02-05.jpg", "C04-03.jpg", "C06-18.jpg", "C25-02.jpg", "C20-07.jpg", "C21-14.jpg", "C22-03.jpg", "C23-25.jpg", "C16-13.jpg", "C16-25.jpg"}
 NBS_CENSUS_FILES = {"left.htm", "A0105.jpg", "A0106.jpg", "A0701.jpg", "fu0101.jpg", "fu0103.jpg"}
 
 
@@ -634,8 +634,34 @@ def check_infrastructure(r, doc, ctx):
             if not (0 <= a < ctx["n"] and 0 <= b < ctx["n"]) or a == b or b not in grid.neighbours(a) or pair in seen:
                 r.fail(f"infrastructure.json {key}: nonadjacent/self/duplicate link {pair}")
             seen.add(pair)
-    if doc["ports"] != [] or doc.get("ports_status") != "unavailable_not_zero":
-        r.fail("infrastructure.json: ports must remain explicitly unavailable without a sourced join")
+    if doc.get("ports_status") != "throughput_only_locations_unavailable":
+        r.fail("infrastructure.json: wrong throughput-only port status")
+    try:
+        port_values = json.loads((INTERIM / "nbs_yearbook_2025.json").read_text())["data"]["tables"]["C16-25"]["values"]
+    except (OSError, KeyError, json.JSONDecodeError) as exc:
+        r.fail(f"infrastructure.json: cannot rederive NBS 16-25 ports: {exc}")
+        port_values = {}
+    port_order = ["dalian", "yingkou", "qinhuangdao", "tianjin", "yantai", "weihai", "qingdao", "rizhao", "shanghai", "lianyungang", "ningbo_zhoushan", "taizhou", "wenzhou", "fuzhou", "xiamen", "shantou", "shenzhen", "guangzhou", "zhanjiang", "beihai", "fangcheng", "haikou", "basuo"]
+    if len(doc["ports"]) != len(port_order):
+        r.fail("infrastructure.json: expected 23 named coastal-port throughput records")
+    for list_order, (port, port_id) in enumerate(zip(doc["ports"], port_order), 1):
+        what = f"infrastructure.json port {port.get('id')}"
+        source = port_values.get(port_id, {})
+        expected = source.get("values", {}).get("coastal_cargo_throughput_10k_tonnes")
+        if port.get("id") != f"nbs16-25-{port_id}" or port.get("name") != source.get("name") or port.get("source") != "nbs_yearbook_2025" or port.get("source_ids") != ["nbs_yearbook_2025"] or port.get("source_table") != "C16-25":
+            r.fail(f"{what}: NBS identity/provenance mismatch")
+        if port.get("year") != 2024 or port.get("type") != "coastal" or port.get("tons_10k") != expected or port.get("tons") != expected * 10000 if expected is not None else True:
+            r.fail(f"{what}: 2024 万吨→metric tonnes conversion mismatch")
+        if port.get("rank") is not None or port.get("list_order") != list_order:
+            r.fail(f"{what}: printed order must not become a throughput rank")
+        if any(port.get(key) is not None for key in ("foreign", "domestic", "imports", "exports", "state", "province_id", "coordinates", "x", "y", "cell", "point_accuracy")) or port.get("location_status") != "unavailable_not_reviewed":
+            r.fail(f"{what}: unreviewed location/breakdown fields must remain null")
+    stats = doc.get("port_statistics", {})
+    total = port_values.get("total", {}).get("values", {}).get("coastal_cargo_throughput_10k_tonnes")
+    if stats.get("year") != 2024 or stats.get("source_table") != "C16-25" or stats.get("unit") != "10,000 metric tonnes" or stats.get("total_10k_tonnes") != total or stats.get("total_tonnes") != total * 10000 if total is not None else True:
+        r.fail("infrastructure.json: national coastal-port control/unit mismatch")
+    if stats.get("named_ports") != len(doc["ports"]) or stats.get("reviewed_locations") != 0:
+        r.fail("infrastructure.json: port/location coverage mismatch")
     airport_ids = set()
     for airport in doc["airports"]:
         if airport.get("id") in airport_ids:
@@ -656,7 +682,7 @@ def check_infrastructure(r, doc, ctx):
     joined = sum(a.get("caac_name") is not None for a in doc["airports"])
     if doc["caac"]["joined"] != joined or doc["caac"]["source_rows"] != joined + len(doc["caac"]["unmatched"]):
         r.fail("infrastructure.json: CAAC join coverage does not reconcile")
-    r.ok(f"infrastructure.json: {len(doc['roads'])} roads, {len(doc['rail'])} rail links, {len(doc['airports'])} airports, {joined} CAAC joins")
+    r.ok(f"infrastructure.json: {len(doc['roads'])} roads, {len(doc['rail'])} rail links, {len(doc['airports'])} airports, {joined} CAAC joins, {len(doc['ports'])} throughput-only ports")
 
 
 def check_disasters(r, doc, ctx):
@@ -998,6 +1024,8 @@ def run(web_dir=WEB_DATA, interim_dir=INTERIM, quiet=False, builder_checks_=None
             check_citizens(r, doc, docs["states.json"], docs["nation.json"])
         elif name == "districts.json" and doc.get("status") == "partial_phase_4a":
             check_districts(r, doc, docs["cities.json"], docs["nation.json"])
+        elif name == "infrastructure.json" and doc.get("status") == "partial_phase_4b":
+            check_infrastructure(r, doc, ctx)
         elif name == "military.json" and doc.get("status") == "partial_phase_4b":
             check_military(r, doc)
         elif name == "wonders.json" and doc.get("status") == "partial_phase_4b":

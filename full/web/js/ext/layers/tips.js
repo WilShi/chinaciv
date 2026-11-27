@@ -23,6 +23,13 @@ const PORT_TYPE = { coastal: "Coastal port", great_lakes: "Great Lakes port", in
 
 export const tips = {
   port(p, m) {
+    if (p.source === "nbs_yearbook_2025") {
+      return [
+        `<b>${esc(p.name)}</b> ${muted("沿海港口 · NBS 16-25")}`,
+        `2024 货物吞吐量 <b>${int(p.tons)}</b> 公吨（源值 ${int(p.tons_10k)} 万吨）`,
+        muted("表内顺序不是排名；吞吐量不是贸易额。坐标未独立审核，null，不生成地图点位。"),
+      ].join("<br>");
+    }
     const yr = p.year ?? "";
     const lines = [
       `<b>${esc(p.name)}</b> ${muted(`${esc(PORT_TYPE[p.type] || "Port")}, ${esc(p.state || "")}`)}`,

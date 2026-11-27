@@ -14,7 +14,7 @@ import { showChinaRecord } from "../../app/china.js";
 const TOGGLES = [
   { id: "roads", label: "道路", icon: "t-road", def: true, title: "Natural Earth v5.1.2 概化道路；非导航或流量数据", layers: ["roads"] },
   { id: "rail", label: "铁路", icon: "t-rail", def: true, title: "Natural Earth v5.1.2 概化铁路；非完整当前网络", layers: ["rail"] },
-  { id: "hubs", label: "机场", icon: "d-harbor", def: true, title: "OurAirports 机场点与审核连接的 CAAC 2024 吞吐量；港口待接入", layers: ["hubs"] },
+  { id: "hubs", label: "机场", icon: "d-harbor", def: true, title: "OurAirports 机场点与 CAAC 2024；NBS 23 个港口吞吐记录无审核点位，不绘制港口 glyph", layers: ["hubs"] },
   { id: "military", label: "军事", icon: "m-army", def: true, title: "仅全国公开财政/退役军人/普查 aggregate；没有军事点位或地区人员推断", layers: ["forts", "restricted", "plates"] },
   { id: "wonders", label: "奇观", icon: "w-landmark", def: true, title: "143 所双一流建设高校；DataV 城市中心示意，非校园坐标，不是科研排名", layers: ["wonders", "protected", "plates"] },
   { id: "trade", label: "货运路径", icon: "t-trade", def: false, title: "货运 OD 尚未审核接入；没有示意弧线", layers: ["trade"] },

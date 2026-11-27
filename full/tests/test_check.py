@@ -117,6 +117,23 @@ class CheckTest(unittest.TestCase):
             self.assertIn("unsupported regional personnel/ethnicity/veteran fields must remain null", messages)
             self.assertIn("MOF national final defence expenditure row mismatch", messages)
 
+    def test_tampered_port_conversion_rank_and_location_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            web = Path(tmp) / "web"
+            shutil.copytree(DATA, web)
+            infrastructure = json.loads((web / "infrastructure.json").read_text())
+            port = infrastructure["ports"][0]
+            port["tons"] += 1
+            port["rank"] = 1
+            port["cell"] = 0
+            (web / "infrastructure.json").write_text(json.dumps(infrastructure))
+            report = check.run(web, quiet=True, builder_checks_=[])
+            self.assertTrue(report.failed)
+            messages = "\n".join(message for _, message in report.lines)
+            self.assertIn("万吨→metric tonnes conversion mismatch", messages)
+            self.assertIn("printed order must not become a throughput rank", messages)
+            self.assertIn("unreviewed location/breakdown fields must remain null", messages)
+
     def test_builder_check_protocol(self):
         report = check.run(quiet=True, builder_checks_=[("demo", lambda wd: [("PASS", "ok"), ("note", "note")])])
         self.assertIn(("PASS", "demo: ok"), report.lines)
