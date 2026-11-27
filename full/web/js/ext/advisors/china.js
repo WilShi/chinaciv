@@ -206,7 +206,7 @@ function explorer(ctx) {
     provinces: { label: "省级区域", rows: data.levels.states.rows.map((r) => { const source = app.data.states[r.ref]; return { id: r.key, name: r.name, ...r.v, ...Object.fromEntries(Object.keys(SOCIO).map((key) => [key, socioValue(source, key)])) }; }), metrics: ["population", "gdp", ...Object.keys(SOCIO)] },
     cities: { label: "Natural Earth 城市点 + 审核行政区指标", rows: data.levels.metros.rows.map((r) => ({ id: r.key, name: r.name, x: r.ref.x, y: r.ref.y, cell: r.ref.cell, ...r.v, official_gdp: r.ref.official_city?.gdp_million_cny ?? null, official_students: r.ref.official_city?.higher_education_students ?? null, official_doctors: r.ref.official_city?.doctors ?? null })), metrics: ["population", "official_gdp", "official_students", "official_doctors"] },
     prefectures: { label: `全国地级几何 · ${adminCoverage.prefecture?.included ?? 0}/${adminCoverage.prefecture?.inventory ?? 333}`, rows: adminAreas.filter((r) => r.level === "prefecture").map((r) => ({ ...r, state: r.province_name })), metrics: [] },
-    counties: { label: `县级几何 · 石家庄/南京/宁波${adminCoverage.county?.included ?? 0}/${adminCoverage.county?.inventory ?? 2842}`, rows: adminAreas.filter((r) => r.level === "county").map((r) => ({ ...r, state: `${r.province_name}${r.parent_name}` })), metrics: [] },
+    counties: { label: `全国县级几何 · ${adminCoverage.county?.included ?? 0}/${adminCoverage.county?.inventory ?? 2842} · 缺口${adminCoverage.missing_counties ?? 0}`, rows: adminAreas.filter((r) => r.level === "county").map((r) => ({ ...r, state: `${r.province_name}${r.parent_name}` })), metrics: [] },
     power: { label: "WRI 电厂", rows: resources.filter((r) => r.source === "wri_power"), metrics: ["capacity_mw", "commissioning_year"] },
     deposits: { label: "MRDS 矿床记录", rows: resources.filter((r) => r.source === "usgs_mrds"), metrics: [] },
     airports: { label: "机场", rows: airports, metrics: ["passengers", "cargo_tonnes", "movements", "elevation_ft"] },
@@ -215,7 +215,7 @@ function explorer(ctx) {
   const state = { level: "provinces", metric: "population", query: "", min: "" };
   const metricLabel = (key) => SOCIO[key]?.label || ({ population: "人口（依记录口径）", gdp: "Wikipedia GDP 2024(r)", official_gdp: "NBS 行政区 GDP 2024 · 百万 CNY", official_students: "行政区本专科在校生 2024", official_doctors: "行政区医师 2024" }[key] || key);
   el.innerHTML = `<h3>Explorer · 真实可用字段</h3><div class="adv-row"><label>数据层级 <select data-level>${Object.entries(levels).map(([key, l]) => `<option value="${key}">${l.label}</option>`).join("")}</select></label><label>数值字段 <select data-metric></select></label></div>
-    <div class="adv-row"><label>搜索 <input type="search" data-query></label><label>最小数值 <input type="number" data-min min="0" placeholder="不限"></label></div><div data-chart></div><div data-table></div><p class="adv-note">县级仅为审核几何子集，不复制人口/经济值；null 不转为 0。点击记录按真实几何框选。MRDS 不提供可加产量，因此不提供数值字段。</p>`;
+    <div class="adv-row"><label>搜索 <input type="search" data-query></label><label>最小数值 <input type="number" data-min min="0" placeholder="不限"></label></div><div data-chart></div><div data-table></div><p class="adv-note">全国县级已核验2819/2842，23个新 adcode 保持真实缺口；不复制人口/经济值，null 不转为 0。点击记录按真实几何框选。MRDS 不提供可加产量，因此不提供数值字段。</p>`;
   const render = () => {
     const level = levels[state.level];
     if (!level.metrics.includes(state.metric)) state.metric = level.metrics[0] || "";
@@ -226,7 +226,7 @@ function explorer(ctx) {
     rows.sort((a, b) => state.metric ? (b[state.metric] ?? -Infinity) - (a[state.metric] ?? -Infinity) : String(a.name).localeCompare(String(b.name)));
     const max = Math.max(...rows.map((r) => r[state.metric]).filter(Number.isFinite), 1);
     // The nationwide prefecture release must expose all 333 rows, not hide 133 behind a display cap.
-    const pageRows = state.level === "prefectures" ? rows : rows.slice(0, 200);
+    const pageRows = ["prefectures", "counties"].includes(state.level) ? rows : rows.slice(0, 200);
     el.querySelector("[data-chart]").innerHTML = state.metric ? rows.slice(0, 10).map((r) => bar(r.name, r[state.metric], max, fmt(r[state.metric]), r.id)).join("") : "";
     el.querySelector("[data-table]").innerHTML = `<p class="adv-note">${rows.length.toLocaleString()} / ${level.rows.length.toLocaleString()} 条真实记录</p><table><thead><tr><th>名称</th><th>省份</th><th>${esc(state.metric ? metricLabel(state.metric) : "数值不可用")}</th></tr></thead><tbody>${pageRows.map((r) => `<tr><td><button type="button" data-id="${esc(r.id)}">${esc(r.name)}</button></td><td>${txt(r.state)}</td><td>${state.metric ? fmt(r[state.metric]) : "null / 不适用"}</td></tr>`).join("")}</tbody></table>`;
     installRowLinks(el, app, rows);

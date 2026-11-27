@@ -1,4 +1,4 @@
-"""Phase 5D nationwide prefecture geometry + preserved county vertical slices."""
+"""Phase 5E nationwide prefecture + audited county geometry with explicit gaps."""
 
 from ..core.geo import MapProjection, Shape, polygons, rounded_rings
 from ..core.hexgrid import HexGrid
@@ -8,11 +8,10 @@ from .spatial import load_source
 REQUIRES = ["_world", "mca_2023_codes", "datav_admin_geometry"]
 PRODUCES = ["admin_areas.json"]
 SOURCE_IDS = ["mca_2023_codes", "datav_admin_geometry"]
-LEVEL = {"city": "prefecture", "district": "county"}
 NULL_STATISTICS = {"population": None, "gdp": None, "land_km2": None, "density": None, "land_cover": None}
 EXPECTED_PREFECTURES = 333
-EXPECTED_COUNTIES = 43
-COUNTY_SCOPES = {"130100": 22, "320100": 11, "330200": 10}
+EXPECTED_COUNTIES = 2819
+PRESERVED_COUNTY_SCOPES = {"130100": 22, "320100": 11, "330200": 10}
 
 
 def project_geometry(feature, proj):
@@ -79,20 +78,21 @@ def build():
     grid = HexGrid(**world["grid"])
     codes = {row["adcode"]: row for row in mca["rows"]}
     provinces = {code: row["name"] for code, row in codes.items() if row["preliminary_level"] == "province"}
-    prefecture_names = {feature["adcode"]: feature["name"] for feature in source["features"] if feature["source_level"] == "city"}
+    prefecture_names = {feature["adcode"]: feature["name"] for feature in source["features"] if feature["level"] == "prefecture"}
     areas = []
     for feature in source["features"]:
         code = feature["adcode"]
         mca_row = codes[code]
-        level = LEVEL[feature["source_level"]]
-        assert feature["name"] == mca_row["name"]
+        level = feature["level"]
+        expected_name = mca_row["name"] if level == "prefecture" else mca_row["name"].removesuffix("*")
+        assert feature["name"] == expected_name and feature["mca_name"] == mca_row["name"]
         assert mca_row["preliminary_level"] == level
         parent = str(feature["parent"]["adcode"])
         expected_parent = code[:2] + "0000" if level == "prefecture" else feature["source_file"].split("_")[0]
         assert parent == expected_parent
         province_id = code[:2] + "0000"
         assert province_id in provinces
-        if level == "county":
+        if level == "county" and parent != province_id:
             assert parent in prefecture_names
         main = project_geometry(feature, proj)
         assert main and all(len(ring) >= 4 for ring in main)
@@ -100,12 +100,13 @@ def build():
         point = representative(feature, main, grid, proj)
         xs = [position[0] for ring in main for position in ring]
         ys = [position[1] for ring in main for position in ring]
+        parent_name = provinces[province_id] if level == "prefecture" or parent == province_id else prefecture_names[parent]
+        full = provinces[province_id] + (parent_name if level == "county" and parent != province_id else "") + feature["name"]
         areas.append({
-            "id": code, "adcode": code, "name": feature["name"], "level": level,
-            "parent_adcode": parent, "province_id": province_id,
-            "province_name": provinces[province_id],
-            "parent_name": provinces[province_id] if level == "prefecture" else prefecture_names[parent],
-            "full": provinces[province_id] + (prefecture_names[parent] if level == "county" else "") + feature["name"],
+            "id": code, "adcode": code, "name": feature["name"], "mca_name": feature["mca_name"], "level": level,
+            "source_level": feature["source_level"], "crosswalk": feature["crosswalk"],
+            "parent_adcode": parent, "province_id": province_id, "province_name": provinces[province_id],
+            "parent_name": parent_name, "full": full,
             **point, "geometry_bbox": [round(min(xs), 2), round(min(ys), 2), round(max(xs), 2), round(max(ys), 2)],
             "main": main, "source_file": feature["source_file"], "source_sha256": feature["source_sha256"],
             "source_geometry_type": feature["geometry"]["type"], "source_polygon_count": len(source_polygons),
@@ -120,6 +121,7 @@ def build():
     assert sum(area["level"] == "county" for area in areas) == EXPECTED_COUNTIES
     assert {area["adcode"] for area in areas if area["level"] == "prefecture"} == {code for code, row in codes.items() if row["preliminary_level"] == "prefecture"}
     assert all(area["adcode"] != area["province_id"] for area in areas)
+    assert {code: sum(area["level"] == "county" and area["parent_adcode"] == code for area in areas) for code in PRESERVED_COUNTY_SCOPES} == PRESERVED_COUNTY_SCOPES
     areas.sort(key=lambda area: (area["level"] != "prefecture", area["adcode"]))
     with_cell = sum(area["cell"] is not None for area in areas)
     prefecture_scopes = {
@@ -127,32 +129,43 @@ def build():
         for code in sorted(provinces) if code[:2] != "71" and code not in {"810000", "820000"}
     }
     prefecture_scopes = {code: count for code, count in prefecture_scopes.items() if count}
+    county_scopes = {}
+    for area in areas:
+        if area["level"] == "county":
+            county_scopes[area["parent_adcode"]] = county_scopes.get(area["parent_adcode"], 0) + 1
+    county_scopes = dict(sorted(county_scopes.items()))
     audit = source["audit"]
     assert audit["matched_prefectures"] == audit["target_prefectures"] == EXPECTED_PREFECTURES
-    assert not audit["target_failures"] and not audit["geometry_failures"]
+    assert audit["matched_counties"] == EXPECTED_COUNTIES and audit["target_counties"] == 2842
+    assert len(audit["missing_counties"]) == 23 and len(audit["unexpected_source_records"]) == 25
+    assert not audit["target_failures"] and not audit["county_crosswalk_failures"] and not audit["geometry_failures"]
     write_web("admin_areas.json", {
-        "version": 2, "status": "partial_phase_5d", "sources": SOURCE_IDS,
+        "version": 2, "status": "partial_phase_5e", "sources": SOURCE_IDS,
         "vintage": {"codes": mca["vintage"], "geometry": source["vintage"]},
         "scope": {
             "province_adcodes": [row["province_adcode"] for row in audit["province_responses"]],
             "prefecture_parent_adcodes": sorted(prefecture_scopes),
-            "county_parent_adcodes": list(COUNTY_SCOPES),
-            "description": "MCA 2023 全国333个地级 feature 已333/333完整接入；县级仍仅石家庄、南京、宁波43个 feature（43/2842），不是全国县级完整覆盖。",
+            "county_parent_adcodes": sorted(county_scopes),
+            "county_parent_response_adcodes": sorted(row["parent_adcode"] for row in audit["parent_responses"]),
+            "description": "MCA 2023 全国333个地级 feature 完整保留；县级已核验2819/2842，23个新 adcode 没有可用 DataV 真实几何并保持缺口，不是全国县级完整覆盖。",
         },
         "coverage": {
             "mca_inventory": mca["inventory"], "features": len(areas),
             "prefecture": {"included": EXPECTED_PREFECTURES, "inventory": 333, "scope": "MCA 2023 全国333个地级单位完整覆盖"},
-            "county": {"included": EXPECTED_COUNTIES, "inventory": 2842, "scope": "石家庄、南京、宁波完整县级子集"},
-            "prefecture_scopes": prefecture_scopes, "county_scopes": COUNTY_SCOPES,
-            "province_responses": len(audit["province_responses"]),
-            "source_records": audit["source_records"],
-            "excluded_county_level_source_conflicts": len(audit["excluded_county_level_source_conflicts"]),
+            "county": {"included": EXPECTED_COUNTIES, "inventory": 2842, "scope": "全国2819个已核验县级 feature；23个真实缺口"},
+            "prefecture_scopes": prefecture_scopes, "county_scopes": county_scopes,
+            "preserved_county_scopes": PRESERVED_COUNTY_SCOPES,
+            "province_responses": len(audit["province_responses"]), "county_parent_responses": len(audit["parent_responses"]),
+            "available_county_parent_responses": sum(row["status"] == "available" for row in audit["parent_responses"]),
+            "expected_empty_parent_responses": len(audit["expected_empty_parent_responses"]),
+            "available_source_files": audit["available_source_files"], "source_records": audit["source_records"],
+            "missing_counties": len(audit["missing_counties"]), "unexpected_source_records": len(audit["unexpected_source_records"]),
+            "province_administered_county_crosswalks": len(audit["province_administered_county_crosswalks"]),
             "out_of_scope_direct_municipality_districts": audit["out_of_scope_direct_municipality_districts"],
             "with_representative_cell": with_cell, "without_representative_cell": len(areas) - with_cell,
         },
-        "audit": audit,
-        "areas": areas,
+        "audit": audit, "areas": areas,
         "unavailable": {**NULL_STATISTICS, "national_county_coverage": None},
-        "note": "MCA 2023 全国333个地级代码与 DataV name/level/parent/真实几何逐项审核，333/333；30个 MCA 县级省直辖单位的 DataV city 冲突已排除且不计入地级覆盖。县级仍只有43个明确子集。DataV 仅供技术演示，不是批准标准地图、官方测绘或人口经济/土地覆盖证据。代表网格不是归属；无网格时为 null，完整几何始终保留。",
+        "note": "MCA 2023 全国333个地级与2819个县级代码逐项核验 DataV name/level/parent/真实几何。23个新 adcode 在父响应及独立 adcode 端点均无可用响应，保持缺失；25个旧代码/非目标记录不改名补齐。30个省直辖县级单位以 source_level=city、MCA level=county 显式跨walk，绝不计入地级。DataV 仅供技术演示，不是批准标准地图、官方测绘或人口经济/土地覆盖证据。代表网格不是归属；无网格时为 null，完整几何始终保留。",
     })
-    print(f"    {len(areas)} admin features: {EXPECTED_PREFECTURES}/{EXPECTED_PREFECTURES} prefectures + {EXPECTED_COUNTIES}/2842 counties; {with_cell} representative cells, {len(areas) - with_cell} explicit no-cell; {len(audit['excluded_county_level_source_conflicts'])} county-level source conflicts excluded")
+    print(f"    {len(areas)} admin features: 333/333 prefectures + 2819/2842 counties; {with_cell} representative cells, {len(areas) - with_cell} explicit no-cell; 23 missing county codes, 25 non-target source records excluded")

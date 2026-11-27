@@ -1,4 +1,4 @@
-// Phase 5D: all 333 MCA prefectures + preserved county slices; real outlines only, never statistical relabelling.
+// Phase 5E: 333 prefectures + 2819 audited counties; viewport LOD, real outlines only, never statistical relabelling.
 import { showChinaRecord } from "../../app/china.js";
 
 function pathFor(area) {
@@ -32,8 +32,10 @@ export function installAdminAreas(app) {
       ["代表网格", area.cell == null ? "null / 无网格中心落入几何" : `${area.cell}（仅代表，不是归属）`],
       ["源 polygon / ring / vertex", `${area.source_polygon_count} / ${area.source_ring_count} / ${area.source_vertex_count}`],
       ["源文件", area.source_file],
+      ["源层级 / MCA 跨walk", `${area.source_level} → ${area.level} · ${area.crosswalk}`],
+      ...(area.mca_name !== area.name ? [["MCA 原始名称", area.mca_name]] : []),
       ["人口 / GDP / 土地覆盖", "null / 未接入，不从几何推断"],
-    ], "MCA 2023 全国333个地级代码与 DataV name/level/parent/真实几何逐项交叉审核；县级仍仅43个既有子集。DataV 仅供技术演示，不是批准标准地图；按完整几何框选，不代表全国县级覆盖。");
+    ], `MCA 2023 全国333个地级与2819个县级几何逐项交叉审核；23个新 adcode 保持真实缺口。DataV 仅供技术演示，不是批准标准地图；按完整几何框选，不宣称2842全国县级完整覆盖。`);
     const panel = app.panels.element;
     panel.dataset.kind = "admin-area";
     panel.dataset.adcode = area.adcode;
@@ -91,12 +93,22 @@ export function installAdminAreas(app) {
     draw(ctx, vp) {
       ctx.save();
       ctx.lineJoin = "round";
+      const showCounties = vp.s >= 1.35;
+      let drawn = 0, countyDrawn = 0;
       for (const area of areas) {
+        if (area.level === "county" && !showCounties) continue;
+        const [x0, y0, x1, y1] = area.geometry_bbox;
+        if (x1 < vp.x0 || x0 > vp.x1 || y1 < vp.y0 || y0 > vp.y1) continue;
         ctx.strokeStyle = area.level === "prefecture" ? "rgba(99,211,255,.58)" : "rgba(173,237,199,.38)";
         ctx.lineWidth = (area.level === "prefecture" ? 1.15 : 0.75) / vp.s;
         ctx.stroke(paths.get(area.adcode));
+        drawn++;
+        if (area.level === "county") countyDrawn++;
       }
-      canvas.dataset.adminBoundaries = String(areas.length);
+      canvas.dataset.adminAreas = String(areas.length);
+      canvas.dataset.adminBoundaries = String(drawn);
+      canvas.dataset.adminCountyBoundaries = String(countyDrawn);
+      canvas.dataset.adminBoundaryMode = showCounties ? "prefectures-and-visible-counties" : "prefectures";
       ctx.restore();
     },
   });

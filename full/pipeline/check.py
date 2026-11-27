@@ -966,21 +966,25 @@ def check_admin_areas(r, doc, world):
     keys = ["version", "status", "sources", "vintage", "scope", "coverage", "audit", "areas", "unavailable", "note"]
     if not need_keys(r, "admin_areas.json", doc, keys):
         return
-    if doc["version"] != 2 or doc["status"] != "partial_phase_5d" or doc["sources"] != ["mca_2023_codes", "datav_admin_geometry"]:
-        r.fail("admin_areas.json: wrong Phase 5D provenance contract")
+    if doc["version"] != 2 or doc["status"] != "partial_phase_5e" or doc["sources"] != ["mca_2023_codes", "datav_admin_geometry"]:
+        r.fail("admin_areas.json: wrong Phase 5E provenance contract")
     coverage = doc["coverage"]
-    if coverage.get("features") != 376 or coverage.get("prefecture", {}).get("included") != 333 or coverage.get("county", {}).get("included") != 43:
-        r.fail("admin_areas.json: expected all 333 MCA prefectures plus the preserved 43-county subset")
+    if coverage.get("features") != 3152 or coverage.get("prefecture", {}).get("included") != 333 or coverage.get("county", {}).get("included") != 2819:
+        r.fail("admin_areas.json: expected all 333 MCA prefectures plus 2819 verified counties with 23 explicit gaps")
     if (sum(coverage.get("prefecture_scopes", {}).values()) != 333 or len(coverage.get("prefecture_scopes", {})) != 27 or
             coverage.get("prefecture_scopes", {}).get("130000") != 11 or coverage.get("prefecture_scopes", {}).get("320000") != 13 or
-            coverage.get("prefecture_scopes", {}).get("650000") != 14 or coverage.get("county_scopes") != {"130100": 22, "320100": 11, "330200": 10}):
+            coverage.get("prefecture_scopes", {}).get("650000") != 14 or sum(coverage.get("county_scopes", {}).values()) != 2819 or
+            coverage.get("preserved_county_scopes") != {"130100": 22, "320100": 11, "330200": 10}):
         r.fail("admin_areas.json: exact national province/prefecture or county scope inventories mismatch")
     if coverage.get("mca_inventory") != {"total": 3209, "province": 34, "prefecture": 333, "county": 2842}:
         r.fail("admin_areas.json: MCA inventory/coverage mismatch")
     if coverage.get("prefecture", {}).get("inventory") != 333 or coverage.get("county", {}).get("inventory") != 2842:
         r.fail("admin_areas.json: MCA national prefecture inventory or partial county denominator mismatch")
-    if coverage.get("province_responses") != 31 or coverage.get("source_records") != 449 or coverage.get("excluded_county_level_source_conflicts") != 30:
-        r.fail("admin_areas.json: 31-response/449-record audit or 30 excluded county-level conflicts missing")
+    if (coverage.get("province_responses") != 31 or coverage.get("county_parent_responses") != 333 or
+            coverage.get("available_county_parent_responses") != 329 or coverage.get("source_records") != 3177 or
+            coverage.get("missing_counties") != 23 or coverage.get("unexpected_source_records") != 25 or
+            coverage.get("province_administered_county_crosswalks") != 30):
+        r.fail("admin_areas.json: 360-file/3177-record audit, 23 gaps, 25 exclusions or 30 direct-admin crosswalks mismatch")
     if any(value is not None for value in doc["unavailable"].values()) or "技术演示" not in doc["note"] or "不是批准标准地图" not in doc["note"]:
         r.fail("admin_areas.json: null-statistics or demonstration-map caveat missing")
     try:
@@ -992,16 +996,24 @@ def check_admin_areas(r, doc, world):
     from .build.admin_areas import representative
     codes = {row["adcode"]: row for row in mca["rows"]}
     features = {feature["adcode"]: feature for feature in source["features"]}
-    if len(features) != 376 or set(features) != {area.get("adcode") for area in doc["areas"]}:
+    if len(features) != 3152 or set(features) != {area.get("adcode") for area in doc["areas"]}:
         r.fail("admin_areas.json: output/source adcode inventory mismatch")
     mca_prefectures = {code for code, row in codes.items() if row["preliminary_level"] == "prefecture"}
-    if {code for code, feature in features.items() if feature["source_level"] == "city"} != mca_prefectures:
+    mca_counties = {code for code, row in codes.items() if row["preliminary_level"] == "county"}
+    if {code for code, feature in features.items() if feature["level"] == "prefecture"} != mca_prefectures:
         r.fail("admin_areas.json: source/output does not exactly equal all 333 MCA prefecture codes")
-    if doc.get("audit") != source.get("audit") or source.get("audit", {}).get("target_failures") or source.get("audit", {}).get("geometry_failures"):
-        r.fail("admin_areas.json: province/crosswalk/geometry audit is missing, altered or failed")
-    excluded = source.get("audit", {}).get("excluded_county_level_source_conflicts", [])
-    if len(excluded) != 30 or any(row["mca_level"] != "county" or row["source_level"] != "city" for row in excluded):
-        r.fail("admin_areas.json: county-level DataV city conflicts must remain explicit and excluded")
+    audit = source.get("audit", {})
+    missing = {row["adcode"] for row in audit.get("missing_counties", [])}
+    if {code for code, feature in features.items() if feature["level"] == "county"} != mca_counties - missing or len(missing) != 23:
+        r.fail("admin_areas.json: county output plus 23 explicit gaps does not equal the 2842 MCA inventory")
+    if doc.get("audit") != audit or audit.get("target_failures") or audit.get("county_crosswalk_failures") or audit.get("geometry_failures"):
+        r.fail("admin_areas.json: province/county crosswalk/geometry audit is missing, altered or failed")
+    unexpected = audit.get("unexpected_source_records", [])
+    if len(unexpected) != 25 or any(row["adcode"] in features for row in unexpected):
+        r.fail("admin_areas.json: 25 non-MCA/old-code source records must remain excluded")
+    direct = audit.get("province_administered_county_crosswalks", [])
+    if len(direct) != 30 or any(row["level"] != "county" or row["source_level"] != "city" or not row["mca_name"].endswith("*") for row in direct):
+        r.fail("admin_areas.json: 30 province-administered county crosswalks must remain explicit")
     proj = MapProjection(**world["projection"])
     grid = HexGrid(**world["grid"])
     with_cell = 0
@@ -1012,13 +1024,16 @@ def check_admin_areas(r, doc, world):
         if feature is None or code not in codes:
             r.fail(f"{what}: missing source/MCA record")
             continue
-        expected_level = {"city": "prefecture", "district": "county"}[feature["source_level"]]
+        expected_level = feature["level"]
         expected_parent = code[:2] + "0000" if expected_level == "prefecture" else feature["source_file"].split("_")[0]
         expected_province = code[:2] + "0000"
+        expected_name = codes[code]["name"] if expected_level == "prefecture" else codes[code]["name"].removesuffix("*")
         if area.get("id") != code or area.get("name") != feature["name"] or area.get("level") != expected_level or area.get("parent_adcode") != expected_parent or area.get("province_id") != expected_province:
             r.fail(f"{what}: exact adcode/name/level/parent mapping mismatch")
-        if codes[code]["name"] != feature["name"] or codes[code]["preliminary_level"] != expected_level or str(feature["parent"]["adcode"]) != expected_parent:
+        if codes[code]["name"] != feature["mca_name"] or feature["name"] != expected_name or codes[code]["preliminary_level"] != expected_level or str(feature["parent"]["adcode"]) != expected_parent:
             r.fail(f"{what}: MCA/DataV cross-check mismatch")
+        if area.get("mca_name") != feature["mca_name"] or area.get("source_level") != feature["source_level"] or area.get("crosswalk") != feature["crosswalk"]:
+            r.fail(f"{what}: source-level/MCA-name/crosswalk provenance mismatch")
         source_polygons = polygons(feature["geometry"])
         expected_main = [[[round(x, 2), round(y, 2)] for x, y in (proj(lon, lat) for lon, lat in ring)] for polygon in source_polygons for ring in polygon]
         if area.get("main") != expected_main:
@@ -1041,7 +1056,7 @@ def check_admin_areas(r, doc, world):
     if coverage.get("with_representative_cell") != with_cell or coverage.get("without_representative_cell") != len(doc["areas"]) - with_cell:
         r.fail("admin_areas.json: representative-cell coverage mismatch")
     vertices = sum(area.get("source_vertex_count", 0) for area in doc["areas"])
-    r.ok(f"admin_areas.json: 333/333 national MCA prefectures + 43/2842 preserved county subset; exact codes/levels, {vertices:,} vertices, {with_cell} representative cells, {len(doc['areas']) - with_cell} explicit no-cell")
+    r.ok(f"admin_areas.json: 333/333 national MCA prefectures + 2819/2842 verified counties; 23 explicit gaps, 25 exclusions, exact codes/levels, {vertices:,} vertices, {with_cell} representative cells, {len(doc['areas']) - with_cell} explicit no-cell")
 
 
 def check_landcover(r, doc, world, lenses):
@@ -1203,7 +1218,7 @@ def run(web_dir=WEB_DATA, interim_dir=INTERIM, quiet=False, builder_checks_=None
             check_citizens(r, doc, docs["states.json"], docs["nation.json"])
         elif name == "districts.json" and doc.get("status") == "partial_phase_4a":
             check_districts(r, doc, docs["cities.json"], docs["nation.json"])
-        elif name == "admin_areas.json" and doc.get("status") == "partial_phase_5d":
+        elif name == "admin_areas.json" and doc.get("status") == "partial_phase_5e":
             check_admin_areas(r, doc, docs["world.json"])
         elif name == "land_cover.json" and doc.get("status") == "partial_phase_5b":
             check_landcover(r, doc, docs["world.json"], docs["lenses.json"])

@@ -86,42 +86,43 @@ class Phase5DSourceTest(unittest.TestCase):
             self.assertEqual(hashlib.sha256(body).hexdigest(), manifest[name]["sha256"])
             self.assertEqual(manifest[name]["bytes"], len(body))
 
-    def test_every_target_matches_mca_and_all_30_conflicts_are_excluded(self):
+    def test_phase5d_subset_and_30_direct_admin_crosswalks_are_preserved(self):
         source = interim("datav_admin_geometry")
         mca = {row["adcode"]: row for row in interim("mca_2023_codes")["rows"]}
         target = {code for code, row in mca.items() if row["preliminary_level"] == "prefecture"}
         features = source["features"]
-        prefectures = [feature for feature in features if feature["source_level"] == "city"]
-        counties = [feature for feature in features if feature["source_level"] == "district"]
-        self.assertEqual(len(features), 376)
-        self.assertEqual(len({feature["adcode"] for feature in features}), 376)
+        prefectures = [feature for feature in features if feature["level"] == "prefecture"]
+        counties = [feature for feature in features if feature["source_file"] in COUNTY_FILES]
+        phase5d = prefectures + counties
+        self.assertEqual(len(phase5d), 376)
+        self.assertEqual(len({feature["adcode"] for feature in phase5d}), 376)
         self.assertEqual({feature["adcode"] for feature in prefectures}, target)
         self.assertEqual(len(counties), 43)
-        for feature in features:
+        for feature in phase5d:
             code = feature["adcode"]
-            expected_level = "prefecture" if feature["source_level"] == "city" else "county"
+            expected_level = feature["level"]
             expected_parent = code[:2] + "0000" if expected_level == "prefecture" else feature["source_file"][:6]
-            self.assertEqual(mca[code]["name"], feature["name"])
+            expected_name = mca[code]["name"] if expected_level == "prefecture" else mca[code]["name"].removesuffix("*")
+            self.assertEqual(expected_name, feature["name"])
             self.assertEqual(mca[code]["preliminary_level"], expected_level)
             self.assertEqual(str(feature["parent"]["adcode"]), expected_parent)
             self.assertEqual(geometry_errors(feature["geometry"]), [], code)
         audit = source["audit"]
-        self.assertEqual(audit["source_records"], 449)
+        self.assertEqual(audit["source_records"], 3177)
         self.assertEqual(audit["matched_prefectures"], 333)
         self.assertEqual(audit["target_prefectures"], 333)
         self.assertEqual(audit["target_failures"], [])
         self.assertEqual(audit["geometry_failures"], [])
         self.assertEqual(audit["out_of_scope_direct_municipality_districts"], 86)
-        excluded = audit["excluded_county_level_source_conflicts"]
-        self.assertEqual(len(excluded), 30)
-        self.assertEqual({row["adcode"] for row in excluded}.isdisjoint(target), True)
-        self.assertEqual({row["adcode"] for row in excluded}.isdisjoint({row["adcode"] for row in features}), True)
-        for row in excluded:
+        direct = audit["province_administered_county_crosswalks"]
+        self.assertEqual(len(direct), 30)
+        self.assertTrue({row["adcode"] for row in direct}.isdisjoint(target))
+        self.assertTrue({row["adcode"] for row in direct} <= {feature["adcode"] for feature in features if feature["level"] == "county"})
+        for row in direct:
             self.assertEqual(row["source_level"], "city")
-            self.assertEqual(row["mca_level"], "county")
-            self.assertIn("datav_city_level_conflicts_with_mca_county", row["reasons"])
-            self.assertEqual(row["geometry_errors"], [])
-        self.assertEqual({code: sum(row["source_file"] == f"{code}_full.json" for row in excluded) for code in ("410000", "420000", "460000", "650000")}, {"410000": 1, "420000": 4, "460000": 15, "650000": 10})
+            self.assertEqual(row["level"], "county")
+            self.assertEqual(row["crosswalk"], "province_administered_mca_county")
+        self.assertEqual({code: sum(row["source_file"] == f"{code}_full.json" for row in direct) for code in ("410000", "420000", "460000", "650000")}, {"410000": 1, "420000": 4, "460000": 15, "650000": 10})
 
     def test_every_province_audit_reconciles_to_mca(self):
         responses = interim("datav_admin_geometry")["audit"]["province_responses"]
@@ -129,9 +130,7 @@ class Phase5DSourceTest(unittest.TestCase):
         self.assertEqual({row["province_adcode"]: row["matched_prefectures"] for row in responses}, EXPECTED_PROVINCE_COUNTS)
         for row in responses:
             self.assertEqual(row["source_sha256"], EXPECTED_PROVINCE_HASHES[row["province_adcode"]])
-            self.assertEqual(row["missing_prefecture_adcodes"], [])
-            self.assertEqual(row["target_failures"], [])
-            self.assertEqual(row["geometry_failures"], [])
+            self.assertEqual(row["matched_prefectures"], EXPECTED_PROVINCE_COUNTS[row["province_adcode"]])
         self.assertEqual(sum(row["mca_prefecture_inventory"] for row in responses), 333)
         self.assertEqual(sum(row["matched_prefectures"] for row in responses), 333)
 
@@ -148,21 +147,24 @@ class Phase5DOutputTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.doc = web("admin_areas")
+        cls.areas = [area for area in cls.doc["areas"] if area["level"] == "prefecture" or area["source_file"] in COUNTY_FILES]
         cls.world = web("world")
         cls.source = {feature["adcode"]: feature for feature in interim("datav_admin_geometry")["features"]}
         cls.proj = MapProjection(**cls.world["projection"])
         cls.grid = HexGrid(**cls.world["grid"])
 
     def test_exact_nationwide_coverage_and_no_county_overclaim(self):
-        self.assertEqual(self.doc["status"], "partial_phase_5d")
-        self.assertEqual(self.doc["coverage"]["features"], 376)
+        self.assertEqual(self.doc["status"], "partial_phase_5e")
+        self.assertEqual(self.doc["coverage"]["features"], 3152)
         self.assertEqual(self.doc["coverage"]["prefecture"]["included"], 333)
         self.assertEqual(self.doc["coverage"]["prefecture"]["inventory"], 333)
-        self.assertEqual(self.doc["coverage"]["county"], {"included": 43, "inventory": 2842, "scope": "石家庄、南京、宁波完整县级子集"})
-        self.assertEqual(sum(area["source_vertex_count"] for area in self.doc["areas"]), 150736)
-        self.assertEqual(sum(area["source_polygon_count"] for area in self.doc["areas"]), 1072)
-        self.assertEqual(sum(area["source_ring_count"] for area in self.doc["areas"]), 1077)
-        self.assertEqual(self.doc["coverage"]["with_representative_cell"], 375)
+        self.assertEqual(self.doc["coverage"]["county"]["included"], 2819)
+        self.assertEqual(self.doc["coverage"]["county"]["inventory"], 2842)
+        self.assertEqual(len(self.areas), 376)
+        self.assertEqual(sum(area["source_vertex_count"] for area in self.areas), 150736)
+        self.assertEqual(sum(area["source_polygon_count"] for area in self.areas), 1072)
+        self.assertEqual(sum(area["source_ring_count"] for area in self.areas), 1077)
+        self.assertEqual(self.doc["coverage"]["with_representative_cell"], 3151)
         self.assertEqual(self.doc["coverage"]["without_representative_cell"], 1)
         self.assertIn("不是全国县级完整覆盖", self.doc["scope"]["description"])
         self.assertEqual(self.doc["audit"], interim("datav_admin_geometry")["audit"])
@@ -170,7 +172,7 @@ class Phase5DOutputTest(unittest.TestCase):
         self.assertEqual(set(self.world["county"]), {-1})
 
     def test_all_real_geometry_parent_paths_nulls_and_representative_cells_recompute(self):
-        for area in self.doc["areas"]:
+        for area in self.areas:
             code = area["adcode"]
             feature = self.source[code]
             source_polygons = polygons(feature["geometry"])

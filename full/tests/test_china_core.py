@@ -199,10 +199,10 @@ class ChinaCoreTest(unittest.TestCase):
         self.assertEqual(infrastructure["ports_status"], "throughput_only_locations_unavailable")
         self.assertTrue(all(port["cell"] is None for port in infrastructure["ports"]))
         admin = load("admin_areas")
-        self.assertEqual(admin["status"], "partial_phase_5d")
-        self.assertEqual(admin["coverage"]["features"], 376)
+        self.assertEqual(admin["status"], "partial_phase_5e")
+        self.assertEqual(admin["coverage"]["features"], 3152)
         self.assertEqual(admin["coverage"]["prefecture"]["included"], 333)
-        self.assertEqual(admin["coverage"]["county"]["included"], 43)
+        self.assertEqual(admin["coverage"]["county"]["included"], 2819)
         self.assertTrue(all(area["population"] is None for area in admin["areas"]))
 
     def test_no_us_production_metrics_or_labels_in_china_data(self):

@@ -58,19 +58,19 @@ class Phase5AOutputTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.doc = web("admin_areas")
-        cls.areas = [area for area in cls.doc["areas"] if area["adcode"].startswith("13")]
+        cls.areas = [area for area in cls.doc["areas"] if area["source_file"] in {"130000_full.json", "130100_full.json"}]
         cls.world = web("world")
         cls.source = {feature["adcode"]: feature for feature in interim("datav_admin_geometry")["features"]}
         cls.proj = MapProjection(**cls.world["projection"])
         cls.grid = HexGrid(**cls.world["grid"])
 
     def test_scoped_coverage_and_no_province_relabel(self):
-        self.assertEqual(self.doc["status"], "partial_phase_5d")
+        self.assertEqual(self.doc["status"], "partial_phase_5e")
         self.assertEqual(self.doc["sources"], ["mca_2023_codes", "datav_admin_geometry"])
         coverage = self.doc["coverage"]
-        self.assertEqual(coverage["features"], 376)
+        self.assertEqual(coverage["features"], 3152)
         self.assertEqual(coverage["prefecture"]["included"], 333)
-        self.assertEqual(coverage["county"]["included"], 43)
+        self.assertEqual(coverage["county"]["included"], 2819)
         self.assertEqual(len(self.areas), 33)
         self.assertEqual(sum(area["level"] == "prefecture" for area in self.areas), 11)
         self.assertEqual(sum(area["level"] == "county" for area in self.areas), 22)
@@ -111,7 +111,7 @@ class Phase5AOutputTest(unittest.TestCase):
             else:
                 self.assertEqual(area["representative_cell_semantics"], "no_grid_cell_inside")
         self.assertEqual(with_cell, 33)
-        self.assertEqual(self.doc["coverage"]["with_representative_cell"], 375)
+        self.assertEqual(self.doc["coverage"]["with_representative_cell"], 3151)
         self.assertEqual(self.doc["coverage"]["without_representative_cell"], 1)
         grid = HexGrid(radius=25, cols=1, rows=1)
         square = [[10, 10], [11, 10], [11, 11], [10, 11], [10, 10]]
