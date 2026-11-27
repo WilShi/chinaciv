@@ -85,7 +85,13 @@ export const tips = {
     const rule = m.data.wonders?.rules?.find((r) => r.id === x.rule);
     const mt = x.metrics || {};
     const lines = [`<b>${esc(x.name)}</b> ${muted(esc([x.state].filter(Boolean).join("")))}`];
-    if (x.kind === "university") {
+    if (x.kind === "university" && rule?.id === "double_first_class_2022") {
+      lines.push("第二轮双一流建设高校 · 2022");
+      lines.push("按学校代码排序，不是 R&D、R1、在校生或商业排名");
+      if (mt.self_defined) lines.push("建设学科由学校自主确定并自行公布");
+      else if (mt.disciplines?.length) lines.push(`建设学科：${esc(mt.disciplines.join("、"))}`);
+      if (mt.city) lines.push(`教育部名单所在地：${esc(mt.city)} · ${muted("DataV 城市中心示意点，非校园坐标")}`);
+    } else if (x.kind === "university") {
       lines.push(`${esc(k)} · #${esc(x.rank)} by research spending`);
       if (mt.rd_usd != null) lines.push(`R&amp;D ${usd(mt.rd_usd)} (FY${esc(mt.year)})${mt.federal_usd != null ? `, ${pct(mt.federal_usd / mt.rd_usd, 0)} federal` : ""}`);
       if (mt.enrollment != null) lines.push(`${int(mt.enrollment)} students (12-month headcount, ${esc(mt.enrollment_year)})`);

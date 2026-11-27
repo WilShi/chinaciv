@@ -1,4 +1,4 @@
-// Real Chromium/Playwright acceptance through Phase 4A, including official statistics, advanced modules and dev pages.
+// Real Chromium/Playwright acceptance through Phase 4B, including university designations, official statistics, advanced modules and dev pages.
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
@@ -140,6 +140,7 @@ try {
         if (kind === "resource" && app.hitResource(x, y)?.name === id) return [x, y];
         if (kind === "airport" && (app.hitLayer(x, y)?.item?.iata === id || app.hitLayer(x, y)?.item?.data?.iata === id)) return [x, y];
         if (kind === "earthquake" && app.hitLayer(x, y)?.item?.id === id) return [x, y];
+        if (kind === "wonder" && app.hitLayer(x, y)?.item?.data?.id === id) return [x, y];
       }
       return null;
     }, { point, kind, id });
@@ -170,8 +171,8 @@ try {
   await page.locator("#notice-sources").click();
   check("sources dialog opens", await page.locator("#pedia").isVisible());
   const sourceText = await page.locator("#pedia-body").innerText();
-  check("all fourteen source bibliographies and checksums visible", ["DataV", "Natural Earth", "GDP", "人口", "ETOPO1", "WRI", "MRDS", "OurAirports", "CAAC", "国家统计局", "人口普查年鉴", "SHA-256"].every((s) => sourceText.includes(s)));
-  check("source page has fourteen documented source entries", await page.locator("#pedia-body h4").count() === 14);
+  check("all seventeen source bibliographies and checksums visible", ["DataV", "Natural Earth", "GDP", "人口", "ETOPO1", "WRI", "MRDS", "OurAirports", "CAAC", "国家统计局", "人口普查年鉴", "普通高等学校", "双一流", "SHA-256"].every((s) => sourceText.includes(s)));
+  check("source page has seventeen documented source entries", await page.locator("#pedia-body h4").count() === 17);
   check("ETOPO final URL, metres and exact hash are documented", sourceText.includes("d90330fedcd183c5786d4b746636022424bffc8f28cadc7063fffa2ba4a2c0e2") && sourceText.includes("coastwatch.pfeg.noaa.gov/erddap") && sourceText.includes("metres"));
   await page.locator("#pedia [data-close]").click();
   check("sources dialog closes", !(await page.locator("#pedia").isVisible()));
@@ -248,6 +249,7 @@ try {
     await page.keyboard.press("Escape");
   }
   check("Natural Earth paths feed the actual road/rail renderer", await page.evaluate(() => window.__app.mapArt.model.net.counts.roads === 6657 && window.__app.mapArt.model.net.counts.rail === 1642));
+  check("schematic wonders stay below precise airport glyphs", await page.evaluate(() => window.__app.staticLayers().find((l) => l.id === "wonders").z < window.__app.staticLayers().find((l) => l.id === "hubs").z));
   const airport = await page.evaluate(() => {
     const data = window.__app.data.infrastructure.airports.find((a) => a.iata === "PVG");
     const drawn = window.__app.mapArt.model.airports.find((a) => a.data.iata === "PVG");
@@ -368,8 +370,54 @@ try {
   await page.keyboard.press("Escape");
   await page.locator("#btn-pedia").click();
   await page.locator('#pedia-nav [data-page="高级模块"]').click();
-  check("Almanac documents Phase 4A sources and lenses", (await page.locator("#pedia-body").innerText()).includes("14 个来源") && (await page.locator("#pedia-body").innerText()).includes("19 个透镜"));
+  check("Almanac documents Phase 4B sources and lenses", (await page.locator("#pedia-body").innerText()).includes("17 个来源") && (await page.locator("#pedia-body").innerText()).includes("19 个透镜"));
   await page.keyboard.press("Escape");
+
+  // Phase 4B: official Double First-Class designations and schematic, non-campus city-centre placement.
+  const wonderContract = await page.evaluate(() => {
+    const doc = window.__app.data.wonders;
+    return {
+      status: doc.status,
+      count: doc.wonders.length,
+      unmapped: doc.unmapped_institutions.map((row) => row.designation_name),
+      allUniversities: doc.wonders.every((w) => w.kind === "university" && w.rule === "double_first_class_2022"),
+      noRanks: doc.wonders.every((w) => w.rank === null && Number.isInteger(w.list_order)),
+      noInventedMetrics: doc.wonders.every((w) => w.metrics.rd_usd === null && w.metrics.r1 === null && w.metrics.enrollment === null),
+      caveats: doc.wonders.every((w) => w.metrics.point_accuracy.includes("非校园")),
+      modelCount: window.__app.mapArt.model.wonders.length,
+    };
+  });
+  check("143 mapped and four reviewed unmapped designations load", wonderContract.status === "partial_phase_4b" && wonderContract.count === 143 && JSON.stringify(wonderContract.unmapped) === JSON.stringify(["上海体育学院", "国防科技大学", "海军军医大学", "空军军医大学"]), wonderContract);
+  check("university designations have no research/enrollment ranks", wonderContract.allUniversities && wonderContract.noRanks && wonderContract.noInventedMetrics, wonderContract);
+  check("all wonder placements carry non-campus caveats and enter the map model", wonderContract.caveats && wonderContract.modelCount === 143, wonderContract);
+  await page.locator("#btn-advisors").click(); await page.waitForTimeout(300);
+  await page.locator('.adv-tabs [data-adv="culture"]').click(); await page.waitForTimeout(350);
+  check("Culture exposes all 143 searchable designation records", await page.locator("[data-wonders]").getAttribute("data-wonder-count") === "143" && await page.locator("[data-wonder-row]").count() === 143);
+  const wonderAdvisorText = await page.locator("[data-wonders]").innerText();
+  check("Culture states designation and schematic-point limitations", wonderAdvisorText.includes("不是排名") && wonderAdvisorText.includes("不是校园坐标") && wonderAdvisorText.includes("上海体育学院") && wonderAdvisorText.includes("R&D"), wonderAdvisorText.slice(0, 800));
+  await page.locator("[data-wonder-query]").fill("北京大学");
+  check("university query isolates the exact official institution", await page.locator("[data-wonder-row]").count() === 1 && (await page.locator("[data-wonder-table]").innerText()).includes("自主确定并自行公布"));
+  await page.locator('[data-wonder-id="univ-4111010001"]').click(); await page.waitForTimeout(800);
+  check("Culture university record links to its schematic map point", await page.evaluate(() => window.__app.state.highlight?.label === "北京大学"));
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase4b-universities.png") });
+  await page.locator(".adv-close").click();
+
+  const university = await page.evaluate(() => {
+    const drawn = window.__app.mapArt.model.wonders.find((w) => w.data.id === "univ-4111010001");
+    return { id: drawn.data.id, x: drawn.x, y: drawn.y };
+  });
+  await page.evaluate((w) => window.__app.flyTo(w.x, w.y, 3.5, 0), university);
+  await page.waitForFunction(() => !window.__app.cam.moving); await page.waitForTimeout(500);
+  const wonderPoint = await findNearbyHit(await page.evaluate((w) => window.__app.cam.toScreen(w.x, w.y), university), "wonder", university.id);
+  check("university wonder glyph is hit-tested", !!wonderPoint, wonderPoint);
+  await page.mouse.move(wonderPoint[0], wonderPoint[1]); await page.waitForTimeout(200);
+  const wonderTip = await page.locator("#tooltip").innerText();
+  check("wonder tooltip rejects research ranking and campus precision", wonderTip.includes("双一流") && wonderTip.includes("不是 R&D") && wonderTip.includes("非校园") && !wonderTip.includes("research spending"), wonderTip);
+  await page.mouse.click(wonderPoint[0], wonderPoint[1]); await page.waitForTimeout(450);
+  const wonderPanel = await page.locator("#city-panel").innerText();
+  check("wonder click opens exact official identity and caveats", wonderPanel.includes("北京大学") && wonderPanel.includes("4111010001") && wonderPanel.includes("不是排名") && wonderPanel.includes("非校园"), wonderPanel);
+  await page.keyboard.press("Escape");
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase4b-wonder-map.png") });
 
   check("optional counties contract is explicitly empty", await page.evaluate(async () => (await window.__app.loadCounties()).status === "empty_phase_1"));
   check("extension API exposes static and overlay layers", await page.evaluate(() => window.__app.staticLayers().some((l) => l.id === "china-source-outlines") && !!window.__app.china.inset));
@@ -405,7 +453,7 @@ try {
   await trailer.close();
 
   const report = {
-    phase: "Phase 4A", browser: browser.version(), assertions: results.length, passed: results.filter((r) => r.pass).length,
+    phase: "Phase 4B", browser: browser.version(), assertions: results.length, passed: results.filter((r) => r.pass).length,
     failed: results.filter((r) => !r.pass).length, consoleErrors: errors, failedRequests, results,
   };
   await writeFile(path.join(ROOT, "docs", "browser-report.json"), JSON.stringify(report, null, 2) + "\n");

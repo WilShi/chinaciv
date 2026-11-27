@@ -80,6 +80,27 @@ class CheckTest(unittest.TestCase):
             self.assertTrue(any("magnitude below query" in message for _, message in report.lines))
             self.assertTrue(any("declaration/loss" in message for _, message in report.lines))
 
+    def test_tampered_wonder_designation_and_schematic_location_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            web = Path(tmp) / "web"
+            shutil.copytree(DATA, web)
+            wonders = json.loads((web / "wonders.json").read_text())
+            wonder = wonders["wonders"][0]
+            wonder["rank"] = 1
+            wonder["metrics"]["rd_usd"] = 1
+            wonder["metrics"]["self_defined"] = not wonder["metrics"]["self_defined"]
+            wonder["metrics"]["schematic_center"] = [0, 0]
+            wonder["metrics"]["point_accuracy"] = "campus coordinate"
+            (web / "wonders.json").write_text(json.dumps(wonders))
+            report = check.run(web, quiet=True, builder_checks_=[])
+            self.assertTrue(report.failed)
+            messages = "\n".join(message for _, message in report.lines)
+            self.assertIn("designation order must not be emitted as a rank", messages)
+            self.assertIn("R&D/R1/enrollment must remain unavailable", messages)
+            self.assertIn("official disciplines/self-defined designation mismatch", messages)
+            self.assertIn("DataV schematic centre/adcode mismatch", messages)
+            self.assertIn("schematic city-centre caveat missing", messages)
+
     def test_builder_check_protocol(self):
         report = check.run(quiet=True, builder_checks_=[("demo", lambda wd: [("PASS", "ok"), ("note", "note")])])
         self.assertIn(("PASS", "demo: ok"), report.lines)

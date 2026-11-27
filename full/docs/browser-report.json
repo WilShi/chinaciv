@@ -1,8 +1,8 @@
 {
-  "phase": "Phase 4A",
+  "phase": "Phase 4B",
   "browser": "149.0.7827.55",
-  "assertions": 118,
-  "passed": 118,
+  "assertions": 129,
+  "passed": 129,
   "failed": 0,
   "consoleErrors": [],
   "failedRequests": [],
@@ -360,7 +360,7 @@
       "name": "Canvas map is nonblank and colourful",
       "pass": true,
       "evidence": {
-        "uniqueColors": 1375,
+        "uniqueColors": 1380,
         "nonblank": 3240
       }
     },
@@ -527,12 +527,12 @@
       "evidence": null
     },
     {
-      "name": "all fourteen source bibliographies and checksums visible",
+      "name": "all seventeen source bibliographies and checksums visible",
       "pass": true,
       "evidence": null
     },
     {
-      "name": "source page has fourteen documented source entries",
+      "name": "source page has seventeen documented source entries",
       "pass": true,
       "evidence": null
     },
@@ -701,6 +701,11 @@
       "evidence": null
     },
     {
+      "name": "schematic wonders stay below precise airport glyphs",
+      "pass": true,
+      "evidence": null
+    },
+    {
       "name": "PVG airport is present in the placement model",
       "pass": true,
       "evidence": {
@@ -739,8 +744,8 @@
         "x": 4388.5,
         "y": 2690.9,
         "year": 2024,
-        "renderedX": 4341.385349171391,
-        "renderedY": 2706.5
+        "renderedX": 4351.777654016804,
+        "renderedY": 2750.5
       }
     },
     {
@@ -792,12 +797,12 @@
           "prio": 400,
           "minRpx": 10,
           "pref": -31.12274624481015,
-          "drawCell": 8884,
+          "drawCell": 9006,
           "nudged": true,
           "k": 0.6,
-          "x": 4341.385349171391,
-          "y": 2706.5,
-          "slot": 1
+          "x": 4351.777654016804,
+          "y": 2750.5,
+          "slot": 0
         }
       }
     },
@@ -1033,9 +1038,104 @@
       "evidence": null
     },
     {
-      "name": "Almanac documents Phase 4A sources and lenses",
+      "name": "Almanac documents Phase 4B sources and lenses",
       "pass": true,
       "evidence": null
+    },
+    {
+      "name": "143 mapped and four reviewed unmapped designations load",
+      "pass": true,
+      "evidence": {
+        "status": "partial_phase_4b",
+        "count": 143,
+        "unmapped": [
+          "上海体育学院",
+          "国防科技大学",
+          "海军军医大学",
+          "空军军医大学"
+        ],
+        "allUniversities": true,
+        "noRanks": true,
+        "noInventedMetrics": true,
+        "caveats": true,
+        "modelCount": 143
+      }
+    },
+    {
+      "name": "university designations have no research/enrollment ranks",
+      "pass": true,
+      "evidence": {
+        "status": "partial_phase_4b",
+        "count": 143,
+        "unmapped": [
+          "上海体育学院",
+          "国防科技大学",
+          "海军军医大学",
+          "空军军医大学"
+        ],
+        "allUniversities": true,
+        "noRanks": true,
+        "noInventedMetrics": true,
+        "caveats": true,
+        "modelCount": 143
+      }
+    },
+    {
+      "name": "all wonder placements carry non-campus caveats and enter the map model",
+      "pass": true,
+      "evidence": {
+        "status": "partial_phase_4b",
+        "count": 143,
+        "unmapped": [
+          "上海体育学院",
+          "国防科技大学",
+          "海军军医大学",
+          "空军军医大学"
+        ],
+        "allUniversities": true,
+        "noRanks": true,
+        "noInventedMetrics": true,
+        "caveats": true,
+        "modelCount": 143
+      }
+    },
+    {
+      "name": "Culture exposes all 143 searchable designation records",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Culture states designation and schematic-point limitations",
+      "pass": true,
+      "evidence": "第二轮双一流建设高校 · 2022\n\n双一流是公开 designation，不是科研排名。城市中心仅作示意，不是校园坐标；空的城市匹配和未匹配名单均保留。\n\n143 所经教育部 2026 普通高校名单精确匹配；4 所保留未映射：上海体育学院、国防科技大学、海军军医大学、空军军医大学。名单顺序不是排名。\n\n搜索高校 / 城市 / 学校标识码\n\n143 / 143 所；R&D、R1、在校生均为 null，不生成数值排名。\n\n高校\t所在地\t建设学科\n北京大学\t北京市\t自主确定并自行公布\n中国人民大学\t北京市\t14 项\n清华大学\t北京市\t自主确定并自行公布\n北京交通大学\t北京市\t1 项\n北京工业大学\t北京市\t1 项\n北京航空航天大学\t北京市\t8 项\n北京理工大学\t北京市\t4 项\n北京科技大学\t北京市\t4 项\n北京化工大学\t北京市\t1 项\n北京邮电大学\t北京市\t2 项\n中国农业大学\t北京市\t9 项\n北京林业大学\t北京市\t2 项\n北京协和医学院\t北京市\t5 项\n北京中医药大学\t北京市\t3 项\n北京师范大学\t北京市\t12 项\n首都师范大学\t北京市\t1 项\n北京外国语大学\t北京市\t1 项\n中国传媒大学\t北京市\t2 项\n中央财经大学\t北京市\t1 项\n对外经济贸易大学\t北京市\t1 项\n外交学院\t北京市\t1 项\n中国人民公安大学\t北京市\t1 项\n北京体育大学\t北京市\t1 项\n中央音乐学院\t北京市\t1 项\n中国音乐学院\t北京市\t1 项\n中央美术学院\t北京市\t2 项\n中央戏剧学院\t北京市\t1 项\n中央民族大学\t北京市\t1 项\n中国政法大学\t北京市\t1 项\n南开大学\t天津市\t6 项\n天津大学\t天津市\t5 项\n天津工业大学\t天津市\t1 项\n天津医科大学\t天津市\t1 项\n天津中医药大学\t天津市\t1 项\n华北电力大学\t北京市\t1 项\n河北工业大学\t天津市\t1 项\n山西大学\t太原市\t2 项\n太原理工大学\t太原"
+    },
+    {
+      "name": "university query isolates the exact official institution",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Culture university record links to its schematic map point",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "university wonder glyph is hit-tested",
+      "pass": true,
+      "evidence": [
+        515.0000000000002,
+        450.0000000000002
+      ]
+    },
+    {
+      "name": "wonder tooltip rejects research ranking and campus precision",
+      "pass": true,
+      "evidence": "北京大学 BJ\n第二轮双一流建设高校 · 2022\n按学校代码排序，不是 R&D、R1、在校生或商业排名\n建设学科由学校自主确定并自行公布\n教育部名单所在地：北京市 · DataV 城市中心示意点，非校园坐标\n教育部等三部委第二轮双一流建设高校及建设学科名单，共 147 所，按学校代码排序，不是 R1、科研经费或商业排名。点位为 DataV 城市中心示意，不是校园坐标；R&D、R1 和 12 个月在校生不推断。\nDrawn on the next hex so it stays visible; its true location falls in a city hex."
+    },
+    {
+      "name": "wonder click opens exact official identity and caveats",
+      "pass": true,
+      "evidence": "✕\n真实来源记录\n北京大学\n规则\t2022 第二轮双一流建设高校及建设学科\n教育部学校标识码\t4111010001\n名单所在地\t北京市\n示意位置\t北京市 DataV 城市中心（非校园坐标）\n建设学科\t由学校自主确定并自行公布\n名单顺序\t1 / 147（按学校代码排序，不是排名）\nR&D / R1 / 在校生\tnull / 未接入，不据此推断\n\nDataV 直辖市中心示意点，非校园/机构精确坐标\n\n来源与方法 ›"
     },
     {
       "name": "optional counties contract is explicitly empty",
@@ -1093,7 +1193,7 @@
         "lufs": -16.02,
         "truePeakDb": -1.44,
         "samplePeakDb": -1.45,
-        "renderMs": 11606,
+        "renderMs": 11778,
         "nodes": 1164,
         "chords": [
           0,

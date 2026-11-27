@@ -16,7 +16,7 @@ const TOGGLES = [
   { id: "rail", label: "铁路", icon: "t-rail", def: true, title: "Natural Earth v5.1.2 概化铁路；非完整当前网络", layers: ["rail"] },
   { id: "hubs", label: "机场", icon: "d-harbor", def: true, title: "OurAirports 机场点与审核连接的 CAAC 2024 吞吐量；港口待接入", layers: ["hubs"] },
   { id: "military", label: "军事", icon: "m-army", def: true, title: "没有合法审核的中国军事点位；保持空状态", layers: ["forts", "restricted", "plates"] },
-  { id: "wonders", label: "奇观", icon: "w-landmark", def: true, title: "中国奇观数据待接入；不生成演示记录", layers: ["wonders", "protected", "plates"] },
+  { id: "wonders", label: "奇观", icon: "w-landmark", def: true, title: "143 所双一流建设高校；DataV 城市中心示意，非校园坐标，不是科研排名", layers: ["wonders", "protected", "plates"] },
   { id: "trade", label: "货运路径", icon: "t-trade", def: false, title: "货运 OD 尚未审核接入；没有示意弧线", layers: ["trade"] },
   { id: "earthquakes", label: "地震事件", icon: "l-disasters", def: false, title: "USGS M≥4.5、2020–2024 记录物理事件；不是灾害声明", layers: [] },
 ];

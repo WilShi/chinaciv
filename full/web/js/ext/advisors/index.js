@@ -23,7 +23,7 @@ export const ADVISORS = [
   { id: "land", name: "土地", role: "土地顾问", color: "#6e9a3c", dark: "#18280a", blurb: "真实高程、起伏与水文；土地覆盖待接入。", load: () => import("./views/land.js") },
   { id: "military", name: "军事", role: "军事顾问", color: "#8796ab", dark: "#141b26", blurb: "公开国防统计，点位保持未发布。", load: () => import("./views/military.js") },
   { id: "commerce", name: "商贸", role: "商贸顾问", color: "#2fa4b8", dark: "#062630", blurb: "机场、货运与概化交通。", load: () => import("./views/commerce.js") },
-  { id: "culture", name: "文化", role: "文化顾问", color: "#c25b9a", dark: "#2e0c22", blurb: "公共图书馆与记录地震。", load: () => import("./views/culture.js") },
+  { id: "culture", name: "文化", role: "文化顾问", color: "#c25b9a", dark: "#2e0c22", blurb: "双一流建设高校、公共图书馆与记录地震。", load: () => import("./views/culture.js") },
   { id: "explorer", name: "Explorer", role: "数据探索", color: "#9a7bc9", dark: "#1e1236", blurb: "浏览省级、行政区与真实记录。", load: () => import("./views/explorer.js") },
 ];
 const byId = new Map(ADVISORS.map((a) => [a.id, a]));

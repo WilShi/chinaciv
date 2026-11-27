@@ -1,4 +1,4 @@
-# ChinaCiv data contracts through Phase 4A
+# ChinaCiv data contracts through Phase 4B
 
 All JSON is deterministic UTF-8 with sorted keys and no generation timestamp. `null` means unavailable/not covered, never zero. Coordinates are projected map kilometres with y down unless a field explicitly says longitude/latitude.
 
@@ -6,7 +6,7 @@ All JSON is deterministic UTF-8 with sorted keys and no generation timestamp. `n
 
 Sources in `pipeline/sources/` implement the retained `Source`/`SourceInfo` API and produce `data/interim/<id>.json`. Builders in `pipeline/build/` declare `REQUIRES`/`PRODUCES` and run in dependency order. `_world` is a builder-produced shared interim. The root cache is read-only. `pipeline check` validates all files; builder-level `check(web_dir)` hooks and dependency helpers are preserved.
 
-For isolated builds set `CHINACIV_RAW`, `CHINACIV_CACHE`, `CHINACIV_INTERIM` and `CHINACIV_WEB_DATA`. New downloads are committed under `data/cache/<source>/` with request/final URL, retrieval UTC, content type, size and SHA-256 manifests; baseline root inputs remain immutable. The generic optional builder produces only currently empty layers and cannot overwrite populated Phase 3 or Phase 4A contracts.
+For isolated builds set `CHINACIV_RAW`, `CHINACIV_CACHE`, `CHINACIV_INTERIM` and `CHINACIV_WEB_DATA`. New downloads are committed under `data/cache/<source>/` with request/final URL, retrieval UTC, content type, size and SHA-256 manifests; baseline root inputs remain immutable. The generic optional builder produces only currently empty layers and cannot overwrite populated Phase 3, Phase 4A or Phase 4B contracts.
 
 ## `world.json`
 
@@ -98,7 +98,21 @@ Version 2, `kind: "recorded_physical_earthquakes"`, `status: "partial_phase_3"`.
 
 ## `sources.json`
 
-Fourteen entries: the four baseline IDs, `etopo_china`, `natural_earth_hydro`, `wri_power`, `usgs_mrds`, `natural_earth_transport`, `ourairports`, `caac_2024`, `usgs_earthquakes`, `nbs_yearbook_2025`, and `nbs_census_2020`. Baseline files keep `retrieved: null` because the task cache has no recorded timestamp. New files have actual retrieval UTC, content type, request/final URL and hashes. Source metadata includes units, vintages, CRS/datums and licence/source caveats. NBS entries also enumerate the exact reviewed JPG inventory and review provenance. The Almanac renders these fields.
+Seventeen entries: the four baseline IDs, `etopo_china`, `natural_earth_hydro`, `wri_power`, `usgs_mrds`, `natural_earth_transport`, `ourairports`, `caac_2024`, `usgs_earthquakes`, `nbs_yearbook_2025`, `nbs_census_2020`, `datav_cities`, `moe_2026`, and `double_first_class_2022`. Baseline files keep `retrieved: null` because the task cache has no recorded timestamp. The 31 preserved DataV city/municipality response files also have `retrieved: null`; their URLs, sizes and hashes are still checked. Other new files have actual retrieval UTC, content type, request/final URL and hashes. The frozen MOE XLS/PDF URLs use the publisher's recorded HTTP endpoints rather than being relabelled HTTPS. Source metadata includes units, vintages, CRS/datums and licence/source caveats. NBS entries also enumerate the exact reviewed JPG inventory and review provenance. The Almanac renders these fields.
+
+## `wonders.json` (Phase 4B populated contract)
+
+Version 2, `status: "partial_phase_4b"`, with `sources: ["datav_cities", "datav_provinces", "moe_2026", "double_first_class_2022"]`.
+
+- The only rule is `double_first_class_2022`. The official 2022 PDF contains exactly 147 institution designations in school-code order; it is not an R&D, R1, enrollment or commercial ranking.
+- `wonders` contains exactly 143 unique `univ-<MOE institution code>` rows. Every name, institution code, city and province section exactly matches the MOE 2026 ordinary higher-education review, and every discipline list/self-defined flag exactly matches the official designation review. Peking University and Tsinghua University have `self_defined: true` and empty discipline arrays because their official entries say they determine and publish their own disciplines.
+- `rank` is always null. `list_order` preserves the 1–147 official school-code order, including gaps for unmapped entries. The UI must not turn this into a numeric rank or top-three award.
+- `unmapped_institutions` contains exactly 上海体育学院, 国防科技大学, 海军军医大学 and 空军军医大学. The first differs from the MOE 2026 name 上海体育大学; the other three are military institutions absent from the ordinary-institution list. No renamed/military record is forced into the output. Mapped plus unmapped designations reconcile to 147 unique official names.
+- `metrics.city_adcode`, `city`, `schematic_center`, projected `x`/`y`, `cell` and `province_id` recompute from the frozen DataV centre and existing map projection/grid. Non-municipality centres cite `datav_cities`; municipality centres come from the existing baseline `datav_provinces` response and cite it directly.
+- Every `metrics.point_accuracy` explicitly says the point is a schematic DataV city/municipality centre and **not a campus/institution coordinate**. These points cannot be used as campus geolocations. Hebei Industrial University remains a reviewed cross-province example: MOE province section 河北省, location 天津市, mapped province `120000`.
+- Per-institution and national `rd_usd`, `r1`, and `enrollment` are null. `unavailable.campus_coordinates`, `rd_expenditure`, `r1`, and `enrollment` are null. No values are inferred from the NBS aggregate student/R&D tables.
+- `national.count == 143`, `national.unmapped == 4`, and the note/rule text preserve both the designation-not-ranking and schematic-centre-not-campus caveats.
+- The Culture advisor provides search and map links for all 143 records and lists all four unmapped names. Map glyphs, tooltips and click panels use the same source semantics. The checker rederives identities, disciplines, centres, projected positions, source IDs and unavailable fields; tamper tests prove it rejects rank/R&D/campus substitutions.
 
 ## Honest optional/WIP contracts
 
@@ -106,8 +120,8 @@ Every remaining empty file has `status: "empty_phase_1"`, a Chinese note that em
 
 - `counties.json`: `vintage`, `fields`, `columns`, `rows: []`; the schema remains loadable without relabelling provinces.
 - `military.json`: empty installations/ranges/states/cities/components.
-- `wonders.json`: `wonders: []`, empty rules/national metadata.
 - `trade.json`: empty zones/routes/modes/commodities/units; null vintage/year. Freight OD is unavailable, not zero.
+- `wonders.json` is **not empty** in Phase 4B; its populated designation contract is described above.
 - `citizens.json` and `districts.json` are **not empty** in Phase 4A; they have separate populated contracts described below. The generic optional builder cannot replace them with empty legacy output.
 
 Shale polygons and operating-mine production are absent rather than zero-filled. Military installations/ranges remain unavailable; explicitly named military OurAirports records are not repurposed as an installations layer.

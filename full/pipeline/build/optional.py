@@ -3,7 +3,7 @@
 from ..core.store import write_web
 
 REQUIRES = []
-PRODUCES = ["counties.json", "military.json", "wonders.json", "trade.json"]
+PRODUCES = ["counties.json", "military.json", "trade.json"]
 STATUS = "empty_phase_1"
 NOTE = "Phase 1 尚无经过审核的中国数据；空列表不表示数量为零。"
 
@@ -19,5 +19,4 @@ def build():
         for k, label, fmt in county_fields
     ], "columns": [k for k, _, _ in county_fields], "rows": []})
     write_web("military.json", {**common, "vintage": {}, "rules": {}, "components": [], "installations": [], "ranges": [], "states": {}, "cities": {}})
-    write_web("wonders.json", {**common, "vintage": {}, "rules": [], "national": {}, "wonders": []})
     write_web("trade.json", {**common, "vintage": None, "year": None, "units": {}, "modes": [], "commodities": {}, "zones": [], "routes": []})

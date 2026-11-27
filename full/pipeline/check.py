@@ -15,6 +15,7 @@ from collections import Counter
 from pathlib import Path
 
 from .core.hexgrid import HexGrid
+from .core.geo import MapProjection
 from .core.paths import CACHE, INTERIM, RAW, WEB_DATA
 from .core.fetch import read_manifest
 
@@ -25,7 +26,8 @@ LEVELS = ("PASS", "NOTE", "WARN", "FAIL")
 BASELINE_SOURCES = {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population"}
 PHASE3_SOURCES = {"etopo_china", "natural_earth_hydro", "natural_earth_transport", "wri_power", "usgs_mrds", "ourairports", "caac_2024", "usgs_earthquakes"}
 PHASE4A_SOURCES = {"nbs_yearbook_2025", "nbs_census_2020"}
-EXPECTED_SOURCES = BASELINE_SOURCES | PHASE3_SOURCES | PHASE4A_SOURCES
+PHASE4B_SOURCES = {"datav_cities", "moe_2026", "double_first_class_2022"}
+EXPECTED_SOURCES = BASELINE_SOURCES | PHASE3_SOURCES | PHASE4A_SOURCES | PHASE4B_SOURCES
 CORE_LENSES = {"gdp", "population", "city_population", "elevation", "water_depth", "relief", "earthquakes"}
 # Every official lens is a cell expansion of one explicitly named province field.
 # Keeping the paths here makes the checker recompute values instead of merely counting lenses.
@@ -536,7 +538,7 @@ def check_sources(r, sources):
     if set(source_list_ids) != EXPECTED_SOURCES or len(source_list_ids) != len(EXPECTED_SOURCES):
         missing = sorted(EXPECTED_SOURCES - set(source_list_ids))
         extra = sorted(set(source_list_ids) - EXPECTED_SOURCES)
-        r.fail(f"sources.json: expected 4 baseline + 8 physical/Phase 3 + 2 Phase 4A sources; missing={missing}, extra={extra}")
+        r.fail(f"sources.json: expected 4 baseline + 8 physical/Phase 3 + 2 Phase 4A + 3 Phase 4B sources; missing={missing}, extra={extra}")
     for source in sources:
         if not need_keys(r, f"sources.json {source.get('id')}", source, ["id", "title", "publisher", "homepage", "license", "description", "used_for", "vintage", "files"]):
             continue
@@ -771,6 +773,91 @@ def check_districts(r, doc, cities, nation):
     r.ok(f"districts.json: {len(doc['cities'])} administrative indicator rows and {len(unmapped)} unmapped source rows; no fabricated employment districts or badges")
 
 
+def check_wonders(r, doc, states, world):
+    if not need_keys(r, "wonders.json", doc, ["version", "status", "vintage", "sources", "rules", "national", "wonders", "unmapped_institutions", "unavailable", "note"]):
+        return
+    expected_sources = ["datav_cities", "datav_provinces", "moe_2026", "double_first_class_2022"]
+    if doc["version"] != 2 or doc["status"] != "partial_phase_4b" or doc["sources"] != expected_sources:
+        r.fail("wonders.json: wrong Phase 4B provenance contract")
+    if len(doc["rules"]) != 1 or doc["rules"][0].get("id") != "double_first_class_2022":
+        r.fail("wonders.json: expected the official designation rule, not an R&D ranking")
+    try:
+        designations = json.loads((INTERIM / "double_first_class_2022.json").read_text())["data"]["entries"]
+        institutions = json.loads((INTERIM / "moe_2026.json").read_text())["data"]["regular"]
+        centres = json.loads((INTERIM / "datav_cities.json").read_text())["data"]["values"]
+    except (OSError, KeyError, json.JSONDecodeError) as exc:
+        r.fail(f"wonders.json: cannot rederive official designations/centres: {exc}")
+        return
+    designation_by_name = {row["designation_name"]: row for row in designations}
+    institution_by_code = {row["institution_code"]: row for row in institutions}
+    expected_unmapped = {"上海体育学院", "国防科技大学", "海军军医大学", "空军军医大学"}
+    if len(designations) != 147 or len(doc["wonders"]) != 143 or {row.get("designation_name") for row in doc["unmapped_institutions"]} != expected_unmapped:
+        r.fail("wonders.json: expected exactly 143 mapped designations and the four reviewed unmapped names")
+    proj = MapProjection(**world["projection"])
+    grid = HexGrid(**world["grid"])
+    province_ids = {s["fips"] for s in states["states"]}
+    ids, orders, designation_names = set(), set(), set()
+    for wonder in doc["wonders"]:
+        what = f"wonders.json {wonder.get('id')}"
+        keys = ["id", "name", "kind", "rule", "rank", "list_order", "x", "y", "cell", "province_id", "curated", "metrics", "source_ids"]
+        if not need_keys(r, what, wonder, keys):
+            continue
+        if wonder["id"] in ids or not wonder["id"].startswith("univ-"):
+            r.fail(f"{what}: duplicate/invalid institution ID")
+        ids.add(wonder["id"])
+        code = wonder["id"].removeprefix("univ-")
+        institution = institution_by_code.get(code)
+        designation = designation_by_name.get(wonder["name"])
+        if institution is None or designation is None or institution["name"] != wonder["name"]:
+            r.fail(f"{what}: institution/designation identity does not match the official sources")
+            continue
+        designation_names.add(wonder["name"])
+        if wonder["kind"] != "university" or wonder["rule"] != "double_first_class_2022" or wonder["curated"] is not False:
+            r.fail(f"{what}: wrong university designation semantics")
+        if wonder["rank"] is not None or not isinstance(wonder["list_order"], int) or wonder["list_order"] in orders:
+            r.fail(f"{what}: designation order must not be emitted as a rank")
+        orders.add(wonder["list_order"])
+        metrics = wonder["metrics"]
+        metric_keys = ["year", "designation", "disciplines", "self_defined", "rd_usd", "r1", "enrollment", "institution_code", "city_adcode", "city", "schematic_center", "province_section", "location_province_id", "cross_province", "point_accuracy", "order"]
+        if not need_keys(r, f"{what} metrics", metrics, metric_keys):
+            continue
+        if any(metrics.get(key) is not None for key in ("rd_usd", "r1", "enrollment")):
+            r.fail(f"{what}: R&D/R1/enrollment must remain unavailable, not inferred")
+        if metrics["year"] != 2022 or metrics["order"] != "按学校代码排序，不是排名":
+            r.fail(f"{what}: designation year/order mismatch")
+        if metrics["disciplines"] != designation["disciplines"] or metrics["self_defined"] is not designation["self_defined"]:
+            r.fail(f"{what}: official disciplines/self-defined designation mismatch")
+        if metrics["institution_code"] != code or metrics["city"] != institution["city"] or metrics["province_section"] != institution["province_section"]:
+            r.fail(f"{what}: MOE institution identity/location fields mismatch")
+        centre = centres.get(metrics["city_adcode"])
+        if centre is None or centre["name"] != institution["city"] or metrics["schematic_center"] != centre["center"]:
+            r.fail(f"{what}: DataV schematic centre/adcode mismatch")
+        else:
+            x, y = proj(*centre["center"])
+            if wonder["x"] != round(x, 1) or wonder["y"] != round(y, 1) or wonder["cell"] != grid.cell_at(x, y):
+                r.fail(f"{what}: projected point/cell does not recompute from the DataV centre")
+        if "非校园" not in metrics["point_accuracy"]:
+            r.fail(f"{what}: schematic city-centre caveat missing")
+        if not is_num(wonder["x"]) or not is_num(wonder["y"]) or not isinstance(wonder["cell"], int) or not 0 <= wonder["cell"] < states["n"]:
+            r.fail(f"{what}: invalid schematic position")
+        if wonder["province_id"] not in province_ids or metrics["location_province_id"] != wonder["province_id"]:
+            r.fail(f"{what}: invalid province")
+        centre_source = "datav_provinces" if metrics["city_adcode"] in {"110000", "120000", "310000", "500000"} else "datav_cities"
+        if wonder["source_ids"] != [centre_source, "moe_2026", "double_first_class_2022"]:
+            r.fail(f"{what}: wrong source IDs for institution and schematic centre")
+    if designation_names != set(designation_by_name) - expected_unmapped:
+        r.fail("wonders.json: emitted designation names do not reconcile exactly to the official list")
+    if len(doc["wonders"]) + len(doc["unmapped_institutions"]) != 147:
+        r.fail("wonders.json: mapped + unmapped designations do not reconcile to 147")
+    if doc["national"].get("count") != len(doc["wonders"]) or doc["national"].get("unmapped") != len(doc["unmapped_institutions"]):
+        r.fail("wonders.json: national counts mismatch")
+    if any(doc["national"].get(key) is not None for key in ("rd_usd", "r1", "enrollment")):
+        r.fail("wonders.json: national R&D/R1/enrollment fields must remain null")
+    if any(v is not None for v in doc["unavailable"].values()):
+        r.fail("wonders.json: unavailable campus/R&D/enrollment fields must remain null")
+    r.ok(f"wonders.json: {len(doc['wonders'])} designation-based university wonders; city centres are schematic, not campuses")
+
+
 def check_empty(r, name, doc):
     if name in {"resources.json", "infrastructure.json", "disasters.json", "citizens.json", "districts.json"}:
         r.fail(f"{name}: populated contract was replaced by an empty/legacy output")
@@ -854,6 +941,8 @@ def run(web_dir=WEB_DATA, interim_dir=INTERIM, quiet=False, builder_checks_=None
             check_citizens(r, doc, docs["states.json"], docs["nation.json"])
         elif name == "districts.json" and doc.get("status") == "partial_phase_4a":
             check_districts(r, doc, docs["cities.json"], docs["nation.json"])
+        elif name == "wonders.json" and doc.get("status") == "partial_phase_4b":
+            check_wonders(r, doc, ctx, docs["world.json"])
         elif doc.get("status") == "partial_phase_3":
             if name == "resources.json":
                 check_resources(r, doc, ctx)

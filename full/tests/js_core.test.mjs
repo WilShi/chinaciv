@@ -5,6 +5,7 @@ import { makeGrid } from "../web/js/hex.js";
 import { millionCny, yieldValue } from "../web/js/format.js";
 import { prepareWorld, applyLens, stateIndex } from "../web/js/world.js";
 import { resourcePredicate, resourceFilterSig } from "../web/js/render/map.js";
+import { tips } from "../web/js/ext/layers/tips.js";
 
 const fixture = JSON.parse(readFileSync(new URL("fixtures/hex_cases.json", import.meta.url), "utf8"));
 
@@ -39,6 +40,18 @@ test("resource filters exclude null MRDS values and have deterministic cache key
   assert.equal(resourceFilterSig({ types: new Set(["wind", "coal_plant"]), minValue: 500 }), "coal_plant,wind|500");
   assert.equal(resourceFilterSig({ types: new Set(["coal_plant", "wind"]), minValue: 500 }), "coal_plant,wind|500");
   assert.equal(resourceFilterSig(null), "");
+});
+
+test("Double First-Class tooltip is designation-based, not an R&D ranking or campus point", () => {
+  const doc = JSON.parse(readFileSync(new URL("../web/data/wonders.json", import.meta.url), "utf8"));
+  const university = doc.wonders.find((w) => w.id === "univ-4111010001");
+  const html = tips.wonder(university, { data: { wonders: doc } });
+  assert.match(html, /第二轮双一流建设高校/);
+  assert.match(html, /不是 R&D、R1、在校生或商业排名/);
+  assert.match(html, /非校园坐标/);
+  assert.match(html, /自主确定/);
+  assert.doesNotMatch(html, /research spending/);
+  assert.equal(university.rank, null);
 });
 
 test("China null lens and adcode state resolution", () => {

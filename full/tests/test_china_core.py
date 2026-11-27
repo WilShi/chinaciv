@@ -138,8 +138,8 @@ class ChinaCoreTest(unittest.TestCase):
             self.assertIn("null", lens["note"])
 
     def test_sources_have_real_cache_checksums(self):
-        self.assertEqual(len(self.sources), 14)
-        self.assertEqual({s["id"] for s in self.sources}, {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population", "etopo_china", "natural_earth_hydro", "wri_power", "usgs_mrds", "natural_earth_transport", "ourairports", "caac_2024", "usgs_earthquakes", "nbs_yearbook_2025", "nbs_census_2020"})
+        self.assertEqual(len(self.sources), 17)
+        self.assertEqual({s["id"] for s in self.sources}, {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population", "etopo_china", "natural_earth_hydro", "wri_power", "usgs_mrds", "natural_earth_transport", "ourairports", "caac_2024", "usgs_earthquakes", "nbs_yearbook_2025", "nbs_census_2020", "datav_cities", "moe_2026", "double_first_class_2022"})
         for source in self.sources:
             self.assertTrue(source["homepage"].startswith("https://"))
             self.assertGreaterEqual(len(source["files"]), 1)
@@ -149,13 +149,20 @@ class ChinaCoreTest(unittest.TestCase):
                 self.assertEqual(f["sha256"], hashlib.sha256(body).hexdigest())
                 self.assertEqual(f["bytes"], len(body))
                 if source["id"] not in {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population"}:
-                    self.assertIsNotNone(f["retrieved"])
-                    self.assertTrue(f["final_url"].startswith("https://"))
+                    if source["id"] == "datav_cities":
+                        self.assertIsNone(f["retrieved"])
+                    else:
+                        self.assertIsNotNone(f["retrieved"])
+                    if f["final_url"].startswith("http://"):
+                        self.assertIn(source["id"], {"moe_2026", "double_first_class_2022"})
+                        self.assertTrue(f["final_url"].startswith("http://www.moe.gov.cn/"))
+                    else:
+                        self.assertTrue(f["final_url"].startswith("https://"))
                 else:
                     self.assertIsNone(f["retrieved"])
 
     def test_optional_layers_are_explicitly_empty_not_zero(self):
-        for name, key in {"counties": "rows", "military": "installations", "wonders": "wonders", "trade": "routes"}.items():
+        for name, key in {"counties": "rows", "military": "installations", "trade": "routes"}.items():
             doc = load(name)
             self.assertEqual(doc["status"], "empty_phase_1")
             self.assertEqual(doc[key], [])
@@ -172,6 +179,12 @@ class ChinaCoreTest(unittest.TestCase):
         self.assertEqual(len(districts["cities"]), 33)
         self.assertTrue(all(row["districts"] == [] for row in districts["cities"].values()))
         self.assertEqual(load("counties")["rows"], [])
+        wonders = load("wonders")
+        self.assertEqual(wonders["status"], "partial_phase_4b")
+        self.assertEqual(len(wonders["wonders"]), 143)
+        self.assertEqual(len(wonders["unmapped_institutions"]), 4)
+        self.assertTrue(all(w["rank"] is None for w in wonders["wonders"]))
+        self.assertTrue(all("非校园" in w["metrics"]["point_accuracy"] for w in wonders["wonders"]))
 
     def test_no_us_production_metrics_or_labels_in_china_data(self):
         text = "\n".join(p.read_text(encoding="utf-8") for p in DATA.glob("*.json"))

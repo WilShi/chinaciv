@@ -103,11 +103,15 @@ function commerce(ctx) {
 function culture(ctx) {
   const { app, el } = ctx;
   const doc = app.data.disasters;
+  const wonderDoc = app.data.wonders;
+  const wonders = [...(wonderDoc?.wonders || [])].sort((a, b) => a.list_order - b.list_order);
+  let wonderQuery = "";
   const libraryRows = app.data.states.filter((row) => row.culture_2024?.public_libraries != null).sort((a, b) => b.culture_2024.public_libraries - a.culture_2024.public_libraries);
   const libraryMax = libraryRows[0]?.culture_2024.public_libraries || 1;
   if (!doc) { el.innerHTML = `<p class="adv-empty pad">USGS 物理事件文件不可用。</p>`; return; }
   const state = { year: "all", min: 4.5, query: "" };
-  el.innerHTML = `<h3>公共文化设施 · NBS 2024</h3><p class="adv-note">公共图书馆机构数（个），不是访问量、信仰或福祉指标。</p><div data-library-chart>${libraryRows.slice(0, 10).map((row) => `<div data-library-value="${row.culture_2024.public_libraries}">${bar(row.name, row.culture_2024.public_libraries, libraryMax, fmt(row.culture_2024.public_libraries, "个"), row.abbr)}</div>`).join("")}</div><h3>USGS 记录物理事件</h3><p class="adv-callout">${esc(doc.note)}</p>
+  const wonderIntro = wonderDoc ? `<section data-wonders data-wonder-count="${wonders.length}" data-wonder-unmapped="${wonderDoc.unmapped_institutions?.length || 0}"><h3>第二轮双一流建设高校 · 2022</h3><p class="adv-callout">${esc(wonderDoc.note)}</p><p class="adv-note">${wonders.length} 所经教育部 2026 普通高校名单精确匹配；${wonderDoc.unmapped_institutions?.length || 0} 所保留未映射：${esc((wonderDoc.unmapped_institutions || []).map((row) => row.designation_name).join("、"))}。名单顺序不是排名。</p><label class="china-filter">搜索高校 / 城市 / 学校标识码 <input type="search" data-wonder-query aria-label="搜索双一流建设高校"></label><div data-wonder-table></div></section>` : `<p class="adv-empty">wonders.json 不可用；不生成高校记录。</p>`;
+  el.innerHTML = `${wonderIntro}<h3>公共文化设施 · NBS 2024</h3><p class="adv-note">公共图书馆机构数（个），不是访问量、信仰或福祉指标。</p><div data-library-chart>${libraryRows.slice(0, 10).map((row) => `<div data-library-value="${row.culture_2024.public_libraries}">${bar(row.name, row.culture_2024.public_libraries, libraryMax, fmt(row.culture_2024.public_libraries, "个"), row.abbr)}</div>`).join("")}</div><h3>USGS 记录物理事件</h3><p class="adv-callout">${esc(doc.note)}</p>
     <div class="adv-row"><label>年份 <select data-year><option value="all">全部</option>${Object.keys(doc.summary.by_year).map((y) => `<option>${y}</option>`).join("")}</select></label><label>最小震级 <select data-min>${[4.5, 5, 5.5, 6, 6.5].map((v) => `<option value="${v}">M≥${v}</option>`).join("")}</select></label><button type="button" data-lens>显示网格事件透镜</button></div>
     <label class="china-filter">搜索地点/USGS ID <input type="search" data-query aria-label="搜索地震事件"></label><div data-chart></div><div data-table></div>`;
   const render = () => {
@@ -119,6 +123,17 @@ function culture(ctx) {
     el.querySelector("[data-table]").innerHTML = `<table><thead><tr><th>时间/地点</th><th>震级</th><th>深度</th></tr></thead><tbody>${rows.map((e) => `<tr><td><button type="button" data-id="${esc(e.id)}">${esc(e.time.slice(0, 10))} · ${esc(e.place || e.id)}</button></td><td>${fmt(e.magnitude, e.magnitude_type || "")}</td><td>${fmt(e.depth_km, "km")}</td></tr>`).join("")}</tbody></table>`;
     installRowLinks(el, app, rows);
   };
+  const renderWonders = () => {
+    if (!wonderDoc) return;
+    const query = wonderQuery.toLocaleLowerCase();
+    const rows = wonders.filter((w) => !query || `${w.name} ${w.metrics?.city || ""} ${w.metrics?.institution_code || ""}`.toLocaleLowerCase().includes(query));
+    el.querySelector("[data-wonder-table]").innerHTML = `<p class="adv-note">${rows.length} / ${wonders.length} 所；R&D、R1、在校生均为 null，不生成数值排名。</p><table><thead><tr><th>高校</th><th>所在地</th><th>建设学科</th></tr></thead><tbody>${rows.map((w) => `<tr data-wonder-row="${esc(w.id)}"><td><button type="button" data-wonder-id="${esc(w.id)}">${esc(w.name)}</button></td><td>${esc(w.metrics?.city)}</td><td>${w.metrics?.self_defined ? "自主确定并自行公布" : `${w.metrics?.disciplines?.length || 0} 项`}</td></tr>`).join("")}</tbody></table>`;
+    el.querySelectorAll("[data-wonder-id]").forEach((button) => {
+      button.onclick = () => fly(app, wonders.find((w) => w.id === button.dataset.wonderId));
+    });
+  };
+  el.querySelector("[data-wonder-query]")?.addEventListener("input", (event) => { wonderQuery = event.target.value; renderWonders(); });
+  renderWonders();
   el.querySelector("[data-year]").onchange = (e) => { state.year = e.target.value; render(); };
   el.querySelector("[data-min]").onchange = (e) => { state.min = +e.target.value; render(); };
   el.querySelector("[data-query]").oninput = (e) => { state.query = e.target.value; render(); };

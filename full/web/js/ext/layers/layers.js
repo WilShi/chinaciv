@@ -4,7 +4,7 @@
 //   makeLayers(model, on, {tips}) → [layer, …]   on = {roads, rail, hubs, military, wonders, trade} (booleans, read live)
 //
 // z slots (render/map.js Z): roads 55 and rail 56 (above rivers and borders, under city tiles), protected land 57 and
-// restricted ground 58 (hatching on hexes), ports & airports 65, forts 66, wonders 67 (above city tiles, under the fog),
+// restricted ground 58 (hatching on hexes), schematic wonders 64, precise ports & airports 65, forts 66, wonder/fort
 // name plates 68 (forts and wonders laid out together, clear of city banners and City View district plaques), trade
 // routes 85 (above resources, under state names). Everything is drawn into the cached static map; nothing animates.
 import { drawRoads, drawRail, drawPort, drawAirport, drawTradeRoutes, hitRoute, ROAD_MIN_RPX } from "../../render/art/improvements.js";
@@ -121,7 +121,7 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
     tooltip: (it) => moved(it, tips.fort?.(it.data, m) ?? null),
   };
   const wonders = {
-    id: "wonders", z: 67, minRpx: 2.4,
+    id: "wonders", z: 64, minRpx: 2.4,
     visible: () => !!on.wonders && m.wonders.length > 0,
     sig: ver,
     list: (Rpx) => visibleSites(m, "wonders", m.wonders, Rpx),
@@ -133,6 +133,21 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
     warm(ctx, vp, w, o) { wonders.draw(ctx, vp, w, o); },
     hit: (x, y, Rpx) => hitSites(wonders.list(Rpx), x, y, Rpx, grid()),
     tooltip: (it) => moved(it, tips.wonder?.(it.data, m) ?? null),
+    click(it) {
+      const w = it.data;
+      if (w.rule !== "double_first_class_2022") return false;
+      const mt = w.metrics || {};
+      showChinaRecord(app, w.name, [
+        ["规则", "2022 第二轮双一流建设高校及建设学科"],
+        ["教育部学校标识码", mt.institution_code],
+        ["名单所在地", mt.city],
+        ["示意位置", `${mt.city} DataV 城市中心（非校园坐标）`],
+        ["建设学科", mt.self_defined ? "由学校自主确定并自行公布" : mt.disciplines?.join("、")],
+        ["名单顺序", `${w.list_order} / 147（按学校代码排序，不是排名）`],
+        ["R&D / R1 / 在校生", "null / 未接入，不据此推断"],
+      ], mt.point_accuracy);
+      return true;
+    },
   };
   const trade = {
     id: "trade", z: 85, minRpx: 2,
