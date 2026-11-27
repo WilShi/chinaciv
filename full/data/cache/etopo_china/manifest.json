@@ -1,0 +1,10 @@
+{
+  "etopo1_china_17_55N_72_136E_stride5.csv": {
+    "bytes": 11497152,
+    "content_type": "text/csv;charset=iso-8859-1",
+    "final_url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.csv?altitude%5B(17):5:(55)%5D%5B(72):5:(136)%5D",
+    "retrieved": "2026-11-27T00:27:47+00:00",
+    "sha256": "d90330fedcd183c5786d4b746636022424bffc8f28cadc7063fffa2ba4a2c0e2",
+    "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.csv?altitude%5B(17):5:(55)%5D%5B(72):5:(136)%5D"
+  }
+}

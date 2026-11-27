@@ -1,8 +1,8 @@
 {
-  "phase": "Phase 1",
+  "phase": "Phase 2",
   "browser": "149.0.7827.55",
-  "assertions": 49,
-  "passed": 49,
+  "assertions": 67,
+  "passed": 67,
   "failed": 0,
   "consoleErrors": [],
   "failedRequests": [],
@@ -32,10 +32,335 @@
       "evidence": null
     },
     {
+      "name": "all land cells have real ETOPO elevation",
+      "pass": true,
+      "evidence": {
+        "depth_unit": "metres below sea level (negative values)",
+        "elevation_unit": "metres",
+        "etopo_rows": 351433,
+        "etopo_window": {
+          "lat": [
+            17,
+            55
+          ],
+          "lon": [
+            72,
+            136
+          ],
+          "source_resolution": "1 arc-minute; sampled at roughly 9 km",
+          "stride": 5
+        },
+        "lake_cells": 72,
+        "land_cells": 5837,
+        "land_cover_status": "not_ingested_esa_worldcover",
+        "land_with_elevation": 5837,
+        "river_parts": 68,
+        "source_ids": [
+          "etopo_china",
+          "natural_earth_hydro"
+        ],
+        "vertical_datum": "ETOPO1 global relief model; metres relative to mean sea level",
+        "water_cells": 8803,
+        "water_with_depth": 2476,
+        "waterClasses": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "reliefClasses": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "negativeDepths": 2476,
+        "nullDepths": 6327,
+        "riverPointsValid": true,
+        "riverSources": true,
+        "lakeNames": [
+          "布拉茨克水庫",
+          "贝加尔湖",
+          "庫倫達湖",
+          "田吉茲湖",
+          "库苏古尔湖",
+          "烏布蘇湖",
+          "巴尔喀什湖",
+          "斋桑泊",
+          "吉爾吉斯湖",
+          "呼倫湖",
+          "阿拉湖",
+          "兴凯湖",
+          "伊塞克湖",
+          "博斯腾湖",
+          "阿雅克库木湖",
+          "青海湖",
+          "班公错",
+          "微山湖",
+          "洪泽湖",
+          "昂拉仁错",
+          "色林错",
+          "当惹雍错",
+          "巢湖",
+          "石臼湖",
+          "太湖",
+          "纳木错",
+          "羊卓雍错",
+          "鄱阳湖",
+          "Nam Ngum Dam"
+        ]
+      }
+    },
+    {
+      "name": "water has negative ETOPO depths and honest null coverage",
+      "pass": true,
+      "evidence": {
+        "depth_unit": "metres below sea level (negative values)",
+        "elevation_unit": "metres",
+        "etopo_rows": 351433,
+        "etopo_window": {
+          "lat": [
+            17,
+            55
+          ],
+          "lon": [
+            72,
+            136
+          ],
+          "source_resolution": "1 arc-minute; sampled at roughly 9 km",
+          "stride": 5
+        },
+        "lake_cells": 72,
+        "land_cells": 5837,
+        "land_cover_status": "not_ingested_esa_worldcover",
+        "land_with_elevation": 5837,
+        "river_parts": 68,
+        "source_ids": [
+          "etopo_china",
+          "natural_earth_hydro"
+        ],
+        "vertical_datum": "ETOPO1 global relief model; metres relative to mean sea level",
+        "water_cells": 8803,
+        "water_with_depth": 2476,
+        "waterClasses": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "reliefClasses": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "negativeDepths": 2476,
+        "nullDepths": 6327,
+        "riverPointsValid": true,
+        "riverSources": true,
+        "lakeNames": [
+          "布拉茨克水庫",
+          "贝加尔湖",
+          "庫倫達湖",
+          "田吉茲湖",
+          "库苏古尔湖",
+          "烏布蘇湖",
+          "巴尔喀什湖",
+          "斋桑泊",
+          "吉爾吉斯湖",
+          "呼倫湖",
+          "阿拉湖",
+          "兴凯湖",
+          "伊塞克湖",
+          "博斯腾湖",
+          "阿雅克库木湖",
+          "青海湖",
+          "班公错",
+          "微山湖",
+          "洪泽湖",
+          "昂拉仁错",
+          "色林错",
+          "当惹雍错",
+          "巢湖",
+          "石臼湖",
+          "太湖",
+          "纳木错",
+          "羊卓雍错",
+          "鄱阳湖",
+          "Nam Ngum Dam"
+        ]
+      }
+    },
+    {
+      "name": "water and relief classes are real and separated",
+      "pass": true,
+      "evidence": {
+        "depth_unit": "metres below sea level (negative values)",
+        "elevation_unit": "metres",
+        "etopo_rows": 351433,
+        "etopo_window": {
+          "lat": [
+            17,
+            55
+          ],
+          "lon": [
+            72,
+            136
+          ],
+          "source_resolution": "1 arc-minute; sampled at roughly 9 km",
+          "stride": 5
+        },
+        "lake_cells": 72,
+        "land_cells": 5837,
+        "land_cover_status": "not_ingested_esa_worldcover",
+        "land_with_elevation": 5837,
+        "river_parts": 68,
+        "source_ids": [
+          "etopo_china",
+          "natural_earth_hydro"
+        ],
+        "vertical_datum": "ETOPO1 global relief model; metres relative to mean sea level",
+        "water_cells": 8803,
+        "water_with_depth": 2476,
+        "waterClasses": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "reliefClasses": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "negativeDepths": 2476,
+        "nullDepths": 6327,
+        "riverPointsValid": true,
+        "riverSources": true,
+        "lakeNames": [
+          "布拉茨克水庫",
+          "贝加尔湖",
+          "庫倫達湖",
+          "田吉茲湖",
+          "库苏古尔湖",
+          "烏布蘇湖",
+          "巴尔喀什湖",
+          "斋桑泊",
+          "吉爾吉斯湖",
+          "呼倫湖",
+          "阿拉湖",
+          "兴凯湖",
+          "伊塞克湖",
+          "博斯腾湖",
+          "阿雅克库木湖",
+          "青海湖",
+          "班公错",
+          "微山湖",
+          "洪泽湖",
+          "昂拉仁错",
+          "色林错",
+          "当惹雍错",
+          "巢湖",
+          "石臼湖",
+          "太湖",
+          "纳木错",
+          "羊卓雍错",
+          "鄱阳湖",
+          "Nam Ngum Dam"
+        ]
+      }
+    },
+    {
+      "name": "Natural Earth lake names and river geometry load",
+      "pass": true,
+      "evidence": {
+        "depth_unit": "metres below sea level (negative values)",
+        "elevation_unit": "metres",
+        "etopo_rows": 351433,
+        "etopo_window": {
+          "lat": [
+            17,
+            55
+          ],
+          "lon": [
+            72,
+            136
+          ],
+          "source_resolution": "1 arc-minute; sampled at roughly 9 km",
+          "stride": 5
+        },
+        "lake_cells": 72,
+        "land_cells": 5837,
+        "land_cover_status": "not_ingested_esa_worldcover",
+        "land_with_elevation": 5837,
+        "river_parts": 68,
+        "source_ids": [
+          "etopo_china",
+          "natural_earth_hydro"
+        ],
+        "vertical_datum": "ETOPO1 global relief model; metres relative to mean sea level",
+        "water_cells": 8803,
+        "water_with_depth": 2476,
+        "waterClasses": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "reliefClasses": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "negativeDepths": 2476,
+        "nullDepths": 6327,
+        "riverPointsValid": true,
+        "riverSources": true,
+        "lakeNames": [
+          "布拉茨克水庫",
+          "贝加尔湖",
+          "庫倫達湖",
+          "田吉茲湖",
+          "库苏古尔湖",
+          "烏布蘇湖",
+          "巴尔喀什湖",
+          "斋桑泊",
+          "吉爾吉斯湖",
+          "呼倫湖",
+          "阿拉湖",
+          "兴凯湖",
+          "伊塞克湖",
+          "博斯腾湖",
+          "阿雅克库木湖",
+          "青海湖",
+          "班公错",
+          "微山湖",
+          "洪泽湖",
+          "昂拉仁错",
+          "色林错",
+          "当惹雍错",
+          "巢湖",
+          "石臼湖",
+          "太湖",
+          "纳木错",
+          "羊卓雍错",
+          "鄱阳湖",
+          "Nam Ngum Dam"
+        ]
+      }
+    },
+    {
+      "name": "land cover remains explicitly uningested",
+      "pass": true,
+      "evidence": null
+    },
+    {
       "name": "Canvas map is nonblank and colourful",
       "pass": true,
       "evidence": {
-        "uniqueColors": 722,
+        "uniqueColors": 1371,
         "nonblank": 3240
       }
     },
@@ -90,6 +415,68 @@
       "evidence": null
     },
     {
+      "name": "six full-grid lenses are available",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "physical lens elevation switches through grouped picker",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "physical lens elevation documents null coverage",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "physical lens water_depth switches through grouped picker",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "physical lens water_depth documents null coverage",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "physical lens relief switches through grouped picker",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "physical lens relief documents null coverage",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "real highland tooltip shows ETOPO mean and relief",
+      "pass": true,
+      "evidence": "新疆维吾尔自治区\nETOPO1 网格均值 5,371 m · 高山\n土地覆盖待接入\n点击查看新疆维吾尔自治区"
+    },
+    {
+      "name": "highland painted frame is nonuniform",
+      "pass": true,
+      "evidence": {
+        "uniqueColors": 1396
+      }
+    },
+    {
+      "name": "water-depth lens changes actual water pixel colours",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "real ocean tooltip shows source-derived depth",
+      "pass": true,
+      "evidence": "海洋\nETOPO1 平均水深 1,658 m；全球概化模型\n 水深 · ETOPO1: -1.7K 米（海平面以下）"
+    },
+    {
+      "name": "Natural Earth lake is rendered and named in tooltip",
+      "pass": true,
+      "evidence": "青海湖\nETOPO1 无样本；全球概化模型\n 水深 · ETOPO1: null / 未覆盖"
+    },
+    {
       "name": "Chinese province search and exact GDP",
       "pass": true,
       "evidence": null
@@ -135,7 +522,12 @@
       "evidence": null
     },
     {
-      "name": "all four source bibliographies and checksums visible",
+      "name": "all six source bibliographies and checksums visible",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "ETOPO final URL, metres and exact hash are documented",
       "pass": true,
       "evidence": null
     },
@@ -269,7 +661,7 @@
         "lufs": -16.02,
         "truePeakDb": -1.44,
         "samplePeakDb": -1.45,
-        "renderMs": 12856,
+        "renderMs": 11210,
         "nodes": 1164,
         "chords": [
           0,

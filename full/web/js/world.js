@@ -25,9 +25,9 @@ export function prepareWorld(world, cities, extras = {}) {
 
   // Hill-shading: light from the north-west, from neighbour elevation differences (m per km).
   const shadeK = new Float32Array(n);
-  const e = (j, fallback) => (j < 0 || water[j] ? fallback : elev[j]);
+  const e = (j, fallback) => (j < 0 || water[j] || elev[j] == null ? fallback : elev[j]);
   for (let i = 0; i < n; i++) {
-    if (water[i]) continue;
+    if (water[i] || elev[i] == null) continue;
     const z = elev[i];
     const dzx = e(grid.neighbour(i, 0), z) - e(grid.neighbour(i, 3), z);
     const north = (e(grid.neighbour(i, 4), z) + e(grid.neighbour(i, 5), z)) / 2;
@@ -116,6 +116,7 @@ export const isCapital = (city) => !!city.capital;
 
 function landRGB(w, i) {
   const { elev } = w.raw;
+  if (elev[i] == null) return [100, 105, 99];
   const cv = w.cover[i];
   let c = cv > 0 && w.coverRGB[cv] ? w.coverRGB[cv] : elevColor(elev[i]);
   if (cv > 0 && w.pct) {
@@ -145,8 +146,8 @@ function terrainRGB(w, i) {
   const wt = w.water[i];
   if (wt) {
     const base = w.waterRGB[wt] || w.waterRGB[1];
-    if (wt === 1) return mix(base, OCEAN_DEEP, Math.min(1, Math.max(0, -elev[i] / 4000)));
-    if (wt === 2) return shade(base, Math.max(-0.08, Math.min(0.06, (elev[i] + 100) / 1500)));
+    if (wt === 1) return elev[i] == null ? base : mix(base, OCEAN_DEEP, Math.min(1, Math.max(0, -elev[i] / 4000)));
+    if (wt === 2) return elev[i] == null ? base : shade(base, Math.max(-0.08, Math.min(0.06, (elev[i] + 100) / 1500)));
     return base;
   }
   let c = landRGB(w, i);
@@ -189,7 +190,7 @@ export function applyLens(w, lens, band = null) {
     const { owner } = w.raw;
     for (let i = 0; i < n; i++) {
       const base = w.terrainColors[i];
-      if (owner[i] < 0) {
+      if (owner[i] < 0 && lens.scope !== "water") {
         rgb[i] = w.water[i] ? base : shade(desaturate(base, 0.7), -0.2);
         continue;
       }

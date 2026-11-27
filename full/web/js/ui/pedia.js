@@ -11,7 +11,7 @@ export function initPedia(data) {
   const h2 = (text) => `<h2>${icon("pedia", "📖", { size: 24 })}<span>${esc(text)}</span></h2>`;
   const pages = {
     "关于本图": () => `${h2("关于 ChinaCiv / 中华方略图")}
-      <p><b>这是数据可视化，不是完整回合制游戏。</b>Phase 1 保留 USACIV 的完整前端架构与高级模块，只展示已有真实来源的中国核心数据。</p>
+      <p><b>这是数据可视化，不是完整回合制游戏。</b>Phase 2 保留 USACIV 的完整前端架构与高级模块，展示有真实来源的中国核心经济、人口、高程和水文数据。</p>
       <p>34 个省级命名区域和 <code>100000_JD</code> 几何全部保留。主图是中国 Albers 等积投影（中央经线 105°E、原点 35°N、标准纬线 25°N/47°N）上的标称 25 km 六边形；南海使用独立比例尺插图。</p>
       <p>香港、澳门、台湾在指定 GDP 与人口表中为 <b>null</b>，不是 0。GDP 为 2024(r)，人口为 2020 普查，绝不混算人均 GDP。</p>
       <p><b>地图声明：</b>${esc(data.nation.map_notice)}</p>
@@ -23,7 +23,8 @@ export function initPedia(data) {
       <p>点击陆地网格或搜索中英文名可打开省份详情。GDP 单位为百万 CNY，年份为 2024 修订值；人口单位为人数，年份为 2020 普查。缺少经济的区域使用灰色与 null 文案。</p>
       <p><code>100000_JD</code> 是南海边界几何，不是省份，不生成省份面板或六边形归属。</p>`,
     "地形与网格": () => `${h2("地形与网格")}
-      <p>Phase 1 尚无中国高程、土地覆盖、河流或县界数据。渲染器中的 elev/relief/cover 数组只是中性绘制占位，不是观测值，界面不把它们作为统计展示。</p>
+      <p>Phase 2 使用真实 ETOPO1 中国窗口样本计算陆地平均/最高高程、起伏与可用水深；缺失为 null，水深为负值。Natural Earth v5.1.2 提供概化湖泊和河流中心线，不推断完整水系或流向。</p>
+      <p>土地覆盖与县界尚未接入。cover=0/pct=0 仍只是无土地覆盖数据的渲染占位，不表示实测比例。</p>
       <p>尖顶六边形的标称尺寸为中心到顶点 25 km，名义面积为 ${data.world.methodology.hex_nominal_area_km2.toLocaleString()} km²。按中心点做点在面内归属，不沿省界裁切；极小区域可分配一个未占用锚点以便选择。</p>
       <p>原始 feature、polygon、ring 和顶点均保留；投影坐标量化到 0.01 km。完全位于 18°N 以南的多边形与南海边界进入独立插图。</p>`,
     "数据透镜": () => `${h2("数据透镜")}
@@ -33,9 +34,10 @@ export function initPedia(data) {
       <p>City View、九位 Advisors 与 Explorer、资源、道路铁路、军事、奇观、贸易、公民与城区模块仍保留并通过扩展 API 加载。</p>
       <p>当前没有经审核的中国县级、资源、贸易、军事、奇观、公民或城区数据；相关界面显示“待接入”而不是生成演示值。开发艺术画廊与 trailer maker（含原合成音轨）位于 <code>dev/art.html</code> 和 <code>dev/trailer.html</code>。</p>`,
     "来源": () => `${h2("数据来源与缓存校验")}
-      <p>所有文件均来自任务提供的只读缓存；原始取得时间未记录，因此为 null。以下 SHA-256 在构建与检查中重新计算。</p>
-      ${data.sources.map((s) => `<h4>${esc(s.title)}</h4><p>${esc(s.description)}<br><span class="muted">${esc(s.publisher)} · ${esc(s.license)}${s.vintage ? " · " + esc(s.vintage) : ""} · <a href="${esc(s.homepage)}" target="_blank" rel="noopener">原始来源</a></span></p>
-        ${(s.files || []).map((f) => `<table><tr><td><code>${esc(f.file)}</code><br><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.url)}</a></td><td>${f.bytes.toLocaleString()} bytes<br><code>${esc(f.sha256)}</code></td></tr></table>`).join("")}`).join("")}`,
+      <p>四个初始输入来自任务提供的只读缓存，原始取得时间为 null；Phase 2 新下载保存在独立缓存并记录真实取得时间。以下 SHA-256 均在构建与检查中重新计算。</p>
+      ${data.sources.map((s) => `<h4>${esc(s.title)}</h4><p>${esc(s.description)}<br><span class="muted">${esc(s.publisher)} · ${esc(s.license)}${s.vintage ? " · " + esc(s.vintage) : ""} · <a href="${esc(s.homepage)}" target="_blank" rel="noopener">产品/发布页</a></span></p>
+        ${s.metadata?.units ? `<p class="muted">规范化单位：<code>${esc(JSON.stringify(s.metadata.units))}</code>${s.metadata.vertical_datum ? `；${esc(s.metadata.vertical_datum)}` : ""}${s.metadata.crs ? `；${esc(s.metadata.crs)}` : ""}</p>` : ""}
+        ${(s.files || []).map((f) => `<table><tr><td><code>${esc(f.file)}</code><br>请求 URL：<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.url)}</a>${f.final_url && f.final_url !== f.url ? `<br>最终 URL：<a href="${esc(f.final_url)}" target="_blank" rel="noopener">${esc(f.final_url)}</a>` : "<br>最终 URL 与请求一致"}<br><span class="muted">取得时间：${esc(f.retrieved ?? "null / 未记录")} · 内容类型：${esc(f.content_type ?? "null / 未记录")}</span></td><td>${f.bytes.toLocaleString()} bytes<br><code>${esc(f.sha256)}</code></td></tr></table>`).join("")}`).join("")}`,
   };
   const aliases = { Sources: "来源", Yields: "核心指标", States: "省级区域", Terrain: "地形与网格", Lenses: "数据透镜", "About this map": "关于本图" };
   const show = (name) => {

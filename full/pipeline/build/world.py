@@ -1,16 +1,15 @@
-"""China hex world and full source geometry, including a separate southern inset."""
+"""China shared hex world with real ETOPO1 relief and Natural Earth hydrography."""
 
 from __future__ import annotations
 
-from collections import Counter
-
 from ..china import ABBR
 from ..china_mapping import PROVINCE_BY_ID, PROVINCES
-from ..core.geo import Albers, MapProjection, Shape, ShapeIndex, rounded_rings
+from ..core.geo import Albers, MapProjection, Shape, ShapeIndex, polygons, rounded_rings
 from ..core.hexgrid import HexGrid
 from ..core.store import load_interim, save_interim, write_web
+from .physical import aggregate_etopo, clip_polyline, physical_cells, river_runs
 
-REQUIRES = ["datav_provinces"]
+REQUIRES = ["datav_provinces", "etopo_china", "natural_earth_hydro"]
 PRODUCES = ["_world", "world.json"]
 HEX_RADIUS_KM = 25.0
 MARGIN_KM = 200.0
@@ -28,8 +27,58 @@ def split_feature(feature):
     return main, inset
 
 
+def lake_geometry(feature, proj):
+    return [[proj(lon, lat) for lon, lat in ring] for polygon in polygons(feature["geometry"]) for ring in polygon]
+
+
+def river_lines(feature):
+    geometry = feature["geometry"]
+    return [geometry["coordinates"]] if geometry["type"] == "LineString" else geometry["coordinates"]
+
+
+def line_intersects_window(line):
+    lats = [p[1] for p in line]
+    lons = [p[0] for p in line]
+    return max(lats) >= 17 and min(lats) <= 55 and max(lons) >= 72 and min(lons) <= 136
+
+
+def build_rivers(hydro, proj, grid, width, height, province_index):
+    rivers = []
+    for feature in hydro["rivers"]:
+        props = feature["properties"]
+        source_id = str(props.get("ne_id") or feature.get("id") or "unknown")
+        for line_number, source_line in enumerate(river_lines(feature)):
+            if not line_intersects_window(source_line):
+                continue
+            line = [proj(lon, lat) for lon, lat in source_line]
+            for clipped in clip_polyline(line, width, height):
+                for run in river_runs(clipped, province_index):
+                    length = sum(((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5 for a, b in zip(run, run[1:]))
+                    if length < 20:
+                        continue
+                    rank = props.get("scalerank")
+                    rivers.append({
+                        "id": f"ne-{source_id}-{line_number}-{len(rivers)}", "name": props.get("name") or props.get("name_en") or None,
+                        "name_en": props.get("name_en") or props.get("name") or None, "rank": int(rank) if rank is not None else 9,
+                        "pts": [round(v, 1) for point in run for v in point], "source": "natural_earth_hydro",
+                        "source_id": source_id, "direction": "source vertex order; flow direction not verified",
+                        "length_km": round(length, 1),
+                    })
+    return rivers
+
+
+def lake_display_name(properties):
+    # Preserve raw source properties in interim. This source record's Chinese
+    # fields name an unrelated cemetery, so the English source name is safer.
+    if str(properties.get("ne_id")) == "1159125069":
+        return properties.get("name_en") or properties.get("name")
+    return properties.get("name_zh") or properties.get("name_en") or properties.get("name")
+
+
 def build():
     source = load_interim("datav_provinces")
+    etopo = load_interim("etopo_china")
+    hydro = load_interim("natural_earth_hydro")
     raw = {f["id"]: f for f in source["features"]}
     split = {key: split_feature(f) for key, f in raw.items()}
     albers = Albers()
@@ -39,9 +88,7 @@ def build():
     width, height = max(xs) - min(xs) + 2 * MARGIN_KM, max(ys) - min(ys) + 2 * MARGIN_KM
     grid = HexGrid.covering(width, height, HEX_RADIUS_KM)
 
-    projected = {}
-    geography = []
-    states = []
+    projected, geography, states = {}, [], []
     for province_id, adcode, name_en, name_zh, mainland in PROVINCES:
         main, inset = split[province_id]
         pmain = [[proj(lon, lat) for lon, lat in ring] for ring in main]
@@ -51,60 +98,84 @@ def build():
         label = proj(*center) if center else None
         states.append({"fips": province_id, "abbr": ABBR[province_id], "name": name_zh, "name_en": name_en, "mainland": mainland, "label_hint": label})
         geography.append({"id": province_id, "kind": "province", "main": rounded_rings(pmain), "inset": rounded_rings(pinset)})
-    boundary_main, boundary_inset = split["100000_JD"]
-    boundary = [[proj(lon, lat) for lon, lat in ring] for ring in boundary_main + boundary_inset]
+    boundary = [[proj(lon, lat) for ring in split["100000_JD"][0] + split["100000_JD"][1] for lon, lat in ring]]
     geography.append({"id": "100000_JD", "kind": "boundary", "name": "南海边界图层", "main": [], "inset": rounded_rings(boundary)})
     index = ShapeIndex([Shape(projected[p[0]]) for p in PROVINCES])
-
-    owner = [WATER] * grid.size
-    for i in range(grid.size):
-        owner[i] = index.locate(*grid.center(*grid.col_row(i)))
-
-    # Small provinces still need a searchable, selectable anchor. Only otherwise
-    # unowned cells are used; the exact source polygon remains in geography.
+    original_owner = [index.locate(*grid.center(*grid.col_row(i))) for i in range(grid.size)]
     for s, province in enumerate(states):
-        if any(o == s for o in owner):
+        if any(o == s for o in original_owner) or not province["label_hint"]:
             continue
         hint = province["label_hint"]
-        if not hint:
-            continue
         candidates = []
-        for i, o in enumerate(owner):
+        for i, o in enumerate(original_owner):
             if o == WATER:
                 x, y = grid.center(*grid.col_row(i))
                 candidates.append(((x - hint[0]) ** 2 + (y - hint[1]) ** 2, i))
         if candidates:
-            owner[min(candidates)[1]] = s
+            original_owner[min(candidates)[1]] = s
 
-    water = [0 if o >= 0 else 1 for o in owner]
-    for i, o in enumerate(owner):
-        if o < 0 and any(owner[j] >= 0 for j in grid.neighbours(i)):
-            water[i] = 2
+    lakes = [lake_geometry(feature, proj) for feature in hydro["lakes"]]
+    lake_index = ShapeIndex([Shape(rings) for rings in lakes])
+    stats = aggregate_etopo(etopo, grid, proj)
+    physical = physical_cells(grid, original_owner, stats, lake_index)
+    owner, water, elev, elev_max, relief = (physical[k] for k in ("owner", "water", "elev", "elev_max", "relief"))
+    lake_names = [lake_display_name(hydro["lakes"][index]["properties"]) if index is not None else None for index in physical["lake_names"]]
+    # Preserve selectability after lake masking without assigning a lake as land.
+    for s, province in enumerate(states):
+        if any(o == s for o in owner) or not province["label_hint"]:
+            continue
+        hint = province["label_hint"]
+        candidates = []
+        for i, o in enumerate(owner):
+            if o == WATER and water[i] != 3:
+                x, y = grid.center(*grid.col_row(i))
+                candidates.append(((x - hint[0]) ** 2 + (y - hint[1]) ** 2, i))
+        if candidates:
+            cell = min(candidates)[1]
+            owner[cell], water[cell] = s, 0
+            mean = stats[cell][1] / stats[cell][0] if stats[cell][0] else None
+            elev[cell] = round(mean) if mean is not None else None
+    rivers = build_rivers(hydro, proj, grid, width, height, index)
     n = grid.size
-    zeros = [0] * n
+    unknown = [0] * n
     tables = {
         "water": [
-            {"id": 0, "name": "陆地（几何采样）"}, {"id": 1, "name": "海域（示意）", "color": "#1b4266", "rule": "六边形中心未落入省级几何；不代表实测海深。"},
-            {"id": 2, "name": "近岸（示意）", "color": "#2d6d97", "rule": "邻接陆地的未归属网格。"}, {"id": 3, "name": "湖泊（尚无数据）", "color": "#3a80b0", "rule": "Phase 1 未接入湖泊数据。"},
+            {"id": 0, "name": "陆地"}, {"id": 1, "name": "海洋", "color": "#1b4266", "rule": "ETOPO1 平均水深；无样本时 null，不写 0。"},
+            {"id": 2, "name": "近岸水域", "color": "#2d6d97", "rule": "邻接陆地或 ETOPO1 水深小于 200 m。"},
+            {"id": 3, "name": "湖泊", "color": "#3a80b0", "rule": "六边形中心落入 Natural Earth v5.1.2 1:50m 湖泊；名称来自源记录。"},
         ],
         "relief": [
-            {"id": 0, "name": "未接入高程", "rule": "Phase 1 不使用零值表示真实高程；所有地形仅为中性示意。"}, {"id": 1, "name": "丘陵（待接入）"},
-            {"id": 2, "name": "山地（待接入）"}, {"id": 3, "name": "高峰（待接入）"},
+            {"id": 0, "name": "平缓", "rule": "ETOPO1 样本高程标准差 <85 m。"}, {"id": 1, "name": "丘陵", "rule": "标准差 ≥85 m。"},
+            {"id": 2, "name": "山地", "rule": "标准差 ≥260 m 或平均高程 ≥2300 m。"}, {"id": 3, "name": "高山", "rule": "平均高程 ≥2700 m。"},
         ],
-        "cover": [{"id": i, "key": key, "name": "未知 / 待接入中国土地覆盖" if i == 0 else key, **({"color": "#68785b"} if i else {})} for i, key in enumerate(COVER_KEYS)],
-        "notes": {"terrain": "Phase 1 只有行政几何；elev/relief/cover 数组是渲染器所需的非统计占位字段，不在界面作为观测值展示。"},
+        "cover": [{"id": i, "key": key, "name": "土地覆盖待接入（不是无植被）" if i == 0 else key, **({"color": "#68785b"} if i else {})} for i, key in enumerate(COVER_KEYS)],
+        "notes": {
+            "terrain": "ETOPO1 中国窗口 stride 5（约 9 km）全球模型；25 km 网格仅显示示意均值和起伏，不用于精确峰顶或工程。",
+            "land_cover": "Phase 2 未接入 ESA WorldCover；cover=0 与 pct=0 仅是无土地覆盖数据的渲染占位，不是观测比例。",
+            "hydrography": "Natural Earth v5.1.2 1:50m 为概化几何；河流仅保留原线的省内片段，不推断连接或流向。",
+        },
     }
+    land_cells = [i for i, o in enumerate(owner) if o >= 0]
+    water_cells = [i for i, o in enumerate(owner) if o < 0]
     write_web("world.json", {
         "version": 2, "country": "CN", "grid": grid.to_dict(), "width": round(width, 1), "height": round(height, 1), "margin": MARGIN_KM,
-        "owner": owner, "county": [-1] * n, "elev": zeros, "elev_max": zeros, "water": water, "relief": zeros, "cover": zeros,
-        "pct": {k: zeros.copy() for k in PCT_KEYS}, "tables": tables, "states": states, "counties": [], "rivers": [],
-        "geography": geography,
-        "inset": {"title": "南海诸岛及边界几何", "note": "独立比例尺；100000_JD 不是省份。DataV 仅用于技术演示，不是官方测绘边界。"},
-        "methodology": {"projection": proj.to_dict(), "hex_assignment": "point-in-polygon at each centre; small unrepresented provinces get the nearest unowned anchor cell", "hex_nominal_area_km2": round(1.5 * 3 ** 0.5 * HEX_RADIUS_KM ** 2, 2)},
+        "projection": proj.to_dict(), "owner": owner, "county": [-1] * n, "elev": elev, "elev_max": elev_max, "water": water, "relief": relief,
+        "cover": unknown, "pct": {k: unknown.copy() for k in PCT_KEYS}, "tables": tables, "states": states, "counties": [], "rivers": rivers,
+        "lake_names": lake_names, "geography": geography,
+        "inset": {"title": "南海诸岛及边界几何", "note": "独立比例尺；100000_JD 不是省份。DataV 仅用于技术演示，不是官方测绘边界。插图不推断高程或水文数据。"},
+        "physical": {
+            "source_ids": ["etopo_china", "natural_earth_hydro"], "elevation_unit": "metres", "depth_unit": "metres below sea level (negative values)",
+            "etopo_rows": etopo["rows"], "etopo_window": etopo["window"], "vertical_datum": etopo["vertical_datum"],
+            "land_cells": len(land_cells), "land_with_elevation": sum(elev[i] is not None for i in land_cells),
+            "water_cells": len(water_cells), "water_with_depth": sum(elev[i] is not None for i in water_cells),
+            "lake_cells": water.count(3), "river_parts": len(rivers), "land_cover_status": "not_ingested_esa_worldcover",
+        },
+        "methodology": {"projection": proj.to_dict(), "hex_assignment": "point-in-polygon at each centre; small unrepresented provinces get the nearest unowned non-lake anchor cell", "hex_nominal_area_km2": round(1.5 * 3 ** 0.5 * HEX_RADIUS_KM ** 2, 2)},
     })
     save_interim("_world", {
         "grid": grid.to_dict(), "projection": proj.to_dict(), "owner": owner, "county": [-1] * n, "county_samples": [[] for _ in range(n)],
-        "states": [s["fips"] for s in states], "counties": [], "water": water, "cover": zeros, "pct": {k: zeros.copy() for k in PCT_KEYS},
-        "geography": geography,
+        "states": [s["fips"] for s in states], "counties": [], "water": water, "elev": elev, "elev_max": elev_max, "relief": relief,
+        "cover": unknown, "pct": {k: unknown.copy() for k in PCT_KEYS}, "geography": geography, "rivers": rivers, "lake_names": lake_names,
     })
-    print(f"    grid {grid.cols}×{grid.rows} = {n}; {sum(o >= 0 for o in owner)} province cells; {len(geography)} source features")
+    print(f"    grid {grid.cols}×{grid.rows} = {n}; {len(land_cells)} land/{len(water_cells)} water; {len(rivers)} river parts; {water.count(3)} lake cells")
+    print(f"    elevation: {sum(elev[i] is not None for i in land_cells)}/{len(land_cells)} land, depth: {sum(elev[i] is not None for i in water_cells)}/{len(water_cells)} water")

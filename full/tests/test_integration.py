@@ -16,20 +16,23 @@ RAW = ROOT.parent / "data" / "raw"
 class IntegrationTest(unittest.TestCase):
     def build(self, root):
         env = os.environ.copy()
-        env.update(CHINACIV_RAW=str(RAW), CHINACIV_INTERIM=str(root / "interim"), CHINACIV_WEB_DATA=str(root / "web"))
+        env.update(CHINACIV_RAW=str(RAW), CHINACIV_CACHE=str(ROOT / "data" / "cache"), CHINACIV_INTERIM=str(root / "interim"), CHINACIV_WEB_DATA=str(root / "web"))
         result = subprocess.run([sys.executable, "-m", "pipeline", "all", "--offline"], cwd=ROOT, env=env, text=True, capture_output=True, timeout=120)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         return {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob("*.json")}
 
     def test_deterministic_build_and_raw_immutability(self):
         raw_before = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in RAW.iterdir() if p.is_file()}
+        cache_before = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT / "data" / "cache").rglob("*") if p.is_file()}
         with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
             first = self.build(Path(a))
             second = self.build(Path(b))
-        self.assertEqual(len(first), 20)
+        self.assertEqual(len(first), 22)
         self.assertEqual(first, second)
         raw_after = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in RAW.iterdir() if p.is_file()}
         self.assertEqual(raw_before, raw_after)
+        cache_after = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT / "data" / "cache").rglob("*") if p.is_file()}
+        self.assertEqual(cache_before, cache_after)
 
     def test_pipeline_inventory_and_optional_contract_discovery(self):
         result = subprocess.run([sys.executable, "-m", "pipeline", "list"], cwd=ROOT, text=True, capture_output=True, check=True)

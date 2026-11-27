@@ -105,7 +105,7 @@ class ChinaCoreTest(unittest.TestCase):
         self.assertEqual(len(self.nation["yields"]), 5)
 
     def test_all_lens_arrays_match_owner_and_sources(self):
-        self.assertEqual({l["id"] for l in self.lenses["lenses"]}, {"gdp", "population", "city_population"})
+        self.assertEqual({l["id"] for l in self.lenses["lenses"]}, {"gdp", "population", "city_population", "elevation", "water_depth", "relief"})
         n = len(self.world["owner"])
         source_ids = {s["id"] for s in self.sources}
         for lens in self.lenses["lenses"]:
@@ -113,26 +113,37 @@ class ChinaCoreTest(unittest.TestCase):
             self.assertIn(lens["source"], source_ids)
             self.assertLess(lens["domain"][0], lens["domain"][1])
             for value, owner in zip(lens["values"], self.world["owner"]):
-                if owner < 0:
+                if owner < 0 and lens["id"] in {"gdp", "population", "city_population"}:
                     self.assertIsNone(value)
                 else:
                     state = self.states[owner]
                     expected = state["gdp"] if lens["id"] == "gdp" else state["population"] if lens["id"] == "population" else None
                     if expected is not None:
                         self.assertEqual(value, expected)
+            if lens["id"] == "elevation":
+                for i, value in enumerate(lens["values"]):
+                    self.assertEqual(value, self.world["elev"][i] if self.world["owner"][i] >= 0 else None)
+            if lens["id"] == "water_depth":
+                for i, value in enumerate(lens["values"]):
+                    self.assertEqual(value, self.world["elev"][i] if self.world["owner"][i] < 0 else None)
             self.assertIn("null", lens["note"])
 
     def test_sources_have_real_cache_checksums(self):
-        self.assertEqual(len(self.sources), 4)
-        self.assertEqual({s["id"] for s in self.sources}, {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population"})
+        self.assertEqual(len(self.sources), 6)
+        self.assertEqual({s["id"] for s in self.sources}, {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population", "etopo_china", "natural_earth_hydro"})
         for source in self.sources:
             self.assertTrue(source["homepage"].startswith("https://"))
-            self.assertEqual(len(source["files"]), 1)
-            f = source["files"][0]
-            body = (RAW / f["file"]).read_bytes()
-            self.assertEqual(f["sha256"], hashlib.sha256(body).hexdigest())
-            self.assertEqual(f["bytes"], len(body))
-            self.assertIsNone(f["retrieved"])
+            self.assertGreaterEqual(len(source["files"]), 1)
+            for f in source["files"]:
+                path = ROOT / "data" / "cache" / source["id"] / f["file"] if source["id"] in {"etopo_china", "natural_earth_hydro"} else RAW / f["file"]
+                body = path.read_bytes()
+                self.assertEqual(f["sha256"], hashlib.sha256(body).hexdigest())
+                self.assertEqual(f["bytes"], len(body))
+                if source["id"] in {"etopo_china", "natural_earth_hydro"}:
+                    self.assertIsNotNone(f["retrieved"])
+                    self.assertTrue(f["final_url"].startswith("https://"))
+                else:
+                    self.assertIsNone(f["retrieved"])
 
     def test_optional_layers_are_explicitly_empty_not_zero(self):
         expected = {

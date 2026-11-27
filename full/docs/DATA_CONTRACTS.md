@@ -1,4 +1,4 @@
-# ChinaCiv Phase 1 data contracts
+# ChinaCiv Phase 2 data contracts
 
 All JSON is deterministic UTF-8 with sorted keys and no generation timestamp. `null` means unavailable/not covered, never zero. Coordinates are projected map kilometres with y down unless a field explicitly says longitude/latitude.
 
@@ -6,7 +6,7 @@ All JSON is deterministic UTF-8 with sorted keys and no generation timestamp. `n
 
 Sources in `pipeline/sources/` implement the retained `Source`/`SourceInfo` API and produce `data/interim/<id>.json`. Builders in `pipeline/build/` declare `REQUIRES`/`PRODUCES` and run in dependency order. `_world` is a builder-produced shared interim. The root cache is read-only. `pipeline check` validates all files; builder-level `check(web_dir)` hooks and dependency helpers are preserved.
 
-For isolated builds set `CHINACIV_RAW`, `CHINACIV_INTERIM` and `CHINACIV_WEB_DATA`.
+For isolated builds set `CHINACIV_RAW`, `CHINACIV_CACHE`, `CHINACIV_INTERIM` and `CHINACIV_WEB_DATA`. New downloads are committed under `data/cache/<source>/` with request/final URL, retrieval UTC, content type, size and SHA-256 manifests; baseline root inputs remain immutable.
 
 ## `world.json`
 
@@ -15,12 +15,16 @@ The original v2 per-cell browser contract is retained, with China additions:
 - `country: "CN"`, `grid: {radius: 25, cols, rows}`, `width`, `height`, `margin`.
 - `owner`: province index, `-1` water; `states`: 34 entries. Legacy field `fips` carries the six-character DataV `adcode`; `abbr`, Chinese `name`, English `name_en`, and `mainland` are also present.
 - `county` is `-1` everywhere and `counties` is empty. No province is presented as a county.
-- `elev`, `elev_max`, `relief`, `cover`, `water`, and `pct` retain array lengths required by the renderer. Phase 1 has no physical-terrain sources: these are neutral drawing placeholders, not observations, and are not exposed as zero-valued measurements in the UI.
-- `tables` explains that terrain/relief/cover data is not yet connected.
+- `elev`: nullable integer metres. Land is the mean of ETOPO1 samples in the cell; water is the mean of negative samples, therefore nonpositive. No sample is null, never zero.
+- `elev_max`: highest ETOPO1 land sample, null on water/no sample. `relief`: null on water/no sample; land classes are flat 0 (<85 m SD), hills 1 (≥85 m), mountains 2 (≥260 m SD or mean ≥2300 m), alpine 3 (mean ≥2700 m).
+- `water`: 0 land, 1 ocean, 2 coast/shallow, 3 Natural Earth lake. `lake_names` is a full-grid nullable array using source-provided Chinese/English names.
+- `cover` remains 0 and `pct` arrays zero only as explicitly unavailable land-cover renderer placeholders; they are not measured zero shares. ESA WorldCover status is `not_ingested_esa_worldcover`.
+- `physical`: ETOPO source row/window/units/datum and exact land/water coverage totals, lake/river counts and land-cover status.
+- `tables` publishes the relief/water formulas and global-model/land-cover caveats.
 - `geography`: exactly 35 entries, 34 `kind: "province"` plus one `kind: "boundary"` with `id: "100000_JD"`. Each has `main` and `inset` arrays of projected rings. All source rings/vertices survive, with coordinates rounded to 0.01 km.
 - `inset`: title, independent-scale and map-compliance note.
 - `methodology`: full China Albers parameters, hex assignment and nominal area (about 1623.80 km²). Small provinces without a centre hit receive the nearest unowned anchor; exact source outlines remain available.
-- `rivers: []`; no river geometry is fabricated.
+- `rivers`: bounded Natural Earth v5.1.2 source-derived parts with unique IDs, source record IDs, source names, scale rank, finite even-length point arrays, length in km and `direction` caveat. Lines are clipped to the map and split at reviewed province geometry; no cross-line connections or flow direction are inferred.
 
 ## `states.json`
 
@@ -54,11 +58,11 @@ An 80-row array sorted by Natural Earth `pop_max` descending. Each row has:
 
 ## `lenses.json`
 
-Three per-cell lenses: `gdp`, `population`, and `city_population`. Each has group/name/icon/unit/format/scale/domain/ramp/source/description/note and an array of exactly `cols*rows` number|null values. Nonprovince cells are null. GDP and population match their province. City population is the sum of selected Natural Earth estimates in each province; a province with no selected city is null, not zero.
+Six full-grid lenses: `gdp`, `population`, `city_population`, `elevation`, `water_depth`, and `relief`. Each has group/name/icon/unit/format/scale/domain/ramp/source/description/note/scope and exactly `cols*rows` number|null values. GDP/population/city estimates, elevation and relief are land-scoped and null on water. Water depth is water-scoped, nonpositive and null on land/no sample. Relief is categorical with four classes and domain [0,3]. The renderer applies the water scope to actual water pixel colours rather than skipping them.
 
 ## `sources.json`
 
-Exactly four entries: `datav_provinces`, `natural_earth_cities`, `wikipedia_gdp`, `wikipedia_population`. Each has title/publisher/homepage/license/description/used_for/vintage and one file record with filename, original URL, byte count, SHA-256 and `retrieved: null` because the task cache has no recorded retrieval timestamp. `retrieval_provenance` states this explicitly.
+Six entries: the four baseline IDs plus `etopo_china` and `natural_earth_hydro`. Baseline files keep `retrieved: null` because the task cache has no recorded timestamp. New physical files have actual retrieval UTC, content type, request/final URL and hashes. Source metadata includes units, China window/stride, vertical datum or CRS. The Almanac renders these fields and licence/source caveats.
 
 ## Honest optional/WIP contracts
 
@@ -74,4 +78,4 @@ Every file has `status: "empty_phase_1"`, a Chinese note that empty does not mea
 - `districts.json`: empty catalog/industries/national/cities/counties; null vintage/year.
 - `disasters.json`: `events: []`, null vintage.
 
-The frontend keeps the original lazy/eager loading, extension registration, City View, Advisors + Explorer, art gallery, trailer maker, sharing, URL state, and packaging paths. Missing-data destinations render explicit Phase 1 explanations instead of US sample metrics.
+The frontend keeps the original lazy/eager loading, extension registration, City View, Advisors + Explorer, art gallery, trailer maker, sharing, URL state, and packaging paths. Missing-data destinations render explicit Phase 2 explanations instead of US sample metrics.

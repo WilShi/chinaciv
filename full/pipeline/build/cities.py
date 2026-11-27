@@ -100,7 +100,7 @@ def build():
     nation["yields"]["gold"] = gdp_total
     nation["population_year"] = 2020
     write_web("nation.json", {
-        "country": "CN", "phase": "Phase 1 · 中国核心数据", "vintage": "2020 年人口普查；Natural Earth 城市估计（年份不一）", "year": 2024,
+        "country": "CN", "phase": "Phase 2 · 中国核心数据与自然地理", "vintage": "2020 年人口普查；Natural Earth 城市估计（年份不一）", "year": 2024,
         "gdp_vintage": "2024(r)，百万 CNY；Wikipedia 二手汇编，原始发布为国家统计局（NBS）",
         "nation": nation,
         "yields": [

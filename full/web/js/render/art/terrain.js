@@ -398,7 +398,12 @@ function geoTable(w) {
 function geo(w, i) {
   const t = geoTable(w);
   if (t && Number.isNaN(t.lon[i])) {
-    const { RE, n, c, rho0, lon0 } = ALBERS;
+    const p = t.p;
+    const RE = 6371.0088, p1 = (p.lat1 ?? 29.5) * RAD, p2 = (p.lat2 ?? 45.5) * RAD, p0 = (p.lat0 ?? 37.5) * RAD;
+    const n = (Math.sin(p1) + Math.sin(p2)) / 2;
+    const c = Math.cos(p1) ** 2 + 2 * n * Math.sin(p1);
+    const rho0 = RE * Math.sqrt(c - 2 * n * Math.sin(p0)) / n;
+    const lon0 = (p.lon0 ?? -96) * RAD;
     const X = w.grid.cx(i) + t.p.min_x - t.p.margin, Y = t.p.max_y + t.p.margin - w.grid.cy(i);
     const dy = rho0 - Y, rho = Math.hypot(X, dy);
     const s = (c - ((rho * n) / RE) ** 2) / (2 * n);

@@ -28,10 +28,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable
 
-from .paths import RAW
+from .paths import CACHE
 from .store import atomic_write_text
 
-USER_AGENT = "civ-usa-visualizer/0.1 (open data pipeline)"
+USER_AGENT = "chinaciv/0.2 (documented open-data build pipeline)"
 OFFLINE = False  # set by the CLI's --offline flag
 RETRIES = 3  # total attempts per download
 BACKOFF = 2.0  # seconds before the 2nd attempt; doubles each time
@@ -73,7 +73,7 @@ def url_exists(url: str, timeout: int = 30) -> bool:
 
 
 def manifest_path(source_id: str) -> Path:
-    return RAW / source_id / "manifest.json"
+    return CACHE / source_id / "manifest.json"
 
 
 def read_manifest(source_id: str) -> dict:
@@ -81,7 +81,7 @@ def read_manifest(source_id: str) -> dict:
     return json.loads(p.read_text()) if p.exists() else {}
 
 
-def _fetch_to(url: str, tmp: Path, timeout: int, headers: dict | None, expect_binary: bool) -> tuple[str, int]:
+def _fetch_to(url: str, tmp: Path, timeout: int, headers: dict | None, expect_binary: bool, extra: dict) -> tuple[str, int]:
     """One download attempt into `tmp`. Returns (sha256 hex, size).
 
     A body shorter than the declared Content-Length (connection cut mid-transfer)
@@ -91,6 +91,8 @@ def _fetch_to(url: str, tmp: Path, timeout: int, headers: dict | None, expect_bi
     size = 0
     with urllib.request.urlopen(_request(url, headers=headers), timeout=timeout) as resp:
         ctype = (resp.headers.get("Content-Type") or "").lower()
+        extra["final_url"] = resp.geturl()
+        extra["content_type"] = ctype or None
         length = resp.headers.get("Content-Length")
         identity = not resp.headers.get("Content-Encoding")
         if expect_binary and ctype.startswith("text/html"):
@@ -112,7 +114,7 @@ def _download_with(
     """Shared body of download() and download_prefix(): cache check, --offline, retries, atomic
     replace and the manifest entry. `attempt(tmp)` writes one try into `tmp` and returns
     (sha256 hex, size); `extra` (a dict, may be filled in by `attempt`) is merged into the entry."""
-    dest = RAW / source_id / rel_path
+    dest = CACHE / source_id / rel_path
     if dest.exists() and not force:
         return dest
     if OFFLINE:
@@ -163,8 +165,9 @@ def download(
     `headers` are extra request headers. With `expect_binary=True` a text/html
     response is an error (some publishers answer missing files with a 200 page).
     """
+    extra: dict = {}
     return _download_with(
-        source_id, url, rel_path, lambda tmp: _fetch_to(url, tmp, timeout, headers, expect_binary), force=force
+        source_id, url, rel_path, lambda tmp: _fetch_to(url, tmp, timeout, headers, expect_binary, extra), force=force, extra=extra
     )
 
 

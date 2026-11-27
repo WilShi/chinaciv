@@ -245,7 +245,7 @@ export function install(app) {
 
   function councilHtml() {
     return `<div class="adv-title council"><div class="adv-titles"><div class="adv-kind">ChinaCiv</div><h2>顾问团</h2>
-      <p>九位顾问与 Explorer 全部保留。Phase 1 显示真实核心数据或明确的待接入状态。</p></div></div>
+      <p>九位顾问与 Explorer 全部保留。Phase 2 显示真实核心数据或明确的待接入状态。</p></div></div>
       ${COUNCIL.map((g) => `<h4 class="adv-council-h">${esc(g.label)}</h4><div class="adv-council">${g.ids.map((id) => byId.get(id)).filter(Boolean).map((a) => `<button type="button" class="adv-card" data-adv="${a.id}" style="--adv:${a.color}">
         ${emblem(a, 48)}<span class="t"><span class="r">${esc(a.role)}</span><b>${esc(a.name)}</b><span class="d">${esc(a.blurb)}</span></span></button>`).join("")}</div>`).join("")}
       <p class="adv-note pad">当前来源仅为 DataV、Natural Earth 与两个指定中国历史二手表。各顾问保留原界面入口；尚未接入的数据明确显示待接入，不沿用美国指标。</p>`;

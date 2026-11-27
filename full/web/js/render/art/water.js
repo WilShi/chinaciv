@@ -753,7 +753,7 @@ function prepRivers(w) {
       x0 = Math.min(x0, p[k]); x1 = Math.max(x1, p[k]);
       y0 = Math.min(y0, p[k + 1]); y1 = Math.max(y1, p[k + 1]);
     }
-    prep.push({ pts: p, cum, len: cum[cum.length - 1], bbox: [x0, y0, x1, y1], rank: rv.rank });
+    prep.push({ pts: p, cum, len: cum[cum.length - 1], bbox: [x0, y0, x1, y1], rank: rv.rank, direction: rv.direction });
   }
   riverCache.set(rivers, prep);
   return prep;
@@ -840,7 +840,7 @@ export function drawRivers(ctx, w, { s, Rpx, lod, lens = false }) {
   for (const rv of rivers) {
     const Wm = mouthPx(rv.rank);
     if (!visible(rv, (Wm * 2) / s)) continue;
-    const taper = Math.min(1, rv.len / 450); // short pieces keep their width
+    const taper = rv.direction === "source_to_mouth_verified" ? Math.min(1, rv.len / 450) : 0; // no invented flow direction
     const frac = (k) => 1 - taper * (1 - (0.32 + 0.68 * Math.sqrt(rv.len ? rv.cum[k] / rv.len : 1)));
     const hwPx = (k) => Math.max(0.35, (Wm * frac(k)) / 2);
     const body = new Path2D(), bank = new Path2D();

@@ -1,6 +1,4 @@
 data/interim/
-data/cache/*
-!data/cache/README.md
 .venv/
 __pycache__/
 *.pyc

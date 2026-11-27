@@ -31,6 +31,18 @@ class CheckTest(unittest.TestCase):
             report = check.run(web, quiet=True, builder_checks_=[])
             self.assertTrue(report.failed)
 
+    def test_tampered_water_depth_and_relief_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            web = Path(tmp) / "web"
+            shutil.copytree(DATA, web)
+            world = json.loads((web / "world.json").read_text())
+            cell = next(i for i, water in enumerate(world["water"]) if water)
+            world["elev"][cell] = 10
+            world["relief"][cell] = 0
+            (web / "world.json").write_text(json.dumps(world))
+            report = check.run(web, quiet=True, builder_checks_=[])
+            self.assertTrue(report.failed)
+
     def test_builder_check_protocol(self):
         report = check.run(quiet=True, builder_checks_=[("demo", lambda wd: [("PASS", "ok"), ("note", "note")])])
         self.assertIn(("PASS", "demo: ok"), report.lines)

@@ -16,10 +16,17 @@ export function showCellTooltip(mx, my, w, i, lens, showResources = true) {
     const o = raw.owner[i];
     if (o >= 0) {
       lines.push(`<b>${esc(raw.states[o].name)}</b>`);
-      lines.push(`<span class="muted">高程与土地覆盖待接入；网格值不是 0 m 观测</span>`);
+      const elevation = raw.elev[i];
+      lines.push(elevation == null ? `<span class="muted">ETOPO1 无样本；不是 0 m</span>` : `<span class="muted">ETOPO1 网格均值 ${int(elevation)} m · ${esc(w.tables.relief[raw.relief[i]]?.name || "起伏未分类")}</span>`);
+      lines.push(`<span class="muted">土地覆盖待接入</span>`);
       if (lens) lines.push(`${glyph(lens, 13)} ${esc(lens.name)}: <b>${formatLensValue(lens, lens.values[i])}</b>`);
       lines.push(`<span class="muted">点击查看${esc(raw.states[o].name)}</span>`);
-    } else lines.push(`<span class="muted">海域示意；无实测海深数据</span>`);
+    } else {
+      const waterName = raw.lake_names?.[i] || w.tables.water[raw.water[i]]?.name || "水域";
+      const depth = raw.elev[i] == null ? "ETOPO1 无样本" : `ETOPO1 平均水深 ${int(-raw.elev[i])} m`;
+      lines.push(`<b>${esc(waterName)}</b><br><span class="muted">${esc(depth)}；全球概化模型</span>`);
+      if (lens) lines.push(`${glyph(lens, 13)} ${esc(lens.name)}: <b>${formatLensValue(lens, lens.values[i])}</b>`);
+    }
     show(mx, my, lines.join("<br>"));
     return;
   }

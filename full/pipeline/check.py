@@ -1,4 +1,4 @@
-"""Validate every Phase 1 China contract and its provenance.
+"""Validate every Phase 2 China contract and its provenance.
 
 Every diagnostic is PASS, NOTE, WARN or FAIL; any FAIL exits 1.
 """
@@ -15,7 +15,8 @@ from collections import Counter
 from pathlib import Path
 
 from .core.hexgrid import HexGrid
-from .core.paths import INTERIM, RAW, WEB_DATA
+from .core.paths import CACHE, INTERIM, RAW, WEB_DATA
+from .core.fetch import read_manifest
 
 REQUIRED = ["world.json", "cities.json", "states.json", "nation.json", "lenses.json", "sources.json", "counties.json"]
 OPTIONAL = ["resources.json", "infrastructure.json", "military.json", "wonders.json", "trade.json", "citizens.json", "districts.json", "disasters.json"]
@@ -97,12 +98,37 @@ def check_world(r, world):
             r.fail(f"world.json geography {g.get('id')}: missing polygon arrays")
         if g.get("kind") == "province" and not g["main"] and not g["inset"]:
             r.fail(f"world.json geography {g.get('id')}: empty province")
-    for key in ("owner", "county", "elev", "water", "relief", "cover"):
-        check_cells(r, f"world.json {key}", world[key], n, -2 if key == "owner" else -1 if key == "county" else 0, 33 if key == "owner" else -1 if key == "county" else None)
+    for key, lo, hi in (("owner", -1, 33), ("county", -1, -1), ("water", 0, 3), ("cover", 0, 11)):
+        check_cells(r, f"world.json {key}", world[key], n, lo, hi)
+    for key, lo, hi in (("elev", -12000, 10000), ("elev_max", -12000, 10000), ("relief", 0, 3)):
+        values = world[key]
+        if not isinstance(values, list) or len(values) != n or any(v is not None and (not isinstance(v, int) or isinstance(v, bool) or v < lo or v > hi) for v in values):
+            r.fail(f"world.json {key}: expected {n} nullable integers in [{lo}, {hi}]")
+    for i, water in enumerate(world["water"]):
+        if water and world["relief"][i] is not None:
+            r.fail("world.json relief: water cells must have null relief")
+            break
+        if water and world["elev"][i] is not None and world["elev"][i] > 0:
+            r.fail("world.json elev: water depth must be <= 0")
+            break
+        if not water and world["elev"][i] is not None and world["relief"][i] is None:
+            r.fail("world.json relief: land with elevation needs a derived relief class")
+            break
+    if world.get("physical", {}).get("land_with_elevation") != sum(o >= 0 and e is not None for o, e in zip(world["owner"], world["elev"])):
+        r.fail("world.json physical: land elevation coverage total is wrong")
     if any(v != -1 for v in world["county"]) or world["counties"]:
         r.fail("world.json: provinces must not be relabelled as counties")
     if not all(set(world["pct"][k]) == {0} for k in world["pct"]):
         r.fail("world.json: unavailable land cover must not contain invented shares")
+    river_ids = [river.get("id") for river in world.get("rivers", [])]
+    if len(river_ids) != len(set(river_ids)):
+        r.fail("world.json rivers: IDs are not unique")
+    for river in world.get("rivers", []):
+        points = river.get("pts", [])
+        if len(points) < 4 or len(points) % 2 or not all(is_num(v) for v in points):
+            r.fail(f"world.json river {river.get('id')}: invalid point array")
+        if river.get("source") != "natural_earth_hydro" or not river.get("direction"):
+            r.fail(f"world.json river {river.get('id')}: missing source or direction caveat")
     owners = Counter(o for o in world["owner"] if o >= 0)
     if len(owners) != 34:
         r.fail(f"world.json: only {len(owners)} provinces have a selectable hex anchor")
@@ -200,18 +226,28 @@ def check_nation(r, nation, states):
 
 
 def check_lenses(r, doc, ctx, source_ids):
+    fails_before = r.count("FAIL")
     if not need_keys(r, "lenses.json", doc, ["vintage", "groups", "lenses"]):
         return
     ids = Counter(l.get("id") for l in doc["lenses"])
-    if set(ids) != {"gdp", "population", "city_population"} or any(n != 1 for n in ids.values()):
-        r.fail("lenses.json: expected GDP, population and selected-city lenses")
+    expected = {"gdp", "population", "city_population", "elevation", "water_depth", "relief"}
+    if set(ids) != expected or any(n != 1 for n in ids.values()):
+        r.fail(f"lenses.json: expected {sorted(expected)}")
     for lens in doc["lenses"]:
         vals = lens.get("values")
         if not isinstance(vals, list) or len(vals) != ctx["n"]:
             r.fail(f"lenses.json {lens.get('id')}: wrong cell-array length")
             continue
-        if any(v is not None and not is_num(v) for v in vals) or any(v is not None and o < 0 for v, o in zip(vals, ctx["owner"])):
-            r.fail(f"lenses.json {lens.get('id')}: invalid values or values outside provinces")
+        if any(v is not None and not is_num(v) for v in vals):
+            r.fail(f"lenses.json {lens.get('id')}: non-finite/non-numeric cell value")
+        if lens["id"] in {"gdp", "population", "city_population", "elevation", "relief"} and any(v is not None and o < 0 for v, o in zip(vals, ctx["owner"])):
+            r.fail(f"lenses.json {lens.get('id')}: land/province metric has a value on water")
+        if lens["id"] == "water_depth":
+            if any(v is not None and o >= 0 for v, o in zip(vals, ctx["owner"])) or any(v is not None and v > 0 for v in vals):
+                r.fail("lenses.json water_depth: values must be nonpositive and restricted to water")
+        if lens["id"] == "relief":
+            if lens.get("format") != "category" or len(lens.get("categories", [])) != 4 or any(v is not None and (not isinstance(v, int) or not 0 <= v <= 3) for v in vals):
+                r.fail("lenses.json relief: expected four categorical classes and nullable integer indices")
         if lens.get("source") not in source_ids:
             r.fail(f"lenses.json {lens.get('id')}: unknown source")
         if not lens.get("note") or "0" not in lens["note"]:
@@ -219,32 +255,41 @@ def check_lenses(r, doc, ctx, source_ids):
         lo, hi = lens.get("domain", [])
         if not is_num(lo) or not is_num(hi) or lo >= hi:
             r.fail(f"lenses.json {lens.get('id')}: invalid domain")
-    r.ok("lenses.json: three sourced, null-safe per-cell lenses pass")
+    if r.count("FAIL") == fails_before:
+        r.ok(f"lenses.json: {len(doc['lenses'])} sourced, full-grid, null-safe lenses pass")
 
 
 def check_sources(r, sources):
-    if not isinstance(sources, list) or len(sources) != 4:
-        r.fail("sources.json: expected exactly four China cache sources")
+    if not isinstance(sources, list) or len(sources) != 6:
+        r.fail("sources.json: expected four baseline plus two physical-data sources")
         return set()
     ids = set()
     for source in sources:
         if not need_keys(r, f"sources.json {source.get('id')}", source, ["id", "title", "publisher", "homepage", "license", "description", "used_for", "vintage", "files"]):
             continue
         ids.add(source["id"])
-        if len(source["files"]) != 1:
-            r.fail(f"sources.json {source['id']}: expected one cached source file")
+        if not source["files"]:
+            r.fail(f"sources.json {source['id']}: no cached files cited")
             continue
-        file = source["files"][0]
-        path = RAW / file["file"]
-        if not path.is_file():
-            r.fail(f"sources.json {source['id']}: cached file missing")
-            continue
-        body = path.read_bytes()
-        if file.get("sha256") != hashlib.sha256(body).hexdigest() or file.get("bytes") != len(body):
-            r.fail(f"sources.json {source['id']}: checksum/size mismatch")
-        if file.get("retrieved") is not None:
-            r.fail(f"sources.json {source['id']}: unknown retrieval time must be null")
-    r.ok("sources.json: four sources, real URLs, cache sizes and SHA-256 hashes verified")
+        manifest = read_manifest(source["id"])
+        for file in source["files"]:
+            is_new = source["id"] in {"etopo_china", "natural_earth_hydro"}
+            path = CACHE / source["id"] / file["file"] if is_new else RAW / file["file"]
+            if not path.is_file():
+                r.fail(f"sources.json {source['id']}: cached file missing")
+                continue
+            body = path.read_bytes()
+            if file.get("sha256") != hashlib.sha256(body).hexdigest() or file.get("bytes") != len(body):
+                r.fail(f"sources.json {source['id']}: checksum/size mismatch")
+            if is_new:
+                entry = manifest.get(file["file"], {})
+                if file.get("retrieved") != entry.get("retrieved") or not file.get("final_url") or file.get("final_url") != entry.get("final_url"):
+                    r.fail(f"sources.json {source['id']}: final URL/retrieval provenance mismatch")
+            elif file.get("retrieved") is not None:
+                r.fail(f"sources.json {source['id']}: unknown retrieval time must be null")
+        if source["id"] == "etopo_china" and source.get("metadata", {}).get("units", {}).get("alt") != "metres":
+            r.fail("sources.json etopo_china: altitude unit must be metres")
+    r.ok("sources.json: six sources, final URLs, cache sizes and SHA-256 hashes verified")
     return ids
 
 

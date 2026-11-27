@@ -2,7 +2,7 @@
 
 A source does two things:
 
-* ``fetch``   – verify the task-supplied root cache (Phase 1 downloads nothing)
+* ``fetch``   – verify baseline inputs or download into the separate hashed cache
 * ``process`` – turn raw files into a tidy JSON-able dict, saved as
                 data/interim/<id>.json
 
@@ -50,9 +50,9 @@ class Source:
         return fetch.OFFLINE
 
     def download(
-        self, url: str, rel_path: str, *, force: bool = False, headers: dict | None = None, expect_binary: bool = False
+        self, url: str, rel_path: str, *, force: bool = False, headers: dict | None = None, expect_binary: bool = False, timeout: int = 600
     ) -> Path:
-        return fetch.download(self.id, url, rel_path, force=force, headers=headers, expect_binary=expect_binary)
+        return fetch.download(self.id, url, rel_path, force=force, headers=headers, expect_binary=expect_binary, timeout=timeout)
 
     def download_prefix(self, url: str, rel_path: str, prefix: str, *, header_start: str = "", force: bool = False) -> Path:
         """Header + the block of lines starting with `prefix` only (see fetch.download_prefix)."""
