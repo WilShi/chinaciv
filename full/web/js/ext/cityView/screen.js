@@ -11,6 +11,7 @@ import { sparkline, meter, bar } from "./charts.js";
 import { popSeries, rankCount, resourceValue, LAND } from "./model.js";
 import { citizensHtml, mountCitizens } from "./citizens.js";
 import { badgeHtml, cityDistricts, districtsHtml } from "./districts.js";
+import { renderChinaCity } from "./china.js";
 
 const TABS = [
   ["citizens", "Citizens", "pop"],
@@ -365,20 +366,7 @@ export function goToSection(el, id) {
 }
 
 function renderChina(el, m, h) {
-  const c = m.city;
-  const tabs = [["citizens", "居民"], ["districts", "城区"], ["economy", "经济"], ["workforce", "就业"], ["resources", "资源"], ["compare", "比较"]];
-  const missing = "Phase 3 尚无经过审核的中国数据；保持 null，不生成演示值。";
-  const sections = tabs.map(([id, label]) => {
-    if (id === "citizens") return `<section class="cv-sec" data-sec="${id}"><h3>居民与位置</h3><div class="cv-big"><span class="lbl">Natural Earth 估计人口</span><b>${int(c.population)}</b></div><p class="cv-note">pop_max；年份与都市定义不一，不是当前官方人口。真实坐标：${c.coordinates.map((v) => v.toFixed(4)).join(", ")}。</p><p class="cv-note">人口序列、年龄、通勤、教育与来源结构待接入。</p></section>`;
-    if (id === "compare") return `<section class="cv-sec" data-sec="${id}"><h3>相近人口城市</h3><div class="city-list">${m.peers.map((p) => `<button class="city-row" data-peer="${esc(p.id)}"><span>${esc(p.name)}</span><b>${int(p.population)}</b></button>`).join("")}</div></section>`;
-    return `<section class="cv-sec" data-sec="${id}"><h3>${label}</h3><p class="adv-empty pad" data-wip="${id}">${label}：待接入。${missing}</p></section>`;
-  }).join("");
-  el.innerHTML = `<header class="cv-head"><button class="icon-btn cv-close" data-close aria-label="关闭 City View">✕</button><div class="cv-kind">City View · Natural Earth 人口聚居地</div><h2 class="cv-name" tabindex="-1">${c.capital ? "★ " : ""}${esc(c.name)}</h2><p>${esc(c.full)}</p><div class="chips">${m.states.map((s) => `<button class="chip" data-state="${s.index}">${esc(s.name)}</button>`).join("")}</div></header><nav class="cv-tabs">${tabs.map(([id, label]) => `<button data-tab="${id}">${label}</button>`).join("")}</nav>${sections}<div class="cv-foot">来源：Natural Earth 1:10m。 <a href="#" data-pedia>来源与方法 ›</a></div>`;
-  el.querySelector("[data-close]").onclick = () => h.onClose();
-  el.querySelectorAll("[data-state]").forEach((b) => (b.onclick = () => h.onState(+b.dataset.state)));
-  el.querySelector("[data-pedia]").onclick = (e) => { e.preventDefault(); h.onPedia(); };
-  el.querySelectorAll("[data-peer]").forEach((b) => (b.onclick = () => h.onPeer(b.dataset.peer)));
-  el.querySelectorAll("[data-tab]").forEach((b) => (b.onclick = () => el.querySelector(`[data-sec="${b.dataset.tab}"]`).scrollIntoView({ block: "start" })));
+  return renderChinaCity(el, m, h);
 }
 
 export function render(el, m, h) {

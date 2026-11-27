@@ -1,0 +1,12 @@
+{
+  "table_title": "地区生产总值（2024年）",
+  "row_order_reviewed": true,
+  "verification": "two independent RapidOCR passes: original and autocontrast/sharpened image; exact normalized numeric token agreement",
+  "accepted_rows": 31,
+  "source_sha256": "9576529a881b83beac4718594f3a26d2e1949947a65c7e375b4a5f1c6a69688e",
+  "csv_sha256": "3afd0ef6aaa02256bf69f9971f0ee5429e9dabf6533d97d208559bf275210f3c",
+  "ocr_original_sha256": "3848a2aa65869c98afe87e9cb65ebf4f11b0e491c2e848c48d6f470c5acb46a4",
+  "ocr_enhanced_sha256": "ba501dce23b0d8a2add01a087a5e29402c49a7dfa3963904d87243e8ad2dd96a",
+  "notes": "Total GRP column; source unit 亿元. Matches the prior independently reviewed root CSV for all 31 provinces. Kept separate from Wikipedia 2024(r); conversion to million CNY is ×100 downstream.",
+  "rejected_fields": []
+}

@@ -1,0 +1,14 @@
+{
+  "table_title": "每千人口卫生技术人员",
+  "row_order_reviewed": true,
+  "verification": "two independent RapidOCR passes: original and autocontrast/sharpened image; exact normalized numeric token agreement",
+  "accepted_rows": 30,
+  "source_sha256": "f2ee1426b3b1308f50fc814f04d4b3626c40d798b23e872c183cb097e0d75997",
+  "csv_sha256": "be444c59e480cf1ba351476d6d49fd466039386389307ceee4cfc87f485cd3bb",
+  "ocr_original_sha256": "8667696e14a3c143f71b3982a06e0c655c3b2dd66c7eea99fb235499c53aeda8",
+  "ocr_enhanced_sha256": "a1991a917e4603de2014f57362abaf333cfbe03b3e0256db3e0b47729b5bedc9",
+  "notes": "Regional 2024 section, total health technical personnel per 1,000 population. The upper national time series is not mixed into province rows. Chongqing is omitted for OCR 688 versus 8.89. This is a health-resource measure, not wellbeing, insurance, or disease prevalence.",
+  "rejected_fields": [
+    "500000/health_technicians_per_1000: original 688, enhanced 8.89"
+  ]
+}

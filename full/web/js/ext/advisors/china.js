@@ -10,6 +10,51 @@ const fly = (app, row) => {
   app.setHighlight({ cells: new Set(row.cell == null ? [] : [row.cell]), label: row.name || row.id });
 };
 
+const valueAt = (row, path) => path.split(".").reduce((value, key) => value == null ? null : value[key], row);
+const SOCIO = {
+  wikipedia_gdp: { label: "Wikipedia GDP 2024(r)", unit: "百万 CNY", path: "gdp", lens: "gdp" },
+  nbs_gdp: { label: "NBS 年鉴 GDP 2024", unit: "百万 CNY", path: "nbs_yearbook_2024", lens: "nbs_gdp_2024" },
+  population_2020: { label: "普查人口 2020", unit: "人", path: "population", lens: "population" },
+  year_end_population: { label: "年末人口 2024", unit: "人", path: "year_end_population_2024", lens: "year_end_population_2024" },
+  employment_total: { label: "就业人员 2024 年底", unit: "人", path: "employment_2024.counts.employment_total" },
+  primary_share: { label: "第一产业就业构成", unit: "比例", path: "employment_2024.shares.employment_primary", pct: true },
+  secondary_share: { label: "第二产业就业构成", unit: "比例", path: "employment_2024.shares.employment_secondary", pct: true },
+  tertiary_share: { label: "第三产业就业构成", unit: "比例", path: "employment_2024.shares.employment_tertiary", pct: true, lens: "employment_tertiary_share_2024" },
+  income: { label: "居民人均可支配收入 2024", unit: "CNY/人/年", path: "disposable_income_2024", lens: "disposable_income_2024" },
+  age60: { label: "60 岁及以上占比 2020", unit: "比例", path: "census_2020.age.shares.age_60_plus", pct: true, lens: "age_60_plus_share_2020" },
+  college: { label: "大专及以上占 3+ 人口 2020", unit: "比例", path: "census_2020.education.college_plus_share", pct: true, lens: "college_plus_share_2020" },
+  migration: { label: "登记地在省外占比 2020", unit: "比例", path: "census_2020.migration.shares.outside_province", pct: true, lens: "migration_outside_share_2020" },
+  rd_exp: { label: "规上工业 R&D 经费 2024", unit: "百万 CNY", path: "rd_2024.expenditure_million_cny", lens: "rd_expenditure_2024" },
+  rd_people: { label: "R&D 人员全时当量 2024", unit: "人年", path: "rd_2024.personnel_fte_person_years" },
+  students: { label: "本专科在校生 2024", unit: "人", path: "students_2024", lens: "students_2024" },
+  health: { label: "每千人口卫生技术人员 2024", unit: "人/千人", path: "health_2024.technicians_per_1000", lens: "health_technicians_2024" },
+  libraries: { label: "公共图书馆 2024", unit: "个", path: "culture_2024.public_libraries", lens: "public_libraries_2024" },
+  freight: { label: "货运量 2024", unit: "万吨", path: "freight_2024.volume_10k_tonnes", lens: "freight_2024" },
+};
+const socioValue = (row, key) => valueAt(row, SOCIO[key].path);
+const socioText = (value, metric) => metric.pct ? (value == null ? "null" : `${(value * 100).toFixed(2)}%`) : fmt(value, metric.unit);
+
+function socioDashboard(ctx, title, note, keys, showCities = false) {
+  const { app, el } = ctx;
+  const states = app.data.states.filter((row) => row.mainland);
+  const state = { metric: keys[0], query: "" };
+  el.innerHTML = `<h3>${esc(title)}</h3><p class="adv-callout">${esc(note)}</p><div class="adv-row" role="group" aria-label="官方指标">${keys.map((key) => `<button type="button" data-socio-metric="${key}" aria-pressed="${key === state.metric}">${esc(SOCIO[key].label)}</button>`).join("")}</div><label class="china-filter">搜索省份 <input type="search" data-socio-query></label><div class="adv-row"><button type="button" data-socio-lens>显示当前指标透镜</button></div><div data-socio-chart></div><div data-socio-table></div>${showCities ? `<h3>行政区城市指标 · NBS 25-2</h3><p class="adv-note">包括市辖县；不与 Natural Earth pop_max 计算人均值。</p><table><thead><tr><th>城市</th><th>GDP · 百万 CNY</th><th>在校生</th></tr></thead><tbody>${app.data.cities.filter((c) => c.official_city).map((c) => `<tr><td>${esc(c.official_city.name)}</td><td>${fmt(c.official_city.gdp_million_cny)}</td><td>${fmt(c.official_city.higher_education_students)}</td></tr>`).join("")}</tbody></table>` : ""}`;
+  const render = () => {
+    const metric = SOCIO[state.metric];
+    const rows = states.filter((row) => !state.query || `${row.name} ${row.name_en} ${row.abbr}`.toLocaleLowerCase().includes(state.query.toLocaleLowerCase())).map((row) => ({ ...row, id: row.abbr, x: row.label?.x, y: row.label?.y, value: socioValue(row, state.metric) }));
+    rows.sort((a, b) => (b.value ?? -Infinity) - (a.value ?? -Infinity) || a.name.localeCompare(b.name));
+    const max = Math.max(...rows.map((row) => row.value).filter(Number.isFinite), 1e-9);
+    el.querySelector("[data-socio-chart]").innerHTML = rows.slice(0, 12).map((row) => bar(row.name, row.value, max, socioText(row.value, metric), row.id)).join("");
+    el.querySelector("[data-socio-table]").innerHTML = `<table><thead><tr><th>省份</th><th>${esc(metric.label)}</th></tr></thead><tbody>${rows.map((row) => `<tr><td><button type="button" data-id="${row.abbr}">${esc(row.name)}</button></td><td data-socio-value="${row.value ?? ""}">${socioText(row.value, metric)}</td></tr>`).join("")}</tbody></table><p class="adv-note">来源：${state.metric.startsWith("wikipedia") || state.metric === "population_2020" ? "指定历史缓存表" : state.metric === "age60" || state.metric === "college" || state.metric === "migration" ? "NBS 2020 人口普查年鉴" : "NBS《中国统计年鉴2025》"}。null 不参与数值排名，不转换为 0。</p>`;
+    el.querySelectorAll("[data-socio-metric]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.socioMetric === state.metric)));
+    installRowLinks(el, app, rows);
+  };
+  el.querySelectorAll("[data-socio-metric]").forEach((button) => button.onclick = () => { state.metric = button.dataset.socioMetric; render(); });
+  el.querySelector("[data-socio-query]").oninput = (event) => { state.query = event.target.value; render(); };
+  el.querySelector("[data-socio-lens]").onclick = () => { const lens = SOCIO[state.metric].lens; if (lens) ctx.setLens(lens); };
+  render();
+}
+
 function installRowLinks(el, app, rows) {
   el.querySelectorAll("[data-id]").forEach((button) => {
     button.onclick = () => {
@@ -22,6 +67,8 @@ function installRowLinks(el, app, rows) {
 function commerce(ctx) {
   const { app, el } = ctx;
   const infra = app.data.infrastructure;
+  const freightRows = app.data.states.filter((row) => row.freight_2024?.volume_10k_tonnes != null).sort((a, b) => b.freight_2024.volume_10k_tonnes - a.freight_2024.volume_10k_tonnes);
+  const freightMax = freightRows[0]?.freight_2024.volume_10k_tonnes || 1;
   if (!infra) { el.innerHTML = `<p class="adv-empty pad">infrastructure.json 不可用。</p>`; return; }
   const fields = {
     passengers: { label: "旅客吞吐量", unit: "人次（非登机人数）" },
@@ -29,7 +76,7 @@ function commerce(ctx) {
     movements: { label: "起降量", unit: "架次" },
   };
   const state = { metric: "passengers", query: "", caacOnly: false };
-  el.innerHTML = `<h3>机场与概化交通</h3><p class="adv-note">OurAirports ${infra.airports.length} 个点位；CAAC 审核连接 ${infra.caac.joined}/${infra.caac.source_rows}。港口、货运 OD 保持不可用，不生成示意记录。</p>
+  el.innerHTML = `<h3>省级货运 · NBS 2024</h3><p class="adv-note">货运总量单位为万吨，不是 OD 流、贸易额或运输路径；不分地区行未分配给省份。</p><div data-freight-chart>${freightRows.slice(0, 10).map((row) => `<div data-freight-value="${row.freight_2024.volume_10k_tonnes}">${bar(row.name, row.freight_2024.volume_10k_tonnes, freightMax, fmt(row.freight_2024.volume_10k_tonnes, "万吨"), row.abbr)}</div>`).join("")}</div><h3>机场与概化交通</h3><p class="adv-note">OurAirports ${infra.airports.length} 个点位；CAAC 审核连接 ${infra.caac.joined}/${infra.caac.source_rows}。港口、货运 OD 保持不可用，不生成示意记录。</p>
     <div class="adv-row" role="group" aria-label="机场指标">${Object.entries(fields).map(([key, f]) => `<button type="button" data-metric="${key}" aria-pressed="${key === state.metric}">${f.label}</button>`).join("")}</div>
     <label class="china-filter">搜索机场/IATA/ICAO <input type="search" data-query aria-label="搜索机场"></label>
     <label class="china-filter"><input type="checkbox" data-caac> 仅显示已连接 CAAC 的机场</label>
@@ -56,9 +103,11 @@ function commerce(ctx) {
 function culture(ctx) {
   const { app, el } = ctx;
   const doc = app.data.disasters;
+  const libraryRows = app.data.states.filter((row) => row.culture_2024?.public_libraries != null).sort((a, b) => b.culture_2024.public_libraries - a.culture_2024.public_libraries);
+  const libraryMax = libraryRows[0]?.culture_2024.public_libraries || 1;
   if (!doc) { el.innerHTML = `<p class="adv-empty pad">USGS 物理事件文件不可用。</p>`; return; }
   const state = { year: "all", min: 4.5, query: "" };
-  el.innerHTML = `<h3>USGS 记录物理事件</h3><p class="adv-callout">${esc(doc.note)}</p>
+  el.innerHTML = `<h3>公共文化设施 · NBS 2024</h3><p class="adv-note">公共图书馆机构数（个），不是访问量、信仰或福祉指标。</p><div data-library-chart>${libraryRows.slice(0, 10).map((row) => `<div data-library-value="${row.culture_2024.public_libraries}">${bar(row.name, row.culture_2024.public_libraries, libraryMax, fmt(row.culture_2024.public_libraries, "个"), row.abbr)}</div>`).join("")}</div><h3>USGS 记录物理事件</h3><p class="adv-callout">${esc(doc.note)}</p>
     <div class="adv-row"><label>年份 <select data-year><option value="all">全部</option>${Object.keys(doc.summary.by_year).map((y) => `<option>${y}</option>`).join("")}</select></label><label>最小震级 <select data-min>${[4.5, 5, 5.5, 6, 6.5].map((v) => `<option value="${v}">M≥${v}</option>`).join("")}</select></label><button type="button" data-lens>显示网格事件透镜</button></div>
     <label class="china-filter">搜索地点/USGS ID <input type="search" data-query aria-label="搜索地震事件"></label><div data-chart></div><div data-table></div>`;
   const render = () => {
@@ -95,27 +144,28 @@ function explorer(ctx) {
   const airports = app.data.infrastructure?.airports || [];
   const earthquakes = app.data.disasters?.events || [];
   const levels = {
-    provinces: { label: "省级区域", rows: data.levels.states.rows.map((r) => ({ id: r.key, name: r.name, ...r.v })), metrics: ["population", "gdp"] },
-    cities: { label: "Natural Earth 城市点", rows: data.levels.metros.rows.map((r) => ({ id: r.key, name: r.name, x: r.ref.x, y: r.ref.y, cell: r.ref.cell, ...r.v })), metrics: ["population"] },
+    provinces: { label: "省级区域", rows: data.levels.states.rows.map((r) => { const source = app.data.states[r.ref]; return { id: r.key, name: r.name, ...r.v, ...Object.fromEntries(Object.keys(SOCIO).map((key) => [key, socioValue(source, key)])) }; }), metrics: ["population", "gdp", ...Object.keys(SOCIO)] },
+    cities: { label: "Natural Earth 城市点 + 审核行政区指标", rows: data.levels.metros.rows.map((r) => ({ id: r.key, name: r.name, x: r.ref.x, y: r.ref.y, cell: r.ref.cell, ...r.v, official_gdp: r.ref.official_city?.gdp_million_cny ?? null, official_students: r.ref.official_city?.higher_education_students ?? null, official_doctors: r.ref.official_city?.doctors ?? null })), metrics: ["population", "official_gdp", "official_students", "official_doctors"] },
     power: { label: "WRI 电厂", rows: resources.filter((r) => r.source === "wri_power"), metrics: ["capacity_mw", "commissioning_year"] },
     deposits: { label: "MRDS 矿床记录", rows: resources.filter((r) => r.source === "usgs_mrds"), metrics: [] },
     airports: { label: "机场", rows: airports, metrics: ["passengers", "cargo_tonnes", "movements", "elevation_ft"] },
     earthquakes: { label: "USGS 地震", rows: earthquakes, metrics: ["magnitude", "depth_km", "year"] },
   };
   const state = { level: "provinces", metric: "population", query: "", min: "" };
+  const metricLabel = (key) => SOCIO[key]?.label || ({ population: "人口（依记录口径）", gdp: "Wikipedia GDP 2024(r)", official_gdp: "NBS 行政区 GDP 2024 · 百万 CNY", official_students: "行政区本专科在校生 2024", official_doctors: "行政区医师 2024" }[key] || key);
   el.innerHTML = `<h3>Explorer · 真实可用字段</h3><div class="adv-row"><label>数据层级 <select data-level>${Object.entries(levels).map(([key, l]) => `<option value="${key}">${l.label}</option>`).join("")}</select></label><label>数值字段 <select data-metric></select></label></div>
     <div class="adv-row"><label>搜索 <input type="search" data-query></label><label>最小数值 <input type="number" data-min min="0" placeholder="不限"></label></div><div data-chart></div><div data-table></div><p class="adv-note">无县级复制行；null 不转为 0。点击记录定位真实坐标。MRDS 不提供可加产量，因此不提供数值字段。</p>`;
   const render = () => {
     const level = levels[state.level];
     if (!level.metrics.includes(state.metric)) state.metric = level.metrics[0] || "";
     const metricSelect = el.querySelector("[data-metric]");
-    metricSelect.innerHTML = level.metrics.length ? level.metrics.map((m) => `<option value="${m}" ${m === state.metric ? "selected" : ""}>${m}</option>`).join("") : `<option value="">无数值字段</option>`;
+    metricSelect.innerHTML = level.metrics.length ? level.metrics.map((m) => `<option value="${m}" ${m === state.metric ? "selected" : ""}>${esc(metricLabel(m))}</option>`).join("") : `<option value="">无数值字段</option>`;
     const q = state.query.toLocaleLowerCase();
     const rows = level.rows.filter((r) => (!q || `${r.name || ""} ${r.state || ""} ${r.id || ""}`.toLocaleLowerCase().includes(q)) && (!state.metric || state.min === "" || !Number.isFinite(r[state.metric]) || r[state.metric] >= state.min));
     rows.sort((a, b) => state.metric ? (b[state.metric] ?? -Infinity) - (a[state.metric] ?? -Infinity) : String(a.name).localeCompare(String(b.name)));
     const max = Math.max(...rows.map((r) => r[state.metric]).filter(Number.isFinite), 1);
     el.querySelector("[data-chart]").innerHTML = state.metric ? rows.slice(0, 10).map((r) => bar(r.name, r[state.metric], max, fmt(r[state.metric]), r.id)).join("") : "";
-    el.querySelector("[data-table]").innerHTML = `<p class="adv-note">${rows.length.toLocaleString()} / ${level.rows.length.toLocaleString()} 条真实记录</p><table><thead><tr><th>名称</th><th>省份</th><th>${esc(state.metric || "数值不可用")}</th></tr></thead><tbody>${rows.slice(0, 200).map((r) => `<tr><td><button type="button" data-id="${esc(r.id)}">${esc(r.name)}</button></td><td>${txt(r.state)}</td><td>${state.metric ? fmt(r[state.metric]) : "null / 不适用"}</td></tr>`).join("")}</tbody></table>`;
+    el.querySelector("[data-table]").innerHTML = `<p class="adv-note">${rows.length.toLocaleString()} / ${level.rows.length.toLocaleString()} 条真实记录</p><table><thead><tr><th>名称</th><th>省份</th><th>${esc(state.metric ? metricLabel(state.metric) : "数值不可用")}</th></tr></thead><tbody>${rows.slice(0, 200).map((r) => `<tr><td><button type="button" data-id="${esc(r.id)}">${esc(r.name)}</button></td><td>${txt(r.state)}</td><td>${state.metric ? fmt(r[state.metric]) : "null / 不适用"}</td></tr>`).join("")}</tbody></table>`;
     installRowLinks(el, app, rows);
   };
   el.querySelector("[data-level]").onchange = (e) => { state.level = e.target.value; state.metric = levels[state.level].metrics[0] || ""; render(); };
@@ -127,6 +177,10 @@ function explorer(ctx) {
 
 export async function mountChinaAdvisor(ctx, adv, module) {
   if (adv.id === "energy" && ctx.app.data.resources?.items?.length) return (await module.mount(ctx)) || {};
+  if (adv.id === "economy") return socioDashboard(ctx, "经济 · NBS 年鉴与 Wikipedia 修订口径分列", "GDP、就业、研发与货运只展示已核验字段；NBS 年鉴与 Wikipedia 修订 GDP 不互相替换。", ["wikipedia_gdp", "nbs_gdp", "income", "rd_exp", "rd_people", "freight"], true);
+  if (adv.id === "people") return socioDashboard(ctx, "人口 · 普查、年末人口、就业与迁移", "2020 普查与 2024 年末人口是不同口径；产业构成由同年计数计算，西藏等未核验构成比保持 null。", ["population_2020", "year_end_population", "employment_total", "primary_share", "secondary_share", "tertiary_share", "age60", "migration"]);
+  if (adv.id === "prosperity") return socioDashboard(ctx, "民生 · 收入与健康资源", "可支配收入不是家庭收入中位数，卫生技术人员是资源指标，不是健康状况或幸福感。", ["income", "health"]);
+  if (adv.id === "knowledge") return socioDashboard(ctx, "教育与科研 · 官方核验数据", "大专及以上含专科、本科、硕士、博士；R&D 仅指规模以上工业企业，不能当作高校研发。", ["college", "students", "rd_exp", "rd_people"], true);
   if (adv.id === "commerce") return commerce(ctx);
   if (adv.id === "culture") return culture(ctx);
   if (adv.id === "land") return land(ctx);

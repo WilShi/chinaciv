@@ -1,8 +1,8 @@
 {
-  "phase": "Phase 3",
+  "phase": "Phase 4A",
   "browser": "149.0.7827.55",
-  "assertions": 106,
-  "passed": 106,
+  "assertions": 118,
+  "passed": 118,
   "failed": 0,
   "consoleErrors": [],
   "failedRequests": [],
@@ -415,7 +415,7 @@
       "evidence": null
     },
     {
-      "name": "seven full-grid lenses are available",
+      "name": "nineteen full-grid lenses are available",
       "pass": true,
       "evidence": null
     },
@@ -507,7 +507,12 @@
       "evidence": null
     },
     {
-      "name": "City View opens with honest data boundary",
+      "name": "City View renders reviewed province census context",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "City View does not invent job districts",
       "pass": true,
       "evidence": null
     },
@@ -522,7 +527,12 @@
       "evidence": null
     },
     {
-      "name": "all twelve source bibliographies and checksums visible",
+      "name": "all fourteen source bibliographies and checksums visible",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "source page has fourteen documented source entries",
       "pass": true,
       "evidence": null
     },
@@ -935,7 +945,7 @@
     {
       "name": "Commerce CAAC metric/search shows exact PVG cargo tonnes",
       "pass": true,
-      "evidence": "商贸顾问\n商贸\n\n贸易流、港口与机场数据待接入。\n\n机场与概化交通\n\nOurAirports 585 个点位；CAAC 审核连接 65/263。港口、货运 OD 保持不可用，不生成示意记录。\n\n旅客吞吐量\n货邮吞吐量\n起降量\n搜索机场/IATA/ICAO\n仅显示已连接 CAAC 的机场\n切换道路\n切换铁路\n切换机场\n\n道路 6,657 条相邻网格连接 · 铁路 1,642 条；Natural Earth v5.1.2 概化线，不是导航或交通量。\n\n上海/浦东\n3,778,331.004 吨\n机场\tIATA/ICAO\t货邮吞吐量\n上海/浦东\tPVG/ZSPD\t3,778,331.004 吨\n\nCAAC 2024：旅客为人次，货邮为吨，起降为架次；不使用 enplanements、cargo_lbs 或 FAA 等级。"
+      "evidence": "商贸顾问\n商贸\n\n机场、货运与概化交通。\n\n省级货运 · NBS 2024\n\n货运总量单位为万吨，不是 OD 流、贸易额或运输路径；不分地区行未分配给省份。\n\n安徽省\n441,542 万吨\n广东省\n371,959 万吨\n浙江省\n371,158 万吨\n山东省\n355,666 万吨\n江苏省\n319,944 万吨\n河南省\n293,441 万吨\n河北省\n270,712 万吨\n湖北省\n267,173 万吨\n内蒙古自治区\n251,474 万吨\n湖南省\n237,819 万吨\n机场与概化交通\n\nOurAirports 585 个点位；CAAC 审核连接 65/263。港口、货运 OD 保持不可用，不生成示意记录。\n\n旅客吞吐量\n货邮吞吐量\n起降量\n搜索机场/IATA/ICAO\n仅显示已连接 CAAC 的机场\n切换道路\n切换铁路\n切换机场\n\n道路 6,657 条相邻网格连接 · 铁路 1,642 条；Natural Earth v5.1.2 概化线，不是导航或交通量。\n\n上海/浦东\n3,778,331.004 吨\n机场\tIATA/ICAO\t货邮吞吐量\n上海/浦东\tPVG/ZSPD\t3,778,331.0"
     },
     {
       "name": "Commerce retains honest port/freight gaps",
@@ -974,6 +984,56 @@
     },
     {
       "name": "Land advisor links to actual relief lens",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "NBS yearbook GDP is separate from Wikipedia GDP",
+      "pass": true,
+      "evidence": "经济顾问\n经济\n\nNBS 与 Wikipedia GDP、就业、R&D 与货运。\n\n经济 · NBS 年鉴与 Wikipedia 修订口径分列\n\nGDP、就业、研发与货运只展示已核验字段；NBS 年鉴与 Wikipedia 修订 GDP 不互相替换。\n\nWikipedia GDP 2024(r)\nNBS 年鉴 GDP 2024\n居民人均可支配收入 2024\n规上工业 R&D 经费 2024\nR&D 人员全时当量 2024\n货运量 2024\n搜索省份\n显示当前指标透镜\n广东省\n14,163,380 百万 CNY\n省份\tNBS 年鉴 GDP 2024\n广东省\t14,163,380 百万 CNY\n\n来源：NBS《中国统计年鉴2025》。null 不参与数值排名，不转换为 0。\n\n行政区城市指标 · NBS 25-2\n\n包括市辖县；不与 Natural Earth pop_max 计算人均值。\n\n城市\tGDP · 百万 CNY\t在校生\n上海\t5,392,700\t587,313\n北京\t4,984,300\t665,412\n广州\t3,103,300\t1,514,739\n深圳\t3,680,200\t122,842\n武汉\t2,110,600\t1,193,975\n天津\t1,802,400\t605,360\n重庆\t3,219,300\t1,127,860\n沈阳\t902,700\t460,484\n成都\t2,351,100\t1,168,489\n西安\t1,331,800\t860,359\n南京\t1,850,100\t834,347\n贵阳\t577,700\t478,012\n哈尔滨\t601,600\t720,528\n乌鲁木齐\t450,200\t242,994\n长春\t763,200\t545,186\n大连\t951,700\t336,841\n杭州\t2,186,000\t522,588\n昆明\t827,500\t784,871\n太原\t54"
+    },
+    {
+      "name": "Wikipedia revised GDP remains available separately",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "People advisor recomputes tertiary employment share",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Prosperity advisor displays official disposable income",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Knowledge advisor displays official higher-education students",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Explorer exposes official NBS yearbook GDP",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Guangzhou City View has Guangdong census context",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Guangzhou City View has official administrative indicators",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Guangzhou City View keeps job districts unavailable",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Almanac documents Phase 4A sources and lenses",
       "pass": true,
       "evidence": null
     },
@@ -1033,7 +1093,7 @@
         "lufs": -16.02,
         "truePeakDb": -1.44,
         "samplePeakDb": -1.45,
-        "renderMs": 12292,
+        "renderMs": 11606,
         "nodes": 1164,
         "chords": [
           0,

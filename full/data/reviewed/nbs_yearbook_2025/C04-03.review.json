@@ -1,0 +1,14 @@
+{
+  "table_title": "分地区就业人员构成（2024年底数）",
+  "row_order_reviewed": true,
+  "verification": "two independent RapidOCR passes: original and autocontrast/sharpened image; exact normalized numeric token agreement",
+  "accepted_rows": 127,
+  "source_sha256": "13dbf1ff236eb2352dc3daea94b1a792864639297e7a98648f8ca4cdc3a1fb7e",
+  "csv_sha256": "48c33539e4104dd0d0acb43cf9dc0b5c8dcc5b8bffe06216fd91d8d618052a0c",
+  "ocr_original_sha256": "de8543bfae146ad7e7b449612e9ff353b7c3ac9014bc7f1faa342fd2d45e2684",
+  "ocr_enhanced_sha256": "ad1278f1bb7bff67d8ff2d2e9e5afc3253d68cbf1ad96b6707e9abae18a0c930",
+  "notes": "Source publishes counts in 万人, not percentages. Three-sector counts sum exactly to total employment for every fully verified control/province row. Tibet tertiary is omitted because OCR read 99 versus 66; its sector shares remain null rather than inferred from arithmetic. Shares are derived downstream only where all four cells verify.",
+  "rejected_fields": [
+    "540000/employment_tertiary_10k: original 99, enhanced 66"
+  ]
+}

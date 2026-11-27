@@ -22,6 +22,30 @@ REQUIRED = ["world.json", "cities.json", "states.json", "nation.json", "lenses.j
 OPTIONAL = ["resources.json", "infrastructure.json", "military.json", "wonders.json", "trade.json", "citizens.json", "districts.json", "disasters.json"]
 YIELD_KEYS = ["food", "production", "gold", "science", "culture"]
 LEVELS = ("PASS", "NOTE", "WARN", "FAIL")
+BASELINE_SOURCES = {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population"}
+PHASE3_SOURCES = {"etopo_china", "natural_earth_hydro", "natural_earth_transport", "wri_power", "usgs_mrds", "ourairports", "caac_2024", "usgs_earthquakes"}
+PHASE4A_SOURCES = {"nbs_yearbook_2025", "nbs_census_2020"}
+EXPECTED_SOURCES = BASELINE_SOURCES | PHASE3_SOURCES | PHASE4A_SOURCES
+CORE_LENSES = {"gdp", "population", "city_population", "elevation", "water_depth", "relief", "earthquakes"}
+# Every official lens is a cell expansion of one explicitly named province field.
+# Keeping the paths here makes the checker recompute values instead of merely counting lenses.
+OFFICIAL_LENSES = {
+    "nbs_gdp_2024": (("nbs_yearbook_2024",), "nbs_yearbook_2025", "economy", "百万 CNY", "int"),
+    "year_end_population_2024": (("year_end_population_2024",), "nbs_yearbook_2025", "people", "人", "int"),
+    "disposable_income_2024": (("disposable_income_2024",), "nbs_yearbook_2025", "prosperity", "CNY/人/年", "int"),
+    "employment_tertiary_share_2024": (("employment_2024", "shares", "employment_tertiary"), "nbs_yearbook_2025", "work", "占就业人员比例", "pct"),
+    "age_60_plus_share_2020": (("census_2020", "age", "shares", "age_60_plus"), "nbs_census_2020", "people", "占普查人口比例", "pct"),
+    "college_plus_share_2020": (("census_2020", "education", "college_plus_share"), "nbs_census_2020", "knowledge", "占 3 岁及以上人口比例", "pct"),
+    "migration_outside_share_2020": (("census_2020", "migration", "shares", "outside_province"), "nbs_census_2020", "people", "占人户分离人口比例", "pct"),
+    "rd_expenditure_2024": (("rd_2024", "expenditure_million_cny"), "nbs_yearbook_2025", "knowledge", "百万 CNY", "float"),
+    "students_2024": (("students_2024",), "nbs_yearbook_2025", "knowledge", "人", "int"),
+    "health_technicians_2024": (("health_2024", "technicians_per_1000"), "nbs_yearbook_2025", "prosperity", "人/千人", "float"),
+    "public_libraries_2024": (("culture_2024", "public_libraries"), "nbs_yearbook_2025", "culture", "个", "int"),
+    "freight_2024": (("freight_2024", "volume_10k_tonnes"), "nbs_yearbook_2025", "commerce", "万吨", "int"),
+}
+EXPECTED_LENSES = CORE_LENSES | set(OFFICIAL_LENSES)
+NBS_YEARBOOK_FILES = {"left.htm", "C03-09.jpg", "C02-05.jpg", "C04-03.jpg", "C06-18.jpg", "C25-02.jpg", "C20-07.jpg", "C21-14.jpg", "C22-03.jpg", "C23-25.jpg", "C16-13.jpg"}
+NBS_CENSUS_FILES = {"left.htm", "A0105.jpg", "A0106.jpg", "A0701.jpg"}
 
 
 class Report:
@@ -135,7 +159,8 @@ def check_world(r, world):
     if not world["inset"].get("title") or "官方" not in world["inset"].get("note", ""):
         r.fail("world.json: inset needs title and map-compliance caveat")
     r.ok(f"world.json: {grid['cols']}×{grid['rows']} 25 km grid, {len(states)} provinces, 34+1 preserved features")
-    return {"n": n, "grid": grid, "owner": world["owner"], "china_mask": world["china_mask"], "states": states, "width": world["width"], "height": world["height"]}
+    return {"n": n, "grid": grid, "owner": world["owner"], "china_mask": world["china_mask"], "states": states,
+            "elev": world["elev"], "relief": world["relief"], "width": world["width"], "height": world["height"]}
 
 
 def check_econ(r, what, row, city=False):
@@ -152,6 +177,132 @@ def check_econ(r, what, row, city=False):
         r.fail(f"{what}: population vintage is not 2020")
 
 
+def value_at(row, path):
+    value = row
+    for key in path:
+        if value is None:
+            return None
+        value = value.get(key)
+    return value
+
+
+def nullable_number(r, what, value, *, positive=False):
+    if value is not None and (not is_num(value) or value < 0 or positive and value <= 0):
+        r.fail(f"{what}: expected {'positive ' if positive else 'nonnegative '}number|null")
+
+
+def check_share_group(r, what, row, keys, table, *, universe=None):
+    if row is None:
+        return
+    if not need_keys(r, what, row, ["year", "sample", "total", "counts", "shares", "source_table"]):
+        return
+    if row["year"] != 2020 or row["sample"] != "census_full_count" or row["source_table"] != table:
+        r.fail(f"{what}: wrong census vintage/sample/table")
+    if universe is not None and row.get("universe") != universe:
+        r.fail(f"{what}: wrong statistical universe")
+    counts, shares = row["counts"], row["shares"]
+    if not isinstance(counts, dict) or set(counts) != set(keys) or not isinstance(shares, dict) or set(shares) != set(keys):
+        r.fail(f"{what}: count/share keys do not match the published categories")
+        return
+    if not isinstance(row["total"], int) or isinstance(row["total"], bool) or row["total"] <= 0:
+        r.fail(f"{what}: total must be a positive integer")
+        return
+    if any(not isinstance(counts.get(k), int) or isinstance(counts.get(k), bool) or counts[k] < 0 for k in keys):
+        r.fail(f"{what}: category counts must be nonnegative integers")
+        return
+    if sum(counts.values()) != row["total"]:
+        r.fail(f"{what}: category counts do not reconcile to the table total")
+    for key in keys:
+        expected = counts[key] / row["total"]
+        if not is_num(shares.get(key)) or not math.isclose(shares[key], expected, rel_tol=0, abs_tol=1e-12):
+            r.fail(f"{what}: {key} share is not count ÷ total")
+
+
+def check_official_values(r, what, row):
+    """Validate NBS/census units, arithmetic, scopes and nulls without requiring fabricated completeness."""
+    keys = ["nbs_yearbook_2024", "nbs_yearbook_2024_unit", "year_end_population_2024", "disposable_income_2024",
+            "employment_2024", "rd_2024", "students_2024", "health_2024", "culture_2024", "freight_2024", "census_2020"]
+    if not need_keys(r, what, row, keys):
+        return
+    for key in ("nbs_yearbook_2024", "year_end_population_2024", "disposable_income_2024", "students_2024"):
+        nullable_number(r, f"{what} {key}", row[key])
+    if row["nbs_yearbook_2024_unit"] != "million CNY":
+        r.fail(f"{what}: NBS GDP unit must remain million CNY")
+
+    employment = row["employment_2024"]
+    if employment is not None:
+        ewhat = f"{what} employment_2024"
+        if need_keys(r, ewhat, employment, ["year", "unit", "counts", "shares", "source_table"]):
+            counts = employment["counts"]
+            expected_counts = {"employment_total", "employment_primary", "employment_secondary", "employment_tertiary"}
+            if employment["year"] != 2024 or employment["unit"] != "people" or employment["source_table"] != "C04-03":
+                r.fail(f"{ewhat}: wrong vintage/unit/source table")
+            if not isinstance(counts, dict) or set(counts) != expected_counts:
+                r.fail(f"{ewhat}: wrong employment count fields")
+            else:
+                for key, value in counts.items():
+                    nullable_number(r, f"{ewhat} {key}", value)
+                complete = all(value is not None for value in counts.values())
+                if complete:
+                    if sum(counts[k] for k in ("employment_primary", "employment_secondary", "employment_tertiary")) != counts["employment_total"]:
+                        r.fail(f"{ewhat}: three industry counts do not sum to total employment")
+                    shares = employment["shares"]
+                    if not isinstance(shares, dict) or set(shares) != expected_counts - {"employment_total"}:
+                        r.fail(f"{ewhat}: complete counts require three employment shares")
+                    else:
+                        for key, value in shares.items():
+                            expected = counts[key] / counts["employment_total"]
+                            if not is_num(value) or not math.isclose(value, expected, rel_tol=0, abs_tol=1e-12):
+                                r.fail(f"{ewhat} {key}: share is not same-year count ÷ total")
+                elif employment["shares"] is not None:
+                    r.fail(f"{ewhat}: incomplete sector counts must have null shares, not partial/zero shares")
+
+    rd = row["rd_2024"]
+    if rd is not None:
+        if need_keys(r, f"{what} rd_2024", rd, ["personnel_fte_person_years", "expenditure_million_cny", "scope", "source_table"]):
+            nullable_number(r, f"{what} R&D personnel", rd["personnel_fte_person_years"])
+            nullable_number(r, f"{what} R&D expenditure", rd["expenditure_million_cny"])
+            if rd["scope"] != "industrial_enterprises_above_designated_size" or rd["source_table"] != "C20-07":
+                r.fail(f"{what} rd_2024: wrong enterprise scope/source table")
+    health = row["health_2024"]
+    if health is not None:
+        if need_keys(r, f"{what} health_2024", health, ["technicians_per_1000", "source_table"]):
+            nullable_number(r, f"{what} health technicians", health["technicians_per_1000"], positive=True)
+            if health["source_table"] != "C22-03":
+                r.fail(f"{what} health_2024: wrong source table")
+    culture = row["culture_2024"]
+    if need_keys(r, f"{what} culture_2024", culture, ["public_libraries", "source_table"]):
+        nullable_number(r, f"{what} public libraries", culture["public_libraries"])
+        if culture["source_table"] != "C23-25":
+            r.fail(f"{what} culture_2024: wrong source table")
+    freight = row["freight_2024"]
+    if freight is not None:
+        if need_keys(r, f"{what} freight_2024", freight, ["volume_10k_tonnes", "volume_tonnes", "source_table", "note"]):
+            nullable_number(r, f"{what} freight 10k tonnes", freight["volume_10k_tonnes"])
+            nullable_number(r, f"{what} freight tonnes", freight["volume_tonnes"])
+            if freight["source_table"] != "C16-13" or freight["volume_tonnes"] != (freight["volume_10k_tonnes"] * 10000 if freight["volume_10k_tonnes"] is not None else None):
+                r.fail(f"{what} freight_2024: wrong source or 万吨→tonnes conversion")
+
+    census = row["census_2020"]
+    if need_keys(r, f"{what} census_2020", census, ["age", "education", "migration", "industry_long_form", "occupation_long_form"]):
+        if census["industry_long_form"] is not None or census["occupation_long_form"] is not None:
+            r.fail(f"{what}: rejected long-form industry/occupation tables must remain null")
+        check_share_group(r, f"{what} census age", census["age"], ["age_0_14", "age_15_59", "age_60_plus"], "A0105")
+        age = census["age"]
+        if age is not None and isinstance(age.get("counts"), dict):
+            expected65 = age["counts"]["age_60_plus"]  # independently checked against reviewed source in test_phase4a
+            if not is_num(age.get("age_65_plus")) or not 0 <= age["age_65_plus"] <= expected65 or age.get("age_65_plus_share") != age["age_65_plus"] / age["total"]:
+                r.fail(f"{what} census age: invalid 65+ count/share")
+        education_keys = ["education_no_school", "education_preschool", "education_primary", "education_junior_secondary", "education_senior_secondary", "education_college", "education_bachelor", "education_master", "education_doctorate"]
+        check_share_group(r, f"{what} census education", census["education"], education_keys, "A0106", universe="population_age_3_plus")
+        education = census["education"]
+        if education is not None and isinstance(education.get("counts"), dict):
+            college = sum(education["counts"][k] for k in ("education_college", "education_bachelor", "education_master", "education_doctorate"))
+            if education.get("college_plus") != college or education.get("college_plus_share") != college / education["total"]:
+                r.fail(f"{what} census education: college-plus must include 专科/本科/硕士/博士")
+        check_share_group(r, f"{what} census migration", census["migration"], ["within_province", "outside_province"], "A0701")
+
+
 def check_states(r, states, ctx):
     if not isinstance(states, list) or len(states) != 34:
         r.fail("states.json: expected 34 provinces")
@@ -160,18 +311,38 @@ def check_states(r, states, ctx):
         r.fail("states.json: order differs from world.json")
     for state in states:
         check_econ(r, f"states.json {state.get('fips')}", state)
+        what = f"states.json {state.get('fips')}"
+        check_official_values(r, what, state)
+        if set(state.get("source_ids", [])) != ((BASELINE_SOURCES - {"natural_earth_cities"}) | PHASE4A_SOURCES):
+            r.fail(f"{what}: wrong geometry/Wikipedia/NBS provenance")
         if state.get("mainland") and (state.get("gdp") is None or state.get("population") is None):
             r.fail(f"states.json {state.get('fips')}: mainland value missing")
         if not state.get("mainland") and (state.get("gdp") is not None or state.get("population") is not None):
             r.fail(f"states.json {state.get('fips')}: HK/Macau/Taiwan must remain null")
+        employment = state.get("employment_2024")
+        for yield_key, count_key in (("food", "employment_primary"), ("production", "employment_secondary")):
+            expected = employment["counts"][count_key] if employment else None
+            if state.get("yields", {}).get(yield_key) != expected:
+                r.fail(f"{what}: {yield_key} does not equal the named NBS employment count")
+        if not state.get("mainland"):
+            for path in [spec[0] for spec in OFFICIAL_LENSES.values()]:
+                if value_at(state, path) is not None:
+                    r.fail(f"{what}: non-mainland official value {'.'.join(path)} must remain null")
     by_id = {s["fips"]: s for s in states}
-    spots = [("440000", "gdp", 14148890), ("320000", "gdp", 13669690), ("440000", "population", 126012510), ("370000", "population", 101527453)]
+    spots = [("440000", "gdp", 14148890), ("320000", "gdp", 13669690), ("440000", "population", 126012510), ("370000", "population", 101527453),
+             ("440000", "nbs_yearbook_2024", 14163380), ("110000", "nbs_yearbook_2024", 4984310), ("440000", "year_end_population_2024", 127800000)]
     for fips, key, expected in spots:
         if by_id[fips][key] != expected:
             r.fail(f"states.json {fips} {key}: expected {expected}, got {by_id[fips][key]}")
     if sum(s["gdp"] is not None for s in states) != 31 or sum(s["population"] is not None for s in states) != 31:
         r.fail("states.json: expected exactly 31 values in each economic dataset")
-    r.ok("states.json: 31 mainland values; corrected GDP/population spot checks and HK/Macau/Taiwan nulls pass")
+    # These are reviewed source gaps, not zeros and not values to borrow from another table.
+    for fips, path in [("540000", ("census_2020", "age")), ("540000", ("census_2020", "education")),
+                       ("540000", ("employment_2024", "shares")), ("630000", ("students_2024",)), ("500000", ("health_2024",))]:
+        path = (path,) if isinstance(path, str) else path
+        if value_at(by_id[fips], path) is not None:
+            r.fail(f"states.json {fips}: reviewed null coverage was overwritten at {'.'.join(path)}")
+    r.ok("states.json: Wikipedia/NBS vintages, official units/arithmetic, reviewed nulls and HK/Macau/Taiwan nulls pass")
 
 
 def check_cities(r, cities, ctx):
@@ -183,6 +354,7 @@ def check_cities(r, cities, ctx):
         r.fail("cities.json: IDs must be unique Natural Earth ne-* identifiers")
     if [c.get("population") for c in cities] != sorted((c.get("population") for c in cities), reverse=True):
         r.fail("cities.json: not sorted by Natural Earth population")
+    official_adcodes = set()
     for city in cities:
         what = f"cities.json {city.get('id')}"
         if not all(k in city for k in ("name", "name_en", "coordinates", "source_properties", "source_ids", "footprint", "ranks", "peers")):
@@ -199,15 +371,34 @@ def check_cities(r, cities, ctx):
         check_econ(r, what, city, city=True)
         if city.get("gdp") is not None or any(v is not None for v in city["yields"].values()):
             r.fail(f"{what}: no city GDP/yields exist in the China cache")
+        official = city.get("official_city")
+        expected_sources = ["natural_earth_cities"] + (["nbs_yearbook_2025"] if official else [])
+        if city.get("source_ids") != expected_sources:
+            r.fail(f"{what}: provenance must distinguish the NE point from a reviewed NBS city join")
+        if official is not None:
+            if not need_keys(r, f"{what} official_city", official, ["adcode", "name", "year", "scope", "gdp_million_cny", "higher_education_students", "doctors", "source_table", "note"]):
+                continue
+            if official["adcode"] in official_adcodes:
+                r.fail(f"{what}: duplicate reviewed administrative-city join {official['adcode']}")
+            official_adcodes.add(official["adcode"])
+            if not re.fullmatch(r"\d{6}", str(official["adcode"])) or official["year"] != 2024 or official["source_table"] != "C25-02":
+                r.fail(f"{what}: invalid administrative adcode/year/source table")
+            if official["scope"] != "administrative_city_including_municipal_counties" or "人均" not in official["note"]:
+                r.fail(f"{what}: NBS administrative scope or no-mixed-per-capita caveat missing")
+            for key in ("gdp_million_cny", "higher_education_students", "doctors"):
+                nullable_number(r, f"{what} {key}", official[key])
+            province = city.get("province_id")
+            if province and official["adcode"][:2] != province[:2] and not (official["adcode"].endswith("0000") and official["adcode"] != province):
+                r.fail(f"{what}: reviewed NBS adcode is outside the NE point's province")
         if len(city["peers"]) != 5 or city["id"] in city["peers"] or not set(city["peers"]) <= set(ids):
             r.fail(f"{what}: invalid peer references")
     if sum(c.get("capital") is True for c in cities) != 1:
         r.fail("cities.json: expected Beijing as the sole national capital")
-    r.ok(f"cities.json: {len(cities)} sourced China places, unique IDs, valid cells and population ranks")
+    r.ok(f"cities.json: {len(cities)} NE places and {len(official_adcodes)} reviewed NBS administrative-city joins; scopes remain separate")
 
 
-def check_nation(r, nation, states):
-    if not need_keys(r, "nation.json", nation, ["country", "vintage", "year", "gdp_vintage", "nation", "yields", "industries", "coverage", "map_notice"]):
+def check_nation(r, nation, states, cities):
+    if not need_keys(r, "nation.json", nation, ["country", "vintage", "year", "gdp_vintage", "nation", "official", "yields", "industries", "coverage", "map_notice"]):
         return
     if nation["country"] != "CN" or nation["year"] != 2024:
         r.fail("nation.json: wrong country/year")
@@ -220,45 +411,105 @@ def check_nation(r, nation, states):
     expected_pop = sum(s["population"] for s in states if s["population"] is not None)
     if nation["nation"]["gdp"] != expected_gdp or nation["nation"]["population"] != expected_pop:
         r.fail("nation.json: totals do not match 31 mainland provinces")
+    official = nation["official"]
+    check_official_values(r, "nation.json official", official)
+    expected_nbs_gdp = sum(s["nbs_yearbook_2024"] for s in states if s["nbs_yearbook_2024"] is not None)
+    if official.get("nbs_yearbook_2024_sum_31_provinces") != expected_nbs_gdp:
+        r.fail("nation.json: NBS 31-province GDP sum does not reconcile")
+    employment = official.get("employment_2024")
+    if not employment:
+        r.fail("nation.json: national NBS employment control row is missing")
+    else:
+        for key, count_key in (("food", "employment_primary"), ("production", "employment_secondary")):
+            if nation["nation"]["yields"].get(key) != employment["counts"][count_key]:
+                r.fail(f"nation.json: {key} yield does not match national NBS {count_key}")
+    if nation["coverage"].get("selected_cities") != len(cities) or nation["coverage"].get("official_city_joins") != sum(c.get("official_city") is not None for c in cities):
+        r.fail("nation.json: selected-city/official-join coverage mismatch")
+    if "NBS" not in nation["vintage"] or "2020" not in nation["vintage"] or "NBS" not in nation["gdp_vintage"] or "Wikipedia" not in nation["gdp_vintage"]:
+        r.fail("nation.json: NBS and Wikipedia vintages must be separately documented")
     if "标准地图" not in nation["map_notice"]:
         r.fail("nation.json: missing map-review compliance notice")
-    r.ok("nation.json: units, vintages, 31-province totals and compliance notice pass")
+    r.ok("nation.json: independent NBS/Wikipedia totals, national census/employment controls and compliance notice pass")
 
 
-def check_lenses(r, doc, ctx, source_ids):
+def check_lenses(r, doc, ctx, source_ids, states, cities):
     fails_before = r.count("FAIL")
     if not need_keys(r, "lenses.json", doc, ["vintage", "groups", "lenses"]):
         return
     ids = Counter(l.get("id") for l in doc["lenses"])
-    expected = {"gdp", "population", "city_population", "elevation", "water_depth", "relief", "earthquakes"}
-    if set(ids) != expected or any(n != 1 for n in ids.values()):
-        r.fail(f"lenses.json: expected {sorted(expected)}")
+    if set(ids) != EXPECTED_LENSES or any(n != 1 for n in ids.values()):
+        r.fail(f"lenses.json: expected exactly {len(EXPECTED_LENSES)} core/official lenses, got {sorted(ids)}")
+    groups = [g.get("id") for g in doc["groups"]]
+    if len(groups) != len(set(groups)) or not set(groups) >= {l.get("group") for l in doc["lenses"]}:
+        r.fail("lenses.json: group IDs must be unique and cover every lens")
+    state_by_id = {s["fips"]: s for s in states}
+    city_totals = {}
+    for city in cities:
+        if city.get("province_id"):
+            city_totals[city["province_id"]] = city_totals.get(city["province_id"], 0) + city["population"]
+    core_sources = {"gdp": "wikipedia_gdp", "population": "wikipedia_population", "city_population": "natural_earth_cities",
+                    "elevation": "etopo_china", "water_depth": "etopo_china", "relief": "etopo_china", "earthquakes": "usgs_earthquakes"}
     for lens in doc["lenses"]:
+        key = lens.get("id")
         vals = lens.get("values")
         if not isinstance(vals, list) or len(vals) != ctx["n"]:
-            r.fail(f"lenses.json {lens.get('id')}: wrong cell-array length")
+            r.fail(f"lenses.json {key}: wrong cell-array length")
             continue
         if any(v is not None and not is_num(v) for v in vals):
-            r.fail(f"lenses.json {lens.get('id')}: non-finite/non-numeric cell value")
-        if lens["id"] in {"gdp", "population", "city_population", "elevation", "relief"} and any(v is not None and o < 0 for v, o in zip(vals, ctx["owner"])):
-            r.fail(f"lenses.json {lens.get('id')}: land/province metric has a value on water")
-        if lens["id"] == "water_depth":
+            r.fail(f"lenses.json {key}: non-finite/non-numeric cell value")
+        expected_scope = "water" if key == "water_depth" else "coverage" if key == "earthquakes" else "land"
+        if lens.get("scope") != expected_scope:
+            r.fail(f"lenses.json {key}: wrong geographic scope")
+        if key != "earthquakes":
+            expected = []
+            for i, owner in enumerate(ctx["owner"]):
+                world_state = ctx["states"][owner] if owner >= 0 else None
+                fips = world_state.get("fips") if isinstance(world_state, dict) else world_state
+                state = state_by_id.get(fips)
+                if key in {"gdp", "population"}:
+                    value = state[key] if state else None
+                elif key == "city_population":
+                    value = city_totals.get(fips) if fips else None
+                elif key == "elevation":
+                    value = ctx["elev"][i] if owner >= 0 else None
+                elif key == "water_depth":
+                    value = ctx["elev"][i] if owner < 0 else None
+                elif key == "relief":
+                    value = ctx["relief"][i] if owner >= 0 else None
+                elif key in OFFICIAL_LENSES:
+                    value = value_at(state, OFFICIAL_LENSES[key][0]) if state else None
+                else:
+                    value = None
+                expected.append(value)
+            if vals != expected:
+                mismatch = next((i for i, (a, b) in enumerate(zip(vals, expected)) if a != b), None)
+                r.fail(f"lenses.json {key}: cell values do not recompute from the named province/physical source (first cell {mismatch})")
+        if key == "water_depth":
             if any(v is not None and o >= 0 for v, o in zip(vals, ctx["owner"])) or any(v is not None and v > 0 for v in vals):
                 r.fail("lenses.json water_depth: values must be nonpositive and restricted to water")
-        if lens["id"] == "earthquakes" and any(v is not None and (not isinstance(v, int) or isinstance(v, bool) or v < 0) for v in vals):
+        if key == "earthquakes" and any(v is not None and (not isinstance(v, int) or isinstance(v, bool) or v < 0) for v in vals):
             r.fail("lenses.json earthquakes: expected nonnegative integer catalogue counts or null")
-        if lens["id"] == "relief":
+        if key == "relief":
             if lens.get("format") != "category" or len(lens.get("categories", [])) != 4 or any(v is not None and (not isinstance(v, int) or not 0 <= v <= 3) for v in vals):
                 r.fail("lenses.json relief: expected four categorical classes and nullable integer indices")
-        if lens.get("source") not in source_ids:
-            r.fail(f"lenses.json {lens.get('id')}: unknown source")
-        if not lens.get("note") or "0" not in lens["note"]:
-            r.fail(f"lenses.json {lens.get('id')}: missing null-not-zero legend")
+        expected_source = OFFICIAL_LENSES[key][1] if key in OFFICIAL_LENSES else core_sources.get(key)
+        if lens.get("source") != expected_source or lens.get("source") not in source_ids:
+            r.fail(f"lenses.json {key}: expected declared source {expected_source}")
+        if key in OFFICIAL_LENSES:
+            _, _, group, unit, fmt = OFFICIAL_LENSES[key]
+            if (lens.get("group"), lens.get("unit"), lens.get("format")) != (group, unit, fmt):
+                r.fail(f"lenses.json {key}: group/unit/format changed across the official contract")
+            if fmt == "pct" and any(v is not None and not 0 <= v <= 1 for v in vals):
+                r.fail(f"lenses.json {key}: percentage share outside [0,1]")
+            if any(v is not None and v < 0 for v in vals):
+                r.fail(f"lenses.json {key}: official count/amount/share cannot be negative")
+        if not lens.get("note") or "null" not in lens["note"] or "0" not in lens["note"]:
+            r.fail(f"lenses.json {key}: missing null-not-zero legend")
         lo, hi = lens.get("domain", [])
         if not is_num(lo) or not is_num(hi) or lo >= hi:
-            r.fail(f"lenses.json {lens.get('id')}: invalid domain")
+            r.fail(f"lenses.json {key}: invalid domain")
     if r.count("FAIL") == fails_before:
-        r.ok(f"lenses.json: {len(doc['lenses'])} sourced, full-grid, null-safe lenses pass")
+        r.ok(f"lenses.json: {len(doc['lenses'])} sourced full-grid lenses recompute exactly; NBS/Wikipedia vintages and null coverage stay separate")
 
 
 def check_earthquake_lens(r, lenses, disasters, ctx):
@@ -276,14 +527,24 @@ def check_earthquake_lens(r, lenses, disasters, ctx):
 
 
 def check_sources(r, sources):
-    if not isinstance(sources, list) or len(sources) != 12:
-        r.fail("sources.json: expected four baseline plus eight physical/Phase 3 sources")
+    fails_before = r.count("FAIL")
+    if not isinstance(sources, list):
+        r.fail("sources.json: expected an array")
         return set()
     ids = set()
+    source_list_ids = [s.get("id") for s in sources if isinstance(s, dict)]
+    if set(source_list_ids) != EXPECTED_SOURCES or len(source_list_ids) != len(EXPECTED_SOURCES):
+        missing = sorted(EXPECTED_SOURCES - set(source_list_ids))
+        extra = sorted(set(source_list_ids) - EXPECTED_SOURCES)
+        r.fail(f"sources.json: expected 4 baseline + 8 physical/Phase 3 + 2 Phase 4A sources; missing={missing}, extra={extra}")
     for source in sources:
         if not need_keys(r, f"sources.json {source.get('id')}", source, ["id", "title", "publisher", "homepage", "license", "description", "used_for", "vintage", "files"]):
             continue
         ids.add(source["id"])
+        if source_list_ids.count(source["id"]) != 1:
+            r.fail(f"sources.json {source['id']}: duplicate source ID")
+        if not isinstance(source.get("used_for"), list) or not source["used_for"]:
+            r.fail(f"sources.json {source['id']}: used_for must document actual uses")
         if not source["files"]:
             r.fail(f"sources.json {source['id']}: no cached files cited")
             continue
@@ -305,7 +566,18 @@ def check_sources(r, sources):
                 r.fail(f"sources.json {source['id']}: unknown retrieval time must be null")
         if source["id"] == "etopo_china" and source.get("metadata", {}).get("units", {}).get("alt") != "metres":
             r.fail("sources.json etopo_china: altitude unit must be metres")
-    r.ok("sources.json: twelve sources, final URLs, cache sizes and SHA-256 hashes verified")
+        expected_files = NBS_YEARBOOK_FILES if source["id"] == "nbs_yearbook_2025" else NBS_CENSUS_FILES if source["id"] == "nbs_census_2020" else None
+        if expected_files is not None:
+            names = [f.get("file") for f in source["files"]]
+            if set(names) != expected_files or len(names) != len(expected_files):
+                r.fail(f"sources.json {source['id']}: official JPG/review inventory mismatch")
+            vintage = str(source.get("vintage") or "")
+            if source["id"] == "nbs_yearbook_2025" and not ("2025" in vintage and "2024" in vintage):
+                r.fail("sources.json nbs_yearbook_2025: publication year and 2024 reference period must be distinct")
+            if source["id"] == "nbs_census_2020" and not ("2020" in vintage and "2020-11-01" in vintage):
+                r.fail("sources.json nbs_census_2020: census standard time is missing")
+    if r.count("FAIL") == fails_before:
+        r.ok(f"sources.json: {len(sources)} sources, final URLs, official inventories, cache sizes and SHA-256 hashes verified")
     return ids
 
 
@@ -414,9 +686,94 @@ def check_disasters(r, doc, ctx):
     r.ok(f"disasters.json: {len(doc['events'])} recorded physical events, no declaration/loss semantics")
 
 
+def check_citizens(r, doc, states, nation):
+    if not need_keys(r, "citizens.json", doc, ["version", "status", "vintage", "sources", "geography", "note", "figures", "groups", "rows", "provinces", "national", "cities", "counties", "unavailable", "rejected_tables"]):
+        return
+    if doc["status"] != "partial_phase_4a" or doc["version"] != 2 or doc["geography"] != "province_only" or doc["sources"] != ["nbs_census_2020"]:
+        r.fail("citizens.json: wrong Phase 4A province-only provenance contract")
+    if doc["cities"] != {} or doc["counties"] != {} or any(v is not None for v in doc["unavailable"].values()):
+        r.fail("citizens.json: province context must not be relabelled as city/county observations or unavailable zeros")
+    expected_unavailable = {"city_observations", "county_observations", "industry_long_form", "occupation_long_form", "commute"}
+    if set(doc["unavailable"]) != expected_unavailable or set(doc["rejected_tables"]) != {"A0103", "B0404", "B0406"}:
+        r.fail("citizens.json: unavailable/rejected-table inventory mismatch")
+    mainland = {s["fips"]: s for s in states if s["mainland"]}
+    if set(doc["provinces"]) != set(mainland) or doc["rows"] != sorted(mainland):
+        r.fail("citizens.json: province keys/rows must exactly cover the 31 mainland provincial units")
+    group_keys = {
+        "age": {"age_0_14", "age_15_59", "age_60_plus"},
+        "education": {"education_no_school", "education_preschool", "education_primary", "education_junior_secondary", "education_senior_secondary", "education_college", "education_bachelor", "education_master", "education_doctorate"},
+        "migration": {"within_province", "outside_province"},
+    }
+    if set(doc["groups"]) != set(group_keys):
+        r.fail("citizens.json: wrong census group inventory")
+    for key, expected in group_keys.items():
+        if {g.get("key") for g in doc["groups"].get(key, [])} != expected:
+            r.fail(f"citizens.json groups {key}: category keys mismatch")
+    for fips, province in doc["provinces"].items():
+        state = mainland.get(fips)
+        what = f"citizens.json {fips}"
+        if not state or province.get("geography") != "province" or province.get("name") != state["name"]:
+            r.fail(f"{what}: wrong province identity/scope")
+            continue
+        for key in ("age", "education", "migration"):
+            if province.get(key) != state["census_2020"][key]:
+                r.fail(f"{what}: {key} differs from states.json census model")
+        for key in ("industry_long_form", "occupation_long_form", "commute"):
+            if province.get(key) is not None:
+                r.fail(f"{what}: unavailable {key} must remain null")
+    national = doc["national"]
+    official = nation["official"]["census_2020"]
+    if national.get("geography") != "national":
+        r.fail("citizens.json national: wrong scope")
+    for key in ("age", "education", "migration"):
+        if national.get(key) != official[key]:
+            r.fail(f"citizens.json national: {key} differs from nation.json official control row")
+    r.ok(f"citizens.json: {len(doc['provinces'])} province contexts plus national controls; city/county observations remain empty and null gaps survive")
+
+
+def check_districts(r, doc, cities, nation):
+    if not need_keys(r, "districts.json", doc, ["version", "status", "vintage", "year", "sources", "rule", "catalog", "industries", "national", "cities", "counties", "unmapped_official_rows", "unavailable"]):
+        return
+    if doc["status"] != "partial_phase_4a" or doc["version"] != 2 or doc["year"] != 2024 or doc["sources"] != ["nbs_yearbook_2025"]:
+        r.fail("districts.json: wrong Phase 4A source/vintage contract")
+    if any(doc[key] not in ({}, []) for key in ("catalog", "industries", "national", "counties")) or any(v is not None for v in doc["unavailable"].values()):
+        r.fail("districts.json: no employer-location jobs means no districts/LQ/badges/county footprints")
+    expected_unavailable = {"employer_location_jobs", "location_quotients", "district_badges", "city_footprints"}
+    if set(doc["unavailable"]) != expected_unavailable:
+        r.fail("districts.json: unavailable-field inventory mismatch")
+    city_by_id = {c["id"]: c for c in cities}
+    expected_ids = {c["id"] for c in cities if c.get("official_city")}
+    if set(doc["cities"]) != expected_ids:
+        r.fail("districts.json: administrative rows must exactly match reviewed joins in cities.json")
+    used_adcodes = set()
+    for city_id, row in doc["cities"].items():
+        city = city_by_id.get(city_id)
+        official = city.get("official_city") if city else None
+        what = f"districts.json {city_id}"
+        if not official:
+            r.fail(f"{what}: missing corresponding reviewed city join")
+            continue
+        if row.get("adcode") != official["adcode"] or row.get("name") != official["name"] or row.get("scope") != official["scope"]:
+            r.fail(f"{what}: administrative identity/scope mismatch")
+        if row["adcode"] in used_adcodes:
+            r.fail(f"{what}: duplicate administrative adcode")
+        used_adcodes.add(row["adcode"])
+        expected_indicators = {key: official[key] for key in ("gdp_million_cny", "higher_education_students", "doctors")}
+        if row.get("indicators") != expected_indicators:
+            r.fail(f"{what}: indicators differ from the reviewed NBS city row")
+        if row.get("districts") != [] or row.get("badge") is not None or row.get("emp") is not None or row.get("avg_pay") is not None or row.get("top") != [] or not row.get("pending_reason"):
+            r.fail(f"{what}: administrative indicators were illegally converted to job districts/badges")
+    unmapped = doc["unmapped_official_rows"]
+    if len(unmapped) != len({row.get("adcode") for row in unmapped}) or any(row.get("adcode") in used_adcodes for row in unmapped):
+        r.fail("districts.json: unmapped official rows overlap mapped joins or contain duplicates")
+    if len(doc["cities"]) + len(unmapped) != nation["coverage"].get("official_city_source_rows"):
+        r.fail("districts.json: mapped + unmapped rows do not reconcile to the NBS 25-2 source inventory")
+    r.ok(f"districts.json: {len(doc['cities'])} administrative indicator rows and {len(unmapped)} unmapped source rows; no fabricated employment districts or badges")
+
+
 def check_empty(r, name, doc):
-    if name in {"resources.json", "infrastructure.json", "disasters.json"}:
-        r.fail(f"{name}: Phase 3 populated contract was replaced by an empty/legacy output")
+    if name in {"resources.json", "infrastructure.json", "disasters.json", "citizens.json", "districts.json"}:
+        r.fail(f"{name}: populated contract was replaced by an empty/legacy output")
     if not isinstance(doc, dict) or doc.get("status") != "empty_phase_1" or not doc.get("note"):
         r.fail(f"{name}: optional layer needs explicit empty_phase_1 status and explanation")
         return
@@ -477,7 +834,7 @@ def run(web_dir=WEB_DATA, interim_dir=INTERIM, quiet=False, builder_checks_=None
     r = Report(quiet)
     r.section("core contracts")
     docs = {name: _load(r, web_dir, name) for name in REQUIRED}
-    docs.update({name: _load(r, web_dir, name, False) for name in OPTIONAL})
+    docs.update({name: _load(r, web_dir, name, name in {"citizens.json", "districts.json"}) for name in OPTIONAL})
     if any(docs[name] is None for name in REQUIRED):
         return r
     ctx = check_world(r, docs["world.json"])
@@ -485,15 +842,19 @@ def run(web_dir=WEB_DATA, interim_dir=INTERIM, quiet=False, builder_checks_=None
     if ctx:
         check_states(r, docs["states.json"], ctx)
         check_cities(r, docs["cities.json"], ctx)
-        check_lenses(r, docs["lenses.json"], ctx, sources)
-    check_nation(r, docs["nation.json"], docs["states.json"])
+        check_lenses(r, docs["lenses.json"], ctx, sources, docs["states.json"], docs["cities.json"])
+    check_nation(r, docs["nation.json"], docs["states.json"], docs["cities.json"])
     check_empty(r, "counties.json", docs["counties.json"])
     r.section("optional layers")
     for name in OPTIONAL:
         doc = docs[name]
         if doc is None:
             continue
-        if doc.get("status") == "partial_phase_3":
+        if name == "citizens.json" and doc.get("status") == "partial_phase_4a":
+            check_citizens(r, doc, docs["states.json"], docs["nation.json"])
+        elif name == "districts.json" and doc.get("status") == "partial_phase_4a":
+            check_districts(r, doc, docs["cities.json"], docs["nation.json"])
+        elif doc.get("status") == "partial_phase_3":
             if name == "resources.json":
                 check_resources(r, doc, ctx)
             elif name == "infrastructure.json":

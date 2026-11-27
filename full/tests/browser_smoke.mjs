@@ -1,4 +1,4 @@
-// Real Chromium/Playwright acceptance through Phase 3, including advanced modules and dev pages.
+// Real Chromium/Playwright acceptance through Phase 4A, including official statistics, advanced modules and dev pages.
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
@@ -82,7 +82,7 @@ try {
     check(`lens ${id} legend is visible`, await page.locator("#legend").isVisible());
   }
   await page.locator('#lens-quick [data-id=""]').click();
-  check("seven full-grid lenses are available", await page.evaluate(() => window.__app.data.lenses.lenses.length === 7));
+  check("nineteen full-grid lenses are available", await page.evaluate(() => window.__app.data.lenses.lenses.length === 19));
   for (const id of ["elevation", "water_depth", "relief"]) {
     await page.locator("#btn-lenses").click();
     await page.locator(`#lens-picker [data-id="${id}"]`).click(); await page.waitForTimeout(400);
@@ -160,7 +160,9 @@ try {
   check("English city search opens reviewed Chinese label", (await page.locator("#city-panel").innerText()).includes("深圳"));
   check("Natural Earth city population exact", await page.locator('[data-city-population="7581000"]').count() === 1);
   await page.locator(".cv-open").click(); await page.waitForTimeout(700);
-  check("City View opens with honest data boundary", (await page.locator(".cv-dock").innerText()).includes("待接入"));
+  await page.waitForSelector("[data-citizen-province]", { timeout: 10000 });
+  check("City View renders reviewed province census context", await page.locator("[data-citizen-province]").getAttribute("data-citizen-province") === "440000");
+  check("City View does not invent job districts", await page.locator("[data-no-job-districts]").count() > 0);
   check("City View six retained tabs", await page.locator(".cv-dock [data-tab]").count() === 6);
   await page.keyboard.press("Escape"); await page.waitForTimeout(400);
   if (await page.locator("#city-panel").isVisible()) await page.keyboard.press("Escape");
@@ -168,7 +170,8 @@ try {
   await page.locator("#notice-sources").click();
   check("sources dialog opens", await page.locator("#pedia").isVisible());
   const sourceText = await page.locator("#pedia-body").innerText();
-  check("all twelve source bibliographies and checksums visible", ["DataV", "Natural Earth", "GDP", "人口", "ETOPO1", "WRI", "MRDS", "OurAirports", "CAAC", "SHA-256"].every((s) => sourceText.includes(s)));
+  check("all fourteen source bibliographies and checksums visible", ["DataV", "Natural Earth", "GDP", "人口", "ETOPO1", "WRI", "MRDS", "OurAirports", "CAAC", "国家统计局", "人口普查年鉴", "SHA-256"].every((s) => sourceText.includes(s)));
+  check("source page has fourteen documented source entries", await page.locator("#pedia-body h4").count() === 14);
   check("ETOPO final URL, metres and exact hash are documented", sourceText.includes("d90330fedcd183c5786d4b746636022424bffc8f28cadc7063fffa2ba4a2c0e2") && sourceText.includes("coastwatch.pfeg.noaa.gov/erddap") && sourceText.includes("metres"));
   await page.locator("#pedia [data-close]").click();
   check("sources dialog closes", !(await page.locator("#pedia").isVisible()));
@@ -325,6 +328,49 @@ try {
   await page.locator("[data-relief]").click();
   check("Land advisor links to actual relief lens", await page.evaluate(() => window.__app.state.lens?.id === "relief"));
   await page.locator(".adv-close").click();
+  // Phase 4A: official NBS/census modules and their actual interactions.
+  await page.locator("#btn-advisors").click(); await page.waitForTimeout(300);
+  await page.locator('.adv-tabs [data-adv="economy"]').click(); await page.waitForTimeout(250);
+  await page.locator('[data-socio-metric="nbs_gdp"]').click();
+  await page.locator("[data-socio-query]").fill("广东");
+  const nbsGdpText = await page.locator(".adv-main").innerText();
+  check("NBS yearbook GDP is separate from Wikipedia GDP", nbsGdpText.includes("14,163,380") && !nbsGdpText.includes("14,148,890"), nbsGdpText.slice(0, 800));
+  await page.locator('[data-socio-metric="wikipedia_gdp"]').click();
+  await page.locator("[data-socio-query]").fill("广东");
+  check("Wikipedia revised GDP remains available separately", (await page.locator(".adv-main").innerText()).includes("14,148,890"));
+  await page.locator('.adv-tabs [data-adv="people"]').click(); await page.waitForTimeout(250);
+  await page.locator('[data-socio-metric="tertiary_share"]').click();
+  await page.locator("[data-socio-query]").fill("广东");
+  check("People advisor recomputes tertiary employment share", (await page.locator(".adv-main").innerText()).includes("54.04%"));
+  await page.locator('.adv-tabs [data-adv="prosperity"]').click(); await page.waitForTimeout(250);
+  await page.locator('[data-socio-metric="income"]').click();
+  await page.locator("[data-socio-query]").fill("北京");
+  check("Prosperity advisor displays official disposable income", (await page.locator(".adv-main").innerText()).includes("85,415"));
+  await page.locator('.adv-tabs [data-adv="knowledge"]').click(); await page.waitForTimeout(250);
+  await page.locator('[data-socio-metric="students"]').click();
+  await page.locator("[data-socio-query]").fill("广东");
+  check("Knowledge advisor displays official higher-education students", (await page.locator(".adv-main").innerText()).includes("2,687,595"));
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase4a-official-advisor.png") });
+  await page.locator('.adv-tabs [data-adv="explorer"]').click(); await page.waitForTimeout(250);
+  await page.locator("[data-level]").selectOption("provinces");
+  await page.locator("[data-metric]").selectOption("nbs_gdp");
+  await page.locator("[data-query]").fill("广东");
+  check("Explorer exposes official NBS yearbook GDP", (await page.locator(".adv-main").innerText()).includes("14,163,380"));
+  await page.locator(".adv-close").click();
+
+  await search("Guangzhou");
+  await page.locator(".cv-open").click();
+  await page.waitForSelector("[data-citizen-province]", { timeout: 10000 });
+  check("Guangzhou City View has Guangdong census context", await page.locator("[data-citizen-province]").getAttribute("data-citizen-province") === "440000");
+  check("Guangzhou City View has official administrative indicators", await page.locator("[data-official-city]").count() > 0 && await page.locator("[data-city-gdp]").count() > 0);
+  check("Guangzhou City View keeps job districts unavailable", await page.locator("[data-no-job-districts]").count() > 0);
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase4a-cityview.png") });
+  await page.keyboard.press("Escape");
+  await page.locator("#btn-pedia").click();
+  await page.locator('#pedia-nav [data-page="高级模块"]').click();
+  check("Almanac documents Phase 4A sources and lenses", (await page.locator("#pedia-body").innerText()).includes("14 个来源") && (await page.locator("#pedia-body").innerText()).includes("19 个透镜"));
+  await page.keyboard.press("Escape");
+
   check("optional counties contract is explicitly empty", await page.evaluate(async () => (await window.__app.loadCounties()).status === "empty_phase_1"));
   check("extension API exposes static and overlay layers", await page.evaluate(() => window.__app.staticLayers().some((l) => l.id === "china-source-outlines") && !!window.__app.china.inset));
   check("desktop has no JavaScript errors or failed resources", errors.length === 0 && failedRequests.length === 0, { errors, failedRequests });
@@ -359,7 +405,7 @@ try {
   await trailer.close();
 
   const report = {
-    phase: "Phase 3", browser: browser.version(), assertions: results.length, passed: results.filter((r) => r.pass).length,
+    phase: "Phase 4A", browser: browser.version(), assertions: results.length, passed: results.filter((r) => r.pass).length,
     failed: results.filter((r) => !r.pass).length, consoleErrors: errors, failedRequests, results,
   };
   await writeFile(path.join(ROOT, "docs", "browser-report.json"), JSON.stringify(report, null, 2) + "\n");

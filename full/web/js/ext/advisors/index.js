@@ -15,16 +15,16 @@ import { icon } from "../../ui/icon.js";
 import { mountChinaAdvisor } from "./china.js";
 
 export const ADVISORS = [
-  { id: "energy", name: "能源与资源", role: "能源顾问", color: "#d98a2b", dark: "#3a1f08", blurb: "中国能源与资源数据待接入。", load: () => import("./views/energy.js") },
-  { id: "economy", name: "经济", role: "经济顾问", color: "#c9a43a", dark: "#3a2c08", blurb: "31 个大陆省级单元的 2024(r) GDP。", load: () => import("./views/economy.js") },
-  { id: "people", name: "人口", role: "人口顾问", color: "#c46a4f", dark: "#3a140c", blurb: "2020 普查人口与 Natural Earth 主要城市估计。", load: () => import("./views/people.js") },
-  { id: "prosperity", name: "繁荣与住房", role: "民生顾问", color: "#3f9c82", dark: "#082a22", blurb: "收入、房价、租金数据待接入。", load: () => import("./views/prosperity.js") },
-  { id: "knowledge", name: "知识", role: "知识顾问", color: "#4a86d6", dark: "#0a1c3a", blurb: "教育、宽带与科研就业数据待接入。", load: () => import("./views/knowledge.js") },
-  { id: "land", name: "土地", role: "土地顾问", color: "#6e9a3c", dark: "#18280a", blurb: "高程、土地覆盖与县级数据待接入。", load: () => import("./views/land.js") },
-  { id: "military", name: "军事", role: "军事顾问", color: "#8796ab", dark: "#141b26", blurb: "不生成军事数据；真实来源待接入。", load: () => import("./views/military.js") },
-  { id: "commerce", name: "商贸", role: "商贸顾问", color: "#2fa4b8", dark: "#062630", blurb: "贸易流、港口与机场数据待接入。", load: () => import("./views/commerce.js") },
-  { id: "culture", name: "文化", role: "文化顾问", color: "#c25b9a", dark: "#2e0c22", blurb: "奇观、文化与灾害数据待接入。", load: () => import("./views/culture.js") },
-  { id: "explorer", name: "Explorer", role: "数据探索", color: "#9a7bc9", dark: "#1e1236", blurb: "浏览当前真实省份与主要城市核心数据。", load: () => import("./views/explorer.js") },
+  { id: "energy", name: "能源与资源", role: "能源顾问", color: "#d98a2b", dark: "#3a1f08", blurb: "WRI 电厂与 MRDS 矿床记录。", load: () => import("./views/energy.js") },
+  { id: "economy", name: "经济", role: "经济顾问", color: "#c9a43a", dark: "#3a2c08", blurb: "NBS 与 Wikipedia GDP、就业、R&D 与货运。", load: () => import("./views/economy.js") },
+  { id: "people", name: "人口", role: "人口顾问", color: "#c46a4f", dark: "#3a140c", blurb: "普查、年末人口、就业与迁移。", load: () => import("./views/people.js") },
+  { id: "prosperity", name: "繁荣与住房", role: "民生顾问", color: "#3f9c82", dark: "#082a22", blurb: "可支配收入与卫生技术人员。", load: () => import("./views/prosperity.js") },
+  { id: "knowledge", name: "知识", role: "知识顾问", color: "#4a86d6", dark: "#0a1c3a", blurb: "教育、在校生与规上工业 R&D。", load: () => import("./views/knowledge.js") },
+  { id: "land", name: "土地", role: "土地顾问", color: "#6e9a3c", dark: "#18280a", blurb: "真实高程、起伏与水文；土地覆盖待接入。", load: () => import("./views/land.js") },
+  { id: "military", name: "军事", role: "军事顾问", color: "#8796ab", dark: "#141b26", blurb: "公开国防统计，点位保持未发布。", load: () => import("./views/military.js") },
+  { id: "commerce", name: "商贸", role: "商贸顾问", color: "#2fa4b8", dark: "#062630", blurb: "机场、货运与概化交通。", load: () => import("./views/commerce.js") },
+  { id: "culture", name: "文化", role: "文化顾问", color: "#c25b9a", dark: "#2e0c22", blurb: "公共图书馆与记录地震。", load: () => import("./views/culture.js") },
+  { id: "explorer", name: "Explorer", role: "数据探索", color: "#9a7bc9", dark: "#1e1236", blurb: "浏览省级、行政区与真实记录。", load: () => import("./views/explorer.js") },
 ];
 const byId = new Map(ADVISORS.map((a) => [a.id, a]));
 // The council picker groups its advisors (any advisor not listed here is added to the last group).

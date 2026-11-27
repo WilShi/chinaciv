@@ -11,7 +11,7 @@ export function initPedia(data) {
   const h2 = (text) => `<h2>${icon("pedia", "📖", { size: 24 })}<span>${esc(text)}</span></h2>`;
   const pages = {
     "关于本图": () => `${h2("关于 ChinaCiv / 中华方略图")}
-      <p><b>这是数据可视化，不是完整回合制游戏。</b>Phase 2 保留 USACIV 的完整前端架构与高级模块，展示有真实来源的中国核心经济、人口、高程和水文数据。</p>
+      <p><b>这是数据可视化，不是完整回合制游戏。</b>Phase 4A 保留 USACIV 的完整前端架构与高级模块，展示真实中国地理、资源、交通、官方社会经济与 2020 人口普查数据。</p>
       <p>34 个省级命名区域和 <code>100000_JD</code> 几何全部保留。主图是中国 Albers 等积投影（中央经线 105°E、原点 35°N、标准纬线 25°N/47°N）上的标称 25 km 六边形；南海使用独立比例尺插图。</p>
       <p>香港、澳门、台湾在指定 GDP 与人口表中为 <b>null</b>，不是 0。GDP 为 2024(r)，人口为 2020 普查，绝不混算人均 GDP。</p>
       <p><b>地图声明：</b>${esc(data.nation.map_notice)}</p>
@@ -39,10 +39,11 @@ export function initPedia(data) {
       <p>固定查询为 M≥4.5、2020-01-01 至 2025-01-01（排他结束边界），17–55°N、72–136°E。只保留落入现有中国省级几何的事件点。</p>
       <p>震级使用事件发布的 scale，深度单位为 km。事件不是灾害声明、损失、死亡或风险等级；0 只表示没有符合筛选条件的目录记录。缺失深度为 null。</p>`,
     "高级模块": () => `${h2("高级模块状态")}
-      <p>City View、九位 Advisors 与 Explorer、资源、道路铁路、军事、奇观、贸易、公民与城区模块仍保留并通过扩展 API 加载。Phase 3 已填充真实资源、交通、机场与物理事件。</p>
-      <p>县级、港口、货运、页岩、军事、奇观、公民或城区完整数据仍未接入；相关界面显示“待接入”而不是生成演示值。开发艺术画廊与 trailer maker（含原合成音轨）位于 <code>dev/art.html</code> 和 <code>dev/trailer.html</code>。</p>`,
+      <p>City View、九位 Advisors 与 Explorer、资源、道路铁路、军事、奇观、贸易、公民与城区模块均通过扩展 API 保留。Phase 3 已填充真实资源、交通、机场与物理事件。</p>
+      <p>Phase 4A 已有 14 个来源和 19 个透镜，加入 NBS 2025 年鉴与 2020 人口普查的官方核验字段：31 个省级公民背景、33 个行政区城市指标和 3 个未映射来源行。市民与城区只呈现有依据的省级背景，不生成就业城区、LQ 或徽章。</p>
+      <p>县级、港口、货运 OD、页岩、军事点位、奇观等仍未接入；相关界面显示“待接入”而不是生成演示值。开发艺术画廊与 trailer maker（含原合成音轨）位于 <code>dev/art.html</code> 和 <code>dev/trailer.html</code>。</p>`,
     "来源": () => `${h2("数据来源与缓存校验")}
-      <p>四个初始输入来自任务提供的只读缓存，原始取得时间为 null；Phase 2 新下载保存在独立缓存并记录真实取得时间。以下 SHA-256 均在构建与检查中重新计算。</p>
+      <p>当前共有 14 个来源：4 个初始只读缓存、Phase 2/3 的物理与设施来源，以及 Phase 4A 的国家统计年鉴和人口普查年鉴。初始缓存取得时间为 null；后续下载与官方 JPG 均记录真实取得时间。以下 SHA-256 均在构建与检查中重新计算。</p>
       ${data.sources.map((s) => `<h4>${esc(s.title)}</h4><p>${esc(s.description)}<br><span class="muted">${esc(s.publisher)} · ${esc(s.license)}${s.vintage ? " · " + esc(s.vintage) : ""} · <a href="${esc(s.homepage)}" target="_blank" rel="noopener">产品/发布页</a></span></p>
         ${s.metadata?.units ? `<p class="muted">规范化单位：<code>${esc(JSON.stringify(s.metadata.units))}</code>${s.metadata.vertical_datum ? `；${esc(s.metadata.vertical_datum)}` : ""}${s.metadata.crs ? `；${esc(s.metadata.crs)}` : ""}</p>` : ""}
         ${(s.files || []).map((f) => `<table><tr><td><code>${esc(f.file)}</code><br>请求 URL：<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.url)}</a>${f.final_url && f.final_url !== f.url ? `<br>最终 URL：<a href="${esc(f.final_url)}" target="_blank" rel="noopener">${esc(f.final_url)}</a>` : "<br>最终 URL 与请求一致"}<br><span class="muted">取得时间：${esc(f.retrieved ?? "null / 未记录")} · 内容类型：${esc(f.content_type ?? "null / 未记录")}</span></td><td>${f.bytes.toLocaleString()} bytes<br><code>${esc(f.sha256)}</code></td></tr></table>`).join("")}`).join("")}`,

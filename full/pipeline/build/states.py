@@ -5,7 +5,9 @@ from ..china_mapping import PROVINCE_BY_ID
 from ..core.hexgrid import HexGrid
 from ..core.store import load_interim, load_web, write_web
 
-REQUIRES = ["_world", "wikipedia_gdp", "wikipedia_population", "resources.json"]
+from .official import province_official
+
+REQUIRES = ["_world", "wikipedia_gdp", "wikipedia_population", "resources.json", "nbs_yearbook_2025", "nbs_census_2020"]
 PRODUCES = ["states.json"]
 
 
@@ -14,6 +16,8 @@ def build():
     gdp = load_interim("wikipedia_gdp")
     pop = load_interim("wikipedia_population")
     resources = load_web("resources.json")
+    yearbook = load_interim("nbs_yearbook_2025")
+    census = load_interim("nbs_census_2020")
     energy_types = [t["id"] for t in resources["types"] if t.get("unit") == "MW"]
     grid = HexGrid(**world["grid"])
     states = []
@@ -29,6 +33,12 @@ def build():
             }
         value_gdp, value_pop = gdp["values"][fips], pop["values"][fips]
         mapped = resources["summary"]["states"].get(ABBR[fips], {})
+        official = province_official(yearbook, census, fips)
+        econ = empty_econ(value_pop, value_gdp, 2024)
+        employment = official["employment_2024"]
+        if employment:
+            econ["yields"]["food"] = employment["counts"]["employment_primary"]
+            econ["yields"]["production"] = employment["counts"]["employment_secondary"]
         energy = {
             "unit": "MW",
             "total": sum((mapped.get(k, {}).get("value") or 0) for k in energy_types),
@@ -38,9 +48,9 @@ def build():
         }
         states.append({
             "fips": fips, "adcode": fips, "abbr": ABBR[fips], "name": name_zh, "name_en": name_en, "aliases": [name_zh, name_en, ABBR[fips]],
-            "mainland": mainland, **empty_econ(value_pop, value_gdp, 2024), "population_year": 2020 if value_pop is not None else None,
+            "mainland": mainland, **econ, **official, "population_year": 2020 if value_pop is not None else None,
             "gdp_unit": "million CNY", "population_unit": "people", "ranks": {}, "label": label, "land": None, "energy": energy,
-            "source_ids": ["datav_provinces", "wikipedia_gdp", "wikipedia_population"],
+            "source_ids": ["datav_provinces", "wikipedia_gdp", "wikipedia_population", "nbs_yearbook_2025", "nbs_census_2020"],
             "missing_note": None if mainland else "香港、澳门、台湾在这两个指定经济数据集中保持 null；不是 0。",
         })
     ranks(states, ["food", "production", "gold", "science", "culture"])

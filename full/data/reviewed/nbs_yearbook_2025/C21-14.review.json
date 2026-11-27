@@ -1,0 +1,14 @@
+{
+  "table_title": "分地区普通、职业本专科学生情况（2024年）",
+  "row_order_reviewed": true,
+  "verification": "two independent RapidOCR passes: original and autocontrast/sharpened image; exact normalized numeric token agreement",
+  "accepted_rows": 31,
+  "source_sha256": "c7b8ab901aa0866a8b25222a3b6f102064d9836d9a33f858252f3755af328696",
+  "csv_sha256": "fe5d88934780980440109d6dba60723e86c296c1e8b99d90a79a65ae80eb0dc6",
+  "ocr_original_sha256": "d03b3763fac4eb8192602d3b14fc04dde832abe280cfd6e056ea5e1f352c59cf",
+  "ocr_enhanced_sha256": "5cc5b824ed3eac65573a90fd4bcab998671dd662e6e8d11d6ba7fd3ca52e33f0",
+  "notes": "Total enrolled students (在校生数 合计), people. Not admissions, graduates, academic staff, or university R&D. Qinghai is omitted because OCR read 88598 versus 86588; no replacement is inferred.",
+  "rejected_fields": [
+    "630000/higher_education_enrolled_students: original 88598, enhanced 86588"
+  ]
+}

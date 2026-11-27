@@ -1,0 +1,90 @@
+{
+  "C02-05.jpg": {
+    "bytes": 218438,
+    "content_type": "image/jpeg",
+    "final_url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C02-05.jpg",
+    "retrieved": "2026-11-27T05:56:07+00:00",
+    "sha256": "6afd253cf5acbab9205abb9cbdcd6aae2cff977420a94f9d338f83b7f50bf32c",
+    "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C02-05.jpg"
+  },
+  "C03-09.jpg": {
+    "bytes": 550889,
+    "content_type": "image/jpeg",
+    "final_url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C03-09.jpg",
+    "retrieved": "2026-11-27T05:56:07+00:00",
+    "sha256": "9576529a881b83beac4718594f3a26d2e1949947a65c7e375b4a5f1c6a69688e",
+    "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C03-09.jpg"
+  },
+  "C04-03.jpg": {
+    "bytes": 145139,
+    "content_type": "image/jpeg",
+    "final_url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C04-03.jpg",
+    "retrieved": "2026-11-27T05:56:08+00:00",
+    "sha256": "13dbf1ff236eb2352dc3daea94b1a792864639297e7a98648f8ca4cdc3a1fb7e",
+    "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C04-03.jpg"
+  },
+  "C06-18.jpg": {
+    "bytes": 223216,
+    "content_type": "image/jpeg",
+    "final_url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C06-18.jpg",
+    "retrieved": "2026-11-27T05:56:08+00:00",
+    "sha256": "35f70042ce23cc42bd2c1a773dc24b62ce2ccafb1f9ca044ec038bcb3e9de6be",
+    "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C06-18.jpg"
+  },
+  "C16-13.jpg": {
+    "bytes": 146717,
+    "content_type": "image/jpeg",
+    "final_url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-13.jpg",
+    "retrieved": "2026-11-27T05:56:11+00:00",
+    "sha256": "c6e1cae36a5281de04fc046b89557403a13239dee1511262f6e2861057a4aae1",
+    "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C16-13.jpg"
+  },
+  "C20-07.jpg": {
+    "bytes": 163716,
+    "content_type": "image/jpeg",
+    "final_url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C20-07.jpg",
+    "retrieved": "2026-11-27T05:56:09+00:00",
+    "sha256": "e36f48422988784828d05c92a1504f0293b77d849bad7146bc586237ec8d736b",
+    "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C20-07.jpg"
+  },
+  "C21-14.jpg": {
+    "bytes": 424808,
+    "content_type": "image/jpeg",
+    "final_url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C21-14.jpg",
+    "retrieved": "2026-11-27T05:56:09+00:00",
+    "sha256": "c7b8ab901aa0866a8b25222a3b6f102064d9836d9a33f858252f3755af328696",
+    "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C21-14.jpg"
+  },
+  "C22-03.jpg": {
+    "bytes": 316722,
+    "content_type": "image/jpeg",
+    "final_url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C22-03.jpg",
+    "retrieved": "2026-11-27T05:56:10+00:00",
+    "sha256": "f2ee1426b3b1308f50fc814f04d4b3626c40d798b23e872c183cb097e0d75997",
+    "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C22-03.jpg"
+  },
+  "C23-25.jpg": {
+    "bytes": 415829,
+    "content_type": "image/jpeg",
+    "final_url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C23-25.jpg",
+    "retrieved": "2026-11-27T05:56:11+00:00",
+    "sha256": "e27af01455b95cf25f1f73f3de27684a150dea88a90f29e746fbbf416d7e11bd",
+    "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C23-25.jpg"
+  },
+  "C25-02.jpg": {
+    "bytes": 328309,
+    "content_type": "image/jpeg",
+    "final_url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C25-02.jpg",
+    "retrieved": "2026-11-27T05:56:08+00:00",
+    "sha256": "4b2253a318ee4d92a5638b662969ea36881174c2b44e6da5a9627ddb0333d9c0",
+    "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/C25-02.jpg"
+  },
+  "left.htm": {
+    "bytes": 59351,
+    "content_type": "text/html",
+    "final_url": "https://www.stats.gov.cn/sj/ndsj/2025/left.htm",
+    "retrieved": "2026-11-27T06:04:58+00:00",
+    "sha256": "235dfc3fbea4fd4041ffdc9b648510618d92728491fde078f5a308bcafb97cd0",
+    "url": "https://www.stats.gov.cn/sj/ndsj/2025/left.htm"
+  }
+}

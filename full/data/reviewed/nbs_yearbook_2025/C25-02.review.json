@@ -1,0 +1,15 @@
+{
+  "table_title": "省会城市和计划单列市主要指标（2024年）",
+  "row_order_reviewed": true,
+  "verification": "two independent RapidOCR passes: original and autocontrast/sharpened image; exact normalized numeric token agreement",
+  "accepted_rows": 107,
+  "source_sha256": "4b2253a318ee4d92a5638b662969ea36881174c2b44e6da5a9627ddb0333d9c0",
+  "csv_sha256": "a7d66057e47a85f7d540db3e3486930a072f89e50108e22e997d8ba71e0e0fdd",
+  "ocr_original_sha256": "6ad5d57d81d3dd45114ec36e34df8585a252fc33e30910ed1756e8c5c9b27dd6",
+  "ocr_enhanced_sha256": "2bd7340819c6c3811b95123a8cd03abb1ab42a11ac253b30fa5d5ba741b3f6df",
+  "notes": "Thirty-six reviewed administrative-city rows in printed order, including municipal counties. NE IDs are explicit reviewed links for 33 points present in the selected city layer; Lhasa/Xining/Yinchuan remain official rows without a selected NE join. No city population exists in this table, so no city per-capita GDP is derived. Hospital counts are omitted because original/enhanced passes miss different rows; Zhengzhou physicians are omitted for 89665 versus 59968. These indicators do not create employer-location districts or LQs.",
+  "rejected_fields": [
+    "city_hospitals: incomplete in both OCR passes",
+    "410100/city_doctors: original 89665, enhanced 59968"
+  ]
+}

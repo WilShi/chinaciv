@@ -1,6 +1,6 @@
 # ChinaCiv / 中华方略图
 
-Phase 3 of a China adaptation of [USACIV](https://karpathy.ai/usaciv), retaining its MIT-licensed static Canvas/ES-module architecture and attribution. This is a **data visualizer, not a turn-based game**. Production data under `web/data/` contains China data only; USACIV production metrics are not relabelled as China values.
+China adaptation of [USACIV](https://karpathy.ai/usaciv), retaining its MIT-licensed static Canvas/ES-module architecture and attribution. This is a **data visualizer, not a turn-based game**. Production data under `web/data/` contains China data only; USACIV production metrics are not relabelled as China values.
 
 ## Run
 
@@ -13,13 +13,18 @@ python3 -m pipeline serve --port 8765
 
 Open <http://127.0.0.1:8765>. Do not use `file://`, because the browser blocks module/data loading there.
 
-The Chinese interface supports bilingual province/city search, pan/zoom, home via `0` or `app.home()`, seven data lenses, physical and resource tooltips, clickable facility/airport/earthquake records, province/city panels, City View, nine Advisors + Explorer, share links/images, a minimap, mobile layouts, and the source/method Almanac. `/` focuses search, `+`/`-` zoom, `L` cycles lenses, `R` toggles resources, and `?` opens help.
+Current capabilities include:
 
-Development modules remain at `/dev/art.html` and `/dev/trailer.html`. The trailer uses the original synthesized soundtrack and a China-specific 30-second storyboard.
+- 34 provincial features plus `100000_JD`, China Albers projection, a nominal 25 km hex grid and a separate South China Sea inset.
+- Real ETOPO1 elevation/relief/water depth, Natural Earth lakes/rivers, generalized roads/rail, WRI power facilities, MRDS deposits, OurAirports/CAAC airports and USGS recorded earthquakes.
+- 19 lenses covering geography, physical data, Wikipedia GDP/population, NBS yearbook GDP and 2024 official socioeconomic fields, and 2020 census groups.
+- Bilingual province/city search, pan/zoom/reset, clickable records, source/vintage-aware panels, City View, nine Advisors + Explorer, sharing, mobile layout and an Almanac with exact source provenance.
+- Official NBS 2025 yearbook and 2020 census data: 31 provincial citizen contexts, 33 reviewed administrative-city joins and 3 explicitly unmapped source rows. Province census context is never relabelled as city/county observations.
+- Original development art gallery and a China-specific 30-second trailer storyboard with the original synthesized soundtrack. A full 900-frame MP4 release encode is a separate release-gate task, not claimed here.
 
-## Rebuild from the immutable cache
+## Rebuild from immutable inputs
 
-The four baseline inputs remain in repository-root `data/raw/` and are never modified. Physical and Phase 3 source snapshots are immutable, manifest-backed files under `full/data/cache/`; the browser needs no network or dependencies. Baseline HTML table extraction requires pandas (verified with 3.0.6); CAAC XLSX parsing uses the Python standard library.
+The four baseline inputs remain in repository-root `data/raw/` and are never modified. Other source snapshots are immutable, manifest-backed files under `full/data/cache/`.
 
 ```bash
 python3 -m pipeline all --offline
@@ -32,18 +37,27 @@ The default is 80 Natural Earth places and a nominal 25 km centre-to-vertex hex 
 python3 -m pipeline all --offline --hex-size 30 --cities 60
 ```
 
-Generated browser JSON is committed. Interim JSON is deterministic and ignored by git. `CHINACIV_RAW`, `CHINACIV_CACHE`, `CHINACIV_INTERIM`, and `CHINACIV_WEB_DATA` support isolated integration builds. Offline builds verify the existing cache and never redownload it.
+Generated browser JSON is committed. Interim JSON is deterministic and ignored by git. `CHINACIV_RAW`, `CHINACIV_CACHE`, `CHINACIV_INTERIM` and `CHINACIV_WEB_DATA` support isolated integration builds. Offline builds verify the existing cache and never redownload it.
 
-Pipeline flow:
+### What is included in the source package
 
-- `pipeline/sources/`: normalize the four baseline inputs, ETOPO1, Natural Earth hydrography/transport, WRI, MRDS, OurAirports, CAAC and USGS earthquake snapshots.
-- `pipeline/build/world.py`: China Albers projection, full 34+1 source geometry, 25 km hex ownership, elevation/relief/depth, lakes/rivers and southern inset.
-- `pipeline/build/resources.py`: selected WRI facilities and MRDS deposit records with mapped-record-only summaries.
-- `pipeline/build/infrastructure.py`: generalized road/rail hex links, OurAirports points and reviewed CAAC 2024 joins.
-- `pipeline/build/disasters.py`: recorded USGS physical earthquake events, never declarations or losses.
-- `pipeline/build/states.py`, `cities.py`, `lenses.py`: province economy, mapped WRI energy context, cities, nation totals and seven full-grid lenses.
-- `pipeline/build/optional.py`: explicit `empty_phase_1` contracts only for layers still without honest China inputs; it does not overwrite populated Phase 3 files.
-- `pipeline/build/catalog.py`: source bibliography with final URLs, byte counts and SHA-256 hashes.
+- Source code, documentation, tests, generated browser JSON, and reviewed transcriptions/OCR evidence under `data/reviewed/`.
+- Immutable open-data snapshots already in the working tree may remain in a full source repository but are not required in the deploy bundle.
+- Local `.ocr-tools/` (about 495 MB) is ignored by git. Official NBS/census source JPGs are also ignored by git; reviewed CSVs, OCR evidence and SHA-256 manifests are retained instead.
+
+For a fresh checkout, run the pipeline **online once** so source downloads can be cached and verified, then use `--offline` for deterministic rebuilds. Some official JPG sources have separate publication terms; do not redistribute them as if they were CC0/open data.
+
+### Rebuild OCR evidence (optional, not needed to run the app)
+
+Production loading uses reviewed CSVs, not an OCR runtime. OCR is needed only when regenerating or reviewing official JPG transcriptions:
+
+```bash
+python3 -m pip install --target .ocr-tools rapidocr_onnxruntime xlrd
+PYTHONPATH=.ocr-tools python3 tests/ocr_nbs_tables.py nbs_yearbook_2025 C03-09.jpg
+PYTHONPATH=. python3 tests/review_official_tables.py c03
+```
+
+Every production field in the NBS/census path is backed by a review CSV whose values and metadata are checked against the cached source hash, two OCR evidence hashes and the accepted row count. Missing/rejected cells stay `null`.
 
 ## Verify
 
@@ -55,7 +69,13 @@ node tests/browser_smoke.mjs
 node web/dev/trailer/mp4.test.js
 ```
 
-`browser_smoke.mjs` requires Playwright and a real Chromium installation available to Playwright. It starts and stops its own local server, writes `docs/browser-report.json`, and captures desktop/mobile and Phase 3 record/advisor screenshots under `docs/screenshots/`.
+Current Phase 4A verification:
+
+- Python: **71/71 tests pass**, including source/OCR provenance, rederived official fields, census arithmetic, scope/null handling and two deterministic builds.
+- JavaScript unit tests: **4/4 pass**; syntax checks cover all browser modules.
+- HTTP smoke: **102/102 requests pass** with nonempty valid content.
+- Real Chromium/Playwright: **118/118 assertions pass**, with zero console errors and failed resource responses. Coverage includes NBS/Wikipedia separation, official advisor metrics, City View, Explorer, physical/resource layers, share images, mobile, art gallery and trailer preview/soundtrack.
+- `python3 -m pipeline package` validates the static site and source archive; generated `dist/` and `chinaciv.zip` are ignored by git.
 
 Check every JavaScript file:
 
@@ -63,32 +83,29 @@ Check every JavaScript file:
 find web/js web/dev -name '*.js' ! -name '*.test.js' -print0 | xargs -0 -n1 node --check
 ```
 
-Package the static application and source without deploying:
+Package without deploying:
 
 ```bash
 python3 -m pipeline package
 ```
 
-This creates `chinaciv.zip` and `dist/chinaciv/`; both are ignored by git. Packaging is not publication.
-
 ## Data meaning and limitations
 
-- **Geometry:** DataV has 34 provincial features plus `100000_JD`, South China Sea boundary geometry rather than a province. All polygons, rings and vertices are retained. Polygons wholly south of 18°N and `100000_JD` use a separate-scale inset.
-- **Projection and hexes:** spherical Albers equal-area, central meridian 105°E, origin 35°N, standard parallels 25°N/47°N. The pointy-top odd-r grid has nominal radius 25 km and area about 1623.80 km². Ownership uses centre point-in-polygon plus documented anchors for small otherwise-unrepresented provinces.
-- **GDP and population:** cached secondary tables supply 2024(r) GDP in million CNY and 2020 census people for 31 mainland provincial units. Hong Kong, Macau and Taiwan remain null; vintages are not mixed into per-capita values.
-- **Cities:** 80 unique `adm0name=China` Natural Earth points selected by `pop_max`, scale rank and ID. `pop_max` has varying definitions/vintages and is not an official current city population.
-- **Elevation and hydrography:** ETOPO1 uses the exact 17–55°N/72–136°E stride-5 query (351,433 samples, metres). Natural Earth v5.1.2 supplies generalized lakes/river lines; no flow direction or river connectivity is inferred.
-- **Power facilities:** WRI GPPD v1.3.0 has 4,235 normalized China records; the map deliberately selects 852 records with published capacity ≥500 MW. Capacity is MW, reported generation is 2013–2019 GWh, and modelled 2013–2017 GWh is separate. Province `energy` reconciles to mapped WRI records only, not total provincial capacity.
-- **Mineral deposits:** all 1,053 China MRDS records are included as deposits/sites, not operating mines or production. `value` and national additive mineral value are null; counts mean MRDS records.
-- **Roads and rail:** Natural Earth v5.1.2 1:10m generalized lines are sampled at 4 km and snapped to unique adjacent hex links. They are not navigation, current complete networks, traffic, ownership or travel-time data.
-- **Airports:** OurAirports supplies non-closed, non-explicitly-military China points and elevation in feet. CAAC's official 2024 workbook supplies passenger journeys, cargo/mail metric tonnes and aircraft movements through 65 reviewed joins; 198 unmatched rows remain listed, not guessed. Blank values stay null.
-- **Earthquakes:** the fixed USGS query returns 2,641 window events; 851 points inside reviewed province polygons are shown. They are recorded physical events, not disaster declarations, deaths, losses or hazard ratings. The count lens has true land zeros, counts on offshore event cells, and null on other water.
-- **Unavailable, not zero:** counties, military installations/ranges, wonders, trade/freight OD, citizens and districts retain explicit empty contracts. Ports, shale polygons, operating-mine production and military installations are not invented. Airport L/M/S glyphs are presentation buckets from joined CAAC passengers, not FAA classifications.
-- **Land cover:** ESA WorldCover is not ingested. `cover=0` and zeroed `pct` arrays are explicit renderer placeholders, not measured zero coverage.
-- **Map compliance:** DataV is technical demonstration geometry, not an official surveyed boundary. Public production use requires approved standard-map data and applicable Chinese map review/compliance.
+- **Geometry/projection:** DataV has 34 provincial features plus `100000_JD`. All source rings/vertices are retained. China Albers uses 105°E, origin 35°N and standard parallels 25°N/47°N. Hex ownership is a documented centre-point approximation, not clipped area or an official surveyed boundary.
+- **Wikipedia baseline GDP/population:** cached secondary tables supply 2024(r) GDP in million CNY and 2020 census people for 31 mainland units. Hong Kong, Macau and Taiwan remain null. These are not mixed into per-capita values.
+- **NBS official fields:** the NBS 2025 yearbook is a separate vintage, not a silent replacement for the Wikipedia series. It includes year-end population, disposable income, employment composition, R&D, students, health technicians, public libraries and freight. Source units are converted explicitly.
+- **2020 census:** age, education and migration are province-only, full-count contexts. Rejected or unverified rows, including Tibet's missing fields, remain null. Long-form industry/occupation data are not treated as current total jobs.
+- **Cities:** 80 Natural Earth points use `pop_max` with varying definitions/vintages. Reviewed NBS administrative-city indicators are separate joins, including municipal counties, and are not divided by Natural Earth population or converted to employment districts.
+- **Elevation/hydrography:** ETOPO1 supplies coarse global elevation/depth, not an official Chinese survey or navigational depth. Natural Earth v5.1.2 hydrography is generalized and does not prove direction, discharge or a connected river network.
+- **Power/minerals:** selected WRI facilities are mapped records, not a current official operating register. MRDS describes deposits, not mine production. No additive mineral value is inferred.
+- **Transport/airports:** Natural Earth roads/rail are generalized lines, not navigation or traffic statistics. CAAC passenger journeys, cargo/mail tonnes and movements are preserved separately; 65 reviewed joins are used and 198 unmatched rows remain explicit.
+- **Earthquakes:** USGS catalogue events are physical records, not disaster declarations, casualties, losses or hazard ratings. Offshore counts, true land zeros and other-water nulls have distinct meanings.
+- **Still unavailable:** counties, military installations/ranges, wonders, freight OD, shale polygons and operating-mine production remain explicit empty states, not zero. ESA WorldCover is not ingested; cover placeholders are not measured zero coverage.
+- **Map compliance:** DataV is technical demonstration geometry, not approved standard-map data. Public production deployment requires approved standard-map data and applicable Chinese map review/compliance.
+- **Trailer:** preview, soundtrack synthesis and MP4 muxer checks pass; a complete 900-frame release encode has not yet been performed.
 
 ## Credits
 
-USACIV architecture and original code/art: Andrej Karpathy, MIT; see `LICENSE`. China-specific pipeline, data adaptation, labels and caveats are in this directory. DataV/Alibaba Cloud, Natural Earth, NBS, WRI, USGS, OurAirports, CAAC and the secondary economic table maintainers retain their respective data rights. No game publisher affiliation or endorsement is implied.
+USACIV architecture and original code/art: Andrej Karpathy, MIT; see `LICENSE`. China-specific pipeline, data adaptation, labels and caveats are in this directory. DataV/Alibaba Cloud, Natural Earth, NBS/China Statistics Press, WRI, USGS, OurAirports, CAAC and secondary table maintainers retain their respective data rights. No game publisher affiliation or endorsement is implied.
 
-See `docs/DATA_CONTRACTS.md` for browser contracts and `docs/PHASE1_REPORT.md`, `docs/PHASE2_REPORT.md`, and `docs/PHASE3_REPORT.md` for implementation evidence and remaining gaps.
+Evidence: `docs/PHASE1_REPORT.md`, `docs/PHASE2_REPORT.md`, `docs/PHASE3_REPORT.md`, `docs/PHASE4A_REPORT.md`, `docs/browser-report.json`, `docs/DATA_CONTRACTS.md`, and `docs/NBS_GDP_2024_REVIEW.md`.

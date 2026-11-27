@@ -184,7 +184,7 @@ export function buildModel(app, city) {
   const residentsSum = tiles.reduce((a, t) => a + (t.residents || 0), 0);
 
   return {
-    city, N, nation, stateIdx, hexArea: area, stateRGB, states, footprint, mask, tiles, residentsSum,
+    city, N, nation, stateIdx, state: app.data.states?.[stateIdx] || null, hexArea: area, stateRGB, states, footprint, mask, tiles, residentsSum,
     sites, siteCells, inds, gdpInds, free, districts: [], placed: [], inCity: [],
     bbox: Number.isFinite(x0) ? { x0, y0, x1, y1 } : null,
     peers,

@@ -1,0 +1,15 @@
+{
+  "table_title": "全国按现住地、户口登记地、性别分的户口登记地在外乡镇街道的人口",
+  "row_order_reviewed": true,
+  "verification": "two independent RapidOCR passes: original and autocontrast/sharpened image; exact normalized numeric token agreement",
+  "accepted_rows": 96,
+  "source_sha256": "31d189a922e951fff1f2015069522b74659ed593c1929e1ce8ad63b4412cf3b0",
+  "csv_sha256": "51a153f6918fb3000ffbc991bb49137fe6e5a715cabd2f4d783bef7d18da3767",
+  "ocr_original_sha256": "39af4dab4a0ee681c53a0e68feabf85dfef66144b52f349e1677eadb44a6c979",
+  "ocr_enhanced_sha256": "e694e6c35267abefca82de2e025695c416decc839293b4ef3fed9dec1d44a397",
+  "notes": "Full-count 2020 census table, not the long-form migration sample. Within-province and outside-province counts sum exactly to the published total for every control/province row. City-district/intra-province subcategories are omitted because three direct OCR cells did not match. These are household-registration location categories, never birthplace or foreign-born measures.",
+  "rejected_fields": [
+    "migration_city_district_separation",
+    "migration_intra_province"
+  ]
+}

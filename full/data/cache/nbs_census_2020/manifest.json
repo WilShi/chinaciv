@@ -1,0 +1,58 @@
+{
+  "A0103.jpg": {
+    "bytes": 378163,
+    "content_type": "image/jpeg",
+    "final_url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/A0103.jpg",
+    "retrieved": "2026-11-27T05:56:12+00:00",
+    "sha256": "982b1889238a019062944983e3b58f07e911f7254fe9d286d525c94e6c1d54a0",
+    "url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/A0103.jpg"
+  },
+  "A0105.jpg": {
+    "bytes": 1929469,
+    "content_type": "image/jpeg",
+    "final_url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/A0105.jpg",
+    "retrieved": "2026-11-27T05:56:13+00:00",
+    "sha256": "f3e2e0d802a5d762b7e278530053e53ff61d4af122b2fd7396433b0412fec831",
+    "url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/A0105.jpg"
+  },
+  "A0106.jpg": {
+    "bytes": 1049028,
+    "content_type": "image/jpeg",
+    "final_url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/A0106.jpg",
+    "retrieved": "2026-11-27T06:05:00+00:00",
+    "sha256": "e4edd75a842c256d134af0aac43a6d0dbc5acba65559566bfaa38ba0ca7df9d6",
+    "url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/A0106.jpg"
+  },
+  "A0701.jpg": {
+    "bytes": 570557,
+    "content_type": "image/jpeg",
+    "final_url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/A0701.jpg",
+    "retrieved": "2026-11-27T05:56:23+00:00",
+    "sha256": "31d189a922e951fff1f2015069522b74659ed593c1929e1ce8ad63b4412cf3b0",
+    "url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/A0701.jpg"
+  },
+  "B0404.jpg": {
+    "bytes": 7806362,
+    "content_type": "image/jpeg",
+    "final_url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/B0404.jpg",
+    "retrieved": "2026-11-27T05:56:18+00:00",
+    "sha256": "57694cd0c4bfd2c68599bd8554cdb645c638986cae04b16b10d8ba3eecbdd08a",
+    "url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/B0404.jpg"
+  },
+  "B0406.jpg": {
+    "bytes": 4355348,
+    "content_type": "image/jpeg",
+    "final_url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/B0406.jpg",
+    "retrieved": "2026-11-27T05:56:22+00:00",
+    "sha256": "b582d2f2e1598d464bf554d6b03b7aa894188c78d47711861cc634f050a1b447",
+    "url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/B0406.jpg"
+  },
+  "left.htm": {
+    "bytes": 46190,
+    "content_type": "text/html",
+    "final_url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/left.htm",
+    "retrieved": "2026-11-27T06:04:59+00:00",
+    "sha256": "f2c2b81fa9e6eb34dcc845e502d0ade1814f0c04533df856b35c3dd81a1ce701",
+    "url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/left.htm"
+  }
+}

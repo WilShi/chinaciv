@@ -1,0 +1,12 @@
+{
+  "table_title": "分地区规模以上工业企业研究与试验发展（R&D）活动及专利情况（2024年）",
+  "row_order_reviewed": true,
+  "verification": "two independent RapidOCR passes: original and autocontrast/sharpened image; exact normalized numeric token agreement",
+  "accepted_rows": 64,
+  "source_sha256": "e36f48422988784828d05c92a1504f0293b77d849bad7146bc586237ec8d736b",
+  "csv_sha256": "f561fca1e31d4a7d0cb7d27db6d24f3e6c3990f2340d956744a97ee19840282d",
+  "ocr_original_sha256": "4527eab78970013a76117e22132644e1406c13fc52429e6f7b5719c4561b8350",
+  "ocr_enhanced_sha256": "939f2c236187de15be91935af32d77ebecb7b0bda2b72ab4f1cc9be1e85c240b",
+  "notes": "R&D personnel is full-time equivalent person-years; expenditure source unit is 万元. Scope is industrial enterprises above designated size, not all economy or higher education. Conversion to million CNY is ÷100 downstream.",
+  "rejected_fields": []
+}

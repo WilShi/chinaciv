@@ -1,0 +1,14 @@
+{
+  "table_title": "各地区分性别、受教育程度的3岁及以上人口",
+  "row_order_reviewed": true,
+  "verification": "two independent RapidOCR passes: original and autocontrast/sharpened image; exact normalized numeric token agreement",
+  "accepted_rows": 310,
+  "source_sha256": "e4edd75a842c256d134af0aac43a6d0dbc5acba65559566bfaa38ba0ca7df9d6",
+  "csv_sha256": "0b9e2aa724c5e950a2f58e125b82855230f9437cb6eb6f7a66557593f880a699",
+  "ocr_original_sha256": "97cf1648f6fe795bdde02cd7a19739dc54ace81aa0ac956d32d0ccf0fe654db1",
+  "ocr_enhanced_sha256": "955dcdd16b9f17a52d36bfee040a5744e2acd8e6049c1236bc15a6e071d6b970",
+  "notes": "Age 3+ full-count census table. Only rows where all nine categories and total double-match and sum exactly are accepted. College-and-above is derived downstream as junior college + bachelor + master + doctorate, divided by the age 3+ total; it is not a bachelor's-degree measure.",
+  "rejected_fields": [
+    "540000/西藏自治区: education_doctorate/original:0 tokens; education_doctorate/enhanced:0 tokens"
+  ]
+}

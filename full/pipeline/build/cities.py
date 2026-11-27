@@ -10,7 +10,9 @@ from ..core.geo import MapProjection, Shape, ShapeIndex
 from ..core.hexgrid import HexGrid
 from ..core.store import load_interim, write_web
 
-REQUIRES = ["_world", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population"]
+from .official import city_official, province_official
+
+REQUIRES = ["_world", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population", "nbs_yearbook_2025", "nbs_census_2020"]
 PRODUCES = ["cities.json", "nation.json"]
 CITY_LIMIT = 80
 RANK_KEYS = ["population", "gdp", "gdp_per_capita", "growth", *YIELD_KEYS]
@@ -36,6 +38,8 @@ def add_peers(cities):
 def build():
     world = load_interim("_world")
     source = load_interim("natural_earth_cities")
+    yearbook = load_interim("nbs_yearbook_2025")
+    census = load_interim("nbs_census_2020")
     proj = MapProjection(**world["projection"])
     grid = HexGrid(**world["grid"])
     owner = world["owner"]
@@ -76,6 +80,7 @@ def build():
         taken.add(cell)
         name_en = p.get("nameascii") or p.get("name")
         name = CITY_NAMES_ZH.get(ne_id, name_en)
+        official_city = city_official(yearbook["tables"]["C25-02"], f"ne-{ne_id}")
         province = PROVINCE_BY_ID.get(province_id)
         cities.append({
             "id": f"ne-{ne_id}", "ne_id": p["ne_id"], "name": name, "name_en": name_en, "aliases": [name, name_en, p.get("name")],
@@ -84,7 +89,8 @@ def build():
             "capital": ne_id == "1159151595", "x": round(x, 1), "y": round(y, 1), "cell": cell,
             **empty_econ(p["pop_max"]), "population_source": "Natural Earth pop_max", "population_vintage": "varying vintages; not an official current-year statistic",
             "population_min": p.get("pop_min"), "scalerank": p.get("scalerank"), "feature_class": p.get("featurecla"),
-            "coordinates": [lon, lat], "province_id": province_id, "source_properties": p, "source_ids": ["natural_earth_cities"],
+            "coordinates": [lon, lat], "province_id": province_id, "source_properties": p, "source_ids": ["natural_earth_cities"] + (["nbs_yearbook_2025"] if official_city else []),
+            "official_city": official_city,
             "counties": [], "footprint": [cell], "pop_series": None,
         })
     cities.sort(key=lambda c: -c["population"])
@@ -97,21 +103,27 @@ def build():
     gdp_total = sum(v for v in gdp.values() if v is not None)
     pop_total = sum(v for v in pop.values() if v is not None)
     nation = empty_econ(pop_total, gdp_total, 2024)
+    official_nation = province_official(yearbook, census, "000000")
+    employment = official_nation["employment_2024"]
     nation["yields"]["gold"] = gdp_total
+    nation["yields"]["food"] = employment["counts"]["employment_primary"]
+    nation["yields"]["production"] = employment["counts"]["employment_secondary"]
     nation["population_year"] = 2020
+    nbs_gdp_total = round(sum(row["values"]["nbs_gdp_100m_cny"] for key, row in yearbook["tables"]["C03-09"]["values"].items() if key != "000000") * 100)
     write_web("nation.json", {
-        "country": "CN", "phase": "Phase 3 · 资源、交通与物理事件", "vintage": "2020 年人口普查；Natural Earth 城市估计（年份不一）", "year": 2024,
-        "gdp_vintage": "2024(r)，百万 CNY；Wikipedia 二手汇编，原始发布为国家统计局（NBS）",
+        "country": "CN", "phase": "Phase 4A · 官方社会经济与普查", "vintage": "NBS 2025 年鉴（2024 参考期）；2020 人口普查；Natural Earth 城市估计（年份不一）", "year": 2024,
+        "gdp_vintage": "2024(r)，百万 CNY；Wikipedia 二手汇编。NBS 年鉴 2024 总量在独立 official.nbs_yearbook_2024 字段，绝不互相替换。",
         "nation": nation,
+        "official": {**official_nation, "nbs_yearbook_2024_sum_31_provinces": nbs_gdp_total, "note": "NBS 年鉴与 Wikipedia 修订 GDP 分列；全国就业/收入/货运等采用表内全国控制行。省级合计不替代全国发布值。"},
         "yields": [
-            {"key": "food", "icon": "y-food", "emoji": "🌾", "label": "粮食", "color": "#7fbf3f", "unit": "workers", "description": "尚无中国行业就业数据；保持 null。"},
-            {"key": "production", "icon": "y-production", "emoji": "⚙️", "label": "生产", "color": "#d98a4a", "unit": "workers", "description": "尚无中国行业就业数据；保持 null。"},
+            {"key": "food", "icon": "y-food", "emoji": "🌾", "label": "第一产业就业", "color": "#7fbf3f", "unit": "workers", "description": "NBS 2024 年底第一产业就业人员，人；不是美国行业交叉表或县级就业。"},
+            {"key": "production", "icon": "y-production", "emoji": "⚙️", "label": "第二产业就业", "color": "#d98a4a", "unit": "workers", "description": "NBS 2024 年底第二产业就业人员，人；不等于企业地点岗位或当前城市就业。"},
             {"key": "gold", "icon": "y-gold", "emoji": "💰", "label": "GDP", "color": "#e3b23c", "unit": "million_cny", "description": "2024 年修订 GDP，百万 CNY；国家值为 31 个大陆省级单元合计，不含缺失的港澳台。"},
             {"key": "science", "icon": "y-science", "emoji": "🔬", "label": "科技", "color": "#6aaed6", "unit": "workers", "description": "尚无中国行业就业数据；保持 null。"},
             {"key": "culture", "icon": "y-culture", "emoji": "🎭", "label": "文化", "color": "#c27ba0", "unit": "workers", "description": "尚无中国行业就业数据；保持 null。"},
         ],
         "industries": {}, "units": {"gdp": "million CNY", "population": "people"},
-        "coverage": {"mainland_provinces": 31, "map_provinces": 34, "selected_cities": len(cities), "available_china_places": source["available_china_places"]},
+        "coverage": {"mainland_provinces": 31, "map_provinces": 34, "selected_cities": len(cities), "available_china_places": source["available_china_places"], "official_city_joins": sum(c["official_city"] is not None for c in cities), "official_city_source_rows": len(yearbook["tables"]["C25-02"]["values"])},
         "map_notice": "技术演示；DataV 几何不是官方测绘边界。公开生产部署须使用经批准的标准地图并完成适用的中国地图审核/合规程序。",
         "data_gaps": ["县级、港口、货运 OD、页岩、军事、奇观、公民与城区完整数据尚未接入", "WRI/MRDS 仅为筛选记录；CAAC 只连接审核通过的机场", "不计算 2024 GDP / 2020 人口的跨年份人均指标"],
     })

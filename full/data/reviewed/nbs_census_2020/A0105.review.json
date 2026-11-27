@@ -1,0 +1,20 @@
+{
+  "table_title": "各地区分年龄、性别的人口",
+  "row_order_reviewed": true,
+  "verification": "two independent RapidOCR passes: original and autocontrast/sharpened image; exact normalized numeric token agreement",
+  "accepted_rows": 575,
+  "source_sha256": "f3e2e0d802a5d762b7e278530053e53ff61d4af122b2fd7396433b0412fec831",
+  "csv_sha256": "ae6e360adbb19944150ddedeb56701cc9d4edd220768aafd3fffd95e06022462",
+  "ocr_original_sha256": "11de6f26c24eed7e8fc9ebffd23ac1338b404c1e177e6be1f3b9d01cd535ee1b",
+  "ocr_enhanced_sha256": "4d4fbb8258c0bb8e0f267567a0ce820c462afbf9584302790a7e560525e77241",
+  "notes": "Tiled double OCR for published total plus 22 age-band subtotal columns: 00=0, 01=1-4, 02=5-9, 03=10-14, 04=15-19, 05=20-24, 06=25-29, 07=30-34, 08=35-39, 09=40-44, 10=45-49, 11=50-54, 12=55-59, 13=60-64, 14=65-69, 15=70-74, 16=75-79, 17=80-84, 18=85-89, 19=90-94, 20=95-99, 21=100+. Only complete rows whose components double-match and sum exactly to the published total are accepted. Broad age groups are derived downstream only from complete rows.",
+  "rejected_fields": [
+    "310000/上海市: age_group_04/enhanced:0 tokens; age_group_19/enhanced:0 tokens",
+    "370000/山东省: age_group_20/enhanced:0 tokens",
+    "530000/云南省: age_group_16:896004 vs 00968",
+    "540000/西藏自治区: age_group_20/original:0 tokens; age_group_20/enhanced:0 tokens; age_group_21/original:0 tokens; age_group_21/enhanced:0 tokens",
+    "620000/甘肃省: age_group_21/original:0 tokens; age_group_21/enhanced:0 tokens",
+    "630000/青海省: age_group_21/original:0 tokens; age_group_21/enhanced:0 tokens",
+    "640000/宁夏回族自治区: age_group_21/original:0 tokens; age_group_21/enhanced:0 tokens"
+  ]
+}

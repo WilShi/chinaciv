@@ -82,7 +82,15 @@ class ChinaCoreTest(unittest.TestCase):
         self.assertEqual([c["population"] for c in self.cities], sorted((c["population"] for c in self.cities), reverse=True))
         for city in self.cities:
             self.assertEqual(city["source_properties"]["adm0name"], "China")
-            self.assertEqual(city["source_ids"], ["natural_earth_cities"])
+            expected_sources = ["natural_earth_cities"] + (["nbs_yearbook_2025"] if city.get("official_city") else [])
+            self.assertEqual(city["source_ids"], expected_sources)
+            official = city.get("official_city")
+            if official:
+                self.assertEqual(len(official["adcode"]), 6)
+                self.assertTrue(official["adcode"].isdigit())
+                self.assertEqual(official["year"], 2024)
+                self.assertEqual(official["source_table"], "C25-02")
+                self.assertIn("不与 Natural Earth", official["note"])
             self.assertTrue(city["name"] and city["name_en"])
             self.assertIsNone(city["gdp"])
             self.assertIsNone(city["pop_series"])
@@ -91,6 +99,7 @@ class ChinaCoreTest(unittest.TestCase):
             self.assertGreaterEqual(self.world["owner"][city["cell"]], 0)
             lon, lat = city["coordinates"]
             self.assertTrue(-180 <= lon <= 180 and -90 <= lat <= 90)
+        self.assertEqual(sum(c.get("official_city") is not None for c in self.cities), 33)
         self.assertEqual(sum(c["capital"] for c in self.cities), 1)
         self.assertEqual(next(c for c in self.cities if c["capital"])["name_en"], "Beijing")
 
@@ -105,7 +114,7 @@ class ChinaCoreTest(unittest.TestCase):
         self.assertEqual(len(self.nation["yields"]), 5)
 
     def test_all_lens_arrays_match_owner_and_sources(self):
-        self.assertEqual({l["id"] for l in self.lenses["lenses"]}, {"gdp", "population", "city_population", "elevation", "water_depth", "relief", "earthquakes"})
+        self.assertEqual({l["id"] for l in self.lenses["lenses"]}, {"gdp", "population", "city_population", "elevation", "water_depth", "relief", "earthquakes", "nbs_gdp_2024", "year_end_population_2024", "disposable_income_2024", "employment_tertiary_share_2024", "age_60_plus_share_2020", "college_plus_share_2020", "migration_outside_share_2020", "rd_expenditure_2024", "students_2024", "health_technicians_2024", "public_libraries_2024", "freight_2024"})
         n = len(self.world["owner"])
         source_ids = {s["id"] for s in self.sources}
         for lens in self.lenses["lenses"]:
@@ -113,7 +122,7 @@ class ChinaCoreTest(unittest.TestCase):
             self.assertIn(lens["source"], source_ids)
             self.assertLess(lens["domain"][0], lens["domain"][1])
             for value, owner in zip(lens["values"], self.world["owner"]):
-                if owner < 0 and lens["id"] in {"gdp", "population", "city_population"}:
+                if owner < 0 and lens["id"] not in {"water_depth", "earthquakes"}:
                     self.assertIsNone(value)
                 else:
                     state = self.states[owner]
@@ -129,8 +138,8 @@ class ChinaCoreTest(unittest.TestCase):
             self.assertIn("null", lens["note"])
 
     def test_sources_have_real_cache_checksums(self):
-        self.assertEqual(len(self.sources), 12)
-        self.assertEqual({s["id"] for s in self.sources}, {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population", "etopo_china", "natural_earth_hydro", "wri_power", "usgs_mrds", "natural_earth_transport", "ourairports", "caac_2024", "usgs_earthquakes"})
+        self.assertEqual(len(self.sources), 14)
+        self.assertEqual({s["id"] for s in self.sources}, {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population", "etopo_china", "natural_earth_hydro", "wri_power", "usgs_mrds", "natural_earth_transport", "ourairports", "caac_2024", "usgs_earthquakes", "nbs_yearbook_2025", "nbs_census_2020"})
         for source in self.sources:
             self.assertTrue(source["homepage"].startswith("https://"))
             self.assertGreaterEqual(len(source["files"]), 1)
@@ -154,8 +163,14 @@ class ChinaCoreTest(unittest.TestCase):
         for name, key in {"resources": "items", "infrastructure": "roads", "disasters": "events"}.items():
             self.assertEqual(load(name)["status"], "partial_phase_3")
             self.assertTrue(load(name)[key])
-        for name in ("citizens", "districts"):
-            self.assertEqual(load(name)["cities"], {})
+        citizens = load("citizens")
+        districts = load("districts")
+        self.assertEqual(citizens["status"], "partial_phase_4a")
+        self.assertEqual(districts["status"], "partial_phase_4a")
+        self.assertEqual(citizens["cities"], {})
+        self.assertEqual(len(citizens["provinces"]), 31)
+        self.assertEqual(len(districts["cities"]), 33)
+        self.assertTrue(all(row["districts"] == [] for row in districts["cities"].values()))
         self.assertEqual(load("counties")["rows"], [])
 
     def test_no_us_production_metrics_or_labels_in_china_data(self):

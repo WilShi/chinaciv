@@ -173,10 +173,10 @@ class PhysicalProductionTest(unittest.TestCase):
 
     def test_physical_lenses_follow_full_grid_semantics(self):
         n = len(self.world["owner"])
-        self.assertEqual(set(self.lenses), {"gdp", "population", "city_population", "elevation", "water_depth", "relief", "earthquakes"})
+        self.assertEqual(set(self.lenses), {"gdp", "population", "city_population", "elevation", "water_depth", "relief", "earthquakes", "nbs_gdp_2024", "year_end_population_2024", "disposable_income_2024", "employment_tertiary_share_2024", "age_60_plus_share_2020", "college_plus_share_2020", "migration_outside_share_2020", "rd_expenditure_2024", "students_2024", "health_technicians_2024", "public_libraries_2024", "freight_2024"})
         for key, lens in self.lenses.items():
             self.assertEqual(len(lens["values"]), n)
-            self.assertIn(lens["source"], {"etopo_china", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population", "usgs_earthquakes"})
+            self.assertIn(lens["source"], {"etopo_china", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population", "usgs_earthquakes", "nbs_yearbook_2025", "nbs_census_2020"})
             for i, value in enumerate(lens["values"]):
                 if key == "elevation":
                     self.assertEqual(value, self.world["elev"][i] if self.world["owner"][i] >= 0 else None)

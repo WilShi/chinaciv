@@ -1,5 +1,6 @@
 data/interim/
 .venv/
+.ocr-tools/
 __pycache__/
 *.pyc
 *.part
@@ -7,3 +8,8 @@ __pycache__/
 out/
 dist/
 chinaciv.zip
+
+# Official NBS/census source images are retained only in the local verified cache.
+# Publish reviewed transcriptions, OCR evidence and manifests, not the source JPGs.
+data/cache/nbs_yearbook_2025/*.jpg
+data/cache/nbs_census_2020/*.jpg

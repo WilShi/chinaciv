@@ -1,4 +1,4 @@
-# ChinaCiv data contracts through Phase 3
+# ChinaCiv data contracts through Phase 4A
 
 All JSON is deterministic UTF-8 with sorted keys and no generation timestamp. `null` means unavailable/not covered, never zero. Coordinates are projected map kilometres with y down unless a field explicitly says longitude/latitude.
 
@@ -6,7 +6,7 @@ All JSON is deterministic UTF-8 with sorted keys and no generation timestamp. `n
 
 Sources in `pipeline/sources/` implement the retained `Source`/`SourceInfo` API and produce `data/interim/<id>.json`. Builders in `pipeline/build/` declare `REQUIRES`/`PRODUCES` and run in dependency order. `_world` is a builder-produced shared interim. The root cache is read-only. `pipeline check` validates all files; builder-level `check(web_dir)` hooks and dependency helpers are preserved.
 
-For isolated builds set `CHINACIV_RAW`, `CHINACIV_CACHE`, `CHINACIV_INTERIM` and `CHINACIV_WEB_DATA`. New downloads are committed under `data/cache/<source>/` with request/final URL, retrieval UTC, content type, size and SHA-256 manifests; baseline root inputs remain immutable. The generic optional builder produces only currently empty layers and cannot overwrite the populated Phase 3 contracts.
+For isolated builds set `CHINACIV_RAW`, `CHINACIV_CACHE`, `CHINACIV_INTERIM` and `CHINACIV_WEB_DATA`. New downloads are committed under `data/cache/<source>/` with request/final URL, retrieval UTC, content type, size and SHA-256 manifests; baseline root inputs remain immutable. The generic optional builder produces only currently empty layers and cannot overwrite populated Phase 3 or Phase 4A contracts.
 
 ## `world.json`
 
@@ -34,10 +34,11 @@ A 34-row array in `world.states` order. Each row contains:
 - `fips`/`adcode`, `abbr`, `name`, `name_en`, `aliases`, `mainland`.
 - `population` (people, 2020 census), `population_year: 2020` where covered.
 - `gdp` in **million CNY**, `gdp_unit: "million CNY"`, `gdp_year: 2024` where covered.
-- Five retained yield keys (`food`, `production`, `gold`, `science`, `culture`). `gold` equals GDP where covered; all unsupported yields are null. Ranks are null for null values.
+- Five retained yield keys (`food`, `production`, `gold`, `science`, `culture`). `gold` equals Wikipedia GDP where covered; `food`/`production` equal the corresponding NBS primary/secondary employment counts where available; unsupported values are null. Ranks are null for null values.
+- Separate official NBS fields: `nbs_yearbook_2024` (million CNY), `year_end_population_2024` (people), `disposable_income_2024` (CNY/person/year), `employment_2024` (counts and shares), `rd_2024` (above-designated-size industrial R&D), `students_2024`, `health_2024`, `culture_2024.public_libraries`, and `freight_2024` (10k tonnes and tonnes). `census_2020` contains age, education and migration models only; rejected long-form industry/occupation fields stay null.
 - Other original economic fields are present but null/empty because no source exists. `growth` and `growth_years` are null; no 2024/2020 per-capita calculation is emitted.
 - `energy` reconciles exactly with mapped WRI records at or above 500 MW: `unit: "MW"`, `total`, `by_type`, `sites` and a not-provincial-total note. It does not include MRDS or unselected WRI capacity.
-- `land` remains null. `source_ids` cites the geometry, historical tables and WRI where applicable.
+- `land` remains null. `source_ids` distinguishes geometry, historical tables, NBS and WRI where applicable.
 
 Exactly 31 mainland rows have each economic value. Hong Kong, Macau and Taiwan are null in both.
 
@@ -50,19 +51,21 @@ An 80-row array sorted by Natural Earth `pop_max` descending. Each row has:
 - `population` is Natural Earth `pop_max`, with explicit varying-vintage/source fields. It is not an official current-year population.
 - `metro: null` and `place_type: "Natural Earth populated place"`; these are not US CBSAs. Only Beijing has `capital: true`.
 - Original City View fields remain: one-cell `footprint`, `counties: []`, `pop_series: null`, five peers, and ranks. City GDP, employment and yields are null because the cache does not contain them.
+- `official_city` is optional and present only for reviewed NBS 25-2 joins: six-digit `adcode`, `name`, `year: 2024`, `scope: "administrative_city_including_municipal_counties"`, `gdp_million_cny`, `higher_education_students`, `doctors`, `source_table` and a no-mixed-per-capita note. `source_ids` is `natural_earth_cities` alone for an unjoined point, or adds `nbs_yearbook_2025` for a joined point. Natural Earth identity/population is never replaced by this administrative record.
 
 ## `nation.json`
 
 - `country: "CN"`, phase and vintages, `year: 2024` for GDP, `units`, coverage counts, map-compliance notice and data gaps.
 - `nation.population` and `nation.gdp` are sums of the 31 covered mainland rows only.
-- Five original yield definitions remain. Gold uses `unit: "million_cny"`; unsupported worker-based yields are null.
-- `industries: {}` rather than invented industry labels.
+- Five original yield definitions remain. Gold uses `unit: "million_cny"`; primary/secondary employment yields use national NBS control-row counts, not a re-sum of provincial records. Unsupported worker-based yields remain null.
+- `official` contains the national NBS control rows for employment, income, freight and census models, plus `nbs_yearbook_2024_sum_31_provinces` for the explicitly separate provincial sum. Provincial sums are not substituted for a published national total.
+- `industries: {}` rather than invented industry labels. `coverage` records selected NE cities, reviewed administrative-city joins and total NBS 25-2 source rows.
 
 ## `lenses.json`
 
-Seven full-grid lenses: `gdp`, `population`, `city_population`, `elevation`, `water_depth`, `relief`, and `earthquakes`. Each has group/name/icon/unit/format/scale/domain/ramp/source/description/note/scope and exactly `cols*rows` number|null values.
+Nineteen full-grid lenses: the seven baseline `gdp`, `population`, `city_population`, `elevation`, `water_depth`, `relief`, `earthquakes`, plus `nbs_gdp_2024`, `year_end_population_2024`, `disposable_income_2024`, `employment_tertiary_share_2024`, `age_60_plus_share_2020`, `college_plus_share_2020`, `migration_outside_share_2020`, `rd_expenditure_2024`, `students_2024`, `health_technicians_2024`, `public_libraries_2024`, and `freight_2024`. Each has group/name/icon/unit/format/scale/domain/ramp/source/description/note/scope and exactly `cols*rows` number|null values.
 
-GDP/population/city estimates, elevation and relief are land-scoped and null on water. Water depth is water-scoped, nonpositive and null on land/no sample. Relief is categorical with four classes and domain [0,3].
+GDP/population/city estimates, elevation, relief and all official socioeconomic lenses are land-scoped and null on water. Water depth is water-scoped, nonpositive and null on land/no sample. Relief is categorical with four classes and domain [0,3]. Official percentage lenses use 0–1 shares, not percentages 0–100, and are never computed by mixing 2024 with 2020 populations.
 
 `earthquakes` uses `scope: "coverage"`. Values equal the USGS per-cell counts wherever an event exists, including offshore event cells; other original-mask land cells have a true zero; other water is null. Zero means no catalogue event matching the fixed query, not zero hazard. The renderer applies both water and coverage scopes to actual water pixel colours. The contract checker recomputes the entire earthquake lens from `world.china_mask` and `disasters.summary.cell_counts`.
 
@@ -95,7 +98,7 @@ Version 2, `kind: "recorded_physical_earthquakes"`, `status: "partial_phase_3"`.
 
 ## `sources.json`
 
-Twelve entries: the four baseline IDs, `etopo_china`, `natural_earth_hydro`, `wri_power`, `usgs_mrds`, `natural_earth_transport`, `ourairports`, `caac_2024`, and `usgs_earthquakes`. Baseline files keep `retrieved: null` because the task cache has no recorded timestamp. New files have actual retrieval UTC, content type, request/final URL and hashes. Source metadata includes units, vintages, CRS/datums and licence/source caveats. The Almanac renders these fields.
+Fourteen entries: the four baseline IDs, `etopo_china`, `natural_earth_hydro`, `wri_power`, `usgs_mrds`, `natural_earth_transport`, `ourairports`, `caac_2024`, `usgs_earthquakes`, `nbs_yearbook_2025`, and `nbs_census_2020`. Baseline files keep `retrieved: null` because the task cache has no recorded timestamp. New files have actual retrieval UTC, content type, request/final URL and hashes. Source metadata includes units, vintages, CRS/datums and licence/source caveats. NBS entries also enumerate the exact reviewed JPG inventory and review provenance. The Almanac renders these fields.
 
 ## Honest optional/WIP contracts
 
@@ -105,9 +108,25 @@ Every remaining empty file has `status: "empty_phase_1"`, a Chinese note that em
 - `military.json`: empty installations/ranges/states/cities/components.
 - `wonders.json`: `wonders: []`, empty rules/national metadata.
 - `trade.json`: empty zones/routes/modes/commodities/units; null vintage/year. Freight OD is unavailable, not zero.
-- `citizens.json`: empty groups/national/cities; null vintage/year.
-- `districts.json`: empty catalog/industries/national/cities/counties; null vintage/year.
+- `citizens.json` and `districts.json` are **not empty** in Phase 4A; they have separate populated contracts described below. The generic optional builder cannot replace them with empty legacy output.
 
 Shale polygons and operating-mine production are absent rather than zero-filled. Military installations/ranges remain unavailable; explicitly named military OurAirports records are not repurposed as an installations layer.
+
+## `citizens.json` (Phase 4A populated contract)
+
+Version 2, `status: "partial_phase_4a"`, `geography: "province_only"`, `sources: ["nbs_census_2020"]`.
+
+- `provinces` contains exactly the 31 mainland province IDs. Each row is labelled `geography: "province"` and mirrors the corresponding state's `census_2020` age/education/migration model. No province value is relabelled as a city or county observation.
+- `national` contains the same three models from the official national control row. `cities` and `counties` are `{}`; `unavailable` explicitly records city/county observations and rejected long-form industry, occupation and commute data. `rejected_tables` is `A0103`, `B0404`, `B0406`.
+- `groups` enumerates age, nine education categories and migration categories. Counts/shares sum to the same published total, and coverage gaps remain null rather than borrowed values.
+
+## `districts.json` (Phase 4A populated contract)
+
+Version 2, `status: "partial_phase_4a"`, `year: 2024`, `sources: ["nbs_yearbook_2025"]`.
+
+- `cities` exactly matches the set of `official_city` joins in `cities.json`. Each row preserves adcode/name/scope and an `indicators` object with GDP in million CNY, higher-education students and doctors.
+- `districts: []`, `badge: null`, `emp: null`, `avg_pay: null` and `top: []` are mandatory for every row: administrative indicators do not become employer-location jobs, LQ, specialization districts or badges. `pending_reason` explains the boundary.
+- `catalog` and `industries` are empty, `national` and `counties` are empty, and `unavailable` names employer-location jobs, location quotients, district badges and city footprints.
+- `unmapped_official_rows` contains the three reviewed NBS 25-2 source rows (Lhasa, Xining and Yinchuan) that have no selected NE-city join. Mapped plus unmapped rows equal the NBS source inventory; no duplicates or overlap are allowed.
 
 The frontend keeps the original lazy/eager loading, extension registration, City View, Advisors + Explorer, art gallery, trailer maker, sharing, URL state and packaging paths. Missing-data destinations render explicit explanations instead of US sample metrics.

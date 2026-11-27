@@ -1,0 +1,12 @@
+{
+  "table_title": "分地区公共图书馆基本情况（2024年）",
+  "row_order_reviewed": true,
+  "verification": "two independent RapidOCR passes: original and autocontrast/sharpened image; exact normalized numeric token agreement",
+  "accepted_rows": 32,
+  "source_sha256": "e27af01455b95cf25f1f73f3de27684a150dea88a90f29e746fbbf416d7e11bd",
+  "csv_sha256": "5ae50d97b4d08b17b6070aa1f0b8309493029fc5a8d33e59d754d13a645501a5",
+  "ocr_original_sha256": "aaafa214b8accc2b3d05f8ed76386bbebb1fb746c5848588695ce4121bd23795",
+  "ocr_enhanced_sha256": "876aceede0bcb99eafcc5570b2850e02988625ae5a4de4000bff7f5947794f6c",
+  "notes": "Public-library institution counts (公共图书馆 个). National total is a control, not a sum of selected city records. This is cultural infrastructure, not visits, adherents, or wellbeing.",
+  "rejected_fields": []
+}

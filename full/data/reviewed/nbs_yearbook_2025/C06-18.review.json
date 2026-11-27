@@ -1,0 +1,12 @@
+{
+  "table_title": "分地区居民人均可支配收入",
+  "row_order_reviewed": true,
+  "verification": "two independent RapidOCR passes: original and autocontrast/sharpened image; exact normalized numeric token agreement",
+  "accepted_rows": 32,
+  "source_sha256": "35f70042ce23cc42bd2c1a773dc24b62ce2ccafb1f9ca044ec038bcb3e9de6be",
+  "csv_sha256": "3edd53fb4933fe1b865216244c8969665f8df3b45c3260dd8bd6407f9ef03fe4",
+  "ocr_original_sha256": "ae473d49f41697bf7bdb8f7f28db0084e166959f111f84940cce576095f4aaf8",
+  "ocr_enhanced_sha256": "5d39a5396e5e0c23a886f30408c2436095d80f4eac46d2d163b26ea92c6a24e2",
+  "notes": "2024 column, all residents, CNY/person/year. This is per-capita disposable income, not median household income. National row is a publisher control and is not a sum of provinces.",
+  "rejected_fields": []
+}
