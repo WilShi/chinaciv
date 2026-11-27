@@ -1,8 +1,8 @@
 {
   "phase": "Phase 5C",
   "browser": "149.0.7827.55",
-  "assertions": 200,
-  "passed": 200,
+  "assertions": 205,
+  "passed": 205,
   "failed": 0,
   "consoleErrors": [],
   "failedRequests": [],
@@ -1174,7 +1174,7 @@
     {
       "name": "NBS yearbook GDP is separate from Wikipedia GDP",
       "pass": true,
-      "evidence": "经济顾问\n经济\n\nNBS 与 Wikipedia GDP、就业、R&D 与货运。\n\n经济 · NBS 年鉴与 Wikipedia 修订口径分列\n\nGDP、就业、研发与货运只展示已核验字段；NBS 年鉴与 Wikipedia 修订 GDP 不互相替换。\n\nWikipedia GDP 2024(r)\nNBS 年鉴 GDP 2024\n居民人均可支配收入 2024\n规上工业 R&D 经费 2024\nR&D 人员全时当量 2024\n货运量 2024\n搜索省份\n显示当前指标透镜\n广东省\n14,163,380 百万 CNY\n省份\tNBS 年鉴 GDP 2024\n广东省\t14,163,380 百万 CNY\n\n来源：NBS《中国统计年鉴2025》。null 不参与数值排名，不转换为 0。\n\n行政区城市指标 · NBS 25-2\n\n包括市辖县；不与 Natural Earth pop_max 计算人均值。\n\n城市\tGDP · 百万 CNY\t在校生\n上海\t5,392,700\t587,313\n北京\t4,984,300\t665,412\n广州\t3,103,300\t1,514,739\n深圳\t3,680,200\t122,842\n武汉\t2,110,600\t1,193,975\n天津\t1,802,400\t605,360\n重庆\t3,219,300\t1,127,860\n沈阳\t902,700\t460,484\n成都\t2,351,100\t1,168,489\n西安\t1,331,800\t860,359\n南京\t1,850,100\t834,347\n贵阳\t577,700\t478,012\n哈尔滨\t601,600\t720,528\n乌鲁木齐\t450,200\t242,994\n长春\t763,200\t545,186\n大连\t951,700\t336,841\n杭州\t2,186,000\t522,588\n昆明\t827,500\t784,871\n太原\t54"
+      "evidence": "经济顾问\n经济\n\nNBS 与 Wikipedia GDP、就业、R&D 与货运。\n\n经济 · NBS 年鉴与 Wikipedia 修订口径分列\n\nGDP、就业、研发与货运只展示已核验字段；NBS 年鉴与 Wikipedia 修订 GDP 不互相替换。\n\nWikipedia GDP 2024(r)\nNBS 年鉴 GDP 2024\n居民人均可支配收入 2024\n规上工业 R&D 经费 2024\nR&D 人员全时当量 2024\n货运量 2024\n搜索省份\n显示当前指标透镜\n广东省\n14,163,380 百万 CNY\n省份\tNBS 年鉴 GDP 2024\n\n广东省\n\t14,163,380 百万 CNY\n\n来源：NBS《中国统计年鉴2025》。null 不参与数值排名，不转换为 0。\n\n行政区城市指标 · NBS 25-2\n\n包括市辖县；不与 Natural Earth pop_max 计算人均值。\n\n城市\tGDP · 百万 CNY\t在校生\n上海\t5,392,700\t587,313\n北京\t4,984,300\t665,412\n广州\t3,103,300\t1,514,739\n深圳\t3,680,200\t122,842\n武汉\t2,110,600\t1,193,975\n天津\t1,802,400\t605,360\n重庆\t3,219,300\t1,127,860\n沈阳\t902,700\t460,484\n成都\t2,351,100\t1,168,489\n西安\t1,331,800\t860,359\n南京\t1,850,100\t834,347\n贵阳\t577,700\t478,012\n哈尔滨\t601,600\t720,528\n乌鲁木齐\t450,200\t242,994\n长春\t763,200\t545,186\n大连\t951,700\t336,841\n杭州\t2,186,000\t522,588\n昆明\t827,500\t784,871\n太原\t"
     },
     {
       "name": "Wikipedia revised GDP remains available separately",
@@ -1291,7 +1291,7 @@
     {
       "name": "Culture states designation and schematic-point limitations",
       "pass": true,
-      "evidence": "第二轮双一流建设高校 · 2022\n\n双一流是公开 designation，不是科研排名。城市中心仅作示意，不是校园坐标；空的城市匹配和未匹配名单均保留。\n\n143 所经教育部 2026 普通高校名单精确匹配；4 所保留未映射：上海体育学院、国防科技大学、海军军医大学、空军军医大学。名单顺序不是排名。\n\n搜索高校 / 城市 / 学校标识码\n\n143 / 143 所；R&D、R1、在校生均为 null，不生成数值排名。\n\n高校\t所在地\t建设学科\n北京大学\t北京市\t自主确定并自行公布\n中国人民大学\t北京市\t14 项\n清华大学\t北京市\t自主确定并自行公布\n北京交通大学\t北京市\t1 项\n北京工业大学\t北京市\t1 项\n北京航空航天大学\t北京市\t8 项\n北京理工大学\t北京市\t4 项\n北京科技大学\t北京市\t4 项\n北京化工大学\t北京市\t1 项\n北京邮电大学\t北京市\t2 项\n中国农业大学\t北京市\t9 项\n北京林业大学\t北京市\t2 项\n北京协和医学院\t北京市\t5 项\n北京中医药大学\t北京市\t3 项\n北京师范大学\t北京市\t12 项\n首都师范大学\t北京市\t1 项\n北京外国语大学\t北京市\t1 项\n中国传媒大学\t北京市\t2 项\n中央财经大学\t北京市\t1 项\n对外经济贸易大学\t北京市\t1 项\n外交学院\t北京市\t1 项\n中国人民公安大学\t北京市\t1 项\n北京体育大学\t北京市\t1 项\n中央音乐学院\t北京市\t1 项\n中国音乐学院\t北京市\t1 项\n中央美术学院\t北京市\t2 项\n中央戏剧学院\t北京市\t1 项\n中央民族大学\t北京市\t1 项\n中国政法大学\t北京市\t1 项\n南开大学\t天津市\t6 项\n天津大学\t天津市\t5 项\n天津工业大学\t天津市\t1 项\n天津医科大学\t天津市\t1 项\n天津中医药大学\t天津市\t1 项\n华北电力大学\t北京市\t1 项\n河北工业大学\t天津市\t1 项\n山西大学\t太原市\t2 项\n太原理工大学\t太原"
+      "evidence": "第二轮双一流建设高校 · 2022\n\n双一流是公开 designation，不是科研排名。城市中心仅作示意，不是校园坐标；空的城市匹配和未匹配名单均保留。\n\n143 所经教育部 2026 普通高校名单精确匹配；4 所保留未映射：上海体育学院、国防科技大学、海军军医大学、空军军医大学。名单顺序不是排名。\n\n搜索高校 / 城市 / 学校标识码\n\n143 / 143 所；R&D、R1、在校生均为 null，不生成数值排名。\n\n高校\t所在地\t建设学科\n\n北京大学\n\t北京市\t自主确定并自行公布\n\n中国人民大学\n\t北京市\t14 项\n\n清华大学\n\t北京市\t自主确定并自行公布\n\n北京交通大学\n\t北京市\t1 项\n\n北京工业大学\n\t北京市\t1 项\n\n北京航空航天大学\n\t北京市\t8 项\n\n北京理工大学\n\t北京市\t4 项\n\n北京科技大学\n\t北京市\t4 项\n\n北京化工大学\n\t北京市\t1 项\n\n北京邮电大学\n\t北京市\t2 项\n\n中国农业大学\n\t北京市\t9 项\n\n北京林业大学\n\t北京市\t2 项\n\n北京协和医学院\n\t北京市\t5 项\n\n北京中医药大学\n\t北京市\t3 项\n\n北京师范大学\n\t北京市\t12 项\n\n首都师范大学\n\t北京市\t1 项\n\n北京外国语大学\n\t北京市\t1 项\n\n中国传媒大学\n\t北京市\t2 项\n\n中央财经大学\n\t北京市\t1 项\n\n对外经济贸易大学\n\t北京市\t1 项\n\n外交学院\n\t北京市\t1 项\n\n中国人民公安大学\n\t北京市\t1 项\n\n北京体育大学\n\t北京市\t1 项\n\n中央音乐学院\n\t北京市\t1 项\n\n中国音乐学院\n\t北京市\t1 项\n\n中央美术学院\n\t北京市\t2 项\n\n中央戏剧学院\n\t北京市\t1 项\n\n中央民族大学\n\t北京市\t1 项\n\n中国政法大学\n\t北京市\t1 项\n\n南开大学\n\t天津市\t6 项\n\n天津大学\n\t天津市\t5 项\n\n天津工业大学\n\t天津市\t1 项\n\n天津医科大学\n\t天津市\t1 项\n\n天"
     },
     {
       "name": "university query isolates the exact official institution",
@@ -1613,6 +1613,7 @@
       "evidence": {
         "color": "rgb(255, 243, 207)",
         "background": "rgb(23, 53, 74)",
+        "appearance": "none",
         "ratio": 11.537,
         "width": 336,
         "height": 36.796875,
@@ -1639,6 +1640,7 @@
       "evidence": {
         "color": "rgb(255, 243, 207)",
         "background": "rgb(23, 53, 74)",
+        "appearance": "none",
         "ratio": 11.537,
         "width": 336,
         "height": 36.796875,
@@ -1680,6 +1682,7 @@
       "evidence": {
         "color": "rgb(255, 243, 207)",
         "background": "rgb(23, 53, 74)",
+        "appearance": "none",
         "ratio": 11.537,
         "width": 336,
         "height": 36.796875,
@@ -1706,6 +1709,7 @@
       "evidence": {
         "color": "rgb(255, 255, 255)",
         "background": "rgb(36, 81, 106)",
+        "appearance": "none",
         "ratio": 8.536,
         "width": 336,
         "height": 36.796875,
@@ -1748,9 +1752,63 @@
       "evidence": null
     },
     {
+      "name": "Explorer Zhengding record before selection is visibly rendered with WCAG AA text contrast",
+      "pass": true,
+      "evidence": {
+        "color": "rgb(255, 243, 207)",
+        "background": "rgb(23, 53, 74)",
+        "appearance": "none",
+        "ratio": 11.537,
+        "width": 117.5,
+        "height": 32,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "rect": {
+          "left": 6,
+          "top": 424.765625,
+          "right": 123.5,
+          "bottom": 456.765625
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "inViewport": true,
+        "hit": true
+      }
+    },
+    {
       "name": "Explorer row click selects and frames the same real geometry",
       "pass": true,
       "evidence": null
+    },
+    {
+      "name": "Explorer Zhengding record after selection is visibly rendered with WCAG AA text contrast",
+      "pass": true,
+      "evidence": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(36, 81, 106)",
+        "appearance": "none",
+        "ratio": 8.536,
+        "width": 117.5,
+        "height": 32,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "rect": {
+          "left": 6,
+          "top": 424.765625,
+          "right": 123.5,
+          "bottom": 456.765625
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "inViewport": true,
+        "hit": true
+      }
     },
     {
       "name": "Explorer isolates Ningbo Haishu with its real parent path",
@@ -1758,9 +1816,71 @@
       "evidence": null
     },
     {
+      "name": "Explorer Haishu record before selection is visibly rendered with WCAG AA text contrast",
+      "pass": true,
+      "evidence": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(36, 81, 106)",
+        "appearance": "none",
+        "ratio": 8.536,
+        "width": 124.203125,
+        "height": 32,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "rect": {
+          "left": 6,
+          "top": 424.765625,
+          "right": 130.203125,
+          "bottom": 456.765625
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "inViewport": true,
+        "hit": true
+      }
+    },
+    {
       "name": "Explorer Ningbo row opens the same real geometry detail",
       "pass": true,
       "evidence": null
+    },
+    {
+      "name": "Explorer Haishu record after selection is visibly rendered with WCAG AA text contrast",
+      "pass": true,
+      "evidence": {
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(36, 81, 106)",
+        "appearance": "none",
+        "ratio": 8.536,
+        "width": 124.203125,
+        "height": 32,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "rect": {
+          "left": 6,
+          "top": 424.765625,
+          "right": 130.203125,
+          "bottom": 456.765625
+        },
+        "viewport": [
+          1440,
+          900
+        ],
+        "inViewport": true,
+        "hit": true
+      }
+    },
+    {
+      "name": "Explorer administrative table and selection have no horizontal page overflow",
+      "pass": true,
+      "evidence": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440
+      }
     },
     {
       "name": "Explorer exposes all 35 Hebei/Jiangsu/Zhejiang prefectures",
@@ -1831,6 +1951,7 @@
       "evidence": {
         "color": "rgb(255, 243, 207)",
         "background": "rgb(23, 53, 74)",
+        "appearance": "none",
         "ratio": 11.537,
         "width": 358,
         "height": 36.796875,
@@ -1857,6 +1978,7 @@
       "evidence": {
         "color": "rgb(255, 243, 207)",
         "background": "rgb(23, 53, 74)",
+        "appearance": "none",
         "ratio": 11.537,
         "width": 358,
         "height": 36.796875,
@@ -1945,7 +2067,7 @@
         "lufs": -16.02,
         "truePeakDb": -1.44,
         "samplePeakDb": -1.45,
-        "renderMs": 13858,
+        "renderMs": 11270,
         "nodes": 1164,
         "chords": [
           0,

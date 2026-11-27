@@ -170,7 +170,7 @@ try {
       const ratio = (Math.max(textL, backgroundL) + 0.05) / (Math.min(textL, backgroundL) + 0.05);
       const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
       return {
-        color: style.color, background: style.backgroundColor, ratio: Number(ratio.toFixed(3)),
+        color: style.color, background: style.backgroundColor, appearance: style.appearance, ratio: Number(ratio.toFixed(3)),
         width: rect.width, height: rect.height, display: style.display, visibility: style.visibility, opacity: style.opacity,
         rect: { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom }, viewport: [innerWidth, innerHeight],
         inViewport: rect.left >= 0 && rect.top >= 0 && rect.right <= innerWidth && rect.bottom <= innerHeight,
@@ -595,13 +595,18 @@ try {
   check("Explorer exposes all 43 scoped counties without numeric fabrication", await page.locator(".adv-main [data-id]").count() === 43 && (await page.locator("[data-metric]").innerText()).includes("无数值字段"));
   await page.locator("[data-query]").fill("正定");
   check("Explorer county query retains exact source row", await page.locator('[data-id="130123"]').count() === 1 && (await page.locator("[data-table]").innerText()).includes("正定县"));
+  await checkButtonContrast(page, '.adv-main table [data-id="130123"]', "Explorer Zhengding record before selection");
   await page.locator('[data-id="130123"]').click(); await page.waitForTimeout(800);
   check("Explorer row click selects and frames the same real geometry", await page.evaluate(() => window.__app.state.selectedAdminArea?.adcode === "130123" && document.getElementById("map").dataset.adminSelection === "130123"));
+  await checkButtonContrast(page, '.adv-main table [data-id="130123"]', "Explorer Zhengding record after selection");
   await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5a-explorer-desktop.png") });
   await page.locator("[data-query]").fill("海曙");
   check("Explorer isolates Ningbo Haishu with its real parent path", await page.locator(".adv-main [data-id]").count() === 1 && (await page.locator("[data-table]").innerText()).includes("浙江省宁波市"));
+  await checkButtonContrast(page, '.adv-main table [data-id="330203"]', "Explorer Haishu record before selection");
   await page.locator('[data-id="330203"]').click(); await page.waitForTimeout(800);
   check("Explorer Ningbo row opens the same real geometry detail", await page.evaluate(() => window.__app.state.selectedAdminArea?.adcode === "330203" && document.getElementById("map").dataset.adminSelection === "330203"));
+  await checkButtonContrast(page, '.adv-main table [data-id="330203"]', "Explorer Haishu record after selection");
+  check("Explorer administrative table and selection have no horizontal page overflow", await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, innerWidth })));
   await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5c-explorer-desktop.png") });
   await page.locator("[data-query]").fill("");
   await page.locator("[data-level]").selectOption("prefectures");
