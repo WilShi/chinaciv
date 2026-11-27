@@ -186,7 +186,8 @@ class Phase5EOutputTest(unittest.TestCase):
         port = next(row for row in web("infrastructure")["ports"] if row["id"] == "nbs16-25-ningbo_zhoushan")
         self.assertTrue(all(port[key] is None for key in ("coordinates", "x", "y", "cell", "province_id")))
         self.assertEqual(port["tons"], 1377090000)
-        self.assertEqual(web("land_cover")["coverage"]["covered_cells"], 192)
+        self.assertEqual(web("land_cover")["batches"]["phase5b_jiangsu_zhejiang"]["covered_cells"], 192)
+        self.assertGreater(web("land_cover")["coverage"]["covered_cells"], 192)
         self.assertEqual(web("trade")["routes"], [])
         self.assertEqual(web("trade")["status"], "empty_phase_1")
 

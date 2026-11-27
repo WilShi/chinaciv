@@ -1,4 +1,4 @@
-// Real Chromium/Playwright acceptance through Phase 5E, including nationwide prefecture/county geometry, explicit gaps and all prior modules.
+// Real Chromium/Playwright acceptance through Phase 5F, including additive east-China land cover, nationwide geometry and all prior modules.
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
@@ -54,12 +54,12 @@ try {
   check("water has negative ETOPO depths and honest null coverage", physical.negativeDepths === physical.water_with_depth && physical.nullDepths > 0, physical);
   check("water and relief classes are real and separated", [0, 1, 2, 3].every((v) => physical.waterClasses.includes(v)) && [0, 1, 2, 3].every((v) => physical.reliefClasses.includes(v)), physical);
   check("Natural Earth lake names and river geometry load", physical.lakeNames.includes("青海湖") && physical.river_parts > 0 && physical.riverPointsValid && physical.riverSources, physical);
-  check("Phase 5B land cover is real, scoped and null outside coverage", physical.land_cover_status === "partial_phase_5b_jiangsu_zhejiang");
+  check("Phase 5F land cover is real, scoped and null outside coverage", physical.land_cover_status === "partial_phase_5f_shanghai_jiangsu_zhejiang_anhui");
   const landContract = await page.evaluate(() => {
     const d = window.__app.data.land_cover, w = window.__app.data.world;
-    return { status: d.status, provinces: d.province_adcodes, tiles: d.coverage.tile_count, covered: d.coverage.covered_cells, valid: d.coverage.valid_samples, noData: d.coverage.no_data_samples, cache: d.coverage.cache_bytes, budget: d.coverage.cache_budget_bytes, classes: d.crosswalk.length, nullOutside: w.cover.every((v, i) => v !== null || (w.pct.forest[i] === null && w.pct.crop[i] === null && w.pct.developed[i] === null)), nanjing: d.cells["8635"], ningbo: d.cells["9373"] };
+    return { status: d.status, provinces: d.province_adcodes, tiles: d.coverage.tile_count, covered: d.coverage.covered_cells, valid: d.coverage.valid_samples, noData: d.coverage.no_data_samples, cache: d.coverage.cache_bytes, budget: d.coverage.cache_budget_bytes, classes: d.crosswalk.length, baseCells: d.batches.phase5b_jiangsu_zhejiang.covered_cells, baseValid: d.batches.phase5b_jiangsu_zhejiang.valid_samples, addedCells: d.batches.phase5f_anhui_shanghai.covered_cells, addedValid: d.batches.phase5f_anhui_shanghai.valid_samples, nullOutside: w.cover.every((v, i) => v !== null || (w.pct.forest[i] === null && w.pct.crop[i] === null && w.pct.developed[i] === null)), nanjing: d.cells["8635"], ningbo: d.cells["9373"] };
   });
-  check("WorldCover contract has exact seven-tile Jiangsu/Zhejiang coverage", landContract.status === "partial_phase_5b" && landContract.provinces.join(",") === "320000,330000" && landContract.tiles === 7 && landContract.covered === 192 && landContract.valid === 4588441 && landContract.noData === 0 && landContract.cache <= landContract.budget && landContract.classes === 11 && landContract.nullOutside, { ...landContract, nanjing: undefined, ningbo: undefined });
+  check("WorldCover contract preserves seven-tile baseline and adds real Anhui/Shanghai coverage", landContract.status === "partial_phase_5f" && landContract.provinces.join(",") === "310000,320000,330000,340000" && landContract.tiles === 9 && landContract.covered > 192 && landContract.valid > 4588441 && landContract.baseCells === 192 && landContract.baseValid === 4588441 && landContract.addedCells > 0 && landContract.addedValid > 0 && landContract.cache <= landContract.budget && landContract.classes === 11 && landContract.nullOutside, { ...landContract, nanjing: undefined, ningbo: undefined });
   check("Nanjing and Ningbo have measured source-sample class shares", landContract.nanjing.valid_samples === 35721 && landContract.nanjing.class_shares["10"] === 0.36692702 && landContract.ningbo.valid_samples === 34859 && landContract.ningbo.class_shares["10"] === 0.56349865, { nanjing: landContract.nanjing, ningbo: landContract.ningbo });
   const pixels = await page.locator("#map").evaluate((cv) => {
     const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
@@ -369,12 +369,12 @@ try {
   await page.locator("[data-query]").fill("广东");
   check("Explorer preserves exact province data", (await page.locator(".adv-main").innerText()).includes("126,012,510"));
   await page.locator('.adv-tabs [data-adv="land"]').click(); await page.waitForTimeout(300);
-  check("Land advisor exposes scoped tile/cell/class evidence", (await page.locator("[data-landcover-scope]").innerText()).includes("192 / 14640") && (await page.locator("[data-landcover-scope]").innerText()).includes("4,588,441") && await page.locator("[data-cover-class]").count() === 11, await page.locator(".adv-main").innerText());
+  check("Land advisor exposes scoped tile/cell/class evidence", (await page.locator("[data-landcover-scope]").innerText()).includes(`${landContract.covered} / 14640`) && (await page.locator("[data-landcover-scope]").innerText()).includes(landContract.valid.toLocaleString("zh-CN")) && await page.locator("[data-cover-class]").count() === 11 && await page.locator("[data-added-cover-tile]").count() === 2, await page.locator(".adv-main").innerText());
   check("Land advisor shows exact Nanjing/Ningbo cell samples", await page.locator('[data-city-landcover="ne-1159151385"]').getAttribute("data-valid-samples") === "35721" && await page.locator('[data-city-landcover="ne-1159149925"]').getAttribute("data-valid-samples") === "34859");
   await page.locator("[data-tree-lens]").click(); await page.waitForTimeout(500);
   check("Land advisor activates real scoped tree-cover lens", await page.evaluate(() => window.__app.state.lens?.id === "landcover_tree_share" && window.__app.state.lens.values[8635] === 0.36692702 && window.__app.state.lens.values[9373] === 0.56349865));
   check("tree-cover lens colours covered cells and keeps uncovered null", await page.evaluate(() => window.__app.w.rgb[8635].some((v, i) => Math.abs(v - window.__app.w.terrainColors[8635][i]) > 2) && window.__app.state.lens.values[0] === null));
-  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5b-landcover-desktop.png") });
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5f-landcover-desktop.png") });
   await page.locator("[data-relief]").click();
   check("Land advisor links to actual relief lens", await page.evaluate(() => window.__app.state.lens?.id === "relief"));
   await page.locator(".adv-close").click();
@@ -517,7 +517,7 @@ try {
     const lc = await page.locator(`[data-city-landcover="${spec.id}"]`);
     check(`${spec.key} City View shows sourced land-cover cell and sample counts`, await lc.getAttribute("data-cell") === String(spec.key === "Nanjing" ? 8635 : 9373) && await lc.getAttribute("data-valid-samples") === (spec.key === "Nanjing" ? "35721" : "34859") && (await lc.innerText()).includes("CC BY 4.0") && (await lc.innerText()).includes("不是行政市"));
     check(`${spec.key} City View tree share equals source-pixel aggregate`, await page.locator('[data-city-cover-class="10"]').getAttribute("data-share") === (spec.key === "Nanjing" ? "0.36692702" : "0.56349865"));
-    await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", `phase5b-${spec.key.toLowerCase()}-landcover.png`) });
+    await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", `phase5f-${spec.key.toLowerCase()}-landcover.png`) });
     await page.keyboard.press("Escape"); await page.waitForTimeout(300);
     if (await page.locator("#city-panel").isVisible()) await page.keyboard.press("Escape");
     await search(spec.en);
@@ -724,7 +724,7 @@ try {
     await mobile.locator('[data-tab="landcover"]').click();
     check(`mobile ${spec.en} City View shows sourced land-cover details`, await mobile.locator(`[data-city-landcover="${spec.id}"]`).getAttribute("data-cell") === spec.cell && await mobile.locator(`[data-city-landcover="${spec.id}"]`).getAttribute("data-valid-samples") === spec.samples && (await mobile.locator(".cv-dock").innerText()).includes("CC BY 4.0"));
     check(`mobile ${spec.en} land-cover view has no page overflow`, await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-    if (spec.en === "Ningbo") await mobile.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5b-mobile-ningbo.png") });
+    if (spec.en === "Ningbo") await mobile.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5f-mobile-ningbo.png") });
     await mobile.keyboard.press("Escape"); await mobile.waitForTimeout(300);
     if (await mobile.locator("#city-panel").isVisible()) await mobile.keyboard.press("Escape");
     await mobile.locator("#search-input").fill(spec.en); await mobile.locator("#search-input").press("Enter"); await mobile.waitForTimeout(900);
@@ -754,7 +754,7 @@ try {
   await trailer.close();
 
   const report = {
-    phase: "Phase 5E", browser: browser.version(), assertions: results.length, passed: results.filter((r) => r.pass).length,
+    phase: "Phase 5F", browser: browser.version(), assertions: results.length, passed: results.filter((r) => r.pass).length,
     failed: results.filter((r) => !r.pass).length, consoleErrors: errors, failedRequests, results,
   };
   await writeFile(path.join(ROOT, "docs", "browser-report.json"), JSON.stringify(report, null, 2) + "\n");

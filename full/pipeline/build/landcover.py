@@ -1,4 +1,4 @@
-"""Phase 5B ESA WorldCover sampled shares on the existing China hex grid.
+"""Phase 5B/5F ESA WorldCover sampled shares on the existing China hex grid.
 
 This module is a calculation helper imported by world.py (not an independently
 registered builder), avoiding two writers for world.json. Source TIFFs remain
@@ -144,6 +144,10 @@ def aggregate_worldcover(source, world, province_documents):
     cell_counts = [empty_counts() for _ in range(grid.size)]
     cell_no_data = [0] * grid.size
     cell_matched = [0] * grid.size
+    batch_ids = {"320000": "phase5b_jiangsu_zhejiang", "330000": "phase5b_jiangsu_zhejiang", "310000": "phase5f_anhui_shanghai", "340000": "phase5f_anhui_shanghai"}
+    batch_counts = {key: [empty_counts() for _ in range(grid.size)] for key in set(batch_ids.values())}
+    batch_no_data = {key: [0] * grid.size for key in batch_counts}
+    batch_matched = {key: [0] * grid.size for key in batch_counts}
     matched_samples = 0
     tile_counts = []
     for tile in source["selected_tiles"]:
@@ -160,10 +164,14 @@ def aggregate_worldcover(source, world, province_documents):
                         continue
                     matched_samples += 1
                     cell_matched[cell] += 1
+                    batch = batch_ids[code]
+                    batch_matched[batch][cell] += 1
                     if value == 0:
                         cell_no_data[cell] += 1
+                        batch_no_data[batch][cell] += 1
                     elif value in CLASS_CROSSWALK:
                         cell_counts[cell][str(value)] += 1
+                        batch_counts[batch][cell][str(value)] += 1
                     else:
                         raise ValueError(f"unpublished WorldCover class {value} at {tile['file']} row={row} col={col}")
         finally:
@@ -181,10 +189,29 @@ def aggregate_worldcover(source, world, province_documents):
     covered_cells = [i for i, result in enumerate(results) if result]
     province_cells = {code: [i for i in covered_cells if world["owner"][i] == states.index(code)] for code in source["province_adcodes"]}
     class_totals = {str(code): sum(cell_counts[i][str(code)] for i in covered_cells) for code in CLASS_IDS}
+    batches = {}
+    for batch, counts in batch_counts.items():
+        batch_results = [finish_counts(row) for row in counts]
+        batch_covered = [i for i, result in enumerate(batch_results) if result]
+        is_base = batch == "phase5b_jiangsu_zhejiang"
+        batches[batch] = {
+            "province_adcodes": source["phase_5f_batch"]["base_province_adcodes"] if is_base else source["phase_5f_batch"]["added_province_adcodes"],
+            "tile_files": source["phase_5f_batch"]["base_tile_files"] if is_base else source["phase_5f_batch"]["tile_files"],
+            "new_cache_tile_files": [] if is_base else source["phase_5f_batch"]["added_tile_files"],
+            "covered_cells": len(batch_covered), "valid_samples": sum(row["valid_samples"] for row in batch_results if row),
+            "matched_samples": sum(batch_matched[batch]), "no_data_samples": sum(batch_no_data[batch]),
+            "no_data_only_cells": sum(bool(batch_matched[batch][i]) and result is None for i, result in enumerate(batch_results)),
+            "class_samples": {str(code): sum(counts[i][str(code)] for i in batch_covered) for code in CLASS_IDS},
+            "cells": {str(i): batch_results[i] for i in batch_covered},
+            "matched_samples_by_cell": {str(i): value for i, value in enumerate(batch_matched[batch]) if value},
+            "no_data_samples_by_cell": {str(i): value for i, value in enumerate(batch_no_data[batch]) if value},
+        }
     document = {
-        "version": 1, "status": "partial_phase_5b", "source": "worldcover_2021",
-        "scope": "江苏省与浙江省省级多边形内 250m 源像素中心抽样；不是全国土地覆盖",
+        "version": 2, "status": "partial_phase_5f", "source": "worldcover_2021",
+        "scope": "上海市、江苏省、浙江省与安徽省省级多边形内 250m 源像素中心抽样；不是全国土地覆盖",
         "province_adcodes": source["province_adcodes"],
+        "phase_5f_batch": source["phase_5f_batch"],
+        "batches": batches,
         "reference_year": 2021, "crs": source["crs"], "source_resolution_m": 10,
         "sample_step_pixels": SAMPLE_STEP, "sample_spacing_m_nominal": 250,
         "sample_rule": source["sample_rule"], "area_semantics": source["area_semantics"],
@@ -205,6 +232,8 @@ def aggregate_worldcover(source, world, province_documents):
             "class_samples": class_totals,
             "tile_count": len(tile_counts), "tile_bytes": source["selected_bytes"], "cache_bytes": source["cache_bytes"],
             "cache_budget_bytes": source["cache_budget_bytes"], "tiles": tile_counts,
+            "covered_cells_delta_from_phase_5b": len(covered_cells) - source["phase_5f_batch"]["base_covered_cells"],
+            "valid_samples_delta_from_phase_5b": sum(row["valid_samples"] for row in results if row) - source["phase_5f_batch"]["base_valid_samples"],
         },
         "cells": {str(i): results[i] for i in covered_cells},
         "matched_samples": matched, "no_data_samples": no_data, "valid_samples": valid,

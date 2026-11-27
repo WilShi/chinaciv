@@ -1,4 +1,4 @@
-"""ESA WorldCover 2021 v200 exact Jiangsu/Zhejiang tile inventory and frozen bytes."""
+"""ESA WorldCover 2021 v200 exact east-China tile inventory and frozen bytes."""
 
 from __future__ import annotations
 
@@ -18,11 +18,13 @@ BASE = "https://esa-worldcover.s3.eu-central-1.amazonaws.com/"
 INDEX = BASE + "?list-type=2&prefix=v200/2021/map/"
 PREFIX = "v200/2021/map/"
 MAX_CACHE_BYTES = 4 * 1024 ** 3
-PROVINCES = {"320000": "江苏省", "330000": "浙江省"}
+PHASE5B_PROVINCES = {"320000": "江苏省", "330000": "浙江省"}
+PHASE5F_NEW_PROVINCES = {"310000": "上海市", "340000": "安徽省"}
+PROVINCES = {"310000": "上海市", "320000": "江苏省", "330000": "浙江省", "340000": "安徽省"}
 INDEX_FILE = "s3_v200_2021_map_index.xml"
 INDEX_GLOB = "s3_v200_2021_map_index*.xml"
 # Frozen after exact polygon/rectangle intersection, not bounding-box selection.
-TILE_FILES = [
+PHASE5B_TILE_FILES = [
     "ESA_WorldCover_10m_2021_v200_N27E117_Map.tif",
     "ESA_WorldCover_10m_2021_v200_N27E120_Map.tif",
     "ESA_WorldCover_10m_2021_v200_N30E117_Map.tif",
@@ -31,15 +33,30 @@ TILE_FILES = [
     "ESA_WorldCover_10m_2021_v200_N33E117_Map.tif",
     "ESA_WorldCover_10m_2021_v200_N33E120_Map.tif",
 ]
+PHASE5F_NEW_TILE_FILES = [
+    "ESA_WorldCover_10m_2021_v200_N27E114_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N30E114_Map.tif",
+]
+PHASE5F_BATCH_TILE_FILES = [
+    "ESA_WorldCover_10m_2021_v200_N27E114_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N27E117_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N30E114_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N30E117_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N30E120_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N33E114_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N33E117_Map.tif",
+]
+TILE_FILES = sorted(PHASE5B_TILE_FILES + PHASE5F_NEW_TILE_FILES)
 
 
-def province_geometries():
+def province_geometries(adcodes=None):
     document = json.loads((RAW / "china_provinces.geojson").read_text())
     features = {str(row["properties"]["adcode"]): row for row in document["features"]}
-    for code, name in PROVINCES.items():
+    selected = PROVINCES if adcodes is None else {code: PROVINCES[code] for code in adcodes}
+    for code, name in selected.items():
         if features[code]["properties"]["name"] != name:
             raise ValueError(f"province geometry/name mismatch: {code}")
-    return [features[code]["geometry"] for code in PROVINCES]
+    return [features[code]["geometry"] for code in selected]
 
 
 NAMESPACE = {"s": "http://s3.amazonaws.com/doc/2006-03-01/"}
@@ -74,8 +91,8 @@ def read_index(paths):
     return sorted(tiles, key=lambda row: row["file"])
 
 
-def exact_selection(index):
-    geometries = province_geometries()
+def exact_selection(index, adcodes=None):
+    geometries = province_geometries(adcodes)
     selected = []
     for tile in index:
         if any(geometry_intersects_rect(geometry, tile["lon0"], tile["lat0"], tile["lon1"], tile["lat1"]) for geometry in geometries):
@@ -83,12 +100,12 @@ def exact_selection(index):
     return selected
 
 
-class WorldCoverJiangsuZhejiang(Source):
+class WorldCoverEastChina(Source):
     info = SourceInfo(
-        id="worldcover_2021", title="ESA WorldCover 2021 v200 · 江苏/浙江真实栅格", publisher="ESA WorldCover consortium",
+        id="worldcover_2021", title="ESA WorldCover 2021 v200 · 上海/江苏/浙江/安徽真实栅格", publisher="ESA WorldCover consortium",
         homepage="https://esa-worldcover.org/en/data-access", license="CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/",
-        description="固定官方S3索引与江苏/浙江省级多边形精确相交瓦片。10 m nominal EPSG:4326分类栅格；按250 m中心网格抽样，只覆盖有真实源像素的网格，不推断全国、森林亚类或牧场。DataV为GCJ-02技术几何，与ESA WGS84直接对齐的偏移未消除；仅作研究演示，不作法定界线或精确面积。",
-        used_for=["江苏/浙江网格土地覆盖", "树木覆盖透镜", "Land顾问分类构成", "有覆盖区域地形着色"],
+        description="固定官方S3索引与上海/江苏/浙江/安徽省级多边形精确相交瓦片。Phase 5F在江苏/浙江7个原始tile上新增安徽/上海及2个真实tile，不重下或替换旧源。10 m nominal EPSG:4326分类栅格；按250 m中心网格抽样，只覆盖有真实源像素的网格，不推断全国、森林亚类或牧场。DataV为GCJ-02技术几何，与ESA WGS84直接对齐的偏移未消除；仅作研究演示，不作法定界线或精确面积。",
+        used_for=["上海/江苏/浙江/安徽网格土地覆盖", "树木覆盖透镜", "Land顾问分类构成", "有覆盖区域地形着色"],
     )
 
     def index_path(self):
@@ -123,13 +140,18 @@ class WorldCoverJiangsuZhejiang(Source):
             raise FileNotFoundError("WorldCover S3 index is not cached")
         for path in paths:
             verify(self.id, path.name)
-        selected = exact_selection(read_index(paths))
+        index = read_index(paths)
+        selected = exact_selection(index)
         names = [row["file"] for row in selected]
         if names != TILE_FILES:
             raise ValueError(f"exact polygon/tile selection differs from frozen inventory: {names}")
+        if [row["file"] for row in exact_selection(index, PHASE5B_PROVINCES)] != PHASE5B_TILE_FILES:
+            raise ValueError("Phase 5B Jiangsu/Zhejiang exact tile selection changed")
+        if [row["file"] for row in exact_selection(index, PHASE5F_NEW_PROVINCES)] != PHASE5F_BATCH_TILE_FILES:
+            raise ValueError("Phase 5F Anhui/Shanghai exact tile selection changed")
         index_bytes = sum(path.stat().st_size for path in paths)
         if not selected or sum(row["bytes"] for row in selected) + index_bytes > MAX_CACHE_BYTES:
-            raise ValueError("Phase 5B cache plan exceeds the hard 4 GiB budget")
+            raise ValueError("Phase 5F cache plan exceeds the hard 4 GiB budget")
         return selected
 
     def fetch(self, force=False):
@@ -145,7 +167,7 @@ class WorldCoverJiangsuZhejiang(Source):
             reader.close()
         actual = sum(path.stat().st_size for path in (CACHE / self.id).iterdir() if path.is_file())
         if actual > MAX_CACHE_BYTES:
-            raise ValueError(f"Phase 5B cache exceeds 4 GiB: {actual}")
+            raise ValueError(f"Phase 5F cache exceeds 4 GiB: {actual}")
 
     def process(self):
         self.fetch()
@@ -162,7 +184,15 @@ class WorldCoverJiangsuZhejiang(Source):
         return {
             "vintage": "ESA WorldCover 2021 v200 / algorithm V2.0.0；2021参考年；原始响应取得时间见manifest",
             "product": "ESA_WorldCover_10m_2021_v200", "reference_year": 2021,
-            "province_adcodes": list(PROVINCES), "coverage_scope": "江苏省与浙江省技术几何范围内；不是全国覆盖",
+            "province_adcodes": list(PROVINCES), "coverage_scope": "上海市、江苏省、浙江省与安徽省技术几何范围内；不是全国覆盖",
+            "phase_5f_batch": {
+                "id": "phase5f_anhui_shanghai", "base_status": "partial_phase_5b",
+                "base_province_adcodes": list(PHASE5B_PROVINCES), "added_province_adcodes": list(PHASE5F_NEW_PROVINCES),
+                "base_tile_files": PHASE5B_TILE_FILES, "added_tile_files": PHASE5F_NEW_TILE_FILES,
+                "tile_files": PHASE5F_BATCH_TILE_FILES,
+                "base_covered_cells": 192, "base_valid_samples": 4588441, "base_tile_bytes": 609523802,
+                "added_tile_bytes": sum(row["bytes"] for row in selected if row["file"] in PHASE5F_NEW_TILE_FILES),
+            },
             "crs": "EPSG:4326 / WGS 84", "source_resolution_m": 10,
             "sample_step_pixels": 25, "sample_spacing_m_nominal": 250,
             "sample_rule": "pixel centres at global 10 m raster row/col indices divisible by 25; province polygon contains centre",

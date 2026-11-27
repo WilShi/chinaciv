@@ -11,7 +11,7 @@ from pipeline.build.landcover import PCT_KEYS, empty_counts, finish_counts
 from pipeline.core.geo import MapProjection, Shape
 from pipeline.core.hexgrid import HexGrid
 from pipeline.core.worldcover import CLASS_CROSSWALK, CLASS_IDS, CogReader, geometry_intersects_rect, tile_grid
-from pipeline.sources.worldcover import MAX_CACHE_BYTES, TILE_FILES, WorldCoverJiangsuZhejiang, exact_selection, read_index
+from pipeline.sources.worldcover import MAX_CACHE_BYTES, PHASE5B_PROVINCES, PHASE5B_TILE_FILES, WorldCoverEastChina, exact_selection, read_index
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data" / "cache"
@@ -98,16 +98,18 @@ def independent_cell_recompute(cell, world, source, provinces):
 
 class Phase5BSourceTest(unittest.TestCase):
     def test_frozen_index_hashes_exact_tile_inventory_and_budget(self):
-        source = WorldCoverJiangsuZhejiang()
+        source = WorldCoverEastChina()
         index = read_index(source.index_paths())
         self.assertEqual(len(index), 2651)
-        self.assertEqual([row["file"] for row in exact_selection(index)], TILE_FILES)
+        baseline = exact_selection(index, PHASE5B_PROVINCES)
+        self.assertEqual([row["file"] for row in baseline], PHASE5B_TILE_FILES)
+        self.assertEqual(sum(row["bytes"] for row in baseline), 609523802)
         plan = source.plan()
-        self.assertEqual(len(plan), 7)
-        self.assertEqual(sum(row["bytes"] for row in plan), 609523802)
+        self.assertEqual(len(plan), 9)
+        self.assertEqual(sum(row["bytes"] for row in plan), 857258550)
         self.assertLess(sum(row["bytes"] for row in plan), MAX_CACHE_BYTES)
         manifest = json.loads((CACHE / "worldcover_2021" / "manifest.json").read_text())
-        self.assertEqual(len(manifest), 10)
+        self.assertEqual(len(manifest), 12)
         for name, expected in {**EXPECTED_TILE_HASHES, **EXPECTED_INDEX_HASHES}.items():
             body = (CACHE / "worldcover_2021" / name).read_bytes()
             self.assertEqual(hashlib.sha256(body).hexdigest(), expected)
@@ -116,7 +118,7 @@ class Phase5BSourceTest(unittest.TestCase):
             self.assertTrue(manifest[name]["final_url"].startswith("https://esa-worldcover.s3.eu-central-1.amazonaws.com/"))
 
     def test_cog_layout_embedded_licence_and_direct_source_pixels(self):
-        for name in TILE_FILES:
+        for name in PHASE5B_TILE_FILES:
             reader = CogReader(CACHE / "worldcover_2021" / name)
             try:
                 self.assertEqual((reader.width, reader.height, reader.block_width, reader.block_height), (36000, 36000, 1024, 1024))
@@ -167,50 +169,46 @@ class Phase5BOutputTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.doc = web("land_cover")
+        cls.batch = cls.doc["batches"]["phase5b_jiangsu_zhejiang"]
         cls.world = web("world")
         cls.source = interim("worldcover_2021")
         cls.provinces = interim("datav_provinces")
         cls.lenses = {lens["id"]: lens for lens in web("lenses")["lenses"]}
 
-    def test_exact_coverage_class_shares_and_null_outside_scope(self):
-        coverage = self.doc["coverage"]
-        self.assertEqual(self.doc["status"], "partial_phase_5b")
-        self.assertEqual(self.doc["province_adcodes"], ["320000", "330000"])
+    def test_exact_phase5b_batch_preservation_class_shares_and_nulls(self):
+        coverage = self.batch
+        self.assertEqual(self.doc["status"], "partial_phase_5f")
+        self.assertEqual(self.doc["province_adcodes"], ["310000", "320000", "330000", "340000"])
         self.assertEqual(self.doc["source_resolution_m"], 10)
         self.assertEqual(self.doc["sample_step_pixels"], 25)
         self.assertEqual(coverage["covered_cells"], 192)
-        self.assertEqual(coverage["uncovered_cells"], 14448)
-        self.assertEqual(coverage["covered_land_cells"], 162)
-        self.assertEqual(coverage["covered_water_cells"], 30)
-        self.assertEqual(coverage["province_cells"], {"320000": 62, "330000": 66})
         self.assertEqual(coverage["valid_samples"], 4588441)
         self.assertEqual(coverage["matched_samples"], 4588441)
         self.assertEqual(coverage["no_data_samples"], 0)
         self.assertEqual(coverage["no_data_only_cells"], 0)
-        self.assertEqual(coverage["tile_count"], 7)
-        self.assertEqual(coverage["tile_bytes"], 609523802)
-        self.assertLessEqual(coverage["cache_bytes"], MAX_CACHE_BYTES)
+        self.assertEqual(coverage["province_adcodes"], ["320000", "330000"])
+        self.assertEqual(coverage["tile_files"], PHASE5B_TILE_FILES)
+        self.assertEqual(coverage["new_cache_tile_files"], [])
         self.assertIn("不是全国", self.doc["scope"])
         self.assertIn("CC BY 4.0", self.doc["license"])
         class_totals = {str(code): 0 for code in CLASS_IDS}
-        for key, row in self.doc["cells"].items():
+        for key, row in self.batch["cells"].items():
             cell = int(key)
             expected = finish_counts(row["class_counts"])
             self.assertEqual(row["class_shares"], expected["class_shares"])
             self.assertEqual(row["dominant_class"], expected["dominant_class"])
             self.assertEqual(row["cover"], expected["cover"])
             self.assertEqual(row["pct"], expected["pct"])
-            self.assertEqual(self.world["cover"][cell], row["cover"])
-            for pct_key in PCT_KEYS:
-                self.assertEqual(self.world["pct"][pct_key][cell], row["pct"][pct_key])
-            self.assertEqual(self.doc["matched_samples"][cell], row["valid_samples"] + self.doc["no_data_samples"][cell])
+            self.assertEqual(self.batch["matched_samples_by_cell"][key], row["valid_samples"] + self.batch["no_data_samples_by_cell"].get(key, 0))
             self.assertAlmostEqual(sum(row["class_shares"].values()), 1.0)
             for code in CLASS_IDS:
                 class_totals[str(code)] += row["class_counts"][str(code)]
         self.assertEqual(coverage["class_samples"], class_totals)
         self.assertEqual(sum(class_totals.values()), coverage["valid_samples"])
+        digest = hashlib.sha256(json.dumps(self.batch["cells"], sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+        self.assertEqual(digest, "557483f05201b155025045aaeaf6d662006ed5e35bf82ec19cdd1bcd179a8468")
         self.assertEqual(self.lenses["landcover_tree_share"]["values"], self.world["pct"]["forest"])
-        self.assertEqual(sum(value is not None for value in self.lenses["landcover_tree_share"]["values"]), 192)
+        self.assertGreaterEqual(sum(value is not None for value in self.lenses["landcover_tree_share"]["values"]), 192)
         for cell, cover in enumerate(self.world["cover"]):
             if cover is None:
                 self.assertNotIn(str(cell), self.doc["cells"])
