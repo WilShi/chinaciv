@@ -26,7 +26,7 @@ LEVELS = ("PASS", "NOTE", "WARN", "FAIL")
 BASELINE_SOURCES = {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population"}
 PHASE3_SOURCES = {"etopo_china", "natural_earth_hydro", "natural_earth_transport", "wri_power", "usgs_mrds", "ourairports", "caac_2024", "usgs_earthquakes"}
 PHASE4A_SOURCES = {"nbs_yearbook_2025", "nbs_census_2020"}
-PHASE4B_SOURCES = {"datav_cities", "moe_2026", "double_first_class_2022"}
+PHASE4B_SOURCES = {"datav_cities", "moe_2026", "double_first_class_2022", "mof_defence_2025", "mva_veterans_2024"}
 EXPECTED_SOURCES = BASELINE_SOURCES | PHASE3_SOURCES | PHASE4A_SOURCES | PHASE4B_SOURCES
 CORE_LENSES = {"gdp", "population", "city_population", "elevation", "water_depth", "relief", "earthquakes"}
 # Every official lens is a cell expansion of one explicitly named province field.
@@ -47,7 +47,7 @@ OFFICIAL_LENSES = {
 }
 EXPECTED_LENSES = CORE_LENSES | set(OFFICIAL_LENSES)
 NBS_YEARBOOK_FILES = {"left.htm", "C03-09.jpg", "C02-05.jpg", "C04-03.jpg", "C06-18.jpg", "C25-02.jpg", "C20-07.jpg", "C21-14.jpg", "C22-03.jpg", "C23-25.jpg", "C16-13.jpg"}
-NBS_CENSUS_FILES = {"left.htm", "A0105.jpg", "A0106.jpg", "A0701.jpg"}
+NBS_CENSUS_FILES = {"left.htm", "A0105.jpg", "A0106.jpg", "A0701.jpg", "fu0101.jpg", "fu0103.jpg"}
 
 
 class Report:
@@ -538,7 +538,7 @@ def check_sources(r, sources):
     if set(source_list_ids) != EXPECTED_SOURCES or len(source_list_ids) != len(EXPECTED_SOURCES):
         missing = sorted(EXPECTED_SOURCES - set(source_list_ids))
         extra = sorted(set(source_list_ids) - EXPECTED_SOURCES)
-        r.fail(f"sources.json: expected 4 baseline + 8 physical/Phase 3 + 2 Phase 4A + 3 Phase 4B sources; missing={missing}, extra={extra}")
+        r.fail(f"sources.json: expected 4 baseline + 8 physical/Phase 3 + 2 Phase 4A + 5 Phase 4B sources; missing={missing}, extra={extra}")
     for source in sources:
         if not need_keys(r, f"sources.json {source.get('id')}", source, ["id", "title", "publisher", "homepage", "license", "description", "used_for", "vintage", "files"]):
             continue
@@ -858,6 +858,63 @@ def check_wonders(r, doc, states, world):
     r.ok(f"wonders.json: {len(doc['wonders'])} designation-based university wonders; city centres are schematic, not campuses")
 
 
+def check_military(r, doc):
+    keys = ["version", "status", "sources", "vintage", "rules", "national", "components", "installations", "ranges", "states", "cities", "unavailable", "note"]
+    if not need_keys(r, "military.json", doc, keys):
+        return
+    expected_sources = ["mof_defence_2025", "mva_veterans_2024", "nbs_census_2020"]
+    if doc["version"] != 2 or doc["status"] != "partial_phase_4b" or doc["sources"] != expected_sources:
+        r.fail("military.json: wrong national-only Phase 4B provenance contract")
+    if doc["components"] or doc["installations"] or doc["ranges"] or doc["states"] or doc["cities"]:
+        r.fail("military.json: installations/ranges/regional personnel/geolocation must remain empty")
+    if any(value is not None for value in doc["unavailable"].values()):
+        r.fail("military.json: unsupported regional personnel/ethnicity/veteran fields must remain null")
+    if "不是零" not in doc["note"] or "不推断" not in doc["note"]:
+        r.fail("military.json: empty-map/not-zero and no-inference caveats missing")
+    try:
+        expenditure = json.loads((INTERIM / "mof_defence_2025.json").read_text())["data"]["record"]
+        veterans = json.loads((INTERIM / "mva_veterans_2024.json").read_text())["data"]["record"]
+        tables = json.loads((INTERIM / "nbs_census_2020.json").read_text())["data"]["tables"]
+    except (OSError, KeyError, json.JSONDecodeError) as exc:
+        r.fail(f"military.json: cannot rederive national sources: {exc}")
+        return
+    national = doc["national"]
+    if national.get("defence_expenditure") != expenditure:
+        r.fail("military.json: MOF national final defence expenditure row mismatch")
+    if national.get("veterans") != veterans or veterans["people"] != 39000000 or veterans["approximate"] is not True:
+        r.fail("military.json: MVA approximate national veteran context mismatch")
+    age_order = ["total", "under_18"] + [f"age_{age}" for age in range(18, 60)] + ["age_60_plus"]
+    education_order = ["total", "primary", "junior_secondary", "senior_secondary", "college", "bachelor", "master", "doctorate"]
+    expected_age = [{
+        "id": row_id, "name": tables["fu0101"]["values"][row_id]["name"],
+        "total": tables["fu0101"]["values"][row_id]["values"]["active_duty_total"],
+        "male": tables["fu0101"]["values"][row_id]["values"]["active_duty_male"],
+        "female": tables["fu0101"]["values"][row_id]["values"]["active_duty_female"],
+    } for row_id in age_order]
+    expected_education = [{
+        "id": row_id, "name": tables["fu0103"]["values"][row_id]["name"],
+        "count": tables["fu0103"]["values"][row_id]["values"]["active_duty_education_count"],
+    } for row_id in education_order]
+    census = national.get("active_duty_census_2020", {})
+    if census.get("scope") != "national" or census.get("standard_time") != "2020-11-01 00:00" or census.get("unit") != "people":
+        r.fail("military.json: active-duty census must remain national people at the 2020 standard time")
+    if census.get("age_rows") != expected_age or census.get("education_rows") != expected_education:
+        r.fail("military.json: census age/education rows differ from double-verified source extracts")
+    if len(expected_age) != 45 or len(expected_education) != 8:
+        r.fail("military.json: census appendix row inventory mismatch")
+    else:
+        total = expected_age[0]
+        if (census.get("total"), census.get("male"), census.get("female")) != (2000000, 1923562, 76438):
+            r.fail("military.json: active-duty national total/sex controls mismatch")
+        if sum(row["total"] for row in expected_age[1:]) != total["total"] or sum(row["male"] for row in expected_age[1:]) != total["male"] or sum(row["female"] for row in expected_age[1:]) != total["female"]:
+            r.fail("military.json: active-duty age rows do not reconcile to published controls")
+        if any(row["male"] + row["female"] != row["total"] for row in expected_age[1:]):
+            r.fail("military.json: active-duty age sex arithmetic mismatch")
+        if expected_education[0]["count"] != total["total"] or sum(row["count"] for row in expected_education[1:]) != total["total"]:
+            r.fail("military.json: active-duty education rows do not reconcile to 2,000,000")
+    r.ok("military.json: national MOF/MVA/census aggregates only; no bases, ranges, regional personnel or inferred geolocation")
+
+
 def check_empty(r, name, doc):
     if name in {"resources.json", "infrastructure.json", "disasters.json", "citizens.json", "districts.json"}:
         r.fail(f"{name}: populated contract was replaced by an empty/legacy output")
@@ -941,6 +998,8 @@ def run(web_dir=WEB_DATA, interim_dir=INTERIM, quiet=False, builder_checks_=None
             check_citizens(r, doc, docs["states.json"], docs["nation.json"])
         elif name == "districts.json" and doc.get("status") == "partial_phase_4a":
             check_districts(r, doc, docs["cities.json"], docs["nation.json"])
+        elif name == "military.json" and doc.get("status") == "partial_phase_4b":
+            check_military(r, doc)
         elif name == "wonders.json" and doc.get("status") == "partial_phase_4b":
             check_wonders(r, doc, ctx, docs["world.json"])
         elif doc.get("status") == "partial_phase_3":

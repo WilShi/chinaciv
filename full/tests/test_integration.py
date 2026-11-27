@@ -27,8 +27,8 @@ class IntegrationTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
             first = self.build(Path(a))
             second = self.build(Path(b))
-        self.assertEqual(len(first), 33)
-        self.assertTrue({"interim/nbs_yearbook_2025.json", "interim/nbs_census_2020.json", "interim/datav_cities.json", "interim/moe_2026.json", "interim/double_first_class_2022.json", "web/citizens.json", "web/districts.json", "web/wonders.json"} <= set(first))
+        self.assertEqual(len(first), 35)
+        self.assertTrue({"interim/nbs_yearbook_2025.json", "interim/nbs_census_2020.json", "interim/datav_cities.json", "interim/moe_2026.json", "interim/double_first_class_2022.json", "interim/mof_defence_2025.json", "interim/mva_veterans_2024.json", "web/citizens.json", "web/districts.json", "web/wonders.json", "web/military.json"} <= set(first))
         self.assertEqual(first, second)
         raw_after = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in RAW.iterdir() if p.is_file()}
         self.assertEqual(raw_before, raw_after)
@@ -37,9 +37,9 @@ class IntegrationTest(unittest.TestCase):
 
     def test_pipeline_inventory_and_optional_contract_discovery(self):
         result = subprocess.run([sys.executable, "-m", "pipeline", "list"], cwd=ROOT, text=True, capture_output=True, check=True)
-        for source in ("datav_provinces", "natural_earth_cities", "datav_cities", "moe_2026", "double_first_class_2022"):
+        for source in ("datav_provinces", "natural_earth_cities", "datav_cities", "moe_2026", "double_first_class_2022", "mof_defence_2025", "mva_veterans_2024"):
             self.assertIn(source, result.stdout)
-        for builder in ("world", "cities", "states", "lenses", "optional", "wonders", "catalog"):
+        for builder in ("world", "cities", "states", "lenses", "optional", "wonders", "military", "catalog"):
             self.assertIn(builder, result.stdout)
 
 

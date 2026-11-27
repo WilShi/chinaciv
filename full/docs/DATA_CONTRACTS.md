@@ -98,7 +98,7 @@ Version 2, `kind: "recorded_physical_earthquakes"`, `status: "partial_phase_3"`.
 
 ## `sources.json`
 
-Seventeen entries: the four baseline IDs, `etopo_china`, `natural_earth_hydro`, `wri_power`, `usgs_mrds`, `natural_earth_transport`, `ourairports`, `caac_2024`, `usgs_earthquakes`, `nbs_yearbook_2025`, `nbs_census_2020`, `datav_cities`, `moe_2026`, and `double_first_class_2022`. Baseline files keep `retrieved: null` because the task cache has no recorded timestamp. The 31 preserved DataV city/municipality response files also have `retrieved: null`; their URLs, sizes and hashes are still checked. Other new files have actual retrieval UTC, content type, request/final URL and hashes. The frozen MOE XLS/PDF URLs use the publisher's recorded HTTP endpoints rather than being relabelled HTTPS. Source metadata includes units, vintages, CRS/datums and licence/source caveats. NBS entries also enumerate the exact reviewed JPG inventory and review provenance. The Almanac renders these fields.
+Nineteen entries: the four baseline IDs, `etopo_china`, `natural_earth_hydro`, `wri_power`, `usgs_mrds`, `natural_earth_transport`, `ourairports`, `caac_2024`, `usgs_earthquakes`, `nbs_yearbook_2025`, `nbs_census_2020`, `datav_cities`, `moe_2026`, `double_first_class_2022`, `mof_defence_2025`, and `mva_veterans_2024`. Baseline files keep `retrieved: null` because the task cache has no recorded timestamp. The 31 preserved DataV city/municipality response files also have `retrieved: null`; their URLs, sizes and hashes are still checked. Other new files have actual retrieval UTC, content type, request/final URL and hashes. The frozen MOE XLS/PDF URLs use the publisher's recorded HTTP endpoints rather than being relabelled HTTPS. Source metadata includes units, vintages, CRS/datums and licence/source caveats. NBS entries also enumerate the exact reviewed JPG inventory and review provenance, including national active-duty appendix tables `fu0101` and `fu0103`. The Almanac renders these fields.
 
 ## `wonders.json` (Phase 4B populated contract)
 
@@ -114,12 +114,22 @@ Version 2, `status: "partial_phase_4b"`, with `sources: ["datav_cities", "datav_
 - `national.count == 143`, `national.unmapped == 4`, and the note/rule text preserve both the designation-not-ranking and schematic-centre-not-campus caveats.
 - The Culture advisor provides search and map links for all 143 records and lists all four unmapped names. Map glyphs, tooltips and click panels use the same source semantics. The checker rederives identities, disciplines, centres, projected positions, source IDs and unavailable fields; tamper tests prove it rejects rank/R&D/campus substitutions.
 
+## `military.json` (Phase 4B national-only populated contract)
+
+Version 2, `status: "partial_phase_4b"`, with sources `mof_defence_2025`, `mva_veterans_2024`, and `nbs_census_2020`.
+
+- `national.defence_expenditure` preserves the MOF **2025 national general public budget** row: unit 亿元, budget 18,121.19, final 18,106.23, final million CNY 1,810,623, budget execution 99.9%, previous-final ratio 107.1%, final-accounts status and 2026-09-16 publication. It is not added to a central-government table or allocated to provinces.
+- `national.veterans` preserves the MVA article's national **approximate** 39,000,000 people with `approximate: true`; methodology/registry coverage are null. It is not an exact census/register total or a province/county series.
+- `national.active_duty_census_2020` is national-only at standard time `2020-11-01 00:00`, unit people. Published controls are total 2,000,000, male 1,923,562 and female 76,438. Forty-four age rows plus the total row have 135 double-verified total/male/female cells; every age row reconciles by sex and all rows sum to the controls. Seven education categories plus the total have eight double-verified cells and sum to 2,000,000. Published row order is explicit and does not rely on alphabetically sorted interim JSON keys.
+- `components`, `installations`, and `ranges` are empty; `states` and `cities` are empty objects. These do not mean zero bases/ranges/personnel. `unavailable` keeps installations, ranges, province/city personnel, provincial defence contracts, county veterans and active-duty ethnicity null. No geolocation, duty station or inferred personnel distribution is emitted.
+- The Military advisor displays only these national public aggregates and their caveats. The checker rederives every value and rejects fake installations, nonnull unavailable fields and altered MOF/census rows.
+
 ## Honest optional/WIP contracts
 
 Every remaining empty file has `status: "empty_phase_1"`, a Chinese note that empty does not mean zero, and no US records.
 
 - `counties.json`: `vintage`, `fields`, `columns`, `rows: []`; the schema remains loadable without relabelling provinces.
-- `military.json`: empty installations/ranges/states/cities/components.
+- `military.json` is **not empty** in Phase 4B; its national-only aggregate contract is described above, while its map arrays remain empty and are not zero.
 - `trade.json`: empty zones/routes/modes/commodities/units; null vintage/year. Freight OD is unavailable, not zero.
 - `wonders.json` is **not empty** in Phase 4B; its populated designation contract is described above.
 - `citizens.json` and `districts.json` are **not empty** in Phase 4A; they have separate populated contracts described below. The generic optional builder cannot replace them with empty legacy output.

@@ -171,8 +171,8 @@ try {
   await page.locator("#notice-sources").click();
   check("sources dialog opens", await page.locator("#pedia").isVisible());
   const sourceText = await page.locator("#pedia-body").innerText();
-  check("all seventeen source bibliographies and checksums visible", ["DataV", "Natural Earth", "GDP", "人口", "ETOPO1", "WRI", "MRDS", "OurAirports", "CAAC", "国家统计局", "人口普查年鉴", "普通高等学校", "双一流", "SHA-256"].every((s) => sourceText.includes(s)));
-  check("source page has seventeen documented source entries", await page.locator("#pedia-body h4").count() === 17);
+  check("all nineteen source bibliographies and checksums visible", ["DataV", "Natural Earth", "GDP", "人口", "ETOPO1", "WRI", "MRDS", "OurAirports", "CAAC", "国家统计局", "人口普查年鉴", "普通高等学校", "双一流", "财政部", "退役军人", "SHA-256"].every((s) => sourceText.includes(s)));
+  check("source page has nineteen documented source entries", await page.locator("#pedia-body h4").count() === 19);
   check("ETOPO final URL, metres and exact hash are documented", sourceText.includes("d90330fedcd183c5786d4b746636022424bffc8f28cadc7063fffa2ba4a2c0e2") && sourceText.includes("coastwatch.pfeg.noaa.gov/erddap") && sourceText.includes("metres"));
   await page.locator("#pedia [data-close]").click();
   check("sources dialog closes", !(await page.locator("#pedia").isVisible()));
@@ -370,7 +370,7 @@ try {
   await page.keyboard.press("Escape");
   await page.locator("#btn-pedia").click();
   await page.locator('#pedia-nav [data-page="高级模块"]').click();
-  check("Almanac documents Phase 4B sources and lenses", (await page.locator("#pedia-body").innerText()).includes("17 个来源") && (await page.locator("#pedia-body").innerText()).includes("19 个透镜"));
+  check("Almanac documents Phase 4B sources and lenses", (await page.locator("#pedia-body").innerText()).includes("19 个来源") && (await page.locator("#pedia-body").innerText()).includes("19 个透镜"));
   await page.keyboard.press("Escape");
 
   // Phase 4B: official Double First-Class designations and schematic, non-campus city-centre placement.
@@ -418,6 +418,33 @@ try {
   check("wonder click opens exact official identity and caveats", wonderPanel.includes("北京大学") && wonderPanel.includes("4111010001") && wonderPanel.includes("不是排名") && wonderPanel.includes("非校园"), wonderPanel);
   await page.keyboard.press("Escape");
   await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase4b-wonder-map.png") });
+
+  const defenceContract = await page.evaluate(() => {
+    const doc = window.__app.data.military;
+    return {
+      status: doc.status,
+      final: doc.national.defence_expenditure.final,
+      unit: doc.national.defence_expenditure.unit,
+      veterans: doc.national.veterans.people,
+      approximate: doc.national.veterans.approximate,
+      census: doc.national.active_duty_census_2020.total,
+      ageRows: doc.national.active_duty_census_2020.age_rows.length,
+      educationRows: doc.national.active_duty_census_2020.education_rows.length,
+      emptyMaps: doc.installations.length === 0 && doc.ranges.length === 0 && Object.keys(doc.states).length === 0 && Object.keys(doc.cities).length === 0,
+      nullGaps: Object.values(doc.unavailable).every((v) => v === null),
+    };
+  });
+  check("national defence/census aggregates retain exact scope and empty maps", defenceContract.status === "partial_phase_4b" && defenceContract.final === 18106.23 && defenceContract.unit === "100 million CNY" && defenceContract.census === 2000000 && defenceContract.ageRows === 45 && defenceContract.educationRows === 8 && defenceContract.emptyMaps && defenceContract.nullGaps, defenceContract);
+  await page.locator("#btn-advisors").click(); await page.waitForTimeout(300);
+  await page.locator('.adv-tabs [data-adv="military"]').click(); await page.waitForTimeout(350);
+  const defenceText = await page.locator(".adv-main").innerText();
+  check("Military advisor shows MOF national final expenditure", await page.locator("[data-defence-final]").getAttribute("data-defence-final") === "18106.23" && defenceText.includes("18,121.19") && defenceText.includes("18,106.23") && defenceText.includes("全国一般公共预算支出决算"), defenceText.slice(0, 900));
+  check("Military advisor labels veteran stock as approximate", await page.locator("[data-veterans-approximate]").getAttribute("data-veterans-approximate") === "39000000" && defenceText.includes("约 39,000,000 人") && defenceText.includes("不是精确普查或登记总数"));
+  check("Military advisor distinguishes 2020 census from current personnel", await page.locator("[data-active-duty-total]").getAttribute("data-active-duty-total") === "2000000" && defenceText.includes("2020-11-01 00:00") && defenceText.includes("不是当前人数"));
+  check("Military advisor shows exact national education rows", (await page.locator('[data-education="doctorate"]').innerText()).includes("24,987") && (await page.locator('[data-education="doctorate"]').innerText()).includes("1.25%"));
+  check("Military advisor keeps regional personnel and installations unavailable", defenceText.includes("不表示中国为零") && defenceText.includes("没有省级/城市现役或退役人员") && await page.locator("[data-military-empty]").count() === 1);
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase4b-defence.png") });
+  await page.locator(".adv-close").click();
 
   check("optional counties contract is explicitly empty", await page.evaluate(async () => (await window.__app.loadCounties()).status === "empty_phase_1"));
   check("extension API exposes static and overlay layers", await page.evaluate(() => window.__app.staticLayers().some((l) => l.id === "china-source-outlines") && !!window.__app.china.inset));

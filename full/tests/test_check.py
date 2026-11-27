@@ -101,6 +101,22 @@ class CheckTest(unittest.TestCase):
             self.assertIn("DataV schematic centre/adcode mismatch", messages)
             self.assertIn("schematic city-centre caveat missing", messages)
 
+    def test_tampered_military_national_scope_and_geolocation_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            web = Path(tmp) / "web"
+            shutil.copytree(DATA, web)
+            military = json.loads((web / "military.json").read_text())
+            military["national"]["defence_expenditure"]["final"] += 1
+            military["installations"].append({"name": "invented", "cell": 0})
+            military["unavailable"]["province_or_city_personnel"] = 0
+            (web / "military.json").write_text(json.dumps(military))
+            report = check.run(web, quiet=True, builder_checks_=[])
+            self.assertTrue(report.failed)
+            messages = "\n".join(message for _, message in report.lines)
+            self.assertIn("installations/ranges/regional personnel/geolocation must remain empty", messages)
+            self.assertIn("unsupported regional personnel/ethnicity/veteran fields must remain null", messages)
+            self.assertIn("MOF national final defence expenditure row mismatch", messages)
+
     def test_builder_check_protocol(self):
         report = check.run(quiet=True, builder_checks_=[("demo", lambda wd: [("PASS", "ok"), ("note", "note")])])
         self.assertIn(("PASS", "demo: ok"), report.lines)

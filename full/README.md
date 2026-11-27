@@ -21,6 +21,7 @@ Current capabilities include:
 - Bilingual province/city search, pan/zoom/reset, clickable records, source/vintage-aware panels, City View, nine Advisors + Explorer, sharing, mobile layout and an Almanac with exact source provenance.
 - Official NBS 2025 yearbook and 2020 census data: 31 provincial citizen contexts, 33 reviewed administrative-city joins and 3 explicitly unmapped source rows. Province census context is never relabelled as city/county observations.
 - Official 2022 second-round Double First-Class designations: 143 institutions exactly matched to the MOE 2026 ordinary higher-education list and 4 explicitly unmapped names. All displayed points are schematic DataV city/municipality centres, never campus coordinates; designation order is not an R&D, R1, enrollment or commercial ranking.
+- Lawful national public defence context: MOF 2025 final national defence expenditure, an approximate national veteran stock from MVA, and national 2020 census active-duty age/education aggregates. No bases, ranges, provincial/city personnel, duty-station geolocation or inferred distributions are emitted.
 - Original development art gallery and a China-specific 30-second trailer storyboard with the original synthesized soundtrack. A full 900-frame MP4 release encode is a separate release-gate task, not claimed here.
 
 ## Rebuild from immutable inputs
@@ -66,6 +67,13 @@ The Phase 4B MOE/designation transcriptions can also be compared row-by-row with
 PYTHONPATH=.ocr-tools python3 tests/review_phase4b_sources.py
 ```
 
+The national active-duty census appendix has its own review generator. It accepts only double-OCR matches whose age/sex and education components reconcile exactly to the published national controls:
+
+```bash
+PYTHONPATH=.ocr-tools python3 tests/ocr_nbs_tables.py nbs_census_2020 fu0101.jpg fu0103.jpg
+PYTHONPATH=. python3 tests/review_defence_census.py
+```
+
 ## Verify
 
 ```bash
@@ -78,11 +86,11 @@ node web/dev/trailer/mp4.test.js
 
 Current Phase 4B verification:
 
-- Full Python: **78/78 tests pass** in 119.882 s, including source/OCR provenance, official designation/institution rederivation, schematic-centre placement, tamper cases and two deterministic builds. The separate root MVP suite also passes **15/15**.
-- Deterministic integration: two independent offline builds produce identical SHA-256 hashes for **33 JSON outputs**, with root raw inputs and every cache file unchanged. A fresh `python3 -m pipeline all --offline` also passes **13 PASS / 0 WARN / 0 FAIL**.
+- Full Python: **84/84 tests pass** in 121.268 s, including source/OCR provenance, official designation/institution rederivation, schematic-centre placement, national defence/census arithmetic, tamper cases and two deterministic builds. The separate root MVP suite also passes **15/15**.
+- Deterministic integration: two independent offline builds produce identical SHA-256 hashes for **35 JSON outputs**, with root raw inputs and every cache file unchanged. A fresh `python3 -m pipeline all --offline` also passes **14 PASS / 0 WARN / 0 FAIL** across 19 sources.
 - JavaScript unit tests: **5/5 pass**; syntax checks cover **82/82** browser/development modules. The trailer MP4 muxer test exits successfully.
 - HTTP smoke: **102/102 requests pass** with nonempty valid content.
-- Real Chromium/Playwright: **129/129 assertions pass** in Chromium 149.0.7827.55, with zero console errors and failed resource responses. Coverage includes 143/4 designation reconciliation, Culture search/map links, wonder glyph tooltip/click caveats, airport/wonder z-order, NBS/Wikipedia separation, City View, Explorer, physical/resource layers, share images, mobile, art gallery and trailer preview/soundtrack.
+- Real Chromium/Playwright: **135/135 assertions pass** in Chromium 149.0.7827.55, with zero console errors and failed resource responses. Coverage includes 143/4 designation reconciliation, Culture search/map links, wonder glyph tooltip/click caveats, national defence/census aggregates and empty-map semantics, airport/wonder z-order, NBS/Wikipedia separation, City View, Explorer, physical/resource layers, share images, mobile, art gallery and trailer preview/soundtrack.
 - `python3 -m pipeline package` validates the static site and source archive; generated `dist/` and `chinaciv.zip` are ignored by git.
 
 Check every JavaScript file:
@@ -105,11 +113,12 @@ python3 -m pipeline package
 - **2020 census:** age, education and migration are province-only, full-count contexts. Rejected or unverified rows, including Tibet's missing fields, remain null. Long-form industry/occupation data are not treated as current total jobs.
 - **Cities:** 80 Natural Earth points use `pop_max` with varying definitions/vintages. Reviewed NBS administrative-city indicators are separate joins, including municipal counties, and are not divided by Natural Earth population or converted to employment districts.
 - **University wonders:** the official 2022 second-round Double First-Class list has 147 designations. Exactly 143 match a MOE 2026 ordinary institution name; Shanghai Sport University's former name and three military institutions remain explicitly unmapped rather than being forced onto another record. `list_order` preserves school-code order and `rank` is null. Disciplines and the Peking/Tsinghua self-defined flags come from the official PDF. All markers are schematic DataV city/municipality centres, not campus coordinates. R&D, R1 and enrollment are null and unavailable.
+- **National defence/census context:** MOF's 2025 national general-public-budget final defence expenditure is 18,106.23 亿元 (1,810,623 million CNY), not a provincial allocation or central-only table. MVA's 39 million veterans is an approximate article figure, not an exact registry/census total. The 2020 census active-duty age/education rows are national published counts at the 2020 standard time, not current personnel. Empty installations/ranges/states/cities do not mean zero.
 - **Elevation/hydrography:** ETOPO1 supplies coarse global elevation/depth, not an official Chinese survey or navigational depth. Natural Earth v5.1.2 hydrography is generalized and does not prove direction, discharge or a connected river network.
 - **Power/minerals:** selected WRI facilities are mapped records, not a current official operating register. MRDS describes deposits, not mine production. No additive mineral value is inferred.
 - **Transport/airports:** Natural Earth roads/rail are generalized lines, not navigation or traffic statistics. CAAC passenger journeys, cargo/mail tonnes and movements are preserved separately; 65 reviewed joins are used and 198 unmatched rows remain explicit.
 - **Earthquakes:** USGS catalogue events are physical records, not disaster declarations, casualties, losses or hazard ratings. Offshore counts, true land zeros and other-water nulls have distinct meanings.
-- **Still unavailable:** counties, military installations/ranges, freight OD, shale polygons and operating-mine production remain explicit empty states, not zero. Coastal-port throughput and national defence/census aggregate extensions remain unimplemented. ESA WorldCover is not ingested; cover placeholders are not measured zero coverage.
+- **Still unavailable:** counties, military installations/ranges, freight OD, shale polygons and operating-mine production remain explicit empty states, not zero. Coastal-port throughput and rail-only province OD remain unimplemented. ESA WorldCover is not ingested; cover placeholders are not measured zero coverage.
 - **Map compliance:** DataV is technical demonstration geometry, not approved standard-map data. Public production deployment requires approved standard-map data and applicable Chinese map review/compliance.
 - **Trailer:** preview, soundtrack synthesis and MP4 muxer checks pass; a complete 900-frame release encode has not yet been performed.
 
@@ -117,4 +126,4 @@ python3 -m pipeline package
 
 USACIV architecture and original code/art: Andrej Karpathy, MIT; see `LICENSE`. China-specific pipeline, data adaptation, labels and caveats are in this directory. DataV/Alibaba Cloud, Natural Earth, NBS/China Statistics Press, WRI, USGS, OurAirports, CAAC and secondary table maintainers retain their respective data rights. No game publisher affiliation or endorsement is implied.
 
-Evidence: `docs/PHASE1_REPORT.md`, `docs/PHASE2_REPORT.md`, `docs/PHASE3_REPORT.md`, `docs/PHASE4A_REPORT.md`, `docs/PHASE4B_REPORT.md`, `docs/browser-report.json`, `docs/DATA_CONTRACTS.md`, and `docs/NBS_GDP_2024_REVIEW.md`.
+Evidence: `docs/PHASE1_REPORT.md`, `docs/PHASE2_REPORT.md`, `docs/PHASE3_REPORT.md`, `docs/PHASE4A_REPORT.md`, `docs/PHASE4B_REPORT.md`, `docs/PHASE4B_DEFENCE_REPORT.md`, `docs/browser-report.json`, `docs/DATA_CONTRACTS.md`, and `docs/NBS_GDP_2024_REVIEW.md`.

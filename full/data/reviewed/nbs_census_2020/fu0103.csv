@@ -1,0 +1,9 @@
+id,name,field,value,unit,year,universe,sample,ocr_initial,ocr_second,double_ocr_match,ne_id
+total,总计,active_duty_education_count,2000000,people,2020,national active-duty military personnel,2020 census national active-duty appendix,2000000,2000000,true,
+primary,小学,active_duty_education_count,91,people,2020,national active-duty military personnel,2020 census national active-duty appendix,91,91,true,
+junior_secondary,初中,active_duty_education_count,68474,people,2020,national active-duty military personnel,2020 census national active-duty appendix,68474,68474,true,
+senior_secondary,高中,active_duty_education_count,795328,people,2020,national active-duty military personnel,2020 census national active-duty appendix,795328,795328,true,
+college,大学专科,active_duty_education_count,538168,people,2020,national active-duty military personnel,2020 census national active-duty appendix,538168,538168,true,
+bachelor,大学本科,active_duty_education_count,494195,people,2020,national active-duty military personnel,2020 census national active-duty appendix,494195,494195,true,
+master,硕士研究生,active_duty_education_count,78757,people,2020,national active-duty military personnel,2020 census national active-duty appendix,78757,78757,true,
+doctorate,博士研究生,active_duty_education_count,24987,people,2020,national active-duty military personnel,2020 census national active-duty appendix,24987,24987,true,

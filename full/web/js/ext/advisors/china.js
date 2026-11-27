@@ -141,6 +141,20 @@ function culture(ctx) {
   render();
 }
 
+function defence(ctx) {
+  const { app, el } = ctx;
+  const doc = app.data.military;
+  const expenditure = doc?.national?.defence_expenditure;
+  const veterans = doc?.national?.veterans;
+  const census = doc?.national?.active_duty_census_2020;
+  if (!expenditure || !veterans || !census) { el.innerHTML = `<p class="adv-empty pad">全国公开国防 aggregate 不可用；不生成点位或人员估值。</p>`; return; }
+  el.innerHTML = `<h3>全国公开国防与退役军人背景</h3><p class="adv-callout">${esc(doc.note)}</p>
+    <section data-defence-national><h4>2025 年全国一般公共预算支出决算</h4><p class="adv-note">财政部，单位：亿元；全国口径，不与中央本级表相加，不分配到省份。</p><table><thead><tr><th>项目</th><th>预算数</th><th>决算数</th><th>决算/预算</th></tr></thead><tbody><tr data-defence-final="${expenditure.final}"><td>国防支出</td><td>${fmt(expenditure.budget)}</td><td><b>${fmt(expenditure.final)}</b></td><td>${fmt(expenditure.budget_execution_pct, "%")}</td></tr></tbody></table><p class="adv-note">决算数为上年决算数的 ${fmt(expenditure.previous_final_pct, "%")}；2026-09-16 发布。</p></section>
+    <section><h4>全国退役军人约数</h4><p data-veterans-approximate="${veterans.people}"><b>约 ${fmt(veterans.people)} 人</b></p><p class="adv-note">${esc(veterans.note)}</p></section>
+    <section data-active-duty-national><h4>2020 人口普查·全国现役军人附录</h4><p data-active-duty-total="${census.total}">标准时点 ${esc(census.standard_time)}；总计 <b>${fmt(census.total)} 人</b>，男 ${fmt(census.male)}，女 ${fmt(census.female)}。</p><p class="adv-note">${esc(census.note)}</p><h4>受教育程度（全国，人）</h4><table><thead><tr><th>类别</th><th>人数</th><th>构成</th></tr></thead><tbody>${census.education_rows.slice(1).map((row) => `<tr data-education="${row.id}"><td>${esc(row.name)}</td><td>${fmt(row.count)}</td><td>${(row.count / census.total * 100).toFixed(2)}%</td></tr>`).join("")}</tbody></table><details><summary>查看 44 行 published 年龄构成</summary><table><thead><tr><th>年龄</th><th>合计</th><th>男</th><th>女</th></tr></thead><tbody>${census.age_rows.slice(1).map((row) => `<tr><td>${esc(row.name)}</td><td>${fmt(row.total)}</td><td>${fmt(row.male)}</td><td>${fmt(row.female)}</td></tr>`).join("")}</tbody></table></details></section>
+    <p class="adv-callout" data-military-empty>installations=${doc.installations.length}、ranges=${doc.ranges.length} 只是未接入，不表示中国为零；没有省级/城市现役或退役人员、国防合同或县级退役军人推断。</p>`;
+}
+
 function land(ctx) {
   const { app, el } = ctx;
   const w = app.data.world;
@@ -198,6 +212,7 @@ export async function mountChinaAdvisor(ctx, adv, module) {
   if (adv.id === "knowledge") return socioDashboard(ctx, "教育与科研 · 官方核验数据", "大专及以上含专科、本科、硕士、博士；R&D 仅指规模以上工业企业，不能当作高校研发。", ["college", "students", "rd_exp", "rd_people"], true);
   if (adv.id === "commerce") return commerce(ctx);
   if (adv.id === "culture") return culture(ctx);
+  if (adv.id === "military") return defence(ctx);
   if (adv.id === "land") return land(ctx);
   if (adv.id === "explorer") return explorer(ctx);
   const { data, el } = ctx;

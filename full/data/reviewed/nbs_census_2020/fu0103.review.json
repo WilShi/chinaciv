@@ -1,0 +1,12 @@
+{
+  "table_title": "中国人民解放军现役军人的受教育程度构成",
+  "row_order_reviewed": true,
+  "verification": "two independent RapidOCR passes: original and autocontrast/sharpened image; exact normalized numeric token agreement",
+  "accepted_rows": 8,
+  "source_sha256": "075a55274aafee2cb496be05f5b3ec7d770ba6aa7e22cd721522bd2c796a9e5c",
+  "csv_sha256": "f2638fd4a0a12875952a8635f0bc5ac6d3b139c1dbbec03b23674db03224720e",
+  "ocr_original_sha256": "344c8fc017901a833776dadb297ba2b03f4e603773ed06fd2eb3b54f559dde25",
+  "ocr_enhanced_sha256": "b08ade5e7d7bbd2c1a2968e7480b754bb06a8a6e83d14323b63ed92e8d3989f7",
+  "notes": "National-only 2020 census appendix, unit 人. Total plus seven education categories match across original/enhanced OCR and sum exactly to 2,000,000. These are published national counts, not current personnel or provincial distributions.",
+  "rejected_fields": []
+}

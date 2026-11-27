@@ -1,8 +1,8 @@
 {
   "phase": "Phase 4B",
   "browser": "149.0.7827.55",
-  "assertions": 129,
-  "passed": 129,
+  "assertions": 135,
+  "passed": 135,
   "failed": 0,
   "consoleErrors": [],
   "failedRequests": [],
@@ -527,12 +527,12 @@
       "evidence": null
     },
     {
-      "name": "all seventeen source bibliographies and checksums visible",
+      "name": "all nineteen source bibliographies and checksums visible",
       "pass": true,
       "evidence": null
     },
     {
-      "name": "source page has seventeen documented source entries",
+      "name": "source page has nineteen documented source entries",
       "pass": true,
       "evidence": null
     },
@@ -1138,6 +1138,47 @@
       "evidence": "✕\n真实来源记录\n北京大学\n规则\t2022 第二轮双一流建设高校及建设学科\n教育部学校标识码\t4111010001\n名单所在地\t北京市\n示意位置\t北京市 DataV 城市中心（非校园坐标）\n建设学科\t由学校自主确定并自行公布\n名单顺序\t1 / 147（按学校代码排序，不是排名）\nR&D / R1 / 在校生\tnull / 未接入，不据此推断\n\nDataV 直辖市中心示意点，非校园/机构精确坐标\n\n来源与方法 ›"
     },
     {
+      "name": "national defence/census aggregates retain exact scope and empty maps",
+      "pass": true,
+      "evidence": {
+        "status": "partial_phase_4b",
+        "final": 18106.23,
+        "unit": "100 million CNY",
+        "veterans": 39000000,
+        "approximate": true,
+        "census": 2000000,
+        "ageRows": 45,
+        "educationRows": 8,
+        "emptyMaps": true,
+        "nullGaps": true
+      }
+    },
+    {
+      "name": "Military advisor shows MOF national final expenditure",
+      "pass": true,
+      "evidence": "军事顾问\n军事\n\n公开国防统计，点位保持未发布。\n\n全国公开国防与退役军人背景\n\n全国公开 aggregate 与空点位并存：installations/ranges/states/cities 为空不是零；不推断现役、退役或国防支出地区分布。\n\n2025 年全国一般公共预算支出决算\n\n财政部，单位：亿元；全国口径，不与中央本级表相加，不分配到省份。\n\n项目\t预算数\t决算数\t决算/预算\n国防支出\t18,121.19\t18,106.23\t99.9 %\n\n决算数为上年决算数的 107.1 %；2026-09-16 发布。\n\n全国退役军人约数\n\n约 39,000,000 人\n\n官方新闻文章的全国约数，不是精确普查或登记总数；不分配到省、市或县。\n\n2020 人口普查·全国现役军人附录\n\n标准时点 2020-11-01 00:00；总计 2,000,000 人，男 1,923,562，女 76,438。\n\n公开普查附录的全国现役军人年龄/教育构成；不是当前人数、驻地或省级分布。\n\n受教育程度（全国，人）\n类别\t人数\t构成\n小学\t91\t0.00%\n初中\t68,474\t3.42%\n高中\t795,328\t39.77%\n大学专科\t538,168\t26.91%\n大学本科\t494,195\t24.71%\n硕士研究生\t78,757\t3.94%\n博士研究生\t24,987\t1.25%\n查看 44 行 published 年龄构成\n\ninstallations=0、ranges=0 只是未接入，不表示中国为零；没有省级/城市现役或退役人员、国防合同或县级退役军人推断。"
+    },
+    {
+      "name": "Military advisor labels veteran stock as approximate",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Military advisor distinguishes 2020 census from current personnel",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Military advisor shows exact national education rows",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "Military advisor keeps regional personnel and installations unavailable",
+      "pass": true,
+      "evidence": null
+    },
+    {
       "name": "optional counties contract is explicitly empty",
       "pass": true,
       "evidence": null
@@ -1193,7 +1234,7 @@
         "lufs": -16.02,
         "truePeakDb": -1.44,
         "samplePeakDb": -1.45,
-        "renderMs": 11778,
+        "renderMs": 12879,
         "nodes": 1164,
         "chords": [
           0,

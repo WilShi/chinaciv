@@ -138,8 +138,8 @@ class ChinaCoreTest(unittest.TestCase):
             self.assertIn("null", lens["note"])
 
     def test_sources_have_real_cache_checksums(self):
-        self.assertEqual(len(self.sources), 17)
-        self.assertEqual({s["id"] for s in self.sources}, {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population", "etopo_china", "natural_earth_hydro", "wri_power", "usgs_mrds", "natural_earth_transport", "ourairports", "caac_2024", "usgs_earthquakes", "nbs_yearbook_2025", "nbs_census_2020", "datav_cities", "moe_2026", "double_first_class_2022"})
+        self.assertEqual(len(self.sources), 19)
+        self.assertEqual({s["id"] for s in self.sources}, {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population", "etopo_china", "natural_earth_hydro", "wri_power", "usgs_mrds", "natural_earth_transport", "ourairports", "caac_2024", "usgs_earthquakes", "nbs_yearbook_2025", "nbs_census_2020", "datav_cities", "moe_2026", "double_first_class_2022", "mof_defence_2025", "mva_veterans_2024"})
         for source in self.sources:
             self.assertTrue(source["homepage"].startswith("https://"))
             self.assertGreaterEqual(len(source["files"]), 1)
@@ -162,7 +162,7 @@ class ChinaCoreTest(unittest.TestCase):
                     self.assertIsNone(f["retrieved"])
 
     def test_optional_layers_are_explicitly_empty_not_zero(self):
-        for name, key in {"counties": "rows", "military": "installations", "trade": "routes"}.items():
+        for name, key in {"counties": "rows", "trade": "routes"}.items():
             doc = load(name)
             self.assertEqual(doc["status"], "empty_phase_1")
             self.assertEqual(doc[key], [])
@@ -185,6 +185,12 @@ class ChinaCoreTest(unittest.TestCase):
         self.assertEqual(len(wonders["unmapped_institutions"]), 4)
         self.assertTrue(all(w["rank"] is None for w in wonders["wonders"]))
         self.assertTrue(all("非校园" in w["metrics"]["point_accuracy"] for w in wonders["wonders"]))
+        military = load("military")
+        self.assertEqual(military["status"], "partial_phase_4b")
+        self.assertEqual(military["national"]["defence_expenditure"]["final"], 18106.23)
+        self.assertEqual(military["national"]["active_duty_census_2020"]["total"], 2000000)
+        self.assertEqual(military["installations"], [])
+        self.assertEqual(military["ranges"], [])
 
     def test_no_us_production_metrics_or_labels_in_china_data(self):
         text = "\n".join(p.read_text(encoding="utf-8") for p in DATA.glob("*.json"))

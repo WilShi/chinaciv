@@ -1,0 +1,12 @@
+{
+  "table_title": "中国人民解放军现役军人的年龄构成",
+  "row_order_reviewed": true,
+  "verification": "two independent RapidOCR passes: original and autocontrast/sharpened image; exact normalized numeric token agreement",
+  "accepted_rows": 135,
+  "source_sha256": "f168efbe904515c9308d33a66a450785b954058ee1b4d6474ee8d5c6fcf6a03d",
+  "csv_sha256": "8fdc1ddbc986424444a435d3254d2d759480af0625b25408f75404770bc96d3e",
+  "ocr_original_sha256": "e2703c5de924e84a43b1a4d82a745318f6ce494813addbe4cf769f9c94d8e73e",
+  "ocr_enhanced_sha256": "c5dc2b42ead044e0f8d19d9003ff46d7c8947d041446e310f9b0cec2aff88832",
+  "notes": "National-only 2020 census appendix, unit 人. All 45 published rows (total plus 44 age rows) and all three columns match across original/enhanced OCR. Every age row male+female equals total; all age rows sum exactly to the published national total and sex controls. No regional/duty-station inference.",
+  "rejected_fields": []
+}
