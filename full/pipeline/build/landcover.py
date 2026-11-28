@@ -1,4 +1,4 @@
-"""Phase 5B/5F/5G/5H ESA WorldCover sampled shares on the existing China hex grid.
+"""Phase 5B/5F/5G/5H/5I ESA WorldCover sampled shares on the existing China hex grid.
 
 This module is a calculation helper imported by world.py (not an independently
 registered builder), avoiding two writers for world.json. Source TIFFs remain
@@ -135,12 +135,13 @@ def aggregate_cell(reader, shape, grid, proj, target_cell, source_polygons=None)
 
 def worldcover_batch_specs(source):
     """Ordered historical/additive scopes; each source pixel belongs to exactly one."""
-    phase5f, phase5g, phase5h = source["phase_5f_batch"], source["phase_5g_batch"], source["phase_5h_batch"]
+    phase5f, phase5g, phase5h, phase5i = source["phase_5f_batch"], source["phase_5g_batch"], source["phase_5h_batch"], source["phase_5i_batch"]
     return [
         {"id": "phase5b_jiangsu_zhejiang", "province_adcodes": phase5f["base_province_adcodes"], "tile_files": phase5f["base_tile_files"], "new_cache_tile_files": []},
         {"id": "phase5f_anhui_shanghai", "province_adcodes": phase5f["added_province_adcodes"], "tile_files": phase5f["tile_files"], "new_cache_tile_files": phase5f["added_tile_files"]},
         {"id": "phase5g_shandong", "province_adcodes": phase5g["added_province_adcodes"], "tile_files": phase5g["tile_files"], "new_cache_tile_files": phase5g["added_tile_files"]},
         {"id": "phase5h_jiangxi", "province_adcodes": phase5h["added_province_adcodes"], "tile_files": phase5h["tile_files"], "new_cache_tile_files": phase5h["added_tile_files"]},
+        {"id": "phase5i_fujian", "province_adcodes": phase5i["added_province_adcodes"], "tile_files": phase5i["tile_files"], "new_cache_tile_files": phase5i["added_tile_files"]},
     ]
 
 
@@ -218,10 +219,10 @@ def aggregate_worldcover(source, world, province_documents):
             "no_data_samples_by_cell": {str(i): value for i, value in enumerate(batch_no_data[batch]) if value},
         }
     document = {
-        "version": 4, "status": "partial_phase_5h", "source": "worldcover_2021",
-        "scope": "上海市、江苏省、浙江省、安徽省、江西省与山东省省级多边形内 250m 源像素中心抽样；不是全国土地覆盖",
+        "version": 5, "status": "partial_phase_5i", "source": "worldcover_2021",
+        "scope": "上海市、江苏省、浙江省、安徽省、福建省、江西省与山东省省级多边形内 250m 源像素中心抽样；不是全国土地覆盖",
         "province_adcodes": source["province_adcodes"],
-        "phase_5f_batch": source["phase_5f_batch"], "phase_5g_batch": source["phase_5g_batch"], "phase_5h_batch": source["phase_5h_batch"],
+        "phase_5f_batch": source["phase_5f_batch"], "phase_5g_batch": source["phase_5g_batch"], "phase_5h_batch": source["phase_5h_batch"], "phase_5i_batch": source["phase_5i_batch"],
         "batches": batches,
         "reference_year": 2021, "crs": source["crs"], "source_resolution_m": 10,
         "sample_step_pixels": SAMPLE_STEP, "sample_spacing_m_nominal": 250,
@@ -249,6 +250,8 @@ def aggregate_worldcover(source, world, province_documents):
             "valid_samples_delta_from_phase_5f": sum(row["valid_samples"] for row in results if row) - source["phase_5g_batch"]["base_valid_samples"],
             "covered_cells_delta_from_phase_5g": len(covered_cells) - source["phase_5h_batch"]["base_covered_cells"],
             "valid_samples_delta_from_phase_5g": sum(row["valid_samples"] for row in results if row) - source["phase_5h_batch"]["base_valid_samples"],
+            "covered_cells_delta_from_phase_5h": len(covered_cells) - source["phase_5i_batch"]["base_covered_cells"],
+            "valid_samples_delta_from_phase_5h": sum(row["valid_samples"] for row in results if row) - source["phase_5i_batch"]["base_valid_samples"],
         },
         "cells": {str(i): results[i] for i in covered_cells},
         "matched_samples": matched, "no_data_samples": no_data, "valid_samples": valid,
