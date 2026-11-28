@@ -1,4 +1,4 @@
-"""Required Nanjing/Ningbo city-selection guards and production anchors."""
+"""Required protected and Guangdong city-selection guards and production anchors."""
 
 import json
 import unittest
@@ -26,6 +26,9 @@ class RequiredCityTest(unittest.TestCase):
         self.assertEqual(REQUIRED_CITIES, {
             "ne-1159151385": {"name_en": "Nanjing", "province_id": "320000", "official_adcode": "320100"},
             "ne-1159149925": {"name_en": "Ningbo", "province_id": "330000", "official_adcode": "330200"},
+            "ne-1159151331": {"name_en": "Guangzhou", "province_id": "440000", "official_adcode": "440100"},
+            "ne-1159151215": {"name_en": "Shenzhen", "province_id": "440000", "official_adcode": "440300"},
+            "ne-1159149797": {"name_en": "Zhanjiang", "province_id": "440000", "official_adcode": None},
         })
         validate_required_cities(self.cities)
         for city_id, required in REQUIRED_CITIES.items():
@@ -33,7 +36,7 @@ class RequiredCityTest(unittest.TestCase):
             city = self.by_id[city_id]
             self.assertEqual(city["name_en"], required["name_en"])
             self.assertEqual(city["province_id"], required["province_id"])
-            self.assertEqual(city["official_city"]["adcode"], required["official_adcode"])
+            self.assertEqual((city.get("official_city") or {}).get("adcode"), required["official_adcode"])
         with self.assertRaisesRegex(ValueError, "required city ne-1159149925"):
             validate_required_cities([city for city in self.cities if city["id"] != "ne-1159149925"])
         with self.assertRaisesRegex(ValueError, "official adcode mismatch"):

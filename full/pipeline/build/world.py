@@ -174,7 +174,7 @@ def build():
         ],
         "notes": {
             "terrain": "ETOPO1 中国窗口 stride 5（约 9 km）全球模型；25 km 网格仅显示示意均值和起伏，不用于精确峰顶或工程。",
-            "land_cover": f"Phase 5L：ESA WorldCover 2021 v200，上海/江苏/浙江/安徽/福建/河南/湖北/湖南/江西/山东{landcover_doc['coverage']['tile_count']}个精确相交3°瓦片；保留Phase 5B江苏/浙江、Phase 5F安徽/上海、Phase 5G山东、Phase 5H江西、Phase 5I福建、Phase 5J河南与Phase 5K湖北全部源tile、逐网格聚合及样本，仅新增湖南和1个源tile。250m源像素中心抽样，10m原始分辨率。只有具有效源像素的网格有cover/pct；其余全部为null。0=no-data且不进分母。抽样比例是面积近似，不是法定面积或全像元统计；DataV GCJ-02与ESA WGS84直接对齐的偏移未消除。",
+            "land_cover": f"Phase 5M：ESA WorldCover 2021 v200，上海/江苏/浙江/安徽/福建/广东/河南/湖北/湖南/江西/山东{landcover_doc['coverage']['tile_count']}个精确相交3°瓦片；保留Phase 5B江苏/浙江、Phase 5F安徽/上海、Phase 5G山东、Phase 5H江西、Phase 5I福建、Phase 5J河南、Phase 5K湖北与Phase 5L湖南全部源tile、逐网格聚合及样本，仅新增广东和4个源tile。250m源像素中心抽样，10m原始分辨率。只有具有效源像素的网格有cover/pct；其余全部为null。0=no-data且不进分母。抽样比例是面积近似，不是法定面积或全像元统计；DataV GCJ-02与ESA WGS84直接对齐的偏移未消除。",
             "hydrography": "Natural Earth v5.1.2 1:50m 为概化几何；河流仅保留原线的省内片段，不推断连接或流向。",
         },
     }
@@ -183,7 +183,7 @@ def build():
     write_web("world.json", {
         "version": 2, "country": "CN", "grid": grid.to_dict(), "width": round(width, 1), "height": round(height, 1), "margin": MARGIN_KM,
         "projection": proj.to_dict(), "owner": owner, "china_mask": [1 if o >= 0 else 0 for o in original_owner], "county": [-1] * n, "elev": elev, "elev_max": elev_max, "water": water, "relief": relief,
-        "cover": cover, "pct": pct, "land_cover": {"status": "partial_phase_5l", "source": "worldcover_2021", "coverage": landcover_doc["coverage"], "attribution": landcover_doc["attribution"], "license": "CC BY 4.0", "license_url": landcover_doc["license_url"], "scope": landcover_doc["scope"]}, "tables": tables, "states": states, "counties": [], "rivers": rivers,
+        "cover": cover, "pct": pct, "land_cover": {"status": "partial_phase_5m", "source": "worldcover_2021", "coverage": landcover_doc["coverage"], "attribution": landcover_doc["attribution"], "license": "CC BY 4.0", "license_url": landcover_doc["license_url"], "scope": landcover_doc["scope"]}, "tables": tables, "states": states, "counties": [], "rivers": rivers,
         "lake_names": lake_names, "geography": geography,
         "inset": {"title": "南海诸岛及边界几何", "note": "独立比例尺；100000_JD 不是省份。DataV 仅用于技术演示，不是官方测绘边界。插图不推断高程或水文数据。"},
         "physical": {
@@ -191,7 +191,7 @@ def build():
             "etopo_rows": etopo["rows"], "etopo_window": etopo["window"], "vertical_datum": etopo["vertical_datum"],
             "land_cells": len(land_cells), "land_with_elevation": sum(elev[i] is not None for i in land_cells),
             "water_cells": len(water_cells), "water_with_depth": sum(elev[i] is not None for i in water_cells),
-            "lake_cells": water.count(3), "river_parts": len(rivers), "land_cover_status": "partial_phase_5l_shanghai_jiangsu_zhejiang_anhui_fujian_henan_hubei_hunan_jiangxi_shandong",
+            "lake_cells": water.count(3), "river_parts": len(rivers), "land_cover_status": "partial_phase_5m_shanghai_jiangsu_zhejiang_anhui_fujian_guangdong_henan_hubei_hunan_jiangxi_shandong",
         },
         "methodology": {"projection": proj.to_dict(), "hex_assignment": "point-in-polygon at each centre; small unrepresented provinces get the nearest unowned non-lake anchor cell", "hex_nominal_area_km2": round(1.5 * 3 ** 0.5 * HEX_RADIUS_KM ** 2, 2)},
     })

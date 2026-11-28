@@ -161,8 +161,8 @@ def check_world(r, world):
         r.fail("world.json physical: land elevation coverage total is wrong")
     if any(v != -1 for v in world["county"]) or world["counties"]:
         r.fail("world.json: provinces must not be relabelled as counties")
-    if world.get("physical", {}).get("land_cover_status") != "partial_phase_5l_shanghai_jiangsu_zhejiang_anhui_fujian_henan_hubei_hunan_jiangxi_shandong" or world.get("land_cover", {}).get("source") != "worldcover_2021":
-        r.fail("world.json: Phase 5L must declare scoped WorldCover source/status")
+    if world.get("physical", {}).get("land_cover_status") != "partial_phase_5m_shanghai_jiangsu_zhejiang_anhui_fujian_guangdong_henan_hubei_hunan_jiangxi_shandong" or world.get("land_cover", {}).get("source") != "worldcover_2021":
+        r.fail("world.json: Phase 5M must declare scoped WorldCover source/status")
     river_ids = [river.get("id") for river in world.get("rivers", [])]
     if len(river_ids) != len(set(river_ids)):
         r.fail("world.json rivers: IDs are not unique")
@@ -1062,10 +1062,10 @@ def check_admin_areas(r, doc, world):
 def check_landcover(r, doc, world, lenses):
     """Recompute every scoped cell from source-class counts and enforce null coverage."""
     from .build.landcover import PCT_KEYS, empty_counts, finish_counts
-    if not isinstance(doc, dict) or doc.get("status") != "partial_phase_5l" or doc.get("source") != "worldcover_2021":
-        r.fail("land_cover.json: wrong Phase 5L status/source")
+    if not isinstance(doc, dict) or doc.get("status") != "partial_phase_5m" or doc.get("source") != "worldcover_2021":
+        r.fail("land_cover.json: wrong Phase 5M status/source")
         return
-    if doc.get("province_adcodes") != ["310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000"] or doc.get("reference_year") != 2021 or doc.get("source_resolution_m") != 10 or doc.get("sample_step_pixels") != 25 or doc.get("sample_spacing_m_nominal") != 250:
+    if doc.get("province_adcodes") != ["310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000", "440000"] or doc.get("reference_year") != 2021 or doc.get("source_resolution_m") != 10 or doc.get("sample_step_pixels") != 25 or doc.get("sample_spacing_m_nominal") != 250:
         r.fail("land_cover.json: scope, vintage, source resolution or sampling grid changed")
     phase5f = doc.get("phase_5f_batch", {})
     phase5g = doc.get("phase_5g_batch", {})
@@ -1074,6 +1074,7 @@ def check_landcover(r, doc, world, lenses):
     phase5j = doc.get("phase_5j_batch", {})
     phase5k = doc.get("phase_5k_batch", {})
     phase5l = doc.get("phase_5l_batch", {})
+    phase5m = doc.get("phase_5m_batch", {})
     if (phase5f.get("id") != "phase5f_anhui_shanghai" or phase5f.get("base_status") != "partial_phase_5b" or
             phase5f.get("base_province_adcodes") != ["320000", "330000"] or phase5f.get("added_province_adcodes") != ["310000", "340000"] or
             phase5f.get("base_covered_cells") != 192 or phase5f.get("base_valid_samples") != 4588441 or phase5f.get("base_tile_bytes") != 609523802 or
@@ -1115,6 +1116,12 @@ def check_landcover(r, doc, world, lenses):
             phase5l.get("base_no_data_samples") != 0 or phase5l.get("base_tile_bytes") != 2265189716 or phase5l.get("base_cache_bytes") != 2265894019 or
             phase5l.get("added_tile_bytes") != 98380842 or phase5l.get("base_cell_sha256") != "f414576aa75f3804008735da349519e885d18b24b3ef200af5fd37a5477a08d7"):
         r.fail("land_cover.json: Phase 5K baseline or Phase 5L Hunan batch identity changed")
+    if (phase5m.get("id") != "phase5m_guangdong" or phase5m.get("base_status") != "partial_phase_5l" or
+            phase5m.get("base_province_adcodes") != ["310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000"] or phase5m.get("added_province_adcodes") != ["440000"] or
+            phase5m.get("base_covered_cells") != 966 or phase5m.get("base_valid_samples") != 29831364 or phase5m.get("base_matched_samples") != 29831364 or
+            phase5m.get("base_no_data_samples") != 0 or phase5m.get("base_tile_bytes") != 2363570558 or phase5m.get("base_cache_bytes") != 2364275369 or
+            phase5m.get("added_tile_bytes") != 243938578 or phase5m.get("base_cell_sha256") != "d8a1ec5dbd2a46c7ce904d528f0134e291efc4b63191ad8d7e228d5faa27412a"):
+        r.fail("land_cover.json: Phase 5L baseline or Phase 5M Guangdong batch identity changed")
     batches = doc.get("batches", {})
     base = batches.get("phase5b_jiangsu_zhejiang", {})
     added = batches.get("phase5f_anhui_shanghai", {})
@@ -1124,6 +1131,7 @@ def check_landcover(r, doc, world, lenses):
     henan = batches.get("phase5j_henan", {})
     hubei = batches.get("phase5k_hubei", {})
     hunan = batches.get("phase5l_hunan", {})
+    guangdong = batches.get("phase5m_guangdong", {})
     base_digest = hashlib.sha256(json.dumps(base.get("cells", {}), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
     added_digest = hashlib.sha256(json.dumps(added.get("cells", {}), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
     shandong_digest = hashlib.sha256(json.dumps(shandong.get("cells", {}), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
@@ -1131,11 +1139,12 @@ def check_landcover(r, doc, world, lenses):
     fujian_digest = hashlib.sha256(json.dumps(fujian.get("cells", {}), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
     henan_digest = hashlib.sha256(json.dumps(henan.get("cells", {}), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
     hubei_digest = hashlib.sha256(json.dumps(hubei.get("cells", {}), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
-    if (set(batches) != {"phase5b_jiangsu_zhejiang", "phase5f_anhui_shanghai", "phase5g_shandong", "phase5h_jiangxi", "phase5i_fujian", "phase5j_henan", "phase5k_hubei", "phase5l_hunan"} or base_digest != "557483f05201b155025045aaeaf6d662006ed5e35bf82ec19cdd1bcd179a8468" or
+    hunan_digest = hashlib.sha256(json.dumps(hunan.get("cells", {}), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+    if (set(batches) != {"phase5b_jiangsu_zhejiang", "phase5f_anhui_shanghai", "phase5g_shandong", "phase5h_jiangxi", "phase5i_fujian", "phase5j_henan", "phase5k_hubei", "phase5l_hunan", "phase5m_guangdong"} or base_digest != "557483f05201b155025045aaeaf6d662006ed5e35bf82ec19cdd1bcd179a8468" or
             added_digest != "d2c3ed204d45f2a5f4710357fb0e110c5d57a4040654254b1b4dd89cd1995e71" or
             shandong_digest != "8b4a9ae99861ccef95d13334170af1f37b1979964d9a89664aff4b1096f520b8" or
             jiangxi_digest != "65a5f002e3dcf462df401469c7e0e9c26fcf3d4c8daf431b3246970587e45b4c" or
-            fujian_digest != "ae50677d74289ac8c72886f65f6e823d3a357db02d1d1be2c6d82b5b5ef15915" or henan_digest != "1c0605cc412527cb0c36d87e1bc9ec2701e51a1c07ccea4ced39ace68623cd71" or hubei_digest != "9788a3a9954163de5a0e5415c4c9aee7bf6be204c5dee84245eba1a28df7eb2c" or
+            fujian_digest != "ae50677d74289ac8c72886f65f6e823d3a357db02d1d1be2c6d82b5b5ef15915" or henan_digest != "1c0605cc412527cb0c36d87e1bc9ec2701e51a1c07ccea4ced39ace68623cd71" or hubei_digest != "9788a3a9954163de5a0e5415c4c9aee7bf6be204c5dee84245eba1a28df7eb2c" or hunan_digest != "238bdb854064a67af10bb148dbf49ac82de03212bb0ec512b5c1faf21c46a953" or
             base.get("covered_cells") != 192 or base.get("valid_samples") != 4588441 or base.get("matched_samples") != 4588441 or base.get("no_data_samples") != 0):
         r.fail("land_cover.json: exact Phase 5B/5F/5G/5H/5I/5J/5K per-cell class aggregates were not preserved")
     combined5f = {}
@@ -1210,6 +1219,18 @@ def check_landcover(r, doc, world, lenses):
     combined5k_digest = hashlib.sha256(json.dumps(combined5k, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
     if combined5k_digest != phase5l.get("base_cell_sha256") or len(combined5k) != 829 or sum(row["valid_samples"] for row in combined5k.values()) != 25365405:
         r.fail("land_cover.json: exact 829-cell combined Phase 5K aggregate was not preserved")
+    combined5l = {}
+    for key in set(combined5k) | set(hunan.get("cells", {})):
+        counts = empty_counts()
+        for aggregate in (base, added, shandong, jiangxi, fujian, henan, hubei, hunan):
+            row = aggregate.get("cells", {}).get(key)
+            if row:
+                for code, count in row["class_counts"].items():
+                    counts[code] += count
+        combined5l[key] = finish_counts(counts)
+    combined5l_digest = hashlib.sha256(json.dumps(combined5l, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+    if combined5l_digest != phase5m.get("base_cell_sha256") or len(combined5l) != 966 or sum(row["valid_samples"] for row in combined5l.values()) != 29831364:
+        r.fail("land_cover.json: exact 966-cell combined Phase 5L aggregate was not preserved")
     if doc.get("no_data", {}).get("value") != 0 or "not" not in doc.get("no_data", {}).get("rule", "") or "CC BY 4.0" != doc.get("license") or "ESA WorldCover project 2021" not in doc.get("attribution", ""):
         r.fail("land_cover.json: no-data or CC BY 4.0 attribution semantics missing")
     crosswalk = doc.get("crosswalk", [])
@@ -1227,9 +1248,21 @@ def check_landcover(r, doc, world, lenses):
     for i in range(n):
         row = doc.get("cells", {}).get(str(i))
         if row is None:
-            if world["cover"][i] is not None or any(world["pct"][key][i] is not None for key in PCT_KEYS) or any(doc[key][i] is not None for key in ("valid_samples", "matched_samples", "no_data_samples")):
+            if world["cover"][i] is not None or any(world["pct"][key][i] is not None for key in PCT_KEYS) or doc["valid_samples"][i] is not None:
                 r.fail(f"land_cover.json: uncovered cell {i} became measured zero/non-null")
                 break
+            matched = doc["matched_samples"][i]
+            nodata = doc["no_data_samples"][i]
+            if matched is None:
+                if nodata is not None:
+                    r.fail(f"land_cover.json: unmatched cell {i} has a no-data count")
+                    break
+            else:
+                if not isinstance(matched, int) or matched <= 0 or nodata != matched:
+                    r.fail(f"land_cover.json: no-data-only cell {i} must retain matched=no-data and null valid/cover")
+                    break
+                matched_total += matched
+                nodata_total += nodata
             continue
         expected = finish_counts(row.get("class_counts", {}))
         if expected is None or row.get("valid_samples") != expected["valid_samples"] or row.get("class_shares") != expected["class_shares"] or row.get("dominant_class") != expected["dominant_class"] or row.get("cover") != expected["cover"] or row.get("pct") != expected["pct"]:
@@ -1274,7 +1307,7 @@ def check_landcover(r, doc, world, lenses):
                     expected_counts[code] += count
         actual = doc.get("cells", {}).get(key)
         if (actual["class_counts"] if actual else empty_counts()) != expected_counts:
-            r.fail(f"land_cover.json: cell {i} is not the exact sum of its Phase 5B/5F/5G/5H/5I/5J/5K/5L batch contributions")
+            r.fail(f"land_cover.json: cell {i} is not the exact sum of its Phase 5B/5F/5G/5H/5I/5J/5K/5L/5M batch contributions")
             break
         expected_matched = sum(aggregate.get("matched_samples_by_cell", {}).get(key, 0) for aggregate in batches.values())
         expected_no_data = sum(aggregate.get("no_data_samples_by_cell", {}).get(key, 0) for aggregate in batches.values())
@@ -1290,7 +1323,7 @@ def check_landcover(r, doc, world, lenses):
                 aggregate.get("class_samples") != {str(code): sum(row["class_counts"][str(code)] for row in cells.values()) for code in ids}):
             r.fail(f"land_cover.json: {batch_id} batch totals do not recompute")
     if sum(aggregate.get("valid_samples", 0) for aggregate in batches.values()) != valid_total or sum(aggregate.get("matched_samples", 0) for aggregate in batches.values()) != matched_total or sum(aggregate.get("no_data_samples", 0) for aggregate in batches.values()) != nodata_total:
-        r.fail("land_cover.json: Phase 5B/5F/5G/5H/5I/5J/5K/5L sample totals do not add to the current scope")
+        r.fail("land_cover.json: Phase 5B/5F/5G/5H/5I/5J/5K/5L/5M sample totals do not add to the current scope")
     if not shandong.get("covered_cells") or not shandong.get("valid_samples"):
         r.fail("land_cover.json: Shandong batch has no real covered cells/samples")
     if not jiangxi.get("covered_cells") or not jiangxi.get("valid_samples"):
@@ -1303,16 +1336,18 @@ def check_landcover(r, doc, world, lenses):
         r.fail("land_cover.json: Hubei batch has no real covered cells/samples")
     if not hunan.get("covered_cells") or not hunan.get("valid_samples"):
         r.fail("land_cover.json: Hunan batch has no real covered cells/samples")
+    if not guangdong.get("covered_cells") or not guangdong.get("valid_samples"):
+        r.fail("land_cover.json: Guangdong batch has no real covered cells/samples")
     if coverage.get("class_samples") != class_totals:
         r.fail("land_cover.json: class sample totals do not recompute")
     state_ids = [state["fips"] for state in world["states"]]
     if coverage.get("province_cells") != {code: sum(world["owner"][i] == state_ids.index(code) for i in covered) for code in doc["province_adcodes"]}:
         r.fail("land_cover.json: province-owned cell coverage does not recompute")
-    if coverage.get("tile_count") != 26 or coverage.get("tile_bytes") != 2363570558 or coverage.get("cache_budget_bytes") != 4 * 1024 ** 3 or coverage.get("cache_bytes", 0) > 4 * 1024 ** 3:
-        r.fail("land_cover.json: exact twenty-six-tile/4 GiB budget contract mismatch")
+    if coverage.get("tile_count") != 30 or coverage.get("tile_bytes") != 2607509136 or coverage.get("cache_budget_bytes") != 4 * 1024 ** 3 or coverage.get("cache_bytes", 0) > 4 * 1024 ** 3:
+        r.fail("land_cover.json: exact thirty-tile/4 GiB budget contract mismatch")
     tiles = coverage.get("tiles", [])
-    if (len(tiles) != 26 or len({row.get("file") for row in tiles}) != 26 or
-            {row.get("file") for row in tiles} != set(phase5l.get("base_tile_files", []) + phase5l.get("added_tile_files", [])) or
+    if (len(tiles) != 30 or len({row.get("file") for row in tiles}) != 30 or
+            {row.get("file") for row in tiles} != set(phase5m.get("base_tile_files", []) + phase5m.get("added_tile_files", [])) or
             any(len(str(row.get("sha256", ""))) != 64 for row in tiles) or sum(row.get("samples", -1) for row in tiles) != matched_total or
             coverage.get("covered_cells_delta_from_phase_5b") != len(covered) - 192 or
             coverage.get("valid_samples_delta_from_phase_5b") != valid_total - 4588441 or
@@ -1327,13 +1362,15 @@ def check_landcover(r, doc, world, lenses):
             coverage.get("covered_cells_delta_from_phase_5j") != len(covered) - 707 or
             coverage.get("valid_samples_delta_from_phase_5j") != valid_total - 21318309 or
             coverage.get("covered_cells_delta_from_phase_5k") != len(covered) - 829 or
-            coverage.get("valid_samples_delta_from_phase_5k") != valid_total - 25365405):
-        r.fail("land_cover.json: tile samples/hashes or additive Phase 5F/5G/5H/5I/5J/5K/5L deltas do not reconcile")
+            coverage.get("valid_samples_delta_from_phase_5k") != valid_total - 25365405 or
+            coverage.get("covered_cells_delta_from_phase_5l") != len(covered) - 966 or
+            coverage.get("valid_samples_delta_from_phase_5l") != valid_total - 29831364):
+        r.fail("land_cover.json: tile samples/hashes or additive Phase 5F/5G/5H/5I/5J/5K/5L/5M deltas do not reconcile")
     tree = next((lens for lens in lenses.get("lenses", []) if lens.get("id") == "landcover_tree_share"), None)
     if tree is None or tree.get("values") != world["pct"]["forest"]:
         r.fail("land_cover.json: tree-cover lens is not the sourced per-cell forest share")
     if r.count("FAIL") == 0 or not any("land_cover" in message for _, message in r.lines):
-        r.ok(f"land_cover.json: 26 exact tiles, {len(covered)} covered cells and {valid_total:,} valid samples; Phase 5B + 5F + 5G + 5H + 5I + 5J + 5K + Hunan batches, no-data/null coverage and world/lens arrays reconcile")
+        r.ok(f"land_cover.json: 30 exact tiles, {len(covered)} covered cells and {valid_total:,} valid samples; Phase 5B + 5F + 5G + 5H + 5I + 5J + 5K + 5L + Guangdong batches, no-data/null coverage and world/lens arrays reconcile")
 
 
 def check_empty(r, name, doc):
@@ -1421,7 +1458,7 @@ def run(web_dir=WEB_DATA, interim_dir=INTERIM, quiet=False, builder_checks_=None
             check_districts(r, doc, docs["cities.json"], docs["nation.json"])
         elif name == "admin_areas.json" and doc.get("status") == "partial_phase_5e":
             check_admin_areas(r, doc, docs["world.json"])
-        elif name == "land_cover.json" and doc.get("status") == "partial_phase_5l":
+        elif name == "land_cover.json" and doc.get("status") == "partial_phase_5m":
             check_landcover(r, doc, docs["world.json"], docs["lenses.json"])
         elif name == "infrastructure.json" and doc.get("status") == "partial_phase_4b":
             check_infrastructure(r, doc, ctx)
