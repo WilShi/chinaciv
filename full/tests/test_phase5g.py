@@ -11,7 +11,7 @@ from pipeline.core.worldcover import CLASS_CROSSWALK, CogReader
 from pipeline.sources.worldcover import (
     BASE, MAX_CACHE_BYTES, PHASE5F_PROVINCES, PHASE5F_TILE_FILES,
     PHASE5G_BATCH_TILE_FILES, PHASE5G_NEW_PROVINCES, PHASE5G_NEW_TILE_FILES,
-    TILE_FILES, WorldCoverEastChina, exact_selection, read_index,
+    PHASE5G_PROVINCES, WorldCoverEastChina, exact_selection, read_index,
 )
 from test_phase5b import independent_cell_recompute
 
@@ -47,14 +47,13 @@ class Phase5GSourceTest(unittest.TestCase):
         index = read_index(source.index_paths())
         self.assertEqual([row["file"] for row in exact_selection(index, PHASE5F_PROVINCES)], PHASE5F_TILE_FILES)
         self.assertEqual([row["file"] for row in exact_selection(index, PHASE5G_NEW_PROVINCES)], PHASE5G_BATCH_TILE_FILES)
-        plan = source.plan()
-        self.assertEqual([row["file"] for row in plan], TILE_FILES)
+        plan = exact_selection(index, PHASE5G_PROVINCES)
         self.assertEqual(len(plan), 12)
         self.assertEqual(sum(row["bytes"] for row in plan), 1097688262)
         self.assertEqual(sum(row["bytes"] for row in plan if row["file"] in PHASE5G_NEW_TILE_FILES), 240429712)
         self.assertLess(sum(row["bytes"] for row in plan), MAX_CACHE_BYTES)
         manifest = json.loads((CACHE / "manifest.json").read_text())
-        self.assertEqual(len(manifest), 15)
+        self.assertGreaterEqual(len(manifest), 15)
         for name in PHASE5G_NEW_TILE_FILES:
             body = (CACHE / name).read_bytes()
             entry = manifest[name]
@@ -66,8 +65,8 @@ class Phase5GSourceTest(unittest.TestCase):
             self.assertEqual(hashlib.sha256(body).hexdigest(), NEW_HASHES[name])
             self.assertTrue(entry["retrieved"].startswith(("2026-11-27T23:57:", "2026-11-27T23:58:")))
         frozen = interim("worldcover_2021")
-        self.assertEqual(frozen["selected_bytes"], 1097688262)
-        self.assertEqual(frozen["cache_bytes"], 1098385954)
+        self.assertEqual(frozen["phase_5h_batch"]["base_tile_bytes"], 1097688262)
+        self.assertEqual(frozen["phase_5h_batch"]["base_cache_bytes"], 1098385954)
         self.assertLessEqual(frozen["cache_bytes"], MAX_CACHE_BYTES)
         self.assertEqual(frozen["phase_5g_batch"]["added_tile_files"], PHASE5G_NEW_TILE_FILES)
         self.assertEqual(frozen["phase_5g_batch"]["added_tile_bytes"], 240429712)
@@ -102,42 +101,33 @@ class Phase5GOutputTest(unittest.TestCase):
         cls.base = cls.doc["batches"]["phase5b_jiangsu_zhejiang"]
         cls.phase5f = cls.doc["batches"]["phase5f_anhui_shanghai"]
         cls.shandong = cls.doc["batches"]["phase5g_shandong"]
+        cls.jiangxi = cls.doc["batches"]["phase5h_jiangxi"]
 
-    def test_exact_shandong_and_five_province_coverage(self):
-        coverage = self.doc["coverage"]
-        self.assertEqual(coverage["grid_cells"], 14640)
-        self.assertEqual(coverage["tile_count"], 12)
-        self.assertEqual(coverage["tile_bytes"], 1097688262)
-        self.assertEqual(coverage["cache_bytes"], 1098385954)
-        self.assertEqual(coverage["covered_cells"], 401)
-        self.assertEqual(coverage["covered_land_cells"], 351)
-        self.assertEqual(coverage["covered_water_cells"], 50)
-        self.assertEqual(coverage["valid_samples"], 11492924)
-        self.assertEqual(coverage["matched_samples"], 11492924)
-        self.assertEqual(coverage["no_data_samples"], 0)
-        self.assertEqual(coverage["no_data_only_cells"], 0)
-        self.assertEqual(coverage["uncovered_cells"], 14239)
-        self.assertEqual(coverage["covered_cells_delta_from_phase_5b"], 209)
-        self.assertEqual(coverage["valid_samples_delta_from_phase_5b"], 6904483)
-        self.assertEqual(coverage["covered_cells_delta_from_phase_5f"], 119)
-        self.assertEqual(coverage["valid_samples_delta_from_phase_5f"], 3651571)
-        self.assertEqual(coverage["province_cells"], {"310000": 4, "320000": 62, "330000": 66, "340000": 84, "370000": 100})
-        self.assertEqual(coverage["class_samples"], {"10": 3426470, "100": 0, "20": 14943, "30": 714437, "40": 5052930, "50": 1318271, "60": 171058, "70": 0, "80": 754243, "90": 40572, "95": 0})
-        self.assertEqual({row["file"] for row in coverage["tiles"]}, set(TILE_FILES))
-        self.assertEqual(sum(row["samples"] for row in coverage["tiles"]), coverage["matched_samples"])
-        for row in coverage["tiles"]:
-            self.assertEqual(row["sha256"], self.source["source_hashes"][row["file"]])
-        tile_samples = {row["file"]: row["samples"] for row in coverage["tiles"]}
-        self.assertEqual(tile_samples["ESA_WorldCover_10m_2021_v200_N36E114_Map.tif"], 492353)
-        self.assertEqual(tile_samples["ESA_WorldCover_10m_2021_v200_N36E117_Map.tif"], 1246179)
-        self.assertEqual(tile_samples["ESA_WorldCover_10m_2021_v200_N36E120_Map.tif"], 603430)
+    def test_exact_shandong_batch_and_phase5g_combined_preservation(self):
+        baseline = self.doc["phase_5h_batch"]
+        self.assertEqual((baseline["base_covered_cells"], baseline["base_valid_samples"], baseline["base_matched_samples"], baseline["base_no_data_samples"]), (401, 11492924, 11492924, 0))
+        self.assertEqual((baseline["base_tile_bytes"], baseline["base_cache_bytes"]), (1097688262, 1098385954))
         self.assertEqual((self.shandong["covered_cells"], self.shandong["valid_samples"], self.shandong["matched_samples"], self.shandong["no_data_samples"]), (135, 3651571, 3651571, 0))
         self.assertEqual(self.shandong["class_samples"], {"10": 442112, "100": 0, "20": 9065, "30": 356408, "40": 2075187, "50": 508897, "60": 65856, "70": 0, "80": 180716, "90": 13330, "95": 0})
+        self.assertEqual(canonical_digest(self.shandong["cells"]), "8b4a9ae99861ccef95d13334170af1f37b1979964d9a89664aff4b1096f520b8")
+        combined = {}
+        for key in set(self.base["cells"]) | set(self.phase5f["cells"]) | set(self.shandong["cells"]):
+            counts = empty_counts()
+            for batch in (self.base, self.phase5f, self.shandong):
+                row = batch["cells"].get(key)
+                if row:
+                    for code, value in row["class_counts"].items():
+                        counts[code] += value
+            combined[key] = finish_counts(counts)
+        self.assertEqual(len(combined), 401)
+        self.assertEqual(sum(row["valid_samples"] for row in combined.values()), 11492924)
+        self.assertEqual(canonical_digest(combined), "d56f6f51d8cfafa20f236d897ab5f74de1856236ee32e343336ea552c9f15b0a")
+        self.assertEqual(baseline["base_cell_sha256"], canonical_digest(combined))
 
     def test_all_historical_batches_and_every_total_cell_reconcile(self):
-        self.assertEqual(self.doc["version"], 3)
-        self.assertEqual(self.doc["status"], "partial_phase_5g")
-        self.assertEqual(self.doc["province_adcodes"], ["310000", "320000", "330000", "340000", "370000"])
+        self.assertEqual(self.doc["version"], 4)
+        self.assertEqual(self.doc["status"], "partial_phase_5h")
+        self.assertEqual(self.doc["province_adcodes"], ["310000", "320000", "330000", "340000", "360000", "370000"])
         self.assertEqual(canonical_digest(self.base["cells"]), "557483f05201b155025045aaeaf6d662006ed5e35bf82ec19cdd1bcd179a8468")
         self.assertEqual(canonical_digest(self.phase5f["cells"]), "d2c3ed204d45f2a5f4710357fb0e110c5d57a4040654254b1b4dd89cd1995e71")
         self.assertEqual((self.base["covered_cells"], self.base["valid_samples"]), (192, 4588441))
@@ -158,14 +148,16 @@ class Phase5GOutputTest(unittest.TestCase):
         self.assertEqual(self.shandong["new_cache_tile_files"], PHASE5G_NEW_TILE_FILES)
         self.assertGreater(self.shandong["covered_cells"], 0)
         self.assertGreater(self.shandong["valid_samples"], 0)
+        self.assertGreater(self.jiangxi["covered_cells"], 0)
+        self.assertGreater(self.jiangxi["valid_samples"], 0)
         coverage = self.doc["coverage"]
-        self.assertEqual(sum(batch["valid_samples"] for batch in (self.base, self.phase5f, self.shandong)), coverage["valid_samples"])
-        self.assertEqual(sum(batch["matched_samples"] for batch in (self.base, self.phase5f, self.shandong)), coverage["matched_samples"])
-        self.assertEqual(sum(batch["no_data_samples"] for batch in (self.base, self.phase5f, self.shandong)), coverage["no_data_samples"])
+        self.assertEqual(sum(batch["valid_samples"] for batch in (self.base, self.phase5f, self.shandong, self.jiangxi)), coverage["valid_samples"])
+        self.assertEqual(sum(batch["matched_samples"] for batch in (self.base, self.phase5f, self.shandong, self.jiangxi)), coverage["matched_samples"])
+        self.assertEqual(sum(batch["no_data_samples"] for batch in (self.base, self.phase5f, self.shandong, self.jiangxi)), coverage["no_data_samples"])
         for i in range(14640):
             key = str(i)
             counts = empty_counts()
-            for batch in (self.base, self.phase5f, self.shandong):
+            for batch in (self.base, self.phase5f, self.shandong, self.jiangxi):
                 row = batch["cells"].get(key)
                 if row:
                     for code, value in row["class_counts"].items():

@@ -22,7 +22,9 @@ PHASE5B_PROVINCES = {"320000": "江苏省", "330000": "浙江省"}
 PHASE5F_NEW_PROVINCES = {"310000": "上海市", "340000": "安徽省"}
 PHASE5F_PROVINCES = {"310000": "上海市", "320000": "江苏省", "330000": "浙江省", "340000": "安徽省"}
 PHASE5G_NEW_PROVINCES = {"370000": "山东省"}
-PROVINCES = {**PHASE5F_PROVINCES, **PHASE5G_NEW_PROVINCES}
+PHASE5G_PROVINCES = {**PHASE5F_PROVINCES, **PHASE5G_NEW_PROVINCES}
+PHASE5H_NEW_PROVINCES = {"360000": "江西省"}
+PROVINCES = dict(sorted({**PHASE5G_PROVINCES, **PHASE5H_NEW_PROVINCES}.items()))
 INDEX_FILE = "s3_v200_2021_map_index.xml"
 INDEX_GLOB = "s3_v200_2021_map_index*.xml"
 # Frozen after exact polygon/rectangle intersection, not bounding-box selection.
@@ -60,7 +62,21 @@ PHASE5G_BATCH_TILE_FILES = [
     "ESA_WorldCover_10m_2021_v200_N33E120_Map.tif",
     *PHASE5G_NEW_TILE_FILES,
 ]
-TILE_FILES = sorted(PHASE5F_TILE_FILES + PHASE5G_NEW_TILE_FILES)
+PHASE5G_TILE_FILES = sorted(PHASE5F_TILE_FILES + PHASE5G_NEW_TILE_FILES)
+PHASE5H_NEW_TILE_FILES = [
+    "ESA_WorldCover_10m_2021_v200_N24E111_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N24E114_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N27E111_Map.tif",
+]
+PHASE5H_BATCH_TILE_FILES = [
+    "ESA_WorldCover_10m_2021_v200_N24E111_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N24E114_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N27E111_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N27E114_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N27E117_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N30E114_Map.tif",
+]
+TILE_FILES = sorted(PHASE5G_TILE_FILES + PHASE5H_NEW_TILE_FILES)
 
 
 def province_geometries(adcodes=None):
@@ -116,10 +132,10 @@ def exact_selection(index, adcodes=None):
 
 class WorldCoverEastChina(Source):
     info = SourceInfo(
-        id="worldcover_2021", title="ESA WorldCover 2021 v200 · 上海/江苏/浙江/安徽/山东真实栅格", publisher="ESA WorldCover consortium",
+        id="worldcover_2021", title="ESA WorldCover 2021 v200 · 上海/江苏/浙江/安徽/江西/山东真实栅格", publisher="ESA WorldCover consortium",
         homepage="https://esa-worldcover.org/en/data-access", license="CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/",
-        description="固定官方S3索引与上海/江苏/浙江/安徽/山东省级多边形精确相交瓦片。Phase 5B江苏/浙江7个原始tile、Phase 5F安徽/上海2个新增tile及其逐网格聚合完整保留；Phase 5G新增山东及3个真实tile，不重下或替换旧源。10 m nominal EPSG:4326分类栅格；按250 m中心网格抽样，只覆盖有真实源像素的网格，不推断全国、森林亚类或牧场。DataV为GCJ-02技术几何，与ESA WGS84直接对齐的偏移未消除；仅作研究演示，不作法定界线或精确面积。",
-        used_for=["上海/江苏/浙江/安徽/山东网格土地覆盖", "树木覆盖透镜", "Land顾问分类构成", "有覆盖区域地形着色"],
+        description="固定官方S3索引与上海/江苏/浙江/安徽/江西/山东省级多边形精确相交瓦片。Phase 5B江苏/浙江7个原始tile、Phase 5F安徽/上海2个新增tile、Phase 5G山东3个新增tile及其逐网格聚合完整保留；Phase 5H仅新增江西及3个真实tile，不重下或替换旧源。10 m nominal EPSG:4326分类栅格；按250 m中心网格抽样，只覆盖有真实源像素的网格，不推断全国、森林亚类或牧场。DataV为GCJ-02技术几何，与ESA WGS84直接对齐的偏移未消除；仅作研究演示，不作法定界线或精确面积。",
+        used_for=["上海/江苏/浙江/安徽/江西/山东网格土地覆盖", "树木覆盖透镜", "Land顾问分类构成", "有覆盖区域地形着色"],
     )
 
     def index_path(self):
@@ -167,9 +183,13 @@ class WorldCoverEastChina(Source):
             raise ValueError("Phase 5F combined exact tile selection changed")
         if [row["file"] for row in exact_selection(index, PHASE5G_NEW_PROVINCES)] != PHASE5G_BATCH_TILE_FILES:
             raise ValueError("Phase 5G Shandong exact tile selection changed")
+        if [row["file"] for row in exact_selection(index, PHASE5G_PROVINCES)] != PHASE5G_TILE_FILES:
+            raise ValueError("Phase 5G combined exact tile selection changed")
+        if [row["file"] for row in exact_selection(index, PHASE5H_NEW_PROVINCES)] != PHASE5H_BATCH_TILE_FILES:
+            raise ValueError("Phase 5H Jiangxi exact tile selection changed")
         index_bytes = sum(path.stat().st_size for path in paths)
         if not selected or sum(row["bytes"] for row in selected) + index_bytes > MAX_CACHE_BYTES:
-            raise ValueError("Phase 5G cache plan exceeds the hard 4 GiB budget")
+            raise ValueError("Phase 5H cache plan exceeds the hard 4 GiB budget")
         return selected
 
     def fetch(self, force=False):
@@ -185,7 +205,7 @@ class WorldCoverEastChina(Source):
             reader.close()
         actual = sum(path.stat().st_size for path in (CACHE / self.id).iterdir() if path.is_file())
         if actual > MAX_CACHE_BYTES:
-            raise ValueError(f"Phase 5G cache exceeds 4 GiB: {actual}")
+                raise ValueError(f"Phase 5H cache exceeds 4 GiB: {actual}")
 
     def process(self):
         self.fetch()
@@ -202,7 +222,7 @@ class WorldCoverEastChina(Source):
         return {
             "vintage": "ESA WorldCover 2021 v200 / algorithm V2.0.0；2021参考年；原始响应取得时间见manifest",
             "product": "ESA_WorldCover_10m_2021_v200", "reference_year": 2021,
-            "province_adcodes": list(PROVINCES), "coverage_scope": "上海市、江苏省、浙江省、安徽省与山东省技术几何范围内；不是全国覆盖",
+            "province_adcodes": list(PROVINCES), "coverage_scope": "上海市、江苏省、浙江省、安徽省、江西省与山东省技术几何范围内；不是全国覆盖",
             "phase_5f_batch": {
                 "id": "phase5f_anhui_shanghai", "base_status": "partial_phase_5b",
                 "base_province_adcodes": list(PHASE5B_PROVINCES), "added_province_adcodes": list(PHASE5F_NEW_PROVINCES),
@@ -226,6 +246,17 @@ class WorldCoverEastChina(Source):
                 "base_tile_bytes": 857258550, "base_cache_bytes": 857954717,
                 "base_cell_sha256": "e9b31dacde9cf9e0ce0008e1738e84154d1c476f0d1e6246ab4dd6c09c998468",
                 "added_tile_bytes": sum(row["bytes"] for row in selected if row["file"] in PHASE5G_NEW_TILE_FILES),
+            },
+            "phase_5h_batch": {
+                "id": "phase5h_jiangxi", "base_status": "partial_phase_5g",
+                "base_province_adcodes": list(PHASE5G_PROVINCES), "added_province_adcodes": list(PHASE5H_NEW_PROVINCES),
+                "base_tile_files": PHASE5G_TILE_FILES, "added_tile_files": PHASE5H_NEW_TILE_FILES,
+                "tile_files": PHASE5H_BATCH_TILE_FILES,
+                "base_covered_cells": 401, "base_valid_samples": 11492924,
+                "base_matched_samples": 11492924, "base_no_data_samples": 0,
+                "base_tile_bytes": 1097688262, "base_cache_bytes": 1098385954,
+                "base_cell_sha256": "d56f6f51d8cfafa20f236d897ab5f74de1856236ee32e343336ea552c9f15b0a",
+                "added_tile_bytes": sum(row["bytes"] for row in selected if row["file"] in PHASE5H_NEW_TILE_FILES),
             },
             "crs": "EPSG:4326 / WGS 84", "source_resolution_m": 10,
             "sample_step_pixels": 25, "sample_spacing_m_nominal": 250,
