@@ -1,4 +1,4 @@
-// Real Chromium/Playwright acceptance through Phase 5J, including additive Fujian land cover, nationwide geometry and all prior modules.
+// Real Chromium/Playwright acceptance through Phase 5K, including additive Hubei land cover, nationwide geometry and all prior modules.
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
@@ -54,12 +54,12 @@ try {
   check("water has negative ETOPO depths and honest null coverage", physical.negativeDepths === physical.water_with_depth && physical.nullDepths > 0, physical);
   check("water and relief classes are real and separated", [0, 1, 2, 3].every((v) => physical.waterClasses.includes(v)) && [0, 1, 2, 3].every((v) => physical.reliefClasses.includes(v)), physical);
   check("Natural Earth lake names and river geometry load", physical.lakeNames.includes("青海湖") && physical.river_parts > 0 && physical.riverPointsValid && physical.riverSources, physical);
-  check("Phase 5J land cover is real, scoped and null outside coverage", physical.land_cover_status === "partial_phase_5j_shanghai_jiangsu_zhejiang_anhui_fujian_henan_jiangxi_shandong");
+  check("Phase 5K land cover is real, scoped and null outside coverage", physical.land_cover_status === "partial_phase_5k_shanghai_jiangsu_zhejiang_anhui_fujian_henan_hubei_jiangxi_shandong");
   const landContract = await page.evaluate(() => {
     const d = window.__app.data.land_cover, w = window.__app.data.world;
-    return { status: d.status, provinces: d.province_adcodes, tiles: d.coverage.tile_count, covered: d.coverage.covered_cells, valid: d.coverage.valid_samples, noData: d.coverage.no_data_samples, cache: d.coverage.cache_bytes, budget: d.coverage.cache_budget_bytes, classes: d.crosswalk.length, baseCells: d.batches.phase5b_jiangsu_zhejiang.covered_cells, baseValid: d.batches.phase5b_jiangsu_zhejiang.valid_samples, addedCells: d.batches.phase5f_anhui_shanghai.covered_cells, addedValid: d.batches.phase5f_anhui_shanghai.valid_samples, phase5fCells: d.phase_5f_batch.combined_covered_cells, phase5fValid: d.phase_5f_batch.combined_valid_samples, shandongCells: d.batches.phase5g_shandong.covered_cells, shandongValid: d.batches.phase5g_shandong.valid_samples, jiangxiCells: d.batches.phase5h_jiangxi.covered_cells, jiangxiValid: d.batches.phase5h_jiangxi.valid_samples, fujianCells: d.batches.phase5i_fujian.covered_cells, fujianValid: d.batches.phase5i_fujian.valid_samples, henanCells: d.batches.phase5j_henan.covered_cells, henanValid: d.batches.phase5j_henan.valid_samples, nullOutside: w.cover.every((v, i) => v !== null || (w.pct.forest[i] === null && w.pct.crop[i] === null && w.pct.developed[i] === null)), nanjing: d.cells["8635"], ningbo: d.cells["9373"] };
+    return { status: d.status, provinces: d.province_adcodes, tiles: d.coverage.tile_count, covered: d.coverage.covered_cells, valid: d.coverage.valid_samples, noData: d.coverage.no_data_samples, cache: d.coverage.cache_bytes, budget: d.coverage.cache_budget_bytes, classes: d.crosswalk.length, baseCells: d.batches.phase5b_jiangsu_zhejiang.covered_cells, baseValid: d.batches.phase5b_jiangsu_zhejiang.valid_samples, addedCells: d.batches.phase5f_anhui_shanghai.covered_cells, addedValid: d.batches.phase5f_anhui_shanghai.valid_samples, phase5fCells: d.phase_5f_batch.combined_covered_cells, phase5fValid: d.phase_5f_batch.combined_valid_samples, shandongCells: d.batches.phase5g_shandong.covered_cells, shandongValid: d.batches.phase5g_shandong.valid_samples, jiangxiCells: d.batches.phase5h_jiangxi.covered_cells, jiangxiValid: d.batches.phase5h_jiangxi.valid_samples, fujianCells: d.batches.phase5i_fujian.covered_cells, fujianValid: d.batches.phase5i_fujian.valid_samples, henanCells: d.batches.phase5j_henan.covered_cells, henanValid: d.batches.phase5j_henan.valid_samples, hubeiCells: d.batches.phase5k_hubei.covered_cells, hubeiValid: d.batches.phase5k_hubei.valid_samples, nullOutside: w.cover.every((v, i) => v !== null || (w.pct.forest[i] === null && w.pct.crop[i] === null && w.pct.developed[i] === null)), nanjing: d.cells["8635"], ningbo: d.cells["9373"] };
   });
-  check("WorldCover contract preserves all 5B/5F/5G/5H/5I batches and adds real Henan coverage", landContract.status === "partial_phase_5j" && landContract.provinces.join(",") === "310000,320000,330000,340000,350000,360000,370000,410000" && landContract.tiles === 23 && landContract.covered > 602 && landContract.valid > 17599447 && landContract.baseCells === 192 && landContract.baseValid === 4588441 && landContract.addedCells === 134 && landContract.addedValid === 3252912 && landContract.phase5fCells === 282 && landContract.phase5fValid === 7841353 && landContract.shandongCells === 135 && landContract.shandongValid === 3651571 && landContract.jiangxiCells === 138 && landContract.jiangxiValid === 3516230 && landContract.fujianCells === 106 && landContract.fujianValid === 2590293 && landContract.henanCells > 0 && landContract.henanValid > 0 && landContract.cache <= landContract.budget && landContract.classes === 11 && landContract.nullOutside, { ...landContract, nanjing: undefined, ningbo: undefined });
+  check("WorldCover contract preserves all 5B/5F/5G/5H/5I/5J batches and adds real Hubei coverage", landContract.status === "partial_phase_5k" && landContract.provinces.join(",") === "310000,320000,330000,340000,350000,360000,370000,410000,420000" && landContract.tiles === 25 && landContract.covered > 707 && landContract.valid > 21318309 && landContract.baseCells === 192 && landContract.baseValid === 4588441 && landContract.addedCells === 134 && landContract.addedValid === 3252912 && landContract.phase5fCells === 282 && landContract.phase5fValid === 7841353 && landContract.shandongCells === 135 && landContract.shandongValid === 3651571 && landContract.jiangxiCells === 138 && landContract.jiangxiValid === 3516230 && landContract.fujianCells === 106 && landContract.fujianValid === 2590293 && landContract.henanCells === 137 && landContract.henanValid === 3718862 && landContract.hubeiCells > 0 && landContract.hubeiValid > 0 && landContract.cache <= landContract.budget && landContract.classes === 11 && landContract.nullOutside, { ...landContract, nanjing: undefined, ningbo: undefined });
   check("Nanjing and Ningbo have measured source-sample class shares", landContract.nanjing.valid_samples === 35721 && landContract.nanjing.class_shares["10"] === 0.36692702 && landContract.ningbo.valid_samples === 34859 && landContract.ningbo.class_shares["10"] === 0.56349865, { nanjing: landContract.nanjing, ningbo: landContract.ningbo });
   const pixels = await page.locator("#map").evaluate((cv) => {
     const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
@@ -374,7 +374,7 @@ try {
   await page.locator("[data-tree-lens]").click(); await page.waitForTimeout(500);
   check("Land advisor activates real scoped tree-cover lens", await page.evaluate(() => window.__app.state.lens?.id === "landcover_tree_share" && window.__app.state.lens.values[8635] === 0.36692702 && window.__app.state.lens.values[9373] === 0.56349865));
   check("tree-cover lens colours covered cells and keeps uncovered null", await page.evaluate(() => window.__app.w.rgb[8635].some((v, i) => Math.abs(v - window.__app.w.terrainColors[8635][i]) > 2) && window.__app.state.lens.values[0] === null));
-  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5j-landcover-desktop.png") });
+  await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5k-landcover-desktop.png") });
   await page.locator("[data-relief]").click();
   check("Land advisor links to actual relief lens", await page.evaluate(() => window.__app.state.lens?.id === "relief"));
   await page.locator(".adv-close").click();
@@ -517,7 +517,7 @@ try {
     const lc = await page.locator(`[data-city-landcover="${spec.id}"]`);
     check(`${spec.key} City View shows sourced land-cover cell and sample counts`, await lc.getAttribute("data-cell") === String(spec.key === "Nanjing" ? 8635 : 9373) && await lc.getAttribute("data-valid-samples") === (spec.key === "Nanjing" ? "35721" : "34859") && (await lc.innerText()).includes("CC BY 4.0") && (await lc.innerText()).includes("不是行政市"));
     check(`${spec.key} City View tree share equals source-pixel aggregate`, await page.locator('[data-city-cover-class="10"]').getAttribute("data-share") === (spec.key === "Nanjing" ? "0.36692702" : "0.56349865"));
-    await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", `phase5j-${spec.key.toLowerCase()}-landcover.png`) });
+    await page.screenshot({ path: path.join(ROOT, "docs", "screenshots", `phase5k-${spec.key.toLowerCase()}-landcover.png`) });
     await page.keyboard.press("Escape"); await page.waitForTimeout(300);
     if (await page.locator("#city-panel").isVisible()) await page.keyboard.press("Escape");
     await search(spec.en);
@@ -724,7 +724,7 @@ try {
     await mobile.locator('[data-tab="landcover"]').click();
     check(`mobile ${spec.en} City View shows sourced land-cover details`, await mobile.locator(`[data-city-landcover="${spec.id}"]`).getAttribute("data-cell") === spec.cell && await mobile.locator(`[data-city-landcover="${spec.id}"]`).getAttribute("data-valid-samples") === spec.samples && (await mobile.locator(".cv-dock").innerText()).includes("CC BY 4.0"));
     check(`mobile ${spec.en} land-cover view has no page overflow`, await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-    if (spec.en === "Ningbo") await mobile.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5j-mobile-ningbo.png") });
+    if (spec.en === "Ningbo") await mobile.screenshot({ path: path.join(ROOT, "docs", "screenshots", "phase5k-mobile-ningbo.png") });
     await mobile.keyboard.press("Escape"); await mobile.waitForTimeout(300);
     if (await mobile.locator("#city-panel").isVisible()) await mobile.keyboard.press("Escape");
     await mobile.locator("#search-input").fill(spec.en); await mobile.locator("#search-input").press("Enter"); await mobile.waitForTimeout(900);
@@ -754,7 +754,7 @@ try {
   await trailer.close();
 
   const report = {
-    phase: "Phase 5J", browser: browser.version(), assertions: results.length, passed: results.filter((r) => r.pass).length,
+    phase: "Phase 5K", browser: browser.version(), assertions: results.length, passed: results.filter((r) => r.pass).length,
     failed: results.filter((r) => !r.pass).length, consoleErrors: errors, failedRequests, results,
   };
   await writeFile(path.join(ROOT, "docs", "browser-report.json"), JSON.stringify(report, null, 2) + "\n");
