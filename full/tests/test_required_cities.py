@@ -1,4 +1,4 @@
-"""Required protected, Guangdong and Guangxi city-selection guards and anchors."""
+"""Required protected, Guangdong, Guangxi and Hainan city-selection guards."""
 
 import json
 import unittest
@@ -32,6 +32,7 @@ class RequiredCityTest(unittest.TestCase):
             "ne-1159151323": {"name_en": "Nanning", "province_id": "450000", "official_adcode": "450100"},
             "ne-1159139657": {"name_en": "Hechi", "province_id": "450000", "official_adcode": None},
             "ne-1159146879": {"name_en": "Liuzhou", "province_id": "450000", "official_adcode": None},
+            "ne-1159146977": {"name_en": "Haikou", "province_id": "460000", "official_adcode": "460100"},
         })
         validate_required_cities(self.cities)
         for city_id, required in REQUIRED_CITIES.items():
