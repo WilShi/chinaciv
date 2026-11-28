@@ -1,0 +1,297 @@
+"""Phase 5J Henan ESA WorldCover source, additive batch and independent pixels."""
+
+import hashlib
+import json
+import unittest
+from pathlib import Path
+
+from pipeline.build.cities import validate_required_cities
+from pipeline.build.landcover import PCT_KEYS, empty_counts, finish_counts
+from pipeline.core.worldcover import CLASS_CROSSWALK, CogReader
+from pipeline.sources.worldcover import (
+    BASE, MAX_CACHE_BYTES, PHASE5I_PROVINCES, PHASE5I_TILE_FILES,
+    PHASE5J_BATCH_TILE_FILES, PHASE5J_NEW_PROVINCES, PHASE5J_NEW_TILE_FILES,
+    TILE_FILES, WorldCoverEastChina, exact_selection, read_index,
+)
+from test_phase5b import independent_cell_recompute
+
+ROOT = Path(__file__).resolve().parents[1]
+CACHE = ROOT / "data" / "cache" / "worldcover_2021"
+NEW_HASHES = {
+    "ESA_WorldCover_10m_2021_v200_N30E111_Map.tif": "00454dd4b7cc0705ff9d876b9d37b9001c2bf5a17834692c462450b358abe60e",
+    "ESA_WorldCover_10m_2021_v200_N33E108_Map.tif": "74d61496fdc6d156c68769ac8f1a18a5c40080da88bfc9a22eba761c2bd8d24a",
+    "ESA_WorldCover_10m_2021_v200_N33E111_Map.tif": "d70b317b612aaabc4eda86f1a4ef468f93fc7be8b6e9c738ab682f9856ff330c",
+    "ESA_WorldCover_10m_2021_v200_N36E111_Map.tif": "305f0e3694289c1425cedf6ed19dbe7510358cb75fe40d0b9c9d106883e8443a",
+}
+NEW_BYTES = {
+    "ESA_WorldCover_10m_2021_v200_N30E111_Map.tif": 123836445,
+    "ESA_WorldCover_10m_2021_v200_N33E108_Map.tif": 105069065,
+    "ESA_WorldCover_10m_2021_v200_N33E111_Map.tif": 130476058,
+    "ESA_WorldCover_10m_2021_v200_N36E111_Map.tif": 123519860,
+}
+# Exact values read from the successful 948.7 s real 23-tile production build on 2026-11-28.
+EXPECTED_COVERAGE = {'covered_cells': 707,
+ 'covered_land_cells': 644,
+ 'covered_water_cells': 63,
+ 'valid_samples': 21318309,
+ 'matched_samples': 21318309,
+ 'no_data_samples': 0,
+ 'no_data_only_cells': 0,
+ 'uncovered_cells': 13933,
+ 'province_cells': {'310000': 4,
+                    '320000': 62,
+                    '330000': 66,
+                    '340000': 84,
+                    '350000': 75,
+                    '360000': 101,
+                    '370000': 100,
+                    '410000': 101},
+ 'class_samples': {'10': 8785177,
+                   '100': 0,
+                   '20': 15074,
+                   '30': 1469442,
+                   '40': 7801930,
+                   '50': 1894123,
+                   '60': 266028,
+                   '70': 0,
+                   '80': 1006445,
+                   '90': 80030,
+                   '95': 60}}
+EXPECTED_BATCH = {'covered_cells': 137,
+ 'valid_samples': 3718862,
+ 'matched_samples': 3718862,
+ 'no_data_samples': 0,
+ 'no_data_only_cells': 0,
+ 'class_samples': {'10': 961712,
+                   '100': 0,
+                   '20': 11,
+                   '30': 331373,
+                   '40': 2000977,
+                   '50': 343009,
+                   '60': 32986,
+                   '70': 0,
+                   '80': 48527,
+                   '90': 267,
+                   '95': 0}}
+NEW_TILE_SAMPLES = {'ESA_WorldCover_10m_2021_v200_N30E111_Map.tif': 377322,
+ 'ESA_WorldCover_10m_2021_v200_N33E108_Map.tif': 97517,
+ 'ESA_WorldCover_10m_2021_v200_N33E111_Map.tif': 1555322,
+ 'ESA_WorldCover_10m_2021_v200_N36E111_Map.tif': 23877}
+CITY_ANCHORS = [('ne-1159151375', '410100', 7891, 36759, 0.19733943), ('ne-1159147063', None, 7889, 36789, 0.14218924)]
+
+
+def interim(name):
+    return json.loads((ROOT / "data" / "interim" / f"{name}.json").read_text())["data"]
+
+
+def web(name):
+    return json.loads((ROOT / "web" / "data" / f"{name}.json").read_text())
+
+
+def canonical_digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+
+
+class Phase5JSourceTest(unittest.TestCase):
+    def test_exact_henan_selection_real_urls_hashes_and_budget(self):
+        source = WorldCoverEastChina()
+        index = read_index(source.index_paths())
+        self.assertEqual(len(index), 2651)
+        self.assertEqual([row["file"] for row in exact_selection(index, PHASE5I_PROVINCES)], PHASE5I_TILE_FILES)
+        self.assertEqual([row["file"] for row in exact_selection(index, PHASE5J_NEW_PROVINCES)], PHASE5J_BATCH_TILE_FILES)
+        plan = source.plan()
+        self.assertEqual([row["file"] for row in plan], TILE_FILES)
+        self.assertEqual(len(plan), 23)
+        self.assertEqual(sum(row["bytes"] for row in plan), 2081278082)
+        self.assertEqual(sum(row["bytes"] for row in plan if row["file"] in PHASE5J_NEW_TILE_FILES), 482901428)
+        self.assertLess(sum(row["bytes"] for row in plan), MAX_CACHE_BYTES)
+        manifest = json.loads((CACHE / "manifest.json").read_text())
+        self.assertEqual(len(manifest), 26)
+        for name in PHASE5J_NEW_TILE_FILES:
+            body = (CACHE / name).read_bytes()
+            entry = manifest[name]
+            expected_url = BASE + "v200/2021/map/" + name
+            self.assertEqual(entry["url"], expected_url)
+            self.assertEqual(entry["final_url"], expected_url)
+            self.assertEqual(entry["bytes"], NEW_BYTES[name])
+            self.assertEqual(entry["sha256"], NEW_HASHES[name])
+            self.assertEqual(hashlib.sha256(body).hexdigest(), NEW_HASHES[name])
+            self.assertTrue(entry["retrieved"].startswith("2026-11-28T06:51:"))
+        frozen = interim("worldcover_2021")
+        self.assertEqual(frozen["selected_bytes"], 2081278082)
+        self.assertEqual(frozen["cache_bytes"], 2081981368)
+        self.assertLessEqual(frozen["cache_bytes"], MAX_CACHE_BYTES)
+        self.assertEqual(frozen["phase_5j_batch"]["added_tile_files"], PHASE5J_NEW_TILE_FILES)
+        self.assertEqual(frozen["phase_5j_batch"]["added_tile_bytes"], 482901428)
+        self.assertEqual(frozen["phase_5j_batch"]["base_cell_sha256"], "96b9c620cfce833dd5b522ace85eba176e6dd8e5979e03f59d9a473d884d1a16")
+        for name, sha in NEW_HASHES.items():
+            self.assertEqual(frozen["source_hashes"][name], sha)
+
+    def test_new_cogs_embedded_licence_and_direct_source_pixels(self):
+        for name in PHASE5J_NEW_TILE_FILES:
+            reader = CogReader(CACHE / name)
+            try:
+                self.assertEqual((reader.width, reader.height, reader.block_width, reader.block_height), (36000, 36000, 1024, 1024))
+                self.assertEqual(reader.scalar(42113, text=True), "0")
+                metadata = reader.scalar(42112, text=True)
+                for text in ("EPSG:4326", "V2.0.0", "CC-BY 4.0", "ESA WorldCover project 2021", "Contains modified Copernicus Sentinel data (2021)"):
+                    self.assertIn(text, metadata)
+                samples = [reader.sample(row, col) for row, col in [(0, 0), (12000, 9600), (15000, 18000), (20000, 16000), (35975, 35975)]]
+                self.assertTrue(all(value == 0 or value in CLASS_CROSSWALK for value in samples))
+                self.assertTrue(any(value in CLASS_CROSSWALK for value in samples))
+            finally:
+                reader.close()
+
+
+class Phase5JOutputTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.doc = web("land_cover")
+        cls.world = web("world")
+        cls.source = interim("worldcover_2021")
+        cls.provinces = interim("datav_provinces")
+        cls.cities = web("cities")
+        cls.base = cls.doc["batches"]["phase5b_jiangsu_zhejiang"]
+        cls.phase5f = cls.doc["batches"]["phase5f_anhui_shanghai"]
+        cls.shandong = cls.doc["batches"]["phase5g_shandong"]
+        cls.jiangxi = cls.doc["batches"]["phase5h_jiangxi"]
+        cls.fujian = cls.doc["batches"]["phase5i_fujian"]
+        cls.henan = cls.doc["batches"]["phase5j_henan"]
+
+    def test_exact_henan_and_eight_province_coverage(self):
+        self.assertIsNotNone(EXPECTED_COVERAGE, "extract actual production coverage first")
+        self.assertIsNotNone(EXPECTED_BATCH, "extract actual production Henan batch first")
+        coverage = self.doc["coverage"]
+        for key, expected in EXPECTED_COVERAGE.items():
+            self.assertEqual(coverage[key], expected, key)
+        self.assertEqual(coverage["grid_cells"], 14640)
+        self.assertEqual(coverage["tile_count"], 23)
+        self.assertEqual(coverage["tile_bytes"], 2081278082)
+        self.assertEqual(coverage["cache_bytes"], 2081981368)
+        self.assertEqual(coverage["covered_cells_delta_from_phase_5i"], coverage["covered_cells"] - 602)
+        self.assertEqual(coverage["valid_samples_delta_from_phase_5i"], coverage["valid_samples"] - 17599447)
+        self.assertEqual(coverage["uncovered_cells"], 14640 - coverage["covered_cells"])
+        self.assertEqual({row["file"] for row in coverage["tiles"]}, set(TILE_FILES))
+        self.assertEqual(sum(row["samples"] for row in coverage["tiles"]), coverage["matched_samples"])
+        for row in coverage["tiles"]:
+            self.assertEqual(row["sha256"], self.source["source_hashes"][row["file"]])
+        tile_samples = {row["file"]: row["samples"] for row in coverage["tiles"]}
+        self.assertEqual(len(NEW_TILE_SAMPLES), 4)
+        for name, samples in NEW_TILE_SAMPLES.items():
+            self.assertEqual(tile_samples[name], samples)
+        for key, expected in EXPECTED_BATCH.items():
+            self.assertEqual(self.henan[key], expected, key)
+        self.assertEqual(self.henan["province_adcodes"], ["410000"])
+        self.assertEqual(self.henan["tile_files"], PHASE5J_BATCH_TILE_FILES)
+        self.assertEqual(self.henan["new_cache_tile_files"], PHASE5J_NEW_TILE_FILES)
+
+    def test_all_historical_batches_and_every_total_cell_reconcile(self):
+        self.assertEqual(self.doc["version"], 6)
+        self.assertEqual(self.doc["status"], "partial_phase_5j")
+        self.assertEqual(self.doc["province_adcodes"], ["310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000"])
+        for batch, digest in [
+            (self.base, "557483f05201b155025045aaeaf6d662006ed5e35bf82ec19cdd1bcd179a8468"),
+            (self.phase5f, "d2c3ed204d45f2a5f4710357fb0e110c5d57a4040654254b1b4dd89cd1995e71"),
+            (self.shandong, "8b4a9ae99861ccef95d13334170af1f37b1979964d9a89664aff4b1096f520b8"),
+            (self.jiangxi, "65a5f002e3dcf462df401469c7e0e9c26fcf3d4c8daf431b3246970587e45b4c"),
+            (self.fujian, "ae50677d74289ac8c72886f65f6e823d3a357db02d1d1be2c6d82b5b5ef15915"),
+        ]:
+            self.assertEqual(canonical_digest(batch["cells"]), digest)
+        combined5f = self.combine((self.base, self.phase5f))
+        combined5g = self.combine((self.base, self.phase5f, self.shandong))
+        combined5h = self.combine((self.base, self.phase5f, self.shandong, self.jiangxi))
+        combined5i = self.combine((self.base, self.phase5f, self.shandong, self.jiangxi, self.fujian))
+        self.assertEqual((len(combined5f), canonical_digest(combined5f)), (282, "e9b31dacde9cf9e0ce0008e1738e84154d1c476f0d1e6246ab4dd6c09c998468"))
+        self.assertEqual((len(combined5g), canonical_digest(combined5g)), (401, "d56f6f51d8cfafa20f236d897ab5f74de1856236ee32e343336ea552c9f15b0a"))
+        self.assertEqual((len(combined5h), canonical_digest(combined5h)), (524, "83de3383aab8c477fdc7e0a8816f8afdd0211b01cc00b470716187e382529400"))
+        self.assertEqual((len(combined5i), canonical_digest(combined5i)), (602, "96b9c620cfce833dd5b522ace85eba176e6dd8e5979e03f59d9a473d884d1a16"))
+        batches = (self.base, self.phase5f, self.shandong, self.jiangxi, self.fujian, self.henan)
+        coverage = self.doc["coverage"]
+        for field in ("valid_samples", "matched_samples", "no_data_samples"):
+            self.assertEqual(sum(batch[field] for batch in batches), coverage[field])
+        for i in range(14640):
+            key = str(i)
+            counts = empty_counts()
+            for batch in batches:
+                row = batch["cells"].get(key)
+                if row:
+                    for code, value in row["class_counts"].items():
+                        counts[code] += value
+            row = self.doc["cells"].get(key)
+            self.assertEqual(row["class_counts"] if row else empty_counts(), counts, key)
+            expected = finish_counts(counts)
+            if expected is None:
+                self.assertIsNone(self.world["cover"][i])
+                self.assertTrue(all(self.world["pct"][pct][i] is None for pct in PCT_KEYS))
+            else:
+                self.assertEqual(row["class_shares"], expected["class_shares"])
+                self.assertEqual(self.world["cover"][i], expected["cover"])
+                for pct in PCT_KEYS:
+                    self.assertEqual(self.world["pct"][pct][i], expected["pct"][pct])
+            matched = sum(batch["matched_samples_by_cell"].get(key, 0) for batch in batches)
+            no_data = sum(batch["no_data_samples_by_cell"].get(key, 0) for batch in batches)
+            self.assertEqual(self.doc["matched_samples"][i], matched or None)
+            self.assertEqual(self.doc["no_data_samples"][i], no_data if matched else None)
+
+    @staticmethod
+    def combine(batches):
+        combined = {}
+        for key in set().union(*(set(batch["cells"]) for batch in batches)):
+            counts = empty_counts()
+            for batch in batches:
+                row = batch["cells"].get(key)
+                if row:
+                    for code, value in row["class_counts"].items():
+                        counts[code] += value
+            combined[key] = finish_counts(counts)
+        return combined
+
+    def test_zhengzhou_and_luoyang_recompute_from_independent_source_pixels(self):
+        self.assertIsNotNone(CITY_ANCHORS, "extract actual Zhengzhou/Luoyang anchors first")
+        for city_id, adcode, cell, valid_samples, tree_share in CITY_ANCHORS:
+            city = next(row for row in self.cities if row["id"] == city_id)
+            self.assertEqual(city["province_id"], "410000")
+            self.assertEqual(city["cell"], cell)
+            self.assertEqual((city.get("official_city") or {}).get("adcode"), adcode)
+            expected = self.doc["cells"][str(cell)]
+            self.assertGreater(expected["valid_samples"], 1000)
+            self.assertEqual(expected["valid_samples"], valid_samples)
+            self.assertEqual(expected["class_shares"]["10"], tree_share)
+            scoped = {**self.source, "province_adcodes": ["410000"]}
+            actual = independent_cell_recompute(cell, self.world, scoped, self.provinces)
+            self.assertEqual(actual["class_counts"], expected["class_counts"], city_id)
+            self.assertEqual(actual["matched_samples"], self.doc["matched_samples"][cell], city_id)
+            self.assertEqual(actual["no_data_samples"], self.doc["no_data_samples"][cell], city_id)
+            self.assertGreater(actual["distinct_source_pixels"], 1000)
+            recomputed = finish_counts(actual["class_counts"])
+            self.assertEqual(recomputed["class_shares"], expected["class_shares"])
+            self.assertEqual(recomputed["cover"], expected["cover"])
+
+    def test_required_cities_admin_port_rail_and_trailer_guards(self):
+        validate_required_cities(self.cities)
+        for city_id, adcode, cell, valid, tree in [("ne-1159151385", "320100", 8635, 35721, 0.36692702), ("ne-1159149925", "330200", 9373, 34859, 0.56349865)]:
+            city = next(row for row in self.cities if row["id"] == city_id)
+            self.assertEqual(city["official_city"]["adcode"], adcode)
+            self.assertEqual(city["cell"], cell)
+            self.assertEqual(self.doc["cells"][str(cell)]["valid_samples"], valid)
+            self.assertEqual(self.doc["cells"][str(cell)]["class_shares"]["10"], tree)
+        admin = web("admin_areas")
+        self.assertEqual(admin["coverage"]["prefecture"]["included"], 333)
+        self.assertEqual(admin["coverage"]["county"]["included"], 2819)
+        self.assertEqual(admin["coverage"]["missing_counties"], 23)
+        self.assertEqual(admin["coverage"]["features"], 3152)
+        self.assertEqual(self.world["counties"], [])
+        self.assertTrue(all(value == -1 for value in self.world["county"]))
+        port = next(row for row in web("infrastructure")["ports"] if row["id"] == "nbs16-25-ningbo_zhoushan")
+        self.assertEqual(port["tons"], 1377090000)
+        self.assertTrue(all(port[key] is None for key in ("coordinates", "x", "y", "cell", "province_id")))
+        trade = web("trade")
+        self.assertEqual(trade["status"], "empty_phase_1")
+        self.assertEqual(trade["routes"], [])
+        trailer = Path("/home/node/.openclaw/workspace/outputs/chinaciv/trailer/trailer.mp4")
+        self.assertEqual(trailer.stat().st_size, 9251746)
+        self.assertEqual(hashlib.sha256(trailer.read_bytes()).hexdigest(), "14ce00828df32e425438b641119829adb5660138501592141e1836398699ed3c")
+
+
+if __name__ == "__main__":
+    unittest.main()

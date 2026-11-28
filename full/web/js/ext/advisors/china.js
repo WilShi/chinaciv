@@ -173,28 +173,28 @@ function land(ctx) {
   const labels = ["平缓", "丘陵", "山地", "高山"];
   const counts = labels.map((_, k) => w.relief.filter((v) => v === k).length);
   const elevations = w.elev.filter((v, i) => v != null && w.owner[i] >= 0);
-  if (!doc || doc.status !== "partial_phase_5i") { el.innerHTML = `<p class="adv-empty pad">land_cover.json 不可用；土地覆盖保持 null，不转为 0。</p>`; return; }
+  if (!doc || doc.status !== "partial_phase_5j") { el.innerHTML = `<p class="adv-empty pad">land_cover.json 不可用；土地覆盖保持 null，不转为 0。</p>`; return; }
   const coverage = doc.coverage;
   const classRows = doc.crosswalk.map((row) => {
     const samples = coverage.class_samples[String(row.source_class)] || 0;
     const dominant = Object.values(doc.cells).filter((cell) => cell.dominant_class === row.source_class).length;
     return `<tr data-cover-class="${row.source_class}" data-samples="${samples}"><td>${esc(row.name)}</td><td>${samples.toLocaleString("zh-CN")}</td><td>${dominant}</td></tr>`;
   }).join("");
-  const cityRows = [["ne-1159151605", "上海"], ["ne-1159151385", "南京"], ["ne-1159149925", "宁波"], ["ne-1159149793", "合肥"], ["ne-1159151379", "济南"], ["ne-1159149917", "青岛"], ["ne-1159151383", "南昌"], ["ne-1159147095", "赣州"], ["ne-1159151329", "福州"], ["ne-1159149129", "厦门"]].map(([id, name]) => {
+  const cityRows = [["ne-1159151605", "上海"], ["ne-1159151385", "南京"], ["ne-1159149925", "宁波"], ["ne-1159149793", "合肥"], ["ne-1159151379", "济南"], ["ne-1159149917", "青岛"], ["ne-1159151383", "南昌"], ["ne-1159147095", "赣州"], ["ne-1159151329", "福州"], ["ne-1159149129", "厦门"], ["ne-1159151375", "郑州"], ["ne-1159147063", "洛阳"]].map(([id, name]) => {
     const city = app.data.cities.find((row) => row.id === id), cell = doc.cells[String(city.cell)];
     return `<tr data-city-landcover="${id}" data-cell="${city.cell}" data-valid-samples="${cell.valid_samples}"><td>${name}</td><td>${cell.valid_samples.toLocaleString("zh-CN")}</td><td>${(cell.class_shares["10"] * 100).toFixed(2)}%</td><td>${(cell.class_shares["50"] * 100).toFixed(2)}%</td></tr>`;
   }).join("");
-  const batch = doc.phase_5i_batch;
+  const batch = doc.phase_5j_batch;
   const tileRows = coverage.tiles.filter((tile) => batch.added_tile_files.includes(tile.file)).map((tile) => `<tr data-added-cover-tile="${esc(tile.file)}" data-sha256="${tile.sha256}"><td>${esc(tile.file)}</td><td>${tile.samples.toLocaleString("zh-CN")}</td><td><code>${tile.sha256}</code></td></tr>`).join("");
-  const provinceNames = { "310000": "上海", "320000": "江苏", "330000": "浙江", "340000": "安徽", "350000": "福建", "360000": "江西", "370000": "山东" };
+  const provinceNames = { "310000": "上海", "320000": "江苏", "330000": "浙江", "340000": "安徽", "350000": "福建", "360000": "江西", "370000": "山东", "410000": "河南" };
   const provinceRows = doc.province_adcodes.map((code) => `<tr data-landcover-province="${code}"><td>${provinceNames[code]}</td><td>${coverage.province_cells[code]}</td></tr>`).join("");
-  el.innerHTML = `<h3>ESA WorldCover 2021 · 沪苏浙皖闽赣鲁分批扩展</h3><p class="adv-callout" data-landcover-scope>${coverage.covered_cells} / ${coverage.grid_cells} 个网格有真实源样本；${coverage.valid_samples.toLocaleString("zh-CN")} 个有效样本，${coverage.tile_count} 个精确相交瓦片。仅上海/江苏/浙江/安徽/福建/江西/山东，不是全国土地覆盖。</p>
-    <p class="adv-note" data-landcover-batch data-added-tiles="${batch.added_tile_files.length}">Phase 5I 新增福建：完整保留 Phase 5B 江苏/浙江192个网格/4,588,441个样本、Phase 5F 安徽/上海134个网格/3,252,912个样本、Phase 5G 山东135个网格/3,651,571个样本，以及 Phase 5H 合并后的524个网格/15,009,154个样本，新增4个官方tile。相对 Phase 5H 净增 ${coverage.covered_cells_delta_from_phase_5h} 个覆盖网格、${coverage.valid_samples_delta_from_phase_5h.toLocaleString("zh-CN")} 个有效样本；交界网格只在原贡献上累加福建真实样本。</p>
+  el.innerHTML = `<h3>ESA WorldCover 2021 · 沪苏浙皖闽豫赣鲁分批扩展</h3><p class="adv-callout" data-landcover-scope>${coverage.covered_cells} / ${coverage.grid_cells} 个网格有真实源样本；${coverage.valid_samples.toLocaleString("zh-CN")} 个有效样本，${coverage.tile_count} 个精确相交瓦片。仅上海/江苏/浙江/安徽/福建/河南/江西/山东，不是全国土地覆盖。</p>
+    <p class="adv-note" data-landcover-batch data-added-tiles="${batch.added_tile_files.length}">Phase 5J 新增河南：完整保留 Phase 5B 江苏/浙江192个网格/4,588,441个样本、Phase 5F 安徽/上海134个网格/3,252,912个样本、Phase 5G 山东135个网格/3,651,571个样本、Phase 5H 江西138个网格/3,516,230个样本，以及 Phase 5I 合并后的602个网格/17,599,447个样本，新增4个官方tile。相对 Phase 5I 净增 ${coverage.covered_cells_delta_from_phase_5i} 个覆盖网格、${coverage.valid_samples_delta_from_phase_5i.toLocaleString("zh-CN")} 个有效样本；交界网格只在原贡献上累加河南真实样本。</p>
     <table><thead><tr><th>已覆盖省级区域</th><th>省拥有的覆盖网格</th></tr></thead><tbody>${provinceRows}</tbody></table>
     <details><summary>新增官方tile、样本数与SHA-256</summary><table><thead><tr><th>文件</th><th>本tile匹配样本</th><th>SHA-256</th></tr></thead><tbody>${tileRows}</tbody></table><p class="adv-note">精确请求/最终URL与取得时间见来源目录和 data/cache/worldcover_2021/manifest.json。</p></details>
     <p class="adv-note">10 m 源栅格按 250 m 中心网格抽样，归入25 km六边形。有效类别份额以非no-data样本为分母；抽样是面积近似，不是逐像元全量统计或法定面积。当前覆盖样本中 no-data=${coverage.no_data_samples}。${esc(doc.attribution)} · CC BY 4.0。</p>
     <div class="adv-row"><button type="button" data-tree-lens>显示树木覆盖透镜</button><button type="button" data-relief>显示地形起伏透镜</button></div>
-    <h3>上海 / 南京 / 宁波 / 合肥 / 济南 / 青岛 / 南昌 / 赣州 / 福州 / 厦门所在城市锚点网格</h3><table><thead><tr><th>城市</th><th>有效样本</th><th>树木覆盖</th><th>建成区</th></tr></thead><tbody>${cityRows}</tbody></table><p class="adv-note">这是城市点所在的单个25 km网格，不是行政市或都市区统计。</p>
+    <h3>上海 / 南京 / 宁波 / 合肥 / 济南 / 青岛 / 南昌 / 赣州 / 福州 / 厦门 / 郑州 / 洛阳所在城市锚点网格</h3><table><thead><tr><th>城市</th><th>有效样本</th><th>树木覆盖</th><th>建成区</th></tr></thead><tbody>${cityRows}</tbody></table><p class="adv-note">这是城市点所在的单个25 km网格，不是行政市或都市区统计。</p>
     <details open><summary>11个已发布类别（0是有效样本中的真实零）</summary><table><thead><tr><th>源类别</th><th>有效样本</th><th>作为主导的网格</th></tr></thead><tbody>${classRows}</tbody></table></details><p class="adv-note">没有森林亚类或独立牧场；pasture=null。永久水体80保留为源类别，不改写ETOPO水深/Natural Earth湖泊。</p>
     <h3>ETOPO1 地形</h3><p class="adv-note">陆地均值 ${Math.min(...elevations).toLocaleString()}–${Math.max(...elevations).toLocaleString()} m；水面 relief=null。</p><div>${counts.map((n, k) => bar(labels[k], n, Math.max(...counts), `${n.toLocaleString()} 个陆地网格`, String(k))).join("")}</div>
     <p class="adv-note">Natural Earth：${w.physical.lake_cells} 个湖泊网格、${w.physical.river_parts} 段有界河线。DataV GCJ-02与ESA WGS84直接对齐的偏移未消除；仅作研究演示。</p>`;
