@@ -1,4 +1,4 @@
-"""Phase 5B/5F ESA WorldCover sampled shares on the existing China hex grid.
+"""Phase 5B/5F/5G ESA WorldCover sampled shares on the existing China hex grid.
 
 This module is a calculation helper imported by world.py (not an independently
 registered builder), avoiding two writers for world.json. Source TIFFs remain
@@ -133,6 +133,16 @@ def aggregate_cell(reader, shape, grid, proj, target_cell, source_polygons=None)
     return {"matched_samples": matched, "no_data_samples": no_data, **(result or {"valid_samples": 0, "class_counts": counts, "class_shares": None, "dominant_class": None, "cover": None, "pct": None})}
 
 
+def worldcover_batch_specs(source):
+    """Ordered historical/additive scopes; each source pixel belongs to exactly one."""
+    phase5f, phase5g = source["phase_5f_batch"], source["phase_5g_batch"]
+    return [
+        {"id": "phase5b_jiangsu_zhejiang", "province_adcodes": phase5f["base_province_adcodes"], "tile_files": phase5f["base_tile_files"], "new_cache_tile_files": []},
+        {"id": "phase5f_anhui_shanghai", "province_adcodes": phase5f["added_province_adcodes"], "tile_files": phase5f["tile_files"], "new_cache_tile_files": phase5f["added_tile_files"]},
+        {"id": "phase5g_shandong", "province_adcodes": phase5g["added_province_adcodes"], "tile_files": phase5g["tile_files"], "new_cache_tile_files": phase5g["added_tile_files"]},
+    ]
+
+
 def aggregate_worldcover(source, world, province_documents):
     grid = HexGrid(**world["grid"])
     proj = MapProjection(**world["projection"])
@@ -144,8 +154,9 @@ def aggregate_worldcover(source, world, province_documents):
     cell_counts = [empty_counts() for _ in range(grid.size)]
     cell_no_data = [0] * grid.size
     cell_matched = [0] * grid.size
-    batch_ids = {"320000": "phase5b_jiangsu_zhejiang", "330000": "phase5b_jiangsu_zhejiang", "310000": "phase5f_anhui_shanghai", "340000": "phase5f_anhui_shanghai"}
-    batch_counts = {key: [empty_counts() for _ in range(grid.size)] for key in set(batch_ids.values())}
+    specs = worldcover_batch_specs(source)
+    batch_ids = {code: spec["id"] for spec in specs for code in spec["province_adcodes"]}
+    batch_counts = {spec["id"]: [empty_counts() for _ in range(grid.size)] for spec in specs}
     batch_no_data = {key: [0] * grid.size for key in batch_counts}
     batch_matched = {key: [0] * grid.size for key in batch_counts}
     matched_samples = 0
@@ -190,14 +201,13 @@ def aggregate_worldcover(source, world, province_documents):
     province_cells = {code: [i for i in covered_cells if world["owner"][i] == states.index(code)] for code in source["province_adcodes"]}
     class_totals = {str(code): sum(cell_counts[i][str(code)] for i in covered_cells) for code in CLASS_IDS}
     batches = {}
-    for batch, counts in batch_counts.items():
+    for spec in specs:
+        batch, counts = spec["id"], batch_counts[spec["id"]]
         batch_results = [finish_counts(row) for row in counts]
         batch_covered = [i for i, result in enumerate(batch_results) if result]
-        is_base = batch == "phase5b_jiangsu_zhejiang"
         batches[batch] = {
-            "province_adcodes": source["phase_5f_batch"]["base_province_adcodes"] if is_base else source["phase_5f_batch"]["added_province_adcodes"],
-            "tile_files": source["phase_5f_batch"]["base_tile_files"] if is_base else source["phase_5f_batch"]["tile_files"],
-            "new_cache_tile_files": [] if is_base else source["phase_5f_batch"]["added_tile_files"],
+            "province_adcodes": spec["province_adcodes"], "tile_files": spec["tile_files"],
+            "new_cache_tile_files": spec["new_cache_tile_files"],
             "covered_cells": len(batch_covered), "valid_samples": sum(row["valid_samples"] for row in batch_results if row),
             "matched_samples": sum(batch_matched[batch]), "no_data_samples": sum(batch_no_data[batch]),
             "no_data_only_cells": sum(bool(batch_matched[batch][i]) and result is None for i, result in enumerate(batch_results)),
@@ -207,10 +217,10 @@ def aggregate_worldcover(source, world, province_documents):
             "no_data_samples_by_cell": {str(i): value for i, value in enumerate(batch_no_data[batch]) if value},
         }
     document = {
-        "version": 2, "status": "partial_phase_5f", "source": "worldcover_2021",
-        "scope": "上海市、江苏省、浙江省与安徽省省级多边形内 250m 源像素中心抽样；不是全国土地覆盖",
+        "version": 3, "status": "partial_phase_5g", "source": "worldcover_2021",
+        "scope": "上海市、江苏省、浙江省、安徽省与山东省省级多边形内 250m 源像素中心抽样；不是全国土地覆盖",
         "province_adcodes": source["province_adcodes"],
-        "phase_5f_batch": source["phase_5f_batch"],
+        "phase_5f_batch": source["phase_5f_batch"], "phase_5g_batch": source["phase_5g_batch"],
         "batches": batches,
         "reference_year": 2021, "crs": source["crs"], "source_resolution_m": 10,
         "sample_step_pixels": SAMPLE_STEP, "sample_spacing_m_nominal": 250,
@@ -234,6 +244,8 @@ def aggregate_worldcover(source, world, province_documents):
             "cache_budget_bytes": source["cache_budget_bytes"], "tiles": tile_counts,
             "covered_cells_delta_from_phase_5b": len(covered_cells) - source["phase_5f_batch"]["base_covered_cells"],
             "valid_samples_delta_from_phase_5b": sum(row["valid_samples"] for row in results if row) - source["phase_5f_batch"]["base_valid_samples"],
+            "covered_cells_delta_from_phase_5f": len(covered_cells) - source["phase_5g_batch"]["base_covered_cells"],
+            "valid_samples_delta_from_phase_5f": sum(row["valid_samples"] for row in results if row) - source["phase_5g_batch"]["base_valid_samples"],
         },
         "cells": {str(i): results[i] for i in covered_cells},
         "matched_samples": matched, "no_data_samples": no_data, "valid_samples": valid,

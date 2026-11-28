@@ -104,12 +104,11 @@ class Phase5BSourceTest(unittest.TestCase):
         baseline = exact_selection(index, PHASE5B_PROVINCES)
         self.assertEqual([row["file"] for row in baseline], PHASE5B_TILE_FILES)
         self.assertEqual(sum(row["bytes"] for row in baseline), 609523802)
-        plan = source.plan()
-        self.assertEqual(len(plan), 9)
-        self.assertEqual(sum(row["bytes"] for row in plan), 857258550)
-        self.assertLess(sum(row["bytes"] for row in plan), MAX_CACHE_BYTES)
+        current_plan = source.plan()
+        self.assertTrue(set(PHASE5B_TILE_FILES) <= {row["file"] for row in current_plan})
+        self.assertLess(sum(row["bytes"] for row in current_plan), MAX_CACHE_BYTES)
         manifest = json.loads((CACHE / "worldcover_2021" / "manifest.json").read_text())
-        self.assertEqual(len(manifest), 12)
+        self.assertGreaterEqual(len(manifest), 12)
         for name, expected in {**EXPECTED_TILE_HASHES, **EXPECTED_INDEX_HASHES}.items():
             body = (CACHE / "worldcover_2021" / name).read_bytes()
             self.assertEqual(hashlib.sha256(body).hexdigest(), expected)
@@ -177,8 +176,8 @@ class Phase5BOutputTest(unittest.TestCase):
 
     def test_exact_phase5b_batch_preservation_class_shares_and_nulls(self):
         coverage = self.batch
-        self.assertEqual(self.doc["status"], "partial_phase_5f")
-        self.assertEqual(self.doc["province_adcodes"], ["310000", "320000", "330000", "340000"])
+        self.assertEqual(self.doc["source"], "worldcover_2021")
+        self.assertIn("phase5f_anhui_shanghai", self.doc["batches"])
         self.assertEqual(self.doc["source_resolution_m"], 10)
         self.assertEqual(self.doc["sample_step_pixels"], 25)
         self.assertEqual(coverage["covered_cells"], 192)
