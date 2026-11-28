@@ -49,12 +49,12 @@ function workforceHtml(state) {
 
 function landcoverHtml(city, data) {
   const cell = data?.cells?.[String(city.cell)];
-  if (!cell) return `<p class="adv-empty" data-city-landcover-null>该城市锚点网格不在上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东有效 WorldCover 抽样覆盖内，土地覆盖为 null；不是 0。</p>`;
+  if (!cell) return `<p class="adv-empty" data-city-landcover-null>该城市锚点网格不在上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆有效 WorldCover 抽样覆盖内，土地覆盖为 null；不是 0。</p>`;
   const rows = data.crosswalk.map((row) => {
     const code = String(row.source_class), share = cell.class_shares[code], count = cell.class_counts[code];
     return `<tr data-city-cover-class="${code}" data-share="${share}"><td>${esc(row.name)}</td><td>${count.toLocaleString("zh-CN")}</td><td>${(share * 100).toFixed(4)}%</td></tr>`;
   }).join("");
-  return `<div data-city-landcover="${esc(city.id)}" data-cell="${city.cell}" data-valid-samples="${cell.valid_samples}"><p class="cv-lead">ESA WorldCover 2021 · 城市点所在25 km网格 #${city.cell}</p><p class="cv-note">上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东分批覆盖；10 m源栅格按250 m中心抽样。有效样本 ${cell.valid_samples.toLocaleString("zh-CN")}；类别0=no-data且不进分母。这是网格近似，不是行政市/都市区土地面积。</p><table class="cv-official-table"><thead><tr><th>已发布类别</th><th>有效样本</th><th>份额</th></tr></thead><tbody>${rows}</tbody></table><p class="cv-note">没有森林亚类或独立牧场；pasture=null。永久水体80不改写ETOPO水深或Natural Earth湖泊。${esc(data.attribution)} · CC BY 4.0。</p></div>`;
+  return `<div data-city-landcover="${esc(city.id)}" data-cell="${city.cell}" data-valid-samples="${cell.valid_samples}"><p class="cv-lead">ESA WorldCover 2021 · 城市点所在25 km网格 #${city.cell}</p><p class="cv-note">上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆分批覆盖；10 m源栅格按250 m中心抽样。有效样本 ${cell.valid_samples.toLocaleString("zh-CN")}；类别0=no-data且不进分母。这是网格近似，不是行政市/都市区土地面积。</p><table class="cv-official-table"><thead><tr><th>已发布类别</th><th>有效样本</th><th>份额</th></tr></thead><tbody>${rows}</tbody></table><p class="cv-note">没有森林亚类或独立牧场；pasture=null。永久水体80不改写ETOPO水深或Natural Earth湖泊。${esc(data.attribution)} · CC BY 4.0。</p></div>`;
 }
 
 export function renderChinaCity(el, m, h) {

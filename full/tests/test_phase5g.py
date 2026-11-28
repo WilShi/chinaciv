@@ -109,6 +109,7 @@ class Phase5GOutputTest(unittest.TestCase):
         cls.guangdong = cls.doc["batches"]["phase5m_guangdong"]
         cls.guangxi = cls.doc["batches"]["phase5n_guangxi"]
         cls.hainan = cls.doc["batches"]["phase5o_hainan"]
+        cls.chongqing = cls.doc["batches"]["phase5p_chongqing"]
 
     def test_exact_shandong_batch_and_phase5g_combined_preservation(self):
         baseline = self.doc["phase_5h_batch"]
@@ -132,9 +133,9 @@ class Phase5GOutputTest(unittest.TestCase):
         self.assertEqual(baseline["base_cell_sha256"], canonical_digest(combined))
 
     def test_all_historical_batches_and_every_total_cell_reconcile(self):
-        self.assertEqual(self.doc["version"], 11)
-        self.assertEqual(self.doc["status"], "partial_phase_5o")
-        self.assertEqual(self.doc["province_adcodes"], ["310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000", "440000", "450000", "460000"])
+        self.assertEqual(self.doc["version"], 12)
+        self.assertEqual(self.doc["status"], "partial_phase_5p")
+        self.assertEqual(self.doc["province_adcodes"], ["310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000", "440000", "450000", "460000", "500000"])
         self.assertEqual(canonical_digest(self.base["cells"]), "557483f05201b155025045aaeaf6d662006ed5e35bf82ec19cdd1bcd179a8468")
         self.assertEqual(canonical_digest(self.phase5f["cells"]), "d2c3ed204d45f2a5f4710357fb0e110c5d57a4040654254b1b4dd89cd1995e71")
         self.assertEqual((self.base["covered_cells"], self.base["valid_samples"]), (192, 4588441))
@@ -160,13 +161,13 @@ class Phase5GOutputTest(unittest.TestCase):
         self.assertGreater(self.fujian["covered_cells"], 0)
         self.assertGreater(self.fujian["valid_samples"], 0)
         coverage = self.doc["coverage"]
-        self.assertEqual(sum(batch["valid_samples"] for batch in (self.base, self.phase5f, self.shandong, self.jiangxi, self.fujian, self.henan, self.hubei, self.hunan, self.guangdong, self.guangxi, self.hainan)), coverage["valid_samples"])
-        self.assertEqual(sum(batch["matched_samples"] for batch in (self.base, self.phase5f, self.shandong, self.jiangxi, self.fujian, self.henan, self.hubei, self.hunan, self.guangdong, self.guangxi, self.hainan)), coverage["matched_samples"])
-        self.assertEqual(sum(batch["no_data_samples"] for batch in (self.base, self.phase5f, self.shandong, self.jiangxi, self.fujian, self.henan, self.hubei, self.hunan, self.guangdong, self.guangxi, self.hainan)), coverage["no_data_samples"])
+        self.assertEqual(sum(batch["valid_samples"] for batch in (self.base, self.phase5f, self.shandong, self.jiangxi, self.fujian, self.henan, self.hubei, self.hunan, self.guangdong, self.guangxi, self.hainan, self.chongqing)), coverage["valid_samples"])
+        self.assertEqual(sum(batch["matched_samples"] for batch in (self.base, self.phase5f, self.shandong, self.jiangxi, self.fujian, self.henan, self.hubei, self.hunan, self.guangdong, self.guangxi, self.hainan, self.chongqing)), coverage["matched_samples"])
+        self.assertEqual(sum(batch["no_data_samples"] for batch in (self.base, self.phase5f, self.shandong, self.jiangxi, self.fujian, self.henan, self.hubei, self.hunan, self.guangdong, self.guangxi, self.hainan, self.chongqing)), coverage["no_data_samples"])
         for i in range(14640):
             key = str(i)
             counts = empty_counts()
-            for batch in (self.base, self.phase5f, self.shandong, self.jiangxi, self.fujian, self.henan, self.hubei, self.hunan, self.guangdong, self.guangxi, self.hainan):
+            for batch in (self.base, self.phase5f, self.shandong, self.jiangxi, self.fujian, self.henan, self.hubei, self.hunan, self.guangdong, self.guangxi, self.hainan, self.chongqing):
                 row = batch["cells"].get(key)
                 if row:
                     for code, value in row["class_counts"].items():

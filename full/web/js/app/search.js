@@ -41,6 +41,9 @@ export function initSearch(opts) {
   let sel = -1;
 
   function score(e, q) {
+    // Exact Natural Earth English city names must outrank a same-named
+    // direct-admin municipality/state (for example Chongqing).
+    if (e.kind === "city" && norm(e.city.name_en) === q) return 0;
     if (e.abbr && e.abbr === q) return 0;
     if (e.n.startsWith(q)) return e.n === q ? 0 : 1;
     if ((" " + e.n).includes(" " + q)) return 2;
