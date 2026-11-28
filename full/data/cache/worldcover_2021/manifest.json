@@ -15,6 +15,14 @@
     "sha256": "072533cfdf31cfddf3f4d033fe4b48df36448a5b36dd20f80abd80e2841244fb",
     "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E117_Map.tif"
   },
+  "ESA_WorldCover_10m_2021_v200_N24E108_Map.tif": {
+    "bytes": 98380842,
+    "content_type": "binary/octet-stream",
+    "final_url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E108_Map.tif",
+    "retrieved": "2026-11-28T10:32:30+00:00",
+    "sha256": "c8bc926e71d619269f0528a360dba3bcabac2b353e9e750ffa91e6e75841bd19",
+    "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E108_Map.tif"
+  },
   "ESA_WorldCover_10m_2021_v200_N24E111_Map.tif": {
     "bytes": 113490591,
     "content_type": "binary/octet-stream",
