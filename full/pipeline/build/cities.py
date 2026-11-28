@@ -21,6 +21,9 @@ REQUIRED_CITIES = {
     "ne-1159151331": {"name_en": "Guangzhou", "province_id": "440000", "official_adcode": "440100"},
     "ne-1159151215": {"name_en": "Shenzhen", "province_id": "440000", "official_adcode": "440300"},
     "ne-1159149797": {"name_en": "Zhanjiang", "province_id": "440000", "official_adcode": None},
+    "ne-1159151323": {"name_en": "Nanning", "province_id": "450000", "official_adcode": "450100"},
+    "ne-1159139657": {"name_en": "Hechi", "province_id": "450000", "official_adcode": None},
+    "ne-1159146879": {"name_en": "Liuzhou", "province_id": "450000", "official_adcode": None},
 }
 RANK_KEYS = ["population", "gdp", "gdp_per_capita", "growth", *YIELD_KEYS]
 
@@ -147,6 +150,6 @@ def build():
         "industries": {}, "units": {"gdp": "million CNY", "population": "people"},
         "coverage": {"mainland_provinces": 31, "map_provinces": 34, "selected_cities": len(cities), "available_china_places": source["available_china_places"], "official_city_joins": sum(c["official_city"] is not None for c in cities), "official_city_source_rows": len(yearbook["tables"]["C25-02"]["values"])},
         "map_notice": "技术演示；DataV 几何不是官方测绘边界。公开生产部署须使用经批准的标准地图并完成适用的中国地图审核/合规程序。",
-        "data_gaps": ["全国县级统计、货运 OD、页岩、军事、公民与城区完整数据尚未接入；Phase 5E 保留MCA 2023全国333/333地级几何，县级达到2819/2842，23个新 adcode 因缺少可核验 DataV 真实几何而保持缺口；Phase 5M 土地覆盖仅上海/江苏/浙江/安徽/福建/广东/河南/湖北/湖南/江西/山东，在既有分批样本基础上真实扩展，仍不是全国覆盖", "WRI/MRDS 仅为筛选记录；CAAC 只连接审核通过的机场；高校点位为城市中心示意，非校园坐标", "不计算 2024 GDP / 2020 人口的跨年份人均指标"],
+        "data_gaps": ["全国县级统计、货运 OD、页岩、军事、公民与城区完整数据尚未接入；Phase 5E 保留MCA 2023全国333/333地级几何，县级达到2819/2842，23个新 adcode 因缺少可核验 DataV 真实几何而保持缺口；Phase 5N 土地覆盖仅上海/江苏/浙江/安徽/福建/广东/广西/河南/湖北/湖南/江西/山东，在既有分批样本基础上真实扩展，仍不是全国覆盖", "WRI/MRDS 仅为筛选记录；CAAC 只连接审核通过的机场；高校点位为城市中心示意，非校园坐标", "不计算 2024 GDP / 2020 人口的跨年份人均指标"],
     })
     print(f"    {len(cities)} cities; nation totals explicitly cover 31 mainland provinces")

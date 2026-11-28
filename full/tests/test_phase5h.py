@@ -124,6 +124,7 @@ class Phase5HOutputTest(unittest.TestCase):
         cls.hubei = cls.doc["batches"]["phase5k_hubei"]
         cls.hunan = cls.doc["batches"]["phase5l_hunan"]
         cls.guangdong = cls.doc["batches"]["phase5m_guangdong"]
+        cls.guangxi = cls.doc["batches"]["phase5n_guangxi"]
 
     def test_exact_jiangxi_batch_and_phase5h_combined_preservation(self):
         baseline = self.doc["phase_5i_batch"]
@@ -142,9 +143,9 @@ class Phase5HOutputTest(unittest.TestCase):
         self.assertEqual(baseline["base_cell_sha256"], canonical_digest(combined))
 
     def test_all_historical_batches_and_every_total_cell_reconcile(self):
-        self.assertEqual(self.doc["version"], 9)
-        self.assertEqual(self.doc["status"], "partial_phase_5m")
-        self.assertEqual(self.doc["province_adcodes"], ["310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000", "440000"])
+        self.assertEqual(self.doc["version"], 10)
+        self.assertEqual(self.doc["status"], "partial_phase_5n")
+        self.assertEqual(self.doc["province_adcodes"], ["310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000", "440000", "450000"])
         self.assertEqual(canonical_digest(self.base["cells"]), "557483f05201b155025045aaeaf6d662006ed5e35bf82ec19cdd1bcd179a8468")
         self.assertEqual(canonical_digest(self.phase5f["cells"]), "d2c3ed204d45f2a5f4710357fb0e110c5d57a4040654254b1b4dd89cd1995e71")
         self.assertEqual(canonical_digest(self.shandong["cells"]), "8b4a9ae99861ccef95d13334170af1f37b1979964d9a89664aff4b1096f520b8")
@@ -154,7 +155,7 @@ class Phase5HOutputTest(unittest.TestCase):
         self.assertEqual((len(combined5g), canonical_digest(combined5g)), (401, "d56f6f51d8cfafa20f236d897ab5f74de1856236ee32e343336ea552c9f15b0a"))
         self.assertGreater(self.fujian["covered_cells"], 0)
         self.assertGreater(self.fujian["valid_samples"], 0)
-        batches = (self.base, self.phase5f, self.shandong, self.jiangxi, self.fujian, self.henan, self.hubei, self.hunan, self.guangdong)
+        batches = (self.base, self.phase5f, self.shandong, self.jiangxi, self.fujian, self.henan, self.hubei, self.hunan, self.guangdong, self.guangxi)
         coverage = self.doc["coverage"]
         for field in ("valid_samples", "matched_samples", "no_data_samples"):
             self.assertEqual(sum(batch[field] for batch in batches), coverage[field])
