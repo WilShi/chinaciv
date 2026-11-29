@@ -1,88 +1,286 @@
-# ChinaCiv / 中华方略图
+# ChinaCiv · 中华方略图
 
-一个离线、静态、中文的中国数据地图 MVP。它受 USACIV 的策略地图视觉启发，但**是数据可视化，不是完整回合制游戏**：没有战斗、顾问、资源模拟或实时指标。
+**文明风格的中国真实数据战略地图：从全国地理与行政区划，到统计、资源、交通、土地覆盖和城市细节。**
 
-主图提供省级 2024 年修订 GDP、2020 年普查人口、主要城市 Natural Earth 估计人口和中性地理四种透镜；支持平移、缩放、重置、中英文搜索、省份/城市详情、来源与方法对话框。香港、澳门、台湾在这两个经济数据集中保持 `null`，灰色表示缺失或未覆盖，绝不当作 0。
+当前验收基线：**Phase 5R · `a73d9f6`**
 
-## 运行
+文档更新：**2026-11-29**
 
-浏览器端无框架、无 npm、无构建步骤、无 API key，也不请求任何运行时外部服务。生成数据已包含在 `web/data/`。
+技术形态：**静态 Web 应用 · Canvas · 原生 ES Modules · 离线可运行 · 无 API Key**
+
+> **项目定位：这是真实数据可视化和策略地图界面，不是已经完成的《文明》回合制游戏。**
+>
+> 当前没有完整的回合、战争、外交、科技树、资源生产或胜利条件。已实现功能与未完成事项均在下方明确列出。
+
+---
+
+## 快速预览
+
+### 全国地图
+
+![ChinaCiv 全国地图与地级行政区](docs/media/nationwide-map.jpg)
+
+### 30 秒完整预告片
+
+[![ChinaCiv 预告片动态预览](docs/media/chinaciv-preview.gif)](docs/media/chinaciv-trailer-1080p.mp4)
+
+**[▶ 打开 / 下载 1080p 完整预告片](docs/media/chinaciv-trailer-1080p.mp4)**
+
+- 1920 × 1080，30 fps，900 帧，30.000 秒
+- H.264 视频 + 48 kHz 立体声 AAC，原创合成音轨
+- 完整解码无错误，Fast Start，16/16 媒体验收通过
+- 实测响度 −15.64 LUFS，真峰值 −1.43 dBTP
+- GIF 是完整预告片第 3–11 秒的低分辨率预览，不替代原始 MP4
+
+**更多内容：** [完整截图与视频画廊](docs/GALLERY.md) · [详细技术与数据文档](full/README.md)
+
+---
+
+## 现在已经能做什么
+
+| 模块 | 当前真实能力 |
+|---|---|
+| 全国底图 | 34 个省级要素及 `100000_JD`，中国 Albers 等积投影，独立南海插图 |
+| 行政区划 | **333/333 个地级单位**；**2,819/2,842 个已核验县级要素**，23 个真实缺口显式记录 |
+| 地图交互 | 平移、缩放、重置、真实几何框选、Canvas 点选、省/市/县详情与中英文搜索 |
+| 城市 | 80 个 Natural Earth 城市点；南京、宁波拥有稳定 ID、构建保护和 City View 回归测试 |
+| 数据透镜 | **20 个透镜**，覆盖 GDP、人口、收入、就业、年龄、教育、迁移、研发、学生、医疗、图书馆、货运、高程、水深、地形、地震和树木覆盖等 |
+| 自然地理 | ETOPO1 高程/水深、Natural Earth 河湖、概化道路与铁路 |
+| 资源与设施 | WRI 电力设施、MRDS 矿床、OurAirports/CAAC 机场与 USGS 地震记录 |
+| 官方统计 | NBS 2025 年鉴、2020 人口普查、省级市民背景及经审核的城市连接 |
+| 高校奇观 | 143 所双一流高校完成明确名称匹配，4 所保持未映射；点位是城市中心示意，不是校园坐标 |
+| 港口与商业 | 23 个沿海港口的 2024 年官方吞吐量及全国控制值；坐标未审核前全部为 `null` |
+| 土地覆盖 | ESA WorldCover 2021，当前 **16 个省级范围、1,786 个覆盖网格、55,118,392 个有效样本** |
+| 顾问与浏览器 | 9 个 Advisors、Explorer、来源/年份感知详情、Almanac、City View、移动端布局 |
+| 美术与影像 | 原创开发美术、城市视图、30 秒中国主题预告片 |
+| 离线与复现 | 生成数据随仓库提供；来源缓存、SHA-256、确定性构建、契约与浏览器测试 |
+
+### 南京与宁波的永久保护
+
+- 南京：`ne-1159151385`，adcode `320100`，英文名 `Nanjing`
+- 宁波：`ne-1159149925`，adcode `330200`，英文名 `Ningbo`
+- 两城均具备构建保留、60 城配置保留、中英文搜索、地图定位/选择和 City View 验收
+- **宁波城市点不会冒充“宁波—舟山港”港口位置**；港口坐标未独立审核前继续保持 `null`
+
+---
+
+## 界面截图
+
+以下均为真实应用在对应阶段验收时生成的 JPEG，不是概念图。早期阶段截图用于展示该模块，最新土地覆盖状态以 Phase 5R 图和本文数字为准。
+
+### 官方统计与高校奇观
+
+| NBS 官方统计顾问 | 双一流高校奇观 |
+|---|---|
+| ![NBS 官方统计顾问](docs/media/official-statistics.jpg) | ![双一流高校奇观](docs/media/university-wonders.jpg) |
+
+### 港口商业与全国县级 Explorer
+
+| 沿海港口吞吐量 | 全国县级 Explorer |
+|---|---|
+| ![沿海港口吞吐量](docs/media/ports-commerce.jpg) | ![全国县级 Explorer](docs/media/county-explorer.jpg) |
+
+### 行政几何与土地覆盖
+
+| 真实行政几何与网格选择 | Phase 5R 土地覆盖 |
+|---|---|
+| ![真实行政几何与网格选择](docs/media/county-geometry.jpg) | ![Phase 5R 土地覆盖](docs/media/land-cover.jpg) |
+
+### 贵阳 Explorer 与 City View
+
+| 贵阳真实行政路径 | 贵阳城市视图 |
+|---|---|
+| ![贵阳 Explorer](docs/media/guiyang-explorer.jpg) | ![贵阳 City View](docs/media/guiyang-cityview.jpg) |
+
+### 广州与成都 City View
+
+| 广州 | 成都 |
+|---|---|
+| ![广州 City View](docs/media/guangzhou-cityview.jpg) | ![成都 City View](docs/media/chengdu-cityview.jpg) |
+
+### 南京与宁波 City View
+
+| 南京 | 宁波 |
+|---|---|
+| ![南京 City View](docs/media/nanjing-cityview.jpg) | ![宁波 City View](docs/media/ningbo-cityview.jpg) |
+
+### 移动端
+
+| 移动端土地覆盖 · 390×844 | 南京移动端 City View · 390×844 |
+|---|---|
+| ![移动端土地覆盖](docs/media/mobile-land-cover.jpg) | ![南京移动端 City View](docs/media/mobile-nanjing.jpg) |
+
+<details>
+<summary><strong>展开预告片关键帧</strong></summary>
+
+| 开场 | 数据透镜 |
+|---|---|
+| ![预告片开场](docs/media/trailer-opening.jpg) | ![预告片数据透镜](docs/media/trailer-data.jpg) |
+
+| 顾问与 Explorer | 结束画面 |
+|---|---|
+| ![预告片顾问与 Explorer](docs/media/trailer-advisors.jpg) | ![预告片结束画面](docs/media/trailer-poster.jpg) |
+
+</details>
+
+---
+
+## 当前数据覆盖：精确边界
+
+| 数据 | 已覆盖 | 未覆盖 / 不能这样解读 |
+|---|---|---|
+| 地级几何 | 333/333 | 技术演示几何，不是获批标准地图 |
+| 县级几何 | 2,819/2,842；3,152 个地级+县级要素；1,111,258 个源顶点 | 23 个新 adcode 缺口；不是 2,842/2,842 |
+| 城市点 | 80 个 Natural Earth 记录 | 不是完整城市名录；人口定义和年份不一 |
+| 省级统计 | 31 个大陆省级单元的多类官方/普查字段 | 香港、澳门、台湾相关缺失值保持 `null`，不当作 0 |
+| 县级社会经济数据 | 尚无全国县级观测 | 行政几何存在不代表人口、GDP、面积或密度已知 |
+| 双一流高校 | 143 个明确匹配；4 个明确未映射 | 名单顺序不是排名；城市中心点不是校园位置 |
+| 沿海港口 | 23 条港口吞吐量 + 全国控制值 | 无审核坐标；没有贸易额或进出口拆分 |
+| ESA 土地覆盖 | 上海、江苏、浙江、安徽、福建、广东、广西、海南、河南、湖北、湖南、江西、山东、重庆、四川、贵州 | 其余区域未覆盖；12,854 个网格仍为 `null`，不是全国土地覆盖 |
+| 铁路货运 OD | 空数据状态 | 未通过独立核验，不生成路线、吨位或 OD 对 |
+
+### `null` 不是 `0`
+
+缺失、未覆盖、未审核、未映射和不适用均保留为 `null` 或明确的 empty/unavailable 状态。项目不会把缺失统计数据改写成零，也不会伪造来源、坐标、路线、吨位、产量或行政归属。
+
+---
+
+## 本地运行
+
+### 直接运行已生成的应用
+
+要求 Python 3.11+。浏览器端不需要 npm、框架、API Key 或构建步骤。
 
 ```bash
+git clone https://github.com/WilShi/chinaciv.git
+cd chinaciv/full
 python3 -m pipeline serve --port 8765
 ```
 
-打开 <http://127.0.0.1:8765>。停止服务请按 `Ctrl-C`。也可使用任意静态 HTTP 服务器托管 `web/`；不要用 `file://` 直接打开，因为浏览器会限制 ES module / fetch。
+打开 **http://127.0.0.1:8765**。请不要用 `file://` 直接打开，浏览器会限制 ES Modules 和 `fetch`。
 
-快捷键：`/` 聚焦搜索，`+` / `-` 缩放，`0` 重置，`?` 打开来源与方法，`Esc` 关闭详情或对话框。触屏支持拖动和双指缩放。
+常用快捷键：`/` 搜索，`+` / `-` 缩放，`0` 重置，`?` 查看来源与方法，`Esc` 关闭详情或对话框。触屏支持拖动与双指缩放。
 
-## 从缓存重建
-
-要求 Python 3.11+ 和 pandas 3.0.6（仅重建/完整测试使用；浏览器无依赖）。管道只读取 `data/raw/`，不联网、不修改原始文件。
+### 从已缓存来源离线重建
 
 ```bash
-python3 -m pipeline build
+cd full
+python3 -m pipeline all --offline
 python3 -m pipeline check
 ```
 
-默认选择 80 座城市、生成标称半径 25 km 的六边形中心。可显式调整：
+默认使用 80 个 Natural Earth 城市点、标称 25 km 的六边形中心到顶点半径：
 
 ```bash
-python3 -m pipeline build --hex-size 30 --cities 80
+python3 -m pipeline all --offline --hex-size 30 --cities 60
 ```
 
-城市数量允许 60–100。自定义参数会改变生成数据；验收结果对应默认 25 km / 80 城市配置。
+`CHINACIV_RAW`、`CHINACIV_CACHE`、`CHINACIV_INTERIM` 和 `CHINACIV_WEB_DATA` 支持隔离集成构建。完整重建方法、OCR 复核工具与缓存规则见 [full/README.md](full/README.md)。
 
-输出：
+---
 
-- `data/interim/province_economy.csv`：34 个省级区域的规范化经济数据；未覆盖单元格为空。
-- `web/data/provinces.json`：34 个省级命名要素及 `100000_JD`，含投影几何、名称映射、GDP、人口与来源 ID。
-- `web/data/cities.json`：80 个 Natural Earth 中国城市点，保留全部源属性、经纬度与估计人口。
-- `web/data/hexes.json`：唯一 ID 的离线六边形中心及其省级关联。
-- `web/data/sources.json`：来源 URL、缓存文件、SHA-256、年份、口径与方法。
+## 验收与复现证据
 
-JSON 不写入生成时间戳；规范化换行、键顺序、要素排序和浮点量化均固定，因此同一缓存与参数的两次构建逐字节一致。
+### 最新 Phase 5R 范围验收
 
-## 测试与验证
+| 检查 | 实测结果 |
+|---|---:|
+| 数据契约 | **16 PASS / 0 WARN / 0 FAIL**，最终再次通过 |
+| Phase 5A–5R + 物理数据 + 强制城市 + 港口 Python | **133/133 PASS** |
+| 根 MVP 回归 | **15/15 PASS** |
+| JavaScript 单元测试 | **6/6 PASS** |
+| JavaScript 语法检查 | **100/100 PASS** |
+| HTTP 静态资源与 JSON | **105/105 PASS** |
+| 真实 Chromium 范围断言 | **72/72 PASS**，无控制台错误或失败资源 |
+| JPEG 解码、尺寸、非空和颜色检查 | **11/11 PASS** |
+| 离线确定性 | **40/40 JSON 输出逐字节一致** |
+| 原始缓存、复核数据、参考文件和预告片保护 | 全部保持不变 |
+
+说明：Phase 5R 的 133 项 Python 和 72 项 Chromium 是**该阶段的 focused 范围验收**，不冒充重新执行了所有历史完整套件。此前 Phase 5E 曾完成 127/127 全量 Python 与 232/232 Chromium 验收；每阶段精确日志和限制保存在对应报告中。
+
+常用验证命令：
 
 ```bash
+cd full
 python3 -m unittest discover -s tests -v
-node --check web/js/app.js
-node --check web/js/map.js
-node --check web/js/lenses.js
-node --check web/js/format.js
+node --test tests/js_core.test.mjs
 python3 tests/http_smoke.py
+node tests/browser_smoke.mjs
+node web/dev/trailer/mp4.test.js
 ```
 
-测试覆盖 34+1 几何要素、几何顶点保留、31 个大陆经济单元、指定 GDP/人口抽查、单位与年份、缺失非零规则、城市字段/坐标/唯一 ID、六边形关联、严格 JSON、原始文件 SHA-256、投影/多边形/网格函数，以及临时目录内两次完整构建的字节级确定性。HTTP 脚本绑定随机本地端口，实际请求页面、JavaScript、CSS 和全部 JSON，然后关闭服务。
+### 主要报告
 
-手动检查确定性可连续执行两次并比较摘要：
+- [Phase 5D：全国地级几何](full/docs/PHASE5D_REPORT.md)
+- [Phase 5E：全国县级几何与缺口审计](full/docs/PHASE5E_REPORT.md)
+- [Phase 5R：贵州土地覆盖与当前总体验收](full/docs/PHASE5R_REPORT.md)
+- [完整预告片发布与媒体验收](full/docs/TRAILER_RELEASE_REPORT.md)
+- [数据契约](full/docs/DATA_CONTRACTS.md)
+- [来源、年份与复核说明](docs/DATA_SOURCES_FULL.md)
 
-```bash
-python3 -m pipeline build && sha256sum web/data/*.json data/interim/province_economy.csv
-python3 -m pipeline build && sha256sum web/data/*.json data/interim/province_economy.csv
+各 `PHASE*_REPORT.md` 是阶段完成时的历史快照；其中较旧的“当前覆盖”或“尚未上传”等描述不代表仓库今天的状态。跨阶段当前状态以本 README 和最新阶段报告为准。
+
+---
+
+## 尚未完成 / 后续路线
+
+- [ ] 补齐或继续解释 23 个县级新 adcode 的真实来源缺口，不强行拼接到其他行政区
+- [ ] 全国县级人口、经济、面积等社会统计数据及明确年份/来源
+- [ ] 云南及其他尚未覆盖省区的 ESA WorldCover 土地覆盖
+- [ ] 铁路货运 OD：只有出现可独立核验的新方法才继续，不重复失败 OCR
+- [ ] 最终全量 Python、浏览器、确定性及跨阶段联合验收
+- [ ] 若要扩展成真正游戏，再单独设计回合、战争、外交、生产与胜利条件
+- [ ] 公开部署前更换/核验合规标准地图，并完成适用的中国地图审核
+
+### 当前实际阻塞：云南土地覆盖缓存预算
+
+Phase 5S 已完成**只读预检**，没有生成新提交。按完整云南几何保留方案，需要新增约 334,084,786 字节官方栅格；含保守清单增长后，预计超过当前 **4 GiB 缓存硬预算 225,637,003 字节**。
+
+因此当前没有通过裁掉几何、删除既有缓存、替换省份或伪造覆盖来“完成”该阶段。后续需要明确扩大缓存预算，或实现可复现的外部/分层原始栅格缓存方案。该限制只影响本地原始数据重建缓存，不影响仓库中已生成的轻量浏览器 JSON。
+
+---
+
+## 仓库结构
+
+```text
+chinaciv/
+├── README.md                 # 项目首页、真实状态、媒体与运行入口
+├── docs/
+│   ├── GALLERY.md            # 完整截图与视频画廊
+│   ├── media/                # 验收 JPEG、GIF、1080p MP4 与来源哈希清单
+│   └── ...                   # 总体任务、数据来源和早期 MVP 验证
+├── full/
+│   ├── web/                  # 完整静态应用、Canvas 渲染和生成 JSON
+│   ├── pipeline/             # 数据获取、审核、规范化与确定性构建
+│   ├── tests/                # Python、JS、HTTP、Chromium 和媒体验证
+│   ├── docs/                 # 各阶段报告与数据契约
+│   └── data/                 # 缓存、审核转录与派生数据；大型 TIFF 不入库
+├── pipeline/                 # 根 MVP 数据管道
+├── web/                      # 早期独立 MVP，保留用于回归
+└── tests/                    # 根 MVP 测试
 ```
 
-## 数据口径与方法
+### 大文件与来源数据
 
-- **省级映射**：`pipeline/mapping.py` 是唯一、显式审核的英文名—DataV adcode—中文名映射，覆盖 34 个省级区域。`100000_JD` 是南海边界几何，不是省份，不生成普通省份面板或六边形。
-- **GDP**：pandas `read_html` 的表索引 3，列 `2024(r)`，单位为**百万 CNY**。GDP 页面是 Wikipedia 二手汇编，原始发布为国家统计局（NBS）；它不是 NBS API，也未混用 2025(p) 临时值。
-- **人口**：表索引 5，列 `2020 [6]`，为 2020 年普查人口。GDP 与人口年份不同，不计算 2024/2020 跨年份人均 GDP。
-- **城市**：筛选 `adm0name == "China"` 的约 400 个点，按源名称及一级行政区去重，再按 `pop_max` 降序、`scalerank` 和 Natural Earth ID 确定性选取前 80。中文名采用显式 Natural Earth ID 映射，未映射项保留英文源名。源名称或行政区字段中的问题不会被静默修正。
-- **投影**：中国 Albers 等积圆锥投影，球半径 6371.0088 km，中央经线 105°E、原点 35°N、标准纬线 25°N / 47°N。浏览器与管道共用公里世界坐标；插图比例尺独立。
-- **几何**：保留所有源 feature、polygon、ring 和顶点，不删除节点；投影坐标四舍五入至 0.01 km（约 10 m）。完全位于 18°N 以南的多边形及 `100000_JD` 在独立南海插图中绘制，避免远海几何压缩大陆主图。
-- **六边形**：尖顶六边形，标称尺寸是中心到顶点的半径 `r`（默认 25 km；正六边形中也等于边长），不是直径或屏幕像素。行距 `1.5r`，列距 `sqrt(3)r`，完整单元名义面积 `3√3r²/2`，默认约 1623.80 km²。只按中心点做点在面内关联；单元不沿省界裁切，不能据此精确计算面积。等积投影减少但不能消除离散中心采样误差。
-- **颜色**：GDP、人口及城市透镜使用所选记录的五分位分组；灰色是缺失/未覆盖。色阶用于同数据集内部比较，不表示跨年份增长或实时变化。
+- 完整 MP4 和 README JPEG/GIF 已随本仓库保存。
+- ESA 原始 GeoTIFF 因部分超过 GitHub 100 MB 单文件限制，**不进入 Git**；清单、索引、SHA-256 和派生统计入库。
+- 官方 NBS/普查 JPG 的发布条款另行适用；复核 CSV、OCR 证据和来源哈希保留，不把原始图片当作 CC0 再分发。
+- `.ocr-tools/`、本地临时构建产物和交付日志按 `.gitignore` 管理。
 
-## 限制
+---
 
-1. 经济 MVP 只覆盖 31 个大陆省级单元；香港、澳门、台湾即使原二手表含部分数值，也按任务范围保留为 `null`。
-2. Natural Earth `pop_max` 的都市定义与年份不一，不是当前官方城市人口，更不是 2026 年统计；80 城只是人口/等级筛选子集，并非完整城市名录。源数据可能存在拼写、位置或行政区字段误差。
-3. 经济数据来自缓存的 Wikipedia 二手汇编，不是直接从 NBS 接口取得；本 MVP 不提供官方更新、历史时间轴或人均指标。
-4. DataV 几何仅用于技术演示，不是官方测绘边界。公开生产部署必须换用经批准的标准地图数据并完成适用的中国地图审核/合规步骤。
-5. 六边形是省界内的采样中心，不是精确土地覆盖或行政面积；小岛可能没有中心落入，边界附近存在采样归属近似。南海插图为独立比例尺。
-6. 应用为静态桌面/移动浏览器 MVP；未提供账号、后端、数据编辑、游戏机制或公开部署配置。
+## 地图与数据合规
+
+DataV 几何仅用于技术演示，**不是获批标准地图证据**。公开生产部署必须使用合规标准地图数据，并完成适用的中国地图审核。六边形归属采用中心点近似，不能据此计算精确行政面积；WorldCover 250 m 规则是面积代理采样，也不是完整 10 m 土地普查。
+
+数据权利归原来源所有，包括 Natural Earth、NBS/中国统计出版社、ESA WorldCover/Copernicus、WRI、USGS、OurAirports、CAAC、DataV/阿里云及公开二手表整理者。应用内会展示来源、年份、单位、口径和限制。
+
+---
 
 ## 致谢
 
-原创精简实现，视觉与产品思路受 [USACIV](https://karpathy.ai/usaciv)（Andrej Karpathy，MIT）启发。参考许可原样保留在 `reference/usaciv-LICENSE`，应用内许可副本为 `web/LICENSE-USACIV.txt`。感谢阿里云 DataV.GeoAtlas、Natural Earth（公共领域）、国家统计局以及公开二手经济表的整理者。各数据权利与限制仍归原来源所有。
+视觉和产品思路受 Andrej Karpathy 的 [USACIV](https://karpathy.ai/usaciv) 启发。USACIV 原始架构、代码和美术按 MIT 许可保留署名，见 [full/LICENSE](full/LICENSE)。本项目不代表任何游戏发行商或数据发布机构的隶属、认可或背书。
+
+---
+
+**ChinaCiv 的核心原则：能验证的才展示，缺失的保持未知，阶段完成不等于整个项目完成。**

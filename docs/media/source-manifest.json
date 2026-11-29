@@ -1,0 +1,131 @@
+{
+  "note": "Generated UI JPEGs and the verified trailer copied without recompression. source_output paths refer to the development workspace and are provenance, not runtime dependencies.",
+  "files": [
+    {
+      "file": "nationwide-map.jpg",
+      "bytes": 308303,
+      "sha256": "0b18311fea11e8d3e1c584babbd71d80c3453d331fa5a67eba1f4c4992cfa675",
+      "source_output": "/home/node/.openclaw/workspace/outputs/chinaciv/progress/phase5d-nationwide-desktop.jpg"
+    },
+    {
+      "file": "official-statistics.jpg",
+      "bytes": 237337,
+      "sha256": "8d017f54f0bbb0b6deca3dc2698d77f4f1338c28e7361127c8752bae5f3a11b1",
+      "source_output": "/home/node/.openclaw/workspace/outputs/chinaciv/progress/phase4a-official-advisor.jpg"
+    },
+    {
+      "file": "university-wonders.jpg",
+      "bytes": 306653,
+      "sha256": "e813f9cd8190952e59d88194721d85f6ffb9461af2aa411b314e3437a45f9ae8",
+      "source_output": "/home/node/.openclaw/workspace/outputs/chinaciv/progress/phase4b-universities-desktop.jpg"
+    },
+    {
+      "file": "ports-commerce.jpg",
+      "bytes": 314747,
+      "sha256": "b5e78a750186981db0428b3d5b4c742953d62d7c3425db2b07dbdcdfc9cc302c",
+      "source_output": "/home/node/.openclaw/workspace/outputs/chinaciv/progress/phase4b-ports-commerce-desktop.jpg"
+    },
+    {
+      "file": "county-explorer.jpg",
+      "bytes": 297510,
+      "sha256": "1e2df34ba5adfd468d5623137e727d7b601a049546edb62f017755ae906d4a29",
+      "source_output": "/home/node/.openclaw/workspace/outputs/chinaciv/progress/phase5e-explorer-counties.jpg"
+    },
+    {
+      "file": "county-geometry.jpg",
+      "bytes": 261991,
+      "sha256": "afd20c9f15cc1ce873dcf6e80efdfe8d1a246056a76a5ca52efea548ae290633",
+      "source_output": "/home/node/.openclaw/workspace/outputs/chinaciv/progress/phase5e-direct-admin-desktop.jpg"
+    },
+    {
+      "file": "land-cover.jpg",
+      "bytes": 356975,
+      "sha256": "a05dc16a4aade40cfdb044e5c8a2eb5a4f2f8d3ca04c10c2a56e6265d9b17ac8",
+      "source_output": "/home/node/.openclaw/workspace/outputs/chinaciv/progress/phase5r-landcover-desktop.jpg"
+    },
+    {
+      "file": "guiyang-explorer.jpg",
+      "bytes": 281891,
+      "sha256": "ac7bb4b99c0675a2a2fb34ad15d64e5a2ce8464de4240ef6a8374fbfa123a518",
+      "source_output": "/home/node/.openclaw/workspace/outputs/chinaciv/progress/phase5r-guiyang-explorer.jpg"
+    },
+    {
+      "file": "guangzhou-cityview.jpg",
+      "bytes": 303806,
+      "sha256": "2790661527fb92e1820989a37a848da5ac8f28becb2507ac5852c3e3d0c42280",
+      "source_output": "/home/node/.openclaw/workspace/outputs/chinaciv/progress/phase5m-guangzhou-cityview.jpg"
+    },
+    {
+      "file": "chengdu-cityview.jpg",
+      "bytes": 331798,
+      "sha256": "7b2a142c8bf0f963f4d2aa3cb320f7537c447c6dc39bbb5dd4eaf4e4762b9788",
+      "source_output": "/home/node/.openclaw/workspace/outputs/chinaciv/progress/phase5q-chengdu-cityview.jpg"
+    },
+    {
+      "file": "guiyang-cityview.jpg",
+      "bytes": 292783,
+      "sha256": "12fc96dc732679d384ada664ba8c57215059a6155018bcf82941db43759f02cd",
+      "source_output": "/home/node/.openclaw/workspace/outputs/chinaciv/progress/phase5r-guiyang-cityview.jpg"
+    },
+    {
+      "file": "nanjing-cityview.jpg",
+      "bytes": 328877,
+      "sha256": "565f387e1acba6f2234e6503e612ae45341819d8395f250f6b7a801b3943f44c",
+      "source_output": "/home/node/.openclaw/workspace/outputs/chinaciv/progress/phase5r-nanjing-cityview.jpg"
+    },
+    {
+      "file": "ningbo-cityview.jpg",
+      "bytes": 279340,
+      "sha256": "ab98d0edac7238e762cebd760148bd5bb609a7a32430ced1c079a07ed307695d",
+      "source_output": "/home/node/.openclaw/workspace/outputs/chinaciv/progress/phase5r-ningbo-cityview.jpg"
+    },
+    {
+      "file": "mobile-land-cover.jpg",
+      "bytes": 121006,
+      "sha256": "2fe68e8dd3120b4485a143723bec1437a8f1787031deed62233ffa693b392eb3",
+      "source_output": "/home/node/.openclaw/workspace/outputs/chinaciv/progress/phase5r-mobile-landcover.jpg"
+    },
+    {
+      "file": "mobile-nanjing.jpg",
+      "bytes": 96946,
+      "sha256": "0973dd9c58a2aecabc8179fc3b3c18d4b723d2a163cd01cf514e7894a6c9d298",
+      "source_output": "/home/node/.openclaw/workspace/outputs/chinaciv/progress/phase5r-mobile-nanjing.jpg"
+    },
+    {
+      "file": "trailer-opening.jpg",
+      "bytes": 172419,
+      "sha256": "84dad9211e7a61de628fe3fa4017bbd1a572d57eddf48d69755497b67af999c7",
+      "source_output": "/home/node/.openclaw/workspace/outputs/chinaciv/trailer/frame_000.jpg"
+    },
+    {
+      "file": "trailer-data.jpg",
+      "bytes": 291247,
+      "sha256": "66010f68fc63d949a9d8692d8a4a119581d479fc44137d7f57ac985993b8252c",
+      "source_output": "/home/node/.openclaw/workspace/outputs/chinaciv/trailer/frame_450.jpg"
+    },
+    {
+      "file": "trailer-advisors.jpg",
+      "bytes": 322730,
+      "sha256": "e4feb961cad8e90a209c5401bba427094c4d17ec0e81b0de557f5f90e7112dcb",
+      "source_output": "/home/node/.openclaw/workspace/outputs/chinaciv/trailer/frame_765.jpg"
+    },
+    {
+      "file": "trailer-poster.jpg",
+      "bytes": 246688,
+      "sha256": "3e46395c34dba4f372e086b74ab1ff4e89a8d789a7e8e40a6742a6cff94462c0",
+      "source_output": "/home/node/.openclaw/workspace/outputs/chinaciv/trailer/frame_899.jpg"
+    },
+    {
+      "file": "chinaciv-trailer-1080p.mp4",
+      "bytes": 9251746,
+      "sha256": "14ce00828df32e425438b641119829adb5660138501592141e1836398699ed3c",
+      "source_output": "/home/node/.openclaw/workspace/outputs/chinaciv/trailer/trailer.mp4"
+    },
+    {
+      "file": "chinaciv-preview.gif",
+      "bytes": 2715150,
+      "sha256": "c1510053358992536dc6380e604d5342823b04257bc82fb0907e30ce03d54db4",
+      "source_output": "Derivative GIF: seconds 3–11 of the verified trailer; 640x360, 10 fps; original MP4 unchanged."
+    }
+  ]
+}
