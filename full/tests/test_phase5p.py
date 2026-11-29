@@ -79,9 +79,9 @@ EXPECTED_BATCH = {'class_samples': {'10': 1348506,
  'no_data_only_cells': 0,
  'no_data_samples': 0,
  'valid_samples': 1776514}
-NEW_TILE_SAMPLES = {'ESA_WorldCover_10m_2021_v200_N27E105_Map.tif': 1041852,
+NEW_TILE_SAMPLES = {'ESA_WorldCover_10m_2021_v200_N27E105_Map.tif': 2033516,
  'ESA_WorldCover_10m_2021_v200_N30E105_Map.tif': 1809007}
-REUSED_CURRENT_TILE_SAMPLES = {'ESA_WorldCover_10m_2021_v200_N27E108_Map.tif': 1608843,
+REUSED_CURRENT_TILE_SAMPLES = {'ESA_WorldCover_10m_2021_v200_N27E108_Map.tif': 2073600,
  'ESA_WorldCover_10m_2021_v200_N30E108_Map.tif': 1674629}
 CITY_ANCHORS = [['ne-1159151327', '500000', 9829, 34788, 0.67580775],
  ['ne-1159146887', None, 9344, 34868, 0.85201331]]
@@ -186,6 +186,7 @@ class Phase5POutputTest(unittest.TestCase):
         cls.hainan = cls.doc["batches"]["phase5o_hainan"]
         cls.chongqing = cls.doc["batches"]["phase5p_chongqing"]
         cls.sichuan = cls.doc["batches"]["phase5q_sichuan"]
+        cls.guizhou = cls.doc["batches"]["phase5r_guizhou"]
 
     @staticmethod
     def combine(batches):
@@ -248,9 +249,9 @@ class Phase5POutputTest(unittest.TestCase):
         self.assertEqual(len(combined5p) - 1294, self.chongqing["covered_cells"] - len(overlap))
 
     def test_all_historical_batches_and_every_total_cell_reconcile(self):
-        self.assertEqual(self.doc["version"], 13)
-        self.assertEqual(self.doc["status"], "partial_phase_5q")
-        self.assertEqual(self.doc["province_adcodes"], ["310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000", "440000", "450000", "460000", "500000", "510000"])
+        self.assertEqual(self.doc["version"], 14)
+        self.assertEqual(self.doc["status"], "partial_phase_5r")
+        self.assertEqual(self.doc["province_adcodes"], ["310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000", "440000", "450000", "460000", "500000", "510000", "520000"])
         historical = [
             (self.base, "557483f05201b155025045aaeaf6d662006ed5e35bf82ec19cdd1bcd179a8468"),
             (self.phase5f, "d2c3ed204d45f2a5f4710357fb0e110c5d57a4040654254b1b4dd89cd1995e71"),
@@ -284,7 +285,7 @@ class Phase5POutputTest(unittest.TestCase):
             self.assertEqual((len(combined), canonical_digest(combined)), (cells, digest))
         self.assertEqual(canonical_digest(self.chongqing["cells"]), BATCH_CELL_SHA256)
         self.assertEqual(canonical_digest(self.combine((*self.historical_batches(), self.chongqing))), TOTAL_CELL_SHA256)
-        batches = (*all_previous, self.chongqing, self.sichuan)
+        batches = (*all_previous, self.chongqing, self.sichuan, self.guizhou)
         coverage = self.doc["coverage"]
         for field in ("valid_samples", "matched_samples", "no_data_samples"):
             self.assertEqual(sum(batch[field] for batch in batches), coverage[field])

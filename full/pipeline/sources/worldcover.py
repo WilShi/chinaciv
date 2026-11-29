@@ -42,7 +42,9 @@ PHASE5O_PROVINCES = dict(sorted({**PHASE5N_PROVINCES, **PHASE5O_NEW_PROVINCES}.i
 PHASE5P_NEW_PROVINCES = {"500000": "重庆市"}
 PHASE5P_PROVINCES = dict(sorted({**PHASE5O_PROVINCES, **PHASE5P_NEW_PROVINCES}.items()))
 PHASE5Q_NEW_PROVINCES = {"510000": "四川省"}
-PROVINCES = dict(sorted({**PHASE5P_PROVINCES, **PHASE5Q_NEW_PROVINCES}.items()))
+PHASE5Q_PROVINCES = dict(sorted({**PHASE5P_PROVINCES, **PHASE5Q_NEW_PROVINCES}.items()))
+PHASE5R_NEW_PROVINCES = {"520000": "贵州省"}
+PROVINCES = dict(sorted({**PHASE5Q_PROVINCES, **PHASE5R_NEW_PROVINCES}.items()))
 INDEX_FILE = "s3_v200_2021_map_index.xml"
 INDEX_GLOB = "s3_v200_2021_map_index*.xml"
 # Frozen after exact polygon/rectangle intersection, not bounding-box selection.
@@ -252,7 +254,18 @@ PHASE5Q_BATCH_TILE_FILES = [
     "ESA_WorldCover_10m_2021_v200_N33E099_Map.tif",
     "ESA_WorldCover_10m_2021_v200_N33E102_Map.tif",
 ]
-TILE_FILES = sorted(PHASE5P_TILE_FILES + PHASE5Q_NEW_TILE_FILES)
+PHASE5Q_TILE_FILES = sorted(PHASE5P_TILE_FILES + PHASE5Q_NEW_TILE_FILES)
+# Guizhou needs no additional cache object: all six exact intersections are reused.
+PHASE5R_NEW_TILE_FILES = []
+PHASE5R_BATCH_TILE_FILES = [
+    "ESA_WorldCover_10m_2021_v200_N24E102_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N24E105_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N24E108_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N27E102_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N27E105_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N27E108_Map.tif",
+]
+TILE_FILES = sorted(PHASE5Q_TILE_FILES + PHASE5R_NEW_TILE_FILES)
 
 
 def province_geometries(adcodes=None):
@@ -308,10 +321,10 @@ def exact_selection(index, adcodes=None):
 
 class WorldCoverEastChina(Source):
     info = SourceInfo(
-        id="worldcover_2021", title="ESA WorldCover 2021 v200 · 上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川真实栅格", publisher="ESA WorldCover consortium",
+        id="worldcover_2021", title="ESA WorldCover 2021 v200 · 上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川/贵州真实栅格", publisher="ESA WorldCover consortium",
         homepage="https://esa-worldcover.org/en/data-access", license="CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/",
-        description="固定官方S3索引与上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川省级多边形精确相交瓦片。Phase 5B江苏/浙江7个原始tile、Phase 5F安徽/上海2个新增tile、Phase 5G山东3个新增tile、Phase 5H江西3个新增tile、Phase 5I福建4个新增tile、Phase 5J河南4个新增tile、Phase 5K湖北2个新增tile、Phase 5L湖南1个新增tile、Phase 5M广东4个新增tile、Phase 5N广西3个新增tile及其逐网格聚合完整保留；Phase 5O新增海南及9个真实tile，完整保留133个海南/三沙相关源polygon，3个未发布理论tile涉及14个polygon并明确保持无数据。Phase 5P新增重庆及N27E105/N30E105两个真实tile，复用N27E108/N30E108，完整保留5个polygon和590个顶点。Phase 5Q仅新增四川及10个真实tile，复用N24E102/N27E105/N30E105/N30E108；完整保留4个polygon、4个ring和1,187个顶点，14个理论相交tile均在官方清单发布，无缺失瓦片。10 m nominal EPSG:4326分类栅格；按250 m中心网格抽样，只覆盖有真实源像素的网格，不推断全国、森林亚类或牧场。DataV为GCJ-02技术几何，与ESA WGS84直接对齐的偏移未消除；仅作研究演示，不作法定界线或精确面积。",
-        used_for=["上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川网格土地覆盖", "树木覆盖透镜", "Land顾问分类构成", "有覆盖区域地形着色"],
+        description="固定官方S3索引与上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川/贵州省级多边形精确相交瓦片。Phase 5B江苏/浙江7个原始tile、Phase 5F安徽/上海2个新增tile、Phase 5G山东3个新增tile、Phase 5H江西3个新增tile、Phase 5I福建4个新增tile、Phase 5J河南4个新增tile、Phase 5K湖北2个新增tile、Phase 5L湖南1个新增tile、Phase 5M广东4个新增tile、Phase 5N广西3个新增tile及其逐网格聚合完整保留；Phase 5O新增海南及9个真实tile，完整保留133个海南/三沙相关源polygon，3个未发布理论tile涉及14个polygon并明确保持无数据。Phase 5P新增重庆及N27E105/N30E105两个真实tile，复用N27E108/N30E108，完整保留5个polygon和590个顶点。Phase 5Q仅新增四川及10个真实tile，复用N24E102/N27E105/N30E105/N30E108；完整保留4个polygon、4个ring和1,187个顶点，14个理论相交tile均在官方清单发布，无缺失瓦片。Phase 5R仅新增贵州完整3个polygon、3个ring和664个顶点的真实抽样，6个理论相交tile全部复用既有缓存，新增下载为0且无缺失瓦片。10 m nominal EPSG:4326分类栅格；按250 m中心网格抽样，只覆盖有真实源像素的网格，不推断全国、森林亚类或牧场。DataV为GCJ-02技术几何，与ESA WGS84直接对齐的偏移未消除；仅作研究演示，不作法定界线或精确面积。",
+        used_for=["上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川/贵州网格土地覆盖", "树木覆盖透镜", "Land顾问分类构成", "有覆盖区域地形着色"],
     )
 
     def index_path(self):
@@ -399,9 +412,13 @@ class WorldCoverEastChina(Source):
             raise ValueError("Phase 5P combined exact tile selection changed")
         if [row["file"] for row in exact_selection(index, PHASE5Q_NEW_PROVINCES)] != PHASE5Q_BATCH_TILE_FILES:
             raise ValueError("Phase 5Q Sichuan full-geometry exact tile selection changed")
+        if [row["file"] for row in exact_selection(index, PHASE5Q_PROVINCES)] != PHASE5Q_TILE_FILES:
+            raise ValueError("Phase 5Q combined exact tile selection changed")
+        if [row["file"] for row in exact_selection(index, PHASE5R_NEW_PROVINCES)] != PHASE5R_BATCH_TILE_FILES:
+            raise ValueError("Phase 5R Guizhou full-geometry exact tile selection changed")
         index_bytes = sum(path.stat().st_size for path in paths)
         if not selected or sum(row["bytes"] for row in selected) + index_bytes > MAX_CACHE_BYTES:
-            raise ValueError("Phase 5Q cache plan exceeds the hard 4 GiB budget")
+            raise ValueError("Phase 5R cache plan exceeds the hard 4 GiB budget")
         return selected
 
     def fetch(self, force=False):
@@ -417,7 +434,7 @@ class WorldCoverEastChina(Source):
             reader.close()
         actual = sum(path.stat().st_size for path in (CACHE / self.id).iterdir() if path.is_file())
         if actual > MAX_CACHE_BYTES:
-                raise ValueError(f"Phase 5Q cache exceeds 4 GiB: {actual}")
+                raise ValueError(f"Phase 5R cache exceeds 4 GiB: {actual}")
 
     def process(self):
         self.fetch()
@@ -434,7 +451,7 @@ class WorldCoverEastChina(Source):
         return {
             "vintage": "ESA WorldCover 2021 v200 / algorithm V2.0.0；2021参考年；原始响应取得时间见manifest",
             "product": "ESA_WorldCover_10m_2021_v200", "reference_year": 2021,
-            "province_adcodes": list(PROVINCES), "coverage_scope": "上海市、江苏省、浙江省、安徽省、福建省、广东省、广西壮族自治区、海南省、河南省、湖北省、湖南省、江西省、山东省、重庆市与四川省技术几何范围内；不是全国覆盖",
+            "province_adcodes": list(PROVINCES), "coverage_scope": "上海市、江苏省、浙江省、安徽省、福建省、广东省、广西壮族自治区、海南省、河南省、湖北省、湖南省、江西省、山东省、重庆市、四川省与贵州省技术几何范围内；不是全国覆盖",
             "phase_5f_batch": {
                 "id": "phase5f_anhui_shanghai", "base_status": "partial_phase_5b",
                 "base_province_adcodes": list(PHASE5B_PROVINCES), "added_province_adcodes": list(PHASE5F_NEW_PROVINCES),
@@ -580,6 +597,21 @@ class WorldCoverEastChina(Source):
                 "source_polygon_count": 4, "source_ring_count": 4, "source_vertex_count": 1187,
                 "full_geometry_retained": True, "cropped_for_download_reduction": False,
                 "theoretical_intersecting_tile_count": 14,
+                "unpublished_no_data_tiles": [], "unpublished_no_data_polygon_indices": [],
+            },
+            "phase_5r_batch": {
+                "id": "phase5r_guizhou", "base_status": "partial_phase_5q",
+                "base_province_adcodes": list(PHASE5Q_PROVINCES), "added_province_adcodes": list(PHASE5R_NEW_PROVINCES),
+                "base_tile_files": PHASE5Q_TILE_FILES, "added_tile_files": PHASE5R_NEW_TILE_FILES,
+                "tile_files": PHASE5R_BATCH_TILE_FILES,
+                "base_covered_cells": 1700, "base_valid_samples": 51432537,
+                "base_matched_samples": 51441951, "base_no_data_samples": 9414,
+                "base_tile_bytes": 4184751903, "base_cache_bytes": 4185470937,
+                "base_cell_sha256": "f0fa9cc9a43a67940b6d642a65bfd8853569c1b46ee26700a07cae65dd8a7098",
+                "added_tile_bytes": 0,
+                "source_polygon_count": 3, "source_ring_count": 3, "source_vertex_count": 664,
+                "full_geometry_retained": True, "cropped_for_download_reduction": False,
+                "theoretical_intersecting_tile_count": 6,
                 "unpublished_no_data_tiles": [], "unpublished_no_data_polygon_indices": [],
             },
             "crs": "EPSG:4326 / WGS 84", "source_resolution_m": 10,

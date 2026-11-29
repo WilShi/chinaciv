@@ -87,12 +87,10 @@ NEW_TILE_SAMPLES = {'ESA_WorldCover_10m_2021_v200_N18E108_Map.tif': 113804,
  'ESA_WorldCover_10m_2021_v200_N18E114_Map.tif': 4117,
  'ESA_WorldCover_10m_2021_v200_N21E108_Map.tif': 277470,
  'ESA_WorldCover_10m_2021_v200_N21E111_Map.tif': 1355615}
-REUSED_CURRENT_TILE_SAMPLES = {
-    "ESA_WorldCover_10m_2021_v200_N21E114_Map.tif": 825549,
-    "ESA_WorldCover_10m_2021_v200_N21E117_Map.tif": 67074,
-    "ESA_WorldCover_10m_2021_v200_N24E111_Map.tif": 1806599,
-    "ESA_WorldCover_10m_2021_v200_N24E114_Map.tif": 2073600,
-}
+REUSED_CURRENT_TILE_SAMPLES = {'ESA_WorldCover_10m_2021_v200_N21E114_Map.tif': 825549,
+ 'ESA_WorldCover_10m_2021_v200_N21E117_Map.tif': 67074,
+ 'ESA_WorldCover_10m_2021_v200_N24E111_Map.tif': 1806599,
+ 'ESA_WorldCover_10m_2021_v200_N24E114_Map.tif': 2073600}
 CITY_ANCHORS = [('ne-1159151331', '440100', 12041, 32922, 0.42354657),
  ('ne-1159151215', '440300', 12164, 32825, 0.47405942),
  ('ne-1159149797', None, 12766, 32471, 0.47325306)]
@@ -184,6 +182,7 @@ class Phase5MOutputTest(unittest.TestCase):
         cls.hainan = cls.doc["batches"]["phase5o_hainan"]
         cls.chongqing = cls.doc["batches"]["phase5p_chongqing"]
         cls.sichuan = cls.doc["batches"]["phase5q_sichuan"]
+        cls.guizhou = cls.doc["batches"]["phase5r_guizhou"]
 
     @staticmethod
     def combine(batches):
@@ -242,9 +241,9 @@ class Phase5MOutputTest(unittest.TestCase):
         self.assertEqual(1094 - 966, self.guangdong["covered_cells"] - len(overlap))
 
     def test_all_historical_batches_and_every_total_cell_reconcile(self):
-        self.assertEqual(self.doc["version"], 13)
-        self.assertEqual(self.doc["status"], "partial_phase_5q")
-        self.assertEqual(self.doc["province_adcodes"], ["310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000", "440000", "450000", "460000", "500000", "510000"])
+        self.assertEqual(self.doc["version"], 14)
+        self.assertEqual(self.doc["status"], "partial_phase_5r")
+        self.assertEqual(self.doc["province_adcodes"], ["310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000", "440000", "450000", "460000", "500000", "510000", "520000"])
         historical = [
             (self.base, "557483f05201b155025045aaeaf6d662006ed5e35bf82ec19cdd1bcd179a8468"),
             (self.phase5f, "d2c3ed204d45f2a5f4710357fb0e110c5d57a4040654254b1b4dd89cd1995e71"),
@@ -275,7 +274,7 @@ class Phase5MOutputTest(unittest.TestCase):
         self.assertIsNotNone(TOTAL_CELL_SHA256)
         self.assertEqual(canonical_digest(self.guangdong["cells"]), BATCH_CELL_SHA256)
         self.assertEqual(canonical_digest(self.combine((self.base, self.phase5f, self.shandong, self.jiangxi, self.fujian, self.henan, self.hubei, self.hunan, self.guangdong))), TOTAL_CELL_SHA256)
-        batches = (self.base, self.phase5f, self.shandong, self.jiangxi, self.fujian, self.henan, self.hubei, self.hunan, self.guangdong, self.guangxi, self.hainan, self.chongqing, self.sichuan)
+        batches = (self.base, self.phase5f, self.shandong, self.jiangxi, self.fujian, self.henan, self.hubei, self.hunan, self.guangdong, self.guangxi, self.hainan, self.chongqing, self.sichuan, self.guizhou)
         coverage = self.doc["coverage"]
         for field in ("valid_samples", "matched_samples", "no_data_samples"):
             self.assertEqual(sum(batch[field] for batch in batches), coverage[field])
