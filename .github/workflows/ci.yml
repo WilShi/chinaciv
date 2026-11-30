@@ -88,3 +88,8 @@ jobs:
         env:
           CHINACIV_OUT: ${{ github.workspace }}/out
         run: npm run test:browser:phase6b
+      - name: Final-frame label and JPEG evidence audit
+        working-directory: full
+        env:
+          CHINACIV_OUT: ${{ github.workspace }}/out
+        run: npm run test:browser:phase6b:audit

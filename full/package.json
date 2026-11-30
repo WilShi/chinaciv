@@ -7,6 +7,7 @@
     "test:browser": "node tests/phase5s_acceptance.mjs",
     "test:browser:phase5t": "node tests/phase5t_acceptance.mjs && node tests/phase5t_drawing_acceptance.mjs",
     "test:browser:phase6b": "node tests/phase6b_acceptance.mjs",
+    "test:browser:phase6b:audit": "node tests/phase6b_frame_evidence_audit.mjs \"${CHINACIV_OUT:-out}/progress/phase6b/phase6b-browser-report.json\" \"${CHINACIV_OUT:-out}/progress/phase6b/phase6b-mobile-first-frame-labels.jpg\" \"${CHINACIV_OUT:-out}/progress/phase6b/frame-evidence-audit.json\"",
     "test:http": "python3 tests/http_smoke.py",
     "test:js": "node --test tests/js_core.test.mjs tests/phase5t_drawing.test.mjs tests/phase5t_regression.test.mjs tests/phase6b_visual.test.mjs && node web/dev/trailer/mp4.test.js"
   },
