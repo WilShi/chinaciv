@@ -8,7 +8,7 @@
 
 范围仅为审查项 **4 / 5 / 7 / 8 / 11**。本阶段不重做 Phase 1–6A 或 Phase 5T 绘制修复，不启动 Phase 6C/P2，不修改生产 JSON、根 `data/raw/`、`reference/` 或既有 900 帧预告片，不 push、不公开部署、不直接联系用户。
 
-实际实现 commit/tree 和最终干净克隆结果记录在提交后生成的 `outputs/chinaciv/progress/phase6b/phase6b-delivery.json`；其 SHA-256 sidecar 为 `phase6b-delivery.sha256`。根 `docs/DATA_SOURCES_FULL.md` 的既有无关修改保留在工作树，未 stage、未 reset，也不属于本阶段提交。
+实际实现 commit/tree 和最终干净克隆结果记录在提交后生成的 `outputs/chinaciv/final-frame-recovery/progress/phase6b/phase6b-delivery.json`；其 SHA-256 sidecar 为 `phase6b-delivery.json.sha256`。`075fd88` 的原始失败证据保留在旧输出目录。根 `docs/DATA_SOURCES_FULL.md` 的既有无关修改保留在工作树，未 stage、未 reset，也不属于本阶段提交。
 
 ## TDD / systematic-debugging 证据
 
@@ -100,7 +100,7 @@
 
 - `scrollLeft=0`，实际内容 overflow 存在；
 - 右侧 cue `position:fixed`，矩形 `left=356, right=390, width=34, height=40`，`opacity=1`、`visibility=visible`；
-- 在不改变 flex 布局的前提下仅隐藏 cue 做像素 A/B：右缘 34 px 内 **914 个像素**发生可见变化，RGB 通道差合计 **43,308**。
+- 在不改变 flex 布局的前提下仅隐藏 cue 做像素 A/B：右缘 34 px 内 **960 个像素**发生可见变化，RGB 通道差合计 **49,794**；固定渐隐另有非交互 `›` continuation 提示。
 
 这同时有真实截图、computed style 和像素断言，不是 DOM 中不可见样式。
 
@@ -117,9 +117,9 @@
 | 标签 | 实际边界 | 结果 |
 |---|---|---|
 | 新疆 | `11.089,293.447 .. 73.289,325.143` | 左侧完整 |
-| 黑龙江 | `289.506,152.893 .. 379.106,183.197` | 右侧完整且不压插图 |
+| 黑龙江 | `320.000,266.954 .. 373.000,288.674` | 最终主画布标签板，collision=0 |
 | 内蒙古 | `225.230,252.806 .. 321.630,284.502` | 城市牌碰撞 0 |
-| 台湾省 | `331.480,625.061 .. 380.880,642.141` | 完整保留 |
+| 台湾省 | `323.000,743.321 .. 373.000,763.881` | 最终主画布完整标签板，collision=0 |
 
 移动端共观测到 **26 种省份标签**；桌面 Phase 5T 的既有 27 省 + 台湾和 source `label_hint` 断言全部继续通过。
 
@@ -129,17 +129,17 @@
 
 最终修复仅在竖屏手机将“黑龙江”和“台湾省”放入最终主画布的高对比标签板，使用既有 `label_hint` 作为真实锚点，并避开南海插图、城市区域和彼此；桌面绘制保持原路径。生产名称、地图几何和统计 null 均未修改。右侧渐隐另加非交互 `›` 提示，保留既有固定渐隐和真实像素 A/B 检查。
 
-最终 Chromium 为 **31/31**：新增最终合成标签板检查，以及“缓存或最终主画布均须有真实栅格和最终可见像素”的严格验收。最终本地 OCR 直接识别到“黑龙江”（x319–375/y266–289，置信度约 0.9993）和“台湾省”（x323–375/y743–763，置信度约 0.9993）；证据为 `phase6b-mobile-final-ocr.json`。新增 JS 回归 `phase6b_visual.test.mjs` 已纳入 `npm run test:js` 和 CI。`phase6b_frame_evidence_audit.mjs` 另在 CI 中拒绝历史文本冒充最终帧，并交叉核对报告、JPEG 哈希和最终标签栅格。
+最终 Chromium 为 **31/31**：探针先清空历史并递增 epoch，再强制完整重绘、等待最终 map blit；只接受本次 epoch 的最终缓存或 final-composite 记录。新疆/内蒙古在最终缓存，黑龙江/台湾省在最终主画布，四者 Canvas raster 匹配率均 ≥0.60，JPEG raster 匹配率均 ≥0.50。旧 hash `9ccf…` 配对审计失败（黑龙江 index=3、最新=116，且无 finalFrame/raster 证明），新 hash `5aae…` 配对通过；证据为 `monitor-075fd88/old-final-frame-audit.json` 与新输出 `final-frame-audit.json`。新增最终合成标签板检查。最终本地 OCR 直接识别到“黑龙江”（x319–375/y266–289，置信度约 0.9993）和“台湾省”（x323–375/y743–763，置信度约 0.9993）；证据为 `phase6b-mobile-final-ocr.json`。新增 JS 回归 `phase6b_visual.test.mjs` 已纳入 `npm run test:js` 和 CI。`phase6b_frame_evidence_audit.mjs` 另在 CI 中拒绝历史文本冒充最终帧，并交叉核对报告、JPEG 哈希和最终标签栅格。
 
 ## 真实 JPEG 交付
 
-三张图均为 Chromium 直接 screenshot、`quality=90`，在 **31/31** 断言全部通过后才保存；随后完成浏览器解码、磁盘 SHA-256 和 PIL 独立解码/非空/多色复核。均位于 `outputs/chinaciv/progress/phase6b/`。
+三张图均为 Chromium 直接 screenshot、`quality=90`，在 **31/31** 断言全部通过后才保存；随后完成浏览器解码、磁盘 SHA-256 和最终帧 raster 审计。恢复版独立位于 `outputs/chinaciv/final-frame-recovery/progress/phase6b/`，不覆盖旧失败证据。
 
 | 文件 | 尺寸 | bytes | SHA-256 |
 |---|---:|---:|---|
 | `phase6b-desktop-default.jpg` | 1440×900 | 288,260 | `1d68e9f705c9d36e60f85b788e21a5cac3a9bc7fd548c4b41fc2f6254f52bc47` |
-| `phase6b-mobile-first-frame-labels.jpg` | 390×844 | 107,470 | `9ccf867e952c8a1dfbf31d74b53e708d17f3dd75a214aae0cf69d01c37cb2e12` |
-| `phase6b-mobile-south-china-sea.jpg` | 390×844 | 29,041 | `566baa06d17a2403ea88d2d34f320130c84a1d68b84f7fdfbe98e1fd451c5bef` |
+| `phase6b-mobile-first-frame-labels.jpg` | 390×844 | 109,205 | `5aaeafa3be715c372b4c2c78926d84417b12f5854d113d7f00c6965d88a6275b` |
+| `phase6b-mobile-south-china-sea.jpg` | 390×844 | 30,415 | `eb26d15321658dac0423f7ce4d87c8752e296bef4c12880ec86006d7f1023bc4` |
 
 ## 回归矩阵
 
@@ -147,7 +147,7 @@
 |---|---|
 | Phase 6B Chromium 网络/移动/失败态/JPEG | **31/31 PASS**，0 console error、0 failed resource |
 | Phase 6B 真实 HTTP | **9/9 PASS** |
-| 全部 JS Node unit + MP4 component | **12/12 unit PASS**，component PASS |
+| 全部 JS Node unit + MP4 component | **14/14 unit PASS**，component PASS |
 | 全部 JS/MJS 语法 | **114/114 PASS** |
 | 原静态 HTTP/JSON | **105/105 PASS** |
 | 完整 full pipeline check | **16 PASS / 0 WARN / 0 SKIP / 0 FAIL** |
@@ -155,10 +155,10 @@
 | Phase 6A | **6/6 PASS**，含 `python -S` serve |
 | Phase 5T focused + drawing | **19/19 + 30/30 PASS** |
 | Phase 5S | **71/71 PASS**；仅在旧断言前显式 await 新共享懒加载，数据断言原样保留 |
-| 完整 full Python unittest | **未计入通过：额外完整套件在重复离线确定性构建中耗时过长，已由父流程精确停止；无最终汇总，不能写成 PASS。验收依据为上方已实际通过的完整环境矩阵及干净候选 242 项，取消证据为 `regression-full-python-final2-cancelled.json`。** |
-| 干净 Git-index 候选副本（无 ignored 输入） | **check 12 PASS / 7 SKIP / 0 FAIL；242 unittest = 139 PASS + 103 INPUT_MISSING SKIP；根15、JS14、语法114、HTTP105、Phase6B31 全 PASS**；最终提交克隆复核见 delivery manifest |
+| 可选完整 full Python unittest | **未通过、未计入绿色：`regression-full-python-final2.log` 已明确出现 `test_deterministic_build_and_raw_immutability ... FAIL`。按要求不重启长确定性 build；monitor 精确 SIGTERM 遗留 orphan PID 71730，证据为 `monitor-075fd88/orphan-cleanup.json`。** |
+| 075 候选与恢复提交干净副本 | **075 Git-index 候选：check 12 PASS / 7 SKIP / 0 FAIL；242 unittest = 139 PASS + 103 INPUT_MISSING SKIP；Phase6B 当时为28项。恢复版最终提交克隆复核见新 delivery manifest，不回填旧候选为31项。** |
 
-首次完整 Python 尝试在 300 秒工具上限被终止，日志无断言失败但不计为通过。第二次长运行又暴露两处既有完整环境问题：checksum 测试把 extension-tier TIFF 错拼到 primary 目录，以及离线 build 的内部 600 秒超时。前者已用 `resolve_worldcover_file` 修复并有独立 RED/GREEN；后者只提高 hang guard 到 3,600 秒，不跳过 build。最终 suite 使用 workspace TMPDIR 且无短外层超时；只采用上方填写的实际退出汇总，所有中止/失败尝试均保留日志。
+首次完整 Python 尝试在 300 秒工具上限被终止，不计为通过。后续运行修复了 checksum 测试的 extension-tier 路径并提高离线 build hang guard，但最终 optional 日志仍出现明确确定性 build FAIL；本收尾不重跑、不掩饰、不将其写成 PASS。所有中止/失败尝试和 orphan 清理均保留日志。
 
 ## 不变量、CI 与发布边界
 
