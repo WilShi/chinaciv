@@ -148,7 +148,7 @@
 | Phase 6B Chromium 网络/移动/失败态/JPEG | **31/31 PASS**，0 console error、0 failed resource |
 | Phase 6B 真实 HTTP | **9/9 PASS** |
 | 全部 JS Node unit + MP4 component | **14/14 unit PASS**，component PASS |
-| 全部 JS/MJS 语法 | **114/114 PASS** |
+| 全部 JS/MJS 语法 | **113/113 PASS** |
 | 原静态 HTTP/JSON | **105/105 PASS** |
 | 完整 full pipeline check | **16 PASS / 0 WARN / 0 SKIP / 0 FAIL** |
 | 根 MVP | **15/15 PASS** |
