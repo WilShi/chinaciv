@@ -1,4 +1,6 @@
 __pycache__/
 *.py[cod]
 tests/.china-build-*/
+node_modules/
+out/
 .DS_Store

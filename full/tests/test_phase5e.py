@@ -4,7 +4,10 @@ import hashlib
 import json
 import unittest
 from collections import Counter
+from functools import cache
 from pathlib import Path
+
+from _support import requires_interim, requires_source_cache
 
 from pipeline.build.admin_areas import representative
 from pipeline.build.cities import validate_required_cities
@@ -29,6 +32,7 @@ UNEXPECTED = {
 }
 
 
+@cache
 def interim(name):
     return json.loads((ROOT / "data" / "interim" / f"{name}.json").read_text())["data"]
 
@@ -37,6 +41,7 @@ def web(name):
     return json.loads((ROOT / "web" / "data" / f"{name}.json").read_text())
 
 
+@requires_interim("datav_admin_geometry", "mca_2023_codes")
 class Phase5ESourceTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -45,6 +50,7 @@ class Phase5ESourceTest(unittest.TestCase):
         cls.mca = {row["adcode"]: row for row in interim("mca_2023_codes")["rows"]}
         cls.features = cls.source["features"]
 
+    @requires_source_cache("datav_admin_geometry")
     def test_360_real_response_hashes_and_parent_inventories(self):
         manifest = json.loads((CACHE / "manifest.json").read_text())
         self.assertEqual(len(manifest), 360)
@@ -110,9 +116,12 @@ class Phase5EOutputTest(unittest.TestCase):
     def setUpClass(cls):
         cls.doc = web("admin_areas")
         cls.world = web("world")
-        cls.source = {feature["adcode"]: feature for feature in interim("datav_admin_geometry")["features"]}
         cls.proj = MapProjection(**cls.world["projection"])
         cls.grid = HexGrid(**cls.world["grid"])
+
+    @property
+    def source(self):
+        return {feature["adcode"]: feature for feature in interim("datav_admin_geometry")["features"]}
 
     def test_coverage_totals_null_statistics_and_explicit_gaps(self):
         self.assertEqual(self.doc["status"], "partial_phase_5e")
@@ -135,6 +144,7 @@ class Phase5EOutputTest(unittest.TestCase):
             for key in ("population", "gdp", "land_km2", "density", "land_cover"):
                 self.assertIsNone(area[key], (area["adcode"], key))
 
+    @requires_interim("datav_admin_geometry")
     def test_every_projected_vertex_parent_path_and_representative_cell_recomputes(self):
         for area in self.doc["areas"]:
             code = area["adcode"]

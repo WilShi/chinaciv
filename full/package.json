@@ -1,0 +1,14 @@
+{
+  "name": "chinaciv-full",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:js": "node tests/check_js_syntax.mjs",
+    "test:browser": "node tests/phase5s_acceptance.mjs",
+    "test:http": "python3 tests/http_smoke.py",
+    "test:js": "node --test tests/js_core.test.mjs && node web/dev/trailer/mp4.test.js"
+  },
+  "devDependencies": {
+    "playwright": "1.61.1"
+  }
+}

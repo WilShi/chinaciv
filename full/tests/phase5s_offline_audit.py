@@ -13,13 +13,13 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from _support import OUT as OUTPUT_ROOT, TRAILER
 
 from pipeline.sources.worldcover import worldcover_extension_dir
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
-OUT = Path("/home/node/.openclaw/workspace/outputs/chinaciv/progress/phase5s-offline-audit.json")
-TRAILER = Path("/home/node/.openclaw/workspace/outputs/chinaciv/trailer/trailer.mp4")
+OUT = OUTPUT_ROOT / "progress" / "phase5s-offline-audit.json"
 EXTENSION = worldcover_extension_dir()
 
 

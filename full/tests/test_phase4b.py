@@ -7,6 +7,7 @@ from pathlib import Path
 
 from pipeline.core.geo import MapProjection, Shape, ShapeIndex
 from pipeline.core.hexgrid import HexGrid
+from _support import requires_interim, requires_source_cache
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data" / "cache"
@@ -23,6 +24,8 @@ def web(name):
 
 
 class Phase4BSourceTest(unittest.TestCase):
+    @requires_source_cache("moe_2026", "double_first_class_2022")
+    @requires_interim("moe_2026")
     def test_frozen_official_bytes_and_reviewed_inventories(self):
         expected = {
             "moe_2026/moe_2026_regular.xls": (464896, "29c40f083b639888e429cf40b68f9a75782d1ce81131c99aabca65b65b36eaea"),
@@ -48,6 +51,8 @@ class Phase4BSourceTest(unittest.TestCase):
         self.assertEqual(len({row["name"] for row in moe["regular"]}), 2952)
         self.assertEqual(len({row["province_section"] for row in moe["regular"]}), 31)
 
+    @requires_source_cache("datav_cities")
+    @requires_interim("datav_cities")
     def test_datav_inventory_and_schematic_point_contract(self):
         data = interim("datav_cities")
         manifest = json.loads((CACHE / "datav_cities" / "manifest.json").read_text())
@@ -67,6 +72,7 @@ class Phase4BSourceTest(unittest.TestCase):
         self.assertEqual(data["values"]["130100"]["name"], "石家庄市")
 
 
+@requires_interim("moe_2026", "double_first_class_2022", "datav_cities")
 class Phase4BWondersTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

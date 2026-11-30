@@ -5,17 +5,20 @@ import hashlib
 import json
 import math
 import unittest
+from functools import cache
 from pathlib import Path
 
 from pipeline.build.physical import aggregate_etopo, classify_relief, clip_polyline, mean_std, physical_cells, river_runs
 from pipeline.core.geo import MapProjection, Shape, ShapeIndex
 from pipeline.core.hexgrid import HexGrid
 from pipeline.sources.etopo import ETOPOChina, URL as ETOPO_URL
+from _support import requires_interim, requires_source_cache
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data" / "cache"
 
 
+@cache
 def load_interim(name):
     return json.loads((ROOT / "data" / "interim" / f"{name}.json").read_text())["data"]
 
@@ -75,10 +78,17 @@ class PhysicalProductionTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.world = load_web("world")
-        cls.etopo = load_interim("etopo_china")
-        cls.hydro = load_interim("natural_earth_hydro")
         cls.lenses = {l["id"]: l for l in load_web("lenses")["lenses"]}
 
+    @property
+    def etopo(self):
+        return load_interim("etopo_china")
+
+    @property
+    def hydro(self):
+        return load_interim("natural_earth_hydro")
+
+    @requires_source_cache("etopo_china", "natural_earth_hydro")
     def test_exact_pinned_urls_hashes_and_cache_bytes(self):
         expected = {
             "etopo_china/etopo1_china_17_55N_72_136E_stride5.csv": "d90330fedcd183c5786d4b746636022424bffc8f28cadc7063fffa2ba4a2c0e2",
@@ -97,6 +107,8 @@ class PhysicalProductionTest(unittest.TestCase):
         etopo_entry = json.loads((CACHE / "etopo_china" / "manifest.json").read_text())
         self.assertEqual(next(iter(etopo_entry.values()))["url"], ETOPO_URL)
 
+    @requires_source_cache("etopo_china")
+    @requires_interim("etopo_china")
     def test_etopo_raw_csv_matches_interim_and_units(self):
         self.assertEqual(self.etopo["units"], {"lat": "degrees_north", "lon": "degrees_east", "alt": "metres"})
         self.assertEqual(self.etopo["window"]["lat"], [17, 55])
@@ -111,6 +123,7 @@ class PhysicalProductionTest(unittest.TestCase):
         self.assertEqual([float(v) for v in first], [self.etopo["lat"][0], self.etopo["lon"][0], self.etopo["alt"][0]])
         self.assertEqual(self.etopo["rows"], len(self.etopo["alt"]))
 
+    @requires_interim("etopo_china")
     def test_recompute_highest_land_cell_from_cached_samples(self):
         grid = HexGrid(**self.world["grid"])
         proj = MapProjection(**self.world["projection"])
@@ -147,18 +160,21 @@ class PhysicalProductionTest(unittest.TestCase):
         self.assertEqual(sum(v is None for v in w["cover"]), 14640 - sum(v is not None for v in w["cover"]))
         self.assertTrue(all(v is None for v in w["pct"]["pasture"]))
 
+    @requires_interim("natural_earth_hydro")
     def test_lake_name_comes_from_pinned_natural_earth(self):
         source_names = {lake["properties"].get(key) for lake in self.hydro["lakes"] for key in ("name", "name_en", "name_zh")}
         for name in self.world["lake_names"]:
             if name is not None:
                 self.assertIn(name, source_names)
 
+    @requires_interim("natural_earth_hydro")
     def test_known_source_mistranslation_uses_documented_english_fallback(self):
         self.assertNotIn("塔什幹日本滯留者墓地", self.world["lake_names"])
         self.assertIn("Nam Ngum Dam", self.world["lake_names"])
         raw = next(lake for lake in self.hydro["lakes"] if str(lake["properties"].get("ne_id")) == "1159125069")
         self.assertEqual(raw["properties"]["name_zh"], "塔什幹日本滯留者墓地")
 
+    @requires_interim("natural_earth_hydro")
     def test_river_source_references_and_finite_geometry(self):
         rivers = self.world["rivers"]
         self.assertGreater(len(rivers), 0)

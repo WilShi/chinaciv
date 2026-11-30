@@ -3,7 +3,10 @@
 import hashlib
 import json
 import unittest
+from functools import cache
 from pathlib import Path
+
+from _support import requires_interim, requires_source_cache
 
 from pipeline.build.admin_areas import representative
 from pipeline.build.cities import validate_required_cities
@@ -30,6 +33,7 @@ SCOPES = {
 }
 
 
+@cache
 def interim(name):
     return json.loads((ROOT / "data" / "interim" / f"{name}.json").read_text())["data"]
 
@@ -39,6 +43,7 @@ def web(name):
 
 
 class Phase5CSourceTest(unittest.TestCase):
+    @requires_source_cache("datav_admin_geometry", "datav_cities")
     def test_six_frozen_sources_and_offline_byte_reuse(self):
         manifest = json.loads((CACHE / "datav_admin_geometry" / "manifest.json").read_text())
         city_manifest = json.loads((CACHE / "datav_cities" / "manifest.json").read_text())
@@ -61,6 +66,7 @@ class Phase5CSourceTest(unittest.TestCase):
         for name in ("320100_full.json", "330200_full.json"):
             self.assertIsNotNone(manifest[name]["retrieved"])
 
+    @requires_interim("datav_admin_geometry", "mca_2023_codes")
     def test_exact_mca_crosswalk_and_scope_inventories(self):
         source = [feature for feature in interim("datav_admin_geometry")["features"] if feature["source_file"] in SCOPES]
         mca = {row["adcode"]: row for row in interim("mca_2023_codes")["rows"]}
@@ -85,9 +91,12 @@ class Phase5COutputTest(unittest.TestCase):
         cls.doc = web("admin_areas")
         cls.areas = [area for area in cls.doc["areas"] if area["source_file"] in SCOPES]
         cls.world = web("world")
-        cls.source = {feature["adcode"]: feature for feature in interim("datav_admin_geometry")["features"]}
         cls.proj = MapProjection(**cls.world["projection"])
         cls.grid = HexGrid(**cls.world["grid"])
+
+    @property
+    def source(self):
+        return {feature["adcode"]: feature for feature in interim("datav_admin_geometry")["features"]}
 
     def test_scope_coverage_full_paths_and_no_national_claim(self):
         self.assertEqual(self.doc["version"], 2)
@@ -116,6 +125,7 @@ class Phase5COutputTest(unittest.TestCase):
             area = next(area for area in self.doc["areas"] if area["adcode"] == code)
             self.assertEqual((area["full"], area["province_name"], area["parent_name"], area["parent_adcode"]), (full, province, parent_name, parent))
 
+    @requires_interim("datav_admin_geometry")
     def test_every_ring_vertex_bbox_and_null_statistic_recomputes(self):
         self.assertEqual(len(self.areas), 78)
         self.assertEqual(sum(area["source_vertex_count"] for area in self.areas), 24387)
@@ -133,6 +143,7 @@ class Phase5COutputTest(unittest.TestCase):
             for key in ("population", "gdp", "land_km2", "density", "land_cover"):
                 self.assertIsNone(area[key], (area["adcode"], key))
 
+    @requires_interim("datav_admin_geometry")
     def test_representative_cells_and_required_city_protection(self):
         for area in self.areas:
             expected = representative(self.source[area["adcode"]], area["main"], self.grid, self.proj)

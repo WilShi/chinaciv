@@ -5,6 +5,8 @@ import json
 import unittest
 from pathlib import Path
 
+from _support import requires_all_source_caches
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "web" / "data"
 RAW = ROOT.parent / "data" / "raw"
@@ -137,6 +139,7 @@ class ChinaCoreTest(unittest.TestCase):
                     self.assertEqual(value, self.world["elev"][i] if self.world["owner"][i] < 0 else None)
             self.assertIn("null", lens["note"])
 
+    @requires_all_source_caches
     def test_sources_have_real_cache_checksums(self):
         self.assertEqual(len(self.sources), 22)
         self.assertEqual({s["id"] for s in self.sources}, {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population", "etopo_china", "natural_earth_hydro", "wri_power", "usgs_mrds", "natural_earth_transport", "ourairports", "caac_2024", "usgs_earthquakes", "nbs_yearbook_2025", "nbs_census_2020", "datav_cities", "moe_2026", "double_first_class_2022", "mof_defence_2025", "mva_veterans_2024", "mca_2023_codes", "datav_admin_geometry", "worldcover_2021"})

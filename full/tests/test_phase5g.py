@@ -3,6 +3,7 @@
 import hashlib
 import json
 import unittest
+from functools import cache
 from pathlib import Path
 
 from pipeline.build.cities import validate_required_cities
@@ -14,6 +15,7 @@ from pipeline.sources.worldcover import (
     PHASE5G_PROVINCES, WorldCoverEastChina, exact_selection, read_index,
 )
 from test_phase5b import independent_cell_recompute
+from _support import TRAILER, requires_interim, requires_source_cache, requires_worldcover
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data" / "cache" / "worldcover_2021"
@@ -29,6 +31,7 @@ NEW_BYTES = {
 }
 
 
+@cache
 def interim(name):
     return json.loads((ROOT / "data" / "interim" / f"{name}.json").read_text())["data"]
 
@@ -42,6 +45,8 @@ def canonical_digest(cells):
 
 
 class Phase5GSourceTest(unittest.TestCase):
+    @requires_source_cache("worldcover_2021")
+    @requires_interim("worldcover_2021")
     def test_exact_shandong_selection_real_urls_hashes_and_budget(self):
         source = WorldCoverEastChina()
         index = read_index(source.index_paths())
@@ -78,6 +83,7 @@ class Phase5GSourceTest(unittest.TestCase):
         for name, sha in NEW_HASHES.items():
             self.assertEqual(frozen["source_hashes"][name], sha)
 
+    @requires_worldcover(*PHASE5G_NEW_TILE_FILES)
     def test_new_cogs_embedded_licence_and_direct_source_pixels(self):
         for name in PHASE5G_NEW_TILE_FILES:
             reader = CogReader(CACHE / name)
@@ -99,8 +105,6 @@ class Phase5GOutputTest(unittest.TestCase):
     def setUpClass(cls):
         cls.doc = web("land_cover")
         cls.world = web("world")
-        cls.source = interim("worldcover_2021")
-        cls.provinces = interim("datav_provinces")
         cls.cities = web("cities")
         cls.base = cls.doc["batches"]["phase5b_jiangsu_zhejiang"]
         cls.phase5f = cls.doc["batches"]["phase5f_anhui_shanghai"]
@@ -191,6 +195,8 @@ class Phase5GOutputTest(unittest.TestCase):
                 for pct in PCT_KEYS:
                     self.assertEqual(self.world["pct"][pct][i], expected["pct"][pct])
 
+    @requires_interim("worldcover_2021", "datav_provinces")
+    @requires_worldcover(*PHASE5G_BATCH_TILE_FILES)
     def test_jinan_and_qingdao_recompute_from_independent_source_pixels(self):
         anchors = [("ne-1159151379", 7043, 37715, 0.23887048), ("ne-1159149917", 7172, 16667, 0.19613608)]
         for city_id, cell, valid_samples, tree_share in anchors:
@@ -201,8 +207,8 @@ class Phase5GOutputTest(unittest.TestCase):
             self.assertGreater(expected["valid_samples"], 1000)
             self.assertEqual(expected["valid_samples"], valid_samples)
             self.assertEqual(expected["class_shares"]["10"], tree_share)
-            scoped = {**self.source, "province_adcodes": ["370000"]}
-            actual = independent_cell_recompute(cell, self.world, scoped, self.provinces)
+            scoped = {**interim("worldcover_2021"), "province_adcodes": ["370000"]}
+            actual = independent_cell_recompute(cell, self.world, scoped, interim("datav_provinces"))
             self.assertEqual(actual["class_counts"], expected["class_counts"], city_id)
             self.assertEqual(actual["matched_samples"], self.doc["matched_samples"][cell], city_id)
             self.assertEqual(actual["no_data_samples"], self.doc["no_data_samples"][cell], city_id)
@@ -232,7 +238,7 @@ class Phase5GOutputTest(unittest.TestCase):
         trade = web("trade")
         self.assertEqual(trade["status"], "empty_phase_1")
         self.assertEqual(trade["routes"], [])
-        trailer = Path("/home/node/.openclaw/workspace/outputs/chinaciv/trailer/trailer.mp4")
+        trailer = TRAILER
         self.assertEqual(trailer.stat().st_size, 9251746)
         self.assertEqual(hashlib.sha256(trailer.read_bytes()).hexdigest(), "14ce00828df32e425438b641119829adb5660138501592141e1836398699ed3c")
 

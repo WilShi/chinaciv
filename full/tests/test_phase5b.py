@@ -12,6 +12,7 @@ from pipeline.core.geo import MapProjection, Shape
 from pipeline.core.hexgrid import HexGrid
 from pipeline.core.worldcover import CLASS_CROSSWALK, CLASS_IDS, CogReader, geometry_intersects_rect, tile_grid
 from pipeline.sources.worldcover import MAX_CACHE_BYTES, PHASE5B_PROVINCES, PHASE5B_TILE_FILES, WorldCoverEastChina, exact_selection, read_index, worldcover_extension_dir
+from _support import requires_interim, requires_source_cache, requires_worldcover
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data" / "cache"
@@ -98,6 +99,7 @@ def independent_cell_recompute(cell, world, source, provinces):
 
 
 class Phase5BSourceTest(unittest.TestCase):
+    @requires_source_cache("worldcover_2021")
     def test_frozen_index_hashes_exact_tile_inventory_and_budget(self):
         source = WorldCoverEastChina()
         index = read_index(source.index_paths())
@@ -119,6 +121,7 @@ class Phase5BSourceTest(unittest.TestCase):
             self.assertEqual(manifest[name]["bytes"], len(body))
             self.assertTrue(manifest[name]["final_url"].startswith("https://esa-worldcover.s3.eu-central-1.amazonaws.com/"))
 
+    @requires_worldcover(*PHASE5B_TILE_FILES)
     def test_cog_layout_embedded_licence_and_direct_source_pixels(self):
         for name in PHASE5B_TILE_FILES:
             reader = CogReader(CACHE / "worldcover_2021" / name)
@@ -173,8 +176,6 @@ class Phase5BOutputTest(unittest.TestCase):
         cls.doc = web("land_cover")
         cls.batch = cls.doc["batches"]["phase5b_jiangsu_zhejiang"]
         cls.world = web("world")
-        cls.source = interim("worldcover_2021")
-        cls.provinces = interim("datav_provinces")
         cls.lenses = {lens["id"]: lens for lens in web("lenses")["lenses"]}
 
     def test_exact_phase5b_batch_preservation_class_shares_and_nulls(self):
@@ -216,6 +217,8 @@ class Phase5BOutputTest(unittest.TestCase):
                 self.assertNotIn(str(cell), self.doc["cells"])
                 self.assertTrue(all(self.world["pct"][key][cell] is None for key in PCT_KEYS))
 
+    @requires_interim("worldcover_2021", "datav_provinces")
+    @requires_worldcover(*PHASE5B_TILE_FILES)
     def test_required_city_cells_recompute_from_independent_source_pixels(self):
         cities = web("cities")
         validate_required_cities(cities)
@@ -226,7 +229,7 @@ class Phase5BOutputTest(unittest.TestCase):
             expected = self.doc["cells"][str(cell)]
             self.assertEqual(expected["valid_samples"], valid_samples)
             self.assertEqual(expected["class_shares"]["10"], tree_share)
-            actual = independent_cell_recompute(cell, self.world, self.source, self.provinces)
+            actual = independent_cell_recompute(cell, self.world, interim("worldcover_2021"), interim("datav_provinces"))
             self.assertEqual(actual["class_counts"], expected["class_counts"], city_id)
             self.assertEqual(actual["matched_samples"], self.doc["matched_samples"][cell], city_id)
             self.assertEqual(actual["no_data_samples"], self.doc["no_data_samples"][cell], city_id)

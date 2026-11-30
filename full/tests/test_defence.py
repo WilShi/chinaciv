@@ -5,6 +5,8 @@ import json
 import unittest
 from pathlib import Path
 
+from _support import requires_cache, requires_interim, requires_source_cache
+
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data" / "cache"
 
@@ -18,6 +20,8 @@ def web(name):
 
 
 class DefenceSourceTest(unittest.TestCase):
+    @requires_source_cache("mof_defence_2025", "mva_veterans_2024", "nbs_census_2020")
+    @requires_interim("mof_defence_2025")
     def test_frozen_official_hashes_and_mof_row(self):
         expected = {
             "mof_defence_2025/2025_national_general_public_budget_expenditure.html": "90c39a19a14d533b27c1104531f246749cac67853f4a22eef147e789965dacec",
@@ -41,6 +45,7 @@ class DefenceSourceTest(unittest.TestCase):
         self.assertEqual(record["budget_execution_pct"], 99.9)
         self.assertEqual(record["previous_final_pct"], 107.1)
 
+    @requires_interim("mva_veterans_2024")
     def test_mva_is_approximate_national_stock_not_register(self):
         record = interim("mva_veterans_2024")["record"]
         self.assertEqual(record["scope"], "national")
@@ -50,6 +55,7 @@ class DefenceSourceTest(unittest.TestCase):
         self.assertIsNone(record["registry_coverage"])
         self.assertIn("不分配", record["note"])
 
+    @requires_interim("nbs_census_2020")
     def test_every_census_cell_is_double_verified_and_reconciles(self):
         tables = interim("nbs_census_2020")["tables"]
         age = tables["fu0101"]
@@ -79,6 +85,7 @@ class DefenceOutputTest(unittest.TestCase):
     def setUpClass(cls):
         cls.doc = web("military")
 
+    @requires_interim("mof_defence_2025", "mva_veterans_2024", "nbs_census_2020")
     def test_national_output_rederives_and_preserves_vintages(self):
         self.assertEqual(self.doc["status"], "partial_phase_4b")
         self.assertEqual(self.doc["sources"], ["mof_defence_2025", "mva_veterans_2024", "nbs_census_2020"])

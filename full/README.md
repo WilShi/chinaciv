@@ -105,11 +105,17 @@ PYTHONPATH=. python3 tests/review_ports.py
 
 ```bash
 python3 -m unittest discover -s tests -v
-node --test tests/js_core.test.mjs
-python3 tests/http_smoke.py
-node tests/browser_smoke.mjs
+npm ci --include=dev
+npm run test:js
+npm run check:js
+npm run test:http
+npm run test:browser
 node web/dev/trailer/mp4.test.js
 ```
+
+For an isolated development install, use `python3 -m pip install -e '.[dev]'`. The `dev` extra contains pandas/lxml for source processing and Playwright for browser tooling; plain `python3 -m pipeline serve` uses only the Python standard library and does not import them. `npm ci --include=dev` installs the locked Node Playwright used by the browser tests, including when the host sets `NODE_ENV=production`. Browser artifacts go to `CHINACIV_OUT` (default `./out/`).
+
+A clean checkout without ignored interims, NBS JPGs or WorldCover TIFFs is expected to report explicit `INPUT_MISSING` skips, not cascade failures. The Phase 6A clean-copy result is **12 PASS / 7 SKIP / 0 FAIL** for `pipeline check`, and **233 unittest items: 130 passed, 103 skipped, 0 errors/failures**. A complete primary+extension development environment instead reports **16 PASS / 0 SKIP / 0 FAIL** and runs the focused Phase 5A–5S suite without input skips. See `docs/PHASE6A_REPORT.md` for final commit-specific evidence.
 
 - Phase 5P additive ESA WorldCover 2021 land cover: all eleven previous batches remain cell-by-cell identical. Chongqing's complete **5-polygon/5-ring/590-vertex** geometry maps to four theoretical tiles, all present in the official inventory: two new COGs (`N27E105`, `N30E105`) and two reused tiles (`N27E108`, `N30E108`). The batch contributes **79 valid cells and 1,776,514 valid/matched samples**, with zero no-data. Twenty valid cells overlap Phase 5O, so the fourteen-unit scope grows by **59** to **44 tiles, 1,353 cells and 40,884,449 valid samples** (40,893,863 matched). Chongqing (`ne-1159151327` / reviewed 500000 / cell 9829 / 34,788 valid / tree 0.67580775) and Wanzhou (`ne-1159146887`, no reviewed join / cell 9344 / 34,868 / tree 0.85201331) use existing records and independently recompute from source pixels. Yuzhong 500103 and Wanzhou 500101 retain direct province-parent paths with no invented 500100 prefecture. The other **13,287 cells remain null**; this is not national land cover.
 

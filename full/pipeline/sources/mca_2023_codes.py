@@ -3,8 +3,6 @@
 import csv
 import re
 
-import pandas as pd
-
 from ._cache import verify
 from ..core.paths import CACHE, ROOT
 from ..core.source import Source, SourceInfo
@@ -35,6 +33,8 @@ class MCA2023Codes(Source):
         verify(self.id, FILENAME)
 
     def process(self):
+        import pandas as pd
+
         path, entry = verify(self.id, FILENAME)
         tables = pd.read_html(path)
         assert len(tables) == 1

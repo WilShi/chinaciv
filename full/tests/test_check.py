@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 
 from pipeline import check
+from _support import requires_interim
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "web" / "data"
@@ -80,6 +81,7 @@ class CheckTest(unittest.TestCase):
             self.assertTrue(any("magnitude below query" in message for _, message in report.lines))
             self.assertTrue(any("declaration/loss" in message for _, message in report.lines))
 
+    @requires_interim("double_first_class_2022", "moe_2026", "datav_cities")
     def test_tampered_wonder_designation_and_schematic_location_fail(self):
         with tempfile.TemporaryDirectory() as tmp:
             web = Path(tmp) / "web"
@@ -101,6 +103,7 @@ class CheckTest(unittest.TestCase):
             self.assertIn("DataV schematic centre/adcode mismatch", messages)
             self.assertIn("schematic city-centre caveat missing", messages)
 
+    @requires_interim("mof_defence_2025", "mva_veterans_2024", "nbs_census_2020")
     def test_tampered_military_national_scope_and_geolocation_fail(self):
         with tempfile.TemporaryDirectory() as tmp:
             web = Path(tmp) / "web"
@@ -134,6 +137,7 @@ class CheckTest(unittest.TestCase):
             self.assertIn("printed order must not become a throughput rank", messages)
             self.assertIn("unreviewed location/breakdown fields must remain null", messages)
 
+    @requires_interim("mca_2023_codes", "datav_admin_geometry")
     def test_tampered_admin_geometry_and_statistics_fail(self):
         with tempfile.TemporaryDirectory() as tmp:
             web = Path(tmp) / "web"

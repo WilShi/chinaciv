@@ -10,6 +10,7 @@ import unittest
 from pathlib import Path
 
 from pipeline.build.cities import validate_required_cities
+from _support import requires_full_local_build
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT.parent / "data" / "raw"
@@ -23,6 +24,7 @@ class IntegrationTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         return {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob("*.json")}
 
+    @requires_full_local_build
     def test_deterministic_build_and_raw_immutability(self):
         raw_before = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in RAW.iterdir() if p.is_file()}
         cache_before = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT / "data" / "cache").rglob("*") if p.is_file()}
@@ -37,6 +39,7 @@ class IntegrationTest(unittest.TestCase):
         cache_after = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT / "data" / "cache").rglob("*") if p.is_file()}
         self.assertEqual(cache_before, cache_after)
 
+    @requires_full_local_build
     def test_required_cities_survive_minimum_selection(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

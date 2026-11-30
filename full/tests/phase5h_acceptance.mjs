@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = "/home/node/.openclaw/workspace/outputs/chinaciv/progress";
+const OUT = path.resolve(process.env.CHINACIV_OUT || path.join(process.cwd(), "out"), "progress");
 const results = [], captures = new Map();
 const check = (name, ok, evidence = null) => {
   results.push({ name, pass: !!ok, evidence });

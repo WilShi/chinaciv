@@ -3,9 +3,11 @@
 import json
 import math
 import unittest
+from functools import cached_property
 from pathlib import Path
 
 from pipeline.sources.official_review import read_tables
+from _support import requires_interim, requires_source_cache
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "web" / "data"
@@ -51,9 +53,16 @@ class Phase4ADataTest(unittest.TestCase):
         cls.districts = load("districts")
         cls.lenses = {lens["id"]: lens for lens in load("lenses")["lenses"]}
         cls.by_id = {state["fips"]: state for state in cls.states}
-        cls.yearbook = read_tables("nbs_yearbook_2025", YEARBOOK_TABLES)
-        cls.census = read_tables("nbs_census_2020", CENSUS_TABLES)
 
+    @cached_property
+    def yearbook(self):
+        return read_tables("nbs_yearbook_2025", YEARBOOK_TABLES)
+
+    @cached_property
+    def census(self):
+        return read_tables("nbs_census_2020", CENSUS_TABLES)
+
+    @requires_source_cache("nbs_yearbook_2025", "nbs_census_2020")
     def test_every_production_extract_is_double_verified(self):
         for source, tables in (("nbs_yearbook_2025", self.yearbook), ("nbs_census_2020", self.census)):
             for table_id, table in tables.items():
@@ -68,6 +77,7 @@ class Phase4ADataTest(unittest.TestCase):
         self.assertIn("户口登记地在外乡镇街道", text)
         self.assertNotIn("各地区分年龄、性别的人口", text)
 
+    @requires_source_cache("nbs_yearbook_2025")
     def test_official_gdp_population_income_and_units_recompute(self):
         gdp = self.yearbook["C03-09"]["values"]
         population = self.yearbook["C02-05"]["values"]
@@ -87,6 +97,7 @@ class Phase4ADataTest(unittest.TestCase):
         expected = sum(s["nbs_yearbook_2024"] for s in self.states if s["nbs_yearbook_2024"] is not None)
         self.assertEqual(self.nation["official"]["nbs_yearbook_2024_sum_31_provinces"], expected)
 
+    @requires_source_cache("nbs_yearbook_2025")
     def test_employment_counts_shares_and_yields_recompute(self):
         table = self.yearbook["C04-03"]["values"]
         for state in self.states:

@@ -1,4 +1,5 @@
 data/interim/
+*.egg-info/
 .venv/
 .ocr-tools/
 __pycache__/

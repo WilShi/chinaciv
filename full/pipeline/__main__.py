@@ -31,11 +31,9 @@ import time
 from pathlib import Path
 from types import ModuleType
 
-from .build import BUILDERS
 from .core import fetch
 from .core.paths import INTERIM, WEB, WEB_DATA
 from .core.store import save_interim
-from .sources import BY_ID, SOURCES
 
 
 def _pick(names, registry, kind):
@@ -48,6 +46,8 @@ def _pick(names, registry, kind):
 
 
 def cmd_fetch(names, force=False):
+    from .sources import BY_ID
+
     if fetch.OFFLINE and force:
         sys.exit("--force re-downloads, which --offline forbids")
     missing = []
@@ -66,6 +66,8 @@ def cmd_fetch(names, force=False):
 
 
 def cmd_process(names):
+    from .sources import BY_ID
+
     for sid in _pick(names, BY_ID, "source"):
         t = time.time()
         print(f"[process] {sid}")
@@ -132,6 +134,7 @@ def is_stale(mod: ModuleType) -> bool:
 
 
 def cmd_build(names, force=False, with_deps=False, builders=None, hex_size=25.0, cities=80):
+    from .build import BUILDERS
     from .build import cities as city_builder
     from .build import world as world_builder
 
@@ -160,6 +163,9 @@ def cmd_check() -> int:
 
 
 def cmd_list():
+    from .build import BUILDERS
+    from .sources import SOURCES
+
     print("sources:")
     for s in SOURCES:
         print(f"  {s.id:20} {s.info.title}")

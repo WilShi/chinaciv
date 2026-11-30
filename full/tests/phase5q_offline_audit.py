@@ -13,11 +13,11 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from _support import OUT as OUTPUT_ROOT, TRAILER
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
-OUT = Path("/home/node/.openclaw/workspace/outputs/chinaciv/progress/phase5q-offline-audit.json")
-TRAILER = Path("/home/node/.openclaw/workspace/outputs/chinaciv/trailer/trailer.mp4")
+OUT = OUTPUT_ROOT / "progress" / "phase5q-offline-audit.json"
 
 
 def sha(path):

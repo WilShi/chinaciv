@@ -3,7 +3,10 @@
 import hashlib
 import json
 import unittest
+from functools import cache
 from pathlib import Path
+
+from _support import requires_interim, requires_source_cache
 
 from pipeline.build.admin_areas import representative
 from pipeline.build.cities import validate_required_cities
@@ -56,6 +59,7 @@ EXPECTED_PROVINCE_HASHES = {
 }
 
 
+@cache
 def interim(name):
     return json.loads((ROOT / "data" / "interim" / f"{name}.json").read_text())["data"]
 
@@ -65,6 +69,7 @@ def web(name):
 
 
 class Phase5DSourceTest(unittest.TestCase):
+    @requires_source_cache("datav_admin_geometry", "datav_cities")
     def test_31_frozen_province_responses_match_hashes_and_original_cache(self):
         manifest = json.loads((CACHE / "datav_admin_geometry" / "manifest.json").read_text())
         original = json.loads((CACHE / "datav_cities" / "manifest.json").read_text())
@@ -86,6 +91,7 @@ class Phase5DSourceTest(unittest.TestCase):
             self.assertEqual(hashlib.sha256(body).hexdigest(), manifest[name]["sha256"])
             self.assertEqual(manifest[name]["bytes"], len(body))
 
+    @requires_interim("datav_admin_geometry", "mca_2023_codes")
     def test_phase5d_subset_and_30_direct_admin_crosswalks_are_preserved(self):
         source = interim("datav_admin_geometry")
         mca = {row["adcode"]: row for row in interim("mca_2023_codes")["rows"]}
@@ -124,6 +130,7 @@ class Phase5DSourceTest(unittest.TestCase):
             self.assertEqual(row["crosswalk"], "province_administered_mca_county")
         self.assertEqual({code: sum(row["source_file"] == f"{code}_full.json" for row in direct) for code in ("410000", "420000", "460000", "650000")}, {"410000": 1, "420000": 4, "460000": 15, "650000": 10})
 
+    @requires_interim("datav_admin_geometry")
     def test_every_province_audit_reconciles_to_mca(self):
         responses = interim("datav_admin_geometry")["audit"]["province_responses"]
         self.assertEqual(len(responses), 31)
@@ -149,10 +156,14 @@ class Phase5DOutputTest(unittest.TestCase):
         cls.doc = web("admin_areas")
         cls.areas = [area for area in cls.doc["areas"] if area["level"] == "prefecture" or area["source_file"] in COUNTY_FILES]
         cls.world = web("world")
-        cls.source = {feature["adcode"]: feature for feature in interim("datav_admin_geometry")["features"]}
         cls.proj = MapProjection(**cls.world["projection"])
         cls.grid = HexGrid(**cls.world["grid"])
 
+    @property
+    def source(self):
+        return {feature["adcode"]: feature for feature in interim("datav_admin_geometry")["features"]}
+
+    @requires_interim("datav_admin_geometry")
     def test_exact_nationwide_coverage_and_no_county_overclaim(self):
         self.assertEqual(self.doc["status"], "partial_phase_5e")
         self.assertEqual(self.doc["coverage"]["features"], 3152)
@@ -171,6 +182,7 @@ class Phase5DOutputTest(unittest.TestCase):
         self.assertEqual(self.world["counties"], [])
         self.assertEqual(set(self.world["county"]), {-1})
 
+    @requires_interim("datav_admin_geometry")
     def test_all_real_geometry_parent_paths_nulls_and_representative_cells_recompute(self):
         for area in self.areas:
             code = area["adcode"]

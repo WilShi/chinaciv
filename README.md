@@ -151,9 +151,10 @@
 
 要求 Python 3.11+。浏览器端不需要 npm、框架、API Key 或构建步骤。
 
+**仓库可见性：`WilShi/chinaciv` 保持私有。** 请在已经获得授权的本地检出中运行；匿名访问或 clone 返回 404 是私有限制，不是公开下载入口。是否公开由用户在标准地图与审核风险解决后另行决定，本阶段不执行公开操作。
+
 ```bash
-git clone https://github.com/WilShi/chinaciv.git
-cd chinaciv/full
+cd /path/to/authorized/chinaciv/full
 python3 -m pipeline serve --port 8765
 ```
 
@@ -175,7 +176,7 @@ python3 -m pipeline check
 python3 -m pipeline all --offline --hex-size 30 --cities 60
 ```
 
-`CHINACIV_RAW`、`CHINACIV_CACHE`、`CHINACIV_INTERIM` 和 `CHINACIV_WEB_DATA` 支持隔离集成构建。完整重建方法、OCR 复核工具与缓存规则见 [full/README.md](full/README.md)。
+`CHINACIV_RAW`、`CHINACIV_CACHE`、`CHINACIV_INTERIM` 和 `CHINACIV_WEB_DATA` 支持隔离集成构建。验收脚本和预告片工具的派生产物统一写入 `CHINACIV_OUT`，默认是当前工作目录的 `./out/`；仓库根由脚本自身位置推导，不依赖作者机器路径。完整重建方法、OCR 复核工具与缓存规则见 [full/README.md](full/README.md)。
 
 Phase 5S 的 WorldCover 原始栅格分为两层：主层仍在 `full/data/cache/worldcover_2021`，包含 54 个既有 TIFF、3 个索引 XML 和 manifest，共 58 个文件、4,185,470,937 字节，原有 4 GiB 硬预算不变；扩展层默认在仓库同级 `../chinaciv-external-cache/worldcover_2021`，包含云南新增的 4 个 TIFF 和独立 manifest，共 5 个文件、334,086,821 字节，其中新增 TIFF 为 334,084,786 字节，独立预算 1 GiB。两层合计 58 个 selected tiles，浏览器 JSON 只记录逻辑层和可迁移重建说明，不保存机器绝对路径。
 
@@ -217,6 +218,17 @@ python3 -m pipeline check
 离线审计时间为 **2026-11-30T02:02:46+00:00–2026-11-30T03:39:30+00:00**，退出码 0；`phase5s-offline-audit.json` 为 `pass=true`，SHA-256 `e363b53411af3b063d88a65283659ed2c223e200c48be1826bceed88b24b6ebb`。最终短命令 `python3 -m pipeline check` 的证据保存为 `phase5s-contract-final.log`。
 
 说明：Phase 5S 的 150 项 Python 和 71 项 Chromium 是**该阶段的 focused 范围验收**，不冒充重新执行了所有历史完整套件。此前 Phase 5E 曾完成 127/127 全量 Python 与 232/232 Chromium 验收；每阶段精确日志和限制保存在对应报告中。本轮收尾未重跑长测试、构建或下载。
+
+### Phase 6A：干净 checkout 与完整本地环境分开验收
+
+| 环境 | 实际结果 |
+|---|---|
+| 无完整输入的干净 checkout：只含 Git 跟踪文件，无 ignored interim、WorldCover TIFF 或 NBS JPG | checker **12 PASS / 0 WARN / 7 SKIP / 0 FAIL**；unittest 共 **233 项，130 项实际通过、103 项带 INPUT_MISSING 原因的 SKIP，0 ERROR / 0 FAIL**；`python -S -m pipeline serve` 真实 HTTP **200** |
+| 完整本地开发环境：主缓存 + WorldCover 扩展层 + 23 个 interim | checker **16 PASS / 0 WARN / 0 SKIP / 0 FAIL**；Phase 5A–5S focused **150/150 实际运行通过、0 SKIP**，不与干净 checkout 的 233 项混用 |
+
+干净 checkout 的 SKIP 只表示缺少本地大型缓存或派生输入；生产 JSON 结构、数值、单位、几何、哈希和语义错误仍为 FAIL。23 个 ignored interim（约 74.5 MB）没有盲目入库，NBS JPG 和约 4 GB 主层 TIFF 也未新增到 Git；已跟踪的小型缓存和生产 JSON 继续支撑可独立运行的测试。
+
+CI 定义在 [`.github/workflows/ci.yml`](.github/workflows/ci.yml)，分为 Python、Node 和真实 Chromium 三个 job。远程 Actions 是否运行以仓库实际页面为准；本地等价结果不冒充远程绿色状态。
 
 常用验证命令：
 

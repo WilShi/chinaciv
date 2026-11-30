@@ -5,6 +5,7 @@ import json
 import math
 import unittest
 from collections import Counter
+from functools import cache
 from pathlib import Path
 
 from pipeline.build.infrastructure import CAAC_IATA, join_caac
@@ -12,11 +13,13 @@ from pipeline.build.resources import WRI_DISPLAY_MIN_MW
 from pipeline.core.hexgrid import HexGrid
 from pipeline.sources.caac import workbook_rows
 from pipeline.sources.earthquakes import URL as EARTHQUAKE_URL
+from _support import requires_cache, requires_interim, requires_source_cache
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data" / "cache"
 
 
+@cache
 def interim(name):
     return json.loads((ROOT / "data" / "interim" / f"{name}.json").read_text())["data"]
 
@@ -26,6 +29,7 @@ def web(name):
 
 
 class SourceSnapshotTest(unittest.TestCase):
+    @requires_source_cache("wri_power", "usgs_mrds", "natural_earth_transport", "ourairports", "caac_2024", "usgs_earthquakes")
     def test_phase3_original_bytes_and_final_provenance(self):
         expected = {
             "wri_power/globalpowerplantdatabasev130.zip": (4178889, "59f3e57312a85eec3c281608e5f3c8f993d8fdad5dde179430dca42f2ac6ce99"),
@@ -47,6 +51,7 @@ class SourceSnapshotTest(unittest.TestCase):
             self.assertTrue(entry["content_type"])
             self.assertIsNotNone(entry["retrieved"])
 
+    @requires_interim("wri_power", "usgs_mrds", "ourairports", "caac_2024", "usgs_earthquakes")
     def test_source_inventory_counts_and_units(self):
         self.assertEqual(len(interim("wri_power")["plants"]), 4235)
         self.assertEqual(len(interim("usgs_mrds")["deposits"]), 1053)
@@ -61,10 +66,17 @@ class SourceSnapshotTest(unittest.TestCase):
 class ResourceTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.wri = interim("wri_power")
-        cls.mrds = interim("usgs_mrds")
         cls.doc = web("resources")
 
+    @property
+    def wri(self):
+        return interim("wri_power")
+
+    @property
+    def mrds(self):
+        return interim("usgs_mrds")
+
+    @requires_interim("wri_power")
     def test_wri_dedup_and_capacity_generation_units(self):
         ids = [p["id"] for p in self.wri["plants"]]
         self.assertEqual(len(ids), len(set(ids)))
@@ -76,6 +88,7 @@ class ResourceTest(unittest.TestCase):
         self.assertEqual(self.wri["units"]["generation_gwh"], "GWh")
         self.assertIn("modelled", self.wri["units"]["estimated_generation_gwh"])
 
+    @requires_interim("wri_power")
     def test_wri_selection_and_source_facility_recompute(self):
         expected = [p for p in self.wri["plants"] if p["capacity_mw"] is not None and p["capacity_mw"] >= WRI_DISPLAY_MIN_MW]
         actual = [i for i in self.doc["items"] if i["source"] == "wri_power"]
@@ -99,6 +112,7 @@ class ResourceTest(unittest.TestCase):
             self.assertEqual(summary["value"], sum(values) if values else None)
         self.assertEqual(self.doc["summary"]["national"]["coal_plant"]["value"], 894670)
 
+    @requires_interim("usgs_mrds")
     def test_mrds_is_deposit_not_mine_production(self):
         deposits = [i for i in self.doc["items"] if i["source"] == "usgs_mrds"]
         self.assertEqual(len(deposits), len(self.mrds["deposits"]))
@@ -123,10 +137,18 @@ class ResourceTest(unittest.TestCase):
 class AirportTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.our = interim("ourairports")
-        cls.caac = interim("caac_2024")
         cls.doc = web("infrastructure")
 
+    @property
+    def our(self):
+        return interim("ourairports")
+
+    @property
+    def caac(self):
+        return interim("caac_2024")
+
+    @requires_interim("ourairports", "caac_2024")
+    @requires_cache("caac_2024/caac_2024_airport_throughput.xlsx")
     def test_caac_workbook_title_columns_and_exact_anchors(self):
         self.assertEqual(self.caac["title"], "2024年全国民用运输机场吞吐量排名")
         self.assertEqual(self.caac["period"], ["2024-01-01", "2024-12-31"])
@@ -141,6 +163,7 @@ class AirportTest(unittest.TestCase):
         rows = workbook_rows(CACHE / "caac_2024" / "caac_2024_airport_throughput.xlsx")
         self.assertEqual(rows[5][2], first["passengers"])
 
+    @requires_interim("caac_2024")
     def test_caac_blank_values_are_null_not_zero(self):
         row = next(r for r in self.caac["airports"] if r["name"] == "黔东南/黎平")
         self.assertIsNone(row["passengers"])
@@ -148,6 +171,7 @@ class AirportTest(unittest.TestCase):
         self.assertEqual(row["movements"], 26921)
         self.assertEqual(row["passengers_previous"], 4433)
 
+    @requires_interim("ourairports", "caac_2024")
     def test_crosswalk_is_reviewed_and_reconciled(self):
         joins, unmatched = join_caac(self.caac["airports"], self.our["airports"])
         self.assertEqual(len(joins), 65)
@@ -212,10 +236,14 @@ class TransportTest(unittest.TestCase):
 class EarthquakeTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.source = interim("usgs_earthquakes")
         cls.doc = web("disasters")
         cls.world = web("world")
 
+    @property
+    def source(self):
+        return interim("usgs_earthquakes")
+
+    @requires_interim("usgs_earthquakes")
     def test_fixed_query_and_raw_event_anchor(self):
         self.assertEqual(self.doc["query"], {"start": "2020-01-01", "end_exclusive": "2025-01-01", "min_magnitude": 4.5, "lat": [17, 55], "lon": [72, 136]})
         first = self.source["events"][0]

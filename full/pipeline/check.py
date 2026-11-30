@@ -1,6 +1,7 @@
 """Validate every implemented China contract and its provenance.
 
-Every diagnostic is PASS, NOTE, WARN or FAIL; any FAIL exits 1.
+Diagnostics are PASS, NOTE, WARN, SKIP or FAIL. SKIP is reserved for an
+explicit INPUT_MISSING condition; only FAIL makes the default command exit 1.
 """
 
 from __future__ import annotations
@@ -22,7 +23,7 @@ from .core.fetch import read_manifest
 REQUIRED = ["world.json", "cities.json", "states.json", "nation.json", "lenses.json", "sources.json", "counties.json"]
 OPTIONAL = ["resources.json", "infrastructure.json", "military.json", "wonders.json", "trade.json", "citizens.json", "districts.json", "disasters.json", "admin_areas.json", "land_cover.json"]
 YIELD_KEYS = ["food", "production", "gold", "science", "culture"]
-LEVELS = ("PASS", "NOTE", "WARN", "FAIL")
+LEVELS = ("PASS", "NOTE", "WARN", "SKIP", "FAIL")
 BASELINE_SOURCES = {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population"}
 PHASE3_SOURCES = {"etopo_china", "natural_earth_hydro", "natural_earth_transport", "wri_power", "usgs_mrds", "ourairports", "caac_2024", "usgs_earthquakes"}
 PHASE4A_SOURCES = {"nbs_yearbook_2025", "nbs_census_2020"}
@@ -64,6 +65,7 @@ class Report:
 
     ok = lambda self, msg: self._add("PASS", msg)
     warn = lambda self, msg: self._add("WARN", msg)
+    skip = lambda self, msg: self._add("SKIP", msg)
     fail = lambda self, msg: self._add("FAIL", msg)
     note = lambda self, msg: self._add("NOTE", msg)
 
@@ -551,6 +553,7 @@ def check_earthquake_lens(r, lenses, disasters, ctx):
 
 def check_sources(r, sources):
     fails_before = r.count("FAIL")
+    skips_before = r.count("SKIP")
     if not isinstance(sources, list):
         r.fail("sources.json: expected an array")
         return set()
@@ -563,6 +566,7 @@ def check_sources(r, sources):
     for source in sources:
         if not need_keys(r, f"sources.json {source.get('id')}", source, ["id", "title", "publisher", "homepage", "license", "description", "used_for", "vintage", "files"]):
             continue
+        missing = []
         ids.add(source["id"])
         if source_list_ids.count(source["id"]) != 1:
             r.fail(f"sources.json {source['id']}: duplicate source ID")
@@ -579,6 +583,9 @@ def check_sources(r, sources):
                 from .sources.worldcover import resolve_worldcover_file
                 try:
                     resolved = resolve_worldcover_file(file["file"])
+                except FileNotFoundError:
+                    missing.append(file["file"])
+                    continue
                 except (OSError, ValueError) as exc:
                     r.fail(f"sources.json worldcover_2021: layered resolution failed: {exc}")
                     continue
@@ -588,7 +595,7 @@ def check_sources(r, sources):
             else:
                 path = CACHE / source["id"] / file["file"] if is_new else RAW / file["file"]
             if not path.is_file():
-                r.fail(f"sources.json {source['id']}: cached file missing")
+                missing.append(file["file"])
                 continue
             body = path.read_bytes()
             if file.get("sha256") != hashlib.sha256(body).hexdigest() or file.get("bytes") != len(body):
@@ -611,7 +618,9 @@ def check_sources(r, sources):
                 r.fail("sources.json nbs_yearbook_2025: publication year and 2024 reference period must be distinct")
             if source["id"] == "nbs_census_2020" and not ("2020" in vintage and "2020-11-01" in vintage):
                 r.fail("sources.json nbs_census_2020: census standard time is missing")
-    if r.count("FAIL") == fails_before:
+        if missing:
+            r.skip(f"sources.json {source['id']}: INPUT_MISSING: {len(missing)} cached file(s) unavailable; their hash/size/URL checks were not run")
+    if r.count("FAIL") == fails_before and r.count("SKIP") == skips_before:
         r.ok(f"sources.json: {len(sources)} sources, final URLs, official inventories, cache sizes and SHA-256 hashes verified")
     return ids
 
@@ -669,29 +678,35 @@ def check_infrastructure(r, doc, ctx):
             seen.add(pair)
     if doc.get("ports_status") != "throughput_only_locations_unavailable":
         r.fail("infrastructure.json: wrong throughput-only port status")
+    port_values = None
     try:
         port_values = json.loads((INTERIM / "nbs_yearbook_2025.json").read_text())["data"]["tables"]["C16-25"]["values"]
+    except FileNotFoundError:
+        r.skip("infrastructure.json ports: INPUT_MISSING: interim nbs_yearbook_2025.json; source-value rederivation skipped")
     except (OSError, KeyError, json.JSONDecodeError) as exc:
         r.fail(f"infrastructure.json: cannot rederive NBS 16-25 ports: {exc}")
-        port_values = {}
     port_order = ["dalian", "yingkou", "qinhuangdao", "tianjin", "yantai", "weihai", "qingdao", "rizhao", "shanghai", "lianyungang", "ningbo_zhoushan", "taizhou", "wenzhou", "fuzhou", "xiamen", "shantou", "shenzhen", "guangzhou", "zhanjiang", "beihai", "fangcheng", "haikou", "basuo"]
     if len(doc["ports"]) != len(port_order):
         r.fail("infrastructure.json: expected 23 named coastal-port throughput records")
     for list_order, (port, port_id) in enumerate(zip(doc["ports"], port_order), 1):
         what = f"infrastructure.json port {port.get('id')}"
-        source = port_values.get(port_id, {})
+        source = (port_values or {}).get(port_id, {})
         expected = source.get("values", {}).get("coastal_cargo_throughput_10k_tonnes")
-        if port.get("id") != f"nbs16-25-{port_id}" or port.get("name") != source.get("name") or port.get("source") != "nbs_yearbook_2025" or port.get("source_ids") != ["nbs_yearbook_2025"] or port.get("source_table") != "C16-25":
+        if port.get("id") != f"nbs16-25-{port_id}" or port.get("source") != "nbs_yearbook_2025" or port.get("source_ids") != ["nbs_yearbook_2025"] or port.get("source_table") != "C16-25" or port_values is not None and port.get("name") != source.get("name"):
             r.fail(f"{what}: NBS identity/provenance mismatch")
-        if port.get("year") != 2024 or port.get("type") != "coastal" or port.get("tons_10k") != expected or port.get("tons") != expected * 10000 if expected is not None else True:
+        tons_10k, tons = port.get("tons_10k"), port.get("tons")
+        internally_consistent = is_num(tons_10k) and is_num(tons) and tons == tons_10k * 10000
+        source_consistent = port_values is None or (expected is not None and tons_10k == expected and internally_consistent)
+        if port.get("year") != 2024 or port.get("type") != "coastal" or not internally_consistent or not source_consistent:
             r.fail(f"{what}: 2024 万吨→metric tonnes conversion mismatch")
         if port.get("rank") is not None or port.get("list_order") != list_order:
             r.fail(f"{what}: printed order must not become a throughput rank")
         if any(port.get(key) is not None for key in ("foreign", "domestic", "imports", "exports", "state", "province_id", "coordinates", "x", "y", "cell", "point_accuracy")) or port.get("location_status") != "unavailable_not_reviewed":
             r.fail(f"{what}: unreviewed location/breakdown fields must remain null")
     stats = doc.get("port_statistics", {})
-    total = port_values.get("total", {}).get("values", {}).get("coastal_cargo_throughput_10k_tonnes")
-    if stats.get("year") != 2024 or stats.get("source_table") != "C16-25" or stats.get("unit") != "10,000 metric tonnes" or stats.get("total_10k_tonnes") != total or stats.get("total_tonnes") != total * 10000 if total is not None else True:
+    total = (port_values or {}).get("total", {}).get("values", {}).get("coastal_cargo_throughput_10k_tonnes")
+    totals_match = port_values is None or (total is not None and stats.get("total_10k_tonnes") == total and stats.get("total_tonnes") == total * 10000)
+    if stats.get("year") != 2024 or stats.get("source_table") != "C16-25" or stats.get("unit") != "10,000 metric tonnes" or not totals_match:
         r.fail("infrastructure.json: national coastal-port control/unit mismatch")
     if stats.get("named_ports") != len(doc["ports"]) or stats.get("reviewed_locations") != 0:
         r.fail("infrastructure.json: port/location coverage mismatch")
@@ -844,6 +859,9 @@ def check_wonders(r, doc, states, world):
         designations = json.loads((INTERIM / "double_first_class_2022.json").read_text())["data"]["entries"]
         institutions = json.loads((INTERIM / "moe_2026.json").read_text())["data"]["regular"]
         centres = json.loads((INTERIM / "datav_cities.json").read_text())["data"]["values"]
+    except FileNotFoundError as exc:
+        r.skip(f"wonders.json: INPUT_MISSING: {Path(exc.filename).name if exc.filename else 'required interim'}; official designation/centre rederivation skipped")
+        return
     except (OSError, KeyError, json.JSONDecodeError) as exc:
         r.fail(f"wonders.json: cannot rederive official designations/centres: {exc}")
         return
@@ -934,6 +952,9 @@ def check_military(r, doc):
         expenditure = json.loads((INTERIM / "mof_defence_2025.json").read_text())["data"]["record"]
         veterans = json.loads((INTERIM / "mva_veterans_2024.json").read_text())["data"]["record"]
         tables = json.loads((INTERIM / "nbs_census_2020.json").read_text())["data"]["tables"]
+    except FileNotFoundError as exc:
+        r.skip(f"military.json: INPUT_MISSING: {Path(exc.filename).name if exc.filename else 'required interim'}; national-source rederivation skipped")
+        return
     except (OSError, KeyError, json.JSONDecodeError) as exc:
         r.fail(f"military.json: cannot rederive national sources: {exc}")
         return
@@ -1002,7 +1023,10 @@ def check_admin_areas(r, doc, world):
     try:
         mca = json.loads((INTERIM / "mca_2023_codes.json").read_text())["data"]
         source = json.loads((INTERIM / "datav_admin_geometry.json").read_text())["data"]
-    except (OSError, json.JSONDecodeError) as exc:
+    except FileNotFoundError as exc:
+        r.skip(f"admin_areas.json: INPUT_MISSING: {Path(exc.filename).name if exc.filename else 'required interim'}; source-geometry rederivation skipped")
+        return
+    except (OSError, KeyError, json.JSONDecodeError) as exc:
         r.fail(f"admin_areas.json: cannot load source interims: {exc}")
         return
     from .build.admin_areas import representative
@@ -1676,7 +1700,7 @@ def run(web_dir=WEB_DATA, interim_dir=INTERIM, quiet=False, builder_checks_=None
 
 def main(web_dir=WEB_DATA, interim_dir=INTERIM):
     report = run(web_dir, interim_dir)
-    print(f"\ncheck: {report.count('PASS')} pass, {report.count('WARN')} warn, {report.count('FAIL')} fail")
+    print(f"\ncheck: {report.count('PASS')} pass, {report.count('WARN')} warn, {report.count('SKIP')} skip, {report.count('FAIL')} fail")
     return 1 if report.failed else 0
 
 

@@ -3,7 +3,10 @@
 import hashlib
 import json
 import unittest
+from functools import cache
 from pathlib import Path
+
+from _support import requires_interim, requires_source_cache
 
 from pipeline.build.admin_areas import representative
 from pipeline.core.geo import MapProjection, polygons
@@ -18,6 +21,7 @@ EXPECTED_HASHES = {
 }
 
 
+@cache
 def interim(name):
     return json.loads((ROOT / "data" / "interim" / f"{name}.json").read_text())["data"]
 
@@ -26,6 +30,8 @@ def web(name):
     return json.loads((ROOT / "web" / "data" / f"{name}.json").read_text())
 
 
+@requires_source_cache("mca_2023_codes", "datav_admin_geometry")
+@requires_interim("mca_2023_codes", "datav_admin_geometry")
 class Phase5ASourceTest(unittest.TestCase):
     def test_frozen_hashes_and_mca_inventory(self):
         for relative, expected in EXPECTED_HASHES.items():
@@ -60,9 +66,12 @@ class Phase5AOutputTest(unittest.TestCase):
         cls.doc = web("admin_areas")
         cls.areas = [area for area in cls.doc["areas"] if area["source_file"] in {"130000_full.json", "130100_full.json"}]
         cls.world = web("world")
-        cls.source = {feature["adcode"]: feature for feature in interim("datav_admin_geometry")["features"]}
         cls.proj = MapProjection(**cls.world["projection"])
         cls.grid = HexGrid(**cls.world["grid"])
+
+    @property
+    def source(self):
+        return {feature["adcode"]: feature for feature in interim("datav_admin_geometry")["features"]}
 
     def test_scoped_coverage_and_no_province_relabel(self):
         self.assertEqual(self.doc["status"], "partial_phase_5e")
@@ -83,6 +92,7 @@ class Phase5AOutputTest(unittest.TestCase):
         self.assertIn("不是全国县级完整覆盖", self.doc["scope"]["description"])
         self.assertIn("不是批准标准地图", self.doc["note"])
 
+    @requires_interim("datav_admin_geometry")
     def test_every_projected_ring_and_vertex_is_preserved(self):
         self.assertEqual(sum(area["source_vertex_count"] for area in self.areas), 9056)
         for area in self.areas:
@@ -97,6 +107,7 @@ class Phase5AOutputTest(unittest.TestCase):
             self.assertEqual(area["source_file"], feature["source_file"])
             self.assertEqual(area["source_sha256"], feature["source_sha256"])
 
+    @requires_interim("datav_admin_geometry")
     def test_representative_cells_recompute_and_no_cell_fixture_is_explicit(self):
         with_cell = 0
         for area in self.areas:

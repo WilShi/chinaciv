@@ -2,13 +2,16 @@
 
 import json
 import unittest
+from functools import cache
 from pathlib import Path
 
 from pipeline.build.infrastructure import PORT_ORDER
+from _support import requires_interim
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
+@cache
 def interim(name):
     return json.loads((ROOT / "data" / "interim" / f"{name}.json").read_text())["data"]
 
@@ -20,9 +23,13 @@ def web(name):
 class CoastalPortTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.table = interim("nbs_yearbook_2025")["tables"]["C16-25"]
         cls.doc = web("infrastructure")
 
+    @property
+    def table(self):
+        return interim("nbs_yearbook_2025")["tables"]["C16-25"]
+
+    @requires_interim("nbs_yearbook_2025")
     def test_all_24_reviewed_cells_are_double_verified_2024_values(self):
         self.assertEqual(self.table["source_sha256"], "c4d8e1b11221e467141caf6d4092bcdb4a8c07d57e140be9bcc6e1bb97c92e68")
         self.assertEqual(len(self.table["records"]), 24)
@@ -38,6 +45,7 @@ class CoastalPortTest(unittest.TestCase):
         self.assertEqual(self.table["values"]["ningbo_zhoushan"]["values"]["coastal_cargo_throughput_10k_tonnes"], 137709)
         self.assertEqual(self.table["values"]["shenzhen"]["values"]["coastal_cargo_throughput_10k_tonnes"], 31790)
 
+    @requires_interim("nbs_yearbook_2025")
     def test_output_rederives_all_names_units_and_national_control(self):
         self.assertEqual(self.doc["status"], "partial_phase_4b")
         self.assertEqual(self.doc["ports_status"], "throughput_only_locations_unavailable")

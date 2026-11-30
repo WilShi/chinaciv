@@ -3,7 +3,21 @@ name = "chinaciv"
 version = "0.1.0"
 description = "ChinaCiv / 中华方略图 — an honest China adaptation of USACIV"
 requires-python = ">=3.11"
-dependencies = ["pandas>=3.0,<4"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pandas>=3.0,<4",
+  "lxml>=6,<7",
+  "playwright>=1.61.0,<2",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = []
 
 [tool.uv]
 package = false

@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: full/pyproject.toml
+      - name: Install declared development dependencies
+        working-directory: full
+        run: python -m pip install -e '.[dev]'
+      - name: Root MVP unittest
+        run: python -m unittest discover -s tests -v
+      - name: Full unittest with explicit INPUT_MISSING skips
+        working-directory: full
+        run: python -m unittest discover -s tests -v
+      - name: Production contracts (FAIL is the only nonzero diagnostic)
+        working-directory: full
+        run: python -m pipeline check
+
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: full/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install locked JavaScript dependencies
+        working-directory: full
+        run: npm ci --include=dev
+      - name: JavaScript unit tests
+        working-directory: full
+        run: npm run test:js
+      - name: JavaScript syntax checks
+        working-directory: full
+        run: npm run check:js
+      - name: Static HTTP and JSON smoke
+        working-directory: full
+        run: npm run test:http
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: full/package-lock.json
+      - name: Install declared development dependencies
+        working-directory: full
+        run: python -m pip install -e '.[dev]'
+      - name: Install locked JavaScript dependencies
+        working-directory: full
+        run: npm ci --include=dev
+      - name: Install Chromium and system libraries
+        working-directory: full
+        run: npx playwright install --with-deps chromium
+      - name: Real Chromium Phase 5S acceptance
+        working-directory: full
+        env:
+          CHINACIV_OUT: ${{ github.workspace }}/out
+        run: npm run test:browser

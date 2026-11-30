@@ -9,8 +9,9 @@ import subprocess
 import tempfile
 
 from PIL import Image, ImageStat
+from _support import OUT
 
-DEFAULT_MP4 = Path("/home/node/.openclaw/workspace/outputs/chinaciv/trailer/trailer.mp4")
+DEFAULT_MP4 = OUT / "trailer" / "trailer.mp4"
 MP4 = Path(os.environ.get("CHINACIV_TRAILER_MP4", DEFAULT_MP4))
 REPORT = Path(os.environ.get("CHINACIV_TRAILER_VERIFY_REPORT", MP4.with_name("verification.json")))
 

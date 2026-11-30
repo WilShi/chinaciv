@@ -9,7 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = process.env.CHINACIV_TRAILER_OUT || "/home/node/.openclaw/workspace/outputs/chinaciv/trailer";
+const OUT = process.env.CHINACIV_TRAILER_OUT || path.resolve(process.env.CHINACIV_OUT || path.join(process.cwd(), "out"), "trailer");
 const RESULT = path.join(OUT, "render-result.json");
 const startedAt = new Date().toISOString();
 await mkdir(OUT, { recursive: true });
