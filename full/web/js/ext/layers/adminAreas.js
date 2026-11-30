@@ -128,7 +128,8 @@ export function installAdminAreas(app) {
     },
   });
 
+  // Search, Explorer and Land explicitly request this large file through app.loadData. Do not prefetch it here:
+  // installing the interaction layer must leave the default first screen free of the 23 MB source document.
   if (app.data.admin_areas) apply(app.data.admin_areas);
-  else app.loadData("admin_areas").then(apply);
   app.adminAreas = { select, get selected() { return selected; }, get areas() { return areas; }, get pathCount() { return paths.size; } };
 }

@@ -37,6 +37,34 @@ export function initSearch(opts) {
     })));
   }
 
+  let adminState = "idle", adminPromise = null, pendingEnter = false;
+  function ensureAdminAreas() {
+    if (adminPromise || typeof opts.loadAdminAreas !== "function") return adminPromise;
+    adminState = "loading";
+    adminPromise = Promise.resolve().then(() => opts.loadAdminAreas()).then((data) => {
+      adminState = data ? "ready" : "unavailable";
+      if (input.value.trim() && (document.activeElement === input || !box.hidden)) {
+        results = query(input.value);
+        sel = results.length ? 0 : -1;
+        render();
+      }
+      if (pendingEnter) {
+        pendingEnter = false;
+        results = query(input.value);
+        if (results.length) choose(0);
+        else render();
+      }
+      return data;
+    }).catch(() => {
+      adminState = "unavailable";
+      pendingEnter = false;
+      results = query(input.value);
+      render();
+      return null;
+    });
+    return adminPromise;
+  }
+
   let results = [];
   let sel = -1;
 
@@ -74,8 +102,10 @@ export function initSearch(opts) {
   }
 
   function render() {
+    const status = adminState === "loading" && input.value.trim() ? `<div class="sr-empty sr-status" role="status">正在按需加载地级/县级几何…</div>`
+      : adminState === "unavailable" && input.value.trim() ? `<div class="sr-empty sr-status" role="status">admin_areas.json 不可用；省份与城市搜索仍可用</div>` : "";
     if (!results.length) {
-      box.innerHTML = input.value.trim() ? `<div class="sr-empty">没有匹配“${esc(input.value.trim())}”的省份、城市或已接入地级/县级几何</div>` : "";
+      box.innerHTML = input.value.trim() ? `${adminState === "loading" ? "" : `<div class="sr-empty">没有匹配“${esc(input.value.trim())}”的省份、城市或已接入地级/县级几何</div>`}${status}` : "";
       box.hidden = !input.value.trim();
       input.setAttribute("aria-expanded", String(!box.hidden));
       input.removeAttribute("aria-activedescendant");
@@ -87,7 +117,7 @@ export function initSearch(opts) {
         <span class="sr-ic">${e.kind === "state" ? icon("terrain", "🗺️", { size: 16 }) : icon("pop", "🏙️", { size: 16 })}</span>
         <span class="sr-main"><b>${esc(e.label)}</b><span class="sr-sub">${esc(e.sub)}</span></span>
         <span class="sr-pop">${e.pop ? popShort(e.pop) : ""}</span></div>`)
-      .join("");
+      .join("") + status;
     box.hidden = false;
     input.setAttribute("aria-expanded", "true");
     if (sel >= 0) input.setAttribute("aria-activedescendant", `sr-${sel}`);
@@ -113,6 +143,7 @@ export function initSearch(opts) {
   }
 
   input.addEventListener("input", () => {
+    if (input.value.trim()) ensureAdminAreas();
     results = query(input.value);
     sel = results.length ? 0 : -1;
     render();
@@ -133,6 +164,9 @@ export function initSearch(opts) {
       box.querySelector(".sel")?.scrollIntoView({ block: "nearest" });
     } else if (e.key === "Enter") {
       e.preventDefault();
+      // Before the first admin response there may be a same-named city; defer the choice so 南京市
+      // and exact adcode searches retain their established administrative-geometry behaviour.
+      if (adminState === "loading") { pendingEnter = true; render(); return; }
       if (results.length) choose(Math.max(0, sel));
     } else if (e.key === "Escape") {
       e.preventDefault();
@@ -172,6 +206,7 @@ export function initSearch(opts) {
       input.blur();
     },
     query,
+    get adminState() { return adminState; },
     get isOpen() { return document.activeElement === input || !box.hidden; },
   };
 }

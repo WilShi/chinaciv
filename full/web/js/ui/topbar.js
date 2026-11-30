@@ -29,11 +29,15 @@ function watchBarOverflow(bar) {
   if (!bar || bar.dataset.overflowWatch) return;
   bar.dataset.overflowWatch = "1";
   let raf = 0;
+  const leftCue = document.querySelector(".topbar-fade-l"), rightCue = document.querySelector(".topbar-fade-r");
   const update = () => {
     raf = 0;
     const max = bar.scrollWidth - bar.clientWidth;
-    bar.classList.toggle("more-l", max > 1 && bar.scrollLeft > 1);
-    bar.classList.toggle("more-r", max > 1 && bar.scrollLeft < max - 1);
+    const moreLeft = max > 1 && bar.scrollLeft > 1, moreRight = max > 1 && bar.scrollLeft < max - 1;
+    bar.classList.toggle("more-l", moreLeft);
+    bar.classList.toggle("more-r", moreRight);
+    if (leftCue) leftCue.hidden = !moreLeft;
+    if (rightCue) rightCue.hidden = !moreRight;
   };
   const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
   bar.addEventListener("scroll", queue, { passive: true });
@@ -45,5 +49,5 @@ function watchBarOverflow(bar) {
   }
   // Extensions add top-bar buttons later.
   if (typeof MutationObserver === "function") new MutationObserver(queue).observe(bar, { childList: true, subtree: true });
-  queue();
+  update(); // first paint already has the cue; do not wait for a scroll or a later animation frame
 }

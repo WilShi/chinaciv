@@ -28,6 +28,10 @@
       <button id="btn-pedia" class="btn" aria-label="打开数据典籍与来源" title="指标含义、方法与来源"></button>
     </div>
   </header>
+  <!-- Fixed outside the scroller: unlike an end-of-content sticky pseudo-element, this cue is at the
+       actual viewport edge on the first painted frame and adds no scroll width. -->
+  <div class="topbar-fade topbar-fade-l" aria-hidden="true" hidden></div>
+  <div class="topbar-fade topbar-fade-r" aria-hidden="true" hidden></div>
 
   <canvas id="map" role="img" aria-label="中国省级六边形地图，含南海诸岛附图"></canvas>
   <div id="phase-notice" role="note"><b>ChinaCiv · Phase 3</b>　数据可视化，不是回合制游戏。高级模块保留；未接入的数据明确留空。<button type="button" id="notice-sources">来源与地图声明</button></div>

@@ -167,8 +167,11 @@ export function install(app) {
     }
     main.innerHTML = `${titleHtml(adv)}<div class="adv-body"><div class="adv-loading">The ${esc(adv.role.toLowerCase())} is gathering the figures…</div></div>`;
     let mod;
+    // The advisor loading line stays visible while these large, feature-specific documents arrive. Both
+    // consumers continue through the shared cache, so repeat openings never issue duplicate requests.
+    const required = adv.id === "land" ? ["land_cover", "admin_areas"] : adv.id === "explorer" ? ["admin_areas"] : [];
     try {
-      [mod] = await Promise.all([adv.load(), ensureData()]);
+      [mod] = await Promise.all([adv.load(), ensureData(), ...required.map((name) => app.loadData(name))]);
     } catch (err) {
       console.error(err);
       if (my === token) main.querySelector(".adv-body").innerHTML = `<p class="adv-empty pad">This advisor could not load (${esc(err.message || err)}).</p>`;

@@ -20,7 +20,9 @@ class IntegrationTest(unittest.TestCase):
     def build(self, root, cities=80):
         env = os.environ.copy()
         env.update(CHINACIV_RAW=str(RAW), CHINACIV_CACHE=str(ROOT / "data" / "cache"), CHINACIV_INTERIM=str(root / "interim"), CHINACIV_WEB_DATA=str(root / "web"))
-        result = subprocess.run([sys.executable, "-m", "pipeline", "all", "--offline", "--cities", str(cities)], cwd=ROOT, env=env, text=True, capture_output=True, timeout=600)
+        # Three real offline builds include source-pixel processing; 600 s truncated a healthy build on the
+        # development host. The generous limit is a hang guard, not a skip or a reduction in build coverage.
+        result = subprocess.run([sys.executable, "-m", "pipeline", "all", "--offline", "--cities", str(cities)], cwd=ROOT, env=env, text=True, capture_output=True, timeout=3600)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         return {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob("*.json")}
 

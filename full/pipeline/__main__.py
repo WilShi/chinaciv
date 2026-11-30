@@ -24,8 +24,6 @@ from __future__ import annotations
 
 import argparse
 import ast
-import functools
-import http.server
 import sys
 import time
 from pathlib import Path
@@ -175,7 +173,11 @@ def cmd_list():
 
 
 def cmd_serve(port=8765):
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(WEB))
+    import http.server
+    from functools import partial
+    from .http_server import ChinaCivHTTPRequestHandler
+
+    handler = partial(ChinaCivHTTPRequestHandler, directory=str(WEB))
     with http.server.ThreadingHTTPServer(("127.0.0.1", port), handler) as srv:
         print(f"serving web/ at http://127.0.0.1:{port}")
         srv.serve_forever()

@@ -5,16 +5,22 @@ from __future__ import annotations
 import functools
 import http.server
 import json
+import sys
 import threading
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from pipeline.http_server import ChinaCivHTTPRequestHandler
+
 WEB = ROOT / "web"
 
 
 def main():
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(WEB))
+    handler = functools.partial(ChinaCivHTTPRequestHandler, directory=str(WEB))
     with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()

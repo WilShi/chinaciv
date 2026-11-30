@@ -98,6 +98,9 @@ try {
   }
   await page.goto(base, { waitUntil: "networkidle" });
   await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+  // Phase 6B deliberately removed these two eager requests. Preserve the exact Phase 5S assertions by
+  // awaiting the same shared on-demand loader before inspecting their historical data contract.
+  await page.evaluate(async () => { await Promise.all([window.__app.loadData("admin_areas"), window.__app.loadData("land_cover")]); });
   const contract = await page.evaluate(() => {
     const app = window.__app, d = app.data.land_cover, a = app.data.admin_areas;
     const ids = ["phase5b_jiangsu_zhejiang", "phase5f_anhui_shanghai", "phase5g_shandong", "phase5h_jiangxi", "phase5i_fujian", "phase5j_henan", "phase5k_hubei", "phase5l_hunan", "phase5m_guangdong", "phase5n_guangxi", "phase5o_hainan", "phase5p_chongqing", "phase5q_sichuan", "phase5r_guizhou"];

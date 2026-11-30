@@ -174,6 +174,7 @@ function land(ctx) {
   const counts = labels.map((_, k) => w.relief.filter((v) => v === k).length);
   const elevations = w.elev.filter((v, i) => v != null && w.owner[i] >= 0);
   if (!doc || doc.status !== "partial_phase_5s") { el.innerHTML = `<p class="adv-empty pad">land_cover.json 不可用；土地覆盖保持 null，不转为 0。</p>`; return; }
+  if (!app.data.admin_areas) { el.innerHTML = `<p class="adv-empty pad">admin_areas.json 不可用；土地覆盖记录保持原值，不从城市点推断行政区代表格。</p>`; return; }
   const coverage = doc.coverage;
   const classRows = doc.crosswalk.map((row) => {
     const samples = coverage.class_samples[String(row.source_class)] || 0;
@@ -258,7 +259,8 @@ function explorer(ctx) {
   };
   const state = { level: "provinces", metric: "population", query: "", min: "" };
   const metricLabel = (key) => SOCIO[key]?.label || ({ population: "人口（依记录口径）", gdp: "Wikipedia GDP 2024(r)", official_gdp: "NBS 行政区 GDP 2024 · 百万 CNY", official_students: "行政区本专科在校生 2024", official_doctors: "行政区医师 2024" }[key] || key);
-  el.innerHTML = `<h3>Explorer · 真实可用字段</h3><div class="adv-row"><label>数据层级 <select data-level>${Object.entries(levels).map(([key, l]) => `<option value="${key}">${l.label}</option>`).join("")}</select></label><label>数值字段 <select data-metric></select></label></div>
+  const adminFailure = app.data.admin_areas ? "" : `<p class="adv-empty pad" data-admin-unavailable>admin_areas.json 不可用；省份与城市记录仍可浏览，地级/县级几何保持不可用，不生成空几何。</p>`;
+  el.innerHTML = `<h3>Explorer · 真实可用字段</h3>${adminFailure}<div class="adv-row"><label>数据层级 <select data-level>${Object.entries(levels).map(([key, l]) => `<option value="${key}">${l.label}</option>`).join("")}</select></label><label>数值字段 <select data-metric></select></label></div>
     <div class="adv-row"><label>搜索 <input type="search" data-query></label><label>最小数值 <input type="number" data-min min="0" placeholder="不限"></label></div><div data-chart></div><div data-table></div><p class="adv-note">全国县级已核验2819/2842，23个新 adcode 保持真实缺口；不复制人口/经济值，null 不转为 0。点击记录按真实几何框选。MRDS 不提供可加产量，因此不提供数值字段。</p>`;
   const render = () => {
     const level = levels[state.level];

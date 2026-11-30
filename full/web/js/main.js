@@ -34,9 +34,10 @@ async function loadJSON(name, optional = false) {
   }
 }
 
-// Optional data files (docs/DATA_CONTRACTS.md). Small map-layer files are fetched right after the first frame; the
-// others only when something asks for them (app.loadData(name)). A missing file (404) loads as null.
-const EAGER_DATA = ["infrastructure", "military", "wonders", "trade", "admin_areas", "land_cover"];
+// Optional data files (docs/DATA_CONTRACTS.md). Only these four small map-layer files are fetched after the
+// first frame. Heavy admin_areas/land_cover and all other optional files use the same app.loadData(name)
+// on-demand path when Explorer, Land, City View or search actually needs them. A missing file loads as null.
+const EAGER_DATA = ["infrastructure", "military", "wonders", "trade"];
 const DATA_NAME = /^[a-z0-9_-]+$/;
 
 // render/snapshot.js draws a whole view into any canvas; optional, with a local fallback.
@@ -132,6 +133,18 @@ async function main() {
     const vp = {
       x0: v.x0 - m + ox, y0: v.y0 - m + oy, x1: v.x1 + m + ox, y1: v.y1 + m + oy, s, dpr,
       cssW: cam.w + 2 * CACHE_MARGIN, cssH: cam.h + 2 * CACHE_MARGIN,
+      // Screen-space safe bounds for narrow-state label placement. Cache coordinates include CACHE_MARGIN.
+      labelViewport: {
+        narrow: isMobile(),
+        x0: CACHE_MARGIN + 8, x1: CACHE_MARGIN + cam.w - 8,
+        y0: CACHE_MARGIN + TOPBAR_H + 8,
+        y1: CACHE_MARGIN + cam.h - (isMobile() ? 64 : 8),
+        inset: isMobile() && app.china?.insetMeta && !app.china.insetMeta.hidden ? {
+          x0: app.china.insetMeta.x0 + CACHE_MARGIN, y0: app.china.insetMeta.y0 + CACHE_MARGIN,
+          x1: app.china.insetMeta.x0 + app.china.insetMeta.width + CACHE_MARGIN,
+          y1: app.china.insetMeta.y0 + app.china.insetMeta.height + CACHE_MARGIN,
+        } : null,
+      },
     };
     const W = Math.ceil(vp.cssW * dpr), H = Math.ceil(vp.cssH * dpr);
     if (cache.cv.width !== W || cache.cv.height !== H) {
@@ -308,9 +321,11 @@ async function main() {
     if (!Number.isFinite(x0)) return { x0: HOME_M, y0: HOME_M, x1: world.width - HOME_M, y1: world.height - HOME_M };
     return { x0: x0 - g.R, y0: y0 - g.R, x1: x1 + g.R, y1: y1 + g.R };
   })();
-  // Portrait phones: the whole country would be a thin strip between big bands of fog, so start closer in.
+  // Portrait phones use a real vertical cover: fitting only by width leaves China's terrain in a ~40% high
+  // strip. An 82% geometric target retains >70% after real glyph/terrain pixel coverage is measured.
   const isPortraitPhone = () => cam.w <= 700 && cam.h > cam.w * 1.15;
-  const PORTRAIT_ZOOM = 1.3; // the country fills the width (Maine and Washington crop a little; banners stay on screen)
+  const PORTRAIT_MAP_FILL = 0.82;
+  const PORTRAIT_MIN_ZOOM = 1.3;
   // The scale that frames the whole land in the visible area (URL zoom levels are relative to it).
   const fitIn = (a, padFrac = 0.1) => {
     const padX = Math.min(HOME_PAD_X, (a.x1 - a.x0) * padFrac);
@@ -329,7 +344,8 @@ async function main() {
   // Centre and scale of the home view.
   function homeView() {
     const fs = fitScale();
-    const s = isPortraitPhone() ? fs * PORTRAIT_ZOOM : fs;
+    const portraitCover = cam.h * PORTRAIT_MAP_FILL / Math.max(1, landBox.y1 - landBox.y0);
+    const s = isPortraitPhone() ? Math.max(fs * PORTRAIT_MIN_ZOOM, portraitCover) : fs;
     const a = visibleArea(false, false);
     const cx = (landBox.x0 + landBox.x1) / 2, cy = (landBox.y0 + landBox.y1) / 2;
     // Put the land's centre in the middle of the visible area, not of the whole canvas.
@@ -671,6 +687,7 @@ async function main() {
   const search = initSearch({
     cities,
     states: w.raw.states.map((s, i) => ({ name: states?.[i]?.name || s.name, abbr: s.abbr, name_en: s.name_en, aliases: states?.[i]?.aliases, population: states?.[i]?.population })),
+    loadAdminAreas: () => loadData("admin_areas"),
     onPick(r) {
       if (r.kind === "city") selectCity(r.city, { fly: true });
       else if (r.kind === "admin") events.emit("adminpick", { area: r.area });
@@ -1147,12 +1164,15 @@ async function main() {
   // The `app` object handed to ext/*/install(app) and exposed as window.__app. See the README of this API in
   // app/api.js and the summary below; names here are a stable contract with the extensions in ext/.
   const dataLoads = new Map(); // name → Promise<data | null>
+  const dataStatus = {}; // idle properties stay absent; consumers can distinguish loading from unavailable
   function loadData(name) {
     if (!DATA_NAME.test(String(name))) return Promise.reject(new Error(`loadData: bad name "${name}"`));
     if (!dataLoads.has(name)) {
+      dataStatus[name] = "loading";
       dataLoads.set(name, loadJSON(name, true).then((d) => {
         app.data[name] = d ?? null;
-        events.emit("data", { name, data: app.data[name] });
+        dataStatus[name] = d ? "ready" : "unavailable";
+        events.emit("data", { name, data: app.data[name], status: dataStatus[name] });
         return app.data[name];
       }));
     }
@@ -1180,6 +1200,7 @@ async function main() {
   Object.assign(app, {
     // data. Optional files arrive via loadData(name) (and the "data" event); see docs/DATA_CONTRACTS.md.
     data: { world, cities, states, nation, lenses: lensFile, resources, sources: sources || [], counties: null },
+    dataStatus,
     loadData,
     loadCounties: () => loadData("counties"),
     w, cam, state, cityById, lensById,
@@ -1275,7 +1296,8 @@ async function main() {
   dock.render(null, null);
   url.applyCurrent(true); // after the home fit, so "at" zoom is relative to it
   document.getElementById("loading").remove();
-  // Small optional map-layer files load once the first frame is on screen (extensions can await app.loadData).
+  // The four small optional map-layer files load once the first frame is on screen. Heavy administrative
+  // geometry and land cover are deliberately not kicked here; their feature entry points await app.loadData.
   // (A timer backs up the frame callback, which never fires while the page is in a background tab.)
   let eagerKicked = false;
   const kickEager = () => { if (!eagerKicked) { eagerKicked = true; EAGER_DATA.forEach((n) => loadData(n)); } };

@@ -565,6 +565,10 @@ export function stateLabelAlpha(lbl, Rpx, s) {
 
 export const isAsciiAbbreviation = (text) => /^[A-Z]{2,3}$/.test(text);
 
+const NARROW_STATE_TEXT = new Map([["新疆维吾尔自治区", "新疆"], ["黑龙江省", "黑龙江"], ["内蒙古自治区", "内蒙古"]]);
+export const narrowStateLabel = (text, narrow) => narrow ? NARROW_STATE_TEXT.get(text) || text : text;
+const boxOverlaps = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+
 // Cells per state (for sizing postal-code labels of small states). Cached on w.
 function stateCells(w) {
   if (!w._stateCells) {
@@ -577,19 +581,23 @@ function stateCells(w) {
 
 function drawStateLabels(ctx, vp, w, Rpx) {
   const { s } = vp;
+  const safe = vp.labelViewport, narrow = !!safe?.narrow;
   const spaced = "letterSpacing" in ctx;
   const cells = stateCells(w);
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.lineJoin = "round";
-  // Biggest labels first. A colliding full name gets a second chance at its reviewed label_hint before it is dropped.
-  const order = [...w.stateLabels].sort((a, b) => Number(!!b.required) - Number(!!a.required) || b.size - a.size);
+  // Required and narrow-boundary repairs go first; all remaining labels retain biggest-first collision order.
+  const priority = (label) => Number(!!label.required) * 2 + Number(narrow && NARROW_STATE_TEXT.has(label.text));
+  const order = [...w.stateLabels].sort((a, b) => priority(b) - priority(a) || b.size - a.size);
   const placed = [];
   for (const lbl of order) {
     let a = stateLabelAlpha(lbl, Rpx, s);
     if (a < 0.02) continue;
     let px = Math.min(lbl.size * s, 110);
-    const abbr = isAsciiAbbreviation(lbl.text);
+    const text = narrowStateLabel(lbl.text, narrow);
+    const boundaryManaged = narrow && (NARROW_STATE_TEXT.has(lbl.text) || lbl.required);
+    const abbr = isAsciiAbbreviation(text);
     if (lbl.required) px = Math.max(13, Math.min(px, 16));
     if (abbr) {
       // Only ASCII postal codes (DE, RI, TW...) receive the small-state abbreviation treatment.
@@ -598,23 +606,45 @@ function drawStateLabels(ctx, vp, w, Rpx) {
       if (px < 9) continue;
       a = Math.min(a, smoothstep(9, 11, px));
     }
-    const candidates = [{ x: lbl.x, y: lbl.y, px, angle: lbl.angle }];
+    const candidates = [{ x: lbl.x, y: lbl.y, px, angle: boundaryManaged ? 0 : lbl.angle }];
     if (!lbl.required && !abbr && Array.isArray(lbl.hint) && Number.isFinite(lbl.hint[0]) && Number.isFinite(lbl.hint[1])) {
-      candidates.push({ x: lbl.hint[0], y: lbl.hint[1], px, angle: lbl.angle });
+      candidates.push({ x: lbl.hint[0], y: lbl.hint[1], px, angle: boundaryManaged ? 0 : lbl.angle });
       for (const factor of [0.88, 0.76]) {
         candidates.push({ x: lbl.hint[0], y: lbl.hint[1], px: Math.max(12, px * factor), angle: 0 });
       }
     }
     let chosen = null, chosenBox = null;
     for (const candidate of candidates) {
-      const sx = (candidate.x - vp.x0) * s, sy = (candidate.y - vp.y0) * s;
+      let sx = (candidate.x - vp.x0) * s, sy = (candidate.y - vp.y0) * s;
       if (sx < -600 || sy < -200 || sx > vp.cssW + 600 || sy > vp.cssH + 200) continue;
       // Axis-aligned box of the rotated text (approximate width from the em estimate).
-      const tw = candidate.px * (lbl.text.length * 0.78 + LABEL_SPACING * (lbl.text.length - 1)), th = candidate.px * 0.8;
+      const estimatedTw = candidate.px * (text.length * 0.78 + LABEL_SPACING * (text.length - 1)), th = candidate.px * 0.8;
+      let tw = estimatedTw;
+      if (boundaryManaged) {
+        // Canvas Chinese glyph advances plus letterSpacing are wider than the old em estimate. Measure the exact
+        // narrow-screen representation before clamping so the real glyphs, not just their centre, stay in bounds.
+        ctx.save();
+        ctx.font = `${abbr ? "bold " : ""}${candidate.px.toFixed(1)}px ${LABEL_FONT}`;
+        if (spaced) ctx.letterSpacing = `${(candidate.px * (abbr ? 0.12 : LABEL_SPACING)).toFixed(1)}px`;
+        tw = Math.max(tw, ctx.measureText(text).width);
+        ctx.restore();
+      }
       const c = Math.abs(Math.cos(candidate.angle)), sn = Math.abs(Math.sin(candidate.angle));
       const bw = (tw * c + th * sn) / 2, bh = (tw * sn + th * c) / 2;
+      if (boundaryManaged) {
+        // Inner Mongolia's full diagonal plate covered real city banners. The short horizontal label shifts
+        // northwest within the viewport; Taiwan keeps its full text and reviewed source anchor until clamped.
+        if (lbl.text === "内蒙古自治区") { sx -= 80; sy -= 20; }
+        sx = Math.max(safe.x0 + bw, Math.min(safe.x1 - bw, sx));
+        sy = Math.max(safe.y0 + bh, Math.min(safe.y1 - bh, sy));
+        let box = [sx - bw, sy - bh, sx + bw, sy + bh];
+        if (safe.inset && boxOverlaps(box, [safe.inset.x0, safe.inset.y0, safe.inset.x1, safe.inset.y1])) {
+          sy = Math.min(safe.y1 - bh, safe.inset.y1 + bh + 5);
+          box = [sx - bw, sy - bh, sx + bw, sy + bh];
+        }
+      }
       const box = [sx - bw, sy - bh, sx + bw, sy + bh];
-      if (placed.some((p) => box[0] < p[2] && p[0] < box[2] && box[1] < p[3] && p[1] < box[3])) continue;
+      if (placed.some((p) => boxOverlaps(box, p))) continue;
       chosen = { ...candidate, sx, sy };
       chosenBox = box;
       break;
@@ -632,14 +662,14 @@ function drawStateLabels(ctx, vp, w, Rpx) {
     if (spaced) {
       ctx.letterSpacing = `${gap.toFixed(1)}px`;
       // letterSpacing also adds space after the last glyph; shift by half of it to stay centred.
-      ctx.strokeText(lbl.text, gap / 2, 0);
-      ctx.fillText(lbl.text, gap / 2, 0);
+      ctx.strokeText(text, gap / 2, 0);
+      ctx.fillText(text, gap / 2, 0);
       ctx.letterSpacing = "0px";
     } else {
-      const widths = [...lbl.text].map((ch) => ctx.measureText(ch).width);
+      const widths = [...text].map((ch) => ctx.measureText(ch).width);
       let x = -(widths.reduce((p, q) => p + q, 0) + gap * (widths.length - 1)) / 2;
       ctx.textAlign = "left";
-      [...lbl.text].forEach((ch, k) => {
+      [...text].forEach((ch, k) => {
         ctx.strokeText(ch, x, 0);
         ctx.fillText(ch, x, 0);
         x += widths[k] + gap;

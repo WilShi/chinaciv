@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from _support import requires_all_source_caches
+from pipeline.sources.worldcover import resolve_worldcover_file
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "web" / "data"
@@ -147,7 +148,13 @@ class ChinaCoreTest(unittest.TestCase):
             self.assertTrue(source["homepage"].startswith("https://"))
             self.assertGreaterEqual(len(source["files"]), 1)
             for f in source["files"]:
-                path = ROOT / "data" / "cache" / source["id"] / f["file"] if source["id"] not in {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population"} else RAW / f["file"]
+                if source["id"] == "worldcover_2021":
+                    # Phase 5S extension TIFFs live in the verified external tier, not the primary directory.
+                    path = resolve_worldcover_file(f["file"]).path
+                elif source["id"] not in {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population"}:
+                    path = ROOT / "data" / "cache" / source["id"] / f["file"]
+                else:
+                    path = RAW / f["file"]
                 body = path.read_bytes()
                 self.assertEqual(f["sha256"], hashlib.sha256(body).hexdigest())
                 self.assertEqual(f["bytes"], len(body))
