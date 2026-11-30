@@ -8,7 +8,7 @@
     "test:browser:phase5t": "node tests/phase5t_acceptance.mjs && node tests/phase5t_drawing_acceptance.mjs",
     "test:browser:phase6b": "node tests/phase6b_acceptance.mjs",
     "test:http": "python3 tests/http_smoke.py",
-    "test:js": "node --test tests/js_core.test.mjs tests/phase5t_drawing.test.mjs tests/phase5t_regression.test.mjs && node web/dev/trailer/mp4.test.js"
+    "test:js": "node --test tests/js_core.test.mjs tests/phase5t_drawing.test.mjs tests/phase5t_regression.test.mjs tests/phase6b_visual.test.mjs && node web/dev/trailer/mp4.test.js"
   },
   "devDependencies": {
     "playwright": "1.61.1"

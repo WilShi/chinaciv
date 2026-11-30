@@ -136,6 +136,7 @@ async function main() {
       // Screen-space safe bounds for narrow-state label placement. Cache coordinates include CACHE_MARGIN.
       labelViewport: {
         narrow: isMobile(),
+        finalComposite: isPortraitPhone(),
         x0: CACHE_MARGIN + 8, x1: CACHE_MARGIN + cam.w - 8,
         y0: CACHE_MARGIN + TOPBAR_H + 8,
         y1: CACHE_MARGIN + cam.h - (isMobile() ? 64 : 8),

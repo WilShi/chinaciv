@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.resolve(process.env.CHINACIV_OUT || path.join(ROOT, "out"), "progress", "phase6b");
 const results = [], captures = new Map(), errors = [], failedRequests = [], dataResponses = [];
-let initialNetwork = [];
+let initialNetwork = [], finalLabelEvidence = null;
 const pendingBodies = new Set();
 const check = (name, ok, evidence = null) => {
   results.push({ name, pass: Boolean(ok), evidence });
@@ -27,8 +27,9 @@ const base = `http://127.0.0.1:${port}`;
 let browser;
 
 function installCanvasProbe() {
-  const probe = window.__phase6b = { labels: [], images: [] };
+  const probe = window.__phase6b = { labels: [], images: [], epoch: 0, mapBlits: 0, lastMapSource: null, captureRaster: false };
   const sourceTexts = new WeakMap();
+  const targets = new Set(["新疆维吾尔自治区", "新疆", "黑龙江省", "黑龙江", "内蒙古自治区", "内蒙古", "台湾省"]);
   for (const prototype of [globalThis.CanvasRenderingContext2D?.prototype, globalThis.OffscreenCanvasRenderingContext2D?.prototype]) {
     if (!prototype || prototype.__phase6bProbe) continue;
     Object.defineProperty(prototype, "__phase6bProbe", { value: true });
@@ -41,25 +42,64 @@ function installCanvasProbe() {
         text, x, y, width, font: this.font, fontPx: Number(this.font.match(/([\d.]+)px/)?.[1] || 0),
         spacing: Number.parseFloat(this.letterSpacing) || 0, align: this.textAlign,
         transform: [m.a, m.b, m.c, m.d, m.e, m.f], canvasWidth: this.canvas.width, canvasHeight: this.canvas.height,
-        map: this.canvas.id === "map",
+        map: this.canvas.id === "map", epoch: probe.epoch, canvas: this.canvas, rasterChanged: 0, rasterSamples: [],
       };
+      let rasterBox = null, before = null;
+      if (probe.captureRaster && targets.has(text) && width > 0) {
+        const left = this.textAlign === "center" ? x - width / 2 : this.textAlign === "right" ? x - width : x;
+        const pad = 5, fontPx = record.fontPx || 16;
+        const points = [[left - pad, y - fontPx], [left + width + pad, y - fontPx], [left - pad, y + fontPx], [left + width + pad, y + fontPx]]
+          .map(([px, py]) => [m.a * px + m.c * py + m.e, m.b * px + m.d * py + m.f]);
+        const x0 = Math.max(0, Math.floor(Math.min(...points.map((p) => p[0])) - 2)), y0 = Math.max(0, Math.floor(Math.min(...points.map((p) => p[1])) - 2));
+        const x1 = Math.min(this.canvas.width, Math.ceil(Math.max(...points.map((p) => p[0])) + 2)), y1 = Math.min(this.canvas.height, Math.ceil(Math.max(...points.map((p) => p[1])) + 2));
+        if (x1 > x0 && y1 > y0) { rasterBox = { x0, y0, w: x1 - x0, h: y1 - y0 }; before = this.getImageData(x0, y0, x1 - x0, y1 - y0).data; }
+      }
+      const result = fillText.call(this, text, x, y, ...rest);
+      if (rasterBox) {
+        const { x0, y0, w, h } = rasterBox, after = this.getImageData(x0, y0, w, h).data;
+        const stride = Math.max(1, Math.floor(w * h / 160));
+        for (let i = 0; i < after.length; i += 4) {
+          if (Math.abs(after[i] - before[i]) + Math.abs(after[i + 1] - before[i + 1]) + Math.abs(after[i + 2] - before[i + 2]) < 24) continue;
+          record.rasterChanged++;
+          if (record.rasterChanged % stride === 0 && record.rasterSamples.length < 90) {
+            const at = i / 4;
+            record.rasterSamples.push({ x: x0 + at % w, y: y0 + Math.floor(at / w), rgb: [after[i], after[i + 1], after[i + 2]] });
+          }
+        }
+      }
       probe.labels.push(record);
       if (!sourceTexts.has(this.canvas)) sourceTexts.set(this.canvas, []);
       sourceTexts.get(this.canvas).push(text);
-      return fillText.call(this, text, x, y, ...rest);
+      return result;
     };
     const drawImage = prototype.drawImage;
     prototype.drawImage = function (source, ...args) {
       if (this.canvas.id === "map" && args.length >= 4) {
         const [x, y, width, height] = args.slice(-4), m = this.getTransform();
+        if (source.width >= innerWidth && source.height >= innerHeight) {
+          probe.mapBlits++; probe.lastMapSource = source; probe.lastMapBlitEpoch = probe.epoch;
+        }
         probe.images.push({
           rect: [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f, width * Math.hypot(m.a, m.b), height * Math.hypot(m.c, m.d)],
-          sourceWidth: source.width, sourceHeight: source.height, texts: (sourceTexts.get(source) || []).slice(-40),
+          sourceWidth: source.width, sourceHeight: source.height, texts: (sourceTexts.get(source) || []).slice(-40), epoch: probe.epoch,
         });
       }
       return drawImage.call(this, source, ...args);
     };
   }
+}
+
+async function resetStableMapProbe(page) {
+  await page.evaluate(() => {
+    const p = window.__phase6b;
+    p.epoch++; p.labels.length = 0; p.images.length = 0; p.mapBlits = 0; p.lastMapSource = null; p.captureRaster = true;
+    window.__app.invalidate();
+  });
+  await page.waitForFunction(() => {
+    const p = window.__phase6b;
+    return p.mapBlits > 0 && p.lastMapBlitEpoch === p.epoch && !window.__app.cam.moving;
+  });
+  await page.waitForTimeout(120);
 }
 
 const watch = (page) => {
@@ -151,17 +191,37 @@ async function labelEvidence(page) {
       const points = [[left, top], [right, top], [left, bottom], [right, bottom]].map(([x, y]) => [a * x + c * y + e - ox, b * x + d * y + f - oy]);
       return [Math.min(...points.map((p) => p[0])) - 1, Math.min(...points.map((p) => p[1])) - 1, Math.max(...points.map((p) => p[0])) + 1, Math.max(...points.map((p) => p[1])) + 1];
     };
-    const records = window.__phase6b.labels.map((record, index) => ({ ...record, index, bounds: bounds(record) }));
-    const pick = (names) => records.filter((record) => names.includes(record.text)).sort((a, b) => b.index - a.index)[0] || null;
+    const probe = window.__phase6b, map = document.getElementById("map"), mapCtx = map.getContext("2d");
+    const mapPixels = mapCtx.getImageData(0, 0, map.width, map.height).data;
+    const records = probe.labels.filter((record) => record.epoch === probe.epoch).map((record, index) => {
+      const { canvas, rasterSamples, ...serial } = record;
+      const onFinalCache = canvas === probe.lastMapSource;
+      const onFinalComposite = record.map && (window.__app.china.mobileCriticalLabels || []).some((p) => p.text === record.text && p.finalComposite);
+      const ox = (record.canvasWidth - innerWidth) / 2, oy = (record.canvasHeight - innerHeight) / 2;
+      const jpegSamples = [];
+      let visibleMatches = 0;
+      for (const sample of rasterSamples) {
+        const x = Math.round(sample.x - ox), y = Math.round(sample.y - oy);
+        if (x < 0 || y < 0 || x >= map.width || y >= map.height) continue;
+        const at = (y * map.width + x) * 4;
+        const distance = Math.hypot(mapPixels[at] - sample.rgb[0], mapPixels[at + 1] - sample.rgb[1], mapPixels[at + 2] - sample.rgb[2]);
+        if (distance <= 24) visibleMatches++;
+        jpegSamples.push({ x, y, rgb: sample.rgb });
+      }
+      return { ...serial, index, bounds: bounds(record), onFinalCache, onFinalComposite,
+        raster: { changed: record.rasterChanged, visibleMatches, onscreenSamples: jpegSamples.length, visibleRatio: visibleMatches / Math.max(1, jpegSamples.length), jpegSamples } };
+    });
+    const pick = (names) => records.filter((record) => (record.onFinalCache || record.onFinalComposite) && names.includes(record.text)).sort((a, b) => b.index - a.index)[0] || null;
     const selected = {
       xinjiang: pick(["新疆维吾尔自治区", "新疆"]), heilongjiang: pick(["黑龙江省", "黑龙江"]),
       innerMongolia: pick(["内蒙古自治区", "内蒙古"]), taiwan: pick(["台湾省"]),
     };
-    const citySprites = window.__phase6b.images.filter((image) => image.sourceWidth < 300 && image.sourceHeight < 100 && image.texts.length && image.rect[2] < 300 && image.rect[3] < 100);
+    const citySprites = probe.images.filter((image) => image.epoch === probe.epoch && image.sourceWidth < 300 && image.sourceHeight < 100 && image.texts.length && image.rect[2] < 300 && image.rect[3] < 100);
     const inner = selected.innerMongolia?.bounds;
     const collisions = inner ? citySprites.filter((image) => inner[0] < image.rect[0] + image.rect[2] && image.rect[0] < inner[2] && inner[1] < image.rect[1] + image.rect[3] && image.rect[1] < inner[3]) : [];
-    return { selected, citySpriteCount: citySprites.length, innerMongoliaCityCollisions: collisions,
-      provinceLabelCount: new Set(records.filter((record) => /省|自治区|新疆$|黑龙江$|内蒙古$/.test(record.text) && record.canvasWidth > innerWidth).map((record) => record.text)).size };
+    return { epoch: probe.epoch, mapBlits: probe.mapBlits, selected, citySpriteCount: citySprites.length, innerMongoliaCityCollisions: collisions,
+      targetRecords: records.filter((record) => ["新疆维吾尔自治区", "新疆", "黑龙江省", "黑龙江", "内蒙古自治区", "内蒙古", "台湾省"].includes(record.text)).map((record) => ({ text: record.text, index: record.index, epoch: record.epoch, onFinalCache: record.onFinalCache, rasterChanged: record.rasterChanged, canvasWidth: record.canvasWidth, canvasHeight: record.canvasHeight })),
+      provinceLabelCount: new Set(records.filter((record) => (record.onFinalCache || record.onFinalComposite) && /省|自治区|新疆$|黑龙江$|内蒙古$/.test(record.text)).map((record) => record.text)).size };
   });
 }
 
@@ -259,10 +319,26 @@ try {
     const cells = world.owner.flatMap((owner, cell) => owner === state ? [cell] : []);
     return meta?.compact && meta.x0 >= 0 && meta.y0 >= 40 && meta.x0 + meta.width <= innerWidth && meta.y0 + meta.height <= 500 && cells.length === 24 && cells.every((cell) => world.cover[cell] === null) && world.geography.find((feature) => feature.id === "100000_JD").inset[0].length === 290;
   }), await mobile.evaluate(() => window.__app.china.insetMeta));
-  const labels = await labelEvidence(mobile);
+  await resetStableMapProbe(mobile);
+  const labels = await labelEvidence(mobile); finalLabelEvidence = labels;
   check("Xinjiang, Heilongjiang, Inner Mongolia and Taiwan label boxes are inside the real viewport", Object.values(labels.selected).every((record) => record && record.bounds[0] >= 0 && record.bounds[1] >= 40 && record.bounds[2] <= 390 && record.bounds[3] <= 788), labels.selected);
+  check("target labels are rasterized in the exact final map cache and remain visible on Canvas", labels.mapBlits > 0 && Object.values(labels.selected).every((record) => record && (record.onFinalCache || record.onFinalComposite) && record.raster.changed >= 5 && record.raster.onscreenSamples >= 3 && record.raster.visibleRatio >= 0.60), { epoch: labels.epoch, mapBlits: labels.mapBlits, selected: labels.selected });
   check("Inner Mongolia does not overlap a real city-banner sprite", labels.innerMongoliaCityCollisions.length === 0, labels.innerMongoliaCityCollisions);
   check("mobile keeps the required full Taiwan province label and other province labels", labels.selected.taiwan?.text === "台湾省" && labels.provinceLabelCount >= 8, { taiwan: labels.selected.taiwan, provinceLabelCount: labels.provinceLabelCount });
+  const finalComposite = await mobile.evaluate(() => {
+    const app = window.__app, inset = app.china.insetMeta, placements = app.china.mobileCriticalLabels || [];
+    const box = (p) => [p.x - p.width / 2, p.y - p.height / 2, p.x + p.width / 2, p.y + p.height / 2];
+    const overlaps = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+    const finalTextNames = [...new Set(window.__phase6b.labels.filter((record) => record.map && ["台湾省", "黑龙江"].includes(record.text)).map((record) => record.text))];
+    const allClear = placements.length === 2 && placements.every((p) => {
+      const b = box(p);
+      return p.finalComposite && p.fontPx >= 15 && p.collision === 0 && b[0] >= 0 && b[1] >= 40 && b[2] <= innerWidth && b[3] <= 788 &&
+        (!inset || inset.hidden || !overlaps(b, [inset.x0, inset.y0, inset.x0 + inset.width, inset.y0 + inset.height]));
+    });
+    return { placements, finalTextNames, allClear, inset };
+  });
+  // Detached-cache fillText alone is insufficient: these plates must be painted on the final visible canvas.
+  check("critical mobile labels use final-composite collision-free plates", finalComposite.allClear && finalComposite.finalTextNames.includes("台湾省") && finalComposite.finalTextNames.includes("黑龙江"), finalComposite);
   const beforeFade = await mobile.evaluate(() => ({ scrollLeft: document.getElementById("topbar").scrollLeft, overflow: document.getElementById("topbar").scrollWidth > document.getElementById("topbar").clientWidth + 1, classes: document.getElementById("topbar").className }));
   const fade = await fadePixelDifference(mobile);
   const cue = await mobile.evaluate(() => {
@@ -307,16 +383,28 @@ if (!results.some((result) => !result.pass)) {
   check("exactly three real quality-90 JPEG captures are ready", captures.size === 3, [...captures.keys()]);
   const decoder = await browser.newPage();
   for (const [name, body] of captures) {
-    const decoded = await decoder.evaluate(async (base64) => {
+    const labelSpec = name === "phase6b-mobile-first-frame-labels.jpg" && finalLabelEvidence ? Object.fromEntries(Object.entries(finalLabelEvidence.selected).map(([key, record]) => [key, record?.raster.jpegSamples.slice(0, 50) || []])) : null;
+    const decoded = await decoder.evaluate(async ({ base64, labelSpec }) => {
       const image = new Image(); image.src = `data:image/jpeg;base64,${base64}`; await image.decode();
       const canvas = document.createElement("canvas"); canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
-      const ctx = canvas.getContext("2d"); ctx.drawImage(image, 0, 0); const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      const ctx = canvas.getContext("2d"); ctx.drawImage(image, 0, 0); const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height), data = pixels.data;
       let nonblank = 0; const colors = new Set();
       for (let i = 0; i < data.length; i += 400) { if (data[i + 3] && (data[i] || data[i + 1] || data[i + 2])) nonblank++; colors.add(`${data[i]},${data[i + 1]},${data[i + 2]}`); }
-      return { width: image.naturalWidth, height: image.naturalHeight, nonblank, uniqueColors: colors.size };
-    }, body.toString("base64"));
+      const labelRaster = {};
+      for (const [key, samples] of Object.entries(labelSpec || {})) {
+        let matches = 0;
+        for (const sample of samples) {
+          if (sample.x < 0 || sample.y < 0 || sample.x >= canvas.width || sample.y >= canvas.height) continue;
+          const at = (sample.y * canvas.width + sample.x) * 4;
+          if (Math.hypot(data[at] - sample.rgb[0], data[at + 1] - sample.rgb[1], data[at + 2] - sample.rgb[2]) <= 60) matches++;
+        }
+        labelRaster[key] = { matches, samples: samples.length, ratio: matches / Math.max(1, samples.length) };
+      }
+      return { width: image.naturalWidth, height: image.naturalHeight, nonblank, uniqueColors: colors.size, labelRaster };
+    }, { base64: body.toString("base64"), labelSpec });
     const ok = body.length > 5000 && body[0] === 0xff && body[1] === 0xd8 && decoded.width >= 200 && decoded.height >= 200 && decoded.nonblank > 20 && decoded.uniqueColors > 20;
     check(`JPEG ${name} decodes and is nonblank with a verified hash`, ok, { bytes: body.length, ...decoded });
+    if (labelSpec) check("final mobile JPEG retains the exact target-label raster samples", Object.values(decoded.labelRaster).every((row) => row.samples >= 3 && row.ratio >= 0.50), decoded.labelRaster);
     if (!ok) break;
     jpeg.push({ file: name, bytes: body.length, sha256: createHash("sha256").update(body).digest("hex"), decoded });
   }
@@ -334,6 +422,7 @@ const report = {
   viewports: { desktop: [1440, 900], mobile: [390, 844] },
   firstScreen: { compressedBytes: initialNetwork.reduce((sum, row) => sum + row.compressedBytes, 0), decodedBytes: initialNetwork.reduce((sum, row) => sum + row.decodedBytes, 0), requests: initialNetwork },
   largeDataOnDemand: dataResponses.filter((row) => ["/data/admin_areas.json", "/data/land_cover.json"].includes(row.path)),
+  finalFrame: finalLabelEvidence, staleHistoricalTextAccepted: false,
   assertions: results.length, passed: results.filter((result) => result.pass).length, failed: failed.length,
   consoleErrors: errors, failedRequests, jpegWrittenOnlyAfterAllAssertionsPassed: !failed.length,
   jpeg: failed.length ? [] : jpeg, results,

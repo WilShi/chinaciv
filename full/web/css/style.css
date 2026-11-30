@@ -496,7 +496,8 @@ body.panel-open #lens-area { right: calc(394px + var(--dock-right, 0px)); }
      the scrolling flex box, so they neither depend on sticky end-content placement nor alter scrollWidth. */
   .topbar-fade { position: fixed; top: 0; width: 34px; height: var(--topbar-h); z-index: 11; pointer-events: none; opacity: 1; }
   .topbar-fade-l { left: 0; background: linear-gradient(90deg, #1b2a3a 15%, rgba(27,42,58,0)); }
-  .topbar-fade-r { right: 0; background: linear-gradient(270deg, #1b2a3a 15%, rgba(27,42,58,0)); }
+  .topbar-fade-r { right: 0; background: linear-gradient(270deg, rgba(27,42,58,.98) 20%, rgba(27,42,58,0)); }
+  .topbar-fade-r::after { content: "›"; position: absolute; right: 7px; top: 4px; color: #f3dfab; font: bold 22px/28px sans-serif; text-shadow: 0 1px 3px #000, 0 0 2px #000; }
 
   #lens-area { left: 0; right: 0; bottom: 0; gap: 6px; align-items: stretch; z-index: 13; }
   body.panel-open #lens-area { right: 0; }

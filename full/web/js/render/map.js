@@ -592,6 +592,9 @@ function drawStateLabels(ctx, vp, w, Rpx) {
   const order = [...w.stateLabels].sort((a, b) => priority(b) - priority(a) || b.size - a.size);
   const placed = [];
   for (const lbl of order) {
+    // Portrait phones draw these two required labels in the final main-canvas overlay (app/china.js),
+    // after the inset and city labels. Avoid a hidden duplicate in the detached static cache.
+    if (narrow && safe?.finalComposite && (lbl.text === "黑龙江省" || lbl.text === "台湾省")) continue;
     let a = stateLabelAlpha(lbl, Rpx, s);
     if (a < 0.02) continue;
     let px = Math.min(lbl.size * s, 110);
@@ -638,6 +641,12 @@ function drawStateLabels(ctx, vp, w, Rpx) {
         sx = Math.max(safe.x0 + bw, Math.min(safe.x1 - bw, sx));
         sy = Math.max(safe.y0 + bh, Math.min(safe.y1 - bh, sy));
         let box = [sx - bw, sy - bh, sx + bw, sy + bh];
+        if (safe.inset && lbl.text === "黑龙江省" && boxOverlaps(box, [safe.inset.x0, safe.inset.y0, safe.inset.x1, safe.inset.y1])) {
+          // Keep the northeast label at its latitude, to the left of the compact inset. Moving it below the
+          // inset collides with Inner Mongolia and the old collision loop silently dropped it after frame one.
+          const leftOfInset = safe.inset.x0 - bw - 8;
+          if (leftOfInset - bw >= safe.x0) { sx = leftOfInset; box = [sx - bw, sy - bh, sx + bw, sy + bh]; }
+        }
         if (safe.inset && boxOverlaps(box, [safe.inset.x0, safe.inset.y0, safe.inset.x1, safe.inset.y1])) {
           sy = Math.min(safe.y1 - bh, safe.inset.y1 + bh + 5);
           box = [sx - bw, sy - bh, sx + bw, sy + bh];
@@ -648,6 +657,14 @@ function drawStateLabels(ctx, vp, w, Rpx) {
       chosen = { ...candidate, sx, sy };
       chosenBox = box;
       break;
+    }
+    if (!chosen && narrow && lbl.required) {
+      // The mandated main-map Taiwan label must survive decluttering and later stable redraws. This is only a
+      // narrow-screen fallback; desktop keeps the reviewed source hint and existing candidate ordering.
+      const fallbackPx = Math.max(13, Math.min(px, 16)), fallbackBw = fallbackPx * (text.length * 0.78 + LABEL_SPACING * (text.length - 1)) / 2;
+      const sx = safe.x1 - fallbackBw, sy = safe.y1 - fallbackPx;
+      chosen = { x: lbl.x, y: lbl.y, px: fallbackPx, angle: 0, sx, sy };
+      chosenBox = [sx - fallbackBw, sy - fallbackPx * 0.4, sx + fallbackBw, sy + fallbackPx * 0.4];
     }
     if (!chosen) continue;
     placed.push(chosenBox);

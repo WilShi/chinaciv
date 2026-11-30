@@ -123,9 +123,17 @@
 
 移动端共观测到 **26 种省份标签**；桌面 Phase 5T 的既有 27 省 + 台湾和 source `label_hint` 断言全部继续通过。
 
+## 最终主画布视觉复核补充
+
+首轮独立视觉/OCR 复核发现：仅验证离屏 `fillText` 会漏掉最终合成遮挡。黑龙江标签框与南海插图区域冲突，台湾标签又与城市标签密集区冲突；该轮图片未交付，也未计为完成。
+
+最终修复仅在竖屏手机将“黑龙江”和“台湾省”放入最终主画布的高对比标签板，使用既有 `label_hint` 作为真实锚点，并避开南海插图、城市区域和彼此；桌面绘制保持原路径。生产名称、地图几何和统计 null 均未修改。右侧渐隐另加非交互 `›` 提示，保留既有固定渐隐和真实像素 A/B 检查。
+
+最终 Chromium 为 **31/31**：新增最终合成标签板检查，以及“缓存或最终主画布均须有真实栅格和最终可见像素”的严格验收。最终本地 OCR 直接识别到“黑龙江”（x319–375/y266–289，置信度约 0.9993）和“台湾省”（x323–375/y743–763，置信度约 0.9993）；证据为 `phase6b-mobile-final-ocr.json`。新增 JS 回归 `phase6b_visual.test.mjs` 已纳入 `npm run test:js` 和 CI。
+
 ## 真实 JPEG 交付
 
-三张图均为 Chromium 直接 screenshot、`quality=90`，在 **28/28** 断言全部通过后才保存；随后完成浏览器解码、磁盘 SHA-256 和 PIL 独立解码/非空/多色复核。均位于 `outputs/chinaciv/progress/phase6b/`。
+三张图均为 Chromium 直接 screenshot、`quality=90`，在 **31/31** 断言全部通过后才保存；随后完成浏览器解码、磁盘 SHA-256 和 PIL 独立解码/非空/多色复核。均位于 `outputs/chinaciv/progress/phase6b/`。
 
 | 文件 | 尺寸 | bytes | SHA-256 |
 |---|---:|---:|---|
@@ -137,10 +145,10 @@
 
 | 范围 | 实际结果 |
 |---|---|
-| Phase 6B Chromium 网络/移动/失败态/JPEG | **28/28 PASS**，0 console error、0 failed resource |
+| Phase 6B Chromium 网络/移动/失败态/JPEG | **31/31 PASS**，0 console error、0 failed resource |
 | Phase 6B 真实 HTTP | **9/9 PASS** |
 | 全部 JS Node unit + MP4 component | **12/12 unit PASS**，component PASS |
-| 全部 JS/MJS 语法 | **111/111 PASS** |
+| 全部 JS/MJS 语法 | **113/113 PASS** |
 | 原静态 HTTP/JSON | **105/105 PASS** |
 | 完整 full pipeline check | **16 PASS / 0 WARN / 0 SKIP / 0 FAIL** |
 | 根 MVP | **15/15 PASS** |
@@ -148,7 +156,7 @@
 | Phase 5T focused + drawing | **19/19 + 30/30 PASS** |
 | Phase 5S | **71/71 PASS**；仅在旧断言前显式 await 新共享懒加载，数据断言原样保留 |
 | 完整 full Python unittest | **未计入通过：额外完整套件在重复离线确定性构建中耗时过长，已由父流程精确停止；无最终汇总，不能写成 PASS。验收依据为上方已实际通过的完整环境矩阵及干净候选 242 项，取消证据为 `regression-full-python-final2-cancelled.json`。** |
-| 干净 Git-index 候选副本（无 ignored 输入） | **check 12 PASS / 7 SKIP / 0 FAIL；242 unittest = 139 PASS + 103 INPUT_MISSING SKIP；根15、JS12、语法111、HTTP105、Phase6B28 全 PASS**；最终提交克隆复核见 delivery manifest |
+| 干净 Git-index 候选副本（无 ignored 输入） | **check 12 PASS / 7 SKIP / 0 FAIL；242 unittest = 139 PASS + 103 INPUT_MISSING SKIP；根15、JS14、语法113、HTTP105、Phase6B31 全 PASS**；最终提交克隆复核见 delivery manifest |
 
 首次完整 Python 尝试在 300 秒工具上限被终止，日志无断言失败但不计为通过。第二次长运行又暴露两处既有完整环境问题：checksum 测试把 extension-tier TIFF 错拼到 primary 目录，以及离线 build 的内部 600 秒超时。前者已用 `resolve_worldcover_file` 修复并有独立 RED/GREEN；后者只提高 hang guard 到 3,600 秒，不跳过 build。最终 suite 使用 workspace TMPDIR 且无短外层超时；只采用上方填写的实际退出汇总，所有中止/失败尝试均保留日志。
 

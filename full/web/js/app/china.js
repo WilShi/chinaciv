@@ -202,6 +202,77 @@ export function drawSouthChinaSeaInset(ctx, cam, geography) {
   return layout;
 }
 
+/**
+ * Final-composite labels for the two provinces most easily occluded by the mobile inset/city labels.
+ * This changes presentation only: source label_hint anchors, production names and all statistical nulls survive.
+ */
+export function mobileCriticalLabelLayout(cam, states, cities, inset = null) {
+  if (!(cam.w <= 700 && cam.h > cam.w * 1.15)) return [];
+  const occupied = [];
+  if (inset && !inset.hidden) occupied.push([inset.x0 - 6, inset.y0 - 6, inset.x0 + inset.width + 6, inset.y0 + inset.height + 6]);
+  for (const city of cities || []) {
+    if (!Number.isFinite(city.x) || !Number.isFinite(city.y)) continue;
+    const [x, y] = cam.toScreen(city.x, city.y);
+    if (x < -50 || y < 35 || x > cam.w + 50 || y > cam.h - 45) continue;
+    // A conservative city-label/marker exclusion box; it is never written back to city geometry.
+    const text = city.name_zh || city.name || "";
+    const half = Math.max(24, Math.min(58, text.length * 7 + 16));
+    occupied.push([x - half, y - 14, x + half, y + 14]);
+  }
+  const placements = [];
+  const overlapArea = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  for (const sourceName of ["黑龙江省", "台湾省"]) {
+    const text = sourceName === "黑龙江省" ? "黑龙江" : sourceName;
+    const state = (states || []).find((entry) => entry.name === sourceName);
+    const hint = state?.label_hint;
+    if (!Array.isArray(hint) || hint.length < 2 || !hint.every(Number.isFinite)) continue;
+    const [anchorX, anchorY] = cam.toScreen(hint[0], hint[1]);
+    const fontPx = text === "台湾省" ? 16 : 17;
+    const width = Math.ceil(text.length * fontPx + 20), height = fontPx + 14;
+    const offsets = [];
+    for (let radius = 0; radius <= 320; radius += 40) {
+      for (let dx = -radius; dx <= radius; dx += 40) for (let dy = -radius; dy <= radius; dy += 40) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) === radius) offsets.push([dx, dy]);
+      }
+    }
+    offsets.sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
+    let best = null;
+    for (const [dx, dy] of offsets) {
+      const x = Math.max(8 + width / 2, Math.min(cam.w - 8 - width / 2, anchorX + dx));
+      const y = Math.max(48 + height / 2, Math.min(cam.h - 74 - height / 2, anchorY + dy));
+      const box = [x - width / 2, y - height / 2, x + width / 2, y + height / 2];
+      const collision = [...occupied, ...placements.map((p) => [p.x - p.width / 2, p.y - p.height / 2, p.x + p.width / 2, p.y + p.height / 2])]
+        .reduce((sum, other) => sum + overlapArea(box, other), 0);
+      const score = collision * 1000 + Math.hypot(dx, dy);
+      if (!best || score < best.score) best = { text, x, y, width, height, fontPx, anchorX, anchorY, collision, finalComposite: true, score };
+      if (collision === 0) { best.score = Math.hypot(dx, dy); break; }
+    }
+    if (best) {
+      placements.push(best);
+      occupied.push([best.x - best.width / 2, best.y - best.height / 2, best.x + best.width / 2, best.y + best.height / 2]);
+    }
+  }
+  return placements;
+}
+
+function drawMobileCriticalLabels(ctx, cam, app) {
+  const placements = mobileCriticalLabelLayout(cam, app.data.world.states, app.data.cities, app.china.insetMeta);
+  app.china.mobileCriticalLabels = placements;
+  const map = document.getElementById("map");
+  map.dataset.mobileCriticalLabels = placements.map((p) => `${p.text}:${p.collision === 0 ? "clear" : "fallback"}`).join("|");
+  for (const p of placements) {
+    const anchorVisible = p.anchorX >= 0 && p.anchorX <= cam.w && p.anchorY >= 40 && p.anchorY <= cam.h - 64;
+    if (anchorVisible && Math.hypot(p.anchorX - p.x, p.anchorY - p.y) > 24) {
+      ctx.beginPath(); ctx.moveTo(p.anchorX, p.anchorY); ctx.lineTo(p.x, p.y);
+      ctx.strokeStyle = "rgba(236,208,142,.7)"; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.roundRect(p.x - p.width / 2, p.y - p.height / 2, p.width, p.height, 5);
+    ctx.fillStyle = "rgba(9,22,32,.92)"; ctx.fill();
+    ctx.strokeStyle = "#d9bd79"; ctx.lineWidth = 1; ctx.stroke();
+    label(ctx, p.text, p.x, p.y, `bold ${p.fontPx}px sans-serif`, "#fff1cf");
+  }
+}
+
 export function showChinaRecord(app, title, fields, note = "") {
   const panel = app.panels.element;
   panel.dataset.kind = "record";
@@ -282,4 +353,7 @@ export function installChina(app) {
       map.dataset.boundaryDash = "solid";
     },
   });
+  // After the inset (z=95), these mobile plates are painted on the real main canvas instead of being
+  // hidden in a detached cache beneath the inset or city labels. Desktop keeps the original static renderer.
+  app.registerOverlay({ id: "mobile-critical-province-labels", space: "screen", z: 96, draw: drawMobileCriticalLabels });
 }
