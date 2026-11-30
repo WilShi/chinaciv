@@ -4,20 +4,25 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shutil
 import urllib.parse
+import urllib.request
 import xml.etree.ElementTree as ET
 
-from ..core.fetch import read_manifest
+from ..core.fetch import USER_AGENT, read_manifest
 from ..core.geo import polygons
-from ..core.paths import CACHE, RAW
+from ..core.paths import CACHE, RAW, worldcover_extension
 from ..core.source import Source, SourceInfo
+from ..core.tiered_cache import CacheTier, resolve_tiered_file
 from ..core.worldcover import CogReader, geometry_intersects_rect, tile_grid
 from ._cache import verify
 
 BASE = "https://esa-worldcover.s3.eu-central-1.amazonaws.com/"
 INDEX = BASE + "?list-type=2&prefix=v200/2021/map/"
 PREFIX = "v200/2021/map/"
-MAX_CACHE_BYTES = 4 * 1024 ** 3
+MAX_CACHE_BYTES = 4 * 1024 ** 3  # immutable primary tier only
+MAX_EXTENSION_CACHE_BYTES = 1 * 1024 ** 3
+MAX_TOTAL_CACHE_BYTES = MAX_CACHE_BYTES + MAX_EXTENSION_CACHE_BYTES
 PHASE5B_PROVINCES = {"320000": "江苏省", "330000": "浙江省"}
 PHASE5F_NEW_PROVINCES = {"310000": "上海市", "340000": "安徽省"}
 PHASE5F_PROVINCES = {"310000": "上海市", "320000": "江苏省", "330000": "浙江省", "340000": "安徽省"}
@@ -44,7 +49,9 @@ PHASE5P_PROVINCES = dict(sorted({**PHASE5O_PROVINCES, **PHASE5P_NEW_PROVINCES}.i
 PHASE5Q_NEW_PROVINCES = {"510000": "四川省"}
 PHASE5Q_PROVINCES = dict(sorted({**PHASE5P_PROVINCES, **PHASE5Q_NEW_PROVINCES}.items()))
 PHASE5R_NEW_PROVINCES = {"520000": "贵州省"}
-PROVINCES = dict(sorted({**PHASE5Q_PROVINCES, **PHASE5R_NEW_PROVINCES}.items()))
+PHASE5R_PROVINCES = dict(sorted({**PHASE5Q_PROVINCES, **PHASE5R_NEW_PROVINCES}.items()))
+PHASE5S_NEW_PROVINCES = {"530000": "云南省"}
+PROVINCES = dict(sorted({**PHASE5R_PROVINCES, **PHASE5S_NEW_PROVINCES}.items()))
 INDEX_FILE = "s3_v200_2021_map_index.xml"
 INDEX_GLOB = "s3_v200_2021_map_index*.xml"
 # Frozen after exact polygon/rectangle intersection, not bounding-box selection.
@@ -265,7 +272,28 @@ PHASE5R_BATCH_TILE_FILES = [
     "ESA_WorldCover_10m_2021_v200_N27E105_Map.tif",
     "ESA_WorldCover_10m_2021_v200_N27E108_Map.tif",
 ]
-TILE_FILES = sorted(PHASE5Q_TILE_FILES + PHASE5R_NEW_TILE_FILES)
+PHASE5R_TILE_FILES = sorted(PHASE5Q_TILE_FILES + PHASE5R_NEW_TILE_FILES)
+PHASE5S_NEW_TILE_FILES = [
+    "ESA_WorldCover_10m_2021_v200_N21E096_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N21E099_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N21E102_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N24E096_Map.tif",
+]
+PHASE5S_BATCH_TILE_FILES = [
+    "ESA_WorldCover_10m_2021_v200_N21E096_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N21E099_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N21E102_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N21E105_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N24E096_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N24E099_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N24E102_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N24E105_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N27E096_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N27E099_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N27E102_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N27E105_Map.tif",
+]
+TILE_FILES = sorted(PHASE5R_TILE_FILES + PHASE5S_NEW_TILE_FILES)
 
 
 def province_geometries(adcodes=None):
@@ -319,13 +347,37 @@ def exact_selection(index, adcodes=None):
     return selected
 
 
+def worldcover_extension_dir():
+    path = worldcover_extension()
+    if path.name != "worldcover_2021":
+        raise ValueError("CHINACIV_WORLDCOVER_EXTENSION must name a worldcover_2021 directory")
+    return path
+
+
+def cache_tiers():
+    """Primary wins; extension is a fallback. Both manifests are always checked."""
+    return [CacheTier("primary", CACHE / "worldcover_2021"), CacheTier("extension", worldcover_extension_dir())]
+
+
+def resolve_worldcover_file(filename):
+    return resolve_tiered_file(filename, cache_tiers())
+
+
+def tier_usage(path):
+    files = sorted(item for item in path.iterdir() if item.is_file()) if path.is_dir() else []
+    return {"files": len(files), "bytes": sum(item.stat().st_size for item in files)}
+
+
 class WorldCoverEastChina(Source):
     info = SourceInfo(
-        id="worldcover_2021", title="ESA WorldCover 2021 v200 · 上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川/贵州真实栅格", publisher="ESA WorldCover consortium",
+        id="worldcover_2021", title="ESA WorldCover 2021 v200 · 上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川/贵州/云南真实栅格", publisher="ESA WorldCover consortium",
         homepage="https://esa-worldcover.org/en/data-access", license="CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/",
-        description="固定官方S3索引与上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川/贵州省级多边形精确相交瓦片。Phase 5B江苏/浙江7个原始tile、Phase 5F安徽/上海2个新增tile、Phase 5G山东3个新增tile、Phase 5H江西3个新增tile、Phase 5I福建4个新增tile、Phase 5J河南4个新增tile、Phase 5K湖北2个新增tile、Phase 5L湖南1个新增tile、Phase 5M广东4个新增tile、Phase 5N广西3个新增tile及其逐网格聚合完整保留；Phase 5O新增海南及9个真实tile，完整保留133个海南/三沙相关源polygon，3个未发布理论tile涉及14个polygon并明确保持无数据。Phase 5P新增重庆及N27E105/N30E105两个真实tile，复用N27E108/N30E108，完整保留5个polygon和590个顶点。Phase 5Q仅新增四川及10个真实tile，复用N24E102/N27E105/N30E105/N30E108；完整保留4个polygon、4个ring和1,187个顶点，14个理论相交tile均在官方清单发布，无缺失瓦片。Phase 5R仅新增贵州完整3个polygon、3个ring和664个顶点的真实抽样，6个理论相交tile全部复用既有缓存，新增下载为0且无缺失瓦片。10 m nominal EPSG:4326分类栅格；按250 m中心网格抽样，只覆盖有真实源像素的网格，不推断全国、森林亚类或牧场。DataV为GCJ-02技术几何，与ESA WGS84直接对齐的偏移未消除；仅作研究演示，不作法定界线或精确面积。",
-        used_for=["上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川/贵州网格土地覆盖", "树木覆盖透镜", "Land顾问分类构成", "有覆盖区域地形着色"],
+        description="固定官方S3索引与上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川/贵州/云南省级多边形精确相交瓦片。Phase 5B江苏/浙江7个原始tile、Phase 5F安徽/上海2个新增tile、Phase 5G山东3个新增tile、Phase 5H江西3个新增tile、Phase 5I福建4个新增tile、Phase 5J河南4个新增tile、Phase 5K湖北2个新增tile、Phase 5L湖南1个新增tile、Phase 5M广东4个新增tile、Phase 5N广西3个新增tile及其逐网格聚合完整保留；Phase 5O新增海南及9个真实tile，完整保留133个海南/三沙相关源polygon，3个未发布理论tile涉及14个polygon并明确保持无数据。Phase 5P新增重庆及N27E105/N30E105两个真实tile，复用N27E108/N30E108，完整保留5个polygon和590个顶点。Phase 5Q仅新增四川及10个真实tile，复用N24E102/N27E105/N30E105/N30E108；完整保留4个polygon、4个ring和1,187个顶点，14个理论相交tile均在官方清单发布，无缺失瓦片。Phase 5R仅新增贵州完整3个polygon、3个ring和664个顶点的真实抽样，6个理论相交tile全部复用既有缓存，新增下载为0且无缺失瓦片。Phase 5S新增云南完整1个polygon、1个ring和1,053个顶点，12个理论相交tile均发布；4个新增COG只进入仓库外扩展层，8个复用主层，主缓存4 GiB硬预算不变。10 m nominal EPSG:4326分类栅格；按250 m中心网格抽样，只覆盖有真实源像素的网格，不推断全国、森林亚类或牧场。DataV为GCJ-02技术几何，与ESA WGS84直接对齐的偏移未消除；仅作研究演示，不作法定界线或精确面积。",
+        used_for=["上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川/贵州/云南网格土地覆盖", "树木覆盖透镜", "Land顾问分类构成", "有覆盖区域地形着色"],
     )
+
+    def resolve_cache_file(self, filename):
+        return resolve_worldcover_file(filename)
 
     def index_path(self):
         return CACHE / self.id / INDEX_FILE
@@ -416,42 +468,91 @@ class WorldCoverEastChina(Source):
             raise ValueError("Phase 5Q combined exact tile selection changed")
         if [row["file"] for row in exact_selection(index, PHASE5R_NEW_PROVINCES)] != PHASE5R_BATCH_TILE_FILES:
             raise ValueError("Phase 5R Guizhou full-geometry exact tile selection changed")
+        if [row["file"] for row in exact_selection(index, PHASE5R_PROVINCES)] != PHASE5R_TILE_FILES:
+            raise ValueError("Phase 5R combined exact tile selection changed")
+        if [row["file"] for row in exact_selection(index, PHASE5S_NEW_PROVINCES)] != PHASE5S_BATCH_TILE_FILES:
+            raise ValueError("Phase 5S Yunnan full-geometry exact tile selection changed")
         index_bytes = sum(path.stat().st_size for path in paths)
-        if not selected or sum(row["bytes"] for row in selected) + index_bytes > MAX_CACHE_BYTES:
-            raise ValueError("Phase 5R cache plan exceeds the hard 4 GiB budget")
-        return selected
+        primary_selected = sum(row["bytes"] for row in selected if row["file"] not in PHASE5S_NEW_TILE_FILES)
+        primary_manifest = (CACHE / self.id / "manifest.json").stat().st_size
+        primary_projected = primary_selected + index_bytes + primary_manifest
+        extension_new = sum(row["bytes"] for row in selected if row["file"] in PHASE5S_NEW_TILE_FILES)
+        if not selected or primary_projected > MAX_CACHE_BYTES:
+            raise ValueError("Phase 5S primary cache plan exceeds the unchanged hard 4 GiB budget")
+        if extension_new + 1048576 > MAX_EXTENSION_CACHE_BYTES:
+            raise ValueError("Phase 5S extension cache plan exceeds its conservative 1 GiB budget")
+        if primary_projected + extension_new + 1048576 > MAX_TOTAL_CACHE_BYTES:
+            raise ValueError("Phase 5S combined cache plan exceeds the fixed 5 GiB total budget")
+        return [{**row, "cache_tier": "extension" if row["file"] in PHASE5S_NEW_TILE_FILES else "primary"} for row in selected]
 
     def fetch(self, force=False):
         self.fetch_index(force=force)
-        for row in self.plan():
-            path = CACHE / self.id / row["file"]
-            if not path.exists():
-                self.download(row["url"], row["file"], force=force, timeout=900, expect_binary=True)
-            path, entry = verify(self.id, row["file"])
-            if entry["bytes"] != row["bytes"]:
-                raise ValueError(f"S3 index and manifest size differ: {row['file']}")
-            reader = CogReader(path)
+        selected = self.plan()
+        extension = worldcover_extension_dir()
+        missing_new = []
+        for row in selected:
+            name = row["file"]
+            primary = CACHE / self.id / name
+            if row["cache_tier"] == "primary":
+                if not primary.is_file():
+                    raise FileNotFoundError(f"immutable primary WorldCover tile missing: {name}")
+            else:
+                if primary.exists():
+                    raise ValueError(f"Phase 5S Yunnan tile must not enter the primary cache: {name}")
+                if force or not (extension / name).is_file():
+                    missing_new.append(row)
+        required = sum(row["bytes"] for row in missing_new)
+        if missing_new and not self.offline:
+            if shutil.disk_usage(CACHE).free < required + 1073741824:
+                raise ValueError("insufficient free disk for Yunnan extension plus a 1 GiB reserve")
+            # Revalidate the frozen URL and exact official byte count immediately
+            # before each body download; HEAD never reads TIFF content.
+            for row in missing_new:
+                request = urllib.request.Request(row["url"], method="HEAD", headers={"User-Agent": USER_AGENT})
+                with urllib.request.urlopen(request, timeout=90) as response:
+                    length = int(response.headers["Content-Length"]) if response.headers.get("Content-Length", "").isdigit() else None
+                    if response.status != 200 or response.geturl() != row["url"] or length != row["bytes"]:
+                        raise ValueError(f"official HEAD/final-URL/size mismatch: {row['file']}")
+            for row in missing_new:
+                from ..core import fetch as fetch_core
+                fetch_core.download(self.id, row["url"], row["file"], force=force, timeout=900, expect_binary=True, cache_root=extension.parent)
+        for row in selected:
+            resolved = resolve_worldcover_file(row["file"])
+            if resolved.tier != row["cache_tier"] or resolved.bytes != row["bytes"]:
+                raise ValueError(f"WorldCover tier/index mismatch: {row['file']} ({resolved.tier}, {resolved.bytes})")
+            if resolved.entry.get("url") != row["url"] or resolved.entry.get("final_url") != row["url"]:
+                raise ValueError(f"WorldCover official URL provenance mismatch: {row['file']}")
+            reader = CogReader(resolved.path)
             reader.close()
-        actual = sum(path.stat().st_size for path in (CACHE / self.id).iterdir() if path.is_file())
-        if actual > MAX_CACHE_BYTES:
-                raise ValueError(f"Phase 5R cache exceeds 4 GiB: {actual}")
+        primary = tier_usage(CACHE / self.id)
+        external = tier_usage(extension)
+        if primary["bytes"] > MAX_CACHE_BYTES:
+            raise ValueError(f"WorldCover primary cache exceeds unchanged 4 GiB: {primary['bytes']}")
+        if external["bytes"] > MAX_EXTENSION_CACHE_BYTES:
+            raise ValueError(f"WorldCover extension cache exceeds 1 GiB: {external['bytes']}")
+        if primary["bytes"] + external["bytes"] > MAX_TOTAL_CACHE_BYTES:
+            raise ValueError("WorldCover combined cache exceeds fixed 5 GiB")
 
     def process(self):
         self.fetch()
         selected = self.plan()
         files = index_files() + [row["file"] for row in selected]
-        entries = read_manifest(self.id)
         hashes = {}
+        resolved_tiles = {}
         for name in files:
-            body = (CACHE / self.id / name).read_bytes()
-            sha = hashlib.sha256(body).hexdigest()
-            if sha != entries[name]["sha256"] or len(body) != entries[name]["bytes"]:
-                raise ValueError(f"WorldCover cache mismatch: {name}")
-            hashes[name] = sha
+            resolved = resolve_worldcover_file(name)
+            hashes[name] = resolved.sha256
+            if name in {row["file"] for row in selected}:
+                resolved_tiles[name] = resolved
+        selected = [{**row, "cache_tier": resolved_tiles[row["file"]].tier, "sha256": hashes[row["file"]]} for row in selected]
+        primary_usage = tier_usage(CACHE / self.id)
+        extension_usage = tier_usage(worldcover_extension_dir())
+        primary_selected_bytes = sum(row["bytes"] for row in selected if row["cache_tier"] == "primary")
+        extension_selected_bytes = sum(row["bytes"] for row in selected if row["cache_tier"] == "extension")
         return {
             "vintage": "ESA WorldCover 2021 v200 / algorithm V2.0.0；2021参考年；原始响应取得时间见manifest",
             "product": "ESA_WorldCover_10m_2021_v200", "reference_year": 2021,
-            "province_adcodes": list(PROVINCES), "coverage_scope": "上海市、江苏省、浙江省、安徽省、福建省、广东省、广西壮族自治区、海南省、河南省、湖北省、湖南省、江西省、山东省、重庆市、四川省与贵州省技术几何范围内；不是全国覆盖",
+            "province_adcodes": list(PROVINCES), "coverage_scope": "上海市、江苏省、浙江省、安徽省、福建省、广东省、广西壮族自治区、海南省、河南省、湖北省、湖南省、江西省、山东省、重庆市、四川省、贵州省与云南省技术几何范围内；不是全国覆盖",
             "phase_5f_batch": {
                 "id": "phase5f_anhui_shanghai", "base_status": "partial_phase_5b",
                 "base_province_adcodes": list(PHASE5B_PROVINCES), "added_province_adcodes": list(PHASE5F_NEW_PROVINCES),
@@ -614,6 +715,22 @@ class WorldCoverEastChina(Source):
                 "theoretical_intersecting_tile_count": 6,
                 "unpublished_no_data_tiles": [], "unpublished_no_data_polygon_indices": [],
             },
+            "phase_5s_batch": {
+                "id": "phase5s_yunnan", "base_status": "partial_phase_5r",
+                "base_province_adcodes": list(PHASE5R_PROVINCES), "added_province_adcodes": list(PHASE5S_NEW_PROVINCES),
+                "base_tile_files": PHASE5R_TILE_FILES, "added_tile_files": PHASE5S_NEW_TILE_FILES,
+                "tile_files": PHASE5S_BATCH_TILE_FILES,
+                "base_covered_cells": 1786, "base_valid_samples": 55118392,
+                "base_matched_samples": 55127806, "base_no_data_samples": 9414,
+                "base_tile_bytes": 4184751903, "base_cache_bytes": 4185470937,
+                "base_cell_sha256": "21f2327855848a80e9628afd4595616b5e8f143d227223ce8232ed0be878d4e0",
+                "added_tile_bytes": sum(row["bytes"] for row in selected if row["file"] in PHASE5S_NEW_TILE_FILES),
+                "added_cache_tier": "extension",
+                "source_polygon_count": 1, "source_ring_count": 1, "source_vertex_count": 1053,
+                "full_geometry_retained": True, "cropped_for_download_reduction": False,
+                "theoretical_intersecting_tile_count": 12,
+                "unpublished_no_data_tiles": [], "unpublished_no_data_polygon_indices": [],
+            },
             "crs": "EPSG:4326 / WGS 84", "source_resolution_m": 10,
             "sample_step_pixels": 25, "sample_spacing_m_nominal": 250,
             "sample_rule": "pixel centres at global 10 m raster row/col indices divisible by 25; province polygon contains centre",
@@ -621,8 +738,19 @@ class WorldCoverEastChina(Source):
             "water_semantics": "class 80 permanent water remains a WorldCover share; ETOPO water/depth arrays are unchanged",
             "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
             "license_url": "https://creativecommons.org/licenses/by/4.0/", "doi": "https://doi.org/10.5281/zenodo.7254221",
-            "cache_budget_bytes": MAX_CACHE_BYTES, "selected_tiles": selected,
-            "selected_bytes": sum(row["bytes"] for row in selected),
-            "cache_bytes": sum((CACHE / self.id / name).stat().st_size for name in files) + (CACHE / self.id / "manifest.json").stat().st_size,
+            "cache_budget_bytes": MAX_TOTAL_CACHE_BYTES,
+            "primary_cache_budget_bytes": MAX_CACHE_BYTES, "extension_cache_budget_bytes": MAX_EXTENSION_CACHE_BYTES,
+            "selected_tiles": selected, "selected_bytes": sum(row["bytes"] for row in selected),
+            "primary_selected_bytes": primary_selected_bytes, "extension_selected_bytes": extension_selected_bytes,
+            "primary_cache_bytes": primary_usage["bytes"], "extension_cache_bytes": extension_usage["bytes"],
+            "cache_bytes": primary_usage["bytes"] + extension_usage["bytes"],
+            "cache_tiers": [
+                {"tier": "primary", "location": "repository:data/cache/worldcover_2021", "priority": 1, **primary_usage, "budget_bytes": MAX_CACHE_BYTES},
+                {"tier": "extension", "location": "external:CHINACIV_WORLDCOVER_EXTENSION", "default": "repository-sibling:chinaciv-external-cache/worldcover_2021", "priority": 2, **extension_usage, "budget_bytes": MAX_EXTENSION_CACHE_BYTES},
+            ],
+            "rebuild": {
+                "online": "python3 -m pipeline process worldcover_2021 (CHINACIV_WORLDCOVER_EXTENSION optionally overrides the external worldcover_2021 directory)",
+                "offline": "CHINACIV_WORLDCOVER_EXTENSION optionally selects the external worldcover_2021 directory; python3 -m pipeline all --offline resolves and verifies both tiers locally without serializing host paths",
+            },
             "source_hashes": hashes, "_files": files,
         }

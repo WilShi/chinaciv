@@ -2,9 +2,9 @@
 
 **文明风格的中国真实数据战略地图：从全国地理与行政区划，到统计、资源、交通、土地覆盖和城市细节。**
 
-当前验收基线：**Phase 5R · `a73d9f6`**
+当前验收基线：**Phase 5S · 云南土地覆盖与双层缓存**
 
-文档更新：**2026-11-29**
+文档更新：**2026-11-30**
 
 技术形态：**静态 Web 应用 · Canvas · 原生 ES Modules · 离线可运行 · 无 API Key**
 
@@ -50,7 +50,7 @@
 | 官方统计 | NBS 2025 年鉴、2020 人口普查、省级市民背景及经审核的城市连接 |
 | 高校奇观 | 143 所双一流高校完成明确名称匹配，4 所保持未映射；点位是城市中心示意，不是校园坐标 |
 | 港口与商业 | 23 个沿海港口的 2024 年官方吞吐量及全国控制值；坐标未审核前全部为 `null` |
-| 土地覆盖 | ESA WorldCover 2021，当前 **16 个省级范围、1,786 个覆盖网格、55,118,392 个有效样本** |
+| 土地覆盖 | ESA WorldCover 2021，当前 **17 个省级范围、58 tiles、2,025 个覆盖网格、63,017,393 个有效样本** |
 | 顾问与浏览器 | 9 个 Advisors、Explorer、来源/年份感知详情、Almanac、City View、移动端布局 |
 | 美术与影像 | 原创开发美术、城市视图、30 秒中国主题预告片 |
 | 离线与复现 | 生成数据随仓库提供；来源缓存、SHA-256、确定性构建、契约与浏览器测试 |
@@ -66,7 +66,7 @@
 
 ## 界面截图
 
-以下均为真实应用在对应阶段验收时生成的 JPEG，不是概念图。早期阶段截图用于展示该模块，最新土地覆盖状态以 Phase 5R 图和本文数字为准。
+以下均为真实应用在对应阶段验收时生成的 JPEG，不是概念图。早期阶段截图用于展示该模块；最新土地覆盖状态以 Phase 5S 报告和本文数字为准，既有 Phase 5R 图是历史验收画面。
 
 ### 官方统计与高校奇观
 
@@ -136,7 +136,7 @@
 | 县级社会经济数据 | 尚无全国县级观测 | 行政几何存在不代表人口、GDP、面积或密度已知 |
 | 双一流高校 | 143 个明确匹配；4 个明确未映射 | 名单顺序不是排名；城市中心点不是校园位置 |
 | 沿海港口 | 23 条港口吞吐量 + 全国控制值 | 无审核坐标；没有贸易额或进出口拆分 |
-| ESA 土地覆盖 | 上海、江苏、浙江、安徽、福建、广东、广西、海南、河南、湖北、湖南、江西、山东、重庆、四川、贵州 | 其余区域未覆盖；12,854 个网格仍为 `null`，不是全国土地覆盖 |
+| ESA 土地覆盖 | 上海、江苏、浙江、安徽、福建、广东、广西、海南、河南、湖北、湖南、江西、山东、重庆、四川、贵州、云南；共 58 tiles / 63,017,393 个有效样本 | 其余区域未覆盖；12,615 个网格仍为 `null`，不是全国土地覆盖 |
 | 铁路货运 OD | 空数据状态 | 未通过独立核验，不生成路线、吨位或 OD 对 |
 
 ### `null` 不是 `0`
@@ -177,26 +177,46 @@ python3 -m pipeline all --offline --hex-size 30 --cities 60
 
 `CHINACIV_RAW`、`CHINACIV_CACHE`、`CHINACIV_INTERIM` 和 `CHINACIV_WEB_DATA` 支持隔离集成构建。完整重建方法、OCR 复核工具与缓存规则见 [full/README.md](full/README.md)。
 
+Phase 5S 的 WorldCover 原始栅格分为两层：主层仍在 `full/data/cache/worldcover_2021`，包含 54 个既有 TIFF、3 个索引 XML 和 manifest，共 58 个文件、4,185,470,937 字节，原有 4 GiB 硬预算不变；扩展层默认在仓库同级 `../chinaciv-external-cache/worldcover_2021`，包含云南新增的 4 个 TIFF 和独立 manifest，共 5 个文件、334,086,821 字节，其中新增 TIFF 为 334,084,786 字节，独立预算 1 GiB。两层合计 58 个 selected tiles，浏览器 JSON 只记录逻辑层和可迁移重建说明，不保存机器绝对路径。
+
+扩展层可用 `CHINACIV_WORLDCOVER_EXTENSION` 覆盖，但变量必须指向实际的 `worldcover_2021` 目录：
+
+```bash
+cd full
+# 可选：迁移扩展层后设置，默认仓库同级位置无需设置
+export CHINACIV_WORLDCOVER_EXTENSION=/absolute/path/to/worldcover_2021
+# 只有缺少云南 4 个扩展 COG 时才在线获取；既有主层对象复用
+python3 -m pipeline process worldcover_2021
+# 之后完全使用本地两层缓存重建与核验
+python3 -m pipeline all --offline
+python3 -m pipeline check
+```
+
+完整命令、清单/哈希约束与隔离变量见 [full/README.md](full/README.md) 和 [Phase 5S 报告](full/docs/PHASE5S_REPORT.md)。
+
 ---
 
 ## 验收与复现证据
 
-### 最新 Phase 5R 范围验收
+### 最新 Phase 5S 范围验收
 
 | 检查 | 实测结果 |
 |---|---:|
-| 数据契约 | **16 PASS / 0 WARN / 0 FAIL**，最终再次通过 |
-| Phase 5A–5R + 物理数据 + 强制城市 + 港口 Python | **133/133 PASS** |
+| 数据契约（离线审计前及最终短检查） | **16 PASS / 0 WARN / 0 FAIL** |
+| Phase 5A–5S + 分层缓存 + 物理数据 + 强制城市 + 港口 focused Python | **150/150 PASS** |
+| Phase 5S 来源 + 分层缓存测试 | **11/11 PASS**（其中 layering 9/9） |
 | 根 MVP 回归 | **15/15 PASS** |
 | JavaScript 单元测试 | **6/6 PASS** |
 | JavaScript 语法检查 | **100/100 PASS** |
 | HTTP 静态资源与 JSON | **105/105 PASS** |
-| 真实 Chromium 范围断言 | **72/72 PASS**，无控制台错误或失败资源 |
-| JPEG 解码、尺寸、非空和颜色检查 | **11/11 PASS** |
-| 离线确定性 | **40/40 JSON 输出逐字节一致** |
-| 原始缓存、复核数据、参考文件和预告片保护 | 全部保持不变 |
+| 真实 Chromium 范围断言 | **71/71 PASS**，无控制台错误或失败资源 |
+| 既有 JPEG 只读解码、尺寸、非空、颜色和 hash | **4/4 PASS**，不改写画面 |
+| 离线确定性 | **40/40 JSON 输出逐字节一致**（17 web + 23 interim） |
+| 原始缓存、复核数据、参考文件和预告片保护 | web 17、interim 23、all cache 504、主层 58、扩展层 5、reviewed 108、reference 192、root raw 4、根文档 1、trailer 1 全部 identical |
 
-说明：Phase 5R 的 133 项 Python 和 72 项 Chromium 是**该阶段的 focused 范围验收**，不冒充重新执行了所有历史完整套件。此前 Phase 5E 曾完成 127/127 全量 Python 与 232/232 Chromium 验收；每阶段精确日志和限制保存在对应报告中。
+离线审计时间为 **2026-11-30T02:02:46+00:00–2026-11-30T03:39:30+00:00**，退出码 0；`phase5s-offline-audit.json` 为 `pass=true`，SHA-256 `e363b53411af3b063d88a65283659ed2c223e200c48be1826bceed88b24b6ebb`。最终短命令 `python3 -m pipeline check` 的证据保存为 `phase5s-contract-final.log`。
+
+说明：Phase 5S 的 150 项 Python 和 71 项 Chromium 是**该阶段的 focused 范围验收**，不冒充重新执行了所有历史完整套件。此前 Phase 5E 曾完成 127/127 全量 Python 与 232/232 Chromium 验收；每阶段精确日志和限制保存在对应报告中。本轮收尾未重跑长测试、构建或下载。
 
 常用验证命令：
 
@@ -213,7 +233,8 @@ node web/dev/trailer/mp4.test.js
 
 - [Phase 5D：全国地级几何](full/docs/PHASE5D_REPORT.md)
 - [Phase 5E：全国县级几何与缺口审计](full/docs/PHASE5E_REPORT.md)
-- [Phase 5R：贵州土地覆盖与当前总体验收](full/docs/PHASE5R_REPORT.md)
+- [Phase 5R：贵州土地覆盖历史验收](full/docs/PHASE5R_REPORT.md)
+- [Phase 5S：云南土地覆盖、双层缓存与当前总体验收](full/docs/PHASE5S_REPORT.md)
 - [完整预告片发布与媒体验收](full/docs/TRAILER_RELEASE_REPORT.md)
 - [数据契约](full/docs/DATA_CONTRACTS.md)
 - [来源、年份与复核说明](docs/DATA_SOURCES_FULL.md)
@@ -226,17 +247,17 @@ node web/dev/trailer/mp4.test.js
 
 - [ ] 补齐或继续解释 23 个县级新 adcode 的真实来源缺口，不强行拼接到其他行政区
 - [ ] 全国县级人口、经济、面积等社会统计数据及明确年份/来源
-- [ ] 云南及其他尚未覆盖省区的 ESA WorldCover 土地覆盖
+- [ ] 云南以外其他尚未覆盖省区的 ESA WorldCover 土地覆盖；当前 17 个省级范围不是全国覆盖
 - [ ] 铁路货运 OD：只有出现可独立核验的新方法才继续，不重复失败 OCR
 - [ ] 最终全量 Python、浏览器、确定性及跨阶段联合验收
 - [ ] 若要扩展成真正游戏，再单独设计回合、战争、外交、生产与胜利条件
 - [ ] 公开部署前更换/核验合规标准地图，并完成适用的中国地图审核
 
-### 当前实际阻塞：云南土地覆盖缓存预算
+### 历史阻塞已解决：云南土地覆盖分层缓存
 
-Phase 5S 已完成**只读预检**，没有生成新提交。按完整云南几何保留方案，需要新增约 334,084,786 字节官方栅格；含保守清单增长后，预计超过当前 **4 GiB 缓存硬预算 225,637,003 字节**。
+此前只读预检发现，若把云南新增的 334,084,786 字节官方栅格直接加入主缓存，将超过主层 4 GiB 硬预算。Phase 5S 已通过**主层保持不变 + 仓库外扩展层 + 双 manifest/SHA-256 核验**解决这一历史限制；没有裁掉云南几何、删除旧缓存、替换省份或伪造覆盖。云南完整 1 个 polygon、1 个 ring、1,053 个顶点均保留，12 个理论相交 tile 全部有官方发布，其中 4 个新增 COG 位于扩展层、8 个复用主层。
 
-因此当前没有通过裁掉几何、删除既有缓存、替换省份或伪造覆盖来“完成”该阶段。后续需要明确扩大缓存预算，或实现可复现的外部/分层原始栅格缓存方案。该限制只影响本地原始数据重建缓存，不影响仓库中已生成的轻量浏览器 JSON。
+这只解决本地原始栅格重建的分层与预算问题，不代表全国土地覆盖、全国县级统计、铁路 OD 或完整游戏已经完成。原始 TIFF 仍不进入 Git。
 
 ---
 
@@ -263,7 +284,7 @@ chinaciv/
 ### 大文件与来源数据
 
 - 完整 MP4 和 README JPEG/GIF 已随本仓库保存。
-- ESA 原始 GeoTIFF 因部分超过 GitHub 100 MB 单文件限制，**不进入 Git**；清单、索引、SHA-256 和派生统计入库。
+- ESA 原始 GeoTIFF 因部分超过 GitHub 100 MB 单文件限制，**不进入 Git**；主层与 `CHINACIV_WORLDCOVER_EXTENSION` 扩展层的清单、索引、SHA-256 和派生统计用于可复现重建，生产 JSON 与来源元数据入库。
 - 官方 NBS/普查 JPG 的发布条款另行适用；复核 CSV、OCR 证据和来源哈希保留，不把原始图片当作 CC0 再分发。
 - `.ocr-tools/`、本地临时构建产物和交付日志按 `.gitignore` 管理。
 

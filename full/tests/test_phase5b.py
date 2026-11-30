@@ -11,7 +11,7 @@ from pipeline.build.landcover import PCT_KEYS, empty_counts, finish_counts
 from pipeline.core.geo import MapProjection, Shape
 from pipeline.core.hexgrid import HexGrid
 from pipeline.core.worldcover import CLASS_CROSSWALK, CLASS_IDS, CogReader, geometry_intersects_rect, tile_grid
-from pipeline.sources.worldcover import MAX_CACHE_BYTES, PHASE5B_PROVINCES, PHASE5B_TILE_FILES, WorldCoverEastChina, exact_selection, read_index
+from pipeline.sources.worldcover import MAX_CACHE_BYTES, PHASE5B_PROVINCES, PHASE5B_TILE_FILES, WorldCoverEastChina, exact_selection, read_index, worldcover_extension_dir
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data" / "cache"
@@ -65,7 +65,8 @@ def independent_cell_recompute(cell, world, source, provinces):
         lon0, lat0, lon1, lat1 = tile_grid(tile["file"])
         if lon_max < lon0 or lon_min > lon1 or lat_max < lat0 or lat_min > lat1:
             continue
-        reader = CogReader(CACHE / "worldcover_2021" / tile["file"])
+        tier_base = CACHE / "worldcover_2021" if tile.get("cache_tier", "primary") == "primary" else worldcover_extension_dir()
+        reader = CogReader(tier_base / tile["file"])
         try:
             min_col = max(0, math.ceil(((lon_min - reader.origin_x) / reader.pixel_width - 0.5) / 25) * 25)
             max_col = min(reader.width - 1, math.floor(((lon_max - reader.origin_x) / reader.pixel_width - 0.5) / 25) * 25)
@@ -106,7 +107,9 @@ class Phase5BSourceTest(unittest.TestCase):
         self.assertEqual(sum(row["bytes"] for row in baseline), 609523802)
         current_plan = source.plan()
         self.assertTrue(set(PHASE5B_TILE_FILES) <= {row["file"] for row in current_plan})
-        self.assertLess(sum(row["bytes"] for row in current_plan), MAX_CACHE_BYTES)
+        self.assertLess(sum(row["bytes"] for row in current_plan if row.get("cache_tier", "primary") == "primary"), MAX_CACHE_BYTES)
+        self.assertLessEqual(sum(row["bytes"] for row in current_plan if row.get("cache_tier", "primary") == "extension"), 1024 ** 3)
+        self.assertLessEqual(sum(row["bytes"] for row in current_plan), 5 * 1024 ** 3)
         manifest = json.loads((CACHE / "worldcover_2021" / "manifest.json").read_text())
         self.assertGreaterEqual(len(manifest), 12)
         for name, expected in {**EXPECTED_TILE_HASHES, **EXPECTED_INDEX_HASHES}.items():

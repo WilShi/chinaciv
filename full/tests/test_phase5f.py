@@ -60,7 +60,9 @@ class Phase5FSourceTest(unittest.TestCase):
         frozen = interim("worldcover_2021")
         self.assertEqual(frozen["phase_5f_batch"]["combined_tile_bytes"], 857258550)
         self.assertEqual(frozen["phase_5f_batch"]["combined_cache_bytes"], 857954717)
-        self.assertLessEqual(frozen["cache_bytes"], MAX_CACHE_BYTES)
+        self.assertLessEqual(frozen["primary_cache_bytes"], MAX_CACHE_BYTES)
+        self.assertLessEqual(frozen["extension_cache_bytes"], 1024 ** 3)
+        self.assertLessEqual(frozen["cache_bytes"], 5 * 1024 ** 3)
         self.assertEqual(frozen["phase_5f_batch"]["added_tile_files"], PHASE5F_NEW_TILE_FILES)
         self.assertEqual(frozen["phase_5f_batch"]["added_tile_bytes"], 247734748)
         for name, sha in NEW_HASHES.items():

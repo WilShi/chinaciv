@@ -72,12 +72,13 @@ def url_exists(url: str, timeout: int = 30) -> bool:
     return False
 
 
-def manifest_path(source_id: str) -> Path:
-    return CACHE / source_id / "manifest.json"
+def manifest_path(source_id: str, *, cache_root: Path | str | None = None) -> Path:
+    root = CACHE if cache_root is None else Path(cache_root)
+    return root / source_id / "manifest.json"
 
 
-def read_manifest(source_id: str) -> dict:
-    p = manifest_path(source_id)
+def read_manifest(source_id: str, *, cache_root: Path | str | None = None) -> dict:
+    p = manifest_path(source_id, cache_root=cache_root)
     return json.loads(p.read_text()) if p.exists() else {}
 
 
@@ -109,12 +110,13 @@ def _fetch_to(url: str, tmp: Path, timeout: int, headers: dict | None, expect_bi
 
 def _download_with(
     source_id: str, url: str, rel_path: str, attempt: Callable[[Path], tuple[str, int]], *,
-    force: bool, note: str = "", extra: dict | None = None,
+    force: bool, note: str = "", extra: dict | None = None, cache_root: Path | str | None = None,
 ) -> Path:
     """Shared body of download() and download_prefix(): cache check, --offline, retries, atomic
     replace and the manifest entry. `attempt(tmp)` writes one try into `tmp` and returns
     (sha256 hex, size); `extra` (a dict, may be filled in by `attempt`) is merged into the entry."""
-    dest = CACHE / source_id / rel_path
+    root = CACHE if cache_root is None else Path(cache_root)
+    dest = root / source_id / rel_path
     if dest.exists() and not force:
         return dest
     if OFFLINE:
@@ -137,7 +139,7 @@ def _download_with(
             time.sleep(wait)
     tmp.replace(dest)
 
-    manifest = read_manifest(source_id)
+    manifest = read_manifest(source_id, cache_root=cache_root)
     manifest[rel_path] = {
         "url": url,
         "sha256": sha,
@@ -145,7 +147,7 @@ def _download_with(
         "retrieved": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         **(extra or {}),
     }
-    atomic_write_text(manifest_path(source_id), json.dumps(manifest, indent=2, sort_keys=True))
+    atomic_write_text(manifest_path(source_id, cache_root=cache_root), json.dumps(manifest, indent=2, sort_keys=True))
     print(f"      {size / 1e6:.1f} MB")
     return dest
 
@@ -159,6 +161,7 @@ def download(
     timeout: int = 600,
     headers: dict | None = None,
     expect_binary: bool = False,
+    cache_root: Path | str | None = None,
 ) -> Path:
     """Download `url` to data/raw/<source_id>/<rel_path> unless already cached.
 
@@ -167,7 +170,8 @@ def download(
     """
     extra: dict = {}
     return _download_with(
-        source_id, url, rel_path, lambda tmp: _fetch_to(url, tmp, timeout, headers, expect_binary, extra), force=force, extra=extra
+        source_id, url, rel_path, lambda tmp: _fetch_to(url, tmp, timeout, headers, expect_binary, extra),
+        force=force, extra=extra, cache_root=cache_root,
     )
 
 

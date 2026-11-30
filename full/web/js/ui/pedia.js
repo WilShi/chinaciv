@@ -4,7 +4,7 @@ import { icon, glyph } from "./icon.js";
 
 export function initPedia(data) {
   const landCoverage = data.world.land_cover.coverage;
-  const phase5rAddedTileCount = landCoverage.tile_count - 54;
+  const phase5sAddedTileCount = landCoverage.tile_count - 54;
   const modal = document.getElementById("pedia");
   const card = modal.querySelector(".modal-card");
   const nav = document.getElementById("pedia-nav");
@@ -13,7 +13,7 @@ export function initPedia(data) {
   const h2 = (text) => `<h2>${icon("pedia", "📖", { size: 24 })}<span>${esc(text)}</span></h2>`;
   const pages = {
     "关于本图": () => `${h2("关于 ChinaCiv / 中华方略图")}
-      <p><b>这是数据可视化，不是完整回合制游戏。</b>Phase 5R 保留 USACIV 的完整前端架构与高级模块，展示真实中国地理、资源、交通、官方社会经济、人口普查、双一流高校、全国公开国防背景、全国333个地级与2819/2842个县级几何，以及上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川/贵州 ESA 土地覆盖。23个县级新 adcode 没有可核验几何并保持真实缺口。</p>
+      <p><b>这是数据可视化，不是完整回合制游戏。</b>Phase 5S 保留 USACIV 的完整前端架构与高级模块，展示真实中国地理、资源、交通、官方社会经济、人口普查、双一流高校、全国公开国防背景、全国333个地级与2819/2842个县级几何，以及上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川/贵州/云南 ESA 土地覆盖。23个县级新 adcode 没有可核验几何并保持真实缺口。</p>
       <p>34 个省级命名区域和 <code>100000_JD</code> 几何全部保留。主图是中国 Albers 等积投影（中央经线 105°E、原点 35°N、标准纬线 25°N/47°N）上的标称 25 km 六边形；南海使用独立比例尺插图。</p>
       <p>香港、澳门、台湾在指定 GDP 与人口表中为 <b>null</b>，不是 0。GDP 为 2024(r)，人口为 2020 普查，绝不混算人均 GDP。</p>
       <p><b>地图声明：</b>${esc(data.nation.map_notice)}</p>
@@ -26,7 +26,7 @@ export function initPedia(data) {
       <p><code>100000_JD</code> 是南海边界几何，不是省份，不生成省份面板或六边形归属。</p>`,
     "地形与网格": () => `${h2("地形与网格")}
       <p>Phase 2 使用真实 ETOPO1 中国窗口样本计算陆地平均/最高高程、起伏与可用水深；缺失为 null，水深为负值。Natural Earth v5.1.2 提供概化湖泊和河流中心线，不推断完整水系或流向。</p>
-      <p>Phase 5R 使用 ESA WorldCover 2021 v200：上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川/贵州${landCoverage.tile_count}个精确相交3°瓦片，${landCoverage.covered_cells}个网格、${landCoverage.valid_samples.toLocaleString("zh-CN")}个有效源样本。此前十三个批次及全部逐网格聚合完整保留，贵州批次新增${phase5rAddedTileCount}个缓存tile并复用6个既有tile。10 m 栅格按250 m中心网格抽样；无有效样本的网格为 null，类别0=no-data且不进分母。份额是面积近似，不是法定面积或全国覆盖。永久水体80不改写 ETOPO 水深；无森林亚类或独立牧场。</p>
+      <p>Phase 5S 使用 ESA WorldCover 2021 v200：上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川/贵州/云南${landCoverage.tile_count}个精确相交3°瓦片，${landCoverage.covered_cells}个网格、${landCoverage.valid_samples.toLocaleString("zh-CN")}个有效源样本。此前十四个批次及全部逐网格聚合完整保留，云南批次新增${phase5sAddedTileCount}个扩展层缓存tile并复用8个主层tile。主缓存4 GiB硬预算不变；分层路径由环境变量配置，不写入机器绝对路径。10 m 栅格按250 m中心网格抽样；无有效样本的网格为 null，类别0=no-data且不进分母。份额是面积近似，不是法定面积或全国覆盖。永久水体80不改写 ETOPO 水深；无森林亚类或独立牧场。</p>
       <p>尖顶六边形的标称尺寸为中心到顶点 25 km，名义面积为 ${data.world.methodology.hex_nominal_area_km2.toLocaleString()} km²。按中心点做点在面内归属，不沿省界裁切；极小区域可分配一个未占用锚点以便选择。</p>
       <p>原始 feature、polygon、ring 和顶点均保留；投影坐标量化到 0.01 km。完全位于 18°N 以南的多边形与南海边界进入独立插图。</p>`,
     "数据透镜": () => `${h2("数据透镜")}
@@ -60,12 +60,13 @@ export function initPedia(data) {
       <p><b>Phase 5P 重庆批次：</b>仍沿用22个来源和20个透镜，新增重庆完整5个源polygon、5个ring和590个顶点的已发布COG抽样及2个官方S3缓存tile，复用N27E108/N30E108；该阶段十四省级单元范围为44个tile、1,353个有样本网格、40,884,449个有效样本。Phase 5O的1,294个合并网格规范化SHA-256为 <code>ec896a41bc4351f5e688d8934e5ec35668cfadb37bf7d5044c9f5174389ecc22</code>。重庆4个理论相交tile均在官方冻结清单发布，无缺失瓦片；海南既有3个未发布理论tile继续明确为无数据。重庆使用已有真实Natural Earth ID ne-1159151327与审核连接500000，万州使用已有真实城市点ne-1159146887且不补造审核连接；渝中500103和万州500101只使用既有县级行政区代表格，父级直接为500000，不虚构地级层级。</p>
       <p><b>Phase 5Q 四川批次：</b>仍沿用22个来源和20个透镜，新增四川完整4个源polygon、4个ring和1,187个顶点的已发布COG抽样及10个官方S3缓存tile，复用N24E102/N27E105/N30E105/N30E108；当前十五省级单元范围为${landCoverage.tile_count}个tile、${landCoverage.covered_cells}个有样本网格、${landCoverage.valid_samples.toLocaleString("zh-CN")}个有效样本。Phase 5P的1,353个合并网格规范化SHA-256为 <code>106a303172fd055861ab9465103c01c092326840461cdce8b1c044f126c1b1e1</code>。四川14个理论相交tile均在官方冻结清单发布，无缺失瓦片。成都使用已有真实Natural Earth ID ne-1159151533与审核连接510100；南充、泸州、内江、遂宁、绵阳仅使用已有真实城市点，不补造未经审核join。成都与绵阳行政区代表格及县→市→省路径使用既有DataV记录，行政市点与Natural Earth点语义保持分离。</p>
       <p><b>Phase 5R 贵州批次：</b>仍沿用22个来源和20个透镜，只新增贵州完整3个源polygon、3个ring和664个顶点的已发布COG抽样；6个理论相交tile N24E102/N24E105/N24E108/N27E102/N27E105/N27E108全部复用既有缓存，新增下载为0且无缺失瓦片。当前十六省级单元范围为${landCoverage.tile_count}个tile、${landCoverage.covered_cells}个有样本网格、${landCoverage.valid_samples.toLocaleString("zh-CN")}个有效样本。Phase 5Q的1,700个合并网格规范化SHA-256为 <code>f0fa9cc9a43a67940b6d642a65bfd8853569c1b46ee26700a07cae65dd8a7098</code>。贵阳使用已有真实Natural Earth ID ne-1159151325与审核连接520100；520102与520302只通过既有DataV县级记录分别连接520100、520300，再到贵州省520000，不虚构城市点或审核连接。</p>
+      <p><b>Phase 5S 云南批次：</b>仍沿用22个来源和20个透镜，只新增云南完整1个源polygon、1个ring和1,053个顶点的已发布COG抽样；12个理论相交tile均发布，N21E096/N21E099/N21E102/N24E096四个新增对象进入仓库外扩展层，其余8个复用主层。当前十七省级单元范围为${landCoverage.tile_count}个tile、${landCoverage.covered_cells}个有样本网格、${landCoverage.valid_samples.toLocaleString("zh-CN")}个有效样本。Phase 5R的1,786个合并网格规范化SHA-256为 <code>21f2327855848a80e9628afd4595616b5e8f143d227223ce8232ed0be878d4e0</code>。昆明使用已有真实Natural Earth ID ne-1159151371与审核连接530100；530102与532901只通过既有DataV县级记录分别连接530100、532900，再到云南省530000，不虚构城市点或审核连接。</p>
       <p>Phase 5C 沿用相同22个来源，将审核几何扩展为河北/江苏/浙江35个地级 feature，以及石家庄/南京/宁波43个县级 feature，共78个 feature、24,387个源顶点。江苏/浙江地级响应复用既有冻结字节，南京11个与宁波10个县级响应有独立SHA-256清单。搜索、Explorer、地图真实包含点拾取、几何框选、详情及南京/宁波 City View 跳转均使用同一记录。</p>
       <p><b>Phase 5D 全国地级扩展：</b>31个大陆省级冻结响应共449个原始 feature，经 MCA 2023 逐省逐项核验后，全国333个地级 feature 达到 <b>333/333</b>；保留43个既有县级 feature，共376个 feature、150,736个源顶点。30个 DataV 标为 city、实为 MCA 县级省直辖单位的记录没有计入333。三沙市没有25 km网格中心落入几何，cell=null，但599个源顶点完整保留。</p>
       <p><b>Phase 5E 全国县级扩展：</b>在333个地级基础上，329个地级子响应与31个省级响应共360个冻结文件、3,177条源记录经 MCA 2023 逐项核验，县级达到 <b>2819/2842</b>；总计3,152个 feature、1,111,258个源顶点、5,362个 polygon、5,372个 ring。东莞/中山/儋州/嘉峪关的404响应没有造成任何 MCA 县级缺口；其余23个新 adcode 在父响应和独立 adcode 端点均不可用，明确保持缺失。25个旧代码/非目标记录不改名补齐，30个省直辖县级单位以 source_level=city、MCA level=county 显式跨walk。全国视图只画地级边界，放大后按视口画县界；选中县始终使用真实几何。仍不宣称2842完整覆盖，DataV 仍不是批准标准地图。</p>
       <p>全国完整县级几何与统计、货运 OD、页岩、军事点位等仍未接入；相关界面显示“待接入”而不是生成演示值。开发艺术画廊与 trailer maker（含原合成音轨）位于 <code>dev/art.html</code> 和 <code>dev/trailer.html</code>。</p>`,
     "来源": () => `${h2("数据来源与缓存校验")}
-      <p>当前共有 22 个来源：4 个初始只读缓存、Phase 2/3 的物理与设施来源、Phase 4A 的国家统计年鉴和人口普查年鉴、Phase 4B 的高校/城市中心与全国公开国防背景来源，以及 Phase 5A/5C/5D/5E 的 MCA 区划代码与 DataV 审核几何、Phase 5B/5F/5G/5H/5I/5J/5K/5L/5M/5N/5O/5P/5Q/5R 的 ESA WorldCover 沪苏浙皖闽粤桂琼豫鄂湘赣鲁渝蜀黔栅格。初始缓存取得时间为 null；后续下载与官方 JPG 均记录真实取得时间，全国地级复用响应明确记录 datav_cities 来源，全国县级新增326个响应记录真实 UTC 与 SHA-256；Phase 5F 两个、Phase 5G三个、Phase 5H三个、Phase 5I四个、Phase 5J四个、Phase 5K两个、Phase 5L一个、Phase 5M四个、Phase 5N三个、Phase 5O九个、Phase 5P两个和Phase 5Q十个新tile均记录精确请求/最终URL、UTC与SHA-256；Phase 5R没有新下载，六个复用对象继续保持原有真实取得时间，不伪造新时间。以下 SHA-256 均在构建与检查中重新计算。</p>
+      <p>当前共有 22 个来源：4 个初始只读缓存、Phase 2/3 的物理与设施来源、Phase 4A 的国家统计年鉴和人口普查年鉴、Phase 4B 的高校/城市中心与全国公开国防背景来源，以及 Phase 5A/5C/5D/5E 的 MCA 区划代码与 DataV 审核几何、Phase 5B/5F/5G/5H/5I/5J/5K/5L/5M/5N/5O/5P/5Q/5R/5S 的 ESA WorldCover 沪苏浙皖闽粤桂琼豫鄂湘赣鲁渝蜀黔滇栅格。初始缓存取得时间为 null；后续下载与官方 JPG 均记录真实取得时间，全国地级复用响应明确记录 datav_cities 来源，全国县级新增326个响应记录真实 UTC 与 SHA-256；Phase 5F 两个、Phase 5G三个、Phase 5H三个、Phase 5I四个、Phase 5J四个、Phase 5K两个、Phase 5L一个、Phase 5M四个、Phase 5N三个、Phase 5O九个、Phase 5P两个和Phase 5Q十个新tile均记录精确请求/最终URL、UTC与SHA-256；Phase 5R没有新下载；Phase 5S四个新对象记录扩展层真实取得时间，八个复用对象保持原有真实取得时间。以下 SHA-256 均在构建与检查中重新计算。</p>
       ${data.sources.map((s) => `<h4>${esc(s.title)}</h4><p>${esc(s.description)}<br><span class="muted">${esc(s.publisher)} · ${esc(s.license)}${s.vintage ? " · " + esc(s.vintage) : ""} · <a href="${esc(s.homepage)}" target="_blank" rel="noopener">产品/发布页</a></span></p>
         ${s.metadata?.units ? `<p class="muted">规范化单位：<code>${esc(JSON.stringify(s.metadata.units))}</code>${s.metadata.vertical_datum ? `；${esc(s.metadata.vertical_datum)}` : ""}${s.metadata.crs ? `；${esc(s.metadata.crs)}` : ""}</p>` : ""}
         ${(s.files || []).map((f) => `<table><tr><td><code>${esc(f.file)}</code><br>请求 URL：<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.url)}</a>${f.final_url && f.final_url !== f.url ? `<br>最终 URL：<a href="${esc(f.final_url)}" target="_blank" rel="noopener">${esc(f.final_url)}</a>` : "<br>最终 URL 与请求一致"}<br><span class="muted">取得时间：${esc(f.retrieved ?? "null / 未记录")} · 内容类型：${esc(f.content_type ?? "null / 未记录")}<br>缓存审计：${esc(f.retrieval_provenance || "未记录")}${f.reused_from_cache ? ` · reused_from_cache=${esc(f.reused_from_cache)}` : ""}</span></td><td>${f.bytes.toLocaleString()} bytes<br><code>${esc(f.sha256)}</code></td></tr></table>`).join("")}`).join("")}`,

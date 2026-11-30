@@ -13,6 +13,7 @@ from pipeline.sources.worldcover import (
     PHASE5R_BATCH_TILE_FILES, PHASE5R_NEW_PROVINCES, PHASE5R_NEW_TILE_FILES,
     TILE_FILES, WorldCoverEastChina, exact_selection, read_index,
 )
+from pipeline.sources.worldcover import PHASE5R_TILE_FILES, PHASE5S_NEW_TILE_FILES
 from test_phase5b import independent_cell_recompute
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,21 +35,21 @@ REUSED_BYTES = {
     "ESA_WorldCover_10m_2021_v200_N27E108_Map.tif": 104585846,
 }
 # Filled only from the real production aggregate, never from a target estimate.
-EXPECTED_COVERAGE = {'class_samples': {'10': 29799196,
-                   '100': 297060,
-                   '20': 22755,
-                   '30': 7180308,
-                   '40': 12347002,
-                   '50': 2862488,
-                   '60': 719793,
-                   '70': 16866,
-                   '80': 1745517,
-                   '90': 124224,
+EXPECTED_COVERAGE = {'class_samples': {'10': 34958361,
+                   '100': 305715,
+                   '20': 23183,
+                   '30': 8692279,
+                   '40': 13337977,
+                   '50': 2961378,
+                   '60': 779236,
+                   '70': 19753,
+                   '80': 1812103,
+                   '90': 124225,
                    '95': 3183},
- 'covered_cells': 1786,
- 'covered_land_cells': 1667,
- 'covered_water_cells': 119,
- 'matched_samples': 55127806,
+ 'covered_cells': 2025,
+ 'covered_land_cells': 1876,
+ 'covered_water_cells': 149,
+ 'matched_samples': 63026807,
  'no_data_only_cells': 10,
  'no_data_samples': 9414,
  'province_cells': {'310000': 4,
@@ -66,9 +67,10 @@ EXPECTED_COVERAGE = {'class_samples': {'10': 29799196,
                     '460000': 23,
                     '500000': 49,
                     '510000': 306,
-                    '520000': 106},
- 'uncovered_cells': 12854,
- 'valid_samples': 55118392}
+                    '520000': 106,
+                    '530000': 235},
+ 'uncovered_cells': 12615,
+ 'valid_samples': 63017393}
 EXPECTED_BATCH = {'class_samples': {'10': 2306049,
                    '100': 0,
                    '20': 313,
@@ -85,15 +87,13 @@ EXPECTED_BATCH = {'class_samples': {'10': 2306049,
  'no_data_only_cells': 0,
  'no_data_samples': 0,
  'valid_samples': 3685855}
-REUSED_CURRENT_TILE_SAMPLES = {'ESA_WorldCover_10m_2021_v200_N24E102_Map.tif': 514386,
- 'ESA_WorldCover_10m_2021_v200_N24E105_Map.tif': 2039742,
- 'ESA_WorldCover_10m_2021_v200_N24E108_Map.tif': 2073600,
- 'ESA_WorldCover_10m_2021_v200_N27E102_Map.tif': 1675166,
- 'ESA_WorldCover_10m_2021_v200_N27E105_Map.tif': 2033516,
- 'ESA_WorldCover_10m_2021_v200_N27E108_Map.tif': 2073600}
+REUSED_CURRENT_TILE_SAMPLES = {'ESA_WorldCover_10m_2021_v200_N24E102_Map.tif': 2073600,
+ 'ESA_WorldCover_10m_2021_v200_N24E105_Map.tif': 2073600,
+ 'ESA_WorldCover_10m_2021_v200_N27E102_Map.tif': 2073600,
+ 'ESA_WorldCover_10m_2021_v200_N27E105_Map.tif': 2073600}
 CITY_ANCHORS = [['ne-1159151325', '520100', 10927, 33827, 0.6396961]]
 BATCH_CELL_SHA256 = 'cb3208d20e3ecd72669171f04aeaa91927ab36e2e23bf6f9dd09ad4c143b880c'
-TOTAL_CELL_SHA256 = '21f2327855848a80e9628afd4595616b5e8f143d227223ce8232ed0be878d4e0'
+TOTAL_CELL_SHA256 = '0ecbe8a9e82dfa45cb2b28596034ee7ef1f3b2b1ca8a21ef9e723421e22a8069'
 
 
 def interim(name):
@@ -117,9 +117,9 @@ class Phase5RSourceTest(unittest.TestCase):
         self.assertEqual([row["file"] for row in exact_selection(index, PHASE5R_NEW_PROVINCES)], PHASE5R_BATCH_TILE_FILES)
         plan = source.plan()
         self.assertEqual([row["file"] for row in plan], TILE_FILES)
-        self.assertEqual([row["file"] for row in plan], sorted(PHASE5Q_TILE_FILES + PHASE5R_NEW_TILE_FILES))
-        self.assertEqual((len(plan), len(PHASE5R_BATCH_TILE_FILES), len(PHASE5R_NEW_TILE_FILES)), (54, 6, 0))
-        self.assertEqual(sum(row["bytes"] for row in plan), 4184751903)
+        self.assertEqual([row["file"] for row in plan], sorted(PHASE5R_TILE_FILES + PHASE5S_NEW_TILE_FILES))
+        self.assertEqual((len(plan), len(PHASE5R_BATCH_TILE_FILES), len(PHASE5R_NEW_TILE_FILES)), (58, 6, 0))
+        self.assertEqual(sum(row["bytes"] for row in plan), 4518836689)
         self.assertEqual(sum(row["bytes"] for row in plan if row["file"] in PHASE5R_NEW_TILE_FILES), 0)
         manifest = json.loads((CACHE / "manifest.json").read_text())
         self.assertEqual(len(manifest), 57)
@@ -134,9 +134,11 @@ class Phase5RSourceTest(unittest.TestCase):
             self.assertEqual(hashlib.sha256(body).hexdigest(), REUSED_HASHES[name])
         frozen = interim("worldcover_2021")
         batch = frozen["phase_5r_batch"]
-        self.assertEqual(frozen["selected_bytes"], 4184751903)
-        self.assertEqual(frozen["cache_bytes"], 4185470937)
-        self.assertLessEqual(frozen["cache_bytes"], MAX_CACHE_BYTES)
+        self.assertEqual(frozen["selected_bytes"], 4518836689)
+        self.assertEqual(frozen["cache_bytes"], 4519557758)
+        self.assertLessEqual(frozen["primary_cache_bytes"], MAX_CACHE_BYTES)
+        self.assertLessEqual(frozen["extension_cache_bytes"], 1024 ** 3)
+        self.assertLessEqual(frozen["cache_bytes"], 5 * 1024 ** 3)
         self.assertEqual(batch["added_tile_files"], [])
         self.assertEqual(batch["added_tile_bytes"], 0)
         self.assertEqual(batch["base_cell_sha256"], "f0fa9cc9a43a67940b6d642a65bfd8853569c1b46ee26700a07cae65dd8a7098")
@@ -184,6 +186,7 @@ class Phase5ROutputTest(unittest.TestCase):
         ids = ["phase5b_jiangsu_zhejiang", "phase5f_anhui_shanghai", "phase5g_shandong", "phase5h_jiangxi", "phase5i_fujian", "phase5j_henan", "phase5k_hubei", "phase5l_hunan", "phase5m_guangdong", "phase5n_guangxi", "phase5o_hainan", "phase5p_chongqing", "phase5q_sichuan"]
         cls.previous = [cls.doc["batches"][key] for key in ids]
         cls.guizhou = cls.doc["batches"]["phase5r_guizhou"]
+        cls.yunnan = cls.doc["batches"]["phase5s_yunnan"]
 
     @staticmethod
     def combine(batches):
@@ -204,8 +207,8 @@ class Phase5ROutputTest(unittest.TestCase):
         coverage = self.doc["coverage"]
         for key, expected in EXPECTED_COVERAGE.items():
             self.assertEqual(coverage[key], expected, key)
-        self.assertEqual((coverage["grid_cells"], coverage["tile_count"]), (14640, 54))
-        self.assertEqual((coverage["tile_bytes"], coverage["cache_bytes"]), (4184751903, 4185470937))
+        self.assertEqual((coverage["grid_cells"], coverage["tile_count"]), (14640, 58))
+        self.assertEqual((coverage["tile_bytes"], coverage["cache_bytes"]), (4518836689, 4519557758))
         self.assertEqual(coverage["covered_cells_delta_from_phase_5q"], coverage["covered_cells"] - 1700)
         self.assertEqual(coverage["valid_samples_delta_from_phase_5q"], coverage["valid_samples"] - 51432537)
         self.assertEqual(coverage["uncovered_cells"], 14640 - coverage["covered_cells"])
@@ -223,21 +226,26 @@ class Phase5ROutputTest(unittest.TestCase):
         self.assertEqual(self.guizhou["tile_files"], PHASE5R_BATCH_TILE_FILES)
         self.assertEqual(self.guizhou["new_cache_tile_files"], [])
         combined5q = self.combine(self.previous)
-        overlap = set(combined5q) & set(self.guizhou["cells"])
-        self.assertEqual(coverage["covered_cells_delta_from_phase_5q"], self.guizhou["covered_cells"] - len(overlap))
+        combined5r = self.combine([*self.previous, self.guizhou])
+        guizhou_overlap = set(combined5q) & set(self.guizhou["cells"])
+        yunnan_overlap = set(combined5r) & set(self.yunnan["cells"])
+        expected_delta = self.guizhou["covered_cells"] - len(guizhou_overlap) + self.yunnan["covered_cells"] - len(yunnan_overlap)
+        self.assertEqual(coverage["covered_cells_delta_from_phase_5q"], expected_delta)
 
     def test_all_historical_batches_and_every_total_cell_reconcile(self):
-        self.assertEqual(self.doc["version"], 14)
-        self.assertEqual(self.doc["status"], "partial_phase_5r")
-        self.assertEqual(self.doc["province_adcodes"], ["310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000", "440000", "450000", "460000", "500000", "510000", "520000"])
+        self.assertEqual(self.doc["version"], 15)
+        self.assertEqual(self.doc["status"], "partial_phase_5s")
+        self.assertEqual(self.doc["province_adcodes"], ["310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000", "440000", "450000", "460000", "500000", "510000", "520000", "530000"])
         expected_historical = ["557483f05201b155025045aaeaf6d662006ed5e35bf82ec19cdd1bcd179a8468", "d2c3ed204d45f2a5f4710357fb0e110c5d57a4040654254b1b4dd89cd1995e71", "8b4a9ae99861ccef95d13334170af1f37b1979964d9a89664aff4b1096f520b8", "65a5f002e3dcf462df401469c7e0e9c26fcf3d4c8daf431b3246970587e45b4c", "ae50677d74289ac8c72886f65f6e823d3a357db02d1d1be2c6d82b5b5ef15915", "1c0605cc412527cb0c36d87e1bc9ec2701e51a1c07ccea4ced39ace68623cd71", "9788a3a9954163de5a0e5415c4c9aee7bf6be204c5dee84245eba1a28df7eb2c", "238bdb854064a67af10bb148dbf49ac82de03212bb0ec512b5c1faf21c46a953", "ce328271b8e17dfe5bc4b61b9f0f8a8d510c2848cdb78cd1fdf589aa05af36b6", "6a641214f60a276af6fa73f47656434a7c4d78f4b6342eae7e23a1a830baf43f", "4e895ab7100d16137422695cce454e5ef4806aa72379ba5805c3c2e520dd5a3c", "25d918cf4f4a844f9eafd8b29b3881d8a1e2324cd86a6d88bc9ac7fc065fc0cf", "83f166814b9424c5ae7ebd1e831d51f877031527db261a902182239885897c2e"]
         for batch, digest in zip(self.previous, expected_historical):
             self.assertEqual(canonical_digest(batch["cells"]), digest)
         combined5q = self.combine(self.previous)
         self.assertEqual((len(combined5q), canonical_digest(combined5q)), (1700, "f0fa9cc9a43a67940b6d642a65bfd8853569c1b46ee26700a07cae65dd8a7098"))
+        combined5r = self.combine([*self.previous, self.guizhou])
+        self.assertEqual((len(combined5r), canonical_digest(combined5r)), (1786, "21f2327855848a80e9628afd4595616b5e8f143d227223ce8232ed0be878d4e0"))
         self.assertEqual(canonical_digest(self.guizhou["cells"]), BATCH_CELL_SHA256)
         self.assertEqual(canonical_digest(self.doc["cells"]), TOTAL_CELL_SHA256)
-        batches = (*self.previous, self.guizhou)
+        batches = (*self.previous, self.guizhou, self.yunnan)
         coverage = self.doc["coverage"]
         for field in ("valid_samples", "matched_samples", "no_data_samples"):
             self.assertEqual(sum(batch[field] for batch in batches), coverage[field])

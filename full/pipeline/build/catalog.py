@@ -19,8 +19,19 @@ def build():
         payload = load_interim_payload(source.id)
         manifest = read_manifest(source.id)
         files = []
+        resolver = getattr(source, "resolve_cache_file", None)
         for name in payload.get("files", []):
-            if name in manifest:
+            if resolver:
+                resolved = resolver(name)
+                entry = resolved.entry
+                file_row = {
+                    "file": name, "url": entry["url"], "final_url": entry.get("final_url"), "retrieved": entry.get("retrieved"),
+                    "content_type": entry.get("content_type"),
+                    "retrieval_provenance": "主缓存冻结字节并校验" if resolved.tier == "primary" else "仓库外扩展缓存冻结字节并校验",
+                    "sha256": resolved.sha256, "bytes": resolved.bytes, "cache_tier": resolved.tier,
+                }
+                files.append(file_row)
+            elif name in manifest:
                 path = CACHE / source.id / name
                 entry = manifest[name]
                 body = path.read_bytes()
