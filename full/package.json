@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "check:js": "node tests/check_js_syntax.mjs",
-    "test:browser": "node tests/phase5s_acceptance.mjs",
+    "test:browser": "node tests/phase5_landcover_acceptance.mjs --phase 5s",
+    "test:browser:phase6c": "node tests/phase6c_acceptance.mjs",
+    "test:audit:phase5:fixture": "node tests/phase5_landcover_acceptance.mjs --fixture && python3 tests/phase5_offline_audit.py --phase all --fixture",
     "test:browser:phase5t": "node tests/phase5t_acceptance.mjs && node tests/phase5t_drawing_acceptance.mjs",
     "test:browser:phase6b": "node tests/phase6b_acceptance.mjs",
     "test:browser:phase6b:audit": "node tests/phase6b_frame_evidence_audit.mjs \"${CHINACIV_OUT:-out}/progress/phase6b/phase6b-browser-report.json\" \"${CHINACIV_OUT:-out}/progress/phase6b/phase6b-mobile-first-frame-labels.jpg\" \"${CHINACIV_OUT:-out}/progress/phase6b/frame-evidence-audit.json\"",

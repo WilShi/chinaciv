@@ -93,3 +93,8 @@ jobs:
         env:
           CHINACIV_OUT: ${{ github.workspace }}/out
         run: npm run test:browser:phase6b:audit
+      - name: Real Chromium Phase 6C seam, product and mobile acceptance (preview; no final JPEG)
+        working-directory: full
+        env:
+          CHINACIV_OUT: ${{ github.workspace }}/out
+        run: npm run test:browser:phase6c

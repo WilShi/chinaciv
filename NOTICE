@@ -1,0 +1,59 @@
+ChinaCiv / 中华方略图 — code and third-party rights notice
+
+CODE
+
+ChinaCiv-specific new code is Copyright (c) 2026 ChinaCiv contributors and is
+available under the root MIT LICENSE. ChinaCiv adapts architecture, code and
+original procedural art from Andrej Karpathy's USACIV. The upstream MIT license
+and Copyright (c) 2026 Andrej Karpathy notice are preserved verbatim in
+full/LICENSE and reference/usaciv-full/usaciv/LICENSE. The root license does not
+replace those notices. The archived upstream source is reference material, not
+a claim that ChinaCiv contributors authored USACIV.
+
+DATA, GEOMETRY AND IMAGES ARE EXCLUDED FROM THE CODE LICENSE
+
+The MIT code license is not a data license. No production JSON, source cache,
+DataV geometry, NBS image, standard map, screenshot, video, or other third-party
+data or media is relicensed as MIT or CC0 by this repository. Each item retains
+its source terms and rights. The authoritative per-file provenance and hashes
+are in full/web/data/sources.json, docs/DATA_SOURCES_FULL.md and the relevant
+source manifests.
+
+- DataV / Alibaba Cloud / AMap administrative geometry and derived city centres:
+  technical-demonstration use; the cited DataV terms say 仅供学习交流使用 and do
+  not grant a general open-redistribution licence. This geometry is not approved standard-map data;
+  it is not official surveying or evidence of map approval. Public
+  deployment requires appropriate approved map inputs and applicable Chinese
+  map review/compliance. Boundary and coordinate obligations are not waived by
+  the code licence.
+- NBS / China Statistics Press yearbook and census tables and source JPGs:
+  ©中国统计出版社 and the respective publishers. Public readability does not
+  mean CC0, open data, or permission for wholesale image redistribution.
+  Reviewed transcriptions and provenance do not transfer third-party rights.
+- ESA WorldCover 2021 / Copernicus: CC BY 4.0. Preserve the required attribution:
+  © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data
+  (2021) processed by ESA WorldCover consortium. WRI Global Power Plant Database
+  data is also CC BY 4.0; its separate source code has its own MIT terms.
+- Natural Earth and OurAirports data: public domain as stated by their publishers.
+  ETOPO, USGS and other US Government works are generally public domain unless a
+  particular record says otherwise; third-party credits and exceptions survive.
+- MCA, MOE, MOF, MVA, CAAC, MOT and other official Chinese tables or lists:
+  official publication is not itself an open licence or a bulk-republication
+  grant. Follow the cited service and publication terms. Wikipedia and other
+  secondary compilations retain their own and their upstream sources' rights.
+- Original ChinaCiv screenshots, GIF and trailer contain project code/art and
+  attributed third-party data. Their code licence does not remove data, map,
+  font, publisher, or source obligations. The archived upstream ZIP and
+  reference/usaciv-full retain the upstream terms described above.
+
+ATTRIBUTION, AFFILIATION AND MAP STATUS
+
+No game publisher affiliation or endorsement is implied. No endorsement by any
+data publisher, standards body, mapping agency, or government institution is
+implied. ChinaCiv is a data visualisation and strategy-map interface, not an
+official statistical product or an approved standard map. The project maintains
+missing values as null; it does not infer official boundaries, locations, or
+endorsements from missing data.
+
+This NOTICE is a licensing and provenance summary, not legal advice and not a
+substitute for the source-specific terms linked in the documentation.

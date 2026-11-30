@@ -299,23 +299,46 @@ function drawEdgeFog(ctx, vp, W, H) {
   if (v.x0 > band && v.y0 > band && v.x1 < W - band && v.y1 < H - band) return;
   // Beyond the map: misty deep ocean (not grey), so tall/portrait screens read as open sea.
   const fog = (a) => `rgba(24,48,74,${a})`;
-  // Outside the rectangle: solid sea mist.
-  ctx.fillStyle = fog(0.92);
+  // Fill the exterior as one even-odd path. Four overlapping translucent rectangles used to paint the outer
+  // corners twice; a 0.92 edge stop also let different water/background colours survive on either side of W/H.
   const big = 1e5;
-  ctx.fillRect(-big, -big, 2 * big + W, big); ctx.fillRect(-big, H, 2 * big + W, big);
-  ctx.fillRect(-big, 0, big, H); ctx.fillRect(W, 0, big, H);
-  // Soft gradient bands along each edge.
+  const overlap = 2 / vp.s; // hide antialias coverage gaps at the world boundary; geometry itself is unchanged
+  ctx.fillStyle = fog(1);
+  ctx.beginPath();
+  ctx.rect(-big, -big, 2 * big + W, 2 * big + H);
+  ctx.rect(0, 0, W, H);
+  ctx.fill("evenodd");
+  // Soft gradient bands along each edge. Keep the corner squares out of these rectangles so no alpha is applied
+  // twice. The opaque exterior stop makes both sides of the world rectangle exactly the same colour.
   const edge = (x0, y0, x1, y1, rx, ry, rw, rh) => {
-    const g = ctx.createLinearGradient(x0, y0, x1, y1);
-    g.addColorStop(0, fog(0.92)); g.addColorStop(0.3, fog(0.3)); g.addColorStop(1, fog(0));
+    if (rw <= 0 || rh <= 0) return;
+    const reverse = x1 < x0 || y1 < y0;
+    const g = reverse ? ctx.createLinearGradient(x1, y1, x0, y0) : ctx.createLinearGradient(x0, y0, x1, y1);
+    if (reverse) {
+      g.addColorStop(0, fog(0)); g.addColorStop(0.1, fog(0.03)); g.addColorStop(0.3, fog(0.22)); g.addColorStop(0.5, fog(0.5)); g.addColorStop(0.7, fog(0.78)); g.addColorStop(0.9, fog(0.97)); g.addColorStop(1, fog(1));
+    } else {
+      g.addColorStop(0, fog(1)); g.addColorStop(0.1, fog(0.97)); g.addColorStop(0.3, fog(0.78)); g.addColorStop(0.5, fog(0.5)); g.addColorStop(0.7, fog(0.22)); g.addColorStop(0.9, fog(0.03)); g.addColorStop(1, fog(0));
+    }
     ctx.fillStyle = g;
     ctx.fillRect(rx, ry, rw, rh);
   };
-  edge(0, 0, 0, band, 0, 0, W, band);
-  edge(0, H, 0, H - band, 0, H - band, W, band);
-  edge(0, 0, band, 0, 0, 0, band, H);
-  edge(W, 0, W - band, 0, W - band, 0, band, H);
-  // No cloud puffs: soft radial blobs read as a rendering glitch; the flat mist bands read as open sea.
+  edge(0, 0, 0, band, band, -overlap, W - 2 * band, band + overlap);
+  edge(0, H, 0, H - band, band, H - band, W - 2 * band, band + overlap);
+  edge(0, 0, band, 0, -overlap, band, band + overlap, H - 2 * band);
+  edge(W, 0, W - band, 0, W - band, band, band + overlap, H - 2 * band);
+  // Rounded quarter-circle falloff in the four corners avoids the rectangular double-fog patch produced by
+  // overlapping horizontal/vertical linear bands. Only the interior quadrant of each radial gradient is painted.
+  const corner = (cx, cy, rx, ry) => {
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, band);
+    g.addColorStop(0, fog(1)); g.addColorStop(0.1, fog(0.97)); g.addColorStop(0.3, fog(0.78)); g.addColorStop(0.5, fog(0.5)); g.addColorStop(0.7, fog(0.22)); g.addColorStop(0.9, fog(0.03)); g.addColorStop(1, fog(0));
+    ctx.fillStyle = g;
+    ctx.fillRect(rx, ry, band + overlap, band + overlap);
+  };
+  corner(0, 0, -overlap, -overlap);
+  corner(W, 0, W - band, -overlap);
+  corner(0, H, -overlap, H - band);
+  corner(W, H, W - band, H - band);
+  // No cloud puffs: soft radial blobs read as a rendering glitch; the continuous mist reads as open sea.
 }
 
 
