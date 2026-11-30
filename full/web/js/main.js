@@ -534,7 +534,7 @@ async function main() {
   const stateName = (idx) => states?.[idx]?.name || w.raw.states[idx]?.name || "省份";
 
   function describeCanvas() {
-    const parts = ["中国省级六边形地图，含南海插图", state.lens ? `当前透镜：${state.lens.name}` : "中性地理视图"];
+    const parts = ["中国省级六边形地图，含南海诸岛附图", state.lens ? `当前透镜：${state.lens.name}` : "中性地理视图"];
     if (state.selectedCity) parts.push(`${state.selectedCity.name} selected`);
     else if (state.selectedState != null) parts.push(`${stateName(state.selectedState)} selected`);
     canvas.setAttribute("aria-label", parts.join(", "));

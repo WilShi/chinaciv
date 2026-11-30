@@ -115,7 +115,7 @@ export const isCapital = (city) => !!city.capital;
 // --- tile colours ---------------------------------------------------------------------------------------------
 
 function landRGB(w, i) {
-  const { elev } = w.raw;
+  const { elev, owner, states } = w.raw;
   if (elev[i] == null) return [100, 105, 99];
   const cv = w.cover[i];
   let c = cv > 0 && w.coverRGB[cv] ? w.coverRGB[cv] : elevColor(elev[i]);
@@ -138,6 +138,10 @@ function landRGB(w, i) {
   const rel = w.relief[i];
   if (rel >= 2) c = mix(c, rel === 3 ? [200, 204, 208] : [128, 116, 102], rel === 3 ? 0.45 : 0.32);
   else if (rel === 1) c = shade(c, -0.05);
+  if (states?.[owner[i]]?.fips === "710000" && cv == null) {
+    // Cartographic visibility fallback only: retain ETOPO relief, add a clear green terrain tint, never invent WorldCover.
+    c = mix(c, [60, 132, 45], 0.60);
+  }
   return c;
 }
 
@@ -307,7 +311,18 @@ function computeStateLabels(w) {
       pick = bestFit(states[s].abbr);
       pick.size = Math.min(pick.size, 40);
     }
-    labels.push({ state: s, text: pick.text, x: pick.x, y: pick.y, angle: pick.angle, size: pick.size, depth: dist[a] });
+    const required = states[s].fips === "710000";
+    if (required) {
+      // Province-level completeness takes priority over low-zoom fade/declutter. The reviewed source hint is more
+      // readable than the narrow-island PCA anchor; the ASCII TW fallback remains available in the data, not substituted here.
+      const hint = states[s].label_hint;
+      pick = {
+        ...pick, text: states[s].name, angle: 0,
+        x: Array.isArray(hint) && Number.isFinite(hint[0]) ? hint[0] : pick.x,
+        y: Array.isArray(hint) && Number.isFinite(hint[1]) ? hint[1] : pick.y,
+      };
+    }
+    labels.push({ state: s, text: pick.text, x: pick.x, y: pick.y, angle: pick.angle, size: pick.size, depth: dist[a], required, hint: states[s].label_hint || null });
   }
   return labels;
 }
