@@ -20,8 +20,8 @@ export function showCellTooltip(mx, my, w, i, lens, showResources = true) {
       lines.push(elevation == null ? `<span class="muted">ETOPO1 无样本；不是 0 m</span>` : `<span class="muted">ETOPO1 网格均值 ${int(elevation)} m · ${esc(w.tables.relief[raw.relief[i]]?.name || "起伏未分类")}</span>`);
       if (raw.cover[i] != null) {
         const dominant = raw.tables.cover[raw.cover[i]]?.name || "土地覆盖";
-        lines.push(`<span class="muted" data-land-cover-cell="${i}">ESA 2021 · ${esc(dominant)} · 树木 ${(raw.pct.forest[i] * 100).toFixed(2)}% · 江苏/浙江抽样</span>`);
-      } else lines.push(`<span class="muted" data-land-cover-cell="${i}">土地覆盖 null / 江苏浙江以外或未覆盖；不是 0</span>`);
+        lines.push(`<span class="muted" data-land-cover-cell="${i}">ESA 2021 · ${esc(dominant)} · 树木 ${(raw.pct.forest[i] * 100).toFixed(2)}% · 250 m源像素抽样</span>`);
+      } else lines.push(`<span class="muted" data-land-cover-cell="${i}">土地覆盖 null / 当前精确相交范围以外或未覆盖；不是 0</span>`);
       if (lens) lines.push(`${glyph(lens, 13)} ${esc(lens.name)}: <b>${formatLensValue(lens, lens.values[i])}</b>`);
       lines.push(`<span class="muted">点击查看${esc(raw.states[o].name)}</span>`);
     } else {

@@ -104,7 +104,8 @@ class TieredCacheTest(unittest.TestCase):
                 worldcover_extension_dir()
 
     def test_external_download_manifest_and_offline_miss_use_small_fixture(self):
-        primary_manifest = Path(fetch.CACHE / "worldcover_2021" / "manifest.json").read_bytes()
+        self.put(self.primary, "baseline.tif", b"baseline")
+        primary_manifest = (self.primary / "manifest.json").read_bytes()
         body = b"small external fixture"
         url = "https://example.test/phase5s-fixture.tif"
 
@@ -119,8 +120,8 @@ class TieredCacheTest(unittest.TestCase):
         self.assertEqual(path.read_bytes(), body)
         entry = fetch.read_manifest("worldcover_2021", cache_root=self.extension.parent)["phase5s-fixture.tif"]
         self.assertEqual((entry["bytes"], entry["sha256"], entry["final_url"]), (len(body), sha(body), url))
-        self.assertEqual(Path(fetch.CACHE / "worldcover_2021" / "manifest.json").read_bytes(), primary_manifest)
-        self.assertFalse((Path(fetch.CACHE) / "worldcover_2021" / "phase5s-fixture.tif").exists())
+        self.assertEqual((self.primary / "manifest.json").read_bytes(), primary_manifest)
+        self.assertFalse((self.primary / "phase5s-fixture.tif").exists())
         fetch.OFFLINE = True
         with self.assertRaises(fetch.OfflineError):
             fetch.download("worldcover_2021", url, "offline-miss.tif", cache_root=self.extension.parent)

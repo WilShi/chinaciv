@@ -2,9 +2,9 @@
 
 **文明风格的中国真实数据战略地图：从全国地理与行政区划，到统计、资源、交通、土地覆盖和城市细节。**
 
-当前验收基线：**Phase 5S · 云南土地覆盖与双层缓存**
+当前土地覆盖验收基线：**Phase 5U · 北京土地覆盖与扩展缓存**
 
-文档更新：**2026-11-30**
+文档更新：**2026-12-01**
 
 技术形态：**静态 Web 应用 · Canvas · 原生 ES Modules · 离线可运行 · 无 API Key**
 
@@ -60,7 +60,7 @@ python3 scripts/restore_media.py
 | 官方统计 | NBS 2025 年鉴、2020 人口普查、省级市民背景及经审核的城市连接 |
 | 高校奇观 | 143 所双一流高校完成明确名称匹配，4 所保持未映射；点位是城市中心示意，不是校园坐标 |
 | 港口与商业 | 23 个沿海港口的 2024 年官方吞吐量及全国控制值；坐标未审核前全部为 `null` |
-| 土地覆盖 | ESA WorldCover 2021，当前 **17 个省级范围、58 tiles、2,025 个覆盖网格、63,017,393 个有效样本** |
+| 土地覆盖 | ESA WorldCover 2021，当前 **18 个省级范围、60 tiles、2,045 个覆盖网格、63,417,526 个有效样本** |
 | 顾问与浏览器 | 9 个 Advisors、Explorer、来源/年份感知详情、Almanac、City View、移动端布局 |
 | 美术与影像 | 原创开发美术、城市视图、30 秒中国主题预告片 |
 | 离线与复现 | 生成数据随仓库提供；来源缓存、SHA-256、确定性构建、契约与浏览器测试 |
@@ -76,7 +76,7 @@ python3 scripts/restore_media.py
 
 ## 界面截图
 
-以下均为真实应用在对应阶段验收时生成的 JPEG，不是概念图。早期阶段截图用于展示该模块；最新土地覆盖状态以 Phase 5S 报告和本文数字为准，既有 Phase 5R 图是历史验收画面。
+以下均为真实应用在对应阶段验收时生成的 JPEG，不是概念图。早期阶段截图用于展示该模块；最新土地覆盖状态以 Phase 5U 报告和本文数字为准，既有 Phase 5R 图是历史验收画面。
 
 ### 官方统计与高校奇观
 
@@ -146,7 +146,7 @@ python3 scripts/restore_media.py
 | 县级社会经济数据 | 尚无全国县级观测 | 行政几何存在不代表人口、GDP、面积或密度已知 |
 | 双一流高校 | 143 个明确匹配；4 个明确未映射 | 名单顺序不是排名；城市中心点不是校园位置 |
 | 沿海港口 | 23 条港口吞吐量 + 全国控制值 | 无审核坐标；没有贸易额或进出口拆分 |
-| ESA 土地覆盖 | 上海、江苏、浙江、安徽、福建、广东、广西、海南、河南、湖北、湖南、江西、山东、重庆、四川、贵州、云南；共 58 tiles / 63,017,393 个有效样本 | 其余区域未覆盖；12,615 个网格仍为 `null`，不是全国土地覆盖 |
+| ESA 土地覆盖 | 北京、上海、江苏、浙江、安徽、福建、广东、广西、海南、河南、湖北、湖南、江西、山东、重庆、四川、贵州、云南；共 60 tiles / 63,417,526 个有效样本 | 其余区域未覆盖；12,595 个网格仍为 `null`，不是全国土地覆盖 |
 | 铁路货运 OD | 空数据状态 | 未通过独立核验，不生成路线、吨位或 OD 对 |
 
 ### `null` 不是 `0`
@@ -188,7 +188,7 @@ python3 -m pipeline all --offline --hex-size 30 --cities 60
 
 `CHINACIV_RAW`、`CHINACIV_CACHE`、`CHINACIV_INTERIM` 和 `CHINACIV_WEB_DATA` 支持隔离集成构建。验收脚本和预告片工具的派生产物统一写入 `CHINACIV_OUT`，默认是当前工作目录的 `./out/`；仓库根由脚本自身位置推导，不依赖作者机器路径。完整重建方法、OCR 复核工具与缓存规则见 [full/README.md](full/README.md)。
 
-Phase 5S 的 WorldCover 原始栅格分为两层：主层仍在 `full/data/cache/worldcover_2021`，包含 54 个既有 TIFF、3 个索引 XML 和 manifest，共 58 个文件、4,185,470,937 字节，原有 4 GiB 硬预算不变；扩展层默认在仓库同级 `../chinaciv-external-cache/worldcover_2021`，包含云南新增的 4 个 TIFF 和独立 manifest，共 5 个文件、334,086,821 字节，其中新增 TIFF 为 334,084,786 字节，独立预算 1 GiB。两层合计 58 个 selected tiles，浏览器 JSON 只记录逻辑层和可迁移重建说明，不保存机器绝对路径。
+Phase 5U 的 WorldCover 原始栅格分为两层：主层仍在 `full/data/cache/worldcover_2021`，包含 54 个既有 TIFF、3 个索引 XML 和 manifest，共 58 个文件、4,185,470,937 字节，原有 4 GiB 硬预算不变；扩展层默认在仓库同级 `../chinaciv-external-cache/worldcover_2021`，包含云南 4 个和北京新增 2 个 TIFF 及独立 manifest，共 7 个文件、555,886,630 字节，其中 selected TIFF 为 555,883,577 字节，独立预算 1 GiB。两层合计 60 个 selected tiles、4,741,357,567 字节，浏览器 JSON 只记录逻辑层和可迁移重建说明，不保存机器绝对路径。
 
 扩展层可用 `CHINACIV_WORLDCOVER_EXTENSION` 覆盖，但变量必须指向实际的 `worldcover_2021` 目录：
 
@@ -196,20 +196,20 @@ Phase 5S 的 WorldCover 原始栅格分为两层：主层仍在 `full/data/cache
 cd full
 # 可选：迁移扩展层后设置，默认仓库同级位置无需设置
 export CHINACIV_WORLDCOVER_EXTENSION=/absolute/path/to/worldcover_2021
-# 只有缺少云南 4 个扩展 COG 时才在线获取；既有主层对象复用
+# 只有缺少云南/北京 6 个扩展 COG 时才在线获取；既有主层对象复用
 python3 -m pipeline process worldcover_2021
 # 之后完全使用本地两层缓存重建与核验
 python3 -m pipeline all --offline
 python3 -m pipeline check
 ```
 
-完整命令、清单/哈希约束与隔离变量见 [full/README.md](full/README.md) 和 [Phase 5S 报告](full/docs/PHASE5S_REPORT.md)。
+完整命令、清单/哈希约束与隔离变量见 [full/README.md](full/README.md) 和 [Phase 5U 报告](full/docs/PHASE5U_REPORT.md)。
 
 ---
 
 ## 验收与复现证据
 
-### 最新 Phase 5S 范围验收
+### Phase 5S 历史范围验收
 
 | 检查 | 实测结果 |
 |---|---:|
@@ -256,7 +256,8 @@ node web/dev/trailer/mp4.test.js
 - [Phase 5D：全国地级几何](full/docs/PHASE5D_REPORT.md)
 - [Phase 5E：全国县级几何与缺口审计](full/docs/PHASE5E_REPORT.md)
 - [Phase 5R：贵州土地覆盖历史验收](full/docs/PHASE5R_REPORT.md)
-- [Phase 5S：云南土地覆盖、双层缓存与当前总体验收](full/docs/PHASE5S_REPORT.md)
+- [Phase 5S：云南土地覆盖与双层缓存历史验收](full/docs/PHASE5S_REPORT.md)
+- [Phase 5U：北京土地覆盖与扩展缓存验收](full/docs/PHASE5U_REPORT.md)
 - [完整预告片发布与媒体验收](full/docs/TRAILER_RELEASE_REPORT.md)
 - [数据契约](full/docs/DATA_CONTRACTS.md)
 - [来源、年份与复核说明](docs/DATA_SOURCES_FULL.md)
@@ -269,7 +270,7 @@ node web/dev/trailer/mp4.test.js
 
 - [ ] 补齐或继续解释 23 个县级新 adcode 的真实来源缺口，不强行拼接到其他行政区
 - [ ] 全国县级人口、经济、面积等社会统计数据及明确年份/来源
-- [ ] 云南以外其他尚未覆盖省区的 ESA WorldCover 土地覆盖；当前 17 个省级范围不是全国覆盖
+- [ ] 北京、云南以外其他尚未覆盖省区的 ESA WorldCover 土地覆盖；当前 18 个省级范围不是全国覆盖
 - [ ] 铁路货运 OD：只有出现可独立核验的新方法才继续，不重复失败 OCR
 - [ ] 最终全量 Python、浏览器、确定性及跨阶段联合验收
 - [ ] 若要扩展成真正游戏，再单独设计回合、战争、外交、生产与胜利条件

@@ -1,11 +1,11 @@
-"""Unified Phase 5F–5S offline audit entry; only fixture mode accepts all."""
+"""Unified Phase 5F–5S/5U offline audit entry; only fixture mode accepts all."""
 from __future__ import annotations
 import argparse
 import json
 from phase5_landcover_offline_audit import STAGES, run_stage
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--phase", default="5s", help=f"one of {', '.join(STAGES)}; all is fixture-only")
+parser.add_argument("--phase", default="5u", help=f"one of {', '.join(STAGES)}; all is fixture-only")
 parser.add_argument("--fixture", action="store_true", help="deterministic in-memory audit; never invoke a build")
 parser.add_argument("--json", action="store_true")
 args = parser.parse_args()

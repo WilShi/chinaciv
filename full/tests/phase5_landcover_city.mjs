@@ -1,4 +1,4 @@
-// Shared Phase 5F–5S City View acceptance. The three styles preserve historical adcode/English-search semantics.
+// Shared Phase 5F–5S/5U City View acceptance. The three styles preserve historical adcode/English-search semantics.
 export const CITY_STYLE_CHECK_CALLS = Object.freeze({ early: 7, unreviewed: 8, reviewed: 7 });
 
 export function createCityAcceptance(config, { check, search, closeCity, jpeg }) {

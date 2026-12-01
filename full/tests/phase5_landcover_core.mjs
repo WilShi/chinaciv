@@ -1,9 +1,10 @@
-// Shared Chromium lifecycle for the Phase 5F–5S land-cover acceptance stages.
+// Shared Chromium lifecycle for the Phase 5F–5S/5U land-cover acceptance stages.
 // Stage modules retain their historical, phase-specific contract assertions.
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
 import { mkdir, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createCityAcceptance } from "./phase5_landcover_city.mjs";
@@ -29,7 +30,11 @@ export async function runLandcoverAcceptance(config, stageRun) {
     page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
     page.on("response", (r) => { if (r.status() >= 400) failedRequests.push(`${r.status()} ${r.url()}`); });
   };
-  const jpeg = async (page, name) => captures.set(name, await page.screenshot({ type: "jpeg", quality: 90, animations: "disabled" }));
+  const jpeg = async (page, name) => {
+    const body = await page.screenshot({ type: "jpeg", quality: 90, animations: "disabled" });
+    captures.set(name, body);
+    return body;
+  };
   async function search(page, q) {
     await page.locator("#search-input").fill(q);
     await page.locator("#search-input").press("Enter");
@@ -66,16 +71,17 @@ export async function runLandcoverAcceptance(config, stageRun) {
     if (!failure) {
       for (const [name, body] of captures) {
         await writeFile(path.join(OUT, name), body);
-        saved.push({ file: name, bytes: body.length });
+        saved.push({ file: name, bytes: body.length, sha256: createHash("sha256").update(body).digest("hex") });
       }
     }
     const report = {
       phase: config.label, browser: browser?.version() || null,
       assertions: results.length, passed: results.filter((r) => r.pass).length,
       failed: results.filter((r) => !r.pass).length, failure,
-      consoleErrors: errors, failedRequests, ...(config.phase === "5s" ? { contrast: extra.contrast || [] } : {}),
+      consoleErrors: errors, failedRequests, ...(["5s", "5u"].includes(config.phase) ? { contrast: extra.contrast || [] } : {}),
       expectedAssertions: config.expectedAssertions,
       assertionInventoryPreserved: results.length === config.expectedAssertions,
+      ...(extra.finalFrames ? { finalFrames: extra.finalFrames } : {}),
       sharedRunner: "phase5_landcover_core.mjs",
       jpegWrittenOnlyAfterAllAssertionsPassed: !failure, jpeg: saved, results,
     };

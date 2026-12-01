@@ -1,4 +1,4 @@
-"""Shared immutable offline rebuild audit for Phase 5F–5S.
+"""Shared immutable offline rebuild audit for Phase 5F–5S/5U.
 
 Compatibility wrappers select one stage. The fixture path uses deterministic
 in-memory files and never invokes a build; a real run preserves the historical
@@ -21,11 +21,11 @@ if str(ROOT) not in sys.path:
 
 from _support import OUT as OUTPUT_ROOT, TRAILER
 
-LETTERS = tuple("fghijklmnopqrs")
+LETTERS = tuple("fghijklmnopqrsu")
 STAGES = {
     f"5{letter}": {
         "phase": f"5{letter}", "label": f"Phase 5{letter.upper()}",
-        "extended": letter in "mnopqrs", "twoTier": letter == "s",
+        "extended": letter in "mnopqrsu", "twoTier": letter in "su",
     }
     for letter in LETTERS
 }
