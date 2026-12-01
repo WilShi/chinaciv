@@ -9,8 +9,7 @@ import subprocess
 import tempfile
 
 from PIL import Image, ImageStat
-from _support import OUT
-
+OUT = Path(os.environ.get("CHINACIV_OUT", Path.cwd() / "out")).expanduser().resolve()
 DEFAULT_MP4 = OUT / "trailer" / "trailer.mp4"
 MP4 = Path(os.environ.get("CHINACIV_TRAILER_MP4", DEFAULT_MP4))
 REPORT = Path(os.environ.get("CHINACIV_TRAILER_VERIFY_REPORT", MP4.with_name("verification.json")))
@@ -24,6 +23,15 @@ def run(argv: list[str], timeout: int = 600) -> subprocess.CompletedProcess:
 
 
 def main() -> None:
+    if not MP4.is_file():
+        print(json.dumps({
+            "ok": False,
+            "status": "INPUT_MISSING",
+            "file": str(MP4),
+            "recovery": "python3 scripts/restore_media.py",
+        }, ensure_ascii=False))
+        raise SystemExit("INPUT_MISSING: restored trailer is required; run python3 scripts/restore_media.py")
+
     checks: dict[str, object] = {}
 
     def check(name: str, ok: bool, evidence) -> None:

@@ -4,3 +4,11 @@ tests/.china-build-*/
 node_modules/
 out/
 .DS_Store
+
+# Private-Release media restored by scripts/restore_media.py.
+# Restored copies intentionally remain untracked after the item-15 migration.
+/docs/media/chinaciv-preview.gif
+/docs/media/chinaciv-trailer-1080p.mp4
+
+# Frozen upstream archive restored by scripts/restore_upstream_source.py.
+/reference/usaciv-source.zip

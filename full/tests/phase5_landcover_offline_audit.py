@@ -92,6 +92,15 @@ def fixture_snapshot(config):
 
 def run_stage(phase, fixture=False):
     config = STAGES[phase.lower()]
+    if not fixture:
+        required = (TRAILER, REPO / "reference" / "usaciv-source.zip")
+        missing = [str(path) for path in required if not path.is_file()]
+        if missing:
+            raise SystemExit(
+                "INPUT_MISSING: real offline audit requires restored release inputs; "
+                "run python3 scripts/restore_media.py && python3 scripts/restore_upstream_source.py; "
+                f"missing={missing}"
+            )
     started = datetime.now(timezone.utc).isoformat(timespec="seconds")
     before = fixture_snapshot(config) if fixture else snapshot(config)
     env = {**os.environ, "PYTHONUNBUFFERED": "1"}

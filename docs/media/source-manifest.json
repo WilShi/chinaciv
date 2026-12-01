@@ -119,13 +119,33 @@
       "file": "chinaciv-trailer-1080p.mp4",
       "bytes": 9251746,
       "sha256": "14ce00828df32e425438b641119829adb5660138501592141e1836398699ed3c",
-      "source_output": "/home/node/.openclaw/workspace/outputs/chinaciv/trailer/trailer.mp4"
+      "source_output": "/home/node/.openclaw/workspace/outputs/chinaciv/trailer/trailer.mp4",
+      "release_tag": "chinaciv-media-v1",
+      "release_url": "https://github.com/WilShi/chinaciv/releases/download/chinaciv-media-v1/chinaciv-trailer-1080p.mp4",
+      "restore": {
+        "script": "scripts/restore_media.py",
+        "asset": "chinaciv-trailer-1080p.mp4",
+        "local_path": "docs/media/chinaciv-trailer-1080p.mp4",
+        "expected_bytes": 9251746,
+        "expected_sha256": "14ce00828df32e425438b641119829adb5660138501592141e1836398699ed3c",
+        "mode": "atomic temp file plus rename after exact size and SHA-256 verification; existing mismatch requires --force"
+      }
     },
     {
       "file": "chinaciv-preview.gif",
       "bytes": 2715150,
       "sha256": "c1510053358992536dc6380e604d5342823b04257bc82fb0907e30ce03d54db4",
-      "source_output": "Derivative GIF: seconds 3–11 of the verified trailer; 640x360, 10 fps; original MP4 unchanged."
+      "source_output": "Derivative GIF: seconds 3–11 of the verified trailer; 640x360, 10 fps; original MP4 unchanged.",
+      "release_tag": "chinaciv-media-v1",
+      "release_url": "https://github.com/WilShi/chinaciv/releases/download/chinaciv-media-v1/chinaciv-preview.gif",
+      "restore": {
+        "script": "scripts/restore_media.py",
+        "asset": "chinaciv-preview.gif",
+        "local_path": "docs/media/chinaciv-preview.gif",
+        "expected_bytes": 2715150,
+        "expected_sha256": "c1510053358992536dc6380e604d5342823b04257bc82fb0907e30ce03d54db4",
+        "mode": "atomic temp file plus rename after exact size and SHA-256 verification; existing mismatch requires --force"
+      }
     }
   ]
 }

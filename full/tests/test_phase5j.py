@@ -15,7 +15,7 @@ from pipeline.sources.worldcover import (
     PHASE5J_PROVINCES, PHASE5J_TILE_FILES, WorldCoverEastChina, exact_selection, read_index,
 )
 from test_phase5b import independent_cell_recompute
-from _support import TRAILER, requires_interim, requires_source_cache, requires_worldcover
+from _support import TRAILER, requires_files, requires_interim, requires_source_cache, requires_worldcover
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data" / "cache" / "worldcover_2021"
@@ -321,6 +321,10 @@ class Phase5JOutputTest(unittest.TestCase):
         trade = web("trade")
         self.assertEqual(trade["status"], "empty_phase_1")
         self.assertEqual(trade["routes"], [])
+
+
+    @requires_files(TRAILER, reason="requires restored ChinaCiv media; run python3 scripts/restore_media.py")
+    def test_accepted_trailer_identity_after_release_restore(self):
         trailer = TRAILER
         self.assertEqual(trailer.stat().st_size, 9251746)
         self.assertEqual(hashlib.sha256(trailer.read_bytes()).hexdigest(), "14ce00828df32e425438b641119829adb5660138501592141e1836398699ed3c")

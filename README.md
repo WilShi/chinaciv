@@ -22,9 +22,19 @@
 
 ### 30 秒完整预告片
 
-[![ChinaCiv 预告片动态预览](docs/media/chinaciv-preview.gif)](docs/media/chinaciv-trailer-1080p.mp4)
+[![ChinaCiv 预告片动态预览](https://github.com/WilShi/chinaciv/releases/download/chinaciv-media-v1/chinaciv-preview.gif)](https://github.com/WilShi/chinaciv/releases/download/chinaciv-media-v1/chinaciv-trailer-1080p.mp4)
 
-**[▶ 打开 / 下载 1080p 完整预告片](docs/media/chinaciv-trailer-1080p.mp4)**
+**[▶ 打开 / 下载 1080p 完整预告片](https://github.com/WilShi/chinaciv/releases/download/chinaciv-media-v1/chinaciv-trailer-1080p.mp4)**
+
+MP4 与 GIF 的规范入口是私有 Release **`chinaciv-media-v1`**，访问需要 `WilShi/chinaciv` 授权。授权检出中可从仓库根目录恢复并核验本地副本：
+
+```bash
+# 私有 Release 需要认证时，先在环境中设置 CHINACIV_RELEASE_TOKEN；
+# 也支持 GITHUB_TOKEN / GH_TOKEN，不要把令牌写进命令行或文档。
+python3 scripts/restore_media.py
+```
+
+脚本只使用 Python 标准库，逐字节核验固定大小与 SHA-256 后才原子替换；有效文件已存在时直接成功且不联网。现有不匹配文件会被拒绝覆盖，只有人工确认后才使用 `--force`。恢复完成后，媒体检查和离线验收不再需要访问 Release；可通过 `CHINACIV_TRAILER_MP4` 显式指定预告片路径。
 
 - 1920 × 1080，30 fps，900 帧，30.000 秒
 - H.264 视频 + 48 kHz 立体声 AAC，原创合成音轨
@@ -280,7 +290,7 @@ chinaciv/
 ├── README.md                 # 项目首页、真实状态、媒体与运行入口
 ├── docs/
 │   ├── GALLERY.md            # 完整截图与视频画廊
-│   ├── media/                # 验收 JPEG、GIF、1080p MP4 与来源哈希清单
+│   ├── media/                # 验收 JPEG、Release 媒体清单与本地恢复目标
 │   └── ...                   # 总体任务、数据来源和早期 MVP 验证
 ├── full/
 │   ├── web/                  # 完整静态应用、Canvas 渲染和生成 JSON
@@ -295,7 +305,8 @@ chinaciv/
 
 ### 大文件与来源数据
 
-- 完整 MP4 和 README JPEG/GIF 已随本仓库保存。
+- JPEG 画廊随仓库保存；完整 MP4 与动态 GIF 的规范播放入口为私有 Release `chinaciv-media-v1`，tracked 副本已在 item-15 迁移批次中移除。用 `python3 scripts/restore_media.py` 可恢复并核验本地副本，恢复文件有意保持未跟踪；提交和推送状态见 [RELEASE_MEDIA.md](docs/RELEASE_MEDIA.md)。
+- 冻结的上游 `reference/usaciv-source.zip` 已归档到私有 Release `usaciv-source-52b3b2c3cf18`；用 `python3 scripts/restore_upstream_source.py` 可恢复，脚本会核验 SHA-256、ZIP CRC 以及与冻结参考树的 189 文件逐字节一致性。上游 commit 未在归档中提供，因此按内容哈希版本化，不猜测 commit。
 - ESA 原始 GeoTIFF 因部分超过 GitHub 100 MB 单文件限制，**不进入 Git**；主层与 `CHINACIV_WORLDCOVER_EXTENSION` 扩展层的清单、索引、SHA-256 和派生统计用于可复现重建，生产 JSON 与来源元数据入库。
 - 官方 NBS/普查 JPG 的发布条款另行适用；复核 CSV、OCR 证据和来源哈希保留，不把原始图片当作 CC0 再分发。
 - `.ocr-tools/`、本地临时构建产物和交付日志按 `.gitignore` 管理。

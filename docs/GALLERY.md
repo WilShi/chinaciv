@@ -8,9 +8,19 @@
 
 ### 完整 1080p 预告片
 
-[![ChinaCiv 预告片动态预览](media/chinaciv-preview.gif)](media/chinaciv-trailer-1080p.mp4)
+[![ChinaCiv 预告片动态预览](https://github.com/WilShi/chinaciv/releases/download/chinaciv-media-v1/chinaciv-preview.gif)](https://github.com/WilShi/chinaciv/releases/download/chinaciv-media-v1/chinaciv-trailer-1080p.mp4)
 
-**[▶ 播放 / 下载完整 MP4](media/chinaciv-trailer-1080p.mp4)**
+**[▶ 播放 / 下载完整 MP4](https://github.com/WilShi/chinaciv/releases/download/chinaciv-media-v1/chinaciv-trailer-1080p.mp4)**
+
+以上 MP4/GIF 链接指向私有 Release **`chinaciv-media-v1`**，需要仓库授权。需要本地或离线验收时，从仓库根目录运行：
+
+```bash
+# 需要认证时，在环境中设置 CHINACIV_RELEASE_TOKEN
+# （也支持 GITHUB_TOKEN / GH_TOKEN），不要把令牌放进命令行。
+python3 scripts/restore_media.py
+```
+
+恢复目标是 `docs/media/` 下的同名文件。脚本核验精确字节数与 SHA-256，使用同目录临时文件和原子替换；有效副本已存在时不会联网，不匹配的现有副本只有显式 `--force` 才可替换。恢复后可完全离线播放这些本地文件，并通过 `CHINACIV_TRAILER_MP4` 将现有媒体验收工具指向恢复后的 MP4。
 
 - 30.000 秒 / 900 帧 / 30 fps
 - 1920×1080 / H.264 / AAC-LC 192 kbit/s / 48 kHz 立体声
@@ -109,7 +119,7 @@
 ## 媒体来源与完整性
 
 - JPEG 均从已验收的开发交付目录复制，未重新压缩。
-- MP4 是已验收完整预告片的逐字节副本。
+- MP4 是已验收完整预告片的逐字节副本，规范下载入口为上述 tagged Release；本地恢复由脚本再次核验大小和 SHA-256。
 - GIF 只由上述 MP4 的第 3–11 秒派生，640×360、10 fps；没有重新渲染应用或替换画面。
-- 文件大小、SHA-256 和开发工作区来源见 [source-manifest.json](media/source-manifest.json)。
+- 文件大小、SHA-256、开发工作区来源及 MP4/GIF Release 恢复元数据见 [source-manifest.json](media/source-manifest.json)。
 - 图片中的数据、来源和限制以应用内来源面板、阶段报告及数据契约解释为准。

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "release": "usaciv-source-52b3b2c3cf18",
+  "releaseUrl": "https://github.com/WilShi/chinaciv/releases/tag/usaciv-source-52b3b2c3cf18",
+  "archive": "usaciv-source.zip",
+  "assetId": 817230118,
+  "assetApiUrl": "https://api.github.com/repos/WilShi/chinaciv/releases/assets/817230118",
+  "browserDownloadUrl": "https://github.com/WilShi/chinaciv/releases/download/usaciv-source-52b3b2c3cf18/usaciv-source.zip",
+  "localPath": "reference/usaciv-source.zip",
+  "restoreScript": "scripts/restore_upstream_source.py",
+  "bytes": 8008568,
+  "sha256": "52b3b2c3cf189b8ceff2376c48188db7ec88634d6a0f73ae254077ed50306314",
+  "upstreamPublicUrl": "https://karpathy.ai/usaciv/",
+  "upstreamArchiveUrlFromReadme": "https://karpathy.ai/usaciv/usaciv-source.zip",
+  "upstreamGitCommit": null,
+  "commitNote": "No upstream Git commit metadata was present in the frozen archive; the release is versioned by verified content hash, not a guessed commit.",
+  "retrievedAt": null,
+  "frozenTreeId": "388bd29761e12e9c7287f2ff909a40e8e757f0c2",
+  "frozenTreeFileCount": 189,
+  "exactFrozenTreeMatch": true,
+  "upstreamCodeLicenseSha256": "524ef04febfda81cc092c4b9fa2c7658e4f0e1f97ecec650d372344085012d22",
+  "rights": "Upstream code is MIT; upstream data and third-party inputs retain their own terms as documented in the archive and ChinaCiv NOTICE. Private archival release does not relicense data, approve public redistribution, or rewrite Git history."
+}
