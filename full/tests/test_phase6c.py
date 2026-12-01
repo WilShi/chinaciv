@@ -13,14 +13,14 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
 TESTS = ROOT / "tests"
-LETTERS = tuple("fghijklmnopqrsu")
+LETTERS = tuple("fghijklmnopqrsuv")
 EXPECTED_BROWSER_ASSERTIONS = {
     "f": 44, "g": 59, "h": 72, "i": 88, "j": 101, "k": 132, "l": 162,
-    "m": 213, "n": 96, "o": 67, "p": 82, "q": 139, "r": 72, "s": 71, "u": 53,
+    "m": 213, "n": 96, "o": 67, "p": 82, "q": 139, "r": 72, "s": 71, "u": 53, "v": 71,
 }
 EXPECTED_STATIC_CHECK_CALLS = {
     "f": 18, "g": 18, "h": 19, "i": 23, "j": 23, "k": 30, "l": 31,
-    "m": 35, "n": 29, "o": 32, "p": 33, "q": 34, "r": 37, "s": 38, "u": 30,
+    "m": 35, "n": 29, "o": 32, "p": 33, "q": 34, "r": 37, "s": 38, "u": 30, "v": 34,
 }
 
 
@@ -78,7 +78,7 @@ class Phase6CSharedAuditTest(unittest.TestCase):
         rows = json.loads(completed.stdout)
         self.assertEqual([row["phase"] for row in rows], [f"5{x}" for x in LETTERS])
         self.assertEqual({row["phase"][-1]: row["expectedAssertions"] for row in rows}, EXPECTED_BROWSER_ASSERTIONS)
-        self.assertEqual(sum(row["expectedAssertions"] for row in rows), 1451)
+        self.assertEqual(sum(row["expectedAssertions"] for row in rows), 1522)
         for row in rows:
             self.assertGreaterEqual(row["staticCheckCalls"], EXPECTED_STATIC_CHECK_CALLS[row["phase"][-1]])
             self.assertTrue(row["stageModule"].startswith("phase5_landcover_stages/"))
@@ -94,7 +94,7 @@ class Phase6CSharedAuditTest(unittest.TestCase):
         self.assertEqual(report["fixture"], True)
         self.assertEqual(report["buildInvocations"], 0)
         self.assertEqual([row["phase"] for row in report["stages"]], [f"Phase 5{x.upper()}" for x in LETTERS])
-        self.assertEqual(len(report["stages"]), 15)
+        self.assertEqual(len(report["stages"]), 16)
         self.assertTrue(all(row["comparisons"]["web"]["identical"] for row in report["stages"]))
         self.assertTrue(all(row["comparisons"]["reference"]["identical"] for row in report["stages"]))
         self.assertTrue(all(row["pass"] for row in report["stages"]))

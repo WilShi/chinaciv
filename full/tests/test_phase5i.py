@@ -173,9 +173,9 @@ class Phase5IOutputTest(unittest.TestCase):
         self.assertEqual(self.fujian["new_cache_tile_files"], PHASE5I_NEW_TILE_FILES)
 
     def test_all_historical_batches_and_every_total_cell_reconcile(self):
-        self.assertEqual(self.doc["version"], 16)
-        self.assertEqual(self.doc["status"], "partial_phase_5u")
-        self.assertEqual(self.doc["province_adcodes"], ["110000", "310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000", "440000", "450000", "460000", "500000", "510000", "520000", "530000"])
+        self.assertEqual(self.doc["version"], 17)
+        self.assertEqual(self.doc["status"], "partial_phase_5v")
+        self.assertEqual(self.doc["province_adcodes"], ["110000", "120000", "130000", "310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000", "440000", "450000", "460000", "500000", "510000", "520000", "530000"])
         self.assertEqual(canonical_digest(self.base["cells"]), "557483f05201b155025045aaeaf6d662006ed5e35bf82ec19cdd1bcd179a8468")
         self.assertEqual(canonical_digest(self.phase5f["cells"]), "d2c3ed204d45f2a5f4710357fb0e110c5d57a4040654254b1b4dd89cd1995e71")
         self.assertEqual(canonical_digest(self.shandong["cells"]), "8b4a9ae99861ccef95d13334170af1f37b1979964d9a89664aff4b1096f520b8")

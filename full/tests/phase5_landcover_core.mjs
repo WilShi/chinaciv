@@ -1,4 +1,4 @@
-// Shared Chromium lifecycle for the Phase 5F–5S/5U land-cover acceptance stages.
+// Shared Chromium lifecycle for the Phase 5F–5S/5U/5V land-cover acceptance stages.
 // Stage modules retain their historical, phase-specific contract assertions.
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";

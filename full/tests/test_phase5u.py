@@ -108,11 +108,11 @@ HISTORICAL_CELL_SHA256 = [
     "05c44240d21f94358c051ed209b3a8915c35addc1d178c316050234b25f08655",
 ]
 EXPECTED_COVERAGE = {
-    "class_samples": {"10": 35158910, "100": 305715, "20": 23200, "30": 8753212, "40": 13404915, "50": 3024744, "60": 781057, "70": 19753, "80": 1818411, "90": 124426, "95": 3183},
-    "covered_cells": 2045, "covered_land_cells": 1896, "covered_water_cells": 149,
-    "matched_samples": 63426940, "no_data_only_cells": 10, "no_data_samples": 9414,
-    "province_cells": {"110000": 11, "310000": 4, "320000": 62, "330000": 66, "340000": 84, "350000": 75, "360000": 101, "370000": 100, "410000": 101, "420000": 118, "430000": 132, "440000": 111, "450000": 148, "460000": 23, "500000": 49, "510000": 306, "520000": 106, "530000": 235},
-    "uncovered_cells": 12595, "valid_samples": 63417526,
+    "class_samples": {"10": 36201709, "100": 305715, "20": 28777, "30": 9914215, "40": 15385957, "50": 3510290, "60": 832767, "70": 19753, "80": 1925463, "90": 135055, "95": 3183},
+    "covered_cells": 2188, "covered_land_cells": 2032, "covered_water_cells": 156,
+    "matched_samples": 68272298, "no_data_only_cells": 10, "no_data_samples": 9414,
+    "province_cells": {"110000": 11, "120000": 8, "130000": 115, "310000": 4, "320000": 62, "330000": 66, "340000": 84, "350000": 75, "360000": 101, "370000": 100, "410000": 101, "420000": 118, "430000": 132, "440000": 111, "450000": 148, "460000": 23, "500000": 49, "510000": 306, "520000": 106, "530000": 235},
+    "uncovered_cells": 12452, "valid_samples": 68262884,
 }
 EXPECTED_BATCH = {
     "class_samples": {"10": 200549, "100": 0, "20": 17, "30": 60933, "40": 66938, "50": 63366, "60": 1821, "70": 0, "80": 6308, "90": 201, "95": 0},
@@ -120,12 +120,12 @@ EXPECTED_BATCH = {
     "no_data_samples": 0, "valid_samples": 400133,
 }
 CURRENT_TILE_SAMPLES = {
-    "ESA_WorldCover_10m_2021_v200_N39E114_Map.tif": 354772,
-    "ESA_WorldCover_10m_2021_v200_N39E117_Map.tif": 45361,
+    "ESA_WorldCover_10m_2021_v200_N39E114_Map.tif": 1835434,
+    "ESA_WorldCover_10m_2021_v200_N39E117_Map.tif": 1401118,
 }
-CITY_ANCHORS = [["ne-1159151595", "110000", 5943, 38203, 0.21257493]]
+CITY_ANCHORS = [["ne-1159151595", "110000", 5943, 39336, 0.21057047]]
 BATCH_CELL_SHA256 = "5ce62bbfd354f40bf057d44968ab3fbd5f63bc7a85fc941336ec18ce313bc647"
-TOTAL_CELL_SHA256 = "386043569b6ff79e4e24ae340651964cfb545fa32518c6a8271915d272525c70"
+TOTAL_CELL_SHA256 = "f54423b65aa0fc62d1b5855e1dad9dcf9c5df2e86e48f0dcf1ef78e217d5d2cb"
 RECOMPUTE_CELLS = [5943, 5821, 5820, 5698, 5699, 5700]
 
 
@@ -167,19 +167,19 @@ class Phase5USourceTest(unittest.TestCase):
         self.assertEqual([row["file"] for row in exact_selection(index, PHASE5U_NEW_PROVINCES)], PHASE5U_BATCH_TILE_FILES)
         plan = source.plan()
         self.assertEqual([row["file"] for row in plan], TILE_FILES)
-        self.assertEqual((len(plan), len(PHASE5S_TILE_FILES), len(PHASE5U_NEW_TILE_FILES)), (60, 58, 2))
-        self.assertEqual(sum(row["bytes"] for row in plan), 4740635480)
+        self.assertEqual((len(plan), len(PHASE5S_TILE_FILES), len(PHASE5U_NEW_TILE_FILES)), (63, 58, 2))
+        self.assertEqual(sum(row["bytes"] for row in plan), 4931446224)
         self.assertEqual(sum(row["bytes"] for row in plan if row["cache_tier"] == "primary"), 4184751903)
-        self.assertEqual(sum(row["bytes"] for row in plan if row["cache_tier"] == "extension"), 555883577)
+        self.assertEqual(sum(row["bytes"] for row in plan if row["cache_tier"] == "extension"), 746694321)
         extension = worldcover_extension_dir()
         self.assertEqual(extension.name, "worldcover_2021")
         self.assertFalse(extension.is_relative_to(ROOT))
         self.assertEqual(len([p for p in PRIMARY.iterdir() if p.is_file()]), 58)
         self.assertEqual(sum(p.stat().st_size for p in PRIMARY.iterdir() if p.is_file()), 4185470937)
-        self.assertEqual(len([p for p in extension.iterdir() if p.is_file()]), 7)
-        self.assertEqual(sum(p.stat().st_size for p in extension.iterdir() if p.is_file()), 555886630)
+        self.assertEqual(len([p for p in extension.iterdir() if p.is_file()]), 10)
+        self.assertEqual(sum(p.stat().st_size for p in extension.iterdir() if p.is_file()), 746698898)
         extension_manifest = json.loads((extension / "manifest.json").read_text())
-        self.assertEqual(set(extension_manifest), set(PHASE5S_NEW_TILE_FILES + PHASE5U_NEW_TILE_FILES))
+        self.assertEqual(set(extension_manifest), {row["file"] for row in plan if row["cache_tier"] == "extension"})
         for name in PHASE5U_NEW_TILE_FILES:
             self.assertFalse((PRIMARY / name).exists())
             resolved = resolve_worldcover_file(name)
@@ -190,7 +190,7 @@ class Phase5USourceTest(unittest.TestCase):
             self.assertEqual(extension_manifest[name]["sha256"], NEW_HASHES[name])
         frozen = interim("worldcover_2021")
         batch = frozen["phase_5u_batch"]
-        self.assertEqual((frozen["selected_bytes"], frozen["cache_bytes"]), (4740635480, 4741357567))
+        self.assertEqual((frozen["selected_bytes"], frozen["cache_bytes"]), (4931446224, 4932169835))
         self.assertLessEqual(frozen["primary_cache_bytes"], MAX_CACHE_BYTES)
         self.assertLessEqual(frozen["extension_cache_bytes"], MAX_EXTENSION_CACHE_BYTES)
         self.assertLessEqual(frozen["cache_bytes"], MAX_TOTAL_CACHE_BYTES)
@@ -248,7 +248,8 @@ class Phase5UOutputTest(unittest.TestCase):
         cls.doc = web("land_cover")
         cls.world = web("world")
         cls.cities = web("cities")
-        cls.previous = [cls.doc["batches"][key] for key in cls.doc["batches"] if key != "phase5u_beijing"]
+        historical_ids = ["phase5b_jiangsu_zhejiang", "phase5f_anhui_shanghai", "phase5g_shandong", "phase5h_jiangxi", "phase5i_fujian", "phase5j_henan", "phase5k_hubei", "phase5l_hunan", "phase5m_guangdong", "phase5n_guangxi", "phase5o_hainan", "phase5p_chongqing", "phase5q_sichuan", "phase5r_guizhou", "phase5s_yunnan"]
+        cls.previous = [cls.doc["batches"][key] for key in historical_ids]
         cls.beijing = cls.doc["batches"]["phase5u_beijing"]
 
     def test_actual_beijing_coverage_batch_tiles_and_budgets(self):
@@ -257,8 +258,8 @@ class Phase5UOutputTest(unittest.TestCase):
         coverage = self.doc["coverage"]
         for key, expected in EXPECTED_COVERAGE.items():
             self.assertEqual(coverage[key], expected, key)
-        self.assertEqual((coverage["grid_cells"], coverage["tile_count"]), (14640, 60))
-        self.assertEqual((coverage["tile_bytes"], coverage["primary_cache_bytes"], coverage["extension_cache_bytes"], coverage["cache_bytes"]), (4740635480, 4185470937, 555886630, 4741357567))
+        self.assertEqual((coverage["grid_cells"], coverage["tile_count"]), (14640, 63))
+        self.assertEqual((coverage["tile_bytes"], coverage["primary_cache_bytes"], coverage["extension_cache_bytes"], coverage["cache_bytes"]), (4931446224, 4185470937, 746698898, 4932169835))
         self.assertEqual(coverage["covered_cells_delta_from_phase_5s"], coverage["covered_cells"] - 2025)
         self.assertEqual(coverage["valid_samples_delta_from_phase_5s"], coverage["valid_samples"] - 63017393)
         self.assertEqual(coverage["uncovered_cells"], 14640 - coverage["covered_cells"])
@@ -278,12 +279,12 @@ class Phase5UOutputTest(unittest.TestCase):
         self.assertEqual(overlap, set())
         owner_counts = {code: sum(self.world["owner"][int(cell)] >= 0 and self.world["states"][self.world["owner"][int(cell)]]["fips"] == code for cell in self.beijing["cells"]) for code in ("110000", "130000")}
         self.assertEqual(owner_counts, {"110000": 11, "130000": 9})
-        self.assertEqual(coverage["covered_cells_delta_from_phase_5s"], self.beijing["covered_cells"] - len(overlap))
+        self.assertEqual(coverage["covered_cells_delta_from_phase_5s"], self.beijing["covered_cells"] - len(overlap) + coverage["covered_cells_delta_from_phase_5u"])
 
     def test_all_15_historical_batches_and_non_beijing_cells_are_exact(self):
-        self.assertEqual(self.doc["version"], 16)
-        self.assertEqual(self.doc["status"], "partial_phase_5u")
-        self.assertEqual(self.doc["province_adcodes"], ["110000", "310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000", "440000", "450000", "460000", "500000", "510000", "520000", "530000"])
+        self.assertEqual(self.doc["version"], 17)
+        self.assertEqual(self.doc["status"], "partial_phase_5v")
+        self.assertEqual(self.doc["province_adcodes"], ["110000", "120000", "130000", "310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000", "440000", "450000", "460000", "500000", "510000", "520000", "530000"])
         self.assertEqual(len(self.previous), 15)
         for batch, digest in zip(self.previous, HISTORICAL_CELL_SHA256):
             self.assertEqual(canonical_digest(batch["cells"]), digest, batch["province_adcodes"])
@@ -294,10 +295,11 @@ class Phase5UOutputTest(unittest.TestCase):
         self.assertEqual(canonical_digest(self.beijing["cells"]), BATCH_CELL_SHA256)
         self.assertEqual(canonical_digest(self.doc["cells"]), TOTAL_CELL_SHA256)
         beijing_cells = set(self.beijing["cells"])
+        phase5v_cells = set(self.doc["batches"]["phase5v_tianjin"]["cells"]) | set(self.doc["batches"]["phase5v_hebei"]["cells"])
         for key, old in combined5s.items():
-            if key not in beijing_cells:
+            if key not in beijing_cells and key not in phase5v_cells:
                 self.assertEqual(self.doc["cells"][key], old, key)
-        batches = [*self.previous, self.beijing]
+        batches = list(self.doc["batches"].values())
         for i in range(14640):
             key = str(i)
             counts = empty_counts()
@@ -373,7 +375,7 @@ class Phase5UOutputTest(unittest.TestCase):
         taiwan = next(i for i, row in enumerate(self.world["states"]) if row["fips"] == "710000")
         self.assertTrue(all(self.world["cover"][i] is None for i, owner in enumerate(self.world["owner"]) if owner == taiwan))
         catalog = next(row for row in web("sources") if row["id"] == "worldcover_2021")
-        self.assertEqual(len(catalog["files"]), 63)
+        self.assertEqual(len(catalog["files"]), 66)
         for name, expected in NEW_HASHES.items():
             row = next(row for row in catalog["files"] if row["file"] == name)
             self.assertEqual((row["cache_tier"], row["sha256"], row["bytes"]), ("extension", expected, NEW_BYTES[name]))
@@ -387,8 +389,8 @@ class Phase5UOutputTest(unittest.TestCase):
         serialized = json.dumps(source, ensure_ascii=False, sort_keys=True)
         self.assertNotIn("/home/", serialized)
         self.assertNotIn(str(worldcover_extension_dir()), serialized)
-        self.assertEqual(len(source["selected_tiles"]), 60)
-        self.assertEqual(sum(row["cache_tier"] == "extension" for row in source["selected_tiles"]), 6)
+        self.assertEqual(len(source["selected_tiles"]), 63)
+        self.assertEqual(sum(row["cache_tier"] == "extension" for row in source["selected_tiles"]), 9)
         self.assertIn("CHINACIV_WORLDCOVER_EXTENSION", source["rebuild"]["offline"])
         self.assertEqual(self.doc["cache_tiers"], source["cache_tiers"])
 
@@ -397,16 +399,17 @@ class Phase5URegistrationTest(unittest.TestCase):
     def test_shared_browser_and_offline_fixture_registration(self):
         completed = subprocess.run(["node", "tests/phase5_landcover_acceptance.mjs", "--fixture", "--json"], cwd=ROOT, check=True, text=True, capture_output=True)
         rows = json.loads(completed.stdout)
-        self.assertEqual([row["phase"] for row in rows], [f"5{letter}" for letter in "fghijklmnopqrsu"])
-        current = rows[-1]
+        self.assertEqual([row["phase"] for row in rows], [f"5{letter}" for letter in "fghijklmnopqrsuv"])
+        current = next(row for row in rows if row["phase"] == "5u")
         self.assertEqual((current["phase"], current["expectedAssertions"], current["stageCheckCalls"]), ("5u", 53, 23))
         offline = subprocess.run(["python3", "tests/phase5_offline_audit.py", "--phase", "all", "--fixture", "--json"], cwd=ROOT, check=True, text=True, capture_output=True)
         report = json.loads(offline.stdout)
         self.assertTrue(report["pass"])
         self.assertEqual(report["buildInvocations"], 0)
-        self.assertEqual([row["phase"] for row in report["stages"]], [f"Phase 5{letter.upper()}" for letter in "fghijklmnopqrsu"])
-        self.assertEqual(report["stages"][-1]["comparisons"]["worldcover_primary_cache"]["files_before"], 1)
-        self.assertEqual(report["stages"][-1]["comparisons"]["worldcover_extension_cache"]["files_before"], 1)
+        self.assertEqual([row["phase"] for row in report["stages"]], [f"Phase 5{letter.upper()}" for letter in "fghijklmnopqrsuv"])
+        stage5u = next(row for row in report["stages"] if row["phase"] == "Phase 5U")
+        self.assertEqual(stage5u["comparisons"]["worldcover_primary_cache"]["files_before"], 1)
+        self.assertEqual(stage5u["comparisons"]["worldcover_extension_cache"]["files_before"], 1)
 
 
 if __name__ == "__main__":

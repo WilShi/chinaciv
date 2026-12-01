@@ -149,7 +149,7 @@ class ChinaCoreTest(unittest.TestCase):
             self.assertGreaterEqual(len(source["files"]), 1)
             for f in source["files"]:
                 if source["id"] == "worldcover_2021":
-                    # Phase 5S/5U extension TIFFs live in the verified external tier, not the primary directory.
+                    # Phase 5S/5U/5V extension TIFFs live in the verified external tier, not the primary directory.
                     path = resolve_worldcover_file(f["file"]).path
                 elif source["id"] not in {"datav_provinces", "natural_earth_cities", "wikipedia_gdp", "wikipedia_population"}:
                     path = ROOT / "data" / "cache" / source["id"] / f["file"]

@@ -1,4 +1,4 @@
-// Unified Phase 5F–5S/5U acceptance entry. --fixture is metadata-only and never launches a browser.
+// Unified Phase 5F–5S/5U/5V acceptance entry. --fixture is metadata-only and never launches a browser.
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -24,7 +24,7 @@ if (args.includes("--fixture")) {
   else for (const row of rows) console.log(`${row.phase}: ${row.expectedAssertions} assertions; ${row.staticCheckCalls} static check calls; ${row.stageModule}`);
 } else {
   const index = args.indexOf("--phase");
-  const requested = index >= 0 ? args[index + 1]?.toLowerCase().replace(/^phase/, "") : "5u";
+  const requested = index >= 0 ? args[index + 1]?.toLowerCase().replace(/^phase/, "") : "5v";
   const selected = requested === "all" ? stages : stages.filter(({ config }) => config.phase === requested);
   if (!selected.length || !["all", ...stages.map(({ config }) => config.phase)].includes(requested)) {
     throw new Error(`Usage: node tests/phase5_landcover_acceptance.mjs --phase <${stages.map(({ config }) => config.phase).join("|")}|all> | --fixture [--json]`);

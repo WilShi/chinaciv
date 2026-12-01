@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "check:js": "node tests/check_js_syntax.mjs",
-    "test:browser": "node tests/phase5_landcover_acceptance.mjs --phase 5u && node tests/phase5u_media_audit.mjs",
+    "test:browser": "node tests/phase5_landcover_acceptance.mjs --phase 5v && node tests/phase5v_media_audit.mjs",
     "test:browser:phase6c": "node tests/phase6c_acceptance.mjs",
     "test:audit:phase5:fixture": "node tests/phase5_landcover_acceptance.mjs --fixture && python3 tests/phase5_offline_audit.py --phase all --fixture",
     "test:browser:phase5t": "node tests/phase5t_acceptance.mjs && node tests/phase5t_drawing_acceptance.mjs",
