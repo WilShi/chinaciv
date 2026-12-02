@@ -16,6 +16,7 @@
     "test:browser:phase5af": "node tests/phase5af_acceptance.mjs && node tests/phase5af_media_audit.mjs",
     "test:browser:phase5ag": "node tests/phase5ag_acceptance.mjs && node tests/phase5ag_media_audit.mjs",
     "test:browser:phase5ah": "node tests/phase5ah_acceptance.mjs && node tests/phase5ah_media_audit.mjs",
+    "test:browser:phase5ah-recovery": "node tests/phase5ah_recovery_rotation.mjs",
     "test:browser:phase6c": "node tests/phase6c_acceptance.mjs",
     "test:audit:phase5:fixture": "node tests/phase5_landcover_acceptance.mjs --fixture && python3 tests/phase5_offline_audit.py --phase all --fixture",
     "test:browser:phase5t": "node tests/phase5t_acceptance.mjs && node tests/phase5t_drawing_acceptance.mjs",
