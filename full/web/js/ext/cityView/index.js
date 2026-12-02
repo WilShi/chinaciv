@@ -17,6 +17,7 @@ import { createBannerFocus } from "./bannerFocus.js";
 import { render, goToSection } from "./screen.js";
 import { icon } from "../../ui/icon.js";
 import { esc } from "../../format.js";
+import { beginSheetSwipe, cityEntryHash, cityEntryState, cityHashTarget, finishSheetSwipe, moveSheetSwipe, resourceRestore, validCameraParameter } from "./state.js";
 
 const MODE = "city";
 const CSS_HREF = new URL("../../../css/cityview.css", import.meta.url).href;
@@ -37,13 +38,21 @@ function injectCss() {
   return done;
 }
 
-export async function install(app) {
-  await injectCss();
+export async function install(app, { initialHash = location.hash, didNavigate = () => false } = {}) {
+  let pendingEntry = didNavigate() ? null : cityEntryHash(initialHash);
+  const cancelPendingEntry = () => { pendingEntry = null; };
+  addEventListener("popstate", cancelPendingEntry);
+  addEventListener("hashchange", cancelPendingEntry);
+  try { await injectCss(); } finally {
+    removeEventListener("popstate", cancelPendingEntry);
+    removeEventListener("hashchange", cancelPendingEntry);
+    if (didNavigate()) pendingEntry = null;
+  }
   const banners = createBannerFocus(app);
   const layer = createMapLayer(app, { focusRect: banners.focusRect });
   const cv = {
     city: null, model: null, dock: null, legend: null, highlight: null,
-    pinned: -1, prevCam: null, fromPreview: false, restoreCam: true, exiting: false, resForced: false, timer: 0,
+    pinned: -1, prevCam: null, fromPreview: false, restoreCam: true, exiting: false, resForced: false, timer: 0, fitEntry: true,
   };
   const origCityPanel = app.panels.city;
   let lastCtx = null;
@@ -78,7 +87,7 @@ export async function install(app) {
     lastCtx = ctx;
     if (app.mode === MODE) {
       app.panels.close(); // the City View replaces the quick panel while it is open
-      show(city);
+      show(city, { fit: cv.fitEntry });
       return;
     }
     origCityPanel(city, ctx);
@@ -153,9 +162,9 @@ export async function install(app) {
     };
     app.setHighlight(cv.highlight);
     updateLegend(m);
-    // After the caller's own camera move (main.js selectCity(…, {fly: true}) flies to the city right after
-    // calling the panel), so the metro framing wins.
-    if (fit) queueMicrotask(() => { if (cv.model === m) fitMetro(m); });
+    // A camera applied by the core after the panel callback (notably URL "at") wins over the automatic fit.
+    const flight = app.cam.flight;
+    if (fit) queueMicrotask(() => { if (cv.model === m && app.cam.flight === flight) fitMetro(m); });
     app.hash.update();
     app.requestDraw();
     if (!cv.timer) startAnim();
@@ -241,30 +250,38 @@ export async function install(app) {
     if (el._cvSwipe) return;
     el._cvSwipe = true;
     let st = null;
-    el.addEventListener("pointerdown", (e) => {
-      if (e.pointerType === "mouse" || !app.isMobile() || !el.classList.contains("cv-dock")) return;
-      const fromHead = e.target.closest(".cv-grip, .cv-head");
-      if ((!fromHead && el.scrollTop > 0) || e.target.closest("button, a, input, summary")) return;
-      st = { y: e.clientY, id: e.pointerId, dy: 0, head: !!fromHead };
-    });
-    el.addEventListener("pointermove", (e) => {
-      if (!st || e.pointerId !== st.id) return;
-      st.dy = Math.max(0, e.clientY - st.y);
-      if (st.dy > 6 && (st.head || el.scrollTop <= 0)) {
-        el.classList.add("cv-dragging");
-        el.style.transform = `translateY(${st.dy}px)`;
-      }
-    });
-    const end = (e) => {
-      if (!st || e.pointerId !== st.id) return;
-      const dy = st.dy;
+    const reset = () => {
       st = null;
       el.classList.remove("cv-dragging");
       el.style.transform = "";
-      if (dy > 80 && app.mode === MODE) leave(true);
     };
-    el.addEventListener("pointerup", end);
-    el.addEventListener("pointercancel", end);
+    el._cvSwipeReset = reset;
+    el.addEventListener("pointerdown", (e) => {
+      const fromHead = e.target.closest(".cv-grip, .cv-head");
+      st = beginSheetSwipe({
+        pointerType: e.pointerType, mobile: app.isMobile(), dock: el.classList.contains("cv-dock"), head: !!fromHead,
+        scrollTop: el.scrollTop, control: !!e.target.closest("button, a, input, textarea, select, summary, [contenteditable=true]"),
+        pointerId: e.pointerId, clientY: e.clientY, active: !!st,
+      }) || st;
+    });
+    el.addEventListener("pointermove", (e) => {
+      const next = moveSheetSwipe(st, { pointerId: e.pointerId, clientY: e.clientY, scrollTop: el.scrollTop });
+      if (!next) return;
+      st = next.state;
+      el.classList.toggle("cv-dragging", next.dragging);
+      el.style.transform = next.dragging ? `translateY(${st.dy}px)` : "";
+    });
+    const end = (e, cancelled = false) => {
+      const result = finishSheetSwipe(st, { pointerId: e.pointerId, cancelled });
+      if (!result) return;
+      reset();
+      if (result.close && app.mode === MODE) leave(true);
+    };
+    el.addEventListener("pointerup", (e) => end(e));
+    el.addEventListener("pointercancel", (e) => end(e, true));
+    el.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" && e.target.closest("button, a, input, textarea, select, [contenteditable=true]")) e.stopPropagation();
+    });
   }
 
   // --- animation (the border's glow and marching line) -------------------------------------------------------------
@@ -292,13 +309,14 @@ export async function install(app) {
     const tip = document.getElementById("tooltip");
     if (!tip) return;
     for (const s of tip.querySelectorAll("span.muted")) {
-      if (s.textContent !== "Click to open the city") continue;
+      const chineseCity = hoverCity && app.data.nation.country === "CN" && s.textContent.startsWith("点击查看");
+      if (s.textContent !== "Click to open the city" && !chineseCity) continue;
       if (hoverCity === cv.city) {
         const br = s.previousSibling;
         if (br && br.nodeName === "BR") br.remove();
         s.remove();
       } else {
-        s.textContent = "Click to open its City View";
+        s.textContent = app.data.nation.country === "CN" ? "点击切换 City View" : "Click to open its City View";
       }
     }
   });
@@ -317,20 +335,38 @@ export async function install(app) {
         queueMicrotask(() => app.mode === MODE && app.setMode(null));
         return;
       }
-      cv.prevCam = { x: app.cam.x, y: app.cam.y, scale: app.cam.scale };
-      cv.fromPreview = app.state.selectedCity === city && !!app.panels.element && !app.panels.element.hidden;
+      const entry = cityEntryState({
+        camera: app.cam, selectedCity: app.state.selectedCity, city,
+        quickPanelOpen: !!app.panels.element && !app.panels.element.hidden,
+        resourcesAvailable: !!app.w.resources, showResources: app.state.showResources,
+      });
+      cv.prevCam = entry.prevCam;
+      cv.fromPreview = entry.fromPreview;
+      cv.resForced = entry.forceResources;
       cv.restoreCam = true;
       cv.city = null;
+      cv.fitEntry = !p?.explicitCamera;
+      const explicitCamera = p?.explicitCamera ? (app.cam.flight
+        ? { x: app.cam.flight.x1, y: app.cam.flight.y1, scale: app.cam.flight.s1 }
+        : { ...entry.prevCam }) : null;
       document.body.classList.add("cv-on");
-      if (app.w.resources && !app.state.showResources) {
-        cv.resForced = true;
-        app.setShowResources(true);
-      }
+      if (entry.forceResources) app.setShowResources(true);
       if (app.state.selectedCity !== city) app.selectCity(city, { fly: false }); // → app.panels.city → show()
       else {
         app.panels.close();
-        show(city);
+        show(city, { fit: cv.fitEntry });
       }
+      cv.fitEntry = true;
+      if (explicitCamera) queueMicrotask(() => {
+        if (app.mode !== MODE || cv.city !== city) return;
+        app.cam.stop();
+        app.cam.x = explicitCamera.x;
+        app.cam.y = explicitCamera.y;
+        app.cam.scale = explicitCamera.scale;
+        app.cam.clamp();
+        app.hash.update();
+        app.requestDraw();
+      });
       startAnim();
       const tip = document.getElementById("tooltip");
       if (tip) tipObserver.observe(tip, { childList: true, subtree: true, characterData: true });
@@ -346,9 +382,9 @@ export async function install(app) {
         banners.set(null);
         tipObserver.disconnect();
         if (cv.dock) {
+          cv.dock._cvSwipeReset?.();
           cv.dock.classList.remove("cv-dock");
           cv.dock.onscroll = null;
-          cv.dock.style.transform = "";
         }
         app.ui.undock("right");
         cv.dock = null;
@@ -357,10 +393,9 @@ export async function install(app) {
         document.body.classList.remove("cv-on");
         if (app.state.highlight === cv.highlight) app.setHighlight(null);
         cv.highlight = null;
-        if (cv.resForced) {
-          cv.resForced = false;
-          if (app.state.showResources) app.setShowResources(false);
-        }
+        const restore = resourceRestore(cv.resForced, app.state.showResources);
+        cv.resForced = false;
+        if (restore != null) app.setShowResources(restore);
         if (cv.restoreCam && cv.prevCam) {
           const p = cv.prevCam;
           app.cam.flyTo(p.x, p.y, p.scale, 700);
@@ -372,6 +407,7 @@ export async function install(app) {
           if (cv.fromPreview) {
             origCityPanel(city, lastCtx || fallbackCtx());
             addOpenButton(city);
+            if (cv.restoreCam) app.panels.element.querySelector(".cv-open")?.focus({ preventScroll: true });
           } else app.clearSelection();
         }
       } finally {
@@ -427,21 +463,30 @@ export async function install(app) {
   app.hash.register("view", {
     get: () => (app.mode === MODE && cv.city ? "city" : null),
     set(v) {
+      const city = cityHashTarget(v, app.state.selectedCity);
       if (v === "city") {
-        const city = app.state.selectedCity;
         if (!city) return;
-        if (app.mode !== MODE) app.setMode(MODE, { id: city.id });
-        else if (cv.city !== city) show(city);
+        const explicitCamera = validCameraParameter(app.hash.value("at"));
+        if (app.mode !== MODE) app.setMode(MODE, { id: city.id, explicitCamera });
+        else if (cv.city !== city) show(city, { fit: !explicitCamera });
       } else if (app.mode === MODE) {
         cv.restoreCam = false; // the URL's own camera ("at") wins
         app.setMode(null);
       }
     },
   });
+  queueMicrotask(() => {
+    const request = pendingEntry;
+    pendingEntry = null;
+    if (request && app.mode !== MODE && app.state.selectedCity?.id === request.city) {
+      app.setMode(MODE, { id: request.city, explicitCamera: request.explicitCamera });
+    }
+  });
 
   // A dock-width change on resize (desktop) keeps the dock proportionate.
   let rz = 0;
   addEventListener("resize", () => {
+    cv.dock?._cvSwipeReset?.();
     clearTimeout(rz);
     rz = setTimeout(() => {
       if (app.mode === MODE && cv.dock && !app.isMobile()) app.ui.dock("right", { width: dockWidth(), label: `City View: ${cv.city?.name || ""}` });

@@ -2,7 +2,9 @@
 
 **文明风格的中国真实数据战略地图：从全国地理与行政区划，到统计、资源、交通、土地覆盖和城市细节。**
 
-当前透镜交互验收基线：**Phase 5Y · 现有 20 透镜注册表、格式化、picker/recents 与年份语义**
+当前城市交互验收基线：**Phase 5Z · City View 进入/退出、深链、相机/资源恢复与移动 sheet**
+
+透镜交互验收基线：**Phase 5Y · 现有 20 透镜注册表、格式化、picker/recents 与年份语义**
 
 当前土地覆盖验收基线：**Phase 5W · 山西土地覆盖及扩展缓存**
 
@@ -210,6 +212,19 @@ python3 -m pipeline check
 ---
 
 ## 验收与复现证据
+
+### Phase 5Z City View 状态、相机与移动 sheet 验收
+
+| 检查 | 实测结果 |
+|---|---:|
+| 新增纯状态测试 / 完整 JS 单元 | **13/13；49/49 PASS** |
+| 真实 Chromium / 独立 JPEG 审计 | **62/62 assertions；4/4 PASS** |
+| 全部 JS/MJS 语法 / HTTP | **152/152；106/106 PASS** |
+| 生产契约 / 根 MVP | **16/16；15/15 PASS** |
+| Phase 5W 独立回归 | **74/74 Chromium；4/4 media audit** |
+| 生产 JSON / 保护文档 | **17/17 逐字节一致；保护 SHA-256 不变** |
+
+实测覆盖地图、搜索、报告、quick panel、深链/reload、Back/Forward、peer/neighbour、Escape/close/outside/province、资源与初始相机恢复、真实 canvas 像素、390×844 触摸和 844×390 旋转。修复了异步安装丢失 `view=city`、显式 `at` 被自动框选覆盖、`pointercancel` 误关闭、中国 sheet 缺少 grip 及中文城市 tooltip 误导。详见 [Phase 5Z 报告](full/docs/PHASE5Z_REPORT.md)。本项不代表 City View 其他数据丰富章节已完成。
 
 ### Phase 5Y 现有透镜注册表、recents 与年份语义验收
 

@@ -112,6 +112,7 @@ npm run test:http
 npm run test:browser
 npm run test:browser:phase5x
 npm run test:browser:phase5y
+npm run test:browser:phase5z
 npm run test:browser:phase5t
 npm run test:browser:phase6b
 node web/dev/trailer/mp4.test.js
