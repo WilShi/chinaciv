@@ -128,6 +128,11 @@ jobs:
         env:
           CHINACIV_OUT: ${{ github.workspace }}/out
         run: npm run test:browser:phase5ag
+      - name: Real Chromium Phase 5AH DPR2, compact layout and Chinese fallback acceptance
+        working-directory: full
+        env:
+          CHINACIV_OUT: ${{ github.workspace }}/out
+        run: npm run test:browser:phase5ah
       - name: Real Chromium Phase 5T drawing acceptance
         working-directory: full
         env:

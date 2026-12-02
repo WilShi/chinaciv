@@ -20,6 +20,7 @@ import { validCitySection } from "./sections.js";
 import { icon } from "../../ui/icon.js";
 import { esc } from "../../format.js";
 import { beginSheetSwipe, cityEntryHash, cityEntryState, cityHashTarget, finishSheetSwipe, moveSheetSwipe, resourceRestore, validCameraParameter } from "./state.js";
+import { compactDockWidth } from "../../app/layout.js";
 
 const MODE = "city";
 const CSS_HREF = new URL("../../../css/cityview.css", import.meta.url).href;
@@ -119,7 +120,8 @@ export async function install(app, { initialHash = location.hash, didNavigate = 
   // --- showing a city -------------------------------------------------------------------------------------------
   function dockWidth() {
     const w = innerWidth;
-    return w >= 1500 ? 470 : w >= 1100 ? 430 : Math.max(340, Math.round(w * 0.42));
+    const fallback = w >= 1500 ? 470 : w >= 1100 ? 430 : Math.max(340, Math.round(w * 0.42));
+    return compactDockWidth(w, innerHeight, fallback);
   }
 
   function show(city, { fit = true } = {}) {

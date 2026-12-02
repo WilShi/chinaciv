@@ -22,6 +22,7 @@ import { initShare } from "./app/share.js";
 import { shareFileName, snapshotLayers } from "./app/shareCore.js";
 import { initHelp } from "./app/help.js";
 import { installChina, showChinaRecord } from "./app/china.js";
+import { COMPACT_LANDSCAPE_QUERY, compactDockWidth } from "./app/layout.js";
 
 const { drawStatic, drawOverlay, OCEAN_BG } = mapRender;
 
@@ -51,7 +52,7 @@ const CACHE_MARGIN = 160; // css px of map rendered beyond each edge of the view
 const PAN_LEAD = 0.6; // a pan that runs off the cache re-renders it shifted this share of the margin ahead
 const DOUBLE_MS = 260;
 const SELECT_ANIM_MS = 33; // ~30 fps while a state's border highlight animates
-const isMobile = () => matchMedia("(max-width: 700px)").matches;
+const isMobile = () => matchMedia("(max-width: 700px)").matches && !matchMedia(COMPACT_LANDSCAPE_QUERY).matches;
 
 async function main() {
   const [world, cities, nation, lenses, sources, resources, statesData] = await Promise.all([
@@ -448,7 +449,9 @@ async function main() {
       return { x0: 0, y0: TOPBAR_H, x1: cam.w, y1: sheet ? cam.h * 0.45 : cam.h - 56 };
     }
     const dl = d.l, dr = d.r;
-    const x1 = cam.w - dr - (panelOpen && cam.w > 760 ? PANEL_W : 0);
+    const compact = matchMedia(COMPACT_LANDSCAPE_QUERY).matches;
+    const panelW = compact ? compactDockWidth(cam.w, cam.h, 0) + 24 : PANEL_W;
+    const x1 = cam.w - dr - (panelOpen && (cam.w > 760 || compact) ? panelW : 0);
     return { x0: Math.min(dl, x1 - 100), y0: TOPBAR_H, x1, y1: cam.h };
   }
 

@@ -2,6 +2,8 @@
 
 **文明风格的中国真实数据战略地图：从全国地理与行政区划，到统计、资源、交通、土地覆盖和城市细节。**
 
+当前 DPR2/紧凑布局验收基线：**Phase 5AH · 真实 DPR2、720×450/512×384 等效布局代理、中文系统字体回退与 Share PNG 的限定 Chromium 验收**
+
 当前移动/键盘/减弱动态验收基线：**Phase 5AG · 限定全国/quick、Energy、南京 City View/Landcover 与现有菜单的 Chromium 移动、键盘和 reduced-motion 修复**
 
 当前深链/历史验收基线：**Phase 5AF · 现有 lens/place/Advisor/City View/layer/band/filter 深链、Back/Forward 与 flight reload**
@@ -217,6 +219,21 @@ python3 -m pipeline check
 
 ## 验收与复现证据
 
+### Phase 5AH 限定 DPR2、等效紧凑布局与中文字体回退验收
+
+| 检查 | 实测结果 |
+|---|---:|
+| 新增 compact-layout 单元测试 / 完整 JS 单元 | **3/3；102/102 PASS** |
+| 真实 Chromium / 独立 JPEG 审计 | **64/64 assertions；4/4 PASS** |
+| 全部 JS/MJS 语法 / HTTP | **182/182；112/112 PASS** |
+| 根及 full 生产契约 / 根 MVP | **PASS + 16/16；15/15 PASS** |
+| Phase 5Z/5AA/5AB/5AD/5AE/5AF/5AG/5AC 独立回归 | **783/783 Chromium；35/35 media audit** |
+| 生产 JSON / 保护文档 | **17/17 逐字节一致；保护 SHA-256 不变** |
+
+真实基线在 **512×384** 复现 quick/City View/Energy 底部 sheet 仅留下 **132.8 CSS px** 可用地图高度的问题；最小修复仅在 480–700 px 宽且高度不超过 500 px 的紧凑横屏保留 240–300 px 侧 dock，修复后 City View/Energy 可用地图为 **272×344**，390×844 手机与 844×390 既有路径不变。真实 `deviceScaleFactor: 2` 覆盖主图/minimap backing、指针/触摸、相机/像素、resize、中文“南京”搜索、City View cell `8635` / `35,721`、Energy wind-only ≥1000 MW 和实际 Share 1600×900 PNG；CDP 确认可见中文使用系统 WenQuanYi Zen Hei 回退。四张 quality=90 JPEG 在 **64/64** 后写入并独立审计。详见 [Phase 5AH 报告](full/docs/PHASE5AH_REPORT.md)。
+
+**720×450 与 512×384 只是 1440×900 与 1024×768 的 effective 200% CSS layout proxy，不是实际 browser zoom。** 本项仍为限定范围；非 Chromium、真实 200% browser zoom、完整 DPR2 矩阵、真实屏幕阅读器、完整 axe/Almanac/所有数据章节、全国 WorldCover、公开地图合规和 reference 对照均未签收。
+
 ### Phase 5AG 限定移动、键盘与 reduced-motion 验收
 
 | 检查 | 实测结果 |
@@ -371,6 +388,7 @@ node web/dev/trailer/mp4.test.js
 - [Phase 5W：山西土地覆盖及扩展缓存验收](full/docs/PHASE5W_REPORT.md)
 - [Phase 5X：透镜直方图 band、分类隔离与边界验收](full/docs/PHASE5X_REPORT.md)
 - [Phase 5AG：限定移动、键盘与 reduced-motion 验收](full/docs/PHASE5AG_REPORT.md)
+- [Phase 5AH：限定 DPR2、等效紧凑布局与中文字体回退验收](full/docs/PHASE5AH_REPORT.md)
 - [完整预告片发布与媒体验收](full/docs/TRAILER_RELEASE_REPORT.md)
 - [数据契约](full/docs/DATA_CONTRACTS.md)
 - [来源、年份与复核说明](docs/DATA_SOURCES_FULL.md)

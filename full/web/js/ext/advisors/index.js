@@ -14,6 +14,7 @@ import { esc, el } from "./core/util.js";
 import { icon } from "../../ui/icon.js";
 import { mountChinaAdvisor } from "./china.js";
 import { parseCamera } from "../../app/urlstate.js";
+import { compactDockWidth } from "../../app/layout.js";
 
 export const ADVISORS = [
   { id: "energy", name: "能源与资源", role: "能源顾问", color: "#d98a2b", dark: "#3a1f08", blurb: "WRI 电厂与 MRDS 矿床记录。", load: () => import("./views/energy.js") },
@@ -41,7 +42,8 @@ const COUNCIL = (() => {
   return g;
 })();
 // 460 px, narrower below 1200 px wide so the whole country still fits beside the dock (matches advisors.css).
-const dockW = () => (innerWidth >= 1200 ? 460 : Math.round(Math.min(460, Math.max(340, innerWidth * 0.38))));
+const dockW = () => compactDockWidth(innerWidth, innerHeight,
+  innerWidth >= 1200 ? 460 : Math.round(Math.min(460, Math.max(340, innerWidth * 0.38))));
 
 function injectCss() {
   if (document.getElementById("advisors-css")) return;

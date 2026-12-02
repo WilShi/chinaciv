@@ -9,6 +9,7 @@
 //
 // main.js assembles the full `app` (see its "extension API" section); the exact surface is documented there.
 import { parseHash, formatHash } from "./urlstate.js";
+import { COMPACT_LANDSCAPE_QUERY } from "./layout.js";
 import { icon } from "../ui/icon.js";
 import { hasIcon } from "../icons.js";
 import { esc } from "../format.js";
@@ -290,7 +291,7 @@ export function createModes(app) {
 export function createUi(app, { toast, onLayout }) {
   const docks = { left: null, right: null };
   const widths = { left: 0, right: 0 };
-  const isPhone = () => matchMedia("(max-width: 700px)").matches;
+  const isPhone = () => matchMedia("(max-width: 700px)").matches && !matchMedia(COMPACT_LANDSCAPE_QUERY).matches;
 
   const open = { left: false, right: false };
   function layout() {
