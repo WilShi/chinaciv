@@ -18,7 +18,7 @@ const DIS_COLOR = { hurricane: "#4f9ad6", flood: "#2fa4b8", fire: "#e8774a", sev
 
 export async function mount(ctx) {
   const { app, data, el, link } = ctx;
-  const disastersP = app.loadData("disasters").catch(() => null); // lazy: only this advisor needs it
+  const disastersP = app.loadData("disasters"); // lazy: only this advisor needs it
   const won = await app.loadData("wonders");
   const { states: stLevel, counties } = data.levels;
   const lensFaith = app.lensById?.get("faith"), lensTrad = app.lensById?.get("faith_tradition");
@@ -209,6 +209,11 @@ export async function mount(ctx) {
     else drawDisasters(dis);
     drawTiles(dis);
     drawSources(dis);
+  }, () => {
+    if (!active()) return;
+    dSec.innerHTML = `<p class="adv-empty" data-optional-error>disasters.json 请求失败；不重试、不把失败当成无事件。</p>`;
+    drawTiles(null);
+    drawSources(null);
   });
 
   function drawDisasters(D) {

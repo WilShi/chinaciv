@@ -2,6 +2,8 @@
 
 **文明风格的中国真实数据战略地图：从全国地理与行政区划，到统计、资源、交通、土地覆盖和城市细节。**
 
+当前加载生命周期验收基线：**Phase 5AL · 真实 optional 404/null/500/坏 JSON/网络失败、共享 Promise 终态、scoped degradation、核心 fatal 与四图独立复核的限定 Chromium 验收**
+
 当前打包验收基线：**Phase 5AK · deterministic outer/source ZIP、真实 Help 下载/解压、非根 subpath、下载源码 dev 页面与四图独立媒体审计的限定 Chromium 验收**
 
 当前 Almanac 验收基线：**Phase 5AJ · 现有九页 canonical deep links/history、真实入口、键盘/焦点/移动滚动与生成元数据的限定 Chromium 验收**
@@ -225,6 +227,21 @@ python3 -m pipeline check
 
 ## 验收与复现证据
 
+### Phase 5AL 限定可选数据失败生命周期与 scoped degradation 验收
+
+| 检查 | 实测结果 |
+|---|---:|
+| 未修改真实 API before / focused | **12/12 before；6/6 focused PASS** |
+| 真实 Chromium / 独立媒体审计 | **41/41 assertions；4/4 PASS** |
+| 全部 JS / 语法 / HTTP | **119/119；196/196；114/114 PASS** |
+| 根及 full 生产契约 / 根 MVP | **PASS + 16/16；15/15 PASS** |
+| Phase 5AA/5AC/5AF/5AB/5AD/5AK 独立回归 | **584/584 Chromium；27/27 media/PNG audit** |
+| 生产 JSON / 保护文档 | **17/17 逐字节一致；保护 SHA-256 不变** |
+
+真实 before 证明生产 `app.loadData` 曾把 500、坏 JSON 和 network abort 吞成 `null/unavailable`，且把合法 `0` 误报为 unavailable；Phase 5AA 旧 500 分支只是测试内 override。最小修复保留 404/200 `null` 的 unavailable 契约，让其他失败以同一个缓存 rejected Promise 进入 `failed`，每个名字仅一次请求、一次终态事件、不自动重试，并保留真实 `0/false/[]/{}`。City View、Advisor、layers、eager 与搜索均实测 scoped degradation；核心 404/坏 JSON 继续显示可操作中文 fatal。四张 quality=90 JPEG 只在全部断言后写入，并由另一 Chromium 进程 decode、重放 final UI/frame 且逐字节一致。详见 [Phase 5AL 报告](full/docs/PHASE5AL_REPORT.md)。
+
+本项为 **PARTIAL / bounded VERIFIED**：只覆盖本地真实 HTTP + Chromium 149 的已列 fault/consumer 范围。全国 WorldCover、公开地图合规、reference、公开部署、非 Chromium、真实屏幕阅读器、完整设备矩阵和本阶段完整离线重建仍未完成；没有 push 或部署。
+
 ### Phase 5AK 限定确定性打包、真实下载与解压运行验收
 
 | 检查 | 实测结果 |
@@ -432,6 +449,7 @@ node web/dev/trailer/mp4.test.js
 
 ### 主要报告
 
+- [Phase 5AL：真实可选数据失败生命周期、scoped degradation 与核心 fatal](full/docs/PHASE5AL_REPORT.md)
 - [Phase 5AK：确定性打包、Help 下载、解压 subpath 与源码 dev 页面](full/docs/PHASE5AK_REPORT.md)
 - [Phase 5D：全国地级几何](full/docs/PHASE5D_REPORT.md)
 - [Phase 5E：全国县级几何与缺口审计](full/docs/PHASE5E_REPORT.md)

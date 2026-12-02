@@ -79,7 +79,11 @@ export function install(app) {
     },
   };
   app.registerStaticLayer(earthquakeLayer);
-  app.loadData("disasters").then((doc) => { earthquakeEvents = doc?.events || []; earthquakeVersion++; app.requestDraw(); });
+  app.loadData("disasters").then((doc) => {
+    earthquakeEvents = doc?.events || [];
+    earthquakeVersion++;
+    app.requestDraw();
+  }, (err) => console.warn("map layers: disasters failed to load", err));
 
   // For debugging and the gallery: the model and switches.
   app.mapArt = { model, on, layers, earthquakeLayer, get earthquakeEvents() { return earthquakeEvents; } };

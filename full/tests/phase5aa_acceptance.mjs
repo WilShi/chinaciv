@@ -337,28 +337,26 @@ try {
   await fault.route("**/data/districts.json", (route) => route.fulfill({ status: 404, contentType: "application/json", body: "null" }));
   await fault.route("**/data/citizens.json", (route) => route.fulfill({ status: 500, contentType: "application/json", body: "{}" }));
   await ready(fault);
-  await fault.evaluate(() => {
-    const app = window.__app, original = app.loadData.bind(app);
-    let rejectedRequest = null;
-    app.loadData = (name) => {
-      if (name !== "citizens") return original(name);
-      if (!rejectedRequest) {
-        app.dataStatus.citizens = "loading";
-        rejectedRequest = fetch("data/citizens.json").then((response) => {
-          if (!response.ok) throw new Error(`test-only HTTP ${response.status}`);
-          return response.json();
-        }).then((data) => { app.dataStatus.citizens = "ready"; return data; }, (error) => { app.dataStatus.citizens = "failed"; throw error; });
-      }
-      return rejectedRequest;
-    };
-  });
   await fault.evaluate((id) => window.__app.cityView.open(window.__app.cityById.get(id), { section: "resources" }), NANJING);
   await waitOptional(fault);
   check("a 404 optional file is visibly unavailable, distinct from a rejected request", await fault.locator("[data-districts]").getAttribute("data-optional-state") === "unavailable"
     && (await fault.locator("[data-districts]").innerText()).includes("不可用") && await fault.evaluate(() => window.__app.dataStatus.districts === "unavailable"), await fault.locator("[data-districts]").innerText());
-  check("the test-only 500 request is visibly failed and never converted to zero or empty data", await fault.locator("[data-citizens]").getAttribute("data-optional-state") === "failed"
+  check("the real production 500 request is visibly failed and never converted to zero or empty data", await fault.locator("[data-citizens]").getAttribute("data-optional-state") === "failed"
     && await fault.locator("[data-citizens] [data-optional-error]").count() === 1 && (await fault.locator("[data-citizens]").innerText()).includes("请求失败")
-    && await fault.evaluate(() => window.__app.dataStatus.citizens === "failed"), await fault.locator("[data-citizens]").innerText());
+    && await fault.evaluate(() => window.__app.dataStatus.citizens === "failed" && window.__app.data.citizens === null), await fault.locator("[data-citizens]").innerText());
+  cacheEvidence.fault = await fault.evaluate(async () => {
+    const app = window.__app, failed = app.loadData("citizens"), missing = app.loadData("districts");
+    let rejection = null;
+    try { await failed; } catch (error) { rejection = String(error.message || error); }
+    return {
+      sameFailed: failed === app.loadData("citizens"), sameMissing: missing === app.loadData("districts"), rejection,
+      missing: await missing, failedStatus: app.dataStatus.citizens, missingStatus: app.dataStatus.districts,
+    };
+  });
+  check("real 500/404 calls share cached rejected/fulfilled Promises and do not refetch", cacheEvidence.fault.sameFailed && cacheEvidence.fault.sameMissing
+    && cacheEvidence.fault.rejection.includes("HTTP 500") && cacheEvidence.fault.missing === null
+    && cacheEvidence.fault.failedStatus === "failed" && cacheEvidence.fault.missingStatus === "unavailable"
+    && Object.values(requestCounts.fault).every((count) => count === 1), { cache: cacheEvidence.fault, requests: requestCounts.fault });
   check("a real empty city-resource relationship remains an honest empty state", await fault.locator('[data-sec="resources"] [data-empty]').count() === 1
     && (await fault.locator('[data-sec="resources"]').innerText()).includes("没有可靠的城市行政区成员关系"), await fault.locator('[data-sec="resources"]').innerText());
   check("fault injection produced exactly the expected 404 and 500 and no other failed request", expectedFaultResponses.length === 2
@@ -429,7 +427,7 @@ try {
     auditMatrix: [
       { area: "seven Chinese tabs, accessible names/controls, sticky alignment, bidirectional spy and keyboard", status: "covered with real production UI; generic six-tab IDs retained by shared pure tests" },
       { area: "programmatic and quick-panel actions, section load/reload/Back/Forward/invalid/missing", status: "covered; explicit section only, ordinary Phase 5Z hashes unchanged" },
-      { area: "optional Promise cache, loading/ready/unavailable/empty/failed and delayed stale-host protection", status: "covered; production requests counted once, labelled 404/500 fault fixtures separated" },
+      { area: "optional Promise cache, loading/ready/unavailable/empty/failed and delayed stale-host protection", status: "covered; production app.loadData handles the labelled real 404/500 routes, with cached rejected/fulfilled Promises counted once" },
       { area: "ResizeObserver async alignment, wheel cancellation, repeated transitions and teardown", status: "pure lifecycle fixtures plus real delayed Chromium frames" },
       { area: "390×844/844×390 touch, rotation, active-tab visibility, source/close and Phase 5Z swipe regression", status: "covered here and by the required separate Phase 5Z rerun" },
       { area: "demographics, district catalogue, resource membership, compare metrics and other §6 data rows", status: "not claimed; no production JSON or statistical records changed" },

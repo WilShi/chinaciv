@@ -50,7 +50,7 @@ export function initSearch(opts) {
       }
       return data;
     }).catch(() => {
-      adminState = "unavailable";
+      adminState = "failed";
       pendingEnter = null;
       results = query(input.value);
       render();
@@ -79,7 +79,8 @@ export function initSearch(opts) {
 
   function render() {
     const status = adminState === "loading" && input.value.trim() ? `<div class="sr-empty sr-status" role="status">正在按需加载地级/县级几何…</div>`
-      : adminState === "unavailable" && input.value.trim() ? `<div class="sr-empty sr-status" role="status">admin_areas.json 不可用；省份与城市搜索仍可用</div>` : "";
+      : adminState === "unavailable" && input.value.trim() ? `<div class="sr-empty sr-status" role="status">admin_areas.json 不可用；省份与城市搜索仍可用</div>`
+        : adminState === "failed" && input.value.trim() ? `<div class="sr-empty sr-status" role="status" data-admin-error>admin_areas.json 加载失败；省份与城市搜索仍可用</div>` : "";
     if (!results.length) {
       box.innerHTML = input.value.trim() ? `${adminState === "loading" ? "" : `<div class="sr-empty">没有匹配“${esc(input.value.trim())}”的省份、城市或已接入地级/县级几何</div>`}${status}` : "";
       box.hidden = !input.value.trim();

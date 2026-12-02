@@ -336,7 +336,7 @@ function footer(m) {
 
 /**
  * Fill the dock. handlers: {onClose, onState(idx), onPeer(id), onSite(site), onSiteHover(site|null), onPedia,
- * loadCounties() → Promise<counties.json|null>, loadData(name) → Promise<data|null>, onDistricts(list)} (the
+ * loadCounties() → Promise<counties.json|null>, loadData(name) → Promise<data|null> (rejects on failure), onDistricts(list)} (the
  * metro's districts once districts.json is in, for the map plaques).
  */
 export function goToSection(el, id) {
@@ -405,7 +405,7 @@ export function render(el, m, h) {
   const dHost = el.querySelector("[data-districts]");
   const typeSlot = el.querySelector("[data-ctype]");
   if (dHost) dHost.dataset.optionalState = "loading";
-  Promise.all([h.loadData?.("districts"), Promise.resolve(h.loadData?.("military")).catch(() => null)]).then(([dd, mil]) => {
+  Promise.all([h.loadData?.("districts"), h.loadData?.("military")]).then(([dd, mil]) => {
     if (!currentCityHost(el, generation, dHost)) return;
     dHost.dataset.optionalState = optionalDataState(dd);
     dHost.innerHTML = districtsHtml(m, dd ?? null, mil ?? null);

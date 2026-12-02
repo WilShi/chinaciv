@@ -23,13 +23,18 @@ import { shareFileName, snapshotLayers } from "./app/shareCore.js";
 import { initHelp } from "./app/help.js";
 import { installChina, showChinaRecord } from "./app/china.js";
 import { COMPACT_LANDSCAPE_QUERY, compactDockWidth } from "./app/layout.js";
+import { createDataLoader } from "./app/dataLoader.js";
 
 const { drawStatic, drawOverlay, OCEAN_BG } = mapRender;
 
 async function loadJSON(name, optional = false) {
   try {
     const r = await fetch(`data/${name}.json`);
-    if (!r.ok) throw new Error(`data/${name}.json: HTTP ${r.status}`);
+    if (!r.ok) {
+      const error = new Error(`data/${name}.json: HTTP ${r.status}`);
+      error.status = r.status;
+      throw error;
+    }
     return await r.json();
   } catch (err) {
     if (optional) return null;
@@ -39,9 +44,8 @@ async function loadJSON(name, optional = false) {
 
 // Optional data files (docs/DATA_CONTRACTS.md). Only these four small map-layer files are fetched after the
 // first frame. Heavy admin_areas/land_cover and all other optional files use the same app.loadData(name)
-// on-demand path when Explorer, Land, City View or search actually needs them. A missing file loads as null.
+// on-demand path when Explorer, Land, City View or search actually needs them. A 404/null loads as null; real failures reject.
 const EAGER_DATA = ["infrastructure", "military", "wonders", "trade"];
-const DATA_NAME = /^[a-z0-9_-]+$/;
 
 // render/snapshot.js draws a whole view into any canvas; optional, with a local fallback.
 const snapshotModule = import("./render/snapshot.js").catch(() => null);
@@ -1200,21 +1204,15 @@ async function main() {
   // --- extension API ---------------------------------------------------------------------------------------------
   // The `app` object handed to ext/*/install(app) and exposed as window.__app. See the README of this API in
   // app/api.js and the summary below; names here are a stable contract with the extensions in ext/.
-  const dataLoads = new Map(); // name → Promise<data | null>
-  const dataStatus = {}; // idle properties stay absent; consumers can distinguish loading from unavailable
-  function loadData(name) {
-    if (!DATA_NAME.test(String(name))) return Promise.reject(new Error(`loadData: bad name "${name}"`));
-    if (!dataLoads.has(name)) {
-      dataStatus[name] = "loading";
-      dataLoads.set(name, loadJSON(name, true).then((d) => {
-        app.data[name] = d ?? null;
-        dataStatus[name] = d ? "ready" : "unavailable";
-        events.emit("data", { name, data: app.data[name], status: dataStatus[name] });
-        return app.data[name];
-      }));
-    }
-    return dataLoads.get(name);
-  }
+  const dataStatus = {}; // idle properties stay absent; consumers can distinguish loading from terminal states
+  const loadData = createDataLoader({
+    load: (name) => loadJSON(name),
+    onStatus: (name, status) => { dataStatus[name] = status; },
+    onData: (event) => {
+      app.data[event.name] = event.data;
+      events.emit("data", event);
+    },
+  });
   function registerStaticLayer(l) {
     if (!l || !l.id || typeof l.draw !== "function") throw new Error("registerStaticLayer({id, z, draw(ctx, vp, w, o)})");
     const k = staticLayers.findIndex((x) => x.id === l.id);
@@ -1338,7 +1336,11 @@ async function main() {
   // geometry and land cover are deliberately not kicked here; their feature entry points await app.loadData.
   // (A timer backs up the frame callback, which never fires while the page is in a background tab.)
   let eagerKicked = false;
-  const kickEager = () => { if (!eagerKicked) { eagerKicked = true; EAGER_DATA.forEach((n) => loadData(n)); } };
+  const kickEager = () => {
+    if (eagerKicked) return;
+    eagerKicked = true;
+    EAGER_DATA.forEach((name) => loadData(name).catch((err) => console.warn(`optional data: ${name} failed to load`, err)));
+  };
   requestAnimationFrame(() => setTimeout(kickEager, 0));
   setTimeout(kickEager, 400);
   // Extensions load after the first frame is on its way; a missing extension folder is fine.
