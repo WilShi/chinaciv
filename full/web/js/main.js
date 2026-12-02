@@ -82,6 +82,12 @@ async function main() {
   const canvas = document.getElementById("map");
   const ctx = canvas.getContext("2d");
   const cam = new Camera(world.width, world.height);
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  cam.reducedMotion = reducedMotion.matches;
+  reducedMotion.addEventListener?.("change", (event) => {
+    cam.reducedMotion = event.matches;
+    requestDraw();
+  });
   let dpr = 1;
   let hits = [];
   let queued = false;
@@ -590,11 +596,13 @@ async function main() {
 
   function clearSelection() {
     const had = state.selectedCity || state.selectedState != null;
+    const restoreMapFocus = panelEl?.contains(document.activeElement);
     state.selectedCity = null;
     state.selectedState = null;
     app.panels.close();
     if (had) announce("Selection closed.");
     afterSelect();
+    if (restoreMapFocus) canvas.focus({ preventScroll: true });
   }
 
   let lastSelSig = "";
@@ -701,7 +709,7 @@ async function main() {
     states: w.raw.states.map((s, i) => ({ name: states?.[i]?.name || s.name, abbr: s.abbr, adcode: states?.[i]?.adcode || s.fips, fips: s.fips, name_en: s.name_en, aliases: states?.[i]?.aliases, population: states?.[i]?.population })),
     loadAdminAreas: () => loadData("admin_areas"),
     onPick(r) {
-      if (r.kind === "city") selectCity(r.city, { fly: true });
+      if (r.kind === "city") { selectCity(r.city, { fly: true }); focusPanel(); }
       else if (r.kind === "admin") events.emit("adminpick", { area: r.area });
       else selectState(r.index, { fly: true });
     },

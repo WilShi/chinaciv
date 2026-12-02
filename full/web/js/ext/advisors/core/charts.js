@@ -38,6 +38,7 @@ function wire(root, find, { onHover, onClick }) {
 
 const markHot = (root, key, cls = "hot") => {
   root.querySelectorAll(`.${cls}`).forEach((n) => n.classList.remove(cls));
+  if (cls === "sel") root.querySelectorAll("[data-key]").forEach((n) => n.setAttribute("aria-pressed", String(key != null && n.dataset.key === String(key))));
   if (key == null) return null;
   const n = root.querySelector(`[data-key="${CSS.escape(String(key))}"]`);
   n?.classList.add(cls);
@@ -55,14 +56,14 @@ export function barList(host, opts) {
   const max = opts.max ?? Math.max(1e-12, ...rows.map((r) => Math.abs(r.value) || 0));
   const root = document.createElement("div");
   root.className = `adv-bars${opts.diverging ? " div" : ""}${opts.compact ? " compact" : ""}`;
-  root.setAttribute("role", "list");
+  root.setAttribute("role", "group");
   if (opts.ariaLabel) root.setAttribute("aria-label", opts.ariaLabel);
   root.innerHTML = rows.length ? rows.map((r, i) => {
     const wv = fin(r.value) ? clamp(Math.abs(r.value) / max, 0, 1) * (opts.diverging ? 50 : 100) : 0;
     const neg = fin(r.value) && r.value < 0;
     const style = opts.diverging ? `${neg ? "right:50%" : "left:50%"};width:${wv.toFixed(2)}%` : `width:${wv.toFixed(2)}%`;
     const color = r.color ? `background:${esc(r.color)}` : "";
-    return `<button type="button" role="listitem" class="adv-bar${r.key === opts.selected ? " sel" : ""}" data-key="${esc(r.key)}" title="${esc([r.full || r.label, r.sub, r.text].filter(Boolean).join(" · "))}">
+    return `<button type="button" class="adv-bar${r.key === opts.selected ? " sel" : ""}" data-key="${esc(r.key)}" aria-pressed="${r.key === opts.selected}" title="${esc([r.full || r.label, r.sub, r.text].filter(Boolean).join(" · "))}">
       ${opts.rank ? `<span class="rk">${i + 1}</span>` : ""}${r.icon ? `<span class="ic" aria-hidden="true">${r.icon}</span>` : ""}
       <span class="lb">${esc(r.label)}${r.sub ? ` <span class="sub">${esc(r.sub)}</span>` : ""}</span>
       <span class="vl${r.tone ? " " + r.tone : ""}">${esc(r.text ?? "")}</span>
@@ -91,7 +92,7 @@ export function stackedBars(host, opts) {
   const max = opts.max ?? Math.max(1e-12, ...rows.map(totalOf));
   const root = document.createElement("div");
   root.className = "adv-stack";
-  root.setAttribute("role", "list");
+  root.setAttribute("role", "group");
   if (opts.ariaLabel) root.setAttribute("aria-label", opts.ariaLabel);
   root.innerHTML = rows.map((r) => {
     const tot = totalOf(r);
@@ -102,7 +103,7 @@ export function stackedBars(host, opts) {
       const wpc = (v / denom) * 100;
       return `<i data-part="${esc(k.key)}" style="width:${wpc.toFixed(3)}%;background:${esc(k.color)}" title="${esc(`${k.label}: ${opts.fmt ? opts.fmt(v, k) : v}`)}"></i>`;
     }).join("");
-    return `<button type="button" role="listitem" class="adv-srow" data-key="${esc(r.key)}" aria-label="${esc(`${r.label}: ${r.text ?? ""}`)}">
+    return `<button type="button" class="adv-srow" data-key="${esc(r.key)}" aria-pressed="false" aria-label="${esc(`${r.label}: ${r.text ?? ""}`)}">
       <span class="lb">${esc(r.label)}${r.sub ? ` <span class="sub">${esc(r.sub)}</span>` : ""}</span>
       <span class="st">${segs}</span><span class="vl">${esc(r.text ?? "")}</span></button>`;
   }).join("") || `<p class="adv-empty">No data.</p>`;
@@ -135,7 +136,7 @@ export function shareBar(host, opts) {
   root.innerHTML = `<div class="adv-share-bar" role="img" aria-label="${esc(parts.map((p) => `${p.label} ${((p.value / tot) * 100).toFixed(0)}%`).join(", "))}">
     ${parts.map((p) => `<i data-key="${esc(p.key)}" style="width:${((p.value / tot) * 100).toFixed(3)}%;background:${esc(p.color)}" title="${esc(`${p.label}: ${p.text ?? ""} (${((p.value / tot) * 100).toFixed(1)}%)`)}"></i>`).join("")}
   </div>
-  ${opts.legend === false ? "" : `<div class="adv-swatches" role="list">${parts.map((p) => `<button type="button" role="listitem" class="adv-sw${p.key === opts.selected ? " sel" : ""}" data-key="${esc(p.key)}">
+  ${opts.legend === false ? "" : `<div class="adv-swatches" role="group">${parts.map((p) => `<button type="button" class="adv-sw${p.key === opts.selected ? " sel" : ""}" data-key="${esc(p.key)}" aria-pressed="${p.key === opts.selected}">
     <i style="background:${esc(p.color)}"></i>${p.icon ? `<span class="ic" aria-hidden="true">${p.icon}</span>` : ""}<span class="lb">${esc(p.label)}</span>
     <span class="vl">${((p.value / tot) * 100).toFixed(p.value / tot < 0.01 ? 1 : 0)}%</span></button>`).join("")}</div>`}`;
   host.appendChild(root);
@@ -246,13 +247,12 @@ export function smallMultiples(host, opts) {
   const root = document.createElement("div");
   root.className = "adv-multiples";
   root.style.setProperty("--min", `${opts.min || 120}px`);
-  root.setAttribute("role", "list");
+  root.setAttribute("role", "group");
   for (const it of opts.items || []) {
     const c = document.createElement("button");
     c.type = "button";
     c.className = "adv-mult";
     c.dataset.key = it.key;
-    c.setAttribute("role", "listitem");
     c.innerHTML = `<span class="lb">${esc(it.label)}${it.sub ? ` <span class="sub">${esc(it.sub)}</span>` : ""}</span><span class="body"></span>`;
     opts.render?.(c.querySelector(".body"), it);
     root.appendChild(c);

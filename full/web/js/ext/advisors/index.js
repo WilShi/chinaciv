@@ -63,6 +63,9 @@ export function install(app) {
   let lastId = null;
   let framedFor = null; // the advisor the map was last framed for
   let prevCam = null; // the camera when the advisors opened
+  let returnFocus = null;
+  let focusOnShow = false;
+  let suspendedPanel = null;
   const link = createLinker(app);
   const tip = createMapTip();
   const canvas = document.getElementById("map");
@@ -72,7 +75,12 @@ export function install(app) {
   // --- top-bar button ---------------------------------------------------------------------------------------------
   const btn = app.ui.addTopButton({
     id: "btn-advisors", icon: "g-people", label: "顾问", title: "九位顾问与 Explorer：探索真实中国核心数据",
-    onClick: () => (app.mode === "advisor" ? app.setMode(null) : app.setMode("advisor", { id: lastId })),
+    onClick: () => {
+      if (app.mode === "advisor") return app.setMode(null);
+      returnFocus = btn;
+      focusOnShow = true;
+      app.setMode("advisor", { id: lastId });
+    },
   });
   if (btn) {
     btn.innerHTML = `<svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5 3 7v2h18V7z" fill="currentColor"/><path d="M5 10.5h2.6v7H5zM10.7 10.5h2.6v7h-2.6zM16.4 10.5H19v7h-2.6zM3.5 19h17v2.5h-17z" fill="currentColor"/></svg><span class="lbl">顾问</span>`;
@@ -164,6 +172,12 @@ export function install(app) {
       b.tabIndex = on || (!adv && b === root.querySelector(".adv-tabs [role=tab]")) ? 0 : -1;
     });
     root.querySelector(".adv-council-btn").setAttribute("aria-pressed", String(!adv));
+    if (focusOnShow) {
+      focusOnShow = false;
+      requestAnimationFrame(() => {
+        if (my === token && app.mode === "advisor") (root.querySelector(`.adv-tabs [data-adv="${current}"]`) || root.querySelector(".adv-council-btn"))?.focus({ preventScroll: true });
+      });
+    }
     teardownView();
     // Every advisor is national in scope: frame the whole country beside the dock when one opens (or the council
     // first appears), not when the same advisor is re-shown with new parameters.
@@ -308,7 +322,18 @@ export function install(app) {
   app.registerMode("advisor", {
     enter(params) {
       // Remember where the camera was when the advisors opened (not on a switch between advisors), to fly back on exit.
-      if (!pendingTeardown && !current) prevCam = { x: app.cam.x, y: app.cam.y, scale: app.cam.scale };
+      if (!pendingTeardown && !current) {
+        prevCam = { x: app.cam.x, y: app.cam.y, scale: app.cam.scale };
+        returnFocus ||= document.activeElement;
+        const panel = app.panels.element;
+        if (panel && !panel.hidden) {
+          suspendedPanel = {
+            panel, html: panel.innerHTML, city: app.state.selectedCity, state: app.state.selectedState,
+          };
+          panel.hidden = true;
+          document.body.classList.remove("panel-open");
+        }
+      }
       pendingTeardown = false;
       show(params?.id && byId.has(params.id) ? params.id : null, params);
     },
@@ -333,10 +358,21 @@ export function install(app) {
         // Leave the left dock alone if another mode has already put its own content there.
         const d = dock, root = d?.querySelector(".adv-root");
         dock = null;
-        if (!d || !root) return;
-        root.remove();
-        d.classList.remove("adv-dock");
-        if (!d.children.length) app.ui.undock("left");
+        if (d && root) {
+          root.remove();
+          d.classList.remove("adv-dock");
+          if (!d.children.length) app.ui.undock("left");
+        }
+        const suspended = suspendedPanel;
+        suspendedPanel = null;
+        if (suspended && app.mode == null && suspended.panel.isConnected && suspended.panel.innerHTML === suspended.html
+          && app.state.selectedCity === suspended.city && app.state.selectedState === suspended.state) {
+          suspended.panel.hidden = false;
+          document.body.classList.add("panel-open");
+        }
+        const focus = returnFocus;
+        returnFocus = null;
+        if (app.mode == null && focus?.isConnected) focus.focus({ preventScroll: true });
       });
     },
     onEscape() {

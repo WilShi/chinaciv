@@ -2,6 +2,8 @@
 
 **文明风格的中国真实数据战略地图：从全国地理与行政区划，到统计、资源、交通、土地覆盖和城市细节。**
 
+当前移动/键盘/减弱动态验收基线：**Phase 5AG · 限定全国/quick、Energy、南京 City View/Landcover 与现有菜单的 Chromium 移动、键盘和 reduced-motion 修复**
+
 当前深链/历史验收基线：**Phase 5AF · 现有 lens/place/Advisor/City View/layer/band/filter 深链、Back/Forward 与 flight reload**
 
 当前城市交互验收基线：**Phase 5Z · City View 进入/退出、深链、相机/资源恢复与移动 sheet**
@@ -215,6 +217,19 @@ python3 -m pipeline check
 
 ## 验收与复现证据
 
+### Phase 5AG 限定移动、键盘与 reduced-motion 验收
+
+| 检查 | 实测结果 |
+|---|---:|
+| 新增 Camera 状态测试 / 完整 JS 单元 | **4/4；99/99 PASS** |
+| 真实 Chromium / 独立 JPEG 审计 | **92/92 assertions；4/4 PASS** |
+| 全部 JS/MJS 语法 / HTTP | **178/178；111/111 PASS** |
+| 根及 full 生产契约 / 根 MVP | **PASS + 16/16；15/15 PASS** |
+| Phase 5Z/5AA/5AB/5AD/5AE/5AF/5AC 独立回归 | **691/691 Chromium；31/31 media audit** |
+| 生产 JSON / 保护文档 | **17/17 逐字节一致；保护 SHA-256 不变** |
+
+真实基线复现并修复了 reduced-motion 相机 flight、City View tab 语义、Energy chart button role 与焦点恢复、Map menu 激活后焦点丢失，以及 844×390 quick panel 与 Energy 同时占位导致可用地图仅约 110 px 的缺陷。390×844 touch、844×390 旋转、桌面键盘、加载前和运行中 reduced-motion 均通过真实操作、CDP accessibility tree + DOM/ARIA、相机和主画布像素检查。四张 quality=90 JPEG 只在 **92/92** 后写入并独立审计。详见 [Phase 5AG 报告](full/docs/PHASE5AG_REPORT.md)。本项仍为限定范围；完整 mobile/accessibility 保持 **PARTIAL**，不冒称非 Chromium、真实屏幕阅读器、完整 axe、全面 DPR2/200% zoom、完整 Almanac/所有数据章节、全国 WorldCover、公开地图合规或 reference 对照完成。
+
 ### Phase 5AF 现有功能深链与历史验收
 
 | 检查 | 实测结果 |
@@ -355,6 +370,7 @@ node web/dev/trailer/mp4.test.js
 - [Phase 5V：天津与河北土地覆盖及扩展缓存验收](full/docs/PHASE5V_REPORT.md)
 - [Phase 5W：山西土地覆盖及扩展缓存验收](full/docs/PHASE5W_REPORT.md)
 - [Phase 5X：透镜直方图 band、分类隔离与边界验收](full/docs/PHASE5X_REPORT.md)
+- [Phase 5AG：限定移动、键盘与 reduced-motion 验收](full/docs/PHASE5AG_REPORT.md)
 - [完整预告片发布与媒体验收](full/docs/TRAILER_RELEASE_REPORT.md)
 - [数据契约](full/docs/DATA_CONTRACTS.md)
 - [来源、年份与复核说明](docs/DATA_SOURCES_FULL.md)

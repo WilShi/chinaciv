@@ -414,3 +414,13 @@ body.adv-tip-on #tooltip { display: none !important; }
 .adv-olist li { margin: 2px 0; }
 .adv-olist b { font-weight: 600; color: var(--ink); }
 .adv-cols-chart svg { height: 110px; }
+
+@media (pointer: coarse) {
+  .adv-head .adv-close { width: 40px; height: 40px; }
+  .adv-council-btn, .adv-tabs button { min-width: 40px; min-height: 40px; }
+  .adv-tabs button .adv-emblem { width: 30px; height: 30px; }
+  .adv-bar, .adv-srow, .adv-mult { min-height: 44px; }
+  .adv-chip, .adv-mini, .adv-seg button { min-height: 36px; }
+  .adv-slider label { min-height: 44px; }
+  .adv-slider input { height: 32px; }
+}

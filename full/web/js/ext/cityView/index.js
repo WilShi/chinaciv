@@ -422,7 +422,10 @@ export async function install(app, { initialHash = location.hash, didNavigate = 
             origCityPanel(city, lastCtx || fallbackCtx());
             addOpenButton(city);
             if (cv.restoreCam) app.panels.element.querySelector(".cv-open")?.focus({ preventScroll: true });
-          } else app.clearSelection();
+          } else {
+            app.clearSelection();
+            document.getElementById("map")?.focus({ preventScroll: true });
+          }
         }
       } finally {
         cv.exiting = false;

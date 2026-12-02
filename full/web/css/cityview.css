@@ -428,3 +428,12 @@ button.cv-cmp-n:hover { color: #fff3cf; text-decoration-color: var(--gold); }
   .cv-tabs button { flex: 1 1 auto; padding: 5px 4px; }
   .cv-tabs button:not(.on) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .app-dock.cv-dock, .cv-fig, .cv-site-row { transition: none; }
+}
+
+@media (pointer: coarse) {
+  .cv-close { width: 40px; height: 40px; }
+  .cv-tabs button, .cv-dock .city-row { min-height: 40px; }
+}

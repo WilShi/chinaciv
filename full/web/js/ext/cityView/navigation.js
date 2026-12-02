@@ -26,6 +26,7 @@ export function mountSectionNavigation(el, { label = "City View sections", onAct
   const tabs = [...el.querySelectorAll("[data-tab]")];
   const sections = tabs.map((tab) => el.querySelector(`[data-sec="${tab.dataset.tab}"]`));
   if (!nav || !tabs.length || sections.some((section) => !section)) return null;
+  nav.setAttribute("role", "tablist");
   nav.setAttribute("aria-label", label);
   tabs.forEach((tab, index) => {
     const section = sections[index];
@@ -36,6 +37,9 @@ export function mountSectionNavigation(el, { label = "City View sections", onAct
       section.setAttribute("aria-labelledby", heading.id);
     }
     tab.type = "button";
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-selected", "false");
+    tab.tabIndex = -1;
     tab.setAttribute("aria-controls", section.id);
   });
 
@@ -60,6 +64,8 @@ export function mountSectionNavigation(el, { label = "City View sections", onAct
     tabs.forEach((tab, k) => {
       const selected = k === active;
       tab.classList.toggle("on", selected);
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
       if (selected) tab.setAttribute("aria-current", "location");
       else tab.removeAttribute("aria-current");
     });
@@ -123,6 +129,10 @@ export function mountSectionNavigation(el, { label = "City View sections", onAct
     tab.onclick = () => goTo(tab.dataset.tab);
   });
   nav.addEventListener("keydown", keydown);
+  const resize = () => {
+    if (active >= 0) goTo(tabs[active].dataset.tab, { navigate: false });
+  };
+  addEventListener("resize", resize);
   el.onscroll = spy;
   const controller = {
     goTo,
@@ -133,6 +143,7 @@ export function mountSectionNavigation(el, { label = "City View sections", onAct
       destroyed = true;
       stopAlign();
       nav.removeEventListener("keydown", keydown);
+      removeEventListener("resize", resize);
       if (el.onscroll === spy) el.onscroll = null;
       if (controllers.get(el) === controller) controllers.delete(el);
     },

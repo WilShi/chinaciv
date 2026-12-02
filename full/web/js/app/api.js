@@ -478,12 +478,14 @@ export function createMapToggles({ dock, after, area, hash, onChange }) {
     btn.setAttribute("aria-label", `Map layers (${nOn} of ${list.length} on)`);
     btn.innerHTML = `${glyph("terrain", 15)}<span>Map</span>${nOn ? `<b class="ml-count">${nOn}</b>` : ""}`;
     if (pop.hidden) return;
+    const focused = pop.contains(document.activeElement) ? document.activeElement.dataset.toggle : null;
     pop.innerHTML = `<div class="ml-head">Map layers</div>` + list.map((t) => {
       const on = isOn(t);
       return `<button type="button" class="ml-row${on ? " on" : ""}" role="menuitemcheckbox" aria-checked="${on}" data-toggle="${esc(t.id)}"
         ${t.title ? `title="${esc(t.title)}"` : ""}><span class="ml-ic">${glyph(t.icon, 16)}</span><span class="ml-lbl">${esc(t.label)}</span>
         <span class="ml-switch" aria-hidden="true"></span></button>`;
     }).join("");
+    if (focused) pop.querySelector(`[data-toggle="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
   }
 
   function open() {

@@ -1,7 +1,7 @@
 // 2D camera over the map (km). Screen = (world − centre) × scale + viewport/2.
 // Smooth motion: zoomBy() eases toward a target scale around an anchor, flyTo() animates centre + scale along
 // a van Wijk & Nuij "optimal" path (zoom out, travel, zoom in) and `pan` (px/s, set from held keys) moves the
-// view; step(dt) advances all of it. `fitScale` is the scale of the last fit() (the home view), handy for
+// view; step(dt) advances all of it, or finishes flights/zooms on the first reduced-motion frame. `fitScale` is the scale of the last fit() (the home view), handy for
 // encoding the zoom in a URL as a multiple of it.
 
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
@@ -18,6 +18,7 @@ export class Camera {
     this.h = 1;
     this.minScale = 0.05;
     this.maxScale = 6;
+    this.reducedMotion = false;
     this.zoomTarget = null; // {scale, sx, sy}: eased wheel/keyboard zoom around a screen anchor
     this.flight = null; // {path, x1, y1, s1, t, ms}
     this.pan = { x: 0, y: 0 }; // keyboard panning, screen px per second
@@ -113,6 +114,19 @@ export class Camera {
       this.x += (this.pan.x * pdt) / this.scale;
       this.y += (this.pan.y * pdt) / this.scale;
       this.clamp();
+    }
+    if (this.reducedMotion && this.flight) {
+      const f = this.flight;
+      this.x = f.x1;
+      this.y = f.y1;
+      this.scale = f.s1;
+      this.flight = null;
+      this.clamp();
+    }
+    if (this.reducedMotion && this.zoomTarget) {
+      const z = this.zoomTarget;
+      this.zoomAt(z.sx, z.sy, z.scale / this.scale);
+      this.zoomTarget = null;
     }
     if (this.flight) {
       const f = this.flight;
