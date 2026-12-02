@@ -32,13 +32,26 @@ NEW_BYTES = {
     "ESA_WorldCover_10m_2021_v200_N24E120_Map.tif": 13831183,
 }
 # Exact values read from the successful 732.3 s production build on 2026-11-28.
-EXPECTED_COVERAGE = {
-    "covered_cells": 602, "covered_land_cells": 539, "covered_water_cells": 63,
-    "valid_samples": 17599447, "matched_samples": 17599447,
-    "no_data_samples": 0, "no_data_only_cells": 0, "uncovered_cells": 14038,
-    "province_cells": {"310000": 4, "320000": 62, "330000": 66, "340000": 84, "350000": 75, "360000": 101, "370000": 100},
-    "class_samples": {"10": 7823465, "100": 0, "20": 15063, "30": 1138069, "40": 5800953, "50": 1551114, "60": 233042, "70": 0, "80": 957918, "90": 79763, "95": 60},
-}
+EXPECTED_COVERAGE = {'covered_cells': 602,
+ 'covered_land_cells': 539,
+ 'covered_water_cells': 63,
+ 'valid_samples': 17599447,
+ 'matched_samples': 17599447,
+ 'no_data_samples': 0,
+ 'no_data_only_cells': 0,
+ 'uncovered_cells': 14038,
+ 'province_cells': {'310000': 4, '320000': 62, '330000': 66, '340000': 84, '350000': 75, '360000': 101, '370000': 100},
+ 'class_samples': {'10': 7823465,
+                   '100': 0,
+                   '20': 15063,
+                   '30': 1138069,
+                   '40': 5800953,
+                   '50': 1551114,
+                   '60': 233042,
+                   '70': 0,
+                   '80': 957918,
+                   '90': 79763,
+                   '95': 60}}
 EXPECTED_BATCH = {
     "covered_cells": 106, "valid_samples": 2590293, "matched_samples": 2590293,
     "no_data_samples": 0, "no_data_only_cells": 0,
@@ -54,10 +67,7 @@ PHASE5M_REUSED_CONTRIBUTIONS = {
     "ESA_WorldCover_10m_2021_v200_N21E114_Map.tif": 824690,
     "ESA_WorldCover_10m_2021_v200_N21E117_Map.tif": 8985,
 }
-CITY_ANCHORS = [
-    ("ne-1159151329", "350100", 10834, 33660, 0.64138444),
-    ("ne-1159149129", "350200", 11441, 27885, 0.35416891),
-]
+CITY_ANCHORS = [('ne-1159151329', '350100', 10834, 33660, 0.64138444), ('ne-1159149129', '350200', 11441, 27885, 0.35416891)]
 
 
 @cache
@@ -173,9 +183,9 @@ class Phase5IOutputTest(unittest.TestCase):
         self.assertEqual(self.fujian["new_cache_tile_files"], PHASE5I_NEW_TILE_FILES)
 
     def test_all_historical_batches_and_every_total_cell_reconcile(self):
-        self.assertEqual(self.doc["version"], 17)
-        self.assertEqual(self.doc["status"], "partial_phase_5v")
-        self.assertEqual(self.doc["province_adcodes"], ["110000", "120000", "130000", "310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000", "440000", "450000", "460000", "500000", "510000", "520000", "530000"])
+        self.assertEqual(self.doc["version"], 18)
+        self.assertEqual(self.doc["status"], "partial_phase_5w")
+        self.assertEqual(self.doc["province_adcodes"], ["110000", "120000", "130000", "140000", "310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000", "440000", "450000", "460000", "500000", "510000", "520000", "530000"])
         self.assertEqual(canonical_digest(self.base["cells"]), "557483f05201b155025045aaeaf6d662006ed5e35bf82ec19cdd1bcd179a8468")
         self.assertEqual(canonical_digest(self.phase5f["cells"]), "d2c3ed204d45f2a5f4710357fb0e110c5d57a4040654254b1b4dd89cd1995e71")
         self.assertEqual(canonical_digest(self.shandong["cells"]), "8b4a9ae99861ccef95d13334170af1f37b1979964d9a89664aff4b1096f520b8")

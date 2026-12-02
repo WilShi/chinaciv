@@ -71,13 +71,11 @@ EXPECTED_BATCH = {'class_samples': {'10': 3081429,
  'no_data_samples': 0,
  'valid_samples': 4465959}
 NEW_TILE_SAMPLES = {'ESA_WorldCover_10m_2021_v200_N24E108_Map.tif': 2073600}
-CITY_ANCHORS = [
-    ("ne-1159151369", "430100", 10208, 34373, 0.46693626),
-    ("ne-1159140809", None, 10331, 34250, 0.46788322),
-    ("ne-1159147011", None, 9961, 34620, 0.51016753),
-]
+CITY_ANCHORS = [('ne-1159151369', '430100', 10208, 34373, 0.46693626),
+ ('ne-1159140809', None, 10331, 34250, 0.46788322),
+ ('ne-1159147011', None, 9961, 34620, 0.51016753)]
 BATCH_CELL_SHA256 = "238bdb854064a67af10bb148dbf49ac82de03212bb0ec512b5c1faf21c46a953"
-TOTAL_CELL_SHA256 = "52bdff104f587df8352decf552768f32b6a47b8138bf83118040913625aeb870"
+TOTAL_CELL_SHA256 = '52bdff104f587df8352decf552768f32b6a47b8138bf83118040913625aeb870'
 
 
 @cache
@@ -106,8 +104,8 @@ class Phase5LSourceTest(unittest.TestCase):
         plan = source.plan()
         self.assertEqual([row["file"] for row in plan], TILE_FILES)
         self.assertEqual([row["file"] for row in plan], TILE_FILES)
-        self.assertEqual(len(plan), 63)
-        self.assertEqual(sum(row["bytes"] for row in plan), 4931446224)
+        self.assertEqual(len(plan), 64)
+        self.assertEqual(sum(row["bytes"] for row in plan), 5056633165)
         self.assertEqual(sum(row["bytes"] for row in plan if row["file"] in PHASE5L_NEW_TILE_FILES), 98380842)
         self.assertLess(sum(row["bytes"] for row in plan if row.get("cache_tier", "primary") == "primary"), MAX_CACHE_BYTES)
         self.assertLessEqual(sum(row["bytes"] for row in plan if row.get("cache_tier", "primary") == "extension"), 1024 ** 3)
@@ -125,8 +123,8 @@ class Phase5LSourceTest(unittest.TestCase):
             self.assertEqual(hashlib.sha256(body).hexdigest(), NEW_HASHES[name])
             self.assertTrue(entry["retrieved"].startswith("2026-11-28T10:32:"))
         frozen = interim("worldcover_2021")
-        self.assertEqual(frozen["selected_bytes"], 4931446224)
-        self.assertEqual(frozen["cache_bytes"], 4932169835)
+        self.assertEqual(frozen["selected_bytes"], 5056633165)
+        self.assertEqual(frozen["cache_bytes"], 5057357285)
         self.assertLessEqual(frozen["primary_cache_bytes"], MAX_CACHE_BYTES)
         self.assertLessEqual(frozen["extension_cache_bytes"], 1024 ** 3)
         self.assertLessEqual(frozen["cache_bytes"], 5 * 1024 ** 3)
@@ -240,9 +238,9 @@ class Phase5LOutputTest(unittest.TestCase):
         self.assertEqual(966 - 829, self.hunan["covered_cells"] - len(overlap))
 
     def test_all_historical_batches_and_every_total_cell_reconcile(self):
-        self.assertEqual(self.doc["version"], 17)
-        self.assertEqual(self.doc["status"], "partial_phase_5v")
-        self.assertEqual(self.doc["province_adcodes"], ["110000", "120000", "130000", "310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000", "440000", "450000", "460000", "500000", "510000", "520000", "530000"])
+        self.assertEqual(self.doc["version"], 18)
+        self.assertEqual(self.doc["status"], "partial_phase_5w")
+        self.assertEqual(self.doc["province_adcodes"], ["110000", "120000", "130000", "140000", "310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000", "440000", "450000", "460000", "500000", "510000", "520000", "530000"])
         historical = [
             (self.base, "557483f05201b155025045aaeaf6d662006ed5e35bf82ec19cdd1bcd179a8468"),
             (self.phase5f, "d2c3ed204d45f2a5f4710357fb0e110c5d57a4040654254b1b4dd89cd1995e71"),

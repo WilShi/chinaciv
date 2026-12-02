@@ -107,25 +107,55 @@ HISTORICAL_CELL_SHA256 = [
     "cb3208d20e3ecd72669171f04aeaa91927ab36e2e23bf6f9dd09ad4c143b880c",
     "05c44240d21f94358c051ed209b3a8915c35addc1d178c316050234b25f08655",
 ]
-EXPECTED_COVERAGE = {
-    "class_samples": {"10": 36201709, "100": 305715, "20": 28777, "30": 9914215, "40": 15385957, "50": 3510290, "60": 832767, "70": 19753, "80": 1925463, "90": 135055, "95": 3183},
-    "covered_cells": 2188, "covered_land_cells": 2032, "covered_water_cells": 156,
-    "matched_samples": 68272298, "no_data_only_cells": 10, "no_data_samples": 9414,
-    "province_cells": {"110000": 11, "120000": 8, "130000": 115, "310000": 4, "320000": 62, "330000": 66, "340000": 84, "350000": 75, "360000": 101, "370000": 100, "410000": 101, "420000": 118, "430000": 132, "440000": 111, "450000": 148, "460000": 23, "500000": 49, "510000": 306, "520000": 106, "530000": 235},
-    "uncovered_cells": 12452, "valid_samples": 68262884,
-}
+EXPECTED_COVERAGE = {'class_samples': {'10': 37110381,
+                   '100': 305716,
+                   '20': 28778,
+                   '30': 11512102,
+                   '40': 16369152,
+                   '50': 3642545,
+                   '60': 884202,
+                   '70': 19753,
+                   '80': 1939398,
+                   '90': 135225,
+                   '95': 3183},
+ 'covered_cells': 2284,
+ 'covered_land_cells': 2128,
+ 'covered_water_cells': 156,
+ 'matched_samples': 71959849,
+ 'no_data_only_cells': 10,
+ 'no_data_samples': 9414,
+ 'province_cells': {'110000': 11,
+                    '120000': 8,
+                    '130000': 115,
+                    '140000': 96,
+                    '310000': 4,
+                    '320000': 62,
+                    '330000': 66,
+                    '340000': 84,
+                    '350000': 75,
+                    '360000': 101,
+                    '370000': 100,
+                    '410000': 101,
+                    '420000': 118,
+                    '430000': 132,
+                    '440000': 111,
+                    '450000': 148,
+                    '460000': 23,
+                    '500000': 49,
+                    '510000': 306,
+                    '520000': 106,
+                    '530000': 235},
+ 'uncovered_cells': 12356,
+ 'valid_samples': 71950435}
 EXPECTED_BATCH = {
     "class_samples": {"10": 200549, "100": 0, "20": 17, "30": 60933, "40": 66938, "50": 63366, "60": 1821, "70": 0, "80": 6308, "90": 201, "95": 0},
     "covered_cells": 20, "matched_samples": 400133, "no_data_only_cells": 0,
     "no_data_samples": 0, "valid_samples": 400133,
 }
-CURRENT_TILE_SAMPLES = {
-    "ESA_WorldCover_10m_2021_v200_N39E114_Map.tif": 1835434,
-    "ESA_WorldCover_10m_2021_v200_N39E117_Map.tif": 1401118,
-}
-CITY_ANCHORS = [["ne-1159151595", "110000", 5943, 39336, 0.21057047]]
+CURRENT_TILE_SAMPLES = {'ESA_WorldCover_10m_2021_v200_N39E114_Map.tif': 1956625, 'ESA_WorldCover_10m_2021_v200_N39E117_Map.tif': 1401118}
+CITY_ANCHORS = [['ne-1159151595', '110000', 5943, 39336, 0.21057047]]
 BATCH_CELL_SHA256 = "5ce62bbfd354f40bf057d44968ab3fbd5f63bc7a85fc941336ec18ce313bc647"
-TOTAL_CELL_SHA256 = "f54423b65aa0fc62d1b5855e1dad9dcf9c5df2e86e48f0dcf1ef78e217d5d2cb"
+TOTAL_CELL_SHA256 = 'c395dcbf7b64714e89b55e8b46c4d6113bc006032a18fc18bc71dd03e941a0fe'
 RECOMPUTE_CELLS = [5943, 5821, 5820, 5698, 5699, 5700]
 
 
@@ -167,17 +197,17 @@ class Phase5USourceTest(unittest.TestCase):
         self.assertEqual([row["file"] for row in exact_selection(index, PHASE5U_NEW_PROVINCES)], PHASE5U_BATCH_TILE_FILES)
         plan = source.plan()
         self.assertEqual([row["file"] for row in plan], TILE_FILES)
-        self.assertEqual((len(plan), len(PHASE5S_TILE_FILES), len(PHASE5U_NEW_TILE_FILES)), (63, 58, 2))
-        self.assertEqual(sum(row["bytes"] for row in plan), 4931446224)
+        self.assertEqual((len(plan), len(PHASE5S_TILE_FILES), len(PHASE5U_NEW_TILE_FILES)), (64, 58, 2))
+        self.assertEqual(sum(row["bytes"] for row in plan), 5056633165)
         self.assertEqual(sum(row["bytes"] for row in plan if row["cache_tier"] == "primary"), 4184751903)
-        self.assertEqual(sum(row["bytes"] for row in plan if row["cache_tier"] == "extension"), 746694321)
+        self.assertEqual(sum(row["bytes"] for row in plan if row["cache_tier"] == "extension"), 871881262)
         extension = worldcover_extension_dir()
         self.assertEqual(extension.name, "worldcover_2021")
         self.assertFalse(extension.is_relative_to(ROOT))
         self.assertEqual(len([p for p in PRIMARY.iterdir() if p.is_file()]), 58)
         self.assertEqual(sum(p.stat().st_size for p in PRIMARY.iterdir() if p.is_file()), 4185470937)
-        self.assertEqual(len([p for p in extension.iterdir() if p.is_file()]), 10)
-        self.assertEqual(sum(p.stat().st_size for p in extension.iterdir() if p.is_file()), 746698898)
+        self.assertEqual(len([p for p in extension.iterdir() if p.is_file()]), 11)
+        self.assertEqual(sum(p.stat().st_size for p in extension.iterdir() if p.is_file()), 871886348)
         extension_manifest = json.loads((extension / "manifest.json").read_text())
         self.assertEqual(set(extension_manifest), {row["file"] for row in plan if row["cache_tier"] == "extension"})
         for name in PHASE5U_NEW_TILE_FILES:
@@ -190,7 +220,7 @@ class Phase5USourceTest(unittest.TestCase):
             self.assertEqual(extension_manifest[name]["sha256"], NEW_HASHES[name])
         frozen = interim("worldcover_2021")
         batch = frozen["phase_5u_batch"]
-        self.assertEqual((frozen["selected_bytes"], frozen["cache_bytes"]), (4931446224, 4932169835))
+        self.assertEqual((frozen["selected_bytes"], frozen["cache_bytes"]), (5056633165, 5057357285))
         self.assertLessEqual(frozen["primary_cache_bytes"], MAX_CACHE_BYTES)
         self.assertLessEqual(frozen["extension_cache_bytes"], MAX_EXTENSION_CACHE_BYTES)
         self.assertLessEqual(frozen["cache_bytes"], MAX_TOTAL_CACHE_BYTES)
@@ -258,8 +288,8 @@ class Phase5UOutputTest(unittest.TestCase):
         coverage = self.doc["coverage"]
         for key, expected in EXPECTED_COVERAGE.items():
             self.assertEqual(coverage[key], expected, key)
-        self.assertEqual((coverage["grid_cells"], coverage["tile_count"]), (14640, 63))
-        self.assertEqual((coverage["tile_bytes"], coverage["primary_cache_bytes"], coverage["extension_cache_bytes"], coverage["cache_bytes"]), (4931446224, 4185470937, 746698898, 4932169835))
+        self.assertEqual((coverage["grid_cells"], coverage["tile_count"]), (14640, 64))
+        self.assertEqual((coverage["tile_bytes"], coverage["primary_cache_bytes"], coverage["extension_cache_bytes"], coverage["cache_bytes"]), (5056633165, 4185470937, 871886348, 5057357285))
         self.assertEqual(coverage["covered_cells_delta_from_phase_5s"], coverage["covered_cells"] - 2025)
         self.assertEqual(coverage["valid_samples_delta_from_phase_5s"], coverage["valid_samples"] - 63017393)
         self.assertEqual(coverage["uncovered_cells"], 14640 - coverage["covered_cells"])
@@ -282,9 +312,9 @@ class Phase5UOutputTest(unittest.TestCase):
         self.assertEqual(coverage["covered_cells_delta_from_phase_5s"], self.beijing["covered_cells"] - len(overlap) + coverage["covered_cells_delta_from_phase_5u"])
 
     def test_all_15_historical_batches_and_non_beijing_cells_are_exact(self):
-        self.assertEqual(self.doc["version"], 17)
-        self.assertEqual(self.doc["status"], "partial_phase_5v")
-        self.assertEqual(self.doc["province_adcodes"], ["110000", "120000", "130000", "310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000", "440000", "450000", "460000", "500000", "510000", "520000", "530000"])
+        self.assertEqual(self.doc["version"], 18)
+        self.assertEqual(self.doc["status"], "partial_phase_5w")
+        self.assertEqual(self.doc["province_adcodes"], ["110000", "120000", "130000", "140000", "310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000", "440000", "450000", "460000", "500000", "510000", "520000", "530000"])
         self.assertEqual(len(self.previous), 15)
         for batch, digest in zip(self.previous, HISTORICAL_CELL_SHA256):
             self.assertEqual(canonical_digest(batch["cells"]), digest, batch["province_adcodes"])
@@ -295,7 +325,7 @@ class Phase5UOutputTest(unittest.TestCase):
         self.assertEqual(canonical_digest(self.beijing["cells"]), BATCH_CELL_SHA256)
         self.assertEqual(canonical_digest(self.doc["cells"]), TOTAL_CELL_SHA256)
         beijing_cells = set(self.beijing["cells"])
-        phase5v_cells = set(self.doc["batches"]["phase5v_tianjin"]["cells"]) | set(self.doc["batches"]["phase5v_hebei"]["cells"])
+        phase5v_cells = set(self.doc["batches"]["phase5v_tianjin"]["cells"]) | set(self.doc["batches"]["phase5v_hebei"]["cells"]) | set(self.doc["batches"]["phase5w_shanxi"]["cells"])
         for key, old in combined5s.items():
             if key not in beijing_cells and key not in phase5v_cells:
                 self.assertEqual(self.doc["cells"][key], old, key)
@@ -375,7 +405,7 @@ class Phase5UOutputTest(unittest.TestCase):
         taiwan = next(i for i, row in enumerate(self.world["states"]) if row["fips"] == "710000")
         self.assertTrue(all(self.world["cover"][i] is None for i, owner in enumerate(self.world["owner"]) if owner == taiwan))
         catalog = next(row for row in web("sources") if row["id"] == "worldcover_2021")
-        self.assertEqual(len(catalog["files"]), 66)
+        self.assertEqual(len(catalog["files"]), 67)
         for name, expected in NEW_HASHES.items():
             row = next(row for row in catalog["files"] if row["file"] == name)
             self.assertEqual((row["cache_tier"], row["sha256"], row["bytes"]), ("extension", expected, NEW_BYTES[name]))
@@ -389,8 +419,8 @@ class Phase5UOutputTest(unittest.TestCase):
         serialized = json.dumps(source, ensure_ascii=False, sort_keys=True)
         self.assertNotIn("/home/", serialized)
         self.assertNotIn(str(worldcover_extension_dir()), serialized)
-        self.assertEqual(len(source["selected_tiles"]), 63)
-        self.assertEqual(sum(row["cache_tier"] == "extension" for row in source["selected_tiles"]), 9)
+        self.assertEqual(len(source["selected_tiles"]), 64)
+        self.assertEqual(sum(row["cache_tier"] == "extension" for row in source["selected_tiles"]), 10)
         self.assertIn("CHINACIV_WORLDCOVER_EXTENSION", source["rebuild"]["offline"])
         self.assertEqual(self.doc["cache_tiers"], source["cache_tiers"])
 
@@ -399,14 +429,14 @@ class Phase5URegistrationTest(unittest.TestCase):
     def test_shared_browser_and_offline_fixture_registration(self):
         completed = subprocess.run(["node", "tests/phase5_landcover_acceptance.mjs", "--fixture", "--json"], cwd=ROOT, check=True, text=True, capture_output=True)
         rows = json.loads(completed.stdout)
-        self.assertEqual([row["phase"] for row in rows], [f"5{letter}" for letter in "fghijklmnopqrsuv"])
+        self.assertEqual([row["phase"] for row in rows], [f"5{letter}" for letter in "fghijklmnopqrsuvw"])
         current = next(row for row in rows if row["phase"] == "5u")
         self.assertEqual((current["phase"], current["expectedAssertions"], current["stageCheckCalls"]), ("5u", 53, 23))
         offline = subprocess.run(["python3", "tests/phase5_offline_audit.py", "--phase", "all", "--fixture", "--json"], cwd=ROOT, check=True, text=True, capture_output=True)
         report = json.loads(offline.stdout)
         self.assertTrue(report["pass"])
         self.assertEqual(report["buildInvocations"], 0)
-        self.assertEqual([row["phase"] for row in report["stages"]], [f"Phase 5{letter.upper()}" for letter in "fghijklmnopqrsuv"])
+        self.assertEqual([row["phase"] for row in report["stages"]], [f"Phase 5{letter.upper()}" for letter in "fghijklmnopqrsuvw"])
         stage5u = next(row for row in report["stages"] if row["phase"] == "Phase 5U")
         self.assertEqual(stage5u["comparisons"]["worldcover_primary_cache"]["files_before"], 1)
         self.assertEqual(stage5u["comparisons"]["worldcover_extension_cache"]["files_before"], 1)

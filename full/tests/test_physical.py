@@ -155,7 +155,7 @@ class PhysicalProductionTest(unittest.TestCase):
                 self.assertIsNotNone(w["relief"][i])
         self.assertIn(3, w["water"])
         self.assertTrue(any(name for name in w["lake_names"]))
-        self.assertEqual(w["physical"]["land_cover_status"], "partial_phase_5v_beijing_tianjin_hebei_shanghai_jiangsu_zhejiang_anhui_fujian_guangdong_guangxi_hainan_henan_hubei_hunan_jiangxi_shandong_chongqing_sichuan_guizhou_yunnan")
+        self.assertEqual(w["physical"]["land_cover_status"], "partial_phase_5w_beijing_tianjin_hebei_shanxi_shanghai_jiangsu_zhejiang_anhui_fujian_guangdong_guangxi_hainan_henan_hubei_hunan_jiangxi_shandong_chongqing_sichuan_guizhou_yunnan")
         self.assertGreater(sum(v is not None for v in w["cover"]), 192)
         self.assertEqual(sum(v is None for v in w["cover"]), 14640 - sum(v is not None for v in w["cover"]))
         self.assertTrue(all(v is None for v in w["pct"]["pasture"]))

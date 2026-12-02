@@ -112,9 +112,7 @@ NEW_TILE_SAMPLES = {'ESA_WorldCover_10m_2021_v200_N03E111_Map.tif': 0,
  'ESA_WorldCover_10m_2021_v200_N15E117_Map.tif': 0,
  'ESA_WorldCover_10m_2021_v200_N18E111_Map.tif': 5251}
 REUSED_CURRENT_TILE_SAMPLES = {'ESA_WorldCover_10m_2021_v200_N18E108_Map.tif': 846462}
-CITY_ANCHORS = [
-    ('ne-1159146977', '460100', 13254, 23981, 0.50231433),
-]
+CITY_ANCHORS = [('ne-1159146977', '460100', 13254, 23981, 0.50231433)]
 SANYA_ADMIN_ANCHOR = ('460200', 13862, 27304, 0.60727367)
 BATCH_CELL_SHA256 = '4e895ab7100d16137422695cce454e5ef4806aa72379ba5805c3c2e520dd5a3c'
 TOTAL_CELL_SHA256 = 'ec896a41bc4351f5e688d8934e5ec35668cfadb37bf7d5044c9f5174389ecc22'
@@ -145,8 +143,8 @@ class Phase5OSourceTest(unittest.TestCase):
         plan = source.plan()
         self.assertEqual([row["file"] for row in plan], TILE_FILES)
         self.assertEqual([row["file"] for row in plan], TILE_FILES)
-        self.assertEqual(len(plan), 63)
-        self.assertEqual(sum(row["bytes"] for row in plan), 4931446224)
+        self.assertEqual(len(plan), 64)
+        self.assertEqual(sum(row["bytes"] for row in plan), 5056633165)
         self.assertEqual(sum(row["bytes"] for row in plan if row["file"] in PHASE5O_NEW_TILE_FILES), 33878377)
         manifest = json.loads((CACHE / "manifest.json").read_text())
         self.assertEqual(len(manifest), 57)
@@ -161,8 +159,8 @@ class Phase5OSourceTest(unittest.TestCase):
             self.assertEqual(hashlib.sha256(body).hexdigest(), NEW_HASHES[name])
         frozen = interim("worldcover_2021")
         batch = frozen["phase_5o_batch"]
-        self.assertEqual(frozen["selected_bytes"], 4931446224)
-        self.assertEqual(frozen["cache_bytes"], 4932169835)
+        self.assertEqual(frozen["selected_bytes"], 5056633165)
+        self.assertEqual(frozen["cache_bytes"], 5057357285)
         self.assertLessEqual(frozen["primary_cache_bytes"], MAX_CACHE_BYTES)
         self.assertLessEqual(frozen["extension_cache_bytes"], 1024 ** 3)
         self.assertLessEqual(frozen["cache_bytes"], 5 * 1024 ** 3)
@@ -274,8 +272,8 @@ class Phase5OOutputTest(unittest.TestCase):
         self.assertEqual((baseline["base_tile_bytes"], baseline["base_cache_bytes"]), (3023774467, 3024487400))
         self.assertEqual(baseline["base_cell_sha256"], canonical_digest(combined5o))
         current = self.doc["coverage"]
-        self.assertEqual((current["grid_cells"], current["tile_count"]), (14640, 63))
-        self.assertEqual((current["tile_bytes"], current["cache_bytes"]), (4931446224, 4932169835))
+        self.assertEqual((current["grid_cells"], current["tile_count"]), (14640, 64))
+        self.assertEqual((current["tile_bytes"], current["cache_bytes"]), (5056633165, 5057357285))
         self.assertEqual({row["file"] for row in current["tiles"]}, set(TILE_FILES))
         self.assertEqual(sum(row["samples"] for row in current["tiles"]), current["matched_samples"])
         for row in current["tiles"]:
@@ -295,9 +293,9 @@ class Phase5OOutputTest(unittest.TestCase):
         self.assertEqual(len(combined5o) - 1251, self.hainan["covered_cells"] - len(overlap))
 
     def test_all_historical_batches_and_every_total_cell_reconcile(self):
-        self.assertEqual(self.doc["version"], 17)
-        self.assertEqual(self.doc["status"], "partial_phase_5v")
-        self.assertEqual(self.doc["province_adcodes"], ["110000", "120000", "130000", "310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000", "440000", "450000", "460000", "500000", "510000", "520000", "530000"])
+        self.assertEqual(self.doc["version"], 18)
+        self.assertEqual(self.doc["status"], "partial_phase_5w")
+        self.assertEqual(self.doc["province_adcodes"], ["110000", "120000", "130000", "140000", "310000", "320000", "330000", "340000", "350000", "360000", "370000", "410000", "420000", "430000", "440000", "450000", "460000", "500000", "510000", "520000", "530000"])
         historical = [
             (self.base, "557483f05201b155025045aaeaf6d662006ed5e35bf82ec19cdd1bcd179a8468"),
             (self.phase5f, "d2c3ed204d45f2a5f4710357fb0e110c5d57a4040654254b1b4dd89cd1995e71"),

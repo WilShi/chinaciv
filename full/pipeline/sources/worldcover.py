@@ -57,7 +57,9 @@ PHASE5U_PROVINCES = dict(sorted({**PHASE5S_PROVINCES, **PHASE5U_NEW_PROVINCES}.i
 PHASE5V_NEW_PROVINCES = {"120000": "天津市", "130000": "河北省"}
 PHASE5V_TIANJIN_PROVINCES = {"120000": "天津市"}
 PHASE5V_HEBEI_PROVINCES = {"130000": "河北省"}
-PROVINCES = dict(sorted({**PHASE5U_PROVINCES, **PHASE5V_NEW_PROVINCES}.items()))
+PHASE5V_PROVINCES = dict(sorted({**PHASE5U_PROVINCES, **PHASE5V_NEW_PROVINCES}.items()))
+PHASE5W_NEW_PROVINCES = {"140000": "山西省"}
+PROVINCES = dict(sorted({**PHASE5V_PROVINCES, **PHASE5W_NEW_PROVINCES}.items()))
 INDEX_FILE = "s3_v200_2021_map_index.xml"
 INDEX_GLOB = "s3_v200_2021_map_index*.xml"
 # Frozen after exact polygon/rectangle intersection, not bounding-box selection.
@@ -328,8 +330,19 @@ PHASE5V_NEW_TILE_FILES = [
     "ESA_WorldCover_10m_2021_v200_N42E114_Map.tif",
     "ESA_WorldCover_10m_2021_v200_N42E117_Map.tif",
 ]
-TILE_FILES = sorted(PHASE5U_TILE_FILES + PHASE5V_NEW_TILE_FILES)
-EXTENSION_TILE_FILES = frozenset(PHASE5S_NEW_TILE_FILES + PHASE5U_NEW_TILE_FILES + PHASE5V_NEW_TILE_FILES)
+PHASE5V_TILE_FILES = sorted(PHASE5U_TILE_FILES + PHASE5V_NEW_TILE_FILES)
+PHASE5W_BATCH_TILE_FILES = [
+    "ESA_WorldCover_10m_2021_v200_N33E108_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N33E111_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N36E108_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N36E111_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N36E114_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N39E111_Map.tif",
+    "ESA_WorldCover_10m_2021_v200_N39E114_Map.tif",
+]
+PHASE5W_NEW_TILE_FILES = ["ESA_WorldCover_10m_2021_v200_N36E108_Map.tif"]
+TILE_FILES = sorted(PHASE5V_TILE_FILES + PHASE5W_NEW_TILE_FILES)
+EXTENSION_TILE_FILES = frozenset(PHASE5S_NEW_TILE_FILES + PHASE5U_NEW_TILE_FILES + PHASE5V_NEW_TILE_FILES + PHASE5W_NEW_TILE_FILES)
 
 
 def province_geometries(adcodes=None):
@@ -406,10 +419,10 @@ def tier_usage(path):
 
 class WorldCoverEastChina(Source):
     info = SourceInfo(
-        id="worldcover_2021", title="ESA WorldCover 2021 v200 · 北京/天津/河北/上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川/贵州/云南真实栅格", publisher="ESA WorldCover consortium",
+        id="worldcover_2021", title="ESA WorldCover 2021 v200 · 北京/天津/河北/山西/上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川/贵州/云南真实栅格", publisher="ESA WorldCover consortium",
         homepage="https://esa-worldcover.org/en/data-access", license="CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/",
-        description="固定官方S3索引与北京/天津/河北/上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川/贵州/云南省级多边形精确相交瓦片。Phase 5B江苏/浙江7个原始tile、Phase 5F安徽/上海2个新增tile、Phase 5G山东3个新增tile、Phase 5H江西3个新增tile、Phase 5I福建4个新增tile、Phase 5J河南4个新增tile、Phase 5K湖北2个新增tile、Phase 5L湖南1个新增tile、Phase 5M广东4个新增tile、Phase 5N广西3个新增tile及其逐网格聚合完整保留；Phase 5O新增海南及9个真实tile，完整保留133个海南/三沙相关源polygon，3个未发布理论tile涉及14个polygon并明确保持无数据。Phase 5P新增重庆及N27E105/N30E105两个真实tile，复用N27E108/N30E108，完整保留5个polygon和590个顶点。Phase 5Q仅新增四川及10个真实tile，复用N24E102/N27E105/N30E105/N30E108；完整保留4个polygon、4个ring和1,187个顶点，14个理论相交tile均在官方清单发布，无缺失瓦片。Phase 5R仅新增贵州完整3个polygon、3个ring和664个顶点的真实抽样，6个理论相交tile全部复用既有缓存，新增下载为0且无缺失瓦片。Phase 5S新增云南完整1个polygon、1个ring和1,053个顶点，12个理论相交tile均发布；4个新增COG只进入仓库外扩展层，8个复用主层。Phase 5U新增北京完整1个polygon、1个ring和243个顶点，N39E114/N39E117两个精确相交COG只进入仓库外扩展层，主缓存58个既有文件及4 GiB硬预算不变。Phase 5V新增天津完整2个polygon、2个ring和254个顶点，以及河北完整4个polygon、4个ring和1,137个顶点；天津4个、河北8个理论相交tile均发布，N39E111/N42E114/N42E117三个新增COG只进入扩展层，其余真实复用两层缓存。10 m nominal EPSG:4326分类栅格；按250 m中心网格抽样，只覆盖有真实源像素的网格，不推断全国、森林亚类或牧场。DataV为GCJ-02技术几何，与ESA WGS84直接对齐的偏移未消除；仅作研究演示，不作法定界线或精确面积。",
-        used_for=["北京/天津/河北/上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川/贵州/云南网格土地覆盖", "树木覆盖透镜", "Land顾问分类构成", "有覆盖区域地形着色"],
+        description="固定官方S3索引与北京/天津/河北/山西/上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川/贵州/云南省级多边形精确相交瓦片。Phase 5B江苏/浙江7个原始tile、Phase 5F安徽/上海2个新增tile、Phase 5G山东3个新增tile、Phase 5H江西3个新增tile、Phase 5I福建4个新增tile、Phase 5J河南4个新增tile、Phase 5K湖北2个新增tile、Phase 5L湖南1个新增tile、Phase 5M广东4个新增tile、Phase 5N广西3个新增tile及其逐网格聚合完整保留；Phase 5O新增海南及9个真实tile，完整保留133个海南/三沙相关源polygon，3个未发布理论tile涉及14个polygon并明确保持无数据。Phase 5P新增重庆及N27E105/N30E105两个真实tile，复用N27E108/N30E108，完整保留5个polygon和590个顶点。Phase 5Q仅新增四川及10个真实tile，复用N24E102/N27E105/N30E105/N30E108；完整保留4个polygon、4个ring和1,187个顶点，14个理论相交tile均在官方清单发布，无缺失瓦片。Phase 5R仅新增贵州完整3个polygon、3个ring和664个顶点的真实抽样，6个理论相交tile全部复用既有缓存，新增下载为0且无缺失瓦片。Phase 5S新增云南完整1个polygon、1个ring和1,053个顶点，12个理论相交tile均发布；4个新增COG只进入仓库外扩展层，8个复用主层。Phase 5U新增北京完整1个polygon、1个ring和243个顶点，N39E114/N39E117两个精确相交COG只进入仓库外扩展层，主缓存58个既有文件及4 GiB硬预算不变。Phase 5V新增天津完整2个polygon、2个ring和254个顶点，以及河北完整4个polygon、4个ring和1,137个顶点；天津4个、河北8个理论相交tile均发布，N39E111/N42E114/N42E117三个新增COG只进入扩展层，其余真实复用两层缓存。Phase 5W新增山西完整1个polygon、1个ring和468个顶点，7个理论相交tile均发布；N36E108唯一新增COG只进入扩展层，其余六块真实复用既有缓存。10 m nominal EPSG:4326分类栅格；按250 m中心网格抽样，只覆盖有真实源像素的网格，不推断全国、森林亚类或牧场。DataV为GCJ-02技术几何，与ESA WGS84直接对齐的偏移未消除；仅作研究演示，不作法定界线或精确面积。",
+        used_for=["北京/天津/河北/山西/上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川/贵州/云南网格土地覆盖", "树木覆盖透镜", "Land顾问分类构成", "有覆盖区域地形着色"],
     )
 
     def resolve_cache_file(self, filename):
@@ -520,17 +533,21 @@ class WorldCoverEastChina(Source):
             raise ValueError("Phase 5V Hebei full-geometry exact tile selection changed")
         if [row["file"] for row in exact_selection(index, PHASE5V_NEW_PROVINCES)] != PHASE5V_BATCH_TILE_FILES:
             raise ValueError("Phase 5V Tianjin/Hebei full-geometry exact tile selection changed")
+        if [row["file"] for row in exact_selection(index, PHASE5V_PROVINCES)] != PHASE5V_TILE_FILES:
+            raise ValueError("Phase 5V combined exact tile selection changed")
+        if [row["file"] for row in exact_selection(index, PHASE5W_NEW_PROVINCES)] != PHASE5W_BATCH_TILE_FILES:
+            raise ValueError("Phase 5W Shanxi full-geometry exact tile selection changed")
         index_bytes = sum(path.stat().st_size for path in paths)
         primary_selected = sum(row["bytes"] for row in selected if row["file"] not in EXTENSION_TILE_FILES)
         primary_manifest = (CACHE / self.id / "manifest.json").stat().st_size
         primary_projected = primary_selected + index_bytes + primary_manifest
         extension_new = sum(row["bytes"] for row in selected if row["file"] in EXTENSION_TILE_FILES)
         if not selected or primary_projected > MAX_CACHE_BYTES:
-            raise ValueError("Phase 5V primary cache plan exceeds the unchanged hard 4 GiB budget")
+            raise ValueError("Phase 5W primary cache plan exceeds the unchanged hard 4 GiB budget")
         if extension_new + 1048576 > MAX_EXTENSION_CACHE_BYTES:
-            raise ValueError("Phase 5V extension cache plan exceeds its conservative 1 GiB budget")
+            raise ValueError("Phase 5W extension cache plan exceeds its conservative 1 GiB budget")
         if primary_projected + extension_new + 1048576 > MAX_TOTAL_CACHE_BYTES:
-            raise ValueError("Phase 5V combined cache plan exceeds the fixed 5 GiB total budget")
+            raise ValueError("Phase 5W combined cache plan exceeds the fixed 5 GiB total budget")
         return [{**row, "cache_tier": "extension" if row["file"] in EXTENSION_TILE_FILES else "primary"} for row in selected]
 
     def fetch(self, force=False):
@@ -546,7 +563,7 @@ class WorldCoverEastChina(Source):
                     raise FileNotFoundError(f"immutable primary WorldCover tile missing: {name}")
             else:
                 if primary.exists():
-                    raise ValueError(f"Phase 5S/5U/5V extension tile must not enter the primary cache: {name}")
+                    raise ValueError(f"Phase 5S/5U/5V/5W extension tile must not enter the primary cache: {name}")
                 if force or not (extension / name).is_file():
                     missing_new.append(row)
         required = sum(row["bytes"] for row in missing_new)
@@ -600,7 +617,7 @@ class WorldCoverEastChina(Source):
         return {
             "vintage": "ESA WorldCover 2021 v200 / algorithm V2.0.0；2021参考年；原始响应取得时间见manifest",
             "product": "ESA_WorldCover_10m_2021_v200", "reference_year": 2021,
-            "province_adcodes": list(PROVINCES), "coverage_scope": "北京市、天津市、河北省、上海市、江苏省、浙江省、安徽省、福建省、广东省、广西壮族自治区、海南省、河南省、湖北省、湖南省、江西省、山东省、重庆市、四川省、贵州省与云南省技术几何范围内；不是全国覆盖",
+            "province_adcodes": list(PROVINCES), "coverage_scope": "北京市、天津市、河北省、山西省、上海市、江苏省、浙江省、安徽省、福建省、广东省、广西壮族自治区、海南省、河南省、湖北省、湖南省、江西省、山东省、重庆市、四川省、贵州省与云南省技术几何范围内；不是全国覆盖",
             "phase_5f_batch": {
                 "id": "phase5f_anhui_shanghai", "base_status": "partial_phase_5b",
                 "base_province_adcodes": list(PHASE5B_PROVINCES), "added_province_adcodes": list(PHASE5F_NEW_PROVINCES),
@@ -814,6 +831,26 @@ class WorldCoverEastChina(Source):
                 },
                 "full_geometry_retained": True, "cropped_for_download_reduction": False,
                 "theoretical_intersecting_tile_count": 8,
+                "unpublished_no_data_tiles": [], "unpublished_no_data_polygon_indices": [],
+            },
+            "phase_5w_batch": {
+                "id": "phase5w_shanxi", "base_status": "partial_phase_5v",
+                "base_province_adcodes": list(PHASE5V_PROVINCES), "added_province_adcodes": list(PHASE5W_NEW_PROVINCES),
+                "base_tile_files": PHASE5V_TILE_FILES, "added_tile_files": PHASE5W_NEW_TILE_FILES,
+                "tile_files": PHASE5W_BATCH_TILE_FILES,
+                "scope_tile_files": {"140000": PHASE5W_BATCH_TILE_FILES},
+                "base_covered_cells": 2188, "base_valid_samples": 68262884,
+                "base_matched_samples": 68272298, "base_no_data_samples": 9414,
+                "base_tile_bytes": 4931446224, "base_cache_bytes": 4932169835,
+                "base_cell_sha256": "f54423b65aa0fc62d1b5855e1dad9dcf9c5df2e86e48f0dcf1ef78e217d5d2cb",
+                "added_tile_bytes": sum(row["bytes"] for row in selected if row["file"] in PHASE5W_NEW_TILE_FILES),
+                "added_cache_tier": "extension",
+                "source_polygon_count": 1, "source_ring_count": 1, "source_vertex_count": 468,
+                "source_geometries": {
+                    "140000": {"polygon_count": 1, "ring_count": 1, "vertex_count": 468, "theoretical_intersecting_tile_count": 7, "unpublished_no_data_tiles": [], "unpublished_no_data_polygon_indices": []},
+                },
+                "full_geometry_retained": True, "cropped_for_download_reduction": False,
+                "theoretical_intersecting_tile_count": 7,
                 "unpublished_no_data_tiles": [], "unpublished_no_data_polygon_indices": [],
             },
             "crs": "EPSG:4326 / WGS 84", "source_resolution_m": 10,

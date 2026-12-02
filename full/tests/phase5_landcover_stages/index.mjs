@@ -14,6 +14,7 @@ import { config as config5r, run as run5r } from "./phase5r.mjs";
 import { config as config5s, run as run5s } from "./phase5s.mjs";
 import { config as config5u, run as run5u } from "./phase5u.mjs";
 import { config as config5v, run as run5v } from "./phase5v.mjs";
+import { config as config5w, run as run5w } from "./phase5w.mjs";
 
 export const stages = [
   { config: config5f, run: run5f },
@@ -32,4 +33,5 @@ export const stages = [
   { config: config5s, run: run5s },
   { config: config5u, run: run5u },
   { config: config5v, run: run5v },
+  { config: config5w, run: run5w },
 ];

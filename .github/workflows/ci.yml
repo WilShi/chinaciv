@@ -73,7 +73,7 @@ jobs:
       - name: Install Chromium and system libraries
         working-directory: full
         run: npx playwright install --with-deps chromium
-      - name: Real Chromium Phase 5V acceptance
+      - name: Real Chromium Phase 5W acceptance
         working-directory: full
         env:
           CHINACIV_OUT: ${{ github.workspace }}/out
