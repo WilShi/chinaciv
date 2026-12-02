@@ -1,6 +1,7 @@
 // ChinaCiv Almanac: methods, limitations, and the exact cached source bibliography.
 import { esc } from "../format.js";
 import { icon, glyph } from "./icon.js";
+import { PEDIA_PAGES, formatPediaPage, normalizePediaHash, resolvePediaPage, sourceFileModel } from "./pediaCore.js";
 
 export function initPedia(data) {
   const landCoverage = data.world.land_cover.coverage;
@@ -10,6 +11,8 @@ export function initPedia(data) {
   const nav = document.getElementById("pedia-nav");
   const body = document.getElementById("pedia-body");
   let restoreFocus = null;
+  let currentPage = null;
+  let syncUrl = () => {};
   const h2 = (text) => `<h2>${icon("pedia", "📖", { size: 24 })}<span>${esc(text)}</span></h2>`;
   const pages = {
     "关于本图": () => `${h2("关于 ChinaCiv / 中华方略图")}
@@ -72,30 +75,87 @@ export function initPedia(data) {
       <p>当前共有 22 个来源：4 个初始只读缓存、Phase 2/3 的物理与设施来源、Phase 4A 的国家统计年鉴和人口普查年鉴、Phase 4B 的高校/城市中心与全国公开国防背景来源，以及 Phase 5A/5C/5D/5E 的 MCA 区划代码与 DataV 审核几何、Phase 5B/5F/5G/5H/5I/5J/5K/5L/5M/5N/5O/5P/5Q/5R/5S/5U/5V/5W 的 ESA WorldCover 京津冀晋沪苏浙皖闽粤桂琼豫鄂湘赣鲁渝蜀黔滇栅格。初始缓存取得时间为 null；后续下载与官方 JPG 均记录真实取得时间，全国地级复用响应明确记录 datav_cities 来源，全国县级新增326个响应记录真实 UTC 与 SHA-256；Phase 5F 两个、Phase 5G三个、Phase 5H三个、Phase 5I四个、Phase 5J四个、Phase 5K两个、Phase 5L一个、Phase 5M四个、Phase 5N三个、Phase 5O九个、Phase 5P两个和Phase 5Q十个新tile均记录精确请求/最终URL、UTC与SHA-256；Phase 5R没有新下载；Phase 5S四个新对象记录扩展层真实取得时间，八个复用对象保持原有真实取得时间；Phase 5U两个北京新对象同样记录扩展层真实URL、UTC、字节数与SHA-256，既有58块主层瓦片不重新下载；Phase 5V三个天津/河北新对象也只进入扩展层，复用对象不重新下载；Phase 5W一个山西新对象同样只进入扩展层，六块复用对象不重新下载。以下 SHA-256 均在构建与检查中重新计算。</p>
       ${data.sources.map((s) => `<h4>${esc(s.title)}</h4><p>${esc(s.description)}<br><span class="muted">${esc(s.publisher)} · ${esc(s.license)}${s.vintage ? " · " + esc(s.vintage) : ""} · <a href="${esc(s.homepage)}" target="_blank" rel="noopener">产品/发布页</a></span></p>
         ${s.metadata?.units ? `<p class="muted">规范化单位：<code>${esc(JSON.stringify(s.metadata.units))}</code>${s.metadata.vertical_datum ? `；${esc(s.metadata.vertical_datum)}` : ""}${s.metadata.crs ? `；${esc(s.metadata.crs)}` : ""}</p>` : ""}
-        ${(s.files || []).map((f) => `<table><tr><td><code>${esc(f.file)}</code><br>请求 URL：<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.url)}</a>${f.final_url && f.final_url !== f.url ? `<br>最终 URL：<a href="${esc(f.final_url)}" target="_blank" rel="noopener">${esc(f.final_url)}</a>` : "<br>最终 URL 与请求一致"}<br><span class="muted">取得时间：${esc(f.retrieved ?? "null / 未记录")} · 内容类型：${esc(f.content_type ?? "null / 未记录")}<br>缓存审计：${esc(f.retrieval_provenance || "未记录")}${f.reused_from_cache ? ` · reused_from_cache=${esc(f.reused_from_cache)}` : ""}</span></td><td>${f.bytes.toLocaleString()} bytes<br><code>${esc(f.sha256)}</code></td></tr></table>`).join("")}`).join("")}`,
+        ${(s.files || []).map((sourceFile) => { const f = sourceFileModel(sourceFile); return `<table data-source-file="${esc(f.file)}"><tr><td><code>${esc(f.file)}</code><br>请求 URL：<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.url)}</a>${f.finalUrl && f.finalUrl !== f.url ? `<br>最终 URL：<a href="${esc(f.finalUrl)}" target="_blank" rel="noopener">${esc(f.finalUrl)}</a>` : "<br>最终 URL 与请求一致"}<br><span class="muted">取得时间：${esc(f.retrieved)} · 内容类型：${esc(f.contentType)}<br>缓存审计：${esc(f.provenance)}${f.reusedFromCache ? ` · reused_from_cache=${esc(f.reusedFromCache)}` : ""}</span></td><td>${esc(f.bytes)}<br><code>${esc(f.sha256)}</code></td></tr></table>`; }).join("")}`).join("")}`,
   };
-  const aliases = { Sources: "来源", Yields: "核心指标", States: "省级区域", Terrain: "地形与网格", Lenses: "数据透镜", "About this map": "关于本图" };
-  const show = (name) => {
-    name = aliases[name] || name;
-    if (!pages[name]) name = "关于本图";
-    body.innerHTML = pages[name]();
+  const revealActive = () => {
+    nav.querySelector("button.active")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  };
+  const show = (reference, { sync = true } = {}) => {
+    const page = resolvePediaPage(reference);
+    if (!page || !pages[page.name]) return false;
+    if (currentPage?.slug === page.slug && body.dataset.page === page.slug) return true;
+    currentPage = page;
+    body.dataset.page = page.slug;
+    body.innerHTML = pages[page.name]();
     body.scrollTop = 0;
-    nav.querySelectorAll("button").forEach((b) => { const on = b.dataset.page === name; b.classList.toggle("active", on); b.setAttribute("aria-current", on ? "page" : "false"); });
+    nav.querySelectorAll("button").forEach((button) => {
+      const on = button.dataset.page === page.name;
+      button.classList.toggle("active", on);
+      button.setAttribute("aria-current", on ? "page" : "false");
+    });
+    if (!modal.hidden) revealActive();
+    if (sync) syncUrl();
+    return true;
   };
-  nav.innerHTML = `<div class="hd">数据典籍</div>` + Object.keys(pages).map((p) => `<button data-page="${esc(p)}">${esc(p)}</button>`).join("");
-  nav.onclick = (e) => { const b = e.target.closest("button[data-page]"); if (b) show(b.dataset.page); };
-  const close = () => { if (modal.hidden) return; modal.hidden = true; if (restoreFocus && document.contains(restoreFocus)) restoreFocus.focus(); restoreFocus = null; };
-  modal.onclick = (e) => { if (e.target === modal || e.target.closest("[data-close]")) close(); };
-  modal.addEventListener("keydown", (e) => {
-    if (e.key !== "Tab") return;
-    const f = [...card.querySelectorAll("button, a[href], [tabindex]:not([tabindex='-1'])")].filter((x) => x.offsetParent);
-    if (!f.length) return;
-    const first = f[0], last = f[f.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  nav.innerHTML = `<div class="hd">数据典籍</div>` + PEDIA_PAGES.map((page) => `<button type="button" data-page="${esc(page.name)}" data-slug="${esc(page.slug)}">${esc(page.name)}</button>`).join("");
+  nav.onclick = (event) => { const button = event.target.closest("button[data-page]"); if (button) show(button.dataset.page); };
+  const close = ({ sync = true } = {}) => {
+    if (modal.hidden) return false;
+    modal.hidden = true;
+    currentPage = null;
+    delete body.dataset.page;
+    const target = restoreFocus && document.contains(restoreFocus) ? restoreFocus : document.getElementById("btn-pedia");
+    restoreFocus = null;
+    target?.focus({ preventScroll: true });
+    if (sync) syncUrl();
+    return true;
+  };
+  modal.onclick = (event) => { if (event.target === modal || event.target.closest("[data-close]")) close(); };
+  document.addEventListener("keydown", (event) => {
+    if (modal.hidden || event.key !== "Tab") return;
+    const visibleModals = [...document.querySelectorAll(".modal:not([hidden])")];
+    if (visibleModals.at(-1) !== modal) return;
+    const focusable = [...card.querySelectorAll("button:not([disabled]), a[href], [tabindex]:not([tabindex='-1'])")].filter((element) => element.getClientRects().length);
+    if (!focusable.length) return;
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (!card.contains(document.activeElement)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    } else if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault(); last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault(); first.focus();
+    }
   });
+  const open = (page = "about", { sync = true } = {}) => {
+    if (!resolvePediaPage(page)) return false;
+    if (modal.hidden) {
+      const active = document.activeElement;
+      restoreFocus = active && active !== document.body && !modal.contains(active) ? active : null;
+    }
+    if (!show(page, { sync: false })) return false;
+    modal.hidden = false;
+    (nav.querySelector("button.active") || card.querySelector("[data-close]"))?.focus({ preventScroll: true });
+    revealActive();
+    if (sync) syncUrl();
+    return true;
+  };
+  const hashState = {
+    get: () => modal.hidden ? null : formatPediaPage(currentPage?.slug),
+    set() {
+      const normalized = normalizePediaHash(location.hash);
+      if (normalized.hash !== location.hash) {
+        history.replaceState(null, "", location.pathname + location.search + normalized.hash);
+      }
+      if (normalized.slug) open(normalized.slug, { sync: false });
+      else close({ sync: false });
+    },
+  };
   return {
-    open(page = "关于本图") { if (modal.hidden) restoreFocus = document.activeElement; show(page); modal.hidden = false; (nav.querySelector("button.active") || card.querySelector("[data-close]"))?.focus(); },
-    close, get isOpen() { return !modal.hidden; },
+    open,
+    close,
+    connectHash(hash) { syncUrl = hash.soon; return hash.register("page", hashState); },
+    get isOpen() { return !modal.hidden; },
+    get page() { return currentPage?.slug || null; },
   };
 }

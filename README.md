@@ -2,6 +2,8 @@
 
 **文明风格的中国真实数据战略地图：从全国地理与行政区划，到统计、资源、交通、土地覆盖和城市细节。**
 
+当前 Almanac 验收基线：**Phase 5AJ · 现有九页 canonical deep links/history、真实入口、键盘/焦点/移动滚动与生成元数据的限定 Chromium 验收**
+
 当前 Art Gallery 验收基线：**Phase 5AI · 中国/合成身份、真实 renderer manifest、section 生命周期、DPR1/DPR2 像素与四图独立媒体审计的限定 Chromium 验收**
 
 当前 DPR2/紧凑布局验收基线：**Phase 5AH · 真实 DPR2、720×450/512×384 等效布局代理、中文系统字体回退与 Share PNG 的限定 Chromium 验收**
@@ -221,6 +223,21 @@ python3 -m pipeline check
 
 ## 验收与复现证据
 
+### Phase 5AJ 限定 Almanac 深链、历史、入口与生成元数据验收
+
+| 检查 | 实测结果 |
+|---|---:|
+| focused / 全部 JS | **7/7；113/113** |
+| 真实 Chromium / 独立 JPEG 审计 | **115/115 assertions；4/4 PASS** |
+| 全部 JS/MJS 语法 / HTTP | **190/190；113/113 PASS** |
+| 根及 full 生产契约 / 根 MVP | **PASS + 16/16；15/15 PASS** |
+| Phase 5AE/5AF/5AB/5AD/5AC/5Z/5AA 独立回归 | **691/691 Chromium；31/31 media audit** |
+| 生产 JSON / 保护文档 | **17/17 逐字节一致；保护 SHA-256 不变** |
+
+真实基线复现 Almanac 打开/切页/关闭没有 URL/history、Sources 深链不恢复、Back 只改变被覆盖地图，以及焦点被移到 dialog 外后 Tab 仍可留在外部。最小修复复用现有 extension hash 注册、push/replace、debounce 与 paired-event 去重，以 `page=about/yields/states/terrain/lenses/resources/events/modules/sources` 表示九页；现有英文 alias 归一，unknown/malformed/duplicate 值安全移除且不污染其他 key。所有真实入口保持 Sources/Yields 语义；City View footer 不再因滚动到入口而改写显式 `section`。22 个来源的全部实际文件、20 个透镜及真实 yield/resource definitions 均由生产 JSON 动态核对。四张 quality=90 JPEG 在全部断言后写入并经另一 Chromium 过程审计。详见 [Phase 5AJ 报告](full/docs/PHASE5AJ_REPORT.md)。
+
+本项仍为 **PARTIAL / bounded VERIFIED**：完整 Almanac 数据丰富页面、缺失的 source archive、完整全国数据、公开地图合规、reference、非 Chromium、真实屏幕阅读器和完整跨浏览器/设备矩阵未签收。
+
 ### Phase 5AI 限定 Art Gallery 身份、生命周期与像素验收
 
 | 检查 | 实测结果 |
@@ -406,6 +423,7 @@ node web/dev/trailer/mp4.test.js
 - [Phase 5AG：限定移动、键盘与 reduced-motion 验收](full/docs/PHASE5AG_REPORT.md)
 - [Phase 5AH：限定 DPR2、等效紧凑布局与中文字体回退验收](full/docs/PHASE5AH_REPORT.md)
 - [Phase 5AI：限定 Art Gallery 身份、生命周期与像素验收](full/docs/PHASE5AI_REPORT.md)
+- [Phase 5AJ：限定 Almanac 深链、历史、入口与生成元数据验收](full/docs/PHASE5AJ_REPORT.md)
 - [完整预告片发布与媒体验收](full/docs/TRAILER_RELEASE_REPORT.md)
 - [数据契约](full/docs/DATA_CONTRACTS.md)
 - [来源、年份与复核说明](docs/DATA_SOURCES_FULL.md)

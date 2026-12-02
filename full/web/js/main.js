@@ -693,6 +693,7 @@ async function main() {
       setBand(band);
     },
   });
+  pedia.connectHash(url);
 
   // --- top bar, search, share, help ------------------------------------------------------------------------------
   const setBtn = (id, html) => {

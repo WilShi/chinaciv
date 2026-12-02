@@ -145,7 +145,11 @@ export async function install(app, { initialHash = location.hash, didNavigate = 
         onPeer: (id) => openCityView(app.cityById.get(id)),
         onSite: (s) => flyToSite(s),
         onSiteHover: (s) => layer.focus(s ? s.item.cell ?? -1 : cv.pinned),
-        onPedia: () => app.pedia?.open?.("Yields"),
+        onPedia: () => {
+          const section = cv.sectionInHash ? validCitySection(app.hash.value("section")) : null;
+          if (section) goToSection(cv.dock, section);
+          app.pedia?.open?.("Yields");
+        },
         loadCounties: () => app.loadCounties(),
         loadData: (name) => app.loadData(name),
         onSection: (section) => {
