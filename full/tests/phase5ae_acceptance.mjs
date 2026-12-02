@@ -361,10 +361,35 @@ try {
   await desktop.locator("#search-input").fill(""); await desktop.locator("#search-input").blur(); await desktop.waitForTimeout(200);
 
   await desktop.locator("#map").focus(); await desktop.keyboard.press("0"); await settle(desktop);
+  await desktop.evaluate(() => {
+    window.__phase5aeDoubleEvents = [];
+    for (const type of ["pointerdown", "pointerup", "click", "dblclick"]) {
+      document.getElementById("map").addEventListener(type, (event) => window.__phase5aeDoubleEvents.push({
+        type, at: performance.now(), detail: event.detail, x: event.clientX, y: event.clientY,
+        scale: window.__app.cam.scale, moving: window.__app.cam.moving, panelHidden: document.getElementById("city-panel").hidden,
+      }));
+    }
+  });
   const doubleBefore = await camera(desktop);
   await desktop.mouse.dblclick(760, 390, { delay: 35 }); await settle(desktop);
-  check("real mouse double-click zooms at the map position without opening a panel", (await camera(desktop)).scale > doubleBefore.scale * 1.8
-    && await desktop.locator("#city-panel").isHidden());
+  const doubleAfter = await camera(desktop), doublePanelHidden = await desktop.locator("#city-panel").isHidden();
+  const doubleEvents = await desktop.evaluate(() => window.__phase5aeDoubleEvents);
+
+  await desktop.keyboard.press("0"); await settle(desktop);
+  await desktop.evaluate(() => { window.__phase5aeDoubleEvents = []; });
+  const slowDoubleBefore = await camera(desktop);
+  await desktop.mouse.move(760, 390);
+  await desktop.mouse.down({ clickCount: 1 }); await desktop.mouse.up({ clickCount: 1 });
+  await desktop.waitForTimeout(120);
+  await desktop.mouse.down({ clickCount: 2 });
+  await desktop.waitForTimeout(320);
+  await desktop.mouse.up({ clickCount: 2 }); await settle(desktop);
+  const slowDoubleAfter = await camera(desktop), slowDoublePanelHidden = await desktop.locator("#city-panel").isHidden();
+  const slowDoubleEvents = await desktop.evaluate(() => window.__phase5aeDoubleEvents);
+  check("real mouse double-click zooms at the map position without opening a panel", doubleAfter.scale > doubleBefore.scale * 1.8 && doublePanelHidden
+    && slowDoubleAfter.scale > slowDoubleBefore.scale * 1.8 && slowDoublePanelHidden
+    && doubleEvents.some((event) => event.type === "dblclick") && slowDoubleEvents.some((event) => event.type === "dblclick"),
+  { doubleBefore, doubleAfter, doublePanelHidden, doubleEvents, slowDoubleBefore, slowDoubleAfter, slowDoublePanelHidden, slowDoubleEvents });
   await desktop.keyboard.press("0"); await settle(desktop);
   const mapDragBefore = await camera(desktop);
   await desktop.mouse.move(760, 390); await desktop.mouse.down(); await desktop.mouse.move(830, 430, { steps: 5 }); await desktop.mouse.up(); await settle(desktop);

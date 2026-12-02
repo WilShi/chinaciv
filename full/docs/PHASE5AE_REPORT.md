@@ -74,3 +74,52 @@
 - `docs/DATA_SOURCES_FULL.md` 的既有未提交修改始终保留且未暂存；SHA-256 为 `c43a0c00471f370a7cb9686a9912e6c520517b0f58016f5a7c5633959de62f07`。
 - 17 个生产 `full/web/data/*.json` 对冻结清单逐项一致；未改 `data/raw/`、`full/data/`、`reference/usaciv-full/` 或 WorldCover 缓存。
 - 本行保持 **PARTIAL**：这里只完成所列 minimap/Help/ layered-close 范围。完整 mobile/accessibility、完整 Almanac 内容、完整 deep-link/history、非 Chromium、全面 DPR2/200% zoom、完整屏幕阅读器、全国 WorldCover、公开地图合规与 reference 对照均未因此勾选完成。DPR2 只有上述聚焦回归，不是完整 DPR2 验收。
+
+## Post-commit recovery — 真实双击时序
+
+独立调度器在提交 `18ac1aa69e65d3e57091c93e7f0ac1932d3a6b4b` 后复现 **61/62**：`mouse.dblclick(760,390,{delay:35})` 没有完成缩放且打开了真实县面板，JPEG gate=false。原失败日志和报告保持原样，未被恢复运行覆盖。
+
+恢复诊断使用未修改生产代码和完整验收的隔离插桩副本，记录真实 pointer/click/dblclick、相机 moving/settled 与面板状态，保存在 `full/out/progress/phase5ae-recovery/diagnostic/`：
+
+- 通过 run1 两次 pointerup 相隔 **74.7 ms**，`0.1988923077 → 0.3977846154`，相机 settled、面板隐藏。
+- 失败 run2 两次 pointerup 相隔 **441.2 ms**，超过生产自定义 `DOUBLE_MS=260`，但 Chromium 仍发出原生 `dblclick`。第二次 pointerup 时 `zoomTarget=null`；随后首个单击的延迟定时器打开阿拉善左旗 `152921` 面板并启动 flight，检查点为 `scale=0.2085430825`、`moving=true`。
+- 第二个 pointerdown 没有取消首个 pending click。`settle()` 只看相机，首个单击回调可在其观察到 idle 后才执行。这是生产单击/双击事件缺陷，不能用任意 sleep 或放宽阈值掩盖。
+
+### 最小修复与稳定复现断言
+
+`web/js/main.js` 保留快速 pointerup 双击/双指路径，只做两项事件修复：
+
+1. 同位置的下一次 pointerdown 立即取消尚未提交的单击定时器，但保留 `lastTap` 供双击识别。
+2. 原生 `dblclick` 在 pointerup 尚未处理时执行相同的 2× 缩放、取消 pending click 并清理 `lastTap`；快速路径已经处理时直接返回，不会缩放两次。
+
+`tests/phase5ae_acceptance.mjs` 的原断言名称、`mouse.dblclick(760,390,{delay:35})`、**>1.8×** 阈值和“不得打开面板”契约全部保留。该断言还记录实际事件，并以真实 `mouse.down/up(clickCount=1/2)` 构造约 **440 ms** 的第二次点击，稳定覆盖原失败；两次都必须收到原生 `dblclick`、实际 2× 缩放、settled 且面板隐藏。没有修改 `settle()`，没有测试专用生产快捷键，断言总数仍为 98。
+
+### 两次完整恢复验收与回归
+
+| 检查 | 结果 |
+| --- | --- |
+| recovery run1 `npm run test:browser:phase5ae` | **98/98 + 4/4 PASS** |
+| recovery run2 `npm run test:browser:phase5ae` | **98/98 + 4/4 PASS** |
+| `npm run test:js` | **85/85 PASS**，MP4 组件通过 |
+| `npm run check:js` | **172/172 PASS** |
+| `npm run test:http` | **111/111 PASS** |
+| `python3 -m pipeline check` | **16/16 PASS** |
+| 根 MVP unittest | **15/15 PASS** |
+| Phase 5AC | **250/250 + 4/4 PASS** |
+| Phase 5Y | **68/68 + 4/4 PASS** |
+| Phase 5AD | **66/66 + 7/7 PASS** |
+
+恢复输出分别位于 `full/out/progress/phase5ae-recovery/run1/`、`run2/` 和 `final/`。search 实现与路由未改，因此本恢复未额外重跑 Phase 5AB；其在原 Phase 5AE 最终回归中的 **53/53 + 4/4** 记录不变。所有恢复浏览器运行均为零意外 console/page error、零必需请求失败。
+
+### 恢复 JPEG（两次运行逐图哈希一致）
+
+以下为 recovery run2 的 quality=90 JPEG；run1 对应文件 SHA-256 完全相同。独立媒体审计两次均 **4/4 PASS**。
+
+| 文件（均位于 `full/out/progress/phase5ae-recovery/run2/progress/phase5ae/`） | 尺寸 | SHA-256 |
+| --- | --- | --- |
+| `phase5ae-desktop-help.jpg` | 1440×900 | `8d8617fa7409e956570dc601fdc5b21fe8fdafdc79d1328c6578a7db19510ea7` |
+| `phase5ae-desktop-lens-minimap.jpg` | 1440×900 | `3be5ae6a2d1b57edcb16c09f84f52d9466b738a6892e49ba310548af9270b508` |
+| `phase5ae-mobile-minimap.jpg` | 390×844 | `494a176ddec9b94c3d81a99102c8d2e7c0c3b307a37a2f86d8ff526fdaf82db5` |
+| `phase5ae-desktop-layered-close.jpg` | 1440×900 | `6c16335364d92b342642868eb1c84a5f3643f424d1f3230acc1b955d34ddec52` |
+
+上述 JPEG、日志和诊断均不提交。原阶段的精确 PARTIAL 范围不变。

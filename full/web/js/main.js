@@ -970,6 +970,7 @@ async function main() {
 
   canvas.addEventListener("pointerdown", (e) => {
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (lastTap && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 12) clearTimeout(pendingTap);
     try { canvas.setPointerCapture(e.pointerId); } catch { /* synthetic events */ }
     cam.stop();
     if (pointers.size === 1) drag = { moved: 0 };
@@ -1094,7 +1095,15 @@ async function main() {
     moved();
     requestDraw();
   }, { passive: false });
-  canvas.addEventListener("dblclick", (e) => e.preventDefault()); // handled in pointerup
+  canvas.addEventListener("dblclick", (e) => {
+    e.preventDefault();
+    if (!lastTap) return; // pointerup already handled a fast double click / double tap
+    clearTimeout(pendingTap);
+    lastTap = null;
+    cam.zoomBy(e.clientX, e.clientY, 2);
+    moved();
+    requestDraw();
+  });
 
   // Keyboard: held arrows / WASD pan smoothly; +/- zoom with easing.
   const PAN_SPEED = 750; // px per second
