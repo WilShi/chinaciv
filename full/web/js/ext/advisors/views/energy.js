@@ -15,6 +15,34 @@ const GROUPS = [
   { id: "plays", label: "Oil & gas plays", types: ["oil", "gas"] },
 ];
 
+export function parseEnergyFilter(value, validIds) {
+  if (value == null) return null;
+  const parts = String(value).split("@");
+  if (parts.length > 2 || (parts.length === 2 && !parts[1].trim())) return null;
+  const all = [...validIds];
+  const valid = new Set(all);
+  let on;
+  if (parts[0] === "*") on = new Set(all);
+  else if (parts[0] === "none") on = new Set();
+  else {
+    const ids = parts[0].split(",");
+    if (!ids.length || ids.some((id) => !valid.has(id))) return null;
+    on = new Set(ids);
+  }
+  const min = parts.length === 1 ? 0 : Number(parts[1]);
+  if (!Number.isFinite(min) || min < 0 || min > 3000 || min % 100) return null;
+  return { on, min };
+}
+
+export function formatEnergyFilter(state, validIds) {
+  const all = [...validIds];
+  const on = new Set(state.on);
+  const min = state.min || 0;
+  if (all.every((id) => on.has(id)) && on.size === all.length && !min) return null;
+  const types = all.every((id) => on.has(id)) && on.size === all.length ? "*" : !on.size ? "none" : all.filter((id) => on.has(id)).join(",");
+  return `${types}${min ? `@${min}` : ""}`;
+}
+
 export function mount(ctx) {
   const { app, data, el, link } = ctx;
   const res = app.data.resources;
@@ -216,7 +244,7 @@ export function mount(ctx) {
     }
   }
 
-  function apply() {
+  function apply(syncHash = true) {
     const typesOn = st.min ? new Set([...st.on].filter(isMW)) : st.on;
     const all = typesOn.size === types.length && !st.min;
     ctx.setResourceFilter(all ? null : { types: new Set(typesOn), minValue: st.min || undefined });
@@ -233,8 +261,23 @@ export function mount(ctx) {
     const r = (v) => 24 * Math.sqrt(v / vMax);
     legendBox.innerHTML = sizeLegend([250, 1000, 4000].filter((v) => v <= vMax * 1.2), r, (v) => `${int(v)} MW`, "Circle area = capacity");
     mixBars.setSelected(st.on.size === 1 ? [...st.on][0] : null);
+    if (syncHash) app.hash.update();
   }
-  apply();
+  const typeIds = types.map((type) => type.id);
+  ctx.cleanup(app.hash.register("filter", {
+    get: () => formatEnergyFilter(st, typeIds),
+    set(value) {
+      const parsed = parseEnergyFilter(value, typeIds);
+      st.on = parsed ? parsed.on : new Set(typeIds);
+      st.min = parsed ? parsed.min : 0;
+      typeChips.set(st.on);
+      range.value = String(st.min);
+      slider.querySelector("b").textContent = st.min ? `≥ ${int(st.min)} MW` : "Any size";
+      slider.querySelector(".adv-min-note").hidden = !st.min;
+      apply(false);
+    },
+  }));
+  apply(false);
 
   return {
     onMapHover(h) {

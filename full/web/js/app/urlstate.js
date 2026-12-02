@@ -4,12 +4,32 @@
 
 const DEBOUNCE_MS = 350;
 
+export function parseCamera(value) {
+  if (value == null) return null;
+  const parts = String(value).split(",");
+  if (parts.length !== 3 || parts.some((part) => !part.trim())) return null;
+  const at = parts.map(Number);
+  return at.every(Number.isFinite) ? at : null;
+}
+
+export function parseLensBand(value) {
+  if (value == null) return null;
+  const parts = String(value).split(",");
+  if (parts.length !== 2 || parts.some((part) => !part.trim())) return null;
+  const band = parts.map((part) => part === "-Infinity" ? -Infinity : part === "Infinity" ? Infinity : Number(part));
+  if (band.some((v) => Number.isNaN(v)) || band[0] === Infinity || band[1] === -Infinity || band[0] > band[1]) return null;
+  return band;
+}
+
+export function formatLensBand(band) {
+  if (!Array.isArray(band)) return null;
+  const valid = parseLensBand(band.map(String).join(","));
+  return valid ? valid.map(String).join(",") : null;
+}
+
 export function parseHash(hash) {
   const p = new URLSearchParams(String(hash || "").replace(/^#/, ""));
-  const out = { lens: p.get("lens") || null, city: p.get("city") || null, state: p.get("state") || null, at: null };
-  const at = (p.get("at") || "").split(",").map(Number);
-  if (at.length === 3 && at.every(Number.isFinite)) out.at = at;
-  return out;
+  return { lens: p.get("lens") || null, city: p.get("city") || null, state: p.get("state") || null, at: parseCamera(p.get("at")) };
 }
 
 export function formatHash(o) {
@@ -17,7 +37,8 @@ export function formatHash(o) {
   if (o.lens) parts.push(`lens=${encodeURIComponent(o.lens)}`);
   if (o.city) parts.push(`city=${encodeURIComponent(o.city)}`);
   if (o.state) parts.push(`state=${encodeURIComponent(o.state)}`);
-  if (o.at) parts.push(`at=${Math.round(o.at[0])},${Math.round(o.at[1])},${(+o.at[2]).toFixed(2).replace(/\.?0+$/, "") || "0"}`);
+  const at = parseCamera(Array.isArray(o.at) ? o.at.join(",") : null);
+  if (at) parts.push(`at=${Math.round(at[0])},${Math.round(at[1])},${at[2].toFixed(2).replace(/\.?0+$/, "") || "0"}`);
   return parts.length ? "#" + parts.join("&") : "";
 }
 

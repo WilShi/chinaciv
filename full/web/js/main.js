@@ -17,6 +17,7 @@ import { createEmitter, createHashState, createModes, createUi, createMapToggles
 import { drawHighlight, drawOverlays, invalidateHighlight, highlightBounds } from "./render/overlays.js";
 import { resourceFilterSig, layerActive, layerError, Z as LAYER_Z } from "./render/map.js";
 import { installExtensions } from "./ext/index.js";
+import { formatLensBand, parseLensBand } from "./app/urlstate.js";
 import { initShare } from "./app/share.js";
 import { shareFileName, snapshotLayers } from "./app/shareCore.js";
 import { initHelp } from "./app/help.js";
@@ -541,6 +542,7 @@ async function main() {
     applyLens(w, state.lens, band);
     rebuildMinimap();
     requestDraw(); // the cache key includes the band, so the static layer re-renders
+    url.schedule();
   }
 
   // --- selection -------------------------------------------------------------------------------------------------
@@ -670,6 +672,14 @@ async function main() {
         userMoved = false;
       }
       requestDraw();
+    },
+  });
+  url.register("band", {
+    get: () => state.lens ? formatLensBand(state.band) : null,
+    set(value) {
+      const band = state.lens ? parseLensBand(value) : null;
+      dock.render(state.lens, band);
+      setBand(band);
     },
   });
 

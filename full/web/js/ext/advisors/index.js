@@ -13,6 +13,7 @@ import { frameNation } from "./core/frame.js";
 import { esc, el } from "./core/util.js";
 import { icon } from "../../ui/icon.js";
 import { mountChinaAdvisor } from "./china.js";
+import { parseCamera } from "../../app/urlstate.js";
 
 export const ADVISORS = [
   { id: "energy", name: "能源与资源", role: "能源顾问", color: "#d98a2b", dark: "#3a1f08", blurb: "WRI 电厂与 MRDS 矿床记录。", load: () => import("./views/energy.js") },
@@ -139,9 +140,22 @@ export function install(app) {
 
   async function show(id, params) {
     const my = ++token;
+    const explicitCamera = params?.explicitCamera ? (app.cam.flight
+      ? { x: app.cam.flight.x1, y: app.cam.flight.y1, scale: app.cam.flight.s1 }
+      : { x: app.cam.x, y: app.cam.y, scale: app.cam.scale }) : null;
     const root = shell();
     const adv = id ? byId.get(id) : null;
     current = adv ? adv.id : "council";
+    if (explicitCamera) queueMicrotask(() => {
+      if (my !== token || app.mode !== "advisor") return;
+      app.cam.stop();
+      app.cam.x = explicitCamera.x;
+      app.cam.y = explicitCamera.y;
+      app.cam.scale = explicitCamera.scale;
+      app.cam.clamp();
+      app.hash.update();
+      app.requestDraw();
+    });
     if (adv) lastId = adv.id;
     root.style.setProperty("--adv", adv?.color || "#c9a45c");
     root.querySelectorAll(".adv-tabs [role=tab]").forEach((b) => {
@@ -155,7 +169,7 @@ export function install(app) {
     // first appears), not when the same advisor is re-shown with new parameters.
     if (current !== framedFor) {
       framedFor = current;
-      requestAnimationFrame(() => { if (my === token && app.mode === "advisor") frameNation(app); });
+      if (!params?.explicitCamera) requestAnimationFrame(() => { if (my === token && app.mode === "advisor") frameNation(app); });
     }
     const main = root.querySelector(".adv-main");
     main.scrollTop = 0;
@@ -336,8 +350,11 @@ export function install(app) {
     set(v) {
       if (v) {
         const id = byId.has(v) ? v : null;
-        if (app.mode !== "advisor" || (id || "council") !== current) app.setMode("advisor", { id });
-      } else if (app.mode === "advisor") app.setMode(null);
+        if (app.mode !== "advisor" || (id || "council") !== current) app.setMode("advisor", { id, explicitCamera: parseCamera(app.hash.value("at")) !== null });
+      } else if (app.mode === "advisor") {
+        prevCam = null; // the URL's own camera ("at") or home view wins
+        app.setMode(null);
+      }
     },
   });
 

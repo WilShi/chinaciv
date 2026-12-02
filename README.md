@@ -2,6 +2,8 @@
 
 **文明风格的中国真实数据战略地图：从全国地理与行政区划，到统计、资源、交通、土地覆盖和城市细节。**
 
+当前深链/历史验收基线：**Phase 5AF · 现有 lens/place/Advisor/City View/layer/band/filter 深链、Back/Forward 与 flight reload**
+
 当前城市交互验收基线：**Phase 5Z · City View 进入/退出、深链、相机/资源恢复与移动 sheet**
 
 透镜交互验收基线：**Phase 5Y · 现有 20 透镜注册表、格式化、picker/recents 与年份语义**
@@ -212,6 +214,19 @@ python3 -m pipeline check
 ---
 
 ## 验收与复现证据
+
+### Phase 5AF 现有功能深链与历史验收
+
+| 检查 | 实测结果 |
+|---|---:|
+| 新增 focused 状态测试 / 完整 JS 单元 | **10/10；95/95 PASS** |
+| 真实 Chromium / 独立 JPEG 审计 | **107/107 assertions；4/4 PASS** |
+| 全部 JS/MJS 语法 / HTTP | **175/175；111/111 PASS** |
+| 根及 full 生产契约 / 根 MVP | **PASS + 16/16；15/15 PASS** |
+| Phase 5Z/5AA/5AD/5AE/5AC 独立回归 | **531/531 Chromium；全部 media audit PASS** |
+| 生产 JSON / 保护文档 | **17/17 逐字节一致；保护 SHA-256 不变** |
+
+通过真实 Share 取得链接并在新页面恢复 Terrain/GDP、江苏/南京、全部现有 Advisor、City View/Landcover、layer 组合/all-off、Relief band 与 Energy 类型/MW filter。修复了 band/filter reload 丢失、空 `at` 分量误当 0，以及 Advisor 自动布局/旧相机覆盖显式 URL 相机。Back/Forward、异步旧响应隔离、真实 mid-flight reload、桌面与 390×844 touch 均有断言；四张 quality=90 JPEG 通过独立 decode/hash/content/final-frame 审计。详见 [Phase 5AF 报告](full/docs/PHASE5AF_REPORT.md)。本项只覆盖现有可见功能，不代表完整 Almanac、任意扩展 API、非 Chromium、完整移动/无障碍、全国 WorldCover 或公开地图合规已完成。
 
 ### Phase 5Z City View 状态、相机与移动 sheet 验收
 

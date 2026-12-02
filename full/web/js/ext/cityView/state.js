@@ -1,3 +1,4 @@
+import { parseCamera } from "../../app/urlstate.js";
 import { validCitySection } from "./sections.js";
 
 export const SHEET_SWIPE_CLOSE = 80;
@@ -15,9 +16,7 @@ export function resourceRestore(forced, showResources) {
 }
 
 export function validCameraParameter(value) {
-  if (value == null) return false;
-  const at = String(value).split(",").map(Number);
-  return at.length === 3 && at.every(Number.isFinite);
+  return parseCamera(value) !== null;
 }
 
 export function cityHashTarget(view, selectedCity) {
