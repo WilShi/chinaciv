@@ -6,7 +6,7 @@
 
 当前打包验收基线：**Phase 5AK + Phase 5AL recovery · 自包含 npm manifests、外部解压源码显式 prefix 测试、deterministic ZIP、真实 Help 下载与四图独立媒体审计的限定 Chromium 验收**
 
-当前 Almanac 验收基线：**Phase 5AM + Phase 5AJ · 现有 34 省生产记录目录、真实省份链接、九页 canonical deep links/history、键盘/焦点/移动滚动与生成元数据的限定 Chromium 验收**
+当前 Almanac 验收基线：**Phase 5AN + Phase 5AM + Phase 5AJ · 现有 20 透镜/10 group 目录与真实透镜链接、34 省生产记录目录、真实省份链接、九页 canonical deep links/history、键盘/焦点/移动滚动与生成元数据的限定 Chromium 验收**
 
 当前 Art Gallery 验收基线：**Phase 5AI · 中国/合成身份、真实 renderer manifest、section 生命周期、DPR1/DPR2 像素与四图独立媒体审计的限定 Chromium 验收**
 
@@ -226,6 +226,14 @@ python3 -m pipeline check
 ---
 
 ## 验收与复现证据
+
+### Phase 5AN 限定 Almanac 透镜目录与真实透镜链接验收
+
+真实 before 以未修改代码和 Chromium 149 通过 **15/15** 观察：`page=lenses` 虽有 20 组名称/说明，却没有生产 group 目录或任何透镜操作；GDP、population、relief 深链、band、Back/Forward、焦点与移动滚动基线同时留存。实现只读取既有 `lenses.json` 和 `sources.json`，按 10 个生产 group 顺序列出 20 个唯一透镜，展示真实 description/note/unit/source/scale/domain/category/vintage/scope/higher_is；domain 明确只是着色刻度，null 不填 0，relief 保持四个类别。原生“应用到地图”链接复用 core `lens=<id>`，删除 `page` 与旧 band，保留兼容选择、相机、layers、advisor 和 extension hash，不建立第二套透镜状态。
+
+Focused **8/8**、真实 Chromium **50/50** 与独立 media **4/4** 已通过。GDP、population、relief、含真实 0/null 的 earthquakes 均实测直接加载与 Reload；鼠标、键盘、真实 tooltip、图例刻度/类别、地图/minimap 像素、picker parity、精确 Back/Forward、复杂 hash 和 390×844 全部 20 个可达操作均有断言。四张 quality=90 JPEG 只在全部浏览器断言后写入，并由另一 Chromium 进程 decode、核对 SHA/尺寸/文字/不同 UI，并重放相同 final map/minimap/UI frame。详见 [Phase 5AN 报告](full/docs/PHASE5AN_REPORT.md)。
+
+本项为 **PARTIAL / bounded VERIFIED**：只完成现有数据的透镜目录与链接，不是完整 Almanac、新统计指标或全国数据 Completion。公开地图合规、reference、公开部署、非 Chromium、真实屏幕阅读器、完整设备矩阵与本阶段完整离线重建仍未完成；没有 push 或部署。
 
 ### Phase 5AM 限定 Almanac 省级目录与真实链接验收
 
@@ -464,6 +472,7 @@ node web/dev/trailer/mp4.test.js
 
 ### 主要报告
 
+- [Phase 5AN：现有生产透镜的 Almanac 目录与真实地图链接](full/docs/PHASE5AN_REPORT.md)
 - [Phase 5AM：现有生产记录的 Almanac 省级目录与真实省份链接](full/docs/PHASE5AM_REPORT.md)
 - [Phase 5AL：真实可选数据失败生命周期、scoped degradation 与核心 fatal](full/docs/PHASE5AL_REPORT.md)
 - [Phase 5AK：确定性打包、Help 下载、解压 subpath 与源码 dev 页面](full/docs/PHASE5AK_REPORT.md)

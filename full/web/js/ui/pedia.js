@@ -3,6 +3,7 @@ import { esc } from "../format.js";
 import { icon, glyph } from "./icon.js";
 import { PEDIA_PAGES, formatPediaPage, normalizePediaHash, resolvePediaPage, sourceFileModel } from "./pediaCore.js";
 import { renderStateCatalog } from "./pediaCatalog.js";
+import { renderLensCatalog } from "./pediaLensCatalog.js";
 
 export function initPedia(data) {
   const landCoverage = data.world.land_cover.coverage;
@@ -35,7 +36,7 @@ export function initPedia(data) {
       <p>原始 feature、polygon、ring 和顶点均保留；投影坐标量化到 0.01 km。完全位于 18°N 以南的多边形与南海边界进入独立插图。</p>`,
     "数据透镜": () => `${h2("数据透镜")}
       <p>GDP 与人口透镜按省份扩展到其六边形。主要城市透镜是每省入选 80 城的 Natural Earth pop_max 合计，只是筛选子集；没有入选城市时为 null，不写 0。</p>
-      ${data.lenses.lenses.map((l) => `<h4>${esc(l.name)}</h4><p>${esc(l.description)}<br><span class="muted">${esc(l.note || "")}</span></p>`).join("")}`,
+      ${renderLensCatalog(data.lenses, data.sources, location.hash)}`,
     "资源与设施": () => `${h2("资源与交通设施")}
       <p>WRI v1.3.0 只展示容量 ≥500 MW 的中国电厂；容量 MW 与历史报告/估计 GWh 分开。MRDS 是矿床/地点记录，value=null，绝不作为运营矿山或产量。</p>
       <p>Natural Earth v5.1.2 道路/铁路为概化线，不是导航网络。OurAirports 提供机场点和英尺海拔；CAAC 2024 经审核 IATA 或唯一源中文名连接，旅客为人次、货邮为吨、起降为架次。</p>
@@ -101,6 +102,11 @@ export function initPedia(data) {
   nav.innerHTML = `<div class="hd">数据典籍</div>` + PEDIA_PAGES.map((page) => `<button type="button" data-page="${esc(page.name)}" data-slug="${esc(page.slug)}">${esc(page.name)}</button>`).join("");
   nav.onclick = (event) => { const button = event.target.closest("button[data-page]"); if (button) show(button.dataset.page); };
   body.onclick = (event) => {
+    const lensLink = event.target.closest("[data-lens-link]");
+    if (lensLink) {
+      if (event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) close({ sync: false });
+      return;
+    }
     if (!event.target.closest("[data-pedia-sources]")) return;
     event.preventDefault();
     show("sources");
