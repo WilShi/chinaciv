@@ -2,7 +2,7 @@
 //
 //   * Clicking a city on the map opens it directly; the quick city panel (search, reports, state lists) gets an
 //     "Open City View" button. Esc or the ✕ leaves it and flies back to the camera from before.
-//   * URL: #city=<id>&view=city round-trips (the "view" hash key); Back leaves the view.
+//   * URL: #city=<id>&view=city round-trips; an explicit section=<id> selects a section and survives history/reload.
 //   * Map: the metro footprint is outlined in its state colour with a glow, the rest is dimmed; each hex shows
 //     estimated residents and its main land use; the metro's resource sites are labelled; its real districts
 //     (districts.json, BLS QCEW, plus military.json's Encampment) stand on nearby hexes at schematic positions.
@@ -15,6 +15,8 @@ import { badgeOf } from "./districts.js";
 import { createMapLayer } from "./mapLayer.js";
 import { createBannerFocus } from "./bannerFocus.js";
 import { render, goToSection } from "./screen.js";
+import { destroyCityRender, resetCitySections } from "./navigation.js";
+import { validCitySection } from "./sections.js";
 import { icon } from "../../ui/icon.js";
 import { esc } from "../../format.js";
 import { beginSheetSwipe, cityEntryHash, cityEntryState, cityHashTarget, finishSheetSwipe, moveSheetSwipe, resourceRestore, validCameraParameter } from "./state.js";
@@ -53,6 +55,7 @@ export async function install(app, { initialHash = location.hash, didNavigate = 
   const cv = {
     city: null, model: null, dock: null, legend: null, highlight: null,
     pinned: -1, prevCam: null, fromPreview: false, restoreCam: true, exiting: false, resForced: false, timer: 0, fitEntry: true,
+    section: null, sectionInHash: false, activeSection: "citizens",
   };
   const origCityPanel = app.panels.city;
   let lastCtx = null;
@@ -72,14 +75,15 @@ export async function install(app, { initialHash = location.hash, didNavigate = 
     addDistrictsLink(panel, city);
   }
 
-  // The quick panel's industry list (ACS C24030: where residents work) is not the City View's Districts (BLS QCEW:
-  // industries concentrated in the metro's own jobs). A line under it says so and opens the Districts tab.
+  // The quick panel links its industry/admin record to the corresponding City View section without conflating scopes.
   function addDistrictsLink(panel, city) {
-    const sec = [...panel.querySelectorAll(".cp-section")].find((s) => /where (people|residents) work/i.test(s.querySelector("h3")?.textContent || ""));
+    const sec = [...panel.querySelectorAll(".cp-section")].find((s) => /where (people|residents) work|NBS 行政区城市指标/i.test(s.querySelector("h3")?.textContent || ""));
     if (!sec || sec.querySelector(".cv-plink")) return;
     const p = document.createElement("p");
     p.className = "cv-plink";
-    p.innerHTML = `These are residents' industries (ACS). The metro's specialised districts, from jobs counted at employers (BLS QCEW), are in the City View. <button type="button">Districts ›</button>`;
+    p.innerHTML = app.data.nation.country === "CN"
+      ? `行政区指标与就业城区数据边界见 City View。<button type="button">城区章节 ›</button>`
+      : `These are residents' industries (ACS). The metro's specialised districts, from jobs counted at employers (BLS QCEW), are in the City View. <button type="button">Districts ›</button>`;
     p.querySelector("button").onclick = () => openCityView(city, { section: "districts" });
     sec.appendChild(p);
   }
@@ -103,10 +107,11 @@ export async function install(app, { initialHash = location.hash, didNavigate = 
     onCity: (c) => app.selectCity(c, { fly: true }),
   });
 
-  // opts.section (citizens, districts, economy, workforce, resources, compare) scrolls the dock to that section.
+  // Explicit section actions/deep links use section=<id>; ordinary City View URLs retain their Phase 5Z form.
   function openCityView(city, opts = {}) {
     if (!city) return;
-    cv.section = opts.section || null;
+    cv.section = validCitySection(opts.section);
+    cv.sectionInHash = !!cv.section;
     if (app.mode === MODE) app.selectCity(city, { fly: false });
     else app.setMode(MODE, { id: city.id });
   }
@@ -141,6 +146,11 @@ export async function install(app, { initialHash = location.hash, didNavigate = 
         onPedia: () => app.pedia?.open?.("Yields"),
         loadCounties: () => app.loadCounties(),
         loadData: (name) => app.loadData(name),
+        onSection: (section) => {
+          cv.activeSection = section;
+          if (cv.sectionInHash && cv.city === city) app.hash.update();
+        },
+        onSectionNavigate: () => { cv.sectionInHash = true; app.hash.update(); },
         onDistricts: (list) => {
           if (cv.model !== m) return;
           placeDistricts(m, list);
@@ -382,12 +392,16 @@ export async function install(app, { initialHash = location.hash, didNavigate = 
         banners.set(null);
         tipObserver.disconnect();
         if (cv.dock) {
+          destroyCityRender(cv.dock);
           cv.dock._cvSwipeReset?.();
           cv.dock.classList.remove("cv-dock");
           cv.dock.onscroll = null;
         }
         app.ui.undock("right");
         cv.dock = null;
+        cv.section = null;
+        cv.sectionInHash = false;
+        cv.activeSection = "citizens";
         cv.legend?.remove();
         cv.legend = null;
         document.body.classList.remove("cv-on");
@@ -459,7 +473,7 @@ export async function install(app, { initialHash = location.hash, didNavigate = 
     return true;
   });
 
-  // URL: #city=<id>&view=city
+  // URL: #city=<id>&view=city with optional section=<id>
   app.hash.register("view", {
     get: () => (app.mode === MODE && cv.city ? "city" : null),
     set(v) {
@@ -475,10 +489,24 @@ export async function install(app, { initialHash = location.hash, didNavigate = 
       }
     },
   });
+  app.hash.register("section", {
+    get: () => (app.mode === MODE && cv.city && cv.sectionInHash ? validCitySection(cv.activeSection) : null),
+    set(value) {
+      cv.section = validCitySection(value);
+      cv.sectionInHash = !!cv.section;
+      if (app.mode === MODE && cv.city && cv.dock) {
+        if (cv.section) goToSection(cv.dock, cv.section);
+        else resetCitySections(cv.dock);
+      }
+      app.hash.update();
+    },
+  });
   queueMicrotask(() => {
     const request = pendingEntry;
     pendingEntry = null;
     if (request && app.mode !== MODE && app.state.selectedCity?.id === request.city) {
+      cv.section = request.section || null;
+      cv.sectionInHash = !!cv.section;
       app.setMode(MODE, { id: request.city, explicitCamera: request.explicitCamera });
     }
   });

@@ -93,6 +93,11 @@ jobs:
         env:
           CHINACIV_OUT: ${{ github.workspace }}/out
         run: npm run test:browser:phase5z
+      - name: Real Chromium Phase 5AA City View sections and JPEG acceptance
+        working-directory: full
+        env:
+          CHINACIV_OUT: ${{ github.workspace }}/out
+        run: npm run test:browser:phase5aa
       - name: Real Chromium Phase 5T drawing acceptance
         working-directory: full
         env:

@@ -12,6 +12,8 @@ import { popSeries, rankCount, resourceValue, LAND } from "./model.js";
 import { citizensHtml, mountCitizens } from "./citizens.js";
 import { badgeHtml, cityDistricts, districtsHtml } from "./districts.js";
 import { renderChinaCity } from "./china.js";
+import { beginCityRender, currentCityHost, goToCitySection, mountSectionNavigation } from "./navigation.js";
+import { optionalDataState } from "./sections.js";
 
 const TABS = [
   ["citizens", "Citizens", "pop"],
@@ -337,41 +339,32 @@ function footer(m) {
  * loadCounties() → Promise<counties.json|null>, loadData(name) → Promise<data|null>, onDistricts(list)} (the
  * metro's districts once districts.json is in, for the map plaques).
  */
-/**
- * Scrolls the dock to a section (its tab id, e.g. "districts"). Citizens and districts arrive later and change the
- * heights above, so the section is re-aligned as they do, for up to 4 s or until the user scrolls themselves.
- */
 export function goToSection(el, id) {
-  const sec = el?.querySelector(`[data-sec="${id}"]`);
-  if (!sec) return false;
-  const align = () => {
-    const nav = el.querySelector(".cv-tabs");
-    el.scrollTop = Math.max(0, sec.offsetTop - (nav?.offsetHeight || 0) - 4);
-    el.onscroll?.(); // the tab spy (a scroll event is not always sent for a programmatic jump)
-  };
-  align();
-  let ro = null;
-  const stop = () => {
-    ro?.disconnect();
-    ro = null;
-    for (const t of ["wheel", "touchstart", "keydown", "pointerdown"]) el.removeEventListener(t, stop);
-  };
-  for (const t of ["wheel", "touchstart", "keydown", "pointerdown"]) el.addEventListener(t, stop, { passive: true });
-  if (typeof ResizeObserver === "function") {
-    ro = new ResizeObserver(() => { if (sec.isConnected) align(); else stop(); });
-    for (const c of el.children) ro.observe(c);
-  }
-  setTimeout(stop, 4000);
-  return true;
+  return goToCitySection(el, id);
 }
 
-function renderChina(el, m, h) {
-  return renderChinaCity(el, m, h);
+function loadOptional(el, generation, host, name, h, paint) {
+  if (!host) return;
+  host.dataset.optionalState = "loading";
+  Promise.resolve().then(() => h.loadData?.(name)).then((data) => {
+    if (!currentCityHost(el, generation, host)) return;
+    host.dataset.optionalState = optionalDataState(data);
+    paint(data ?? null, false);
+  }, () => {
+    if (!currentCityHost(el, generation, host)) return;
+    host.dataset.optionalState = optionalDataState(null, true);
+    paint(null, true);
+  });
+}
+
+function renderChina(el, m, h, generation) {
+  return renderChinaCity(el, m, h, generation);
 }
 
 export function render(el, m, h) {
+  const generation = beginCityRender(el);
   el.classList.add("cv-dock");
-  if (m.nation.country === "CN") { renderChina(el, m, h); return; }
+  if (m.nation.country === "CN") { renderChina(el, m, h, generation); return; }
   el.style.setProperty("--sc", css(m.stateRGB));
   el.innerHTML = header(m) + citizens(m) + districts(m) + economy(m) + workforce(m) + resources(m) + compare(m) + footer(m);
   el.scrollTop = 0;
@@ -399,43 +392,33 @@ export function render(el, m, h) {
     if (b) h.onPeer(b.dataset.peer);
   });
 
-  // Tabs scroll to their section; the active tab follows the scroll position.
-  const nav = el.querySelector(".cv-tabs");
-  const tabs = [...el.querySelectorAll("[data-tab]")];
-  const secs = tabs.map((t) => el.querySelector(`[data-sec="${t.dataset.tab}"]`));
-  tabs.forEach((t, k) => (t.onclick = () => {
-    const top = secs[k].offsetTop - nav.offsetHeight - 4;
-    el.scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  }));
-  const spy = () => {
-    const y = el.scrollTop + nav.offsetHeight + 24;
-    let k = 0;
-    secs.forEach((s, j) => { if (s.offsetTop <= y) k = j; });
-    if (el.scrollTop + el.clientHeight >= el.scrollHeight - 4) k = secs.length - 1;
-    tabs.forEach((t, j) => t.classList.toggle("on", j === k));
-  };
-  el.onscroll = spy;
-  spy();
+  mountSectionNavigation(el, {
+    onActive: (section) => h.onSection?.(section),
+    onNavigate: (section) => h.onSectionNavigate?.(section),
+  });
 
-  // Citizens and districts arrive with their files (each loaded once, on demand).
   const czHost = el.querySelector("[data-citizens]");
-  Promise.resolve(h.loadData?.("citizens")).then((data) => {
-    if (!czHost.isConnected) return;
-    czHost.innerHTML = citizensHtml(m, data ?? null);
+  loadOptional(el, generation, czHost, "citizens", h, (data) => {
+    czHost.innerHTML = citizensHtml(m, data);
     mountCitizens(czHost, m, data);
-  }, () => { if (czHost.isConnected) czHost.innerHTML = citizensHtml(m, null); });
+  });
   const dHost = el.querySelector("[data-districts]");
   const typeSlot = el.querySelector("[data-ctype]");
+  if (dHost) dHost.dataset.optionalState = "loading";
   Promise.all([h.loadData?.("districts"), Promise.resolve(h.loadData?.("military")).catch(() => null)]).then(([dd, mil]) => {
-    if (!dHost.isConnected) return;
+    if (!currentCityHost(el, generation, dHost)) return;
+    dHost.dataset.optionalState = optionalDataState(dd);
     dHost.innerHTML = districtsHtml(m, dd ?? null, mil ?? null);
     typeSlot.innerHTML = badgeHtml(m, dd ?? null);
     h.onDistricts?.(dd ? cityDistricts(dd, mil, m.city.id) : []);
-  }, () => { if (dHost.isConnected) dHost.innerHTML = districtsHtml(m, null, null); });
+  }, () => {
+    if (!currentCityHost(el, generation, dHost)) return;
+    dHost.dataset.optionalState = optionalDataState(null, true);
+    dHost.innerHTML = districtsHtml(m, null, null);
+  });
 
-  // Member counties arrive with counties.json (loaded once, on demand).
   const host = el.querySelector("[data-counties]");
   Promise.resolve(h.loadCounties()).then((data) => {
-    if (host.isConnected) host.innerHTML = countiesTable(m, data);
-  }, () => { if (host.isConnected) host.innerHTML = `<p class="muted cv-note">County table not available.</p>`; });
+    if (currentCityHost(el, generation, host)) host.innerHTML = countiesTable(m, data);
+  }, () => { if (currentCityHost(el, generation, host)) host.innerHTML = `<p class="muted cv-note">County table not available.</p>`; });
 }

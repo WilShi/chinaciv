@@ -1,4 +1,6 @@
 import { esc, int } from "../../format.js";
+import { currentCityHost, mountSectionNavigation } from "./navigation.js";
+import { optionalDataState } from "./sections.js";
 
 const num = (value, unit = "") => value == null || !Number.isFinite(value) ? "null / 未核验" : `${Number(value.toFixed(3)).toLocaleString("zh-CN")}${unit ? ` ${unit}` : ""}`;
 const share = (value) => value == null ? "null" : `${(value * 100).toFixed(2)}%`;
@@ -11,10 +13,11 @@ function shareRows(row, groups, national) {
   }).join("")}</div><p class="cv-note">表内总体：${num(row.total, "人")}。分类计数与份额来自同一总体。</p>`;
 }
 
-function citizensHtml(city, data) {
+function citizensHtml(city, data, failed = false) {
+  if (failed) return `<p class="adv-empty" data-optional-error>citizens.json 请求失败；不重试、不把失败当成零。</p>`;
   if (!data?.provinces) return `<p class="adv-empty">citizens.json 不可用；不把缺失当成零。</p>`;
   const row = data.provinces[city.province_id];
-  if (!row) return `<p class="adv-empty">该城市所在地区没有已核验的省级普查背景。</p>`;
+  if (!row) return `<p class="adv-empty" data-empty>该城市所在地区没有已核验的省级普查背景。</p>`;
   const groups = data.groups;
   return `<div class="cv-province-context" data-citizen-province="${esc(city.province_id)}"><p class="cv-lead"><b>${esc(row.name)} · 2020 普查省级背景</b></p><p class="cv-note">这不是 ${esc(city.name)} 城市或都市区观测。citizens.json 的 cities={}；不把省级值复制成城市值。</p>
     <h4>年龄 · 全数表 1-5</h4>${shareRows(row.age, groups.age, data.national.age)}
@@ -23,9 +26,11 @@ function citizensHtml(city, data) {
     <p class="cv-note">行业/职业长表与通勤没有通过本次核验，保持 null。国内户口登记地不等于出生地或外国出生。</p></div>`;
 }
 
-function districtsHtml(city, data) {
-  const row = data?.cities?.[city.id];
-  if (!row) return `<p class="adv-empty">该 Natural Earth 点没有审核连接的 NBS 25-2 行政区城市行。无岗位数据，不生成城区。</p>`;
+function districtsHtml(city, data, failed = false) {
+  if (failed) return `<p class="adv-empty" data-optional-error>districts.json 请求失败；不重试、不把失败当成空城区。</p>`;
+  if (!data?.cities) return `<p class="adv-empty">districts.json 不可用；不生成城区。</p>`;
+  const row = data.cities[city.id];
+  if (!row) return `<p class="adv-empty" data-empty>该 Natural Earth 点没有审核连接的 NBS 25-2 行政区城市行。无岗位数据，不生成城区。</p>`;
   const indicators = row.indicators;
   return `<div data-official-city="${esc(row.adcode)}"><p class="cv-lead"><b>${esc(row.name)} · 行政区指标（包括市辖县）</b></p><table class="cv-official-table"><tbody>
     <tr><th>地区生产总值 · 2024</th><td data-city-gdp="${indicators.gdp_million_cny ?? ""}">${num(indicators.gdp_million_cny, "百万 CNY")}</td></tr>
@@ -47,9 +52,11 @@ function workforceHtml(state) {
   return `<p class="cv-lead">${esc(state.name)} · 2024 年底就业人员构成</p>${shareRows({ total: employment.counts.employment_total, counts: employment.counts, shares: employment.shares }, groups, null)}<p class="cv-note">NBS 4-3 源单位为万人；此处换算为人。是省级背景，不是该城市岗位、雇主地点或通勤数据。</p>`;
 }
 
-function landcoverHtml(city, data) {
-  const cell = data?.cells?.[String(city.cell)];
-  if (!cell) return `<p class="adv-empty" data-city-landcover-null>该城市锚点网格不在北京/天津/河北/山西/上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川/贵州/云南有效 WorldCover 抽样覆盖内，土地覆盖为 null；不是 0。</p>`;
+function landcoverHtml(city, data, failed = false) {
+  if (failed) return `<p class="adv-empty" data-optional-error>land_cover.json 请求失败；不重试、不把失败当成土地覆盖 null。</p>`;
+  if (!data?.cells) return `<p class="adv-empty">land_cover.json 不可用；土地覆盖保持 null，不是 0。</p>`;
+  const cell = data.cells[String(city.cell)];
+  if (!cell) return `<p class="adv-empty" data-city-landcover-null data-empty>该城市锚点网格不在北京/天津/河北/山西/上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川/贵州/云南有效 WorldCover 抽样覆盖内，土地覆盖为 null；不是 0。</p>`;
   const rows = data.crosswalk.map((row) => {
     const code = String(row.source_class), share = cell.class_shares[code], count = cell.class_counts[code];
     return `<tr data-city-cover-class="${code}" data-share="${share}"><td>${esc(row.name)}</td><td>${count.toLocaleString("zh-CN")}</td><td>${(share * 100).toFixed(4)}%</td></tr>`;
@@ -57,32 +64,47 @@ function landcoverHtml(city, data) {
   return `<div data-city-landcover="${esc(city.id)}" data-cell="${city.cell}" data-valid-samples="${cell.valid_samples}"><p class="cv-lead">ESA WorldCover 2021 · 城市点所在25 km网格 #${city.cell}</p><p class="cv-note">北京/天津/河北/山西/上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川/贵州/云南分批覆盖；10 m源栅格按250 m中心抽样。有效样本 ${cell.valid_samples.toLocaleString("zh-CN")}；类别0=no-data且不进分母。这是网格近似，不是行政市/都市区土地面积。</p><table class="cv-official-table"><thead><tr><th>已发布类别</th><th>有效样本</th><th>份额</th></tr></thead><tbody>${rows}</tbody></table><p class="cv-note">没有森林亚类或独立牧场；pasture=null。永久水体80不改写ETOPO水深或Natural Earth湖泊。${esc(data.attribution)} · CC BY 4.0。</p></div>`;
 }
 
-export function renderChinaCity(el, m, h) {
+export function renderChinaCity(el, m, h, generation) {
   const city = m.city, state = m.state;
   const tabs = [["citizens", "居民"], ["districts", "城区"], ["landcover", "土地覆盖"], ["economy", "经济"], ["workforce", "就业"], ["resources", "资源"], ["compare", "比较"]];
   const sections = [
-    `<section class="cv-sec" data-sec="citizens"><h3>居民 · 所在省普查背景</h3><div data-citizens><p class="cv-note">加载省级普查背景…</p></div></section>`,
-    `<section class="cv-sec" data-sec="districts"><h3>城区 · 行政区指标与数据边界</h3><div data-districts><p class="cv-note">加载行政区指标…</p></div></section>`,
-    `<section class="cv-sec" data-sec="landcover"><h3>土地覆盖 · 城市锚点网格</h3><div data-landcover><p class="cv-note">加载沪苏浙皖闽粤桂琼豫鄂湘赣鲁渝蜀黔滇 ESA WorldCover 抽样…</p></div></section>`,
+    `<section class="cv-sec" data-sec="citizens"><h3>居民 · 所在省普查背景</h3><div data-citizens data-optional-state="loading"><p class="cv-note">加载省级普查背景…</p></div></section>`,
+    `<section class="cv-sec" data-sec="districts"><h3>城区 · 行政区指标与数据边界</h3><div data-districts data-optional-state="loading"><p class="cv-note">加载行政区指标…</p></div></section>`,
+    `<section class="cv-sec" data-sec="landcover"><h3>土地覆盖 · 城市锚点网格</h3><div data-landcover data-optional-state="loading"><p class="cv-note">加载沪苏浙皖闽粤桂琼豫鄂湘赣鲁渝蜀黔滇 ESA WorldCover 抽样…</p></div></section>`,
     `<section class="cv-sec" data-sec="economy"><h3>经济 · 严格分列</h3>${economyHtml(city, state)}</section>`,
     `<section class="cv-sec" data-sec="workforce"><h3>就业 · 省级同年构成</h3>${workforceHtml(state)}</section>`,
-    `<section class="cv-sec" data-sec="resources"><h3>资源</h3><p class="cv-note">Phase 3 的 WRI/MRDS 记录没有可靠的城市行政区成员关系；不将最近点当作城市资源。可在 Energy Advisor 按省查看映射记录。</p></section>`,
+    `<section class="cv-sec" data-sec="resources"><h3>资源</h3><p class="cv-note" data-empty>Phase 3 的 WRI/MRDS 记录没有可靠的城市行政区成员关系；不将最近点当作城市资源。可在 Energy Advisor 按省查看映射记录。</p></section>`,
     `<section class="cv-sec" data-sec="compare"><h3>相近 Natural Earth 估计人口城市</h3><p class="cv-note">只比较同一 NE 点位的 pop_max，不混入行政区 GDP。</p><div class="city-list">${m.peers.map((p) => `<button class="city-row" data-peer="${esc(p.id)}"><span>${esc(p.name)}</span><b>${int(p.population)}</b></button>`).join("")}</div></section>`,
   ];
   el.innerHTML = `<div class="sheet-grip cv-grip" aria-hidden="true"></div><header class="cv-head"><button class="icon-btn cv-close" data-close aria-label="关闭 City View">✕</button><div class="cv-kind">City View · NE 点位 + 明确行政区/省级背景</div><h2 class="cv-name" tabindex="-1">${city.capital ? "★ " : ""}${esc(city.name)}</h2><p>${esc(city.full)}</p><div class="chips">${m.states.map((s) => `<button class="chip" data-state="${s.index}">${esc(s.name)}</button>`).join("")}</div></header><nav class="cv-tabs">${tabs.map(([id, label]) => `<button data-tab="${id}">${label}</button>`).join("")}</nav>${sections.join("")}<div class="cv-foot">来源：Natural Earth；NBS 2025 年鉴与 2020 人口普查核验表。 <a href="#" data-pedia>来源与方法 ›</a></div>`;
+  el.scrollTop = 0;
   el.querySelector("[data-close]").onclick = () => h.onClose();
   el.querySelectorAll("[data-state]").forEach((button) => (button.onclick = () => h.onState(+button.dataset.state)));
   el.querySelector("[data-pedia]").onclick = (event) => { event.preventDefault(); h.onPedia(); };
   el.querySelectorAll("[data-peer]").forEach((button) => (button.onclick = () => h.onPeer(button.dataset.peer)));
-  el.querySelectorAll("[data-tab]").forEach((button) => (button.onclick = () => el.querySelector(`[data-sec="${button.dataset.tab}"]`).scrollIntoView({ block: "start" })));
+  mountSectionNavigation(el, {
+    label: "City View 章节",
+    onActive: (section) => h.onSection?.(section),
+    onNavigate: (section) => h.onSectionNavigate?.(section),
+  });
   const citizenHost = el.querySelector("[data-citizens]");
-  Promise.resolve(h.loadData?.("citizens")).then((data) => { if (citizenHost.isConnected) citizenHost.innerHTML = citizensHtml(city, data); }, () => { if (citizenHost.isConnected) citizenHost.innerHTML = citizensHtml(city, null); });
   const districtHost = el.querySelector("[data-districts]");
   const landcoverHost = el.querySelector("[data-landcover]");
-  Promise.resolve(h.loadData?.("land_cover")).then((data) => { if (landcoverHost.isConnected) landcoverHost.innerHTML = landcoverHtml(city, data); }, () => { if (landcoverHost.isConnected) landcoverHost.innerHTML = landcoverHtml(city, null); });
-  Promise.resolve(h.loadData?.("districts")).then((data) => {
-    if (!districtHost.isConnected) return;
-    districtHost.innerHTML = districtsHtml(city, data);
+  const load = (host, name, paint) => {
+    Promise.resolve().then(() => h.loadData?.(name)).then((data) => {
+      if (!currentCityHost(el, generation, host)) return;
+      host.dataset.optionalState = optionalDataState(data);
+      paint(data, false);
+    }, () => {
+      if (!currentCityHost(el, generation, host)) return;
+      host.dataset.optionalState = optionalDataState(null, true);
+      paint(null, true);
+    });
+  };
+  load(citizenHost, "citizens", (data, failed) => { citizenHost.innerHTML = citizensHtml(city, data, failed); });
+  load(landcoverHost, "land_cover", (data, failed) => { landcoverHost.innerHTML = landcoverHtml(city, data, failed); });
+  load(districtHost, "districts", (data, failed) => {
+    districtHost.innerHTML = districtsHtml(city, data, failed);
     h.onDistricts?.([]);
-  }, () => { if (districtHost.isConnected) districtHost.innerHTML = districtsHtml(city, null); });
+  });
 }

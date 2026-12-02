@@ -1,3 +1,5 @@
+import { validCitySection } from "./sections.js";
+
 export const SHEET_SWIPE_CLOSE = 80;
 
 export function cityEntryState({ camera, selectedCity, city, quickPanelOpen, resourcesAvailable, showResources }) {
@@ -22,10 +24,11 @@ export function cityHashTarget(view, selectedCity) {
   return view === "city" ? selectedCity || null : null;
 }
 
-export function cityEntryHash(hash) {
+export function cityEntryHash(hash, validSection = validCitySection) {
   const params = new URLSearchParams(String(hash || "").replace(/^#/, ""));
   if (params.get("view") !== "city" || !params.get("city")) return null;
-  return { city: params.get("city"), explicitCamera: validCameraParameter(params.get("at")) };
+  const section = validSection(params.get("section"));
+  return { city: params.get("city"), explicitCamera: validCameraParameter(params.get("at")), ...(section ? { section } : {}) };
 }
 
 export function beginSheetSwipe({ pointerType, mobile, dock, head, scrollTop, control, pointerId, clientY, active }) {
