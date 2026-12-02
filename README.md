@@ -4,7 +4,7 @@
 
 当前加载生命周期验收基线：**Phase 5AL · 真实 optional 404/null/500/坏 JSON/网络失败、共享 Promise 终态、scoped degradation、核心 fatal 与四图独立复核的限定 Chromium 验收**
 
-当前打包验收基线：**Phase 5AK · deterministic outer/source ZIP、真实 Help 下载/解压、非根 subpath、下载源码 dev 页面与四图独立媒体审计的限定 Chromium 验收**
+当前打包验收基线：**Phase 5AK + Phase 5AL recovery · 自包含 npm manifests、外部解压源码显式 prefix 测试、deterministic ZIP、真实 Help 下载与四图独立媒体审计的限定 Chromium 验收**
 
 当前 Almanac 验收基线：**Phase 5AJ · 现有九页 canonical deep links/history、真实入口、键盘/焦点/移动滚动与生成元数据的限定 Chromium 验收**
 
@@ -235,7 +235,7 @@ python3 -m pipeline check
 | 真实 Chromium / 独立媒体审计 | **41/41 assertions；4/4 PASS** |
 | 全部 JS / 语法 / HTTP | **119/119；196/196；114/114 PASS** |
 | 根及 full 生产契约 / 根 MVP | **PASS + 16/16；15/15 PASS** |
-| Phase 5AA/5AC/5AF/5AB/5AD/5AK 独立回归 | **584/584 Chromium；27/27 media/PNG audit** |
+| Phase 5AA/5AC/5AF/5AB/5AD/5AK 独立回归 | **585/585 Chromium；27/27 media/PNG audit** |
 | 生产 JSON / 保护文档 | **17/17 逐字节一致；保护 SHA-256 不变** |
 
 真实 before 证明生产 `app.loadData` 曾把 500、坏 JSON 和 network abort 吞成 `null/unavailable`，且把合法 `0` 误报为 unavailable；Phase 5AA 旧 500 分支只是测试内 override。最小修复保留 404/200 `null` 的 unavailable 契约，让其他失败以同一个缓存 rejected Promise 进入 `failed`，每个名字仅一次请求、一次终态事件、不自动重试，并保留真实 `0/false/[]/{}`。City View、Advisor、layers、eager 与搜索均实测 scoped degradation；核心 404/坏 JSON 继续显示可操作中文 fatal。四张 quality=90 JPEG 只在全部断言后写入，并由另一 Chromium 进程 decode、重放 final UI/frame 且逐字节一致。详见 [Phase 5AL 报告](full/docs/PHASE5AL_REPORT.md)。
@@ -246,17 +246,17 @@ python3 -m pipeline check
 
 | 检查 | 实测结果 |
 |---|---:|
-| focused 包完整性/污染/确定性测试 | **6/6 PASS** |
-| 真实 Chromium / 独立 JPEG 审计 | **52/52 assertions；4/4 PASS** |
-| 下载源码 clean-input 检查 | **12 PASS / 26 INPUT_MISSING SKIP / 0 FAIL；focused 6/6；JS 113/113；语法 188/188** |
-| 全部 JS/MJS 语法 / HTTP | **192/192；113/113 PASS** |
+| focused 包完整性/污染/确定性测试 | **7/7 PASS** |
+| 真实 Chromium / 独立 JPEG 审计 | **53/53 assertions；4/4 PASS** |
+| 外部下载源码 clean-input 检查 | **12 PASS / 26 INPUT_MISSING SKIP / 0 FAIL；focused 7/7；JS 119/119；语法 192/192** |
+| 全部 JS/MJS 语法 / HTTP | **196/196；114/114 PASS** |
 | 根及 full 生产契约 / 根 MVP | **PASS + 16/16；15/15 PASS** |
 | Phase 5AJ/5AE/5AD/5AI/5AC 独立回归 | **701/701 Chromium；23/23 media audit** |
 | 生产 JSON / 保护文档 | **17/17 逐字节一致；保护 SHA-256 不变** |
 
-两次全新构建的 outer/source ZIP 逐字节一致；完整 inventory、顺序、固定时间、0644、CRC、危险路径和敏感污染均有自动断言。outer 只解出预期 `chinaciv/` public site，source 含 17 个生产 JSON、运行/重建代码、真实 tests/docs/reviewed 与 dev gallery/trailer 源，不含 raw/cache、官方受限 JPG、WorldCover TIFF、node_modules、out/dist 或已有 ZIP。跟踪的 OG PNG 及真实现有 LICENSE/NOTICE 已进入包内。
+两次全新构建的 outer/source ZIP 逐字节一致；完整 inventory、顺序、固定时间、0644、CRC、危险路径和敏感污染均有自动断言。outer 只解出预期 `chinaciv/` public site，source 含 17 个生产 JSON、真实 `package.json`/`package-lock.json`、运行/重建代码、真实 tests/docs/reviewed 与 dev gallery/trailer 源，不含 raw/cache、官方受限 JPG、WorldCover TIFF、node_modules、out/dist 或已有 ZIP。跟踪的 OG PNG 及真实现有 LICENSE/NOTICE 已进入包内。缺 manifest 的显式-prefix 负向 fixture 即使位于带 `test:js` 的祖先下也会 FAIL。
 
-真实 Chromium 从 outer 的全新 `/nested/chinaciv/` 解压站点验证地图、Sources、City View、lens、Reload/Back/Forward 与 17 个数据请求；从 Help 实际下载 source ZIP，核对 HTTP 200、类型、CRC 和 SHA-256，再仅从该下载解压并运行 clean-input 检查及另一 HTTP subpath 上的 Art Gallery/Trailer。390×844 下载、Almanac、地图和无水平溢出均通过。四张 quality=90 JPEG 在全部断言后生成并由另一 Chromium 过程审计。详见 [Phase 5AK 报告](full/docs/PHASE5AK_REPORT.md)。
+真实 Chromium 从 outer 的全新 `/nested/chinaciv/` 解压站点验证地图、Sources、City View、lens、Reload/Back/Forward 与 17 个数据请求；从 Help 实际下载 source ZIP，核对 HTTP 200、类型、CRC 和 SHA-256，再仅从该下载解压到仓库外路径并运行 clean-input 检查及另一 HTTP subpath 上的 Art Gallery/Trailer。clean JS 直接断言解根本身的 manifests，并用 `npm --prefix <解压根> run test:js`，实际 **119/119** 且无 Missing script。390×844 下载、Almanac、地图和无水平溢出均通过。四张 quality=90 JPEG 在全部断言后生成并由另一 Chromium 过程审计。旧 Phase 5AK 的 clean JS 曾受 npm 祖先 package 假阳性限制；当前外部解压 recovery 才是自包含证据。详见 [Phase 5AK 报告](full/docs/PHASE5AK_REPORT.md) 与 [Phase 5AL recovery 记录](full/docs/PHASE5AL_REPORT.md#recovery-self-contained-source-archive-and-explicit-npm-root)。
 
 本项为 **PARTIAL / bounded VERIFIED**：只验收本地 deterministic package、非根 subpath、Help 下载和下载源码的现有 dev 页面。canonical 公开绝对 URL、公开部署、公开地图合规、全国 WorldCover、reference、非 Chromium、真实屏幕阅读器与完整设备矩阵仍未签收；没有重新渲染完整 MP4。
 

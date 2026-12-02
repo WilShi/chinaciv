@@ -24,7 +24,7 @@ const results = [], captures = new Map(), finalFrames = [], cleanInput = [], res
 const consoleErrors = [], failedRequests = [], externalRequests = [], downloadHttp = [];
 const sha = value => createHash("sha256").update(value).digest("hex");
 let browser, browserVersion = null, failure = null, jpegWrittenOnlyAfterAllAssertionsPassed = false;
-let publicServer, sourceServer, downloadEvidence = null;
+let publicServer, sourceServer, downloadEvidence = null, sourceNpmContract = null;
 
 await mkdir(OUT, { recursive: true });
 await rm(RUN, { recursive: true, force: true });
@@ -279,18 +279,38 @@ try {
   check("browser-downloaded source ZIP passes CRC independently", downloadedZipEvidence.crcPass && downloadedZipEvidence.sha256 === downloadEvidence.sha256, downloadedZipEvidence);
   await extract(DOWNLOAD, path.join(SOURCE_ROOT, "download"));
   const sourceTree = path.join(SOURCE_ROOT, "download", "chinaciv");
+  const sourcePackagePath = path.join(sourceTree, "package.json"), sourceLockPath = path.join(sourceTree, "package-lock.json");
+  const [sourcePackageBytes, sourceLockBytes, rootPackageBytes, rootLockBytes] = await Promise.all([
+    readFile(sourcePackagePath), readFile(sourceLockPath), readFile(path.join(ROOT, "package.json")), readFile(path.join(ROOT, "package-lock.json")),
+  ]);
+  const sourcePackage = JSON.parse(sourcePackageBytes), sourceLock = JSON.parse(sourceLockBytes), rootPackage = JSON.parse(rootPackageBytes);
+  sourceNpmContract = {
+    sourceTree, packageJson: sourcePackagePath, packageLockJson: sourceLockPath,
+    packageSha256: sha(sourcePackageBytes), lockSha256: sha(sourceLockBytes),
+    packageBytes: sourcePackageBytes.length, lockBytes: sourceLockBytes.length,
+    name: sourcePackage.name, testJs: sourcePackage.scripts?.["test:js"] || null,
+    playwright: sourcePackage.devDependencies?.playwright || null,
+  };
+  check("downloaded source root has its own exact npm manifests and test:js/lock identity", path.dirname(sourcePackagePath) === sourceTree
+    && path.dirname(sourceLockPath) === sourceTree && sha(sourcePackageBytes) === sha(rootPackageBytes) && sha(sourceLockBytes) === sha(rootLockBytes)
+    && sourcePackage.name === "chinaciv-full" && sourcePackage.scripts?.["test:js"] === rootPackage.scripts?.["test:js"]
+    && sourcePackage.devDependencies?.playwright === "1.61.1" && sourceLock.name === "chinaciv-full"
+    && sourceLock.lockfileVersion === 3 && sourceLock.packages?.[""]?.name === "chinaciv-full"
+    && sourceLock.packages?.[""]?.devDependencies?.playwright === "1.61.1"
+    && sourceLock.packages?.["node_modules/playwright"]?.version === "1.61.1", sourceNpmContract);
 
   const checks = [
     ["pipeline check", process.env.PYTHON || "python3", ["-m", "pipeline", "check"]],
     ["focused package tests", process.env.PYTHON || "python3", ["-m", "unittest", "tests.test_phase5ak_package", "-v"]],
-    ["complete JavaScript unit tests", "npm", ["run", "test:js"]],
+    ["complete JavaScript unit tests", "npm", ["--prefix", sourceTree, "run", "test:js"]],
   ];
   for (const [name, command, args] of checks) {
     const result = await run(command, args, { cwd: sourceTree, env: { ...process.env, CHINACIV_OUT: path.join(OUT, "clean-input-test-output") } });
-    await writeFile(path.join(OUT, `clean-${name.replaceAll(" ", "-")}.log`), result.stdout + result.stderr);
-    cleanInput.push({ name, command: [command, ...args], status: result.status, stdout: result.stdout, stderr: result.stderr });
-    check(`downloaded source clean-input ${name} exits zero without excluded raw/cache`, result.status === 0,
-      { status: result.status, tail: (result.stdout + result.stderr).split("\n").slice(-15).join("\n") });
+    const log = path.join(OUT, `clean-${name.replaceAll(" ", "-")}.log`);
+    await writeFile(log, result.stdout + result.stderr);
+    cleanInput.push({ name, command: [command, ...args], cwd: sourceTree, log, status: result.status, stdout: result.stdout, stderr: result.stderr });
+    check(`downloaded source clean-input ${name} exits zero without excluded raw/cache`, result.status === 0 && !/Missing script/.test(result.stdout + result.stderr),
+      { status: result.status, cwd: sourceTree, log, tail: (result.stdout + result.stderr).split("\n").slice(-15).join("\n") });
   }
   const syntaxFiles = [];
   async function collectSyntax(directory) {
@@ -418,7 +438,7 @@ try {
   const report = {
     phase: "Phase 5AK", baseline: "d457e6784239c87c446ebc850fbfb2d26778072b", browser: browserVersion, processId: process.pid,
     outerZip: OUTER, publicServedRoot: PUBLIC_ROOT, downloadedSourceServedRoot: SOURCE_ROOT,
-    download: downloadEvidence, assertions: results.length, passed: results.filter(row => row.pass).length,
+    sourceNpmContract, download: downloadEvidence, assertions: results.length, passed: results.filter(row => row.pass).length,
     failed: results.filter(row => !row.pass).length, pass: !failure && results.length > 0 && results.every(row => row.pass) && jpegWrittenOnlyAfterAllAssertionsPassed,
     failure, results, responses, consoleErrors, failedRequests, externalRequests, cleanInput, finalFrames,
     jpeg: jpegWrittenOnlyAfterAllAssertionsPassed ? jpegNames.map(file => ({ file, bytes: captures.get(file).length, sha256: sha(captures.get(file)), quality: 90 })) : [],

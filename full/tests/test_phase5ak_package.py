@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import subprocess
 import tempfile
 import unittest
 import zipfile
@@ -67,6 +68,12 @@ class Phase5AKPackageTest(unittest.TestCase):
         self.assertIn("chinaciv/web/dev/trailer/score.js", expected_source)
         self.assertIn("chinaciv/tests/test_phase5ak_package.py", expected_source)
         self.assertIn("chinaciv/data/reviewed/nbs_yearbook_2025/C03-09.csv", expected_source)
+        self.assertIn("chinaciv/package.json", expected_source)
+        self.assertIn("chinaciv/package-lock.json", expected_source)
+        for source_path in source_paths:
+            with zipfile.ZipFile(source_path) as source:
+                for name in ("package.json", "package-lock.json"):
+                    self.assertEqual(source.read(f"chinaciv/{name}"), (ROOT / name).read_bytes())
 
         with zipfile.ZipFile(outer_paths[0]) as outer, zipfile.ZipFile(source_paths[0]) as source:
             self.assertEqual(outer.read("chinaciv/chinaciv-source.zip"), source_paths[0].read_bytes())
@@ -100,6 +107,8 @@ class Phase5AKPackageTest(unittest.TestCase):
             "outer": public_report, "source": source_report,
             "outerFirstSecondIdentical": True, "sourceFirstSecondIdentical": True,
             "embeddedSourceEqualsIndependent": True, "cleanExtraction": True,
+            "npmManifests": {name: {"sha256": sha(ROOT / name), "bytes": (ROOT / name).stat().st_size,
+                                    "presentAndExactInBothBuilds": True} for name in ("package.json", "package-lock.json")},
         }
         (OUT / "phase5ak-package-test-report.json").write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + "\n")
 
@@ -158,6 +167,21 @@ class Phase5AKPackageTest(unittest.TestCase):
         (web / "nested/app.js").write_text("export {};\n")
         names = {path.relative_to(web).as_posix() for path in package._files(web, ["."], {"og-image.png"})}
         self.assertEqual(names, {"og-image.png", "nested/app.js"})
+
+    def test_explicit_npm_prefix_rejects_missing_manifest_below_test_js_ancestor(self):
+        ancestor = self.work / "ancestor"
+        source_root = ancestor / "download" / "chinaciv"
+        source_root.mkdir(parents=True)
+        (ancestor / "package.json").write_text(json.dumps({
+            "name": "ancestor-must-not-run",
+            "scripts": {"test:js": "node -e \"console.log('ANCESTOR_TEST_JS_RAN')\""},
+        }) + "\n")
+        result = subprocess.run(["npm", "--prefix", str(source_root), "run", "test:js"], cwd=source_root,
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn("ANCESTOR_TEST_JS_RAN", result.stdout + result.stderr)
+        self.assertFalse((source_root / "package.json").exists())
+        self.assertFalse((source_root / "package-lock.json").exists())
 
     def test_output_directory_option_and_environment_are_bounded(self):
         with mock.patch.dict(os.environ, {"CHINACIV_PACKAGE_OUT": str(self.work / "isolated")}):

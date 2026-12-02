@@ -81,6 +81,30 @@ All final Phase 5AL logs/reports/JPEGs and regression outputs are untracked and 
 
 Phase 5AL is registered in `full/package.json` and the existing `.github/workflows/ci.yml`. The workflow definition is updated; no remote Actions result is claimed.
 
+## Recovery: self-contained source archive and explicit npm root
+
+The original lifecycle implementation above remains unchanged. Scheduler post-commit review exposed a separate Phase 5AK source-archive defect only when `CHINACIV_OUT` was outside the author repository: the external browser-downloaded source failed clean JS with `npm error Missing script: "test:js"`, producing **22/23** before JPEG gating. The scheduler log/report were preserved read-only. Writer RED evidence and a repeat of the same external failure are in `outputs/chinaciv/autonomous/phase5al-recovery-writer/evidence/`; the old source ZIP had 512 entries and neither `chinaciv/package.json` nor `chinaciv/package-lock.json`.
+
+Earlier in-workspace clean-JS PASS results had an ancestor-package limitation: npm could find the author's `full/package.json` even though the extracted tree omitted it. That historical observation is not rewritten or presented as external self-containment proof.
+
+The bounded recovery changes only `pipeline/package.py`, `tests/test_phase5ak_package.py`, and `tests/phase5ak_acceptance.mjs`:
+
+- The real existing `package.json` and matching `package-lock.json` are required in the deterministic source archive, with exact input bytes in both independent builds. Dependency versions and `node_modules` exclusion are unchanged.
+- Package acceptance is now **7/7**, including a deterministic missing-manifest fixture below an ancestor whose `package.json` defines `test:js`. Explicit `npm --prefix <missing-root> run test:js` fails and never runs the ancestor marker.
+- Browser acceptance directly reads the extracted root's two manifests and checks exact SHA/bytes, package/script identity, lockfileVersion, root lock identity and Playwright 1.61.1 before executing commands. Complete JS uses `npm --prefix <extracted-root> run test:js` with the extracted cwd; command/cwd/status/log evidence is recorded.
+- The four existing clean-input execution records and independent media-audit contract remain unchanged.
+
+The final recovery command used external `CHINACIV_OUT=/home/node/.openclaw/workspace/outputs/chinaciv/autonomous/phase5al-recovery-writer/phase5ak`. The browser-downloaded source ZIP has **514** deterministic entries and contains both exact manifests. From its external extraction:
+
+- Clean pipeline: **12 PASS / 26 explicit INPUT_MISSING SKIP / 0 FAIL**.
+- Clean focused package: **7/7 PASS**.
+- Clean complete JS: **119/119 PASS + existing MP4 component**, with no `Missing script`.
+- Clean direct syntax: **192/192 PASS** without source-tree `node_modules`.
+- Phase 5AK real Chromium: **53/53**; independent media: **4/4**; four gated quality-90 JPEGs pass.
+- External report/log: `outputs/chinaciv/autonomous/phase5al-recovery-writer/phase5ak/progress/phase5ak/phase5ak-browser-report.json` and `clean-complete-JavaScript-unit-tests.log` beside it.
+
+Recovery reruns also pass Phase 5AL **41/41 + 4/4** with unchanged JPEG SHA-256 values, Phase 5AJ **115/115 + 4/4**, and shared Phase 5AC **250/250 + 4/4**. This is the new external extracted-source evidence, not a claim of a complete offline rebuild, non-Chromium coverage or public deployment.
+
 ## Protection and limits
 
 - `phase5al-production-json-before.sha256` and `phase5al-production-json-after.sha256` compare exactly: **17/17 production JSON files are byte-identical**.

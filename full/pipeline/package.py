@@ -23,7 +23,7 @@ SOURCE_ZIP = f"{NAME}-source.zip"
 
 # What goes into the source zip (relative to ROOT). Downloads, caches and build output are left out: anyone can
 # recreate them with `uv run python -m pipeline all`.
-SOURCE_ITEMS = ["README.md", "LICENSE", "pyproject.toml", "uv.lock", ".gitignore", "docs", "pipeline", "tests", "web", "data/reviewed"]
+SOURCE_ITEMS = ["README.md", "LICENSE", "pyproject.toml", "uv.lock", "package.json", "package-lock.json", ".gitignore", "docs", "pipeline", "tests", "web", "data/reviewed"]
 SKIP_NAMES = {"__pycache__", ".DS_Store"}
 SKIP_SUFFIXES = {".pyc", ".part", ".png", ".jpg", ".jpeg"}
 ALLOWED_IMAGES = {"web/og-image.png"}
@@ -111,8 +111,9 @@ def audit_archive(path: Path, *, kind: str, expected: set[str] | None = None, fo
             errors.append(f"CRC failure: {bad_crc}")
         required = {
             "public": {f"{NAME}/index.html", f"{NAME}/og-image.png", f"{NAME}/LICENSE", f"{NAME}/NOTICE", f"{NAME}/{SOURCE_ZIP}"},
-            "source": {f"{NAME}/README.md", f"{NAME}/LICENSE", f"{NAME}/web/LICENSE", f"{NAME}/web/NOTICE",
-                       f"{NAME}/web/og-image.png", f"{NAME}/web/dev/art.html", f"{NAME}/web/dev/trailer.html"},
+            "source": {f"{NAME}/README.md", f"{NAME}/LICENSE", f"{NAME}/package.json", f"{NAME}/package-lock.json",
+                       f"{NAME}/web/LICENSE", f"{NAME}/web/NOTICE", f"{NAME}/web/og-image.png",
+                       f"{NAME}/web/dev/art.html", f"{NAME}/web/dev/trailer.html"},
         }[kind]
         production = {f"{NAME}/web/data/{name}.json" for name in (
             "admin_areas", "cities", "citizens", "counties", "disasters", "districts", "infrastructure", "land_cover",

@@ -1,5 +1,13 @@
 # Phase 5AK — deterministic deploy/source archives and unpacked acceptance
 
+## Current Phase 5AL recovery note
+
+The sections below preserve the original Phase 5AK historical run. Its in-workspace clean-JS PASS had an ancestor-package limitation: the source ZIP omitted `package.json`/`package-lock.json`, so npm could use the author's ancestor `full/package.json`. With external output, the scheduler instead observed the real failure **22/23**, `npm error Missing script: "test:js"`; that was a source-archive self-containment defect, not an optional-data lifecycle failure.
+
+The bounded recovery adds the two real existing npm manifests to `SOURCE_ITEMS` and required source inventory, checks their exact bytes in both deterministic builds, and adds a negative missing-manifest test below a `test:js` ancestor. Package tests now pass **7/7**. Browser acceptance asserts extracted-root manifest/script/lock identity and invokes `npm --prefix <extracted-root> run test:js` with recorded cwd/status/log, rather than relying on ancestor discovery.
+
+The real external browser-downloaded extraction now passes clean pipeline **12 PASS / 26 INPUT_MISSING SKIP / 0 FAIL**, focused package **7/7**, complete JS **119/119 + MP4 component**, and syntax **192/192**, followed by Phase 5AK Chromium **53/53** and independent media **4/4**. Current evidence is under `outputs/chinaciv/autonomous/phase5al-recovery-writer/phase5ak/progress/phase5ak/`; see `PHASE5AL_REPORT.md` for RED references and recovery scope. No dependency version, production JSON, application JS, raw/cache/reference input or public deployment changed.
+
 ## Scope and accepted baseline
 
 - Accepted starting commit: `d457e6784239c87c446ebc850fbfb2d26778072b` (Phase 5AJ).
