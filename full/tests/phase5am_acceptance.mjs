@@ -35,6 +35,7 @@ const freePort = () => new Promise((resolve, reject) => {
 const port = await freePort();
 const server = spawn(process.env.PYTHON || "python3", ["-m", "pipeline", "serve", "--port", String(port)], { cwd: ROOT, stdio: "ignore" });
 const base = `http://127.0.0.1:${port}`;
+await mkdir(OUT, { recursive: true });
 const adcode = (page) => page.evaluate(() => {
   const index = window.__app.state.selectedState;
   return index == null ? null : window.__app.data.states[index]?.adcode;
@@ -394,7 +395,6 @@ try {
     failure, results, consoleErrors, failedRequests, historyResults, finalFrames, jpeg,
     productionJsonOverridden: false, jpegWrittenOnlyAfterAllAssertionsPassed,
   };
-  await mkdir(OUT, { recursive: true });
   await writeFile(path.join(OUT, "phase5am-browser-report.json"), JSON.stringify(report, null, 2) + "\n");
   console.log(`Phase 5AM report: ${report.passed}/${report.assertions} assertions; JPEG gate ${jpegWrittenOnlyAfterAllAssertionsPassed}`);
   await browser?.close();

@@ -94,6 +94,23 @@ An initial Phase 5AJ behavioral rerun passed all 115 assertions but encountered 
 
 Phase 5AM focused and browser commands are registered in `full/package.json`; the real browser command is registered in the existing `.github/workflows/ci.yml`. The workflow definition is updated, but no remote Actions result is claimed.
 
+## Recovery: clean isolated browser output lifecycle
+
+Scheduler post-commit acceptance exposed a test-output lifecycle defect, not a product interaction regression: with a previously nonexistent absolute `CHINACIV_OUT`, all **40/40** browser assertions passed but the first gated JPEG write failed with `ENOENT`. The acceptance script created `OUT` only in `finally`, after the JPEG writes. The scheduler evidence is `outputs/chinaciv/autonomous/phase5am-scheduler-postcommit.log`, exit code **1**.
+
+The bounded recovery changes only `tests/phase5am_acceptance.mjs` and this report. The existing recursive `mkdir(OUT)` now runs during initialization, before any report or JPEG write; it was removed from the late `finally` position. All 40 behavior assertions, the four-image gate, Reload audit, production inputs, final semantics and media-audit logic are unchanged. The media audit already created its own output directory before its only report write and required no modification.
+
+Two genuinely clean runs used distinct absolute roots that did not exist before each command, with no external creation of `$root/progress/phase5am`:
+
+| Run | Absolute `CHINACIV_OUT` | Exit | Chromium | Independent media |
+|---|---|---:|---:|---:|
+| 1 | `/home/node/.openclaw/workspace/outputs/chinaciv/autonomous/phase5am-recovery-writer/clean-run-1` | **0** | **40/40 PASS** | **4/4 PASS** |
+| 2 | `/home/node/.openclaw/workspace/outputs/chinaciv/autonomous/phase5am-recovery-writer/clean-run-2` | **0** | **40/40 PASS** | **4/4 PASS** |
+
+Both runs produced the same four JPEG SHA-256 values recorded above, with all visible-text, final-state, final-frame and exact-JPEG checks passing. Logs, real exit-code files, browser/media reports, JPEGs and `clean-runs-verification.json` are retained under `outputs/chinaciv/autonomous/phase5am-recovery-writer/`.
+
+Recovery verification also passes focused **8/8**, complete JS **127/127**, syntax **200/200**, HTTP **115/115**, root/full contracts and root MVP **15/15**. The six earlier regression suites remain scheduled for independent post-recovery-commit rerun; their original counts above are not presented as new recovery regressions. This recovery is one bounded local commit on top of `7db8783e1c1e36a42a42c9fbca7903b323fe11a3`; its commit identity is recorded in local git history. No additional visual-model approval, non-Chromium coverage, public deployment or nationwide completion is claimed.
+
 ## Scope and remaining limits
 
 This phase implements only the existing-data Almanac province catalogue and real province links. It does not add statistics, sources, rankings, nationwide totals beyond the explicitly scoped 31-row sums, new Almanac data-rich pages, or nationwide data Completion.
