@@ -18,6 +18,7 @@ import { drawHighlight, drawOverlays, invalidateHighlight, highlightBounds } fro
 import { resourceFilterSig, layerActive, layerError, Z as LAYER_Z } from "./render/map.js";
 import { installExtensions } from "./ext/index.js";
 import { initShare } from "./app/share.js";
+import { shareFileName, snapshotLayers } from "./app/shareCore.js";
 import { initHelp } from "./app/help.js";
 import { installChina, showChinaRecord } from "./app/china.js";
 
@@ -746,15 +747,16 @@ async function main() {
     c.fillRect(0, 0, W, H);
     // Map first, then a vignette that sinks any off-world fog at the frame edges into deep water, then banners.
     const s = snap.scale;
+    const shareLayers = snapshotLayers(overlays, staticLayers);
     if (typeof snapshot?.renderToCanvas === "function") {
       snapshot.renderToCanvas(target, snap, w, shot, nation, {
-        banners: false, dpr: k, scale: s, x: snap.x, y: snap.y, app, overlays: overlays.filter((o) => o.snapshot && (o.z ?? 0) < 100),
-        staticLayers: staticLayers.filter((l) => l.snapshot !== false),
+        banners: false, dpr: k, scale: s, x: snap.x, y: snap.y, app, overlays: shareLayers.overlays,
+        staticLayers: shareLayers.staticLayers,
       });
     } else {
       const v = snap.view();
       drawStatic(c, { x0: v.x0, y0: v.y0, x1: v.x1, y1: v.y1, s, dpr: k, cssW, cssH }, w, {
-        lens: state.lens, showResources: state.showResources, layers: staticLayers.filter((l) => l.snapshot !== false), app, snapshot: true,
+        lens: state.lens, showResources: state.showResources, layers: shareLayers.staticLayers, app, snapshot: true,
       });
       c.setTransform(k * s, 0, 0, k * s, k * (cssW / 2 - snap.x * s), k * (cssH / 2 - snap.y * s));
       drawOverlay(c, snap, w, shot, 0);
@@ -796,18 +798,18 @@ async function main() {
     renderMap: renderShareMap,
     lens: state.lens,
     formatValue: (lens, t) => formatLensValue(lens, lensValueAt(lens, t)),
-    selection: state.selectedCity ? { kind: "city", name: state.selectedCity.name }
-      : state.selectedState != null ? { kind: "state", name: stateName(state.selectedState) } : null,
+    selection: state.selectedCity ? {
+      kind: "city", name: state.selectedCity.name, name_en: state.selectedCity.name_en, id: state.selectedCity.id,
+    } : state.selectedState != null ? {
+      kind: "state", name: stateName(state.selectedState), name_en: w.raw.states[state.selectedState].name_en,
+      id: w.raw.states[state.selectedState].adcode || w.raw.states[state.selectedState].fips,
+    } : null,
   });
-  const slug = (s) => String(s).toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const share = initShare({
     button: document.getElementById("btn-share"),
     getInfo: shareInfo,
     beforeCopy: () => url.flush(),
-    fileName: () => {
-      const sel = shareInfo().selection;
-      return `china-${state.lens?.id || "geography"}${sel ? "-" + slug(sel.name) : ""}.png`;
-    },
+    fileName: () => shareFileName(state.lens, shareInfo().selection),
     onToast: toast,
   });
 
@@ -1277,6 +1279,7 @@ async function main() {
     panels: { city: openCityPanel, state: openStatePanel, close: closeCityPanel, element: panelEl },
     // the built-in modules, for poking at things from the console
     search, share, help, lensDock: dock, reports, pedia, minimap, shareInfo, url, perf,
+    cacheSignature: () => cache.key ? `${cache.key}|${cache.vp?.x0},${cache.vp?.y0},${cache.vp?.x1},${cache.vp?.y1},${cache.vp?.s}` : null,
     stats() {
       const avg = (a) => (a.length ? a.reduce((p, q) => p + q, 0) / a.length : 0);
       return { staticAvg: avg(perf.static), staticLast: perf.static.at(-1), frameAvg: avg(perf.frame), frameLast: perf.frame.at(-1) };

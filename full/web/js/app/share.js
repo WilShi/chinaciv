@@ -1,6 +1,7 @@
 // Share popover: copy a link to the current view, or download a 1600×900 PNG of it with a caption strip.
 import { drawIcon, hasIcon } from "../icons.js";
 import { icon } from "../ui/icon.js";
+import { copyTextWithFallback, SHARE_CREDIT, SHARE_SUBTITLE } from "./shareCore.js";
 
 // The address printed on shared images. Set it to the published site (e.g. "example.com/us-atlas"); when left
 // empty, the page's own host and path are used, except on a local dev server, where SITE_FALLBACK is printed.
@@ -25,28 +26,23 @@ export const IMG_H = 900;
 export const CAPTION_H = 118;
 const SERIF = '"Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif';
 const SANS = '-apple-system, "Segoe UI", system-ui, sans-serif';
-const CREDIT = "数据：DataV · Natural Earth · 2024(r) GDP / 2020 人口普查二手表";
-
 async function copyText(text) {
-  try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch { /* fall through to the legacy path */ }
-  try {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
-    document.body.appendChild(ta);
-    ta.select();
-    const ok = document.execCommand("copy");
-    ta.remove();
-    return ok;
-  } catch {
-    return false;
-  }
+  const result = await copyTextWithFallback(text,
+    navigator.clipboard?.writeText ? (value) => navigator.clipboard.writeText(value) : null,
+    (value) => {
+      const ta = document.createElement("textarea");
+      ta.value = value;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        return document.execCommand("copy");
+      } finally {
+        ta.remove();
+      }
+    });
+  return result.ok;
 }
 
 function spaced(ctx, px) {
@@ -78,7 +74,8 @@ export function composeImage(info, { height = IMG_H } = {}) {
   } catch (err) {
     console.warn("share: map render failed", err);
   }
-  if (ok) ctx.drawImage(map, 0, 0);
+  if (!ok) throw new Error("share: map render failed");
+  ctx.drawImage(map, 0, 0);
 
   // --- caption strip ---
   const y0 = mapH;
@@ -119,7 +116,7 @@ export function composeImage(info, { height = IMG_H } = {}) {
   spaced(ctx, 0);
   ctx.fillStyle = "#b9ab88";
   ctx.font = `italic 17px ${SERIF}`;
-  ctx.fillText("Phase 3 · resources, transport and recorded events", 114, cy + 28);
+  ctx.fillText(SHARE_SUBTITLE, 114, cy + 28);
 
   // Lens + legend ramp
   const mx = 640;
@@ -169,7 +166,7 @@ export function composeImage(info, { height = IMG_H } = {}) {
   }
   ctx.font = `14px ${SANS}`;
   ctx.fillStyle = "#b9ab88";
-  ctx.fillText(CREDIT, rx, cy + 20);
+  ctx.fillText(SHARE_CREDIT, rx, cy + 20);
   ctx.font = `bold 17px ${SERIF}`;
   ctx.fillStyle = "#c9a45c";
   spaced(ctx, 1);
@@ -244,7 +241,25 @@ export function initShare(opts) {
   }
   btn.addEventListener("click", () => (pop.hidden ? open() : close()));
   document.addEventListener("pointerdown", (e) => {
-    if (!pop.hidden && !pop.contains(e.target) && !btn.contains(e.target)) close(false);
+    if (pop.hidden || pop.contains(e.target) || btn.contains(e.target)) return;
+    close();
+    requestAnimationFrame(() => {
+      if (pop.hidden && (document.activeElement === document.body || pop.contains(document.activeElement))) btn.focus();
+    });
+  });
+  pop.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab") return;
+    const items = [...pop.querySelectorAll("button:not([disabled]), input:not([hidden])")]
+      .filter((element) => element.getClientRects().length);
+    const first = items[0], last = items.at(-1);
+    if (!first) return;
+    if (e.shiftKey && (document.activeElement === first || !pop.contains(document.activeElement))) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
   });
   window.addEventListener("resize", () => !pop.hidden && position());
 
@@ -254,13 +269,14 @@ export function initShare(opts) {
     if (b.dataset.act === "copy") {
       opts.beforeCopy?.();
       const link = location.href;
+      urlBox.value = link;
+      urlBox.hidden = true;
       if (await copyText(link)) {
         status.textContent = "链接已复制到剪贴板";
         opts.onToast?.("链接已复制");
       } else {
         status.textContent = "请复制此链接：";
         urlBox.hidden = false;
-        urlBox.value = link;
         urlBox.focus();
         urlBox.select();
       }
