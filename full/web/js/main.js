@@ -687,7 +687,7 @@ async function main() {
 
   const search = initSearch({
     cities,
-    states: w.raw.states.map((s, i) => ({ name: states?.[i]?.name || s.name, abbr: s.abbr, name_en: s.name_en, aliases: states?.[i]?.aliases, population: states?.[i]?.population })),
+    states: w.raw.states.map((s, i) => ({ name: states?.[i]?.name || s.name, abbr: s.abbr, adcode: states?.[i]?.adcode || s.fips, fips: s.fips, name_en: s.name_en, aliases: states?.[i]?.aliases, population: states?.[i]?.population })),
     loadAdminAreas: () => loadData("admin_areas"),
     onPick(r) {
       if (r.kind === "city") selectCity(r.city, { fly: true });

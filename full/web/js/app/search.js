@@ -1,9 +1,9 @@
 // Top-bar search over cities and states: prefix matches first, then word-prefix, then substring; ties by population.
 import { esc, popShort } from "../format.js";
 import { icon } from "../ui/icon.js";
-
-const norm = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}]+/gu, " ").trim();
-const MAX = 8;
+import {
+  activeDescendant, adminEntry, buildSearchEntries, rankSearchEntries, searchPopulationText, selectionPayload, wrapSelection,
+} from "./searchCore.js";
 
 /**
  * opts: {cities, states (list of {name, abbr, population?}), onPick({kind:'city'|'state', city?, index?})}
@@ -18,26 +18,17 @@ export function initSearch(opts) {
   setPlaceholder();
   narrow.addEventListener?.("change", setPlaceholder);
 
-  const entries = [];
+  const entries = buildSearchEntries(opts);
   const adminEntries = [];
-  for (const c of opts.cities || []) {
-    entries.push({ kind: "city", city: c, name: c.name, n: norm(c.name), full: norm([c.full, c.name_en, ...(c.aliases || [])].join(" ")), pop: c.population || 0,
-      sub: c.full || "", label: c.name });
-  }
-  (opts.states || []).forEach((s, index) => {
-    if (!s) return;
-    entries.push({ kind: "state", index, name: s.name, n: norm(s.name), full: norm([s.abbr, s.name_en, ...(s.aliases || [])].join(" ")), abbr: (s.abbr || "").toLowerCase(),
-      pop: s.population || 0, sub: s.name_en || "省级区域", label: s.name });
-  });
-
   function setAdminAreas(rows) {
-    adminEntries.splice(0, adminEntries.length, ...(rows || []).map((area) => ({
-      kind: "admin", area, name: area.name, n: norm(area.name), full: norm([area.full, area.adcode, area.level].join(" ")),
-      abbr: area.adcode, pop: 0, sub: `${area.level === "prefecture" ? "地级" : "县级"} · ${area.adcode} · ${area.full}`, label: area.name,
-    })));
+    adminEntries.splice(0, adminEntries.length, ...(rows || []).map(adminEntry));
   }
 
-  let adminState = "idle", adminPromise = null, pendingEnter = false;
+  let adminState = "idle", adminPromise = null, pendingEnter = null;
+  let results = [];
+  let sel = -1;
+  const query = (value) => rankSearchEntries([...entries, ...adminEntries], value);
+
   function ensureAdminAreas() {
     if (adminPromise || typeof opts.loadAdminAreas !== "function") return adminPromise;
     adminState = "loading";
@@ -49,48 +40,23 @@ export function initSearch(opts) {
         render();
       }
       if (pendingEnter) {
-        pendingEnter = false;
-        results = query(input.value);
-        if (results.length) choose(0);
-        else render();
+        const pending = pendingEnter;
+        pendingEnter = null;
+        if (pending.query === input.value && document.activeElement === input && !box.hidden) {
+          results = query(input.value);
+          if (results.length) choose(0);
+          else render();
+        }
       }
       return data;
     }).catch(() => {
       adminState = "unavailable";
-      pendingEnter = false;
+      pendingEnter = null;
       results = query(input.value);
       render();
       return null;
     });
     return adminPromise;
-  }
-
-  let results = [];
-  let sel = -1;
-
-  function score(e, q) {
-    // Exact Natural Earth English city names must outrank a same-named
-    // direct-admin municipality/state (for example Chongqing).
-    if (e.kind === "city" && norm(e.city.name_en) === q) return 0;
-    if (e.abbr && e.abbr === q) return 0;
-    if (e.n.startsWith(q)) return e.n === q ? 0 : 1;
-    if ((" " + e.n).includes(" " + q)) return 2;
-    if ((" " + e.full).includes(" " + q)) return 3;
-    if (e.n.includes(q)) return 4;
-    if (e.full.includes(q)) return 5;
-    return -1;
-  }
-
-  function query(q) {
-    q = norm(q);
-    if (!q) return [];
-    const out = [];
-    for (const e of [...entries, ...adminEntries]) {
-      const s = score(e, q);
-      if (s >= 0) out.push([s, e]);
-    }
-    out.sort((a, b) => a[0] - b[0] || b[1].pop - a[1].pop);
-    return out.slice(0, MAX).map((x) => x[1]);
   }
 
   function position() {
@@ -99,6 +65,16 @@ export function initSearch(opts) {
     box.style.top = r.bottom + 6 + "px";
     box.style.left = Math.max(8, Math.min(window.innerWidth - width - 8, r.left)) + "px";
     box.style.width = width + "px";
+  }
+
+  function syncActive() {
+    box.querySelectorAll(".sr-item").forEach((option, i) => {
+      option.classList.toggle("sel", i === sel);
+      option.setAttribute("aria-selected", String(i === sel));
+    });
+    const active = activeDescendant(sel);
+    if (active) input.setAttribute("aria-activedescendant", active);
+    else input.removeAttribute("aria-activedescendant");
   }
 
   function render() {
@@ -113,28 +89,28 @@ export function initSearch(opts) {
       return;
     }
     box.innerHTML = results
-      .map((e, i) => `<div class="sr-item ${i === sel ? "sel" : ""}" role="option" id="sr-${i}" aria-selected="${i === sel}" data-i="${i}">
+      .map((e, i) => `<div class="sr-item ${i === sel ? "sel" : ""}" role="option" id="sr-${i}" aria-selected="${i === sel}" data-i="${i}" data-entity-key="${esc(e.key)}">
         <span class="sr-ic">${e.kind === "state" ? icon("terrain", "🗺️", { size: 16 }) : icon("pop", "🏙️", { size: 16 })}</span>
         <span class="sr-main"><b>${esc(e.label)}</b><span class="sr-sub">${esc(e.sub)}</span></span>
-        <span class="sr-pop">${e.pop ? popShort(e.pop) : ""}</span></div>`)
+        <span class="sr-pop">${searchPopulationText(e.pop, popShort)}</span></div>`)
       .join("") + status;
     box.hidden = false;
     input.setAttribute("aria-expanded", "true");
-    if (sel >= 0) input.setAttribute("aria-activedescendant", `sr-${sel}`);
-    else input.removeAttribute("aria-activedescendant");
+    syncActive();
     position();
   }
 
   function choose(i) {
-    const e = results[i];
-    if (!e) return;
+    const payload = selectionPayload(results[i]);
+    if (!payload) return;
     close();
     input.value = "";
     input.blur();
-    opts.onPick(e.kind === "city" ? { kind: "city", city: e.city } : e.kind === "admin" ? { kind: "admin", area: e.area } : { kind: "state", index: e.index });
+    opts.onPick(payload);
   }
 
   function close() {
+    pendingEnter = null;
     box.hidden = true;
     results = [];
     sel = -1;
@@ -143,6 +119,7 @@ export function initSearch(opts) {
   }
 
   input.addEventListener("input", () => {
+    pendingEnter = null;
     if (input.value.trim()) ensureAdminAreas();
     results = query(input.value);
     sel = results.length ? 0 : -1;
@@ -159,14 +136,14 @@ export function initSearch(opts) {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       if (!results.length) return;
-      sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + results.length) % results.length;
+      sel = wrapSelection(sel, e.key === "ArrowDown" ? 1 : -1, results.length);
       render();
       box.querySelector(".sel")?.scrollIntoView({ block: "nearest" });
     } else if (e.key === "Enter") {
       e.preventDefault();
       // Before the first admin response there may be a same-named city; defer the choice so 南京市
       // and exact adcode searches retain their established administrative-geometry behaviour.
-      if (adminState === "loading") { pendingEnter = true; render(); return; }
+      if (adminState === "loading") { pendingEnter = { query: input.value }; render(); return; }
       if (results.length) choose(Math.max(0, sel));
     } else if (e.key === "Escape") {
       e.preventDefault();
@@ -187,10 +164,7 @@ export function initSearch(opts) {
     const it = e.target.closest(".sr-item");
     if (it && +it.dataset.i !== sel) {
       sel = +it.dataset.i;
-      box.querySelectorAll(".sr-item").forEach((x, i) => {
-        x.classList.toggle("sel", i === sel);
-        x.setAttribute("aria-selected", String(i === sel));
-      });
+      syncActive();
     }
   });
   window.addEventListener("resize", () => !box.hidden && position());
