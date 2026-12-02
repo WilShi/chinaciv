@@ -113,6 +113,11 @@ jobs:
         env:
           CHINACIV_OUT: ${{ github.workspace }}/out
         run: npm run test:browser:phase5al
+      - name: Real Chromium Phase 5AM province catalogue, links, mobile and independent JPEG audit
+        working-directory: full
+        env:
+          CHINACIV_OUT: ${{ github.workspace }}/out
+        run: npm run test:browser:phase5am
       - name: Real Chromium Phase 5AB search, entity navigation and JPEG acceptance
         working-directory: full
         env:

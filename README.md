@@ -6,7 +6,7 @@
 
 当前打包验收基线：**Phase 5AK + Phase 5AL recovery · 自包含 npm manifests、外部解压源码显式 prefix 测试、deterministic ZIP、真实 Help 下载与四图独立媒体审计的限定 Chromium 验收**
 
-当前 Almanac 验收基线：**Phase 5AJ · 现有九页 canonical deep links/history、真实入口、键盘/焦点/移动滚动与生成元数据的限定 Chromium 验收**
+当前 Almanac 验收基线：**Phase 5AM + Phase 5AJ · 现有 34 省生产记录目录、真实省份链接、九页 canonical deep links/history、键盘/焦点/移动滚动与生成元数据的限定 Chromium 验收**
 
 当前 Art Gallery 验收基线：**Phase 5AI · 中国/合成身份、真实 renderer manifest、section 生命周期、DPR1/DPR2 像素与四图独立媒体审计的限定 Chromium 验收**
 
@@ -226,6 +226,21 @@ python3 -m pipeline check
 ---
 
 ## 验收与复现证据
+
+### Phase 5AM 限定 Almanac 省级目录与真实链接验收
+
+| 检查 | 实测结果 |
+|---|---:|
+| 未修改真实 before / focused | **9/9 before；8/8 focused PASS** |
+| 真实 Chromium / 独立媒体审计 | **40/40 assertions；4/4 PASS** |
+| 全部 JS / 语法 / HTTP | **127/127；200/200；115/115 PASS** |
+| 根及 full 生产契约 / 根 MVP | **PASS + 16/16；15/15 PASS** |
+| Phase 5AJ/5AF/5AB/5AL/5AC/5AK 独立回归 | **619/619 Chromium；24/24 media；5AK package 7/7 PASS** |
+| 生产 JSON / 保护文档 | **17/17 逐字节一致；保护 SHA-256 不变** |
+
+真实 before 证明 `page=states` 只有两段说明，没有 34 条生产记录、表格或省份操作；现有台湾深链、Reload、Back、focus recovery 与移动布局同时留存。实现只读取既有 `states.json`，按原顺序列出 34 个唯一 adcode、中英文名、两个独立 GDP 字段与 2020 人口；31 个大陆单元汇总即时重算，港澳台三项均为 `null / 未覆盖`，`100000_JD` 不进入目录。每行原生链接复用 core `state=<adcode>` 与既有详情，不建立第二套选择状态；江苏、台湾、广东的直接加载/Reload、鼠标/键盘、Back/Forward、复杂 hash 和 390×844 touch 均实测。四张 quality=90 JPEG 只在全部断言后写入，并由另一 Chromium 进程 decode、重放 final UI/frame 且逐字节一致。详见 [Phase 5AM 报告](full/docs/PHASE5AM_REPORT.md)。
+
+本项为 **PARTIAL / bounded VERIFIED**：只完成现有数据的省级目录与链接，不是完整 Almanac 或全国数据 Completion。公开地图合规、reference、公开部署、非 Chromium、真实屏幕阅读器、完整设备矩阵与本阶段完整离线重建仍未完成；没有 push 或部署。
 
 ### Phase 5AL 限定可选数据失败生命周期与 scoped degradation 验收
 
@@ -449,6 +464,7 @@ node web/dev/trailer/mp4.test.js
 
 ### 主要报告
 
+- [Phase 5AM：现有生产记录的 Almanac 省级目录与真实省份链接](full/docs/PHASE5AM_REPORT.md)
 - [Phase 5AL：真实可选数据失败生命周期、scoped degradation 与核心 fatal](full/docs/PHASE5AL_REPORT.md)
 - [Phase 5AK：确定性打包、Help 下载、解压 subpath 与源码 dev 页面](full/docs/PHASE5AK_REPORT.md)
 - [Phase 5D：全国地级几何](full/docs/PHASE5D_REPORT.md)

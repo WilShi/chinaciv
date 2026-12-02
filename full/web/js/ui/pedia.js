@@ -2,6 +2,7 @@
 import { esc } from "../format.js";
 import { icon, glyph } from "./icon.js";
 import { PEDIA_PAGES, formatPediaPage, normalizePediaHash, resolvePediaPage, sourceFileModel } from "./pediaCore.js";
+import { renderStateCatalog } from "./pediaCatalog.js";
 
 export function initPedia(data) {
   const landCoverage = data.world.land_cover.coverage;
@@ -25,8 +26,8 @@ export function initPedia(data) {
       <table>${data.nation.yields.map((y) => `<tr><td class="ic" style="color:${esc(y.color)}">${glyph(y, 26)}</td><td><b>${esc(y.label)}</b><br>${esc(y.description)}</td></tr>`).join("")}</table>
       <p>全国 GDP 与人口分别是有值的 31 个大陆省级单元之和，不冒充包含港澳台的完整全国值。Natural Earth 城市人口是 pop_max 估计，不是当前官方统计。</p>`,
     "省级区域": () => `${h2("省级区域")}
-      <p>点击陆地网格或搜索中英文名可打开省份详情。GDP 单位为百万 CNY，年份为 2024 修订值；人口单位为人数，年份为 2020 普查。缺少经济的区域使用灰色与 null 文案。</p>
-      <p><code>100000_JD</code> 是南海断续线几何，不是省份，不生成省份面板或六边形归属。台湾省缺少的专题资料明确标为“台湾省资料暂缺”，24 个网格的 WorldCover 值继续为 null。</p>`,
+      ${renderStateCatalog(data.states, location.hash)}
+      <p><code>100000_JD</code> 是南海断续线几何，不是省份，不生成省份面板或六边形归属，也不出现在上方目录中。台湾省缺少的专题资料明确标为“台湾省资料暂缺”，24 个网格的 WorldCover 值继续为 null。</p>`,
     "地形与网格": () => `${h2("地形与网格")}
       <p>Phase 2 使用真实 ETOPO1 中国窗口样本计算陆地平均/最高高程、起伏与可用水深；缺失为 null，水深为负值。Natural Earth v5.1.2 提供概化湖泊和河流中心线，不推断完整水系或流向。</p>
       <p>Phase 5W 使用 ESA WorldCover 2021 v200：北京/天津/河北/山西/上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川/贵州/云南${landCoverage.tile_count}个精确相交3°瓦片，${landCoverage.covered_cells}个网格、${landCoverage.valid_samples.toLocaleString("zh-CN")}个有效源样本。此前十八个批次及全部逐网格聚合完整保留，山西使用独立贡献批次，新增${phase5wAddedTileCount}个扩展层缓存tile，北京/天津/河北/云南既有9个扩展层对象与主缓存58个既有文件均不变。主缓存4 GiB硬预算不变；分层路径由环境变量配置，不写入机器绝对路径。10 m 栅格按250 m中心网格抽样；无有效样本的网格为 null，类别0=no-data且不进分母。份额是面积近似，不是法定面积或全国覆盖。永久水体80不改写 ETOPO 水深；无森林亚类或独立牧场。</p>
@@ -99,6 +100,11 @@ export function initPedia(data) {
   };
   nav.innerHTML = `<div class="hd">数据典籍</div>` + PEDIA_PAGES.map((page) => `<button type="button" data-page="${esc(page.name)}" data-slug="${esc(page.slug)}">${esc(page.name)}</button>`).join("");
   nav.onclick = (event) => { const button = event.target.closest("button[data-page]"); if (button) show(button.dataset.page); };
+  body.onclick = (event) => {
+    if (!event.target.closest("[data-pedia-sources]")) return;
+    event.preventDefault();
+    show("sources");
+  };
   const close = ({ sync = true } = {}) => {
     if (modal.hidden) return false;
     modal.hidden = true;

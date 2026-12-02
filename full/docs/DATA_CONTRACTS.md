@@ -1,4 +1,4 @@
-# ChinaCiv data contracts through Phase 5AL
+# ChinaCiv data contracts through Phase 5AM
 
 All JSON is deterministic UTF-8 with sorted keys and no generation timestamp. `null` means unavailable/not covered, never zero. Coordinates are projected map kilometres with y down unless a field explicitly says longitude/latitude.
 
@@ -41,6 +41,8 @@ A 34-row array in `world.states` order. Each row contains:
 - `land` remains null. `source_ids` distinguishes geometry, historical tables, NBS and WRI where applicable.
 
 Exactly 31 mainland rows have each economic value. Hong Kong, Macau and Taiwan are null in both.
+
+The Phase 5AM Almanac `page=states` catalogue consumes this array directly and preserves its order. It renders 34 unique six-digit adcodes with Chinese and English names, keeping `gdp` (million CNY, 2024(r) revised secondary series), `nbs_yearbook_2024` (million CNY, 2024, independent official field), and `population` (people, 2020 census) in separate columns. It does not merge the GDP fields or calculate cross-vintage per-capita GDP. Hong Kong, Macau and Taiwan display `null / 未覆盖` in all three columns, never zero or fabricated vintages. The summary is recomputed at render time from only the 31 covered mainland rows and excludes all three null-only regions. `100000_JD` remains boundary geometry and is not a catalogue row. Every row links through the existing core `state=<adcode>` route to the existing province panel; no second selection state or production-statistics contract is introduced. See `PHASE5AM_REPORT.md` for tamper rejection, exact browser/history behavior and media evidence.
 
 ## `cities.json`
 
