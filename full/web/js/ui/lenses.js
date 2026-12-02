@@ -11,21 +11,26 @@ export { glyph };
 // cell (0.34 people/km²) never shows as "0".
 const intish = (v) =>
   Number.isInteger(v) || Math.abs(v) >= 10 ? compact(v) : Math.abs(v) < 1 ? String(+v.toPrecision(1)) : v.toFixed(1);
+const significant = (v) => String(+v.toPrecision(2));
+const preserveSmall = (v, s) => v !== 0 && /^-?0(?:\.0+)?$/.test(s) ? significant(v) : s;
 
 export function formatLensValue(lens, v) {
   if (v == null || !Number.isFinite(v)) return "null / 未覆盖";
   switch (lens.format) {
-    case "category": return lens.categories?.[Math.round(v)]?.name ?? "no data";
-    case "usd": return "$" + compact(v);
-    case "pct": return (v * 100).toFixed(v < 0.1 ? 1 : 0) + "%";
+    case "category": return Number.isInteger(v) && lens.categories?.[v] ? lens.categories[v].name : "null / 未覆盖";
+    case "usd": return "$" + preserveSmall(v, compact(v));
+    case "pct": {
+      const pct = v * 100;
+      return preserveSmall(v, pct.toFixed(Math.abs(v) < 0.1 ? 1 : 0)) + "%";
+    }
     case "int": return intish(v) + (lens.unit?.startsWith("people") ? " /km²" : lens.unit ? " " + lens.unit : "");
-    case "million_cny": return v.toLocaleString("zh-CN") + " 百万 CNY";
-    case "minutes": return v.toFixed(0) + " min";
-    case "years": return v.toFixed(1) + " yrs";
-    case "float": return (v < 10 ? v.toFixed(1) : compact(v)) + (lens.unit ? " " + lens.unit : "");
+    case "million_cny": return preserveSmall(v, v.toLocaleString("zh-CN")) + " 百万 CNY";
+    case "minutes": return preserveSmall(v, v.toFixed(0)) + " min";
+    case "years": return preserveSmall(v, v.toFixed(1)) + " yrs";
+    case "float": return preserveSmall(v, Math.abs(v) < 10 ? v.toFixed(1) : compact(v)) + (lens.unit ? " " + lens.unit : "");
   }
-  if (lens.unit?.includes("$")) return "$" + compact(v);
-  return (v < 10 ? v.toFixed(1) : compact(v)) + (lens.unit?.startsWith("people") ? " /km²" : "");
+  if (lens.unit?.includes("$")) return "$" + preserveSmall(v, compact(v));
+  return preserveSmall(v, Math.abs(v) < 10 ? v.toFixed(1) : compact(v)) + (lens.unit?.startsWith("people") ? " /km²" : "");
 }
 
 // A legend tick: the number alone (a long unit such as "adherents per 100 residents" is printed once on the legend's
@@ -54,6 +59,7 @@ export function lensValueAt(lens, t) {
 const TERRAIN = { id: null, icon: "terrain", emoji: "🗺️", name: "地理" };
 const RECENT_KEY = "chinaciv.recentLenses";
 const DEFAULT_RECENT = ["gdp", "population", "city_population"];
+const RECENT_LIMIT = 3;
 export const LENS_BINS = 40;
 const HOVER_HALF = 0.08; // half-width of the hover band, in ramp units
 const QUANT = 80; // band edges snap to 1/80 of the ramp so tiny mouse moves don't re-render the map
@@ -113,17 +119,41 @@ export function normaliseLensBand(t0, t1) {
 
 export const lensKeyStep = (key) => ({ ArrowRight: 0.05, ArrowUp: 0.05, ArrowLeft: -0.05, ArrowDown: -0.05 })[key] || 0;
 
-const loadRecent = () => {
-  try {
-    const v = JSON.parse(localStorage.getItem(RECENT_KEY) || "null");
-    return Array.isArray(v) ? v.filter((x) => typeof x === "string") : null;
-  } catch {
-    return null;
+export function normaliseRecentLenses(value, validIds) {
+  const valid = validIds instanceof Set ? validIds : new Set(validIds);
+  const stored = Array.isArray(value) ? value : DEFAULT_RECENT;
+  const result = [];
+  for (const id of [...stored, ...valid]) {
+    if (typeof id === "string" && valid.has(id) && !result.includes(id)) result.push(id);
+    if (result.length === RECENT_LIMIT) break;
   }
+  return result;
+}
+
+export function parseRecentLenses(raw, validIds) {
+  try { return normaliseRecentLenses(JSON.parse(raw || "null"), validIds); }
+  catch { return normaliseRecentLenses(null, validIds); }
+}
+
+export function rememberRecentLens(recent, id, validIds) {
+  const valid = validIds instanceof Set ? validIds : new Set(validIds);
+  const current = normaliseRecentLenses(recent, valid);
+  return valid.has(id) ? [id, ...current.filter((other) => other !== id)].slice(0, RECENT_LIMIT) : current;
+}
+
+const loadRecent = (validIds) => {
+  try { return parseRecentLenses(localStorage.getItem(RECENT_KEY), validIds); }
+  catch { return normaliseRecentLenses(null, validIds); }
 };
 const saveRecent = (ids) => {
   try { localStorage.setItem(RECENT_KEY, JSON.stringify(ids)); } catch { /* private mode: fine */ }
 };
+
+export function lensSourceDetails(lens, sources, fallbackVintage = "") {
+  const source = sources.find((entry) => entry.id === lens.source);
+  const name = source ? source.publisher && source.title.length > 44 ? source.publisher : source.title : lens.source;
+  return { name, vintage: source?.vintage || fallbackVintage || "" };
+}
 
 /**
  * opts: {lenses (lenses.json), sources (sources.json list), w (prepared world), onPick(lens|null), onBand(band|null)}
@@ -139,9 +169,7 @@ export function initLensDock(opts) {
   const legend = document.getElementById("legend");
   let active = null;
   let band = null;
-  let recent = (loadRecent() || DEFAULT_RECENT).filter((id) => byId.has(id));
-  for (const l of lenses) if (recent.length < 3 && !recent.includes(l.id)) recent.push(l.id);
-  recent = recent.slice(0, 3);
+  let recent = loadRecent(new Set(byId.keys()));
   let restoreFocus = null;
   const histCache = new Map();
   let cancelScaleInteraction = null;
@@ -161,6 +189,7 @@ export function initLensDock(opts) {
     quick.innerHTML = row.map(quickBtn).join("");
     const inRow = !active || recent.includes(active.id);
     moreBtn.classList.toggle("active", !inRow);
+    moreBtn.setAttribute("aria-pressed", String(!inRow));
     moreBtn.innerHTML = `${icon("layers", "▤", { size: 15 })}<span>${inRow ? "Lenses" : esc(active.name)}</span><span class="caret" aria-hidden="true">▾</span>`;
     moreBtn.title = "All lenses (L cycles)";
     moreBtn.hidden = !lenses.length;
@@ -184,29 +213,38 @@ export function initLensDock(opts) {
       </div>`;
   }
 
-  function pick(id, fromPicker) {
+  function remember(id) {
+    if (!byId.has(id)) return;
+    const next = rememberRecentLens(recent, id, new Set(byId.keys()));
+    if (next.every((recentId, i) => recentId === recent[i])) return;
+    recent = next;
+    saveRecent(recent);
+    renderQuick();
+  }
+
+  function pick(id) {
     const lens = id ? byId.get(id) || null : null;
-    if (lens && fromPicker && !recent.includes(lens.id)) {
-      recent = [lens.id, ...recent].slice(0, 3);
-      saveRecent(recent);
-    }
     opts.onPick(lens);
+    if (lens) remember(lens.id);
   }
 
   quick.onclick = (e) => {
     const b = e.target.closest("button[data-id]");
-    if (b) pick(b.dataset.id, false);
+    if (b) pick(b.dataset.id);
   };
   picker.onclick = (e) => {
     if (e.target.closest(".lp-close")) return closePicker();
     const b = e.target.closest("button[data-id]");
     if (!b) return;
-    pick(b.dataset.id, true);
+    pick(b.dataset.id);
     closePicker();
   };
   moreBtn.onclick = () => (picker.hidden ? openPicker() : closePicker());
   document.addEventListener("pointerdown", (e) => {
-    if (!picker.hidden && !picker.contains(e.target) && !moreBtn.contains(e.target)) closePicker(false);
+    if (!picker.hidden && !picker.contains(e.target) && !moreBtn.contains(e.target)) {
+      e.preventDefault();
+      closePicker();
+    }
   });
   picker.addEventListener("keydown", (e) => {
     const tiles = [...picker.querySelectorAll(".lp-tile")];
@@ -220,6 +258,7 @@ export function initLensDock(opts) {
   });
 
   function openPicker() {
+    if (!picker.hidden) return;
     renderPicker();
     restoreFocus = document.activeElement;
     picker.hidden = false;
@@ -243,9 +282,7 @@ export function initLensDock(opts) {
   }
 
   function sourceLine(lens) {
-    const src = sources.find((s) => s.id === lens.source);
-    const name = src ? src.publisher && src.title.length > 44 ? src.publisher : src.title : lens.source;
-    const vintage = src?.vintage || lensFile?.vintage || "";
+    const { name, vintage } = lensSourceDetails(lens, sources, lensFile?.vintage);
     return [name, vintage].filter(Boolean).map(esc).join(" · ");
   }
 
@@ -481,12 +518,7 @@ export function initLensDock(opts) {
       renderLegend();
       showBand();
     },
-    remember(id) {
-      if (!byId.has(id) || recent.includes(id)) return;
-      recent = [id, ...recent].slice(0, 3);
-      saveRecent(recent);
-      renderQuick();
-    },
+    remember,
     openPicker,
     closePicker,
     clearBand() { setBand(null); },

@@ -111,6 +111,7 @@ npm run check:js
 npm run test:http
 npm run test:browser
 npm run test:browser:phase5x
+npm run test:browser:phase5y
 npm run test:browser:phase5t
 npm run test:browser:phase6b
 node web/dev/trailer/mp4.test.js
@@ -242,4 +243,4 @@ python3 -m pipeline package
 
 USACIV architecture and original code/art: Andrej Karpathy, MIT; see `LICENSE`. China-specific pipeline, data adaptation, labels and caveats are in this directory. DataV/Alibaba Cloud, Natural Earth, NBS/China Statistics Press, WRI, USGS, OurAirports, CAAC and secondary table maintainers retain their respective data rights. No game publisher affiliation or endorsement is implied.
 
-Evidence: `docs/PHASE1_REPORT.md`, `docs/PHASE2_REPORT.md`, `docs/PHASE3_REPORT.md`, `docs/PHASE4A_REPORT.md`, `docs/PHASE4B_REPORT.md`, `docs/PHASE4B_DEFENCE_REPORT.md`, `docs/PHASE4B_PORTS_REPORT.md`, `docs/PHASE5A_REPORT.md`, `docs/PHASE5B_REPORT.md`, `docs/PHASE5C_REPORT.md`, `docs/PHASE5D_REPORT.md`, `docs/PHASE5E_REPORT.md`, `docs/PHASE5F_REPORT.md`, `docs/PHASE5G_REPORT.md`, `docs/PHASE5H_REPORT.md`, `docs/PHASE5I_REPORT.md`, `docs/PHASE5J_REPORT.md`, `docs/PHASE5K_REPORT.md`, `docs/PHASE5L_REPORT.md`, `docs/PHASE5M_REPORT.md`, `docs/PHASE5N_REPORT.md`, `docs/PHASE5O_REPORT.md`, `docs/PHASE5P_REPORT.md`, `docs/PHASE5Q_REPORT.md`, `docs/PHASE5R_REPORT.md`, `docs/PHASE5S_REPORT.md`, `docs/PHASE5X_REPORT.md`, `docs/TRAILER_RELEASE_REPORT.md`, `docs/browser-report.json`, `docs/DATA_CONTRACTS.md`, and `docs/NBS_GDP_2024_REVIEW.md`.
+Evidence: `docs/PHASE1_REPORT.md`, `docs/PHASE2_REPORT.md`, `docs/PHASE3_REPORT.md`, `docs/PHASE4A_REPORT.md`, `docs/PHASE4B_REPORT.md`, `docs/PHASE4B_DEFENCE_REPORT.md`, `docs/PHASE4B_PORTS_REPORT.md`, `docs/PHASE5A_REPORT.md`, `docs/PHASE5B_REPORT.md`, `docs/PHASE5C_REPORT.md`, `docs/PHASE5D_REPORT.md`, `docs/PHASE5E_REPORT.md`, `docs/PHASE5F_REPORT.md`, `docs/PHASE5G_REPORT.md`, `docs/PHASE5H_REPORT.md`, `docs/PHASE5I_REPORT.md`, `docs/PHASE5J_REPORT.md`, `docs/PHASE5K_REPORT.md`, `docs/PHASE5L_REPORT.md`, `docs/PHASE5M_REPORT.md`, `docs/PHASE5N_REPORT.md`, `docs/PHASE5O_REPORT.md`, `docs/PHASE5P_REPORT.md`, `docs/PHASE5Q_REPORT.md`, `docs/PHASE5R_REPORT.md`, `docs/PHASE5S_REPORT.md`, `docs/PHASE5X_REPORT.md`, `docs/PHASE5Y_REPORT.md`, `docs/TRAILER_RELEASE_REPORT.md`, `docs/browser-report.json`, `docs/DATA_CONTRACTS.md`, and `docs/NBS_GDP_2024_REVIEW.md`.

@@ -1150,7 +1150,9 @@ async function main() {
     else if (k === "l") {
       const all = [null, ...lensFile.lenses];
       const step = e.shiftKey ? -1 : 1;
-      setLens(all[(all.indexOf(state.lens) + step + all.length) % all.length]);
+      const next = all[(all.indexOf(state.lens) + step + all.length) % all.length];
+      setLens(next);
+      if (next) dock.remember(next.id);
     } else if (k === "r" && w.resources) resBtn?.click();
   });
   window.addEventListener("keyup", (e) => {

@@ -2,6 +2,8 @@
 
 **文明风格的中国真实数据战略地图：从全国地理与行政区划，到统计、资源、交通、土地覆盖和城市细节。**
 
+当前透镜交互验收基线：**Phase 5Y · 现有 20 透镜注册表、格式化、picker/recents 与年份语义**
+
 当前土地覆盖验收基线：**Phase 5W · 山西土地覆盖及扩展缓存**
 
 文档更新：**2026-12-02**
@@ -208,6 +210,18 @@ python3 -m pipeline check
 ---
 
 ## 验收与复现证据
+
+### Phase 5Y 现有透镜注册表、recents 与年份语义验收
+
+| 检查 | 实测结果 |
+|---|---:|
+| 新增 registry/format/recents 单元测试 | **11/11 PASS** |
+| 真实 Chromium / 独立 JPEG 审计 | **68/68 assertions；4/4 PASS** |
+| 注册表与生产网格 | **20 lenses / 10 groups / 14,640 values each** |
+| 错误与请求 | **0 console errors / 0 failed required requests** |
+| 生产 JSON / 保护文档 | **17/17 逐字节一致；保护 SHA-256 不变** |
+
+本阶段只核验现有 20 个真实透镜。分类小数不再四舍五入为有效类别，小非零值不再显示成 0；quick/picker/L/Shift-L/URL 共用三项 MRU recents，损坏或不可用存储有确定降级。GDP 2024(r)、人口 2020、NBS 年鉴 2025 与字段参考期 2024 保持分离。详见 [Phase 5Y 报告](full/docs/PHASE5Y_REPORT.md)。新增公共指标、全国县级社会经济数据与全国土地覆盖仍未完成。
 
 ### Phase 5X 透镜 band 与分类隔离验收
 
