@@ -1,5 +1,5 @@
 import { Camera } from "./camera.js";
-import { prepareWorld, applyLens, stateIndex } from "./world.js";
+import { prepareWorld, applyLens, stateIndex, lensBandCacheKey } from "./world.js";
 import * as mapRender from "./render/map.js";
 import { drawBanners } from "./render/banners.js";
 import { renderTopbar } from "./ui/topbar.js";
@@ -119,7 +119,7 @@ async function main() {
     return `${l.id}:${vis}:${sig}`;
   }).join(";");
   const cacheKey = () =>
-    `${state.lens?.id ?? "terrain"}|${state.band ? state.band.join(",") : ""}|${state.showResources ? 1 : 0}|${dpr}|${cam.w}x${cam.h}` +
+    `${lensBandCacheKey(state.lens, state.band)}|${state.showResources ? 1 : 0}|${dpr}|${cam.w}x${cam.h}` +
     `|${state.selectedCity?.id ?? ""}|${resourceFilterSig(state.resourceFilter)}|${layersSig()}`;
 
   // lead: [-1|0|1, -1|0|1], the direction a pan ran off the cache; the new cache reaches further that way (and less
@@ -535,7 +535,7 @@ async function main() {
   }
 
   function setBand(band) {
-    if (!state.lens) return;
+    if (!state.lens || state.band === band || (state.band && band && state.band[0] === band[0] && state.band[1] === band[1])) return;
     state.band = band;
     applyLens(w, state.lens, band);
     rebuildMinimap();

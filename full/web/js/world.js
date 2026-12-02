@@ -180,6 +180,15 @@ export function lensScale(lens) {
   return (v) => (v - d0) / (d1 - d0);
 }
 
+export function lensValuePosition(lens, v, scale = lensScale(lens)) {
+  if (v == null || !Number.isFinite(v)) return null;
+  if (lens.format === "category" && (!Number.isInteger(v) || v < 0 || v >= (lens.categories?.length || 0))) return null;
+  const tv = scale(v);
+  return Number.isFinite(tv) ? tv : null;
+}
+
+export const lensBandCacheKey = (lens, band) => `${lens?.id ?? "terrain"}|${band ? band.join(",") : ""}`;
+
 // Sets w.rgb / w.colors for the terrain view (lens = null) or a lens. `band` = [t0, t1] in normalised lens
 // units (0..1 along the ramp): cells whose value falls outside it are dimmed, and w.dim[i] is set.
 export function applyLens(w, lens, band = null) {
@@ -198,8 +207,7 @@ export function applyLens(w, lens, band = null) {
         rgb[i] = w.water[i] ? base : shade(desaturate(base, 0.7), -0.2);
         continue;
       }
-      const v = lens.values[i];
-      const tv = v == null ? null : t(v);
+      const tv = lensValuePosition(lens, lens.values[i], t);
       let c = tv == null ? NO_DATA : rampColor(stops, tv);
       if (band && (tv == null || tv < band[0] || tv > band[1])) {
         // Out of band: mostly grey, pushed toward a cool slate so it recedes like fog rather than turning muddy.

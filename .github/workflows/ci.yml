@@ -78,6 +78,11 @@ jobs:
         env:
           CHINACIV_OUT: ${{ github.workspace }}/out
         run: npm run test:browser
+      - name: Real Chromium Phase 5X lens-band acceptance and JPEG audit
+        working-directory: full
+        env:
+          CHINACIV_OUT: ${{ github.workspace }}/out
+        run: npm run test:browser:phase5x
       - name: Real Chromium Phase 5T drawing acceptance
         working-directory: full
         env:

@@ -550,8 +550,8 @@ function pill(ctx, x, y, w, h) {
 
 // --- lens band edge ------------------------------------------------------------------------------------------------
 
-// A thin bright line where in-band cells meet dimmed US cells, so the selected range reads as a region.
-function drawBandEdge(ctx, w, r0, r1, c0, c1, s) {
+// A thin bright line where in-band cells meet dimmed owned cells, so the selected range reads as a region.
+export function drawBandEdge(ctx, w, r0, r1, c0, c1, s) {
   const { grid, dim } = w;
   const owner = w.raw.owner;
   ctx.beginPath();

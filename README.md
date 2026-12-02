@@ -209,6 +209,20 @@ python3 -m pipeline check
 
 ## 验收与复现证据
 
+### Phase 5X 透镜 band 与分类隔离验收
+
+| 检查 | 实测结果 |
+|---|---:|
+| 新增 lens-band 单元测试 / 完整 JS 单元 | **11/11；25/25 PASS** |
+| 全部 JS/MJS 语法 / HTTP | **145/145；105/105 PASS** |
+| 生产契约 / 根 MVP | **16/16；15/15 PASS** |
+| Phase 5X 真实 Chromium | **80/80 assertions；0 console errors / 0 failed requests** |
+| quality=90 JPEG 独立审计 | **4/4 PASS；桌面数值、桌面分类、390px 触控、Advisor+band** |
+| Phase 5W 独立回归 | **74/74 Chromium；4/4 media audit** |
+| 生产 JSON / 保护文档 | **17/17 逐字节一致；保护 SHA-256 不变** |
+
+真实缺陷修复、审计矩阵、命令、Chromium 版本、最终像素与 JPEG 哈希详见 [Phase 5X 报告](full/docs/PHASE5X_REPORT.md)。证据保留在未跟踪的 `full/out/progress/phase5x/`；本阶段没有重建 WorldCover、修改生产 JSON、push 或部署。
+
 ### Phase 5W 山西当前范围验收
 
 | 检查 | 实测结果 |
@@ -296,6 +310,7 @@ node web/dev/trailer/mp4.test.js
 - [Phase 5U：北京土地覆盖与扩展缓存验收](full/docs/PHASE5U_REPORT.md)
 - [Phase 5V：天津与河北土地覆盖及扩展缓存验收](full/docs/PHASE5V_REPORT.md)
 - [Phase 5W：山西土地覆盖及扩展缓存验收](full/docs/PHASE5W_REPORT.md)
+- [Phase 5X：透镜直方图 band、分类隔离与边界验收](full/docs/PHASE5X_REPORT.md)
 - [完整预告片发布与媒体验收](full/docs/TRAILER_RELEASE_REPORT.md)
 - [数据契约](full/docs/DATA_CONTRACTS.md)
 - [来源、年份与复核说明](docs/DATA_SOURCES_FULL.md)

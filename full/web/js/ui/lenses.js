@@ -1,7 +1,7 @@
 // Lens dock: a quick row (Terrain + the 3 most recent lenses), a grouped lens picker, and a rich legend with a
 // histogram of hex values whose ramp can be hovered or dragged to highlight a band of values on the map.
 import { compact, esc } from "../format.js";
-import { lensScale } from "../world.js";
+import { lensScale, lensValuePosition } from "../world.js";
 import { rampColor, parseHex } from "../color.js";
 import { icon, glyph } from "./icon.js";
 
@@ -54,9 +54,64 @@ export function lensValueAt(lens, t) {
 const TERRAIN = { id: null, icon: "terrain", emoji: "🗺️", name: "地理" };
 const RECENT_KEY = "chinaciv.recentLenses";
 const DEFAULT_RECENT = ["gdp", "population", "city_population"];
-const BINS = 40;
+export const LENS_BINS = 40;
 const HOVER_HALF = 0.08; // half-width of the hover band, in ramp units
 const QUANT = 80; // band edges snap to 1/80 of the ramp so tiny mouse moves don't re-render the map
+
+export function buildLensHistogram(lens, owner) {
+  const counts = new Array(LENS_BINS).fill(0);
+  const scale = lensScale(lens);
+  let n = 0;
+  for (let i = 0; i < lens.values.length; i++) {
+    if (owner[i] < 0) continue;
+    const tv = lensValuePosition(lens, lens.values[i], scale);
+    if (tv == null) continue;
+    counts[Math.max(0, Math.min(LENS_BINS - 1, Math.floor(tv * LENS_BINS)))]++;
+    n++;
+  }
+  return { counts, n, max: Math.max(1, ...counts) };
+}
+
+export function buildCategoryCounts(lens, owner) {
+  const counts = new Array(lens.categories.length).fill(0);
+  for (let i = 0; i < lens.values.length; i++) {
+    const v = lens.values[i];
+    if (owner[i] < 0 || !Number.isInteger(v) || v < 0 || v >= counts.length) continue;
+    counts[v]++;
+  }
+  return counts;
+}
+
+export function countLensBand(lens, owner, band) {
+  const scale = lensScale(lens);
+  let count = 0;
+  for (let i = 0; i < lens.values.length; i++) {
+    if (owner[i] < 0) continue;
+    const tv = lensValuePosition(lens, lens.values[i], scale);
+    if (tv != null && (!band || (tv >= band[0] && tv <= band[1]))) count++;
+  }
+  return count;
+}
+
+export function categoryBand(lens, k) {
+  const n = lens.categories.length;
+  if (n < 2) return [-Infinity, Infinity];
+  const h = 0.5 / (n - 1);
+  return [k === 0 ? -Infinity : k / (n - 1) - h, k === n - 1 ? Infinity : k / (n - 1) + h];
+}
+
+// Touching an endpoint opens it so finite values beyond the ramp remain eligible.
+export function normaliseLensBand(t0, t1) {
+  let a = Math.round(Math.min(t0, t1) * QUANT) / QUANT;
+  let b = Math.round(Math.max(t0, t1) * QUANT) / QUANT;
+  if (b - a < 1 / QUANT) {
+    if (a >= 1) a = 1 - 1 / QUANT;
+    else b = a + 1 / QUANT;
+  }
+  return [a <= 0 ? -Infinity : a, b >= 1 ? Infinity : b];
+}
+
+export const lensKeyStep = (key) => ({ ArrowRight: 0.05, ArrowUp: 0.05, ArrowLeft: -0.05, ArrowDown: -0.05 })[key] || 0;
 
 const loadRecent = () => {
   try {
@@ -89,6 +144,7 @@ export function initLensDock(opts) {
   recent = recent.slice(0, 3);
   let restoreFocus = null;
   const histCache = new Map();
+  let cancelScaleInteraction = null;
 
   // ---- quick row + picker -------------------------------------------------------------------------------------
   // CSS gradient stops: a smooth ramp, or hard-edged blocks for a categorical lens.
@@ -182,22 +238,8 @@ export function initLensDock(opts) {
 
   // ---- legend ---------------------------------------------------------------------------------------------------
   function histogram(lens) {
-    if (histCache.has(lens.id)) return histCache.get(lens.id);
-    const counts = new Array(BINS).fill(0);
-    const t = lensScale(lens);
-    const owner = w.raw.owner;
-    let n = 0;
-    for (let i = 0; i < lens.values.length; i++) {
-      const v = lens.values[i];
-      if (v == null || owner[i] < 0) continue;
-      const tv = t(v);
-      if (!Number.isFinite(tv)) continue;
-      counts[Math.max(0, Math.min(BINS - 1, Math.floor(tv * BINS)))]++;
-      n++;
-    }
-    const h = { counts, n, max: Math.max(1, ...counts) };
-    histCache.set(lens.id, h);
-    return h;
+    if (!histCache.has(lens.id)) histCache.set(lens.id, buildLensHistogram(lens, w.raw.owner));
+    return histCache.get(lens.id);
   }
 
   function sourceLine(lens) {
@@ -211,25 +253,10 @@ export function initLensDock(opts) {
   // stops (domain [0, n-1], linear), so world.js colours them exactly. The legend is a row of swatches; clicking
   // one shows only that category (the same band mechanism as the histogram).
   const isCategorical = (l) => l?.format === "category" && Array.isArray(l.categories) && l.categories.length > 0;
-  const catBand = (l, k) => {
-    const n = l.categories.length;
-    if (n < 2) return [-Infinity, Infinity];
-    const h = 0.5 / (n - 1);
-    return [k === 0 ? -Infinity : k / (n - 1) - h, k === n - 1 ? Infinity : k / (n - 1) + h];
-  };
   const catCounts = (l) => {
     const key = `cat:${l.id}`;
-    if (histCache.has(key)) return histCache.get(key);
-    const counts = new Array(l.categories.length).fill(0);
-    const owner = w.raw.owner;
-    for (let i = 0; i < l.values.length; i++) {
-      const v = l.values[i];
-      if (v == null || owner[i] < 0) continue;
-      const k = Math.round(v);
-      if (k >= 0 && k < counts.length) counts[k]++;
-    }
-    histCache.set(key, counts);
-    return counts;
+    if (!histCache.has(key)) histCache.set(key, buildCategoryCounts(l, w.raw.owner));
+    return histCache.get(key);
   };
   const noteHtml = (l) => (l.note ? `<div class="lg-note">${esc(l.note)}</div>` : "");
 
@@ -256,7 +283,7 @@ export function initLensDock(opts) {
     legend.querySelector(".lg-cats").onclick = (e) => {
       const b = e.target.closest(".lg-cat");
       if (!b) return;
-      const nb = catBand(l, +b.dataset.k);
+      const nb = categoryBand(l, +b.dataset.k);
       setBand(same(nb, band) ? null : nb);
     };
   }
@@ -266,20 +293,22 @@ export function initLensDock(opts) {
     const hint = legend.querySelector(".lg-hint");
     let picked = -1;
     legend.querySelectorAll(".lg-cat").forEach((b) => {
-      const on = !!band && same(catBand(l, +b.dataset.k), band);
+      const on = !!band && same(categoryBand(l, +b.dataset.k), band);
       if (on) picked = +b.dataset.k;
       b.classList.toggle("on", on);
       b.setAttribute("aria-pressed", String(on));
     });
     legend.querySelector(".lg-cats")?.classList.toggle("filtered", !!band);
     if (hint) {
-      hint.textContent = picked >= 0 ? `Showing only ${l.categories[picked].name}` : "Click a category to show only it";
+      const count = picked >= 0 ? ` · ${catCounts(l)[picked].toLocaleString("zh-CN")} hexes` : "";
+      hint.textContent = picked >= 0 ? `Showing only ${l.categories[picked].name}${count}` : "Click a category to show only it";
       hint.classList.toggle("on", picked >= 0);
     }
   }
 
   let legendExpanded = false;
   function renderLegend() {
+    cancelScaleInteraction = null;
     if (!active) {
       legend.hidden = true;
       legend.innerHTML = "";
@@ -300,7 +329,7 @@ export function initLensDock(opts) {
       <div class="desc">${esc(l.description || l.unit || "")}</div>
       ${noteHtml(l)}
       <div class="lg-scale" role="slider" tabindex="0" aria-label="Highlight a range of ${esc(l.name)} values. Hover or drag; arrow keys move the highlight, Escape clears it."
-        aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        aria-valuemin="0" aria-valuemax="100">
         <canvas class="lg-hist" aria-hidden="true"></canvas>
         <div class="ramp" style="background:linear-gradient(90deg, ${l.ramp.map(esc).join(",")})"><div class="band-mark" hidden></div></div>
       </div>
@@ -332,11 +361,11 @@ export function initLensDock(opts) {
     ctx.clearRect(0, 0, cssW, cssH);
     const h = histogram(active);
     const stops = active.ramp.map(parseHex);
-    const bw = cssW / BINS;
-    for (let b = 0; b < BINS; b++) {
+    const bw = cssW / LENS_BINS;
+    for (let b = 0; b < LENS_BINS; b++) {
       const c = h.counts[b];
       if (!c) continue;
-      const tc = (b + 0.5) / BINS;
+      const tc = (b + 0.5) / LENS_BINS;
       const hh = Math.max(1.5, Math.sqrt(c / h.max) * (cssH - 2));
       const inBand = !band || (tc >= band[0] && tc <= band[1]);
       const [r, g, bl] = rampColor(stops, tc);
@@ -357,6 +386,8 @@ export function initLensDock(opts) {
       mark.hidden = true;
       hint.textContent = "Hover or drag the scale to show only that range";
       hint.classList.remove("on");
+      scale.removeAttribute("aria-valuenow");
+      scale.removeAttribute("aria-valuetext");
     } else {
       const a = Math.max(0, band[0]), b = Math.min(1, band[1]);
       mark.hidden = false;
@@ -366,22 +397,15 @@ export function initLensDock(opts) {
       const hi = band[1] >= 1 ? "≥ " + formatLensValue(active, lensValueAt(active, a)) : null;
       const txt = band[0] <= 0 && band[1] >= 1 ? "all values"
         : lo || hi || `${formatLensValue(active, lensValueAt(active, a))} – ${formatLensValue(active, lensValueAt(active, b))}`;
-      hint.textContent = `Showing only ${txt}`;
+      const count = countLensBand(active, w.raw.owner, band).toLocaleString("zh-CN");
+      hint.textContent = `Showing only ${txt} · ${count} hexes`;
       hint.classList.add("on");
       scale.setAttribute("aria-valuenow", String(Math.round(((a + b) / 2) * 100)));
+      scale.setAttribute("aria-valuetext", `${txt} · ${count} hexes`);
     }
     drawHist();
   }
 
-  // Normalise a raw [t0, t1] into a quantised band that reaches past the ends of the ramp when it touches them
-  // (so "the top" includes values above the domain).
-  function normBand(t0, t1) {
-    let a = Math.min(t0, t1), b = Math.max(t0, t1);
-    a = Math.round(a * QUANT) / QUANT;
-    b = Math.round(b * QUANT) / QUANT;
-    if (b - a < 1 / QUANT) b = a + 1 / QUANT;
-    return [a <= 0 ? -Infinity : a, b >= 1 ? Infinity : b];
-  }
   const same = (p, q) => (p === q) || (p && q && p[0] === q[0] && p[1] === q[1]);
   function setBand(b) {
     if (same(b, band)) return;
@@ -393,6 +417,8 @@ export function initLensDock(opts) {
   function wireScale(el) {
     let dragFrom = null;
     let center = 0.5;
+    const cancel = () => { dragFrom = null; setBand(null); };
+    cancelScaleInteraction = cancel;
     const tAt = (e) => {
       const r = el.getBoundingClientRect();
       return Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
@@ -401,19 +427,19 @@ export function initLensDock(opts) {
       e.preventDefault();
       el.setPointerCapture(e.pointerId);
       dragFrom = tAt(e);
-      setBand(normBand(dragFrom - HOVER_HALF / 2, dragFrom + HOVER_HALF / 2));
+      setBand(normaliseLensBand(dragFrom - HOVER_HALF / 2, dragFrom + HOVER_HALF / 2));
     });
     el.addEventListener("pointermove", (e) => {
       const t = tAt(e);
       center = t;
       if (dragFrom != null) {
-        if (Math.abs(t - dragFrom) > 0.01) setBand(normBand(dragFrom, t));
+        if (Math.abs(t - dragFrom) > 0.01) setBand(normaliseLensBand(dragFrom, t));
       } else if (e.pointerType === "mouse") {
         // Near either end the band runs off the ramp, so "the top" includes values above the domain.
         let a = t - HOVER_HALF, b = t + HOVER_HALF;
         if (b > 0.96) b = 1;
         if (a < 0.04) a = 0;
-        setBand(normBand(a, b));
+        setBand(normaliseLensBand(a, b));
       }
     });
     const end = (e) => {
@@ -424,25 +450,26 @@ export function initLensDock(opts) {
       if (e.pointerType !== "mouse" && wasTap) setBand(null);
     };
     el.addEventListener("pointerup", end);
-    el.addEventListener("pointercancel", () => (dragFrom = null));
+    el.addEventListener("pointercancel", cancel);
     el.addEventListener("pointerleave", (e) => {
       if (e.pointerType === "mouse" && dragFrom == null) setBand(null);
     });
     el.addEventListener("keydown", (e) => {
-      const step = { ArrowRight: 0.05, ArrowUp: 0.05, ArrowLeft: -0.05, ArrowDown: -0.05 }[e.key];
+      const step = lensKeyStep(e.key);
       if (step) {
         e.preventDefault();
         center = Math.max(0, Math.min(1, center + step));
-        setBand(normBand(center - HOVER_HALF, center + HOVER_HALF));
+        setBand(normaliseLensBand(center - HOVER_HALF, center + HOVER_HALF));
       } else if (e.key === "Escape" && band) {
         e.stopPropagation();
         setBand(null);
       }
     });
-    el.addEventListener("blur", () => band && dragFrom == null && setBand(null));
+    el.addEventListener("blur", cancel);
   }
 
   window.addEventListener("resize", () => drawHist());
+  window.addEventListener("blur", () => cancelScaleInteraction?.());
 
   return {
     // Called by main whenever the lens changes (band is reset by main at the same time).
