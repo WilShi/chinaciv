@@ -1,4 +1,6 @@
 // Minimap: a pre-rendered thumbnail of the current colours + the camera's view box.
+import { minimapWorldPoint } from "./minimapCore.js";
+
 export class Minimap {
   constructor(canvas, world, camera, onJump) {
     this.canvas = canvas;
@@ -18,14 +20,35 @@ export class Minimap {
     this.base.width = canvas.width;
     this.base.height = canvas.height;
 
-    let dragging = false;
+    let activePointer = null;
     const jump = (e) => {
-      const r = canvas.getBoundingClientRect();
-      onJump((e.clientX - r.left) / this.k, (e.clientY - r.top) / this.k);
+      const point = minimapWorldPoint(e, canvas.getBoundingClientRect(), world.raw.width, world.raw.height);
+      if (point) onJump(...point);
     };
-    canvas.addEventListener("pointerdown", (e) => { dragging = true; canvas.setPointerCapture(e.pointerId); jump(e); });
-    canvas.addEventListener("pointermove", (e) => dragging && jump(e));
-    canvas.addEventListener("pointerup", () => (dragging = false));
+    const finish = (e, commit = false) => {
+      if (e.pointerId !== activePointer) return;
+      activePointer = null;
+      if (commit) jump(e);
+      try {
+        if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
+      } catch { /* capture may already be gone */ }
+    };
+    canvas.addEventListener("pointerdown", (e) => {
+      if (activePointer !== null || (e.pointerType === "mouse" && e.button !== 0)) return;
+      e.preventDefault();
+      activePointer = e.pointerId;
+      try { canvas.setPointerCapture(e.pointerId); } catch { /* synthetic events */ }
+      jump(e);
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (e.pointerId !== activePointer) return;
+      if (!canvas.hasPointerCapture(e.pointerId)) { finish(e); return; }
+      e.preventDefault();
+      jump(e);
+    });
+    canvas.addEventListener("pointerup", (e) => finish(e, true));
+    canvas.addEventListener("pointercancel", (e) => finish(e));
+    canvas.addEventListener("lostpointercapture", (e) => finish(e));
   }
 
   rebuild() {

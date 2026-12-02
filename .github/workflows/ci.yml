@@ -113,6 +113,11 @@ jobs:
         env:
           CHINACIV_OUT: ${{ github.workspace }}/out
         run: npm run test:browser:phase5ad
+      - name: Real Chromium Phase 5AE minimap, Help and layered-close acceptance
+        working-directory: full
+        env:
+          CHINACIV_OUT: ${{ github.workspace }}/out
+        run: npm run test:browser:phase5ae
       - name: Real Chromium Phase 5T drawing acceptance
         working-directory: full
         env:

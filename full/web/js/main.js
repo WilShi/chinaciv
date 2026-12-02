@@ -862,7 +862,7 @@ async function main() {
       const on = !document.body.classList.contains("minimap-on");
       document.body.classList.toggle("minimap-on", on);
       mmBtn.setAttribute("aria-pressed", String(on));
-      mmBtn.setAttribute("aria-label", on ? "Hide the minimap" : "Show the minimap");
+      mmBtn.setAttribute("aria-label", on ? "隐藏小地图" : "显示小地图");
       minimap.draw();
     };
   }
@@ -1110,18 +1110,19 @@ async function main() {
     if (x || y) { moved(); requestDraw(); }
   };
   const typing = (t) => t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
+  const controlOwnsKeys = (t) => t && t !== document.body && t.closest?.("button, a[href], [role='button'], [role='slider'], [role='menu'], #lens-picker, #share-pop, #yield-report");
   // Focus on a control (a button, the legend slider) should keep arrow keys for that control.
   const ownsArrows = (t) => t && t !== document.body && (t.getAttribute?.("role") === "slider" || t.closest?.("#lens-picker, #share-pop, #yield-report"));
 
-  // Esc closes the topmost thing: help, search, share, a top-bar report, lens picker, Almanac, then the panel.
+  // Modal Almanac/Help sit above every popover; otherwise preserve the established search/share close order.
   function escape() {
     if (help.isOpen) return help.close();
+    if (pedia.isOpen) return pedia.close();
     if (search.isOpen) return search.close();
     if (share.isOpen) return share.close();
     if (reports.isOpen) return reports.close();
     if (dock.pickerOpen) return dock.closePicker();
     if (mapToggles.isOpen) return mapToggles.close();
-    if (pedia.isOpen) return pedia.close();
     if (modes.escape()) return; // the active mode (e.g. the City view) goes before the panels
     if (events.emit("escape", {})) return;
     if (state.selectedCity || state.selectedState != null) return clearSelection();
@@ -1138,7 +1139,7 @@ async function main() {
     if (k === "Escape") { escape(); return; }
     if (e.metaKey || e.ctrlKey || e.altKey || typing(e.target)) return;
     if (k === "?") { e.preventDefault(); help.toggle(); return; }
-    if (help.isOpen || pedia.isOpen) return;
+    if (help.isOpen || pedia.isOpen || controlOwnsKeys(e.target)) return;
     if (k === "/") {
       e.preventDefault();
       search.focus();
