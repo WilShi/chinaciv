@@ -112,6 +112,7 @@ npm run test:js
 npm run check:js
 npm run test:http
 npm run test:browser
+npm run test:browser:phase5ac
 npm run test:browser:phase5x
 npm run test:browser:phase5y
 npm run test:browser:phase5z
@@ -122,7 +123,7 @@ npm run test:browser:phase6b
 node web/dev/trailer/mp4.test.js
 ```
 
-For an isolated development install, use `python3 -m pip install -e '.[dev]'`. The `dev` extra contains pandas/lxml for source processing and Playwright for browser tooling; plain `python3 -m pipeline serve` uses only the Python standard library and does not import them. `npm ci --include=dev` installs the locked Node Playwright used by the browser tests, including when the host sets `NODE_ENV=production`. Browser artifacts go to `CHINACIV_OUT` (default `./out/`).
+For an isolated development install, use `python3 -m pip install -e '.[dev]'`. The `dev` extra contains pandas/lxml for source processing and Playwright for browser tooling; plain `python3 -m pipeline serve` uses only the Python standard library and does not import them. `npm ci --include=dev` installs the locked Node Playwright used by the browser tests, including when the host sets `NODE_ENV=production`. Browser artifacts go to `CHINACIV_OUT` (default `./out/`). The full shared smoke and its independent JPEG audit run with `npm run test:browser:phase5ac`; their reports, PNGs and gated quality-90 JPEGs go to `CHINACIV_OUT/progress/phase5ac/` (default `out/progress/phase5ac/`), leaving the tracked historical report/screenshots untouched.
 
 A clean checkout without ignored interims, NBS JPGs or WorldCover TIFFs is expected to report explicit `INPUT_MISSING` skips, not cascade failures. The Phase 6A clean-copy result is **12 PASS / 7 SKIP / 0 FAIL** for `pipeline check`, and **233 unittest items: 130 passed, 103 skipped, 0 errors/failures**. A complete primary+extension development environment instead reports **16 PASS / 0 SKIP / 0 FAIL** and runs the focused Phase 5A–5S suite without input skips. See `docs/PHASE6A_REPORT.md` for final commit-specific evidence.
 
@@ -248,4 +249,4 @@ python3 -m pipeline package
 
 USACIV architecture and original code/art: Andrej Karpathy, MIT; see `LICENSE`. China-specific pipeline, data adaptation, labels and caveats are in this directory. DataV/Alibaba Cloud, Natural Earth, NBS/China Statistics Press, WRI, USGS, OurAirports, CAAC and secondary table maintainers retain their respective data rights. No game publisher affiliation or endorsement is implied.
 
-Evidence: `docs/PHASE1_REPORT.md`, `docs/PHASE2_REPORT.md`, `docs/PHASE3_REPORT.md`, `docs/PHASE4A_REPORT.md`, `docs/PHASE4B_REPORT.md`, `docs/PHASE4B_DEFENCE_REPORT.md`, `docs/PHASE4B_PORTS_REPORT.md`, `docs/PHASE5A_REPORT.md`, `docs/PHASE5B_REPORT.md`, `docs/PHASE5C_REPORT.md`, `docs/PHASE5D_REPORT.md`, `docs/PHASE5E_REPORT.md`, `docs/PHASE5F_REPORT.md`, `docs/PHASE5G_REPORT.md`, `docs/PHASE5H_REPORT.md`, `docs/PHASE5I_REPORT.md`, `docs/PHASE5J_REPORT.md`, `docs/PHASE5K_REPORT.md`, `docs/PHASE5L_REPORT.md`, `docs/PHASE5M_REPORT.md`, `docs/PHASE5N_REPORT.md`, `docs/PHASE5O_REPORT.md`, `docs/PHASE5P_REPORT.md`, `docs/PHASE5Q_REPORT.md`, `docs/PHASE5R_REPORT.md`, `docs/PHASE5S_REPORT.md`, `docs/PHASE5X_REPORT.md`, `docs/PHASE5Y_REPORT.md`, `docs/PHASE5Z_REPORT.md`, `docs/PHASE5AA_REPORT.md`, `docs/PHASE5AB_REPORT.md`, `docs/TRAILER_RELEASE_REPORT.md`, `docs/browser-report.json`, `docs/DATA_CONTRACTS.md`, and `docs/NBS_GDP_2024_REVIEW.md`.
+Evidence: `docs/PHASE1_REPORT.md`, `docs/PHASE2_REPORT.md`, `docs/PHASE3_REPORT.md`, `docs/PHASE4A_REPORT.md`, `docs/PHASE4B_REPORT.md`, `docs/PHASE4B_DEFENCE_REPORT.md`, `docs/PHASE4B_PORTS_REPORT.md`, `docs/PHASE5A_REPORT.md`, `docs/PHASE5B_REPORT.md`, `docs/PHASE5C_REPORT.md`, `docs/PHASE5D_REPORT.md`, `docs/PHASE5E_REPORT.md`, `docs/PHASE5F_REPORT.md`, `docs/PHASE5G_REPORT.md`, `docs/PHASE5H_REPORT.md`, `docs/PHASE5I_REPORT.md`, `docs/PHASE5J_REPORT.md`, `docs/PHASE5K_REPORT.md`, `docs/PHASE5L_REPORT.md`, `docs/PHASE5M_REPORT.md`, `docs/PHASE5N_REPORT.md`, `docs/PHASE5O_REPORT.md`, `docs/PHASE5P_REPORT.md`, `docs/PHASE5Q_REPORT.md`, `docs/PHASE5R_REPORT.md`, `docs/PHASE5S_REPORT.md`, `docs/PHASE5X_REPORT.md`, `docs/PHASE5Y_REPORT.md`, `docs/PHASE5Z_REPORT.md`, `docs/PHASE5AA_REPORT.md`, `docs/PHASE5AB_REPORT.md`, `docs/PHASE5AC_REPORT.md`, `docs/TRAILER_RELEASE_REPORT.md`, `docs/browser-report.json`, `docs/DATA_CONTRACTS.md`, and `docs/NBS_GDP_2024_REVIEW.md`.

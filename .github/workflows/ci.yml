@@ -73,6 +73,11 @@ jobs:
       - name: Install Chromium and system libraries
         working-directory: full
         run: npx playwright install --with-deps chromium
+      - name: Full shared Chromium smoke and Phase 5AC JPEG audit
+        working-directory: full
+        env:
+          CHINACIV_OUT: ${{ github.workspace }}/out
+        run: npm run test:browser:phase5ac
       - name: Real Chromium Phase 5W acceptance
         working-directory: full
         env:

@@ -5,6 +5,7 @@
   "scripts": {
     "check:js": "node tests/check_js_syntax.mjs",
     "test:browser": "node tests/phase5_landcover_acceptance.mjs --phase 5w && node tests/phase5w_media_audit.mjs",
+    "test:browser:phase5ac": "node tests/browser_smoke.mjs && node tests/phase5ac_media_audit.mjs",
     "test:browser:phase5x": "node tests/phase5x_acceptance.mjs && node tests/phase5x_media_audit.mjs",
     "test:browser:phase5y": "node tests/phase5y_acceptance.mjs && node tests/phase5y_media_audit.mjs",
     "test:browser:phase5z": "node tests/phase5z_acceptance.mjs && node tests/phase5z_media_audit.mjs",
@@ -16,7 +17,7 @@
     "test:browser:phase6b": "node tests/phase6b_acceptance.mjs",
     "test:browser:phase6b:audit": "node tests/phase6b_frame_evidence_audit.mjs \"${CHINACIV_OUT:-out}/progress/phase6b/phase6b-browser-report.json\" \"${CHINACIV_OUT:-out}/progress/phase6b/phase6b-mobile-first-frame-labels.jpg\" \"${CHINACIV_OUT:-out}/progress/phase6b/frame-evidence-audit.json\"",
     "test:http": "python3 tests/http_smoke.py",
-    "test:js": "node --test tests/js_core.test.mjs tests/phase5t_drawing.test.mjs tests/phase5t_regression.test.mjs tests/phase6b_visual.test.mjs tests/phase5x_lens_band.test.mjs tests/phase5y_lens_registry.test.mjs tests/phase5z_cityview_state.test.mjs tests/phase5aa_cityview_sections.test.mjs tests/phase5ab_search.test.mjs && node web/dev/trailer/mp4.test.js"
+    "test:js": "node --test tests/js_core.test.mjs tests/phase5t_drawing.test.mjs tests/phase5t_regression.test.mjs tests/phase6b_visual.test.mjs tests/phase5x_lens_band.test.mjs tests/phase5y_lens_registry.test.mjs tests/phase5z_cityview_state.test.mjs tests/phase5aa_cityview_sections.test.mjs tests/phase5ab_search.test.mjs tests/browser_smoke_landcover.test.mjs && node web/dev/trailer/mp4.test.js"
   },
   "devDependencies": {
     "playwright": "1.61.1"
