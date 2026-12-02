@@ -6,6 +6,7 @@
 // (roads, rail, ports, airports, forts, ranges, wonders, trade) on the landscape, every site glyph, citizen figures,
 // every icon, banners.
 // Everything here is synthetic except the banners, which use real cities from data/cities.json.
+// Synthetic fixtures are visibly and programmatically identified and never enter production data.
 import { prepareWorld, applyLens, terrainColors } from "../js/world.js";
 import { resolveTables, COVER } from "../js/terrain.js";
 import { STATE_PALETTE } from "../js/color.js";
@@ -17,14 +18,38 @@ import { lodFor } from "../js/render/art/lod.js";
 import { drawIcon, ICON_IDS, ALIASES } from "../js/icons.js";
 import { drawBanners } from "../js/render/banners.js";
 import { drawPort, drawAirport, drawTradeMarker, MODE_STYLE } from "../js/render/art/improvements.js";
-import { drawFort, drawWonder, drawPlaque, WONDER_MOTIFS, MOTIF_LABELS } from "../js/render/art/sites.js";
+import { drawFort, drawWonder, drawPlaque, WONDER_MOTIFS } from "../js/render/art/sites.js";
 import { drawCitizen, citizenSVG, CITIZEN_KINDS, CITIZEN_ROWS } from "../js/render/art/people.js";
 import { createModel, SITE_RULES } from "../js/ext/layers/model.js";
 import { makeLayers } from "../js/ext/layers/layers.js";
 
+export const SYNTHETIC_NOTICE = "合成样例 / 非真实地点 / 不进入生产数据";
+export const GALLERY_MANIFEST = [
+  { id: "terrain", title: "Terrain: cover × relief", renderer: "world.js prepareWorld/terrainColors; render/art/terrain.js drawTerrainGlyphs", synthetic: true, canvases: 4, specimens: "12 covers × 6 relief/forest rows × 4 LOD" },
+  { id: "scene", title: "Landscape", renderer: "render/map.js drawStatic", synthetic: true, canvases: 4, specimens: "ocean/coast/lake/3 rivers/2 synthetic regions/4 cities × 4 LOD" },
+  { id: "cities", title: "City tiles", renderer: "render/art/city.js drawCityTile/cityClass/cityIsDot/cityTileVisible", synthetic: true, canvases: 4, specimens: "5 population classes + capital × 4 LOD" },
+  { id: "water", title: "Water", renderer: "render/art/water.js drawOceanTexture/drawWaterGlyphs/drawRivers", synthetic: true, canvases: 4, specimens: "4 water classes + land + 4 river ranks × 4 LOD" },
+  { id: "layers", title: "Map layers", renderer: "ext/layers/layers.js makeLayers; render/map.js drawStatic", synthetic: true, canvases: 4, specimens: "roads/rail/ports/airports/forts/range/wonders/4 trade modes × 4 LOD" },
+  { id: "sites", title: "Sites", renderer: "render/art/sites.js; render/art/improvements.js; ext/layers/model.js SITE_RULES", synthetic: true, canvases: 13, specimens: "15 fort variants + every wonder motif + 15 port/airport/marker variants × 4 LOD + 4 plaques" },
+  { id: "citizens", title: "Citizens", renderer: "render/art/people.js drawCitizen/citizenSVG", synthetic: true, canvases: 10, specimens: "every CITIZEN_ROWS kind at 4 canvas sizes + 5 variants/dim/disk + SVG" },
+  { id: "icons", title: "Icons", renderer: "icons.js drawIcon", synthetic: true, canvases: 3, specimens: "every ICON_IDS canonical glyph + every alias + value pips" },
+  { id: "banners", title: "City banners", renderer: "render/banners.js drawBanners", synthetic: false, canvases: 3, specimens: "7 sourced production cities at national/zoomed-out/zoomed-in sizes" },
+];
+export function gallerySpecimenInventory() {
+  return {
+    icons: ICON_IDS.filter((id) => !(id in ALIASES)).length + Object.keys(ALIASES).length,
+    aliases: Object.keys(ALIASES).length,
+    citizenKinds: Object.values(CITIZEN_ROWS).flat().length,
+    citizenRows: Object.keys(CITIZEN_ROWS).length,
+    wonderMotifs: Object.values(WONDER_MOTIFS).flat().length,
+    cityClasses: 5,
+    lodTiers: TIERS.length,
+  };
+}
+
 const R = 25; // km, as in world.json
 const TIERS = [8, 14, 28, 60]; // hex radius in css px: far, mid, near, close
-const DPR = Math.min(2, window.devicePixelRatio || 1);
+const DPR = Math.min(2, globalThis.devicePixelRatio || 1);
 const opts = { outline: false, lodLabels: true };
 const LABEL = "600 11px -apple-system, system-ui, sans-serif";
 const SERIF = '12px "Palatino Linotype", Palatino, Georgia, serif';
@@ -35,12 +60,23 @@ const dimColor = () => getComputedStyle(document.body).getPropertyValue("--ink-d
 
 function makeCanvas(host, cssW, cssH) {
   const cv = document.createElement("canvas");
+  const sec = host.closest("section");
+  const synthetic = sec?.dataset.synthetic === "true";
   cv.width = Math.ceil(cssW * DPR);
   cv.height = Math.ceil(cssH * DPR);
   cv.style.width = `${cssW}px`;
   cv.style.height = `${cssH}px`;
+  cv.dataset.cssWidth = String(cssW);
+  cv.dataset.cssHeight = String(cssH);
+  cv.dataset.dpr = String(DPR);
+  cv.dataset.synthetic = String(synthetic);
+  cv.setAttribute("role", "img");
+  cv.setAttribute("aria-label", `${sec?.querySelector("h2")?.textContent || "Art"} · ${synthetic ? SYNTHETIC_NOTICE : "真实中国生产记录"}`);
   const wrap = document.createElement("div");
   wrap.className = "scroll";
+  wrap.tabIndex = 0;
+  wrap.setAttribute("role", "region");
+  wrap.setAttribute("aria-label", `${sec?.id || "art"} 横向滚动画布；${synthetic ? SYNTHETIC_NOTICE : "真实中国生产记录"}`);
   wrap.appendChild(cv);
   host.appendChild(wrap);
   const ctx = cv.getContext("2d");
@@ -49,10 +85,31 @@ function makeCanvas(host, cssW, cssH) {
 }
 
 function section(id, title, text) {
-  const s = document.createElement("section");
+  const manifest = GALLERY_MANIFEST.find((item) => item.id === id);
+  const s = document.getElementById(id) || document.createElement("section");
   s.id = id;
-  s.innerHTML = `<h2>${title}</h2>${text ? `<p>${text}</p>` : ""}`;
-  document.getElementById("gallery").appendChild(s);
+  s.dataset.synthetic = String(manifest?.synthetic !== false);
+  s.dataset.renderer = manifest?.renderer || "";
+  s.replaceChildren();
+  const heading = document.createElement("h2");
+  heading.tabIndex = -1;
+  heading.textContent = title;
+  s.appendChild(heading);
+  const identity = document.createElement("p");
+  identity.id = `${id}-identity`;
+  identity.className = manifest?.synthetic === false ? "real-record" : "synthetic";
+  identity.dataset.synthetic = String(manifest?.synthetic !== false);
+  identity.textContent = manifest?.synthetic === false
+    ? "真实中国生产记录：以下来自 data/cities.json 与 data/nation.json；ID 与原记录对应，仅重排用于横幅绘制。"
+    : `${SYNTHETIC_NOTICE}。名称、数值与分类仅用于 painter 分支覆盖，不代表中国地名、统计或官方分级。`;
+  s.appendChild(identity);
+  s.setAttribute("aria-describedby", identity.id);
+  if (text) {
+    const description = document.createElement("p");
+    description.innerHTML = text;
+    s.appendChild(description);
+  }
+  if (!s.isConnected) document.getElementById("gallery").appendChild(s);
   return s;
 }
 
@@ -98,7 +155,7 @@ function synthWorld(cols, rows, cell, { rivers = [], states = 2 } = {}) {
     owner: new Array(n), county: new Array(n).fill(-1), elev: new Array(n), water: new Array(n), relief: new Array(n),
     cover: new Array(n), pct: Object.fromEntries(keys.map((k) => [k, new Array(n).fill(0)])),
     tables: resolveTables(null),
-    states: [{ fips: "90", abbr: "AL", name: "Alpha" }, { fips: "91", abbr: "BE", name: "Beta" }].slice(0, states),
+    states: [{ fips: "synthetic-a", abbr: "甲", name: "合成甲域" }, { fips: "synthetic-b", abbr: "乙", name: "合成乙域" }].slice(0, states),
     counties: [], rivers,
   };
   for (let r = 0; r < rows; r++) {
@@ -212,12 +269,12 @@ function sceneWorld() {
   const g = { W: Math.sqrt(3) * R, H: 1.5 * R };
   const at = (c, r) => [g.W * (c + 0.5 * (r & 1)), g.H * r];
   world.rivers = [
-    { name: "Big River", rank: 2, pts: [...at(22.6, 2), ...at(20, 4.2), ...at(17, 5.6), ...at(14, 6.4), ...at(11.5, 6.4)] },
-    { name: "Outflow", rank: 3, pts: [...at(10, 7.4), ...at(8.4, 8.8), ...at(6.5, 9.4), ...at(4.6, 9.8)] },
-    { name: "Creek", rank: 6, pts: [...at(16.4, 12.6), ...at(14, 11), ...at(13, 8.6)] },
+    { name: "合成干流", rank: 2, pts: [...at(22.6, 2), ...at(20, 4.2), ...at(17, 5.6), ...at(14, 6.4), ...at(11.5, 6.4)] },
+    { name: "合成出流", rank: 3, pts: [...at(10, 7.4), ...at(8.4, 8.8), ...at(6.5, 9.4), ...at(4.6, 9.8)] },
+    { name: "合成溪", rank: 6, pts: [...at(16.4, 12.6), ...at(14, 11), ...at(13, 8.6)] },
   ];
   const cities = [...cityCells].map(([cell, population], k) => ({
-    id: `9000${k}`, name: ["Harbor City", "Midtown", "Capitol", "Pinefield"][k], cell, population, capital: k === 2,
+    id: `synthetic-city-${k}`, name: ["合成港城", "合成中城", "合成首府", "合成林城"][k], cell, population, capital: k === 2,
   }));
   const w = prepareWorld(world, cities);
   applyLens(w, null);
@@ -263,7 +320,7 @@ function renderCities() {
   // One population per size class (render/art/city.js cityClass), labelled with the class.
   const pops = [8e4, 2.5e5, 8e5, 3e6, 2e7];
   const specs = pops.map((p, k) => ({ id: `c${k}`, name: `${p}`, population: p, capital: false, label: `${cityClass(p).id} · ${fmtPop(p)}` }));
-  specs.push({ id: "cap", name: "Capital", population: 6.3e6, capital: true, label: "Capital (6.3M)" });
+  specs.push({ id: "synthetic-capital", name: "合成首府", population: 6.3e6, capital: true, label: "合成首都分支 (6.3M)" });
   const grass = "rgb(150,170,92)";
   for (const Rpx of TIERS) {
     const s = Rpx / R;
@@ -377,9 +434,9 @@ function renderWater() {
 
 function renderIcons() {
   const ids = ICON_IDS.filter((id) => !(id in ALIASES)).sort();
-  const sec = section("icons", `Icons (${ids.length})`,
-    "Every icon in <code>icons.js</code> as drawn on the map by <code>drawIcon()</code>: medallions at 14, 20 and 32 px, then the bare glyph at 32 px. " +
-    "Aliases are left out.");
+  const sec = section("icons", `Icons (${ids.length} + ${Object.keys(ALIASES).length} aliases)`,
+    "Every canonical icon and alias in <code>icons.js</code> as drawn on the map by <code>drawIcon()</code>: medallions at 14, 20 and 32 px, then the bare glyph at 32 px. " +
+    "Aliases are rendered separately and labelled with their canonical target.");
   const cellW = 150, cellH = 64, perRow = Math.max(1, Math.floor((Math.min(window.innerWidth, 1800) - 60) / cellW));
   const rows = Math.ceil(ids.length / perRow);
   const ctx = makeCanvas(sec, cellW * perRow + 10, rows * cellH + 10);
@@ -393,6 +450,16 @@ function renderIcons() {
     }
     drawIcon(ctx, id, cx + 12, y + 22, 32, { medallion: false, color: "#f8f0d8" });
     text(ctx, id, x + cellW / 2 - 8, y + 50, { color: dimColor(), font: "10.5px ui-monospace, Menlo, monospace" });
+  });
+  const aliasIds = Object.keys(ALIASES).sort();
+  const aliasRows = Math.ceil(aliasIds.length / perRow);
+  const aliases = makeCanvas(tierBlock(sec, `Aliases (${aliasIds.length})`), cellW * perRow + 10, aliasRows * cellH + 10);
+  aliasIds.forEach((id, k) => {
+    const x = (k % perRow) * cellW + 8, y = Math.floor(k / perRow) * cellH + 6;
+    aliases.setTransform(DPR, 0, 0, DPR, 0, 0);
+    drawIcon(aliases, id, x + 24, y + 22, 32);
+    drawIcon(aliases, id, x + 70, y + 22, 32, { medallion: false, color: "#f8f0d8" });
+    text(aliases, `${id} → ${ALIASES[id]}`, x + cellW / 2, y + 50, { color: dimColor(), font: "9.5px ui-monospace, Menlo, monospace" });
   });
   // Resource medallions with the value-pip ring (map.js passes 1–5 pips from the site's size within its type).
   const pipIds = ["r-nuclear", "r-wind", "r-solar", "r-coal_mine", "r-oil"].filter((id) => ICON_IDS.includes(id));
@@ -411,27 +478,26 @@ async function renderBanners() {
   const sec = section("banners", "City banners",
     "<code>render/banners.js drawBanners()</code> with real cities: short and long names, with and without a growth figure, " +
     "the capital and a selected city; first as seen zoomed out (name plate), then zoomed in (with the yield strip).");
-  let cities, nation;
-  try {
-    [cities, nation] = await Promise.all(["cities", "nation"].map((n) => fetch(`../data/${n}.json`).then((r) => {
-      if (!r.ok) throw new Error(`data/${n}.json: HTTP ${r.status}`);
-      return r.json();
-    })));
-  } catch (err) {
-    sec.insertAdjacentHTML("beforeend", `<p class="err">Could not load the data for the banners (${err.message}).</p>`);
-    return;
-  }
+  const [cities, nation] = await Promise.all(["cities", "nation"].map((n) => fetch(`../data/${n}.json`).then((r) => {
+    if (!r.ok) throw new Error(`data/${n}.json: HTTP ${r.status}`);
+    return r.json();
+  })));
   const big = cities.filter((c) => c.population >= 1e5 && c.cell != null);
   const byLen = [...big].sort((a, b) => a.name.length - b.name.length);
   const pick = [
-    { c: byLen[0], note: "short name" },
-    { c: byLen[byLen.length - 1], note: "long name" },
-    { c: big.find((c) => Number.isFinite(c.growth) && c.growth > 0.05) || big[3], note: "fast growth" },
-    { c: big.find((c) => Number.isFinite(c.growth) && c.growth < 0) || big[5], note: "shrinking" },
-    { c: { ...big[1], id: `${big[1].id}-nogrowth`, growth: null }, note: "no growth data" },
-    { c: cities.find((c) => c.capital) || cities.find((c) => c.id === "47900"), note: "capital" },
-    { c: big[0], note: "selected", selected: true },
+    { c: byLen[0], note: "短名称" },
+    { c: byLen[byLen.length - 1], note: "长名称" },
+    { c: big.find((c) => Number.isFinite(c.growth) && c.growth > 0.05) || big[3], note: "增长记录" },
+    { c: big.find((c) => Number.isFinite(c.growth) && c.growth < 0) || big[5], note: "下降记录" },
+    { c: big.find((c) => c.growth == null), note: "增长为 null（真实记录）" },
+    { c: cities.find((c) => c.capital), note: "首都（真实记录）" },
+    { c: big[0], note: "选中状态", selected: true },
   ].filter((p) => p.c);
+  sec.dataset.realCityIds = pick.map((p) => p.c.id).join(",");
+  const provenance = document.createElement("p");
+  provenance.className = "real-record";
+  provenance.textContent = `真实记录 ID / 名称 / 展示分支：${pick.map((p) => `${p.c.id} / ${p.c.name} / ${p.note}`).join("；")}。来源字段沿用生产 JSON，不补造缺失值。`;
+  sec.appendChild(provenance);
   for (const Rpx of [6, 16, 30]) {
     const colW = Rpx > 24 ? 300 : Rpx < 8 ? 200 : 250, rowH = Rpx > 24 ? 92 : 70;
     const perRow = Math.max(1, Math.floor((Math.min(window.innerWidth, 1800) - 60) / colW));
@@ -476,51 +542,51 @@ function sceneLayerData(w) {
     return a < b ? [a, b, cls, name] : [b, a, cls, name];
   });
   const roads = [
-    ...links(walk(at(11, 5), Array(18).fill(0)), 0, "I-1"),
-    ...links(walk(at(11, 8), [5, 5, 4, 5, 5, 4, 5]), 0, "I-2"),
-    ...links(walk(at(14, 6), [0, 0, 5, 0, 0, 0, 1, 0, 0, 0, 0, 5, 0, 0]), 1, "US 9"),
+    ...links(walk(at(11, 5), Array(18).fill(0)), 0, "合成干线甲"),
+    ...links(walk(at(11, 8), [5, 5, 4, 5, 5, 4, 5]), 0, "合成干线乙"),
+    ...links(walk(at(14, 6), [0, 0, 5, 0, 0, 0, 1, 0, 0, 0, 0, 5, 0, 0]), 1, "合成便道"),
   ];
   const rail = [
     ...links(walk(at(9, 5), [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 5, 5, 0, 0]), 0),
     ...links(walk(at(11, 12), [0, 0, 0, 0]), 0),
     ...links(walk(at(8, 14), [1, 1, 0, 1, 1]), 1),
   ];
-  const site = (cell, o) => ({ cell, x: grid.cx(cell), y: grid.cy(cell), state: "AL", county: null, cbsa: null, ...o });
+  const site = (cell, o) => ({ cell, x: grid.cx(cell), y: grid.cy(cell), state: "synthetic-a", county: null, cbsa: null, ...o });
   const infrastructure = {
     roads, rail,
     ports: [
-      site(at(11, 5), { id: "p1", name: "Harbor City Port", type: "coastal", rank: 1, tons: 1.6e8, year: 2023 }),
-      site(at(8, 10), { id: "p2", name: "Lake Port", type: "great_lakes", rank: 30, tons: 9e6, year: 2023 }),
-      site(at(6, 14), { id: "p3", name: "River Landing", type: "inland", rank: 12, tons: 3e7, year: 2023 }),
+      site(at(11, 5), { id: "synthetic-port-1", name: "合成海港", type: "coastal", rank: 1, tons: 1.6e8, year: 2023 }),
+      site(at(8, 10), { id: "synthetic-port-2", name: "合成内陆大港", type: "great_lakes", rank: 30, tons: 9e6, year: 2023 }),
+      site(at(6, 14), { id: "synthetic-port-3", name: "合成河港", type: "inland", rank: 12, tons: 3e7, year: 2023 }),
     ],
     airports: [
-      site(at(12, 9), { id: "AAA", name: "Harbor City International", hub: "L", enplanements: 3e7, year: 2025 }),
-      site(at(8, 15), { id: "BBB", name: "Midtown Regional", hub: "M", enplanements: 5e6, year: 2025 }),
-      site(at(4, 10), { id: "CCC", name: "Pinefield Field", hub: "N", enplanements: 4e4, year: 2025 }),
-      site(at(13, 22), { id: "DDD", name: "Cargo Field", hub: null, enplanements: null, cargo_lbs: 1e9, year: 2025 }),
+      site(at(12, 9), { id: "synthetic-airport-l", name: "合成机场 L 分支", hub: "L", enplanements: 3e7, year: 2025 }),
+      site(at(8, 15), { id: "synthetic-airport-m", name: "合成机场 M 分支", hub: "M", enplanements: 5e6, year: 2025 }),
+      site(at(4, 10), { id: "synthetic-airport-n", name: "合成机场 N 分支", hub: "N", enplanements: 4e4, year: 2025 }),
+      site(at(13, 22), { id: "synthetic-airport-cargo", name: "合成货运分支", hub: null, enplanements: null, cargo_lbs: 1e9, year: 2025 }),
     ],
   };
   const inst = (cell, id, component, tier, o = {}) => site(cell, { id, name: id, component, tier, status: "act", joint: false, area_km2: 100, cells: null, ...o });
   const military = {
     components: [],
     installations: [
-      inst(at(13, 12), "Fort Alpha", "army", "major"),
-      inst(at(10, 5), "Naval Station Bay", "navy", "major", { joint: true }),
-      inst(at(6, 18), "Beta Air Force Base", "air_force", "major"),
-      inst(at(14, 9), "Camp Gamma", "marines", "base"),
-      inst(at(9, 20), "Guard Armory", "army_guard", "site"),
-      inst(at(13, 16), "Air Guard Station", "air_guard", "base"),
-      inst(at(3, 15), "Reserve Center", "army_reserve", "site"),
+      inst(at(13, 12), "合成甲号营垒", "army", "major"),
+      inst(at(10, 5), "合成港湾站点", "navy", "major", { joint: true }),
+      inst(at(6, 18), "合成乙号空港", "air_force", "major"),
+      inst(at(14, 9), "合成丙号营地", "marines", "base"),
+      inst(at(9, 20), "合成守卫分支", "army_guard", "site"),
+      inst(at(13, 16), "合成空卫分支", "air_guard", "base"),
+      inst(at(3, 15), "合成预备分支", "army_reserve", "site"),
     ],
-    ranges: [{ id: "r1", name: "Proving Ground", component: "army", area_km2: 4000, state: "BE",
+    ranges: [{ id: "synthetic-range", name: "合成限制区域", component: "army", area_km2: 4000, state: "synthetic-b",
       cells: [at(4, 20), at(4, 21), at(5, 20), at(5, 21), at(5, 22), at(6, 21), at(6, 22)] }],
   };
   const wonders = {
     rules: [], wonders: [
-      site(at(3, 23), { id: "nps-X", name: "Snowcap National Park", short: "Snowcap", kind: "natural", rule: "national_park", rank: 1,
+      site(at(3, 23), { id: "synthetic-natural", name: "合成雪峰园区", short: "合成雪峰", kind: "natural", rule: "national_park", rank: 1,
         metrics: {}, cells: [at(2, 23), at(3, 22), at(3, 23), at(4, 23), at(3, 24)] }),
-      site(at(12, 19), { id: "univ-1", name: "Capitol University", short: "Capitol U.", kind: "university", rule: "research_university", rank: 4, metrics: {} }),
-      site(at(9, 12), { id: "nhl-1", name: "Old Memorial", short: "Old Memorial", kind: "landmark", rule: "landmark", rank: 2, metrics: {}, curated: true }),
+      site(at(12, 19), { id: "synthetic-university", name: "合成明理书院", short: "合成书院", kind: "university", rule: "research_university", rank: 4, metrics: {} }),
+      site(at(9, 12), { id: "synthetic-landmark", name: "合成旧纪念地", short: "合成纪念地", kind: "landmark", rule: "landmark", rank: 2, metrics: {}, curated: true }),
     ],
   };
   const trade = {
@@ -537,10 +603,11 @@ function sceneLayerData(w) {
 function renderLayers() {
   const sec = section("layers", "Map layers",
     "The static map layers (<code>ext/layers/layers.js</code> over <code>render/art/improvements.js</code> and " +
-    "<code>render/art/sites.js</code>) on the synthetic landscape with made-up data: an Interstate (I-1, I-2), a major " +
-    "highway (dirt track, from R 18px), rail (main and secondary; beside the road where they share links), ports, " +
-    "airports, forts by component, a restricted range (red hatching), a park with protected land, the three wonder " +
-    "kinds with plaques (from R 30px) and four trade arcs (truck, pipeline, water, rail). Roads, rail and hubs start at R 10px.");
+    "<code>render/art/sites.js</code>) on the synthetic landscape with made-up data: two synthetic primary roads, a " +
+    "dirt-track painter branch (from R 18px), rail (main and secondary; beside the road where they share links), ports, " +
+    "airport painter branches (L/M/N/null are not Chinese official classes), forts by component, a restricted range (red hatching), a synthetic protected area, the three wonder " +
+    "kinds with plaques (from R 30px) and four trade arcs (truck, pipeline, water, rail). Roads, rail and hubs start at R 10px. " +
+    "合成内陆港仅覆盖 <code>great_lakes</code> painter 分支；机场 L/M/N/null 均为合成绘制分支、非中国分级。");
   const w = sceneWorld();
   const model = createModel(w);
   for (const [name, data] of Object.entries(sceneLayerData(w))) model.setData(name, data);
@@ -563,8 +630,8 @@ function renderSites() {
   const sec = section("sites", "Sites",
     "Every site glyph at the four zoom tiers, at the size the map uses (<code>ext/layers/model.js SITE_RULES</code>): " +
     "forts by component and tier (<code>render/art/sites.js drawFort</code>; a gold ring = joint base, greyed = caretaker " +
-    "status), wonders by kind and motif (each wonder's motif is set by its id; gold star = top three of its rule), ports by tonnage tier, airports by FAA hub " +
-    "class, trade-route markers, and a plaque.");
+    "status), every wonder kind/motif (gold star = top-three painter branch), ports by synthetic tonnage tier, airports by L/M/S/N/cargo painter branch " +
+    "(not Chinese official classifications), trade-route markers, and plaques.");
   const grass = "rgb(150,170,92)";
   const groups = [
     { name: "Forts", items: [
@@ -578,13 +645,12 @@ function renderSites() {
     { name: "Wonders", items: [
       // every motif once, under the kind that uses it on the map (ext/layers/model.js WONDER_MOTIF_BY_ID)
       ...Object.entries(WONDER_MOTIFS).flatMap(([k, motifs]) =>
-        motifs.filter((mo) => k !== "natural" || !["obelisk"].includes(mo)).filter((mo) => k !== "landmark" || !["dam", "obelisk"].includes(mo))
-          .map((mo, j) => ({ label: MOTIF_LABELS[mo] || mo, kind: "wonder", w: k, motif: mo, rank: j === 0 ? 1 : 9 }))),
+        motifs.map((mo, j) => ({ label: `${k} / ${mo}（合成图案）`, kind: "wonder", w: k, motif: mo, rank: j === 0 ? 1 : 9 }))),
     ] },
     { name: "Ports & airports", items: [
       ...[0, 1, 2].map((t) => ({ label: `port tier ${t}`, kind: "port", tier: t, type: "coastal" })),
-      { label: "Great Lakes", kind: "port", tier: 1, type: "great_lakes" }, { label: "river port", kind: "port", tier: 2, type: "inland" },
-      ...["L", "M", "S", "N", "cargo"].map((h, t) => ({ label: `airport ${h}`, kind: "airport", tier: t })),
+      { label: "great_lakes 绘制分支（合成内陆港）", kind: "port", tier: 1, type: "great_lakes" }, { label: "river port（合成河港）", kind: "port", tier: 2, type: "inland" },
+      ...["L", "M", "S", "N", "cargo"].map((h, t) => ({ label: `airport ${h}（合成分支，非中国分级）`, kind: "airport", tier: t })),
       ...["cart", "boat", "rail", "plane", "barrel"].map((mk) => ({ label: `marker ${mk}`, kind: "marker", mk })),
     ] },
   ];
@@ -634,10 +700,10 @@ function renderSites() {
   // plaques
   const ctx = makeCanvas(tierBlock(sec, "Plaques", "drawPlaque at scale 1 and 1.2"), 640, 60);
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  drawPlaque(ctx, "Great Smoky Mountains", 110, 8, { kind: "natural" });
-  drawPlaque(ctx, "Johns Hopkins", 290, 8, { kind: "university", scale: 1.2 });
-  drawPlaque(ctx, "Statue of Liberty", 450, 8, { kind: "landmark" });
-  drawPlaque(ctx, "Fort Bragg", 580, 8, { kind: "fort" });
+  drawPlaque(ctx, "合成雪峰园区", 110, 8, { kind: "natural" });
+  drawPlaque(ctx, "合成明理书院", 290, 8, { kind: "university", scale: 1.2 });
+  drawPlaque(ctx, "合成纪念雕塑", 450, 8, { kind: "landmark" });
+  drawPlaque(ctx, "合成甲号营垒", 580, 8, { kind: "fort" });
 }
 
 function renderCitizens() {
@@ -673,6 +739,9 @@ function renderCitizens() {
     });
     const html = document.createElement("div");
     html.className = "scroll";
+    html.tabIndex = 0;
+    html.setAttribute("role", "region");
+    html.setAttribute("aria-label", `${row} SVG 人物；${SYNTHETIC_NOTICE}`);
     html.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px";
     html.innerHTML = kinds.map((kind, k) => citizenSVG(kind, { size: 28, title: CITIZEN_KINDS[kind].label })).join("");
     block.appendChild(html);
@@ -681,28 +750,80 @@ function renderCitizens() {
 
 // --- go ------------------------------------------------------------------------------------------------------------
 
+const steps = [
+  { id: "terrain", render: renderTerrain }, { id: "scene", render: renderScene },
+  { id: "cities", render: renderCities }, { id: "water", render: renderWater },
+  { id: "layers", render: renderLayers }, { id: "sites", render: renderSites },
+  { id: "citizens", render: renderCitizens }, { id: "icons", render: renderIcons },
+  { id: "banners", render: renderBanners },
+];
+
+async function renderStep(step) {
+  const manifest = GALLERY_MANIFEST.find((item) => item.id === step.id);
+  const sec = section(step.id, manifest.title);
+  sec.setAttribute("aria-busy", "true");
+  try {
+    await step.render();
+    sec.dataset.status = "complete";
+  } catch (err) {
+    console.error(`${manifest.title} 绘制失败`, err);
+    sec.dataset.status = "error";
+    sec.replaceChildren();
+    const heading = document.createElement("h2");
+    heading.tabIndex = -1;
+    heading.textContent = manifest.title;
+    const identity = document.createElement("p");
+    identity.className = "synthetic";
+    identity.dataset.synthetic = String(manifest.synthetic);
+    identity.textContent = manifest.synthetic ? `${SYNTHETIC_NOTICE}。本区绘制未完成。` : "真实中国生产记录。本区绘制未完成。";
+    const error = document.createElement("p");
+    error.className = "err";
+    error.setAttribute("role", "alert");
+    error.textContent = `本区（${manifest.title}）绘制失败：${String(err.message || err)}。其他区不受影响，可重试本区。`;
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "retry-section";
+    retry.textContent = `重试本区：${manifest.title}`;
+    retry.addEventListener("click", async () => {
+      retry.disabled = true;
+      await renderStep(step);
+      document.getElementById(step.id)?.querySelector("h2")?.focus();
+    });
+    sec.append(heading, identity, error, retry);
+  } finally {
+    sec.setAttribute("aria-busy", "false");
+  }
+}
+
 async function renderAll() {
   const main = document.getElementById("gallery");
-  main.innerHTML = '<p class="muted" id="status">Rendering…</p>';
+  main.innerHTML = '<p class="muted" id="status" role="status">正在绘制…</p>';
   const t0 = performance.now();
-  const steps = [renderTerrain, renderScene, renderCities, renderWater, renderLayers, renderSites, renderCitizens, renderIcons, renderBanners];
-  for (const step of steps) {
-    try {
-      await step();
-    } catch (err) {
-      console.error(err);
-      main.insertAdjacentHTML("beforeend", `<p class="err">${step.name} failed: ${String(err.message || err)}</p>`);
-    }
-  }
+  for (const step of steps) await renderStep(step);
   const st = document.getElementById("status");
   const ts = terrainArtStats();
   const mb = ((ts.pixels || 0) * 4) / 1e6;
-  if (st) st.textContent = `Rendered in ${Math.round(performance.now() - t0)} ms · device pixel ratio ${DPR} · terrain sprites: ${ts.count ?? "?"} (${mb.toFixed(1)} MB, ${Math.round(ts.painted || 0)} ms painting). Edit render/art/*.js or icons.js and press Reload art.`;
+  const failed = steps.filter((step) => document.getElementById(step.id)?.dataset.status === "error").length;
+  if (st) st.textContent = `Rendered · ${failed ? `完成 ${steps.length - failed}/${steps.length} 区；${failed} 区失败` : `${steps.length} 区绘制完成`} · ${Math.round(performance.now() - t0)} ms · 实际 DPR ${DPR} · terrain sprites: ${ts.count ?? "?"} (${mb.toFixed(1)} MB, ${Math.round(ts.painted || 0)} ms painting)。修改 renderer 后使用 Reload art。`;
 }
 
-const bind = (id, fn) => document.getElementById(id)?.addEventListener("change", (e) => fn(e.target.checked));
-bind("opt-outline", (v) => { opts.outline = v; renderAll(); });
-bind("opt-light", (v) => { document.body.classList.toggle("light", v); renderAll(); });
-bind("opt-lod", (v) => { opts.lodLabels = v; renderAll(); });
-document.getElementById("btn-reload")?.addEventListener("click", () => location.reload());
-renderAll();
+if (typeof document !== "undefined") {
+  const bind = (id, fn) => document.getElementById(id)?.addEventListener("change", (e) => fn(e.target.checked));
+  bind("opt-outline", (v) => { opts.outline = v; renderAll(); });
+  bind("opt-light", (v) => { document.body.classList.toggle("light", v); renderAll(); });
+  bind("opt-lod", (v) => { opts.lodLabels = v; renderAll(); });
+  document.getElementById("btn-reload")?.addEventListener("click", () => location.reload());
+  const header = document.querySelector("header");
+  const sizeHeader = () => document.documentElement.style.setProperty("--header-height", `${header.offsetHeight}px`);
+  sizeHeader();
+  window.addEventListener("resize", sizeHeader);
+  document.querySelectorAll("header nav a[href^='#']").forEach((link) => link.addEventListener("click", (event) => {
+    event.preventDefault();
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    history.pushState(null, "", link.hash);
+    target.scrollIntoView({ block: "start" });
+    link.focus({ preventScroll: true });
+  }));
+  renderAll();
+}

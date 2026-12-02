@@ -281,8 +281,8 @@ try {
   await page.route("**/data/land_cover.json", async (route) => { await new Promise((resolve) => setTimeout(resolve, 350)); await route.continue(); });
   await page.locator('.adv-tabs [data-adv="land"]').click();
   check("Land advisor retains its loading state", await page.locator(".adv-loading").isVisible());
-  await page.waitForFunction(() => window.__app.data.land_cover?.status === "partial_phase_5s" && document.querySelector("[data-tree-lens]"), { timeout: 30000 });
-  check("Land advisor renders real scoped data instead of an empty shell", await page.locator("[data-landcover-scope]").innerText() !== "" && await page.locator("[data-landcover-province]").count() === 17);
+  await page.waitForFunction(() => window.__app.data.land_cover?.status === "partial_phase_5w" && document.querySelector("[data-tree-lens]"), { timeout: 30000 });
+  check("Land advisor renders real scoped data instead of an empty shell", await page.locator("[data-landcover-scope]").innerText() !== "" && await page.locator("[data-landcover-province]").count() === 21);
   await page.locator("[data-tree-lens]").click();
   check("on-demand tree lens retains protected Nanjing/Ningbo values", await page.evaluate(() => {
     const app = window.__app, d = app.data.land_cover;

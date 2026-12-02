@@ -2,6 +2,8 @@
 
 **文明风格的中国真实数据战略地图：从全国地理与行政区划，到统计、资源、交通、土地覆盖和城市细节。**
 
+当前 Art Gallery 验收基线：**Phase 5AI · 中国/合成身份、真实 renderer manifest、section 生命周期、DPR1/DPR2 像素与四图独立媒体审计的限定 Chromium 验收**
+
 当前 DPR2/紧凑布局验收基线：**Phase 5AH · 真实 DPR2、720×450/512×384 等效布局代理、中文系统字体回退与 Share PNG 的限定 Chromium 验收**
 
 当前移动/键盘/减弱动态验收基线：**Phase 5AG · 限定全国/quick、Energy、南京 City View/Landcover 与现有菜单的 Chromium 移动、键盘和 reduced-motion 修复**
@@ -219,6 +221,20 @@ python3 -m pipeline check
 
 ## 验收与复现证据
 
+### Phase 5AI 限定 Art Gallery 身份、生命周期与像素验收
+
+| 检查 | 实测结果 |
+|---|---:|
+| 九区真实 Chromium 验收 | **172/172** |
+| 四张 quality=90 JPEG 独立审计 | **4/4** |
+| focused / 全部 JS | **4/4；106/106** |
+| Phase 5AH / 5T / 6B / 6C / 5AC 回归 | **64/64；19+30/49；31/31；7/7；250/250** |
+| 生产 JSON / 保护文档 | **17/17 逐字节一致；保护 SHA-256 不变** |
+
+真实基线复现美国地点/分类与合成身份混用，以及 painter 失败时 section 缺失、英文错误脱离对应区的问题；最小修复只涉及 `/dev/art.html` 开发画廊，不重写健康 renderer。现有 specimens 全保留，49 个 canvas 覆盖 98 个 canonical icons + 35 aliases、28 个 citizen kinds、29 个 wonder motifs、城市类别和四档 LOD。八区持续标明 **合成样例 / 非真实地点 / 不进入生产数据**；Banners 使用真实中国生产 ID，包括北京和真实 null-growth 记录。九区键盘导航、控件真实像素变化、横向滚动、中文 section 错误/重试、DPR1/DPR2 backing 和两次 Reload 的 49/49 确定性哈希均通过。四张 JPEG 在全部断言后写入并经另一 Chromium 过程 decode/对应审计。详见 [Phase 5AI 报告](full/docs/PHASE5AI_REPORT.md)。
+
+本项仍为 **PARTIAL**：完整全国数据、公开地图合规、reference、完整 Almanac、非 Chromium、真实屏幕阅读器和完整跨浏览器/设备矩阵未签收。
+
 ### Phase 5AH 限定 DPR2、等效紧凑布局与中文字体回退验收
 
 | 检查 | 实测结果 |
@@ -389,6 +405,7 @@ node web/dev/trailer/mp4.test.js
 - [Phase 5X：透镜直方图 band、分类隔离与边界验收](full/docs/PHASE5X_REPORT.md)
 - [Phase 5AG：限定移动、键盘与 reduced-motion 验收](full/docs/PHASE5AG_REPORT.md)
 - [Phase 5AH：限定 DPR2、等效紧凑布局与中文字体回退验收](full/docs/PHASE5AH_REPORT.md)
+- [Phase 5AI：限定 Art Gallery 身份、生命周期与像素验收](full/docs/PHASE5AI_REPORT.md)
 - [完整预告片发布与媒体验收](full/docs/TRAILER_RELEASE_REPORT.md)
 - [数据契约](full/docs/DATA_CONTRACTS.md)
 - [来源、年份与复核说明](docs/DATA_SOURCES_FULL.md)

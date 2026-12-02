@@ -25,9 +25,11 @@
     header a:hover { text-decoration: underline; }
     header label { font-size: 12px; color: #b9ab88; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
     header .spacer { flex: 1; }
-    header button { font: 12px var(--serif); color: var(--gold-bright); background: linear-gradient(180deg, #3a5068, #223244); border: 1px solid var(--gold); border-radius: 4px; padding: 3px 10px; cursor: pointer; }
+    header button, section button { font: 12px var(--serif); color: var(--gold-bright); background: linear-gradient(180deg, #3a5068, #223244); border: 1px solid var(--gold); border-radius: 4px; padding: 5px 10px; cursor: pointer; }
+    header a:focus-visible, header button:focus-visible, header input:focus-visible, .scroll:focus-visible, section button:focus-visible { outline: 3px solid #f2d27a; outline-offset: 3px; }
+    .identity-note { flex-basis: 100%; color: #efe4c6; font-size: 12px; }
     main { padding: 8px 16px 60px; }
-    section { margin: 18px 0 28px; }
+    section { margin: 18px 0 28px; scroll-margin-top: calc(var(--header-height, 180px) + 8px); }
     section > h2 { margin: 0 0 4px; font: normal 18px var(--serif); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); border-bottom: 1px solid rgba(201,164,92,.4); padding-bottom: 4px; }
     section > p { margin: 4px 0 10px; color: var(--ink-dim); max-width: 980px; }
     .tier { margin: 10px 0 18px; }
@@ -36,7 +38,9 @@
     .tier h3 .muted { color: var(--ink-dim); font: 12px var(--sans); letter-spacing: 0; text-transform: none; margin-left: 8px; }
     .scroll { overflow-x: auto; background: var(--card); border: 1px solid rgba(201,164,92,.3); border-radius: 6px; padding: 6px; }
     canvas { display: block; }
-    .err { color: #f08a6a; }
+    .err { color: #f08a6a; font-weight: 700; }
+    .synthetic, .real-record { padding: 6px 8px; border-left: 4px solid var(--gold); background: rgba(201,164,92,.1); font-weight: 650; }
+    .real-record { border-left-color: #70a888; }
     code { color: var(--gold-bright); }
     body.light code { color: #7a5a1c; }
   </style>
@@ -44,7 +48,7 @@
 <body>
   <header>
     <h1>Art gallery</h1>
-    <nav>
+    <nav aria-label="画廊九区导航">
       <a href="#terrain">Terrain</a><a href="#scene">Landscape</a><a href="#cities">Cities</a><a href="#water">Water</a>
       <a href="#layers">Map layers</a><a href="#sites">Sites</a><a href="#citizens">Citizens</a>
       <a href="#icons">Icons</a><a href="#banners">Banners</a><a href="trailer.html">Trailer</a>
@@ -53,10 +57,11 @@
     <label><input type="checkbox" id="opt-outline"> hex outlines</label>
     <label><input type="checkbox" id="opt-light"> light page</label>
     <label><input type="checkbox" id="opt-lod" checked> LOD labels</label>
-    <button id="btn-reload" title="Reload the page (re-imports the art modules)">Reload art</button>
+    <button id="btn-reload" type="button" title="Reload the page (re-imports the art modules)">Reload art</button>
+    <span class="identity-note">除 Banners 使用真实中国生产记录外，其余均为<strong>合成样例 / 非真实地点 / 不进入生产数据</strong>。</span>
   </header>
   <main id="gallery">
-    <p class="muted" id="status">Rendering…</p>
+    <p class="muted" id="status" role="status">正在绘制…</p>
   </main>
   <script type="module" src="gallery.js"></script>
 </body>
