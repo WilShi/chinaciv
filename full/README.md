@@ -72,7 +72,7 @@ The primary tier has 54 TIFFs + three index XMLs + manifest (58 files, 4,185,470
 
 ### What is included in the source package
 
-- Source code, documentation, tests, generated browser JSON, and reviewed transcriptions/OCR evidence under `data/reviewed/`.
+- Source code, documentation, tests, all 17 generated browser JSON files, the tracked OG PNG, existing MIT/NOTICE texts, dev gallery/trailer sources, and reviewed transcriptions/OCR evidence under `data/reviewed/`.
 - Immutable open-data snapshots already in the working tree may remain in a full source repository but are not required in the deploy bundle.
 - Local `.ocr-tools/` (about 495 MB) is ignored by git. Official NBS/census source JPGs are also ignored by git; reviewed CSVs, OCR evidence and SHA-256 manifests are retained instead. ESA WorldCover GeoTIFFs remain in the local verified primary and extension caches and are ignored by git because several exceed GitHub's 100 MB/file limit; both official manifests, source hashes and derived cell statistics are retained.
 
@@ -227,7 +227,12 @@ Package without deploying:
 
 ```bash
 python3 -m pipeline package
+# Optional isolated output root; default artifact names and layout are unchanged:
+python3 -m pipeline package --output-dir /tmp/chinaciv-package
+# CHINACIV_PACKAGE_OUT provides the same isolation for automation.
 ```
+
+Phase 5AK verifies two byte-identical outer/source builds, exact safe inventories and CRC, the tracked OG PNG and existing LICENSE/NOTICE, fresh outer extraction at a non-root subpath, actual Help source download and CRC/SHA equality, and clean checks/dev pages from that downloaded source. Run `npm run test:package:phase5ak` and `npm run test:browser:phase5ak`; artifacts stay under `CHINACIV_OUT/progress/phase5ak/` and are not committed. This bounded local result does not configure canonical public absolute URLs, deploy publicly, approve map compliance, rerender the trailer, or claim non-Chromium/reference/nationwide-WorldCover completion. See `docs/PHASE5AK_REPORT.md` for exact before/after and regression evidence.
 
 ## Data meaning and limitations
 

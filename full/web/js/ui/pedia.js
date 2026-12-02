@@ -20,7 +20,7 @@ export function initPedia(data) {
       <p>34 个省级命名区域和 <code>100000_JD</code> 几何全部保留。主图是中国 Albers 等积投影（中央经线 105°E、原点 35°N、标准纬线 25°N/47°N）上的标称 25 km 六边形；“南海诸岛”附图使用独立比例尺，并与有界南移后的主图复用同一几何。</p>
       <p>香港、澳门、台湾在指定 GDP 与人口表中为 <b>null</b>，不是 0。GDP 为 2024(r)，人口为 2020 普查，绝不混算人均 GDP。</p>
       <p><b>地图声明：</b>${esc(data.nation.map_notice)}</p>
-      <p>USACIV 原作者 Andrej Karpathy，MIT 许可保存在项目 LICENSE。中国适配不改变原数据权利。</p>`,
+      <p>USACIV 原作者 Andrej Karpathy，中国适配不改变原数据权利。阅读 <a href="LICENSE" target="_blank" rel="noopener">MIT LICENSE</a> 与 <a href="NOTICE" target="_blank" rel="noopener">第三方权利 NOTICE</a>；代码许可不把数据、几何或媒体重新许可为 MIT。</p>`,
     "核心指标": () => `${h2("核心指标与缺失值")}
       <table>${data.nation.yields.map((y) => `<tr><td class="ic" style="color:${esc(y.color)}">${glyph(y, 26)}</td><td><b>${esc(y.label)}</b><br>${esc(y.description)}</td></tr>`).join("")}</table>
       <p>全国 GDP 与人口分别是有值的 31 个大陆省级单元之和，不冒充包含港澳台的完整全国值。Natural Earth 城市人口是 pop_max 估计，不是当前官方统计。</p>`,

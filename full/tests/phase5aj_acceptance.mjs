@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { createServer } from "node:net";
-import { access, mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -391,8 +391,21 @@ try {
   check("Resources renders every real resource definition and operational caveat", await sourcesPage.locator("#pedia-body table tr").count() === metadata.resources.length
     && metadata.resources.every((definition) => resourceText.includes(definition.name) && resourceText.includes(definition.description))
     && resourceText.includes("不是运营矿山"));
-  try { await access(path.join(ROOT, "web/chinaciv-source.zip")); check("source archive availability is recorded", true, "present"); }
-  catch { check("missing source archive remains an explicit independent blocker", true, "missing; no download success claimed"); }
+  if (process.env.CHINACIV_PHASE5AJ_OUTER_ZIP) {
+    const outerZip = path.resolve(process.env.CHINACIV_PHASE5AJ_OUTER_ZIP);
+    const probe = spawnSync(process.env.PYTHON || "python3", ["-c", [
+      "import hashlib,sys,zipfile",
+      "with zipfile.ZipFile(sys.argv[1]) as z:",
+      " body=z.read('chinaciv/chinaciv-source.zip')",
+      " assert z.testzip() is None",
+      " print(hashlib.sha256(body).hexdigest(), len(body))",
+    ].join("\n"), outerZip], { encoding: "utf8" });
+    check("Phase 5AJ verifies the source archive inside an explicitly supplied current outer package", probe.status === 0 && /^[0-9a-f]{64} [1-9]\d*$/m.test(probe.stdout.trim()),
+      { outerZip, status: probe.status, stdout: probe.stdout.trim(), stderr: probe.stderr.trim() });
+  } else {
+    check("Phase 5AJ development-server run keeps source download in explicit pre-package scope", true,
+      "PRE_PACKAGE: set CHINACIV_PHASE5AJ_OUTER_ZIP to a newly built outer ZIP; Phase 5AK performs the real Help download");
+  }
   await sourcesPage.keyboard.press("Escape"); await settle(sourcesPage);
 
   const keyboard = await openPage(desktop, "keyboard-layering-and-fallback");
@@ -409,14 +422,14 @@ try {
   await keyboard.keyboard.press("Tab");
   check("last-to-first Tab wrap remains intact", await keyboard.evaluate(() => document.activeElement === document.querySelector("#pedia [data-close]")));
   await keyboard.keyboard.press("Shift+Tab");
-  check("first-to-last Shift-Tab wrap remains intact", await keyboard.evaluate(() => document.activeElement?.matches('#pedia-nav [data-slug="sources"]')));
+  check("first-to-last Shift-Tab wrap reaches the new actual last About NOTICE link", await keyboard.evaluate(() => document.activeElement?.matches('#pedia-body a[href="NOTICE"]')));
   await keyboard.keyboard.press("?");
   check("Help remains visible-topmost over Almanac", await keyboard.evaluate(() => window.__app.help.isOpen && window.__app.pedia.isOpen));
   await keyboard.keyboard.press("Tab");
   check("Almanac trap does not steal Help focus", await keyboard.evaluate(() => document.querySelector(".help-card").contains(document.activeElement)));
   await keyboard.keyboard.press("Escape");
-  check("first Escape closes only Help and restores Almanac nav focus", await keyboard.evaluate(() => !window.__app.help.isOpen && window.__app.pedia.isOpen
-    && document.activeElement?.matches("#pedia-nav button")));
+  check("first Escape closes only Help and restores the invoking About NOTICE link", await keyboard.evaluate(() => !window.__app.help.isOpen && window.__app.pedia.isOpen
+    && document.activeElement?.matches('#pedia-body a[href="NOTICE"]')));
   await keyboard.keyboard.press("Escape");
   check("second Escape closes Almanac and restores its invoking button", await keyboard.evaluate(() => !window.__app.pedia.isOpen
     && document.activeElement === document.getElementById("btn-pedia")));

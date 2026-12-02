@@ -10,7 +10,7 @@
   list                   show sources and builders
   serve                  serve web/ on http://127.0.0.1:8765
   package                build chinaciv.zip: the site to upload, with the source code inside
-                         as chinaciv-source.zip
+                         as chinaciv-source.zip (--output-dir or CHINACIV_PACKAGE_OUT isolates output)
 
 --offline: never touch the network. core.fetch.OFFLINE is set, so download() of a
 cached file is a no-op and of a missing one (or any url_exists()) raises OfflineError,
@@ -193,6 +193,7 @@ def main(argv=None):
     p.add_argument("--port", type=int, default=8765)
     p.add_argument("--hex-size", type=float, default=25.0, help="nominal hex centre-to-vertex radius in km")
     p.add_argument("--cities", type=int, default=80, help="selected Natural Earth places (60–100)")
+    p.add_argument("--output-dir", help="package: output root (default: project root or CHINACIV_PACKAGE_OUT)")
     a = p.parse_args(argv)
     fetch.OFFLINE = a.offline
     if a.command == "fetch":
@@ -216,7 +217,7 @@ def main(argv=None):
     elif a.command == "package":
         from .package import cmd_package
 
-        cmd_package()
+        cmd_package(a.output_dir)
 
 
 if __name__ == "__main__":

@@ -2,6 +2,8 @@
 
 **文明风格的中国真实数据战略地图：从全国地理与行政区划，到统计、资源、交通、土地覆盖和城市细节。**
 
+当前打包验收基线：**Phase 5AK · deterministic outer/source ZIP、真实 Help 下载/解压、非根 subpath、下载源码 dev 页面与四图独立媒体审计的限定 Chromium 验收**
+
 当前 Almanac 验收基线：**Phase 5AJ · 现有九页 canonical deep links/history、真实入口、键盘/焦点/移动滚动与生成元数据的限定 Chromium 验收**
 
 当前 Art Gallery 验收基线：**Phase 5AI · 中国/合成身份、真实 renderer manifest、section 生命周期、DPR1/DPR2 像素与四图独立媒体审计的限定 Chromium 验收**
@@ -223,6 +225,24 @@ python3 -m pipeline check
 
 ## 验收与复现证据
 
+### Phase 5AK 限定确定性打包、真实下载与解压运行验收
+
+| 检查 | 实测结果 |
+|---|---:|
+| focused 包完整性/污染/确定性测试 | **6/6 PASS** |
+| 真实 Chromium / 独立 JPEG 审计 | **52/52 assertions；4/4 PASS** |
+| 下载源码 clean-input 检查 | **12 PASS / 26 INPUT_MISSING SKIP / 0 FAIL；focused 6/6；JS 113/113；语法 188/188** |
+| 全部 JS/MJS 语法 / HTTP | **192/192；113/113 PASS** |
+| 根及 full 生产契约 / 根 MVP | **PASS + 16/16；15/15 PASS** |
+| Phase 5AJ/5AE/5AD/5AI/5AC 独立回归 | **701/701 Chromium；23/23 media audit** |
+| 生产 JSON / 保护文档 | **17/17 逐字节一致；保护 SHA-256 不变** |
+
+两次全新构建的 outer/source ZIP 逐字节一致；完整 inventory、顺序、固定时间、0644、CRC、危险路径和敏感污染均有自动断言。outer 只解出预期 `chinaciv/` public site，source 含 17 个生产 JSON、运行/重建代码、真实 tests/docs/reviewed 与 dev gallery/trailer 源，不含 raw/cache、官方受限 JPG、WorldCover TIFF、node_modules、out/dist 或已有 ZIP。跟踪的 OG PNG 及真实现有 LICENSE/NOTICE 已进入包内。
+
+真实 Chromium 从 outer 的全新 `/nested/chinaciv/` 解压站点验证地图、Sources、City View、lens、Reload/Back/Forward 与 17 个数据请求；从 Help 实际下载 source ZIP，核对 HTTP 200、类型、CRC 和 SHA-256，再仅从该下载解压并运行 clean-input 检查及另一 HTTP subpath 上的 Art Gallery/Trailer。390×844 下载、Almanac、地图和无水平溢出均通过。四张 quality=90 JPEG 在全部断言后生成并由另一 Chromium 过程审计。详见 [Phase 5AK 报告](full/docs/PHASE5AK_REPORT.md)。
+
+本项为 **PARTIAL / bounded VERIFIED**：只验收本地 deterministic package、非根 subpath、Help 下载和下载源码的现有 dev 页面。canonical 公开绝对 URL、公开部署、公开地图合规、全国 WorldCover、reference、非 Chromium、真实屏幕阅读器与完整设备矩阵仍未签收；没有重新渲染完整 MP4。
+
 ### Phase 5AJ 限定 Almanac 深链、历史、入口与生成元数据验收
 
 | 检查 | 实测结果 |
@@ -236,7 +256,7 @@ python3 -m pipeline check
 
 真实基线复现 Almanac 打开/切页/关闭没有 URL/history、Sources 深链不恢复、Back 只改变被覆盖地图，以及焦点被移到 dialog 外后 Tab 仍可留在外部。最小修复复用现有 extension hash 注册、push/replace、debounce 与 paired-event 去重，以 `page=about/yields/states/terrain/lenses/resources/events/modules/sources` 表示九页；现有英文 alias 归一，unknown/malformed/duplicate 值安全移除且不污染其他 key。所有真实入口保持 Sources/Yields 语义；City View footer 不再因滚动到入口而改写显式 `section`。22 个来源的全部实际文件、20 个透镜及真实 yield/resource definitions 均由生产 JSON 动态核对。四张 quality=90 JPEG 在全部断言后写入并经另一 Chromium 过程审计。详见 [Phase 5AJ 报告](full/docs/PHASE5AJ_REPORT.md)。
 
-本项仍为 **PARTIAL / bounded VERIFIED**：完整 Almanac 数据丰富页面、缺失的 source archive、完整全国数据、公开地图合规、reference、非 Chromium、真实屏幕阅读器和完整跨浏览器/设备矩阵未签收。
+本项仍为 **PARTIAL / bounded VERIFIED**：完整 Almanac 数据丰富页面、完整全国数据、公开地图合规、reference、非 Chromium、真实屏幕阅读器和完整跨浏览器/设备矩阵未签收。Phase 5AJ 当时的 source archive 缺失仅保留为其历史报告记录；当前真实打包下载与解压范围由 Phase 5AK 验收。
 
 ### Phase 5AI 限定 Art Gallery 身份、生命周期与像素验收
 
@@ -412,6 +432,7 @@ node web/dev/trailer/mp4.test.js
 
 ### 主要报告
 
+- [Phase 5AK：确定性打包、Help 下载、解压 subpath 与源码 dev 页面](full/docs/PHASE5AK_REPORT.md)
 - [Phase 5D：全国地级几何](full/docs/PHASE5D_REPORT.md)
 - [Phase 5E：全国县级几何与缺口审计](full/docs/PHASE5E_REPORT.md)
 - [Phase 5R：贵州土地覆盖历史验收](full/docs/PHASE5R_REPORT.md)

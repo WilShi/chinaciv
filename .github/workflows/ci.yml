@@ -23,6 +23,11 @@ jobs:
       - name: Full unittest with explicit INPUT_MISSING skips
         working-directory: full
         run: python -m unittest discover -s tests -v
+      - name: Phase 5AK deterministic package integrity and pollution rejection
+        working-directory: full
+        env:
+          CHINACIV_OUT: ${{ github.workspace }}/out
+        run: npm run test:package:phase5ak
       - name: Production contracts (FAIL is the only nonzero diagnostic)
         working-directory: full
         run: python -m pipeline check
@@ -143,6 +148,11 @@ jobs:
         env:
           CHINACIV_OUT: ${{ github.workspace }}/out
         run: npm run test:browser:phase5aj
+      - name: Real deterministic Phase 5AK package, unpacked subpath, Help download, source dev pages and JPEG audit
+        working-directory: full
+        env:
+          CHINACIV_OUT: ${{ github.workspace }}/out
+        run: npm run test:browser:phase5ak
       - name: Real Chromium Phase 5T drawing acceptance
         working-directory: full
         env:

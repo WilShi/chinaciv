@@ -20,6 +20,8 @@
     "test:browser:phase5ai": "node tests/phase5ai_acceptance.mjs && node tests/phase5ai_media_audit.mjs",
     "test:unit:phase5aj": "node --test tests/phase5aj_pedia.test.mjs",
     "test:browser:phase5aj": "node tests/phase5aj_acceptance.mjs && node tests/phase5aj_media_audit.mjs",
+    "test:package:phase5ak": "python3 -m unittest tests.test_phase5ak_package -v",
+    "test:browser:phase5ak": "python3 -m pipeline package --output-dir \"${CHINACIV_OUT:-out}/progress/phase5ak/package\" && node tests/phase5ak_acceptance.mjs && node tests/phase5ak_media_audit.mjs",
     "test:browser:phase6c": "node tests/phase6c_acceptance.mjs",
     "test:audit:phase5:fixture": "node tests/phase5_landcover_acceptance.mjs --fixture && python3 tests/phase5_offline_audit.py --phase all --fixture",
     "test:browser:phase5t": "node tests/phase5t_acceptance.mjs && node tests/phase5t_drawing_acceptance.mjs",
