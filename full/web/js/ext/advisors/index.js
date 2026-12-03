@@ -132,10 +132,17 @@ export function install(app) {
   }
 
   // --- views ------------------------------------------------------------------------------------------------------
+  function preserveEnergyFilter() {
+    app.hash.register("filter", {
+      get: () => current === "energy" ? app.hash.value("filter") : null,
+      set() {},
+    });
+  }
   function teardownView() {
     if (!active) return;
     const a = active;
     active = null;
+    if (a.adv.id === "energy") preserveEnergyFilter();
     try { a.api?.destroy?.(); } catch (err) { console.error("advisor destroy failed", err); }
     dispose(a);
     link.clear();
@@ -383,6 +390,7 @@ export function install(app) {
     },
   });
 
+  preserveEnergyFilter();
   app.hash.register("advisor", {
     get: () => (app.mode === "advisor" ? current || "council" : null),
     set(v) {

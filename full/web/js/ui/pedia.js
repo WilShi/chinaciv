@@ -4,8 +4,19 @@ import { icon, glyph } from "./icon.js";
 import { PEDIA_PAGES, formatPediaPage, normalizePediaHash, resolvePediaPage, sourceFileModel } from "./pediaCore.js";
 import { renderStateCatalog } from "./pediaCatalog.js";
 import { renderLensCatalog } from "./pediaLensCatalog.js";
+import { renderResourceCatalog } from "./pediaResourceCatalog.js";
+
+function injectResourceCatalogCss() {
+  if (document.getElementById("pedia-resources-css")) return;
+  const link = document.createElement("link");
+  link.id = "pedia-resources-css";
+  link.rel = "stylesheet";
+  link.href = new URL("../../css/pedia-resources.css", import.meta.url).href;
+  document.head.appendChild(link);
+}
 
 export function initPedia(data) {
+  injectResourceCatalogCss();
   const landCoverage = data.world.land_cover.coverage;
   const phase5wAddedTileCount = landCoverage.tile_count - 63;
   const modal = document.getElementById("pedia");
@@ -41,7 +52,7 @@ export function initPedia(data) {
       <p>WRI v1.3.0 只展示容量 ≥500 MW 的中国电厂；容量 MW 与历史报告/估计 GWh 分开。MRDS 是矿床/地点记录，value=null，绝不作为运营矿山或产量。</p>
       <p>Natural Earth v5.1.2 道路/铁路为概化线，不是导航网络。OurAirports 提供机场点和英尺海拔；CAAC 2024 经审核 IATA 或唯一源中文名连接，旅客为人次、货邮为吨、起降为架次。</p>
       <p>NBS 16-25 提供 23 个沿海港口名称行的 2024 货物吞吐量与全国控制；单位为万吨并换算公吨，位置未审核、全部为 null，不绘制港口点。货运 OD、页岩与军事点位保持不可用，不生成演示记录。</p>
-      <table>${(data.resources?.types || []).map((t) => `<tr><td>${glyph(t, 20)}</td><td><b>${esc(t.name)}</b><br>${esc(t.description)}</td></tr>`).join("")}</table>`,
+      ${renderResourceCatalog(data.resources, data.sources, location.hash)}`,
     "物理事件": () => `${h2("USGS 记录地震事件")}
       <p>固定查询为 M≥4.5、2020-01-01 至 2025-01-01（排他结束边界），17–55°N、72–136°E。只保留落入现有中国省级几何的事件点。</p>
       <p>震级使用事件发布的 scale，深度单位为 km。事件不是灾害声明、损失、死亡或风险等级；0 只表示没有符合筛选条件的目录记录。缺失深度为 null。</p>`,
@@ -101,9 +112,43 @@ export function initPedia(data) {
   };
   nav.innerHTML = `<div class="hd">数据典籍</div>` + PEDIA_PAGES.map((page) => `<button type="button" data-page="${esc(page.name)}" data-slug="${esc(page.slug)}">${esc(page.name)}</button>`).join("");
   nav.onclick = (event) => { const button = event.target.closest("button[data-page]"); if (button) show(button.dataset.page); };
+  let navTouchScroll = null;
+  const restoreNavTouchScroll = () => {
+    if (!navTouchScroll) return;
+    const { top, overflow } = navTouchScroll;
+    navTouchScroll = null;
+    body.style.overflowY = overflow;
+    body.scrollTop = top;
+  };
+  nav.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "touch") return;
+    restoreNavTouchScroll();
+    navTouchScroll = { top: body.scrollTop, overflow: body.style.overflowY };
+    body.style.overflowY = "hidden";
+    body.scrollTop = navTouchScroll.top;
+  });
+  nav.addEventListener("pointerup", restoreNavTouchScroll);
+  nav.addEventListener("pointercancel", restoreNavTouchScroll);
+  let bodyTouchOverflow = "";
+  body.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "touch") body.style.overflowY = bodyTouchOverflow;
+  });
+  const stopBodyMomentum = () => {
+    const top = body.scrollTop;
+    bodyTouchOverflow = body.style.overflowY === "hidden" ? bodyTouchOverflow : body.style.overflowY;
+    body.style.overflowY = "hidden";
+    body.scrollTop = top;
+  };
+  body.addEventListener("touchend", stopBodyMomentum);
+  body.addEventListener("touchcancel", stopBodyMomentum);
   body.onclick = (event) => {
     const lensLink = event.target.closest("[data-lens-link]");
     if (lensLink) {
+      if (event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) close({ sync: false });
+      return;
+    }
+    const resourceLink = event.target.closest("[data-resource-link]");
+    if (resourceLink) {
       if (event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) close({ sync: false });
       return;
     }
