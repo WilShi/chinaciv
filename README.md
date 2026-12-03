@@ -48,7 +48,7 @@
 
 ### 全国地图
 
-![ChinaCiv 全国地图与地级行政区](docs/media/nationwide-map.jpg)
+![ChinaCiv 最终全国地图与中英文城市搜索](docs/media/showcase/01-national-search.jpg)
 
 ### 30 秒完整预告片
 
@@ -72,6 +72,18 @@ python3 scripts/restore_media.py
 - 实测响度 −15.64 LUFS，真峰值 −1.43 dBTP
 - GIF 是完整预告片第 3–11 秒的低分辨率预览，不替代原始 MP4
 
+### 最终功能截图
+
+以下精选画面与其余图片共同构成 **20 张 quality=90 最终 JPEG**，均由产品提交 `3cf113e66a8ec4422b512343e272d47b43592529` 的真实本地应用、生产 JSON 和 Chromium 操作生成；后续媒体提交只增加展示文件与文档，不改动产品界面。完整集合包含桌面、390×844 移动、City View、Explorer、Almanac、报告、分享下载、艺术画廊与性能诊断。
+
+| City View 真实对比 | Explorer 真实数值散点 |
+|---|---|
+| ![City View 城市规模与官方指标对比](docs/media/showcase/07-city-compare.jpg) | ![Explorer 真实 X/Y、大小与颜色编码散点图](docs/media/showcase/11-explorer-scatter.jpg) |
+| **390×844 移动导航** | **WorldCover 有效覆盖与来源** |
+| ![390×844 移动端导航与真实行政几何](docs/media/showcase/18-mobile-navigation.jpg) | ![ESA WorldCover 有效覆盖、类别读数与许可](docs/media/showcase/03-worldcover-valid.jpg) |
+
+**[查看全部 20 张最终截图](docs/GALLERY.md#最终功能展示20-张)** · [逐图 URL、状态、SHA 与网络取证](docs/media/showcase/manifest.json) · [独立 Chromium 211/211 审计报告](full/docs/FINAL_SHOWCASE_SCREENSHOTS.md)
+
 **更多内容：** [完整截图与视频画廊](docs/GALLERY.md) · [详细技术与数据文档](full/README.md)
 
 ---
@@ -92,7 +104,7 @@ python3 scripts/restore_media.py
 | 港口与商业 | 23 个沿海港口的 2024 年官方吞吐量及全国控制值；坐标未审核前全部为 `null` |
 | 土地覆盖 | ESA WorldCover 2021，当前 **21 个省级范围、64 tiles、2,284 个覆盖网格、71,950,435 个有效样本** |
 | 顾问与浏览器 | 9 个 Advisors、Explorer、来源/年份感知详情、Almanac、City View、移动端布局 |
-| 美术与影像 | 原创开发美术、城市视图、30 秒中国主题预告片 |
+| 美术与影像 | 原创开发美术、城市视图、30 秒中国主题预告片与 20 张同一最终产品 HEAD 的展示 JPEG |
 | 离线与复现 | 生成数据随仓库提供；来源缓存、SHA-256、确定性构建、契约与浏览器测试 |
 
 ### 南京与宁波的永久保护
@@ -251,7 +263,7 @@ python3 -m pipeline check
 | 5AX / 5AY / 5AA 直接回归 | **40/40；82/82；56/56 Chromium** |
 | 总计 / 独立媒体 | **347/347 Chromium；14/14 media PASS** |
 
-两条重型浏览器 lane 均 exitcode=0，无需资源隔离恢复。5BA 的真实 before 报告/CSV 已作为精确 SHA 门禁 fixture 纳入干净输出验收；5BC 发现的旧 5AA 固定 wheel 缺陷在未修改基线上复现，并只修正测试输入/等待，改动树与原始基线控制均为 56/56 + 4/4。详见 [5BA](full/docs/PHASE5BA_REPORT.md)、[5BB](full/docs/PHASE5BB_REPORT.md)、[5BC](full/docs/PHASE5BC_REPORT.md) 和 [主线联合验收报告](full/docs/PHASE5BA_5BC_INTEGRATION.md)。本批未改生产 JSON，不冒称 brush、增长/失业/城市行业、完整 Almanac、全国数据、公开地图合规、非 Chromium、完整离线重建或远程 CI 已完成；没有 push 或部署。最终长介绍视频与更多最终截图仍按用户要求单独制作和验收。
+两条重型浏览器 lane 均 exitcode=0，无需资源隔离恢复。5BA 的真实 before 报告/CSV 已作为精确 SHA 门禁 fixture 纳入干净输出验收；5BC 发现的旧 5AA 固定 wheel 缺陷在未修改基线上复现，并只修正测试输入/等待，改动树与原始基线控制均为 56/56 + 4/4。详见 [5BA](full/docs/PHASE5BA_REPORT.md)、[5BB](full/docs/PHASE5BB_REPORT.md)、[5BC](full/docs/PHASE5BC_REPORT.md) 和 [主线联合验收报告](full/docs/PHASE5BA_5BC_INTEGRATION.md)。本批未改生产 JSON，不冒称 brush、增长/失业/城市行业、完整 Almanac、全国数据、公开地图合规、非 Chromium、完整离线重建或远程 CI 已完成；没有 push 或部署。用户要求的 **20 张最终展示 JPEG 已完成并通过独立审计**；最终长介绍视频、私有 Release 与 Asset API 回读仍单独制作和验收，不在此提前冒称完成。
 
 ### Phase 5AX–5AZ 三路并行开发与联合验收
 

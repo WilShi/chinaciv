@@ -1,8 +1,66 @@
 # ChinaCiv · 截图与视频画廊
 
-本页集中展示 ChinaCiv／中华方略图的真实应用截图、City View、移动端界面和完整预告片。
+本页集中展示 ChinaCiv／中华方略图的真实应用截图、City View、移动端界面和视频。
 
-> 截图均在对应阶段的真实 Chromium 验收中生成。不同图片可能来自不同开发阶段；当前数据覆盖以根目录 [README.md](../README.md) 和最新阶段报告为准。
+> **最终功能展示**的 20 张 JPEG 均来自同一产品提交 `3cf113e66a8ec4422b512343e272d47b43592529` 的真实本地应用与生产 JSON。后续媒体提交只增加展示文件和文档，不改变产品界面。页面后部的历史阶段截图用于保留模块演进记录，不代表最新界面或数据覆盖。
+
+## 最终功能展示（20 张）
+
+20 张有实际信息差异的 quality=90 JPEG 已完成，独立 Chromium 审计 **211/211 PASS**。每张图的最终 URL/hash、可见关键文本、viewport、尺寸、bytes、SHA-256、UI/map/minimap/Canvas hash 和网络结果见 [manifest.json](media/showcase/manifest.json)；采集、跨进程复验及限制见 [最终截图审计报告](../full/docs/FINAL_SHOWCASE_SCREENSHOTS.md)。
+
+### 全国、透镜、WorldCover 与资源
+
+| 全国导航与中英文搜索 | GDP 透镜与数值 band |
+|---|---|
+| ![全国导航与中英文搜索](media/showcase/01-national-search.jpg) | ![GDP 透镜与数值 band](media/showcase/02-lens-band.jpg) |
+| **WorldCover 有效覆盖与 11 类读数** | **台湾真实 null 覆盖语义** |
+| ![WorldCover 有效覆盖与类别读数](media/showcase/03-worldcover-valid.jpg) | ![WorldCover null 与来源说明](media/showcase/04-worldcover-null.jpg) |
+
+![Energy 资源过滤、地图点选与真实来源记录](media/showcase/05-resources-map.jpg)
+
+**Energy 资源过滤与地图联动。**点击真实 Three Gorges Dam 记录，明确 WRI 来源、容量和估计语义。
+
+### City View
+
+| Resources 与行政区资源 | Compare 城市规模和官方指标 |
+|---|---|
+| ![City View Resources](media/showcase/06-city-resources.jpg) | ![City View Compare](media/showcase/07-city-compare.jpg) |
+| **Citizens 省级普查精确披露** | **Citizens 上海真实 null** |
+| ![Citizens 省级普查披露](media/showcase/08-city-citizens-census.jpg) | ![Citizens 真实 null](media/showcase/09-city-citizens-null.jpg) |
+
+### Explorer
+
+| 真实过滤、排序与表格 | X/Y、大小与颜色真实数值散点 |
+|---|---|
+| ![Explorer 过滤排序与表格](media/showcase/10-explorer-filter-table.jpg) | ![Explorer 真实数值散点](media/showcase/11-explorer-scatter.jpg) |
+
+![Explorer 县级全集与实际 CSV 下载](media/showcase/12-explorer-counties-csv.jpg)
+
+**Explorer 县级全集与 CSV。**2,819 条真实县级记录，保留缺失值与实际下载语义。
+
+### Almanac、报告与分享
+
+| Almanac 核心指标 | Almanac USGS 事件目录 |
+|---|---|
+| ![Almanac 核心指标](media/showcase/13-almanac-yields.jpg) | ![Almanac USGS 事件](media/showcase/14-almanac-events.jpg) |
+| **Almanac 资源与设施** | **中国报告与相关 Advisor** |
+| ![Almanac 资源与设施](media/showcase/15-almanac-facilities.jpg) | ![中国报告与 Advisor](media/showcase/16-china-report-advisor.jpg) |
+
+![真实分享与 PNG 下载界面](media/showcase/17-share-download.jpg)
+
+**真实分享与下载。**展示当前 URL 状态和实际 PNG 下载，不是概念弹窗。
+
+### 移动、艺术画廊与性能诊断
+
+| 390×844 移动导航 | 真实生产城市 Banners 画廊 |
+|---|---|
+| ![390×844 移动导航](media/showcase/18-mobile-navigation.jpg) | ![真实城市 Banners 画廊](media/showcase/19-art-gallery.jpg) |
+
+![真实艺术画廊渲染性能诊断](media/showcase/20-performance-diagnostics.jpg)
+
+**性能诊断。**来自现有 `dev/art.html` 的真实 `Rendered` 状态和实测绘制信息，不虚构主应用 HUD。
+
+---
 
 ## 视频
 
@@ -27,6 +85,10 @@ python3 scripts/restore_media.py
 - 16/16 独立媒体检查通过，完整音视频解码无错误
 - 原始 MP4 SHA-256：`14ce00828df32e425438b641119829adb5660138501592141e1836398699ed3c`
 - [完整媒体验收报告](../full/docs/TRAILER_RELEASE_REPORT.md)
+
+## 历史阶段截图
+
+以下图片在对应阶段的真实 Chromium 验收中生成，保留作模块演进记录；当前数据覆盖以根目录 [README.md](../README.md)、上方最终展示和最新阶段报告为准。
 
 ## 全国地图与统计
 
