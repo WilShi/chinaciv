@@ -218,6 +218,29 @@
 .cv-type-ic { display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: rgba(0,0,0,.3); color: #fff8e6; }
 .cv-type-l { font-weight: normal; font-family: var(--serif); letter-spacing: .06em; color: color-mix(in srgb, var(--tc) 55%, #fff); }
 
+/* China citizens: exact provincial/national census tables with per-category review. */
+.cv-census-group { margin-top: 0; }
+.cv-census-group h4, .cv-census-group > summary { margin: 0; font: normal 12px var(--serif); color: var(--gold-bright); overflow-wrap: anywhere; }
+.cv-census-group > summary { min-height: 28px; cursor: pointer; }
+.cv-census-group > summary:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 1px; }
+.cv-census-supplement { margin: 4px 0; padding: 6px; overflow-wrap: anywhere; font-size: 11px; line-height: 1.45; }
+.cv-census-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 10.5px; }
+.cv-census-table caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cv-census-table th, .cv-census-table td { padding: 4px 3px; border-bottom: 1px solid rgba(201,164,92,.18); overflow-wrap: anywhere; }
+.cv-census-table thead th { color: var(--ink-dim); font-size: 9.5px; font-weight: normal; line-height: 1.3; text-align: right; }
+.cv-census-table thead th:first-child { text-align: left; width: 29%; }
+.cv-census-table tbody td { text-align: right; font-variant-numeric: tabular-nums; line-height: 1.35; }
+.cv-census-table tbody th { font-weight: normal; }
+.cv-census-category { width: 100%; min-height: 28px; padding: 3px 4px; cursor: pointer; text-align: left; color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 3px; }
+.cv-census-category:hover { color: var(--gold-bright); }
+.cv-census-category:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 1px; }
+.cv-census-category[aria-pressed="true"] { color: var(--gold-bright); border-color: rgba(236,208,142,.55); }
+.cv-census-row.is-reviewing { background: rgba(201,164,92,.09); }
+.cv-census-row.is-pinned { box-shadow: inset 2px 0 var(--gold-bright); }
+.cv-census-readout { display: none; min-height: 32px; margin: 0; padding: 3px 8px; border-left: 2px solid var(--gold); color: var(--ink); background: rgba(0,0,0,.2); font-size: 11px; line-height: 1.45; overflow-wrap: anywhere; }
+.cv-census-readout.on { display: block; }
+.cv-census [data-census-total] { overflow-wrap: anywhere; }
+
 /* ---------- citizens: figure rows ---------- */
 .cv-cz-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
 .cv-cz-top:empty { display: none; }
@@ -428,6 +451,14 @@ button.cv-cmp-n:hover { color: #fff3cf; text-decoration-color: var(--gold); }
   .cv-dc-f, .cv-dc-sub, .cv-dc-mil p, .cv-dc-cav { margin-left: 0; }
   .cv-top-r { grid-template-columns: minmax(0, 1fr) 42px 36px 42px 42px; gap: 4px; font-size: 11px; }
   .cv-cz-chip b { font-size: 15px; }
+  .cv-census-table, .cv-census-table tbody { display: block; }
+  .cv-census-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cv-census-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 5px 0; }
+  .cv-census-table tbody th { grid-column: 1 / -1; }
+  .cv-census-table tbody td { display: flex; flex-direction: column; gap: 2px; text-align: left; }
+  .cv-census-table tbody td::before { content: attr(data-label); color: var(--ink-dim); font-size: 9px; }
+  .cv-census-category, .cv-census-group > summary { min-height: 44px; }
+  .cv-census-readout { min-height: 44px; }
   .cv-cmp-r { grid-template-columns: minmax(0, 1.1fr) repeat(4, minmax(0, 1fr)); gap: 5px; font-size: 11px; }
   .cv-cmp-r.cv-cmp-cn-r { grid-template-columns: minmax(0, 1.1fr) repeat(3, minmax(0, 1fr)); gap: 5px; }
   .cv-cmp-cn-r em { font-size: 10px; }

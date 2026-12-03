@@ -322,14 +322,25 @@ try {
   await ready(cancel);
   await cancel.evaluate((id) => window.__app.cityView.open(window.__app.cityById.get(id), { section: "economy" }), NANJING);
   await cancel.waitForFunction(() => window.__app.cityView.city?.id === "ne-1159151385");
-  const cancelPoint = await cancel.locator(".cv-dock").evaluate((dock) => { const r = dock.getBoundingClientRect(); return { x: r.left + 100, y: r.top + 250 }; });
-  await cancel.mouse.move(cancelPoint.x, cancelPoint.y); await cancel.mouse.wheel(0, 1200);
-  await cancel.waitForFunction(() => document.querySelector(".cv-tabs .on")?.dataset.tab !== "economy");
+  await cancel.waitForFunction(() => !window.__app.cam.moving);
+  await cancel.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  const wheel = await cancel.locator(".cv-dock").evaluate((dock) => {
+    const r = dock.getBoundingClientRect(), maxScroll = dock.scrollHeight - dock.clientHeight;
+    return { x: r.left + 100, y: r.top + 250, from: dock.scrollTop, maxScroll, delta: maxScroll - dock.scrollTop };
+  });
+  if (wheel.delta <= 0) throw new Error(`wheel fixture must start above the actual dock bottom: ${JSON.stringify(wheel)}`);
+  await cancel.mouse.move(wheel.x, wheel.y); await cancel.mouse.wheel(0, wheel.delta);
+  await cancel.waitForFunction(() => {
+    const dock = document.querySelector(".cv-dock"), maxScroll = dock.scrollHeight - dock.clientHeight;
+    return document.querySelector(".cv-tabs .on")?.dataset.tab !== "economy" && Math.abs(dock.scrollTop - maxScroll) <= 1;
+  });
+  await cancel.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   const intervened = await sectionState(cancel);
   await waitOptional(cancel);
   const afterAsync = await sectionState(cancel);
-  check("wheel intervention cancels automatic async realignment instead of pulling back to Economy", intervened.active !== "economy" && afterAsync.active === intervened.active
-    && afterAsync.scrollTop + afterAsync.clientHeight >= afterAsync.scrollHeight - 4, { intervened, afterAsync });
+  check("wheel intervention cancels automatic async realignment instead of pulling back to Economy", intervened.active !== "economy"
+    && Math.abs(intervened.scrollTop + intervened.clientHeight - intervened.scrollHeight) <= 1 && afterAsync.active === intervened.active
+    && afterAsync.scrollTop + afterAsync.clientHeight >= afterAsync.scrollHeight - 4, { wheel, intervened, afterAsync });
   await cancelContext.close();
 
   const faultContext = await browser.newContext({ viewport: { width: 1200, height: 800 }, reducedMotion: "reduce" });

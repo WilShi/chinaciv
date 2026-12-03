@@ -7,6 +7,7 @@ import { resourceValue } from "./model.js";
 import { mappedResourceSubtotals } from "./cityResources.js";
 import { buildCityCompare, normalizeCityCompareSet } from "./cityCompare.js";
 import { chinaDistrictsHtml } from "./districts.js";
+import { chinaCitizensHtml, mountChinaCitizens } from "./citizenCensus.js";
 
 const num = (value, unit = "") => value == null || !Number.isFinite(value) ? "null / 未核验" : `${Number(value.toFixed(3)).toLocaleString("zh-CN")}${unit ? ` ${unit}` : ""}`;
 const share = (value) => value == null ? "null" : `${(value * 100).toFixed(2)}%`;
@@ -17,19 +18,6 @@ function shareRows(row, groups, national) {
     const value = row.shares?.[group.key], count = row.counts?.[group.key], nat = national?.shares?.[group.key];
     return `<div class="cv-share-row" data-citizen-key="${esc(group.key)}" data-count="${count ?? ""}"><span>${esc(group.label)}</span><i style="width:${value == null ? 0 : Math.max(0.5, value * 100)}%"></i><b>${share(value)}</b><small>${num(count, "人")}${nat != null ? ` · 全国 ${share(nat)}` : ""}</small></div>`;
   }).join("")}</div><p class="cv-note">表内总体：${num(row.total, "人")}。分类计数与份额来自同一总体。</p>`;
-}
-
-function citizensHtml(city, data, failed = false) {
-  if (failed) return `<p class="adv-empty" data-optional-error>citizens.json 请求失败；不重试、不把失败当成零。</p>`;
-  if (!data?.provinces) return `<p class="adv-empty">citizens.json 不可用；不把缺失当成零。</p>`;
-  const row = data.provinces[city.province_id];
-  if (!row) return `<p class="adv-empty" data-empty>该城市所在地区没有已核验的省级普查背景。</p>`;
-  const groups = data.groups;
-  return `<div class="cv-province-context" data-citizen-province="${esc(city.province_id)}"><p class="cv-lead"><b>${esc(row.name)} · 2020 普查省级背景</b></p><p class="cv-note">这不是 ${esc(city.name)} 城市或都市区观测。citizens.json 的 cities={}；不把省级值复制成城市值。</p>
-    <h4>年龄 · 全数表 1-5</h4>${shareRows(row.age, groups.age, data.national.age)}
-    <h4>受教育程度 · 3 岁及以上 · 全数表 1-6</h4>${row.education ? `<p class="cv-callout" data-college-share="${row.education.college_plus_share}">大专及以上 ${num(row.education.college_plus, "人")} · ${share(row.education.college_plus_share)}（含专科，不是学士学位比例）</p>` : ""}${shareRows(row.education, groups.education, data.national.education)}
-    <h4>户口登记地 · 全数表 7-1</h4>${shareRows(row.migration, groups.migration, data.national.migration)}
-    <p class="cv-note">行业/职业长表与通勤没有通过本次核验，保持 null。国内户口登记地不等于出生地或外国出生。</p></div>`;
 }
 
 function districtsHtml(city, data, failed = false) {
@@ -165,7 +153,10 @@ export function renderChinaCity(el, m, h, generation) {
       paint(null, true);
     });
   };
-  load(citizenHost, "citizens", (data, failed) => { citizenHost.innerHTML = citizensHtml(city, data, failed); });
+  load(citizenHost, "citizens", (data, failed) => {
+    citizenHost.innerHTML = chinaCitizensHtml(city, data, failed);
+    mountChinaCitizens(citizenHost);
+  });
   load(landcoverHost, "land_cover", (data, failed) => { landcoverHost.innerHTML = landcoverHtml(city, data, failed); });
   load(districtHost, "districts", (data, failed) => {
     districtHost.innerHTML = districtsHtml(city, data, failed);
