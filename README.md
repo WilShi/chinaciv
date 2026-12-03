@@ -10,6 +10,12 @@
 
 当前 Art Gallery 验收基线：**Phase 5AQ + Phase 5AI · 98 canonical/35 alias 图标、安全 fallback、完整 SVG/Canvas/DPR 矩阵及真实 renderer 生命周期的限定 Chromium 验收**
 
+当前 Explorer 验收基线：**Phase 5AR · 真实字段过滤、列配置、null-last 排序、搜索、分页与版本化恢复的限定 Chromium 验收**
+
+当前 City View Compare 验收基线：**Phase 5AS · NE 人口规模与 NBS 2024 行政区两组独立口径、null、peer 与 URL/history 的限定 Chromium 验收**
+
+当前渲染诊断验收基线：**Phase 5AT · 真实 cache/RAF/warm-up/sprite 快照、DPR-only 修复、idle 与有限动画的限定 Chromium 验收**
+
 当前 DPR2/紧凑布局验收基线：**Phase 5AH · 真实 DPR2、720×450/512×384 等效布局代理、中文系统字体回退与 Share PNG 的限定 Chromium 验收**
 
 当前移动/键盘/减弱动态验收基线：**Phase 5AG · 限定全国/quick、Energy、南京 City View/Landcover 与现有菜单的 Chromium 移动、键盘和 reduced-motion 修复**
@@ -226,6 +232,20 @@ python3 -m pipeline check
 ---
 
 ## 验收与复现证据
+
+### Phase 5AR–5AT 三路并行开发与联合验收
+
+三个独立 Kimi Code worktree 分别完成 Explorer 真实字段操作、City View Compare 两组口径和渲染性能诊断，再由主线逐一审查、cherry-pick 与组合复跑。5AR 保留真实 null 和实体几何，提供过滤、列、排序、搜索、分页及版本化恢复；5AS 将同一 NE 点的 pop_max/pop_min/rank 与审核行政区 2024 GDP/医生/本专科生严格分开，缺失official记录不填0，并支持 compare URL/history；5AT 新增真实性能快照并修复 DPR-only 旧缓存，不引入持续 RAF 或重写 renderer。
+
+| 联合检查 | 主线实测 |
+|---|---:|
+| 组合 JS / 语法 / HTTP | **178/178 + MP4；232/232；121/121 PASS** |
+| full 生产契约 / 根 MVP | **16/16；15/15 PASS** |
+| 5AR / 5AS / 5AT | **41/41；29/29；96/96 Chromium** |
+| 5AF 隔离直接回归 | **107/107 Chromium** |
+| 独立媒体审计 | **5AR 2/2；5AS 2/2；5AF 4/4** |
+
+两路重型浏览器并发时，5AF 在37项已通过后发生一次20秒等待超时；原始失败日志与报告均保留。没有放宽断言或延长门限，随后以隔离输出完整复跑并通过107/107 + 4/4。详见 [5AR](full/docs/PHASE5AR_REPORT.md)、[5AS](full/docs/PHASE5AS_REPORT.md)、[5AT](full/docs/PHASE5AT_REPORT.md) 和 [主线联合验收报告](full/docs/PHASE5AR_5AT_INTEGRATION.md)。本批未改生产 JSON，不冒称完整 Explorer 图表矩阵、Almanac、全国数据、公开地图合规、非 Chromium、真实屏幕阅读器、完整离线重建或远程 CI 已完成；没有 push 或部署。
 
 ### Phase 5AO–5AQ 三路并行开发与联合验收
 
@@ -486,6 +506,10 @@ node web/dev/trailer/mp4.test.js
 
 ### 主要报告
 
+- [Phase 5AR–5AT：三路并行开发的主线集成与联合验收](full/docs/PHASE5AR_5AT_INTEGRATION.md)
+- [Phase 5AR：Explorer 真实字段过滤、列、排序与恢复](full/docs/PHASE5AR_REPORT.md)
+- [Phase 5AS：City View Compare 两组真实口径](full/docs/PHASE5AS_REPORT.md)
+- [Phase 5AT：静态缓存、idle、有限动画与 DPR 诊断](full/docs/PHASE5AT_REPORT.md)
 - [Phase 5AO–5AQ：三路并行开发的主线集成与联合验收](full/docs/PHASE5AO_5AQ_INTEGRATION.md)
 - [Phase 5AO：City View 精确网格资源与地图双向定位](full/docs/PHASE5AO_REPORT.md)
 - [Phase 5AP：Almanac 真实资源目录与 Energy 联动](full/docs/PHASE5AP_REPORT.md)
