@@ -183,6 +183,21 @@ jobs:
         env:
           CHINACIV_OUT: ${{ github.workspace }}/out
         run: npm run test:browser:phase5az
+      - name: Real Chromium Phase 5BA Explorer size and colour encodings with clean baseline fixtures
+        working-directory: full
+        env:
+          CHINACIV_OUT: ${{ github.workspace }}/out
+        run: npm run test:browser:phase5ba
+      - name: Real Chromium Phase 5BB production Almanac core indicators and independent JPEG audit
+        working-directory: full
+        env:
+          CHINACIV_OUT: ${{ github.workspace }}/out
+        run: npm run test:browser:phase5bb
+      - name: Real Chromium Phase 5BC accessible provincial census interactions and independent JPEG audit
+        working-directory: full
+        env:
+          CHINACIV_OUT: ${{ github.workspace }}/out
+        run: npm run test:browser:phase5bc
       - name: Real Chromium Phase 5AB search, entity navigation and JPEG acceptance
         working-directory: full
         env:
