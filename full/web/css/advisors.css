@@ -332,6 +332,13 @@
 .adv-scatter-canvas:focus { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
 .adv-scatter-current { min-height: 2.8em; margin: 6px 0; color: var(--ink); font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
 .adv-scatter [data-explorer-chart-metadata] { margin: 4px 0 8px; }
+.adv-scatter-size-legend { display: flex; align-items: center; justify-content: space-between; width: min(300px, 100%); height: 18px; margin: 4px 0; }
+.adv-scatter-size-legend i { display: block; flex: 0 0 auto; border-radius: 50%; background: rgba(236,188,96,.62); border: 1px solid var(--gold-bright); }
+.adv-scatter-colour-legend { width: min(300px, 100%); height: 12px; margin: 5px 0; border: 1px solid var(--line); border-radius: 2px; }
+.adv-scatter-legend-labels { display: flex; justify-content: space-between; width: min(300px, 100%); color: var(--ink-dim); font-size: 11px; }
+[data-explorer-chart-legends] { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 5px 0; }
+[data-explorer-chart-legends] > div { min-width: min(260px, 100%); }
+[data-explorer-chart-legends] .adv-note, [data-explorer-chart-legends] .adv-empty { margin: 2px 0; }
 
 /* ---------- map tooltip for the dashboards' own marks ---------- */
 .adv-maptip {
