@@ -1,6 +1,10 @@
 import { esc, int } from "../../format.js";
+import { glyph } from "../../ui/icon.js";
 import { currentCityHost, mountSectionNavigation } from "./navigation.js";
 import { optionalDataState } from "./sections.js";
+import { compact } from "./fmt.js";
+import { resourceValue } from "./model.js";
+import { mappedResourceSubtotals } from "./cityResources.js";
 
 const num = (value, unit = "") => value == null || !Number.isFinite(value) ? "null / 未核验" : `${Number(value.toFixed(3)).toLocaleString("zh-CN")}${unit ? ` ${unit}` : ""}`;
 const share = (value) => value == null ? "null" : `${(value * 100).toFixed(2)}%`;
@@ -64,6 +68,27 @@ function landcoverHtml(city, data, failed = false) {
   return `<div data-city-landcover="${esc(city.id)}" data-cell="${city.cell}" data-valid-samples="${cell.valid_samples}"><p class="cv-lead">ESA WorldCover 2021 · 城市点所在25 km网格 #${city.cell}</p><p class="cv-note">北京/天津/河北/山西/上海/江苏/浙江/安徽/福建/广东/广西/海南/河南/湖北/湖南/江西/山东/重庆/四川/贵州/云南分批覆盖；10 m源栅格按250 m中心抽样。有效样本 ${cell.valid_samples.toLocaleString("zh-CN")}；类别0=no-data且不进分母。这是网格近似，不是行政市/都市区土地面积。</p><table class="cv-official-table"><thead><tr><th>已发布类别</th><th>有效样本</th><th>份额</th></tr></thead><tbody>${rows}</tbody></table><p class="cv-note">没有森林亚类或独立牧场；pasture=null。永久水体80不改写ETOPO水深或Natural Earth湖泊。${esc(data.attribution)} · CC BY 4.0。</p></div>`;
 }
 
+function resourcesHtml(m) {
+  const cells = m.footprint.map((cell) => `#${cell}`).join("、");
+  const scope = `<p class="cv-note" data-resource-scope>仅列 resources.json 中 cell 与该城市有效 footprint（至少含锚点 ${cells}）精确相交的记录。同一25 km网格空间相交，不代表城市行政归属、运营状态或城市总容量。</p>`;
+  if (!m.resourcesAvailable) return `${scope}<p class="adv-empty" data-resource-unavailable>resources.json 请求失败或数据不可用；不能据此判断这些网格是否有资源。</p>`;
+  if (!m.sites.length) return `${scope}<p class="adv-empty" data-empty>这些有效网格没有精确 cell 相交记录；这不代表当地没有资源，也不是零资源或零容量。</p>`;
+  const subtotals = mappedResourceSubtotals(m.sites);
+  const subtotalHtml = subtotals.length ? `<div class="cv-card" data-resource-subtotals><p class="cv-lead">WRI 映射子集小计（仅同 type、同 MW 单位）</p>${subtotals.map((row) => `<p class="cv-note" data-resource-subtotal="${esc(row.type)}" data-value="${row.value}" data-unit="MW">${esc(row.name)}：${row.value.toLocaleString("zh-CN")} MW · ${row.count} 条已映射记录</p>`).join("")}<p class="cv-note">不是城市总容量或发电量；value=null 不进入小计。</p></div>` : "";
+  const list = m.sites.map((site, index) => {
+    const item = site.item, type = site.type;
+    const value = resourceValue(item, type, compact) || "null / 未核验 · 不合计";
+    return `<button type="button" class="cv-site" data-site="${index}" data-resource-id="${esc(site.id)}" data-resource-index="${site.index}" data-resource-cell="${site.cell}" data-resource-type="${esc(site.type?.id || item.type)}" data-resource-value="${item.value ?? ""}" aria-label="在地图定位并高亮 ${esc(item.name)}">
+      <span class="cv-med" style="--bg:${esc(type?.color || "#3a4a5e")}">${glyph(type, 16)}</span>
+      <span class="cv-site-t"><b>${esc(item.name)}</b><small>${esc(type?.name || item.type)} · ${esc(item.source)} · province ${esc(site.province)} · cell #${site.cell}</small><small>id: ${esc(item.id)} · type: ${esc(item.type)}</small>
+        ${item.detail ? `<small class="cv-site-d">${esc(item.detail)}</small>` : ""}</span>
+      <span class="cv-site-v">${esc(value)}<i aria-hidden="true">›</i></span>
+    </button>`;
+  }).join("");
+  const mrds = m.sites.some((site) => site.item.source === "usgs_mrds") ? `<p class="cv-note" data-mrds-note>MRDS value=null 不合计；矿床/地点记录不是运营矿山，也不表示矿山产量。</p>` : "";
+  return `${scope}<p class="cv-lead" data-resource-count="${m.sites.length}">${m.sites.length} 条同网格映射记录。点击、Enter 或触控条目可定位并高亮；从地图点击资源可回到对应条目。</p>${subtotalHtml}<div class="cv-sites">${list}</div>${mrds}<p class="cv-note">来源字段逐条保留；只描述当前映射子集，不推断最近点、行政成员关系或实时状态。</p>`;
+}
+
 export function renderChinaCity(el, m, h, generation) {
   const city = m.city, state = m.state;
   const tabs = [["citizens", "居民"], ["districts", "城区"], ["landcover", "土地覆盖"], ["economy", "经济"], ["workforce", "就业"], ["resources", "资源"], ["compare", "比较"]];
@@ -73,15 +98,21 @@ export function renderChinaCity(el, m, h, generation) {
     `<section class="cv-sec" data-sec="landcover"><h3>土地覆盖 · 城市锚点网格</h3><div data-landcover data-optional-state="loading"><p class="cv-note">加载沪苏浙皖闽粤桂琼豫鄂湘赣鲁渝蜀黔滇 ESA WorldCover 抽样…</p></div></section>`,
     `<section class="cv-sec" data-sec="economy"><h3>经济 · 严格分列</h3>${economyHtml(city, state)}</section>`,
     `<section class="cv-sec" data-sec="workforce"><h3>就业 · 省级同年构成</h3>${workforceHtml(state)}</section>`,
-    `<section class="cv-sec" data-sec="resources"><h3>资源</h3><p class="cv-note" data-empty>Phase 3 的 WRI/MRDS 记录没有可靠的城市行政区成员关系；不将最近点当作城市资源。可在 Energy Advisor 按省查看映射记录。</p></section>`,
+    `<section class="cv-sec cv-resources" data-sec="resources"><h3>资源 · 同一25 km网格</h3><div data-resources data-optional-state="${m.resourcesAvailable ? "ready" : "unavailable"}">${resourcesHtml(m)}</div></section>`,
     `<section class="cv-sec" data-sec="compare"><h3>相近 Natural Earth 估计人口城市</h3><p class="cv-note">只比较同一 NE 点位的 pop_max，不混入行政区 GDP。</p><div class="city-list">${m.peers.map((p) => `<button class="city-row" data-peer="${esc(p.id)}"><span>${esc(p.name)}</span><b>${int(p.population)}</b></button>`).join("")}</div></section>`,
   ];
-  el.innerHTML = `<div class="sheet-grip cv-grip" aria-hidden="true"></div><header class="cv-head"><button class="icon-btn cv-close" data-close aria-label="关闭 City View">✕</button><div class="cv-kind">City View · NE 点位 + 明确行政区/省级背景</div><h2 class="cv-name" tabindex="-1">${city.capital ? "★ " : ""}${esc(city.name)}</h2><p>${esc(city.full)}</p><div class="chips">${m.states.map((s) => `<button class="chip" data-state="${s.index}">${esc(s.name)}</button>`).join("")}</div></header><nav class="cv-tabs">${tabs.map(([id, label]) => `<button data-tab="${id}">${label}</button>`).join("")}</nav>${sections.join("")}<div class="cv-foot">来源：Natural Earth；NBS 2025 年鉴与 2020 人口普查核验表。 <a href="#" data-pedia>来源与方法 ›</a></div>`;
+  el.innerHTML = `<div class="sheet-grip cv-grip" aria-hidden="true"></div><header class="cv-head"><button class="icon-btn cv-close" data-close aria-label="关闭 City View">✕</button><div class="cv-kind">City View · NE 点位 + 明确行政区/省级背景</div><h2 class="cv-name" tabindex="-1">${city.capital ? "★ " : ""}${esc(city.name)}</h2><p>${esc(city.full)}</p><div class="chips">${m.states.map((s) => `<button class="chip" data-state="${s.index}">${esc(s.name)}</button>`).join("")}</div></header><nav class="cv-tabs">${tabs.map(([id, label]) => `<button data-tab="${id}">${label}</button>`).join("")}</nav>${sections.join("")}<div class="cv-foot">来源：Natural Earth；NBS 2025 年鉴与 2020 人口普查核验表；WRI v1.3.0 / USGS MRDS 映射记录。 <a href="#" data-pedia>来源与方法 ›</a></div>`;
   el.scrollTop = 0;
   el.querySelector("[data-close]").onclick = () => h.onClose();
   el.querySelectorAll("[data-state]").forEach((button) => (button.onclick = () => h.onState(+button.dataset.state)));
   el.querySelector("[data-pedia]").onclick = (event) => { event.preventDefault(); h.onPedia(); };
   el.querySelectorAll("[data-peer]").forEach((button) => (button.onclick = () => h.onPeer(button.dataset.peer)));
+  el.querySelectorAll("[data-site]").forEach((button) => {
+    const site = m.sites[+button.dataset.site];
+    button.onclick = () => h.onSite(site);
+    button.onmouseenter = button.onfocus = () => h.onSiteHover(site);
+    button.onmouseleave = button.onblur = () => h.onSiteHover(null);
+  });
   mountSectionNavigation(el, {
     label: "City View 章节",
     onActive: (section) => h.onSection?.(section),

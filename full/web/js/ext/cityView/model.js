@@ -1,6 +1,8 @@
 // City View data model: everything the city screen and its map layer show, derived from cities.json,
 // nation.json, lenses.json, world.json and resources.json. Pure functions over app.data / app.w (no DOM).
 
+import { cityFootprint, cityResources } from "./cityResources.js";
+
 // Industry → short label, district colour (the medallion behind its icon) and icon id (icons.js i-<key>).
 export const INDUSTRY = {
   agriculture: { short: "Agriculture", color: "#4f7a2a" },
@@ -117,20 +119,19 @@ export function buildModel(app, city) {
   const stateIdx = city.cell != null ? owner[city.cell] : -1;
   const stateRGB = w.stateColor[stateIdx] || [201, 164, 92];
 
-  const footprint = (Array.isArray(city.footprint) && city.footprint.length ? city.footprint : [city.cell])
-    .filter((c) => c != null && c >= 0);
+  const footprint = cityFootprint(city);
   const mask = new Set(footprint);
 
-  // Resource sites of the metro (resources.json items tagged with this cbsa), biggest first per type.
-  const items = resources?.items || [];
   const typeById = new Map((resources?.types || []).map((t) => [t.id, t]));
-  const sites = [];
-  items.forEach((it, index) => {
-    if (it.cbsa === city.id) sites.push({ item: it, index, type: typeById.get(it.type) || null });
-  });
-  const catRank = { energy: 0, mineral: 1, agri: 2 };
-  sites.sort((a, b) => (catRank[a.type?.category] ?? 3) - (catRank[b.type?.category] ?? 3)
-    || (b.item.value ?? 0) - (a.item.value ?? 0));
+  const sites = nation.country === "CN" ? cityResources(city, resources).map((site) => ({ ...site, type: site.resourceType })) : [];
+  if (nation.country !== "CN") {
+    for (const [index, item] of (resources?.items || []).entries()) {
+      if (item.cbsa === city.id) sites.push({ item, index, type: typeById.get(item.type) || null });
+    }
+    const catRank = { energy: 0, mineral: 1, agri: 2 };
+    sites.sort((a, b) => (catRank[a.type?.category] ?? 3) - (catRank[b.type?.category] ?? 3)
+      || (b.item.value ?? 0) - (a.item.value ?? 0));
+  }
   const siteCells = new Map(); // cell -> [site]
   for (const s of sites) {
     if (s.item.cell == null) continue;
@@ -185,7 +186,7 @@ export function buildModel(app, city) {
 
   return {
     city, N, nation, stateIdx, state: app.data.states?.[stateIdx] || null, hexArea: area, stateRGB, states, footprint, mask, tiles, residentsSum,
-    sites, siteCells, inds, gdpInds, free, districts: [], placed: [], inCity: [],
+    sites, siteCells, resourcesAvailable: Array.isArray(resources?.items), inds, gdpInds, free, districts: [], placed: [], inCity: [],
     bbox: Number.isFinite(x0) ? { x0, y0, x1, y1 } : null,
     peers,
   };

@@ -314,6 +314,7 @@
 .cv-rule p b { color: var(--ink); font-weight: 600; }
 
 /* resources */
+.cv-resources { min-height: max(320px, calc(100vh - 300px)); }
 .cv-sites { display: flex; flex-direction: column; gap: 5px; }
 .cv-site {
   display: grid; grid-template-columns: 30px 1fr auto; gap: 9px; align-items: center; width: 100%; padding: 7px 9px 7px 7px;

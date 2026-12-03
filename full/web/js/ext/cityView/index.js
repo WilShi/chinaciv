@@ -458,21 +458,25 @@ export async function install(app, { initialHash = location.hash, didNavigate = 
       }
       return false;
     }
-    if (e.city) {
-      if (e.city !== cv.city) openCityView(e.city);
-      return true;
-    }
     const m = cv.model;
-    if (e.resource && m && e.resource.cbsa === m.city.id) {
-      const s = m.sites.find((x) => x.item === e.resource);
+    if (e.resource && m) {
+      const s = m.sites.find((x) => x.item === e.resource || (x.item.id != null && x.item.id === e.resource.id));
       if (s) {
         cv.pinned = s.item.cell ?? -1;
         layer.focus(cv.pinned);
-        const row = cv.dock?.querySelector(`[data-site="${m.sites.indexOf(s)}"]`);
+        goToSection(cv.dock, "resources");
+        const row = cv.dock?.querySelector(`[data-resource-index="${s.index}"]`) || cv.dock?.querySelector(`[data-site="${m.sites.indexOf(s)}"]`);
+        cv.dock?.querySelectorAll("[data-site][aria-current]").forEach((item) => item.removeAttribute("aria-current"));
+        row?.setAttribute("aria-current", "true");
         row?.scrollIntoView({ block: "center", behavior: "smooth" });
+        row?.focus({ preventScroll: true });
         row?.classList.add("flash");
         setTimeout(() => row?.classList.remove("flash"), 1200);
+        return true;
       }
+    }
+    if (e.city) {
+      if (e.city !== cv.city) openCityView(e.city);
       return true;
     }
     if (m && m.mask.has(e.cell)) return true;
