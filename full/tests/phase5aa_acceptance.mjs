@@ -357,8 +357,17 @@ try {
     && cacheEvidence.fault.rejection.includes("HTTP 500") && cacheEvidence.fault.missing === null
     && cacheEvidence.fault.failedStatus === "failed" && cacheEvidence.fault.missingStatus === "unavailable"
     && Object.values(requestCounts.fault).every((count) => count === 1), { cache: cacheEvidence.fault, requests: requestCounts.fault });
-  check("a real empty city-resource relationship remains an honest empty state", await fault.locator('[data-sec="resources"] [data-empty]').count() === 1
-    && (await fault.locator('[data-sec="resources"]').innerText()).includes("没有可靠的城市行政区成员关系"), await fault.locator('[data-sec="resources"]').innerText());
+  // Phase 5AO replaces the former empty Nanjing placeholder with its six production exact-cell associations.
+  // The unrelated citizens/districts faults must not erase or fabricate resource membership.
+  const resourceRows = await fault.locator('[data-sec="resources"] [data-resource-id]').evaluateAll((rows) => rows.map((row) => ({
+    id: row.dataset.resourceId, cell: row.dataset.resourceCell, value: row.dataset.resourceValue,
+  })));
+  check("real exact-cell city-resource associations survive unrelated optional-data faults", resourceRows.length === 6
+    && resourceRows.every((row) => row.cell === "8635")
+    && resourceRows.some((row) => row.id === "wri-WRI1070758" && row.value === "2060")
+    && resourceRows.some((row) => row.id === "mrds-10182901" && row.value === "")
+    && await fault.locator('[data-sec="resources"] [data-empty]').count() === 0
+    && (await fault.locator('[data-sec="resources"]').innerText()).includes("不代表城市行政归属"), resourceRows);
   check("fault injection produced exactly the expected 404 and 500 and no other failed request", expectedFaultResponses.length === 2
     && expectedFaultResponses.some((row) => row.status === 404) && expectedFaultResponses.some((row) => row.status === 500)
     && unexpectedFailedRequests.length === 0, { expectedFaultResponses, unexpectedFailedRequests });

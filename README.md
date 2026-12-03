@@ -6,9 +6,9 @@
 
 当前打包验收基线：**Phase 5AK + Phase 5AL recovery · 自包含 npm manifests、外部解压源码显式 prefix 测试、deterministic ZIP、真实 Help 下载与四图独立媒体审计的限定 Chromium 验收**
 
-当前 Almanac 验收基线：**Phase 5AN + Phase 5AM + Phase 5AJ · 现有 20 透镜/10 group 目录与真实透镜链接、34 省生产记录目录、真实省份链接、九页 canonical deep links/history、键盘/焦点/移动滚动与生成元数据的限定 Chromium 验收**
+当前 Almanac 验收基线：**Phase 5AP + Phase 5AN + Phase 5AM + Phase 5AJ · 七类真实资源目录与 Energy 联动、20 透镜/10 group、34 省目录及九页 deep links/history 的限定 Chromium 验收**
 
-当前 Art Gallery 验收基线：**Phase 5AI · 中国/合成身份、真实 renderer manifest、section 生命周期、DPR1/DPR2 像素与四图独立媒体审计的限定 Chromium 验收**
+当前 Art Gallery 验收基线：**Phase 5AQ + Phase 5AI · 98 canonical/35 alias 图标、安全 fallback、完整 SVG/Canvas/DPR 矩阵及真实 renderer 生命周期的限定 Chromium 验收**
 
 当前 DPR2/紧凑布局验收基线：**Phase 5AH · 真实 DPR2、720×450/512×384 等效布局代理、中文系统字体回退与 Share PNG 的限定 Chromium 验收**
 
@@ -16,13 +16,13 @@
 
 当前深链/历史验收基线：**Phase 5AF · 现有 lens/place/Advisor/City View/layer/band/filter 深链、Back/Forward 与 flight reload**
 
-当前城市交互验收基线：**Phase 5Z · City View 进入/退出、深链、相机/资源恢复与移动 sheet**
+当前城市交互验收基线：**Phase 5AO + Phase 5Z · City View 精确网格资源与地图双向联动、进入/退出、深链、相机/资源恢复与移动 sheet**
 
 透镜交互验收基线：**Phase 5Y · 现有 20 透镜注册表、格式化、picker/recents 与年份语义**
 
 当前土地覆盖验收基线：**Phase 5W · 山西土地覆盖及扩展缓存**
 
-文档更新：**2026-12-02**
+文档更新：**2026-12-03**
 
 技术形态：**静态 Web 应用 · Canvas · 原生 ES Modules · 离线可运行 · 无 API Key**
 
@@ -226,6 +226,20 @@ python3 -m pipeline check
 ---
 
 ## 验收与复现证据
+
+### Phase 5AO–5AQ 三路并行开发与联合验收
+
+三个独立 Kimi Code worktree 分别完成 City View 资源、Almanac 资源目录和共享图标矩阵，再由主线逐一审查、合并和复跑。5AO 只用生产 footprint/锚点 cell 的精确相交，不把同网格记录冒充城市行政归属；南京 6 条记录可双向定位，深圳空态与不可用状态分离。5AP 从现有 JSON 派生 7 类、1,905 条记录、852 个有限值和 1,053 个 null，提供真实来源、阈值、同单位 mapped-sum 与 Energy 深链。5AQ 对账 98 个 canonical 与 35 个 alias，修复原型链键误判，并验收完整明暗、SVG/Canvas、bare/medallion、14/20/32 px、DPR1/2 矩阵。
+
+| 联合检查 | 主线实测 |
+|---|---:|
+| 完整 JS / 语法 / HTTP | **156/156；220/220；118/118 PASS** |
+| full 生产契约 / 根 MVP | **16/16；15/15 PASS** |
+| 5AO / 5AP / 5AQ | **27/27；49/49；75/75 Chromium** |
+| 5AA / 5Z / 5AM / 5AN / 5AJ / 5AI 回归 | **56/56；62/62；40/40；50/50；115/115；172/172** |
+| 总计 / 独立媒体 | **646/646 Chromium；30/30 media PASS** |
+
+旧 5AA 南京资源空态断言已按 5AO 的真实六条精确网格记录更新，其余故障与移动断言保留。并行高负载下出现的两次失败均保留日志；5AP 隔离全量复跑通过，5AA 更新契约后通过。详见 [5AO](full/docs/PHASE5AO_REPORT.md)、[5AP](full/docs/PHASE5AP_REPORT.md)、[5AQ](full/docs/PHASE5AQ_REPORT.md) 和 [主线联合验收报告](full/docs/PHASE5AO_5AQ_INTEGRATION.md)。本批次未改生产 JSON，不冒称完整 Almanac、全国数据、公开地图合规、非 Chromium、真实屏幕阅读器、完整离线重建或远程 CI 已完成；没有 push 或部署。
 
 ### Phase 5AN 限定 Almanac 透镜目录与真实透镜链接验收
 
@@ -472,6 +486,10 @@ node web/dev/trailer/mp4.test.js
 
 ### 主要报告
 
+- [Phase 5AO–5AQ：三路并行开发的主线集成与联合验收](full/docs/PHASE5AO_5AQ_INTEGRATION.md)
+- [Phase 5AO：City View 精确网格资源与地图双向定位](full/docs/PHASE5AO_REPORT.md)
+- [Phase 5AP：Almanac 真实资源目录与 Energy 联动](full/docs/PHASE5AP_REPORT.md)
+- [Phase 5AQ：共享图标完整性、可访问 fallback 与画廊矩阵](full/docs/PHASE5AQ_REPORT.md)
 - [Phase 5AN：现有生产透镜的 Almanac 目录与真实地图链接](full/docs/PHASE5AN_REPORT.md)
 - [Phase 5AM：现有生产记录的 Almanac 省级目录与真实省份链接](full/docs/PHASE5AM_REPORT.md)
 - [Phase 5AL：真实可选数据失败生命周期、scoped degradation 与核心 fatal](full/docs/PHASE5AL_REPORT.md)
