@@ -5,6 +5,7 @@ import { PEDIA_PAGES, formatPediaPage, normalizePediaHash, resolvePediaPage, sou
 import { renderStateCatalog } from "./pediaCatalog.js";
 import { renderLensCatalog } from "./pediaLensCatalog.js";
 import { renderResourceCatalog } from "./pediaResourceCatalog.js";
+import { infrastructureLayerHref, renderInfrastructureCatalog, renderInfrastructureStatus } from "./pediaInfrastructureCatalog.js";
 
 function injectResourceCatalogCss() {
   if (document.getElementById("pedia-resources-css")) return;
@@ -26,6 +27,12 @@ export function initPedia(data) {
   let restoreFocus = null;
   let currentPage = null;
   let syncUrl = () => {};
+  let infrastructureState = { status: "idle", data: null, error: null };
+  let infrastructureGeneration = 0;
+  const infrastructureView = { query: "", sort: "passengers", direction: "desc", page: 1, pageSize: 25 };
+  const infrastructureMarkup = () => infrastructureState.status === "ready"
+    ? renderInfrastructureCatalog(infrastructureState.data, data.sources, location.hash, infrastructureView)
+    : renderInfrastructureStatus(infrastructureState.status === "idle" ? "loading" : infrastructureState.status, infrastructureState.error);
   const h2 = (text) => `<h2>${icon("pedia", "📖", { size: 24 })}<span>${esc(text)}</span></h2>`;
   const pages = {
     "关于本图": () => `${h2("关于 ChinaCiv / 中华方略图")}
@@ -52,7 +59,8 @@ export function initPedia(data) {
       <p>WRI v1.3.0 只展示容量 ≥500 MW 的中国电厂；容量 MW 与历史报告/估计 GWh 分开。MRDS 是矿床/地点记录，value=null，绝不作为运营矿山或产量。</p>
       <p>Natural Earth v5.1.2 道路/铁路为概化线，不是导航网络。OurAirports 提供机场点和英尺海拔；CAAC 2024 经审核 IATA 或唯一源中文名连接，旅客为人次、货邮为吨、起降为架次。</p>
       <p>NBS 16-25 提供 23 个沿海港口名称行的 2024 货物吞吐量与全国控制；单位为万吨并换算公吨，位置未审核、全部为 null，不绘制港口点。货运 OD、页岩与军事点位保持不可用，不生成演示记录。</p>
-      ${renderResourceCatalog(data.resources, data.sources, location.hash)}`,
+      ${renderResourceCatalog(data.resources, data.sources, location.hash)}
+      ${infrastructureMarkup()}`,
     "物理事件": () => `${h2("USGS 记录地震事件")}
       <p>固定查询为 M≥4.5、2020-01-01 至 2025-01-01（排他结束边界），17–55°N、72–136°E。只保留落入现有中国省级几何的事件点。</p>
       <p>震级使用事件发布的 scale，深度单位为 km。事件不是灾害声明、损失、死亡或风险等级；0 只表示没有符合筛选条件的目录记录。缺失深度为 null。</p>`,
@@ -90,6 +98,43 @@ export function initPedia(data) {
         ${s.metadata?.units ? `<p class="muted">规范化单位：<code>${esc(JSON.stringify(s.metadata.units))}</code>${s.metadata.vertical_datum ? `；${esc(s.metadata.vertical_datum)}` : ""}${s.metadata.crs ? `；${esc(s.metadata.crs)}` : ""}</p>` : ""}
         ${(s.files || []).map((sourceFile) => { const f = sourceFileModel(sourceFile); return `<table data-source-file="${esc(f.file)}"><tr><td><code>${esc(f.file)}</code><br>请求 URL：<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.url)}</a>${f.finalUrl && f.finalUrl !== f.url ? `<br>最终 URL：<a href="${esc(f.finalUrl)}" target="_blank" rel="noopener">${esc(f.finalUrl)}</a>` : "<br>最终 URL 与请求一致"}<br><span class="muted">取得时间：${esc(f.retrieved)} · 内容类型：${esc(f.contentType)}<br>缓存审计：${esc(f.provenance)}${f.reusedFromCache ? ` · reused_from_cache=${esc(f.reusedFromCache)}` : ""}</span></td><td>${esc(f.bytes)}<br><code>${esc(f.sha256)}</code></td></tr></table>`; }).join("")}`).join("")}`,
   };
+  const redrawInfrastructure = (focus = null) => {
+    if (body.dataset.page !== "resources") return;
+    const catalog = body.querySelector("[data-infrastructure-catalog]");
+    if (!catalog) return;
+    const scrollTop = body.scrollTop;
+    catalog.outerHTML = infrastructureMarkup();
+    body.scrollTop = scrollTop;
+    if (!focus) return;
+    const target = body.querySelector(focus.selector);
+    if (!target) return;
+    target.focus({ preventScroll: true });
+    if (Number.isInteger(focus.selection) && typeof target.setSelectionRange === "function") {
+      target.setSelectionRange(focus.selection, focus.selection);
+    }
+  };
+  const ensureInfrastructure = () => {
+    if (infrastructureState.status !== "idle") return;
+    if (typeof data.loadInfrastructure !== "function") {
+      infrastructureState = { status: "failed", data: null, error: new Error("app.loadData is unavailable") };
+      redrawInfrastructure();
+      return;
+    }
+    const generation = ++infrastructureGeneration;
+    infrastructureState = { status: "loading", data: null, error: null };
+    redrawInfrastructure();
+    Promise.resolve().then(() => data.loadInfrastructure()).then((value) => {
+      if (generation !== infrastructureGeneration) return;
+      infrastructureState = value == null
+        ? { status: "unavailable", data: null, error: null }
+        : { status: "ready", data: value, error: null };
+      redrawInfrastructure();
+    }, (error) => {
+      if (generation !== infrastructureGeneration) return;
+      infrastructureState = { status: "failed", data: null, error };
+      redrawInfrastructure();
+    });
+  };
   const revealActive = () => {
     nav.querySelector("button.active")?.scrollIntoView({ block: "nearest", inline: "nearest" });
   };
@@ -101,6 +146,7 @@ export function initPedia(data) {
     body.dataset.page = page.slug;
     body.innerHTML = pages[page.name]();
     body.scrollTop = 0;
+    if (page.slug === "resources") ensureInfrastructure();
     nav.querySelectorAll("button").forEach((button) => {
       const on = button.dataset.page === page.name;
       button.classList.toggle("active", on);
@@ -141,7 +187,32 @@ export function initPedia(data) {
   };
   body.addEventListener("touchend", stopBodyMomentum);
   body.addEventListener("touchcancel", stopBodyMomentum);
+  body.addEventListener("input", (event) => {
+    if (!event.target.matches("[data-airport-search]")) return;
+    infrastructureView.query = event.target.value;
+    infrastructureView.page = 1;
+    redrawInfrastructure({ selector: "[data-airport-search]", selection: event.target.selectionStart });
+  });
+  body.addEventListener("change", (event) => {
+    if (!event.target.matches("[data-airport-sort]")) return;
+    infrastructureView.sort = event.target.value;
+    infrastructureView.page = 1;
+    redrawInfrastructure({ selector: "[data-airport-sort]" });
+  });
   body.onclick = (event) => {
+    const direction = event.target.closest("[data-airport-direction]");
+    if (direction) {
+      infrastructureView.direction = infrastructureView.direction === "desc" ? "asc" : "desc";
+      infrastructureView.page = 1;
+      redrawInfrastructure({ selector: "[data-airport-direction]" });
+      return;
+    }
+    const airportPage = event.target.closest("[data-airport-page]");
+    if (airportPage && !airportPage.disabled) {
+      infrastructureView.page = Number(airportPage.dataset.airportPage);
+      redrawInfrastructure({ selector: `.infrastructure-pagination [data-airport-page="${infrastructureView.page}"][aria-label]` });
+      return;
+    }
     const lensLink = event.target.closest("[data-lens-link]");
     if (lensLink) {
       if (event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) close({ sync: false });
@@ -149,6 +220,12 @@ export function initPedia(data) {
     }
     const resourceLink = event.target.closest("[data-resource-link]");
     if (resourceLink) {
+      if (event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) close({ sync: false });
+      return;
+    }
+    const infrastructureLink = event.target.closest("[data-infrastructure-link]");
+    if (infrastructureLink) {
+      infrastructureLink.setAttribute("href", infrastructureLayerHref(infrastructureLink.dataset.infrastructureLink, location.hash));
       if (event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) close({ sync: false });
       return;
     }
@@ -172,7 +249,7 @@ export function initPedia(data) {
     if (modal.hidden || event.key !== "Tab") return;
     const visibleModals = [...document.querySelectorAll(".modal:not([hidden])")];
     if (visibleModals.at(-1) !== modal) return;
-    const focusable = [...card.querySelectorAll("button:not([disabled]), a[href], [tabindex]:not([tabindex='-1'])")].filter((element) => element.getClientRects().length);
+    const focusable = [...card.querySelectorAll("button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), summary, [tabindex]:not([tabindex='-1'])")].filter((element) => element.getClientRects().length);
     if (!focusable.length) return;
     const first = focusable[0], last = focusable[focusable.length - 1];
     if (!card.contains(document.activeElement)) {

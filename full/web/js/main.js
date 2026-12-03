@@ -120,7 +120,8 @@ async function main() {
     requestDraw();
     url.schedule();
   });
-  const pedia = initPedia({ world, nation, lenses: lensFile, sources: sources || [], w, resources, states });
+  const pedia = initPedia({ world, nation, lenses: lensFile, sources: sources || [], w, resources, states,
+    loadInfrastructure: () => loadData("infrastructure") });
   const help = initHelp();
 
   // --- static layer cache ----------------------------------------------------------------------------------------

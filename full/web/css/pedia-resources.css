@@ -30,3 +30,64 @@
   #pedia-body .resource-catalog-apply { width: 100%; min-height: 44px; }
   #pedia-body [data-resource-source] { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+#pedia-body .infrastructure-catalog { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+#pedia-body .infrastructure-catalog > h3 span { color: var(--ink-dim); font-family: var(--sans); font-size: 11px; letter-spacing: 0; }
+#pedia-body .infrastructure-catalog section { min-width: 0; margin: 18px 0 26px; }
+#pedia-body .infrastructure-section-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; min-width: 0; }
+#pedia-body .infrastructure-section-head h4 { min-width: 0; margin: 0 0 8px; overflow-wrap: anywhere; }
+#pedia-body .infrastructure-layer-link { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 44px; max-width: 280px; padding: 8px 12px; border: 1px solid var(--gold); border-radius: 4px; background: rgba(201,164,92,.12); text-align: center; text-decoration: none; }
+#pedia-body .infrastructure-layer-link:hover { background: rgba(201,164,92,.25); }
+#pedia-body .infrastructure-layer-link:focus-visible, #pedia-body [data-infrastructure-source]:focus-visible,
+#pedia-body .infrastructure-airport-controls input:focus-visible, #pedia-body .infrastructure-airport-controls select:focus-visible,
+#pedia-body .infrastructure-direction:focus-visible, #pedia-body .infrastructure-pagination button:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 3px; }
+#pedia-body .infrastructure-class-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px 18px; padding-left: 20px; }
+#pedia-body .infrastructure-airport-controls { display: grid; grid-template-columns: minmax(0,1fr) minmax(150px,auto) minmax(92px,auto); align-items: end; gap: 12px; margin: 16px 0 10px; padding: 12px; border: 1px solid var(--line); border-radius: 5px; background: rgba(20,32,43,.45); }
+#pedia-body .infrastructure-airport-controls label { min-width: 0; color: var(--gold); font-size: 11px; }
+#pedia-body .infrastructure-airport-controls input, #pedia-body .infrastructure-airport-controls select { display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; background: #131e2a; color: var(--ink); font: inherit; font-size: 13px; }
+#pedia-body .infrastructure-direction { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-height: 44px; padding: 5px 10px; border: 1px solid var(--gold); border-radius: 4px; background: rgba(201,164,92,.12); color: var(--ink); cursor: pointer; }
+#pedia-body .infrastructure-direction small { color: var(--ink-dim); font-size: 10px; }
+#pedia-body .infrastructure-result-status { margin: 10px 0; color: var(--gold-bright); }
+#pedia-body .infrastructure-airport-table, #pedia-body .infrastructure-port-table { table-layout: fixed; min-width: 0; max-width: 100%; margin: 8px 0 12px; overflow-wrap: anywhere; }
+#pedia-body .infrastructure-airport-table caption, #pedia-body .infrastructure-port-table caption { padding: 0 0 7px; color: var(--gold-bright); text-align: left; }
+#pedia-body .infrastructure-airport-table th:first-child { width: 30%; }
+#pedia-body .infrastructure-airport-table th:nth-child(2) { width: 12%; }
+#pedia-body .infrastructure-airport-table thead th { color: var(--gold-bright); }
+#pedia-body .infrastructure-airport-table tbody tr, #pedia-body .infrastructure-port-table tbody tr { background: rgba(20,32,43,.32); }
+#pedia-body .infrastructure-airport-table tbody th, #pedia-body .infrastructure-airport-table tbody td,
+#pedia-body .infrastructure-port-table tbody th, #pedia-body .infrastructure-port-table tbody td { min-width: 0; padding: 9px 7px; }
+#pedia-body .infrastructure-airport-name, #pedia-body .infrastructure-airport-en { display: block; }
+#pedia-body .infrastructure-airport-name { color: var(--gold-bright); font-size: 14px; }
+#pedia-body .infrastructure-airport-en { margin: 3px 0; color: var(--ink); font-family: var(--sans); letter-spacing: 0; }
+#pedia-body .infrastructure-airport-table small { display: block; margin-top: 4px; color: var(--ink-dim); font-family: var(--sans); font-size: 10px; font-weight: normal; letter-spacing: 0; }
+#pedia-body .infrastructure-metric b { display: block; color: var(--gold-bright); white-space: normal; }
+#pedia-body .sort-indicator { padding-left: 4px; }
+#pedia-body .infrastructure-empty td { padding: 20px; text-align: center; }
+#pedia-body .infrastructure-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 12px 0; }
+#pedia-body .infrastructure-pagination button { box-sizing: border-box; min-width: 44px; min-height: 44px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 4px; background: rgba(201,164,92,.08); color: var(--ink); cursor: pointer; }
+#pedia-body .infrastructure-pagination button[aria-current="page"] { border-color: var(--gold-bright); background: rgba(201,164,92,.25); color: var(--gold-bright); }
+#pedia-body .infrastructure-pagination button:disabled { opacity: .45; cursor: default; }
+#pedia-body .infrastructure-port-table th:first-child { width: 18%; }
+#pedia-body .infrastructure-port-table th:nth-child(2) { width: 16%; }
+#pedia-body .infrastructure-port-table th:nth-child(3), #pedia-body .infrastructure-port-table th:nth-child(4) { width: 18%; }
+#pedia-body .infrastructure-port-table tbody th code { display: block; margin-top: 4px; }
+#pedia-body .infrastructure-port-totals { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+#pedia-body .infrastructure-port-totals p { min-width: 0; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 5px; }
+#pedia-body .infrastructure-status { padding: 14px; border: 1px solid var(--line); border-radius: 5px; }
+
+@media (max-width: 700px) {
+  #pedia-body .infrastructure-section-head { flex-direction: column; }
+  #pedia-body .infrastructure-layer-link { width: 100%; max-width: none; }
+  #pedia-body .infrastructure-class-list { grid-template-columns: minmax(0,1fr); }
+  #pedia-body .infrastructure-airport-controls { grid-template-columns: minmax(0,1fr); padding: 10px; }
+  #pedia-body [data-infrastructure-source] { display: inline-flex; align-items: center; min-height: 44px; }
+  #pedia-body .infrastructure-airport-table, #pedia-body .infrastructure-airport-table tbody,
+  #pedia-body .infrastructure-port-table, #pedia-body .infrastructure-port-table tbody { display: block; width: 100%; }
+  #pedia-body .infrastructure-airport-table thead, #pedia-body .infrastructure-port-table thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  #pedia-body .infrastructure-airport-table tbody tr, #pedia-body .infrastructure-port-table tbody tr { display: block; box-sizing: border-box; width: 100%; margin: 0 0 12px; padding: 10px; border: 1px solid var(--line); border-radius: 5px; }
+  #pedia-body .infrastructure-airport-table tbody th, #pedia-body .infrastructure-airport-table tbody td,
+  #pedia-body .infrastructure-port-table tbody th, #pedia-body .infrastructure-port-table tbody td { display: grid; grid-template-columns: minmax(0,1fr); gap: 4px; width: auto; padding: 7px 4px; border: 0; border-bottom: 1px solid rgba(201,164,92,.14); text-align: left; }
+  #pedia-body .infrastructure-airport-table tbody td:last-child, #pedia-body .infrastructure-port-table tbody td:last-child { border-bottom: 0; }
+  #pedia-body .infrastructure-airport-table [data-label]::before, #pedia-body .infrastructure-port-table [data-label]::before { content: attr(data-label); color: var(--gold); font-size: 11px; font-weight: normal; }
+  #pedia-body .infrastructure-port-totals { grid-template-columns: minmax(0,1fr); }
+}
