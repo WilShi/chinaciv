@@ -6,6 +6,7 @@ import { compact } from "./fmt.js";
 import { resourceValue } from "./model.js";
 import { mappedResourceSubtotals } from "./cityResources.js";
 import { buildCityCompare, normalizeCityCompareSet } from "./cityCompare.js";
+import { chinaDistrictsHtml } from "./districts.js";
 
 const num = (value, unit = "") => value == null || !Number.isFinite(value) ? "null / 未核验" : `${Number(value.toFixed(3)).toLocaleString("zh-CN")}${unit ? ` ${unit}` : ""}`;
 const share = (value) => value == null ? "null" : `${(value * 100).toFixed(2)}%`;
@@ -32,17 +33,7 @@ function citizensHtml(city, data, failed = false) {
 }
 
 function districtsHtml(city, data, failed = false) {
-  if (failed) return `<p class="adv-empty" data-optional-error>districts.json 请求失败；不重试、不把失败当成空城区。</p>`;
-  if (!data?.cities) return `<p class="adv-empty">districts.json 不可用；不生成城区。</p>`;
-  const row = data.cities[city.id];
-  if (!row) return `<p class="adv-empty" data-empty>该 Natural Earth 点没有审核连接的 NBS 25-2 行政区城市行。无岗位数据，不生成城区。</p>`;
-  const indicators = row.indicators;
-  return `<div data-official-city="${esc(row.adcode)}"><p class="cv-lead"><b>${esc(row.name)} · 行政区指标（包括市辖县）</b></p><table class="cv-official-table"><tbody>
-    <tr><th>地区生产总值 · 2024</th><td data-city-gdp="${indicators.gdp_million_cny ?? ""}">${num(indicators.gdp_million_cny, "百万 CNY")}</td></tr>
-    <tr><th>普通、职业本专科在校生 · 2024</th><td>${num(indicators.higher_education_students, "人")}</td></tr>
-    <tr><th>执业（助理）医师 · 2024</th><td>${num(indicators.doctors, "人")}</td></tr></tbody></table>
-    <p class="cv-note">来源 NBS 25-2。该表无城市人口，因此不计算人均 GDP；行政区统计不改变 Natural Earth 点的 pop_max。</p>
-    <p class="adv-empty" data-no-job-districts>districts=[]：没有雇主所在地行业岗位，不计算 LQ、专业化城区或城市徽章。这里不是“多元化城区”的结论。</p></div>`;
+  return chinaDistrictsHtml(city, data, failed);
 }
 
 function economyHtml(city, state) {

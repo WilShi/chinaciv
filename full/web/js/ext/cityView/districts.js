@@ -10,6 +10,7 @@ import { esc, int, pct } from "../../format.js";
 import { compact, money } from "./fmt.js";
 import { icon } from "../../ui/icon.js";
 import { hasIcon } from "../../icons.js";
+import { CHINA_DISTRICT_INDICATORS, chinaDistrictModel } from "./districtIndicators.js";
 
 // Icons the district catalog names (d-*) are not drawn yet; until they are, a near icon from the set stands in,
 // and canvas plaques without any icon get the letter in `mark`.
@@ -203,4 +204,43 @@ export function districtsHtml(m, ddata, mil) {
     </details>
     <p class="cv-note">${esc(ddata.vintage || "BLS QCEW")}, all ownerships (federal and state only for the Government plaza and Encampment). ×N = location quotient; ≥ = a lower bound (BLS withheld a county's figure).${
       mil && list.some((d) => d.military) ? ` Encampment tier: ${esc(typeof mil.vintage === "object" ? [mil.vintage.installations, mil.vintage.acs].filter(Boolean).join("; ") : mil.vintage || "")}.` : ""}</p>`;
+}
+
+const unavailable = () => "null / 不可用";
+const indicatorValue = (value) => value == null ? unavailable() : value.toLocaleString("zh-CN");
+const industryValue = (value) => value == null ? "null" : String(value);
+const industryRows = (value) => Array.isArray(value) ? value.length ? `[${value.length} 条记录]` : "[]" : unavailable();
+
+export function chinaDistrictsHtml(city, data, failed = false) {
+  const model = chinaDistrictModel(data, city?.id, failed);
+  if (model.status === "loading") return `<p class="cv-note" data-district-loading>加载行政区指标…</p>`;
+  if (model.status === "failed") return `<p class="adv-empty" data-optional-error>districts.json 请求失败；不重试、不把失败当成空城区。</p>`;
+  if (model.status === "unavailable") return `<p class="adv-empty" data-district-unavailable>districts.json 不可用；不生成城区。</p>`;
+  if (model.status === "missing") return `<p class="adv-empty" data-empty>该 Natural Earth 点没有审核连接的 NBS 25-2 行政区城市行。无岗位数据，不生成城区。</p>`;
+  if (model.status === "invalid") return `<p class="adv-empty" data-empty data-invalid-record>该城市的行政区记录格式无效；指标保持 null / 不可用，不生成城区或地图 plaque。</p>`;
+  const year = model.year ?? unavailable();
+  const rows = CHINA_DISTRICT_INDICATORS.map((indicator) => {
+    const value = model.indicators[indicator.key];
+    return `<tr><th scope="row">${esc(indicator.label)}</th><td data-district-indicator="${esc(indicator.key)}" data-value="${value ?? ""}" data-null="${value == null}">${esc(indicatorValue(value))}</td><td>${esc(indicator.unit)}</td></tr>`;
+  }).join("");
+  return `<div data-official-city="${esc(model.adcode || "")}" data-district-record="ready">
+    <p class="cv-lead"><b>${esc(model.name || unavailable())} · ${esc(String(year))} 行政区指标</b></p>
+    <dl class="cv-district-meta">
+      <div><dt>行政区名称</dt><dd>${esc(model.name || unavailable())}</dd></div>
+      <div><dt>adcode</dt><dd>${esc(model.adcode || unavailable())}</dd></div>
+      <div><dt>scope</dt><dd>${esc(model.scope || unavailable())}</dd></div>
+      <div><dt>统计范围</dt><dd>行政区包括市辖县；不是 NE 点人口或都市区指标。</dd></div>
+    </dl>
+    <table class="cv-official-table cv-district-indicators" aria-label="${esc(model.name || "城市")} ${esc(String(year))} 行政区指标">
+      <caption>已审核行政区指标 · ${esc(String(year))}</caption>
+      <thead><tr><th scope="col">指标</th><th scope="col">精确值</th><th scope="col">单位</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <p class="cv-note">来源：${esc(model.vintage || unavailable())}。GDP 单位为百万 CNY，医师单位为人，学生单位为名；缺失字段为 null / 不可用，真实 0 仍显示 0。不与 NE pop_max/pop_min 组成人均值，也不表示都市区。</p>
+    <div class="adv-empty cv-district-boundary" data-no-job-districts data-map-plaques="0">
+      <p><b>行业数据边界</b>：${esc(model.pendingReason || unavailable())}</p>
+      <p><code>emp=${esc(industryValue(model.industry.emp))}; top=${esc(industryRows(model.industry.top))}; districts=${esc(industryRows(model.industry.districts))}</code></p>
+      <p>不生成 LQ、strength、专业化城区、城市类型徽章或地图 plaque。空行业表不代表产业多元化。</p>
+    </div>
+  </div>`;
 }
