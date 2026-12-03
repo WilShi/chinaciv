@@ -6,13 +6,15 @@
 
 当前打包验收基线：**Phase 5AK + Phase 5AL recovery · 自包含 npm manifests、外部解压源码显式 prefix 测试、deterministic ZIP、真实 Help 下载与四图独立媒体审计的限定 Chromium 验收**
 
-当前 Almanac 验收基线：**Phase 5AP + Phase 5AN + Phase 5AM + Phase 5AJ · 七类真实资源目录与 Energy 联动、20 透镜/10 group、34 省目录及九页 deep links/history 的限定 Chromium 验收**
+当前 Almanac 验收基线：**Phase 5AW + Phase 5AP + Phase 5AN + Phase 5AM + Phase 5AJ · 真实交通设施/机场/港口与七类资源目录、既有地图联动、20 透镜/10 group、34 省目录及九页 deep links/history 的限定 Chromium 验收**
 
 当前 Art Gallery 验收基线：**Phase 5AQ + Phase 5AI · 98 canonical/35 alias 图标、安全 fallback、完整 SVG/Canvas/DPR 矩阵及真实 renderer 生命周期的限定 Chromium 验收**
 
-当前 Explorer 验收基线：**Phase 5AR · 真实字段过滤、列配置、null-last 排序、搜索、分页与版本化恢复的限定 Chromium 验收**
+当前 Explorer 验收基线：**Phase 5AU + Phase 5AR · 真实字段过滤、列配置、null-last 排序、搜索、分页、版本化恢复与当前全集安全 CSV 下载的限定 Chromium 验收**
 
 当前 City View Compare 验收基线：**Phase 5AS · NE 人口规模与 NBS 2024 行政区两组独立口径、null、peer 与 URL/history 的限定 Chromium 验收**
+
+当前 City View Districts 验收基线：**Phase 5AV · 审核行政区 GDP/医师/本专科生、正确单位、null/0 与无行业数据边界的限定 Chromium 验收**
 
 当前渲染诊断验收基线：**Phase 5AT · 真实 cache/RAF/warm-up/sprite 快照、DPR-only 修复、idle 与有限动画的限定 Chromium 验收**
 
@@ -232,6 +234,20 @@ python3 -m pipeline check
 ---
 
 ## 验收与复现证据
+
+### Phase 5AU–5AW 三路并行开发与联合验收
+
+三个独立 Kimi Code worktree 分别完成 Explorer 当前全集安全 CSV、City View Districts 审核行政区指标和 Almanac 真实交通设施目录，再由主线逐一审查 exitcode/diff/局部提交、cherry-pick 与组合复跑。5AU 保留稳定 ID、当前过滤/搜索/排序/可见列、null/0 与公式注入防护；5AV 正确区分行政区统计、NE 点和无行业岗位表；5AW 从现有生产数据派生道路、铁路、585 机场/65 CAAC 连接和 23 港口，复用共享 loader 与既有 roads/rail/hubs 图层。
+
+| 联合检查 | 主线实测 |
+|---|---:|
+| 组合 JS / 语法 / HTTP | **205/205 + MP4；246/246；124/124 PASS** |
+| full 生产契约 / 根 MVP | **16/16；15/15 PASS** |
+| 5AU / 5AV / 5AW | **27/27；27/27；92/92 Chromium** |
+| 5AR / 5AS / 5AP 直接回归 | **41/41；29/29；49/49 Chromium** |
+| 总计 / 独立媒体 | **265/265 Chromium；10/10 media PASS** |
+
+首次干净集成输出缺少 5AU before 报告，已保留原始失败并用真实基线证据 fixture + baseline/生产哈希校验修复，未跳过 after 断言。最终两路重型浏览器运行时，5AW/5AR 分别在 66 项和 34 项已通过后出现等待超时；原始日志与 exitcode 保留，未改产品断言或等待门限。随后以单 lane、相同代码/命令和独立输出完整复跑，与 5AS/5AP 一起全部通过。详见 [5AU](full/docs/PHASE5AU_REPORT.md)、[5AV](full/docs/PHASE5AV_REPORT.md)、[5AW](full/docs/PHASE5AW_REPORT.md) 和 [主线联合验收报告](full/docs/PHASE5AU_5AW_INTEGRATION.md)。本批未改生产 JSON，不冒称完整图表/brush、行业 LQ/城区、路线长度/OD、港口坐标、完整 Almanac、全国数据、公开地图合规、非 Chromium、真实屏幕阅读器、完整离线重建或远程 CI 已完成；没有 push 或部署。
 
 ### Phase 5AR–5AT 三路并行开发与联合验收
 
@@ -506,6 +522,10 @@ node web/dev/trailer/mp4.test.js
 
 ### 主要报告
 
+- [Phase 5AU–5AW：三路并行开发的主线集成与联合验收](full/docs/PHASE5AU_5AW_INTEGRATION.md)
+- [Phase 5AU：Explorer 当前全集的安全 CSV 导出](full/docs/PHASE5AU_REPORT.md)
+- [Phase 5AV：City View Districts 行政区指标与无行业数据语义](full/docs/PHASE5AV_REPORT.md)
+- [Phase 5AW：Almanac 真实交通设施目录与既有地图联动](full/docs/PHASE5AW_REPORT.md)
 - [Phase 5AR–5AT：三路并行开发的主线集成与联合验收](full/docs/PHASE5AR_5AT_INTEGRATION.md)
 - [Phase 5AR：Explorer 真实字段过滤、列、排序与恢复](full/docs/PHASE5AR_REPORT.md)
 - [Phase 5AS：City View Compare 两组真实口径](full/docs/PHASE5AS_REPORT.md)

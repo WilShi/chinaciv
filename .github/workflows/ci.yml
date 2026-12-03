@@ -138,6 +138,36 @@ jobs:
         env:
           CHINACIV_OUT: ${{ github.workspace }}/out
         run: npm run test:browser:phase5aq
+      - name: Real Chromium Phase 5AR Explorer fields, filters, columns and recovery
+        working-directory: full
+        env:
+          CHINACIV_OUT: ${{ github.workspace }}/out
+        run: npm run test:browser:phase5ar
+      - name: Real Chromium Phase 5AS City View Compare metric scopes and history
+        working-directory: full
+        env:
+          CHINACIV_OUT: ${{ github.workspace }}/out
+        run: npm run test:browser:phase5as
+      - name: Real Chromium Phase 5AT render cache, idle and finite-animation diagnostics
+        working-directory: full
+        env:
+          CHINACIV_OUT: ${{ github.workspace }}/out
+        run: npm run test:browser:phase5at
+      - name: Real Chromium Phase 5AU full-result Explorer CSV downloads
+        working-directory: full
+        env:
+          CHINACIV_OUT: ${{ github.workspace }}/out
+        run: npm run test:browser:phase5au
+      - name: Real Chromium Phase 5AV Districts indicators and independent JPEG audit
+        working-directory: full
+        env:
+          CHINACIV_OUT: ${{ github.workspace }}/out
+        run: npm run test:browser:phase5av
+      - name: Real Chromium Phase 5AW infrastructure catalogue, shared loader and map links
+        working-directory: full
+        env:
+          CHINACIV_OUT: ${{ github.workspace }}/out
+        run: npm run test:browser:phase5aw
       - name: Real Chromium Phase 5AB search, entity navigation and JPEG acceptance
         working-directory: full
         env:

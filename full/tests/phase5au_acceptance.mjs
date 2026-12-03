@@ -12,7 +12,19 @@ const DOWNLOADS = path.join(OUT, "downloads");
 const DATA_FILES = ["states", "cities", "admin_areas", "resources", "infrastructure", "disasters"];
 const productionText = Object.fromEntries(await Promise.all(DATA_FILES.map(async (name) => [name, await readFile(path.join(ROOT, `web/data/${name}.json`), "utf8")])));
 const cities = JSON.parse(productionText.cities), areas = JSON.parse(productionText.admin_areas).areas;
-const before = JSON.parse(await readFile(path.join(OUT, "phase5au-before-report.json"), "utf8"));
+const beforePath = path.join(OUT, "phase5au-before-report.json");
+let beforeText;
+try {
+  beforeText = await readFile(beforePath, "utf8");
+} catch (error) {
+  if (error.code !== "ENOENT") throw error;
+  // Clean integrated/CI checkouts cannot rerun the removed UI. Reuse the authentic pinned-Chromium
+  // baseline observation, while the assertion below still rechecks every relevant production hash.
+  beforeText = await readFile(path.join(ROOT, "tests/fixtures/phase5au-before-report.json"), "utf8");
+  await mkdir(OUT, { recursive: true });
+  await writeFile(beforePath, beforeText);
+}
+const before = JSON.parse(beforeText);
 const sha = (value) => createHash("sha256").update(value).digest("hex");
 const results = [], downloads = [], consoleErrors = [], failedRequests = [], externalRequests = [];
 let browser = null, failure = null, downloadEvents = 0, fieldComparisons = 0;
@@ -188,7 +200,9 @@ async function instrumentUrls(page) {
 
 try {
   await mkdir(DOWNLOADS, { recursive: true });
-  check("before audit passed and production bytes remain identical", before.pass === true && DATA_FILES.every((name) => before.productionSha256[name] === sha(productionText[name])),
+  check("before audit passed and production bytes remain identical", before.pass === true
+    && before.baseline === "a7b9cf9b776585c4eb354c49574a82b92acb4a2e"
+    && DATA_FILES.every((name) => before.productionSha256[name] === sha(productionText[name])),
     Object.fromEntries(DATA_FILES.map((name) => [name, sha(productionText[name])])));
   browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
   check("Phase 5AU uses real unmodified Chromium 149", browser.version().startsWith("149."), browser.version());
