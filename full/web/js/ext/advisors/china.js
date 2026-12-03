@@ -5,6 +5,7 @@ import {
   formatExplorerValue, getExplorerField, paginateExplorerRows, persistExplorerState, restoreExplorerState,
   selectExplorerRows, validateExplorerFilter,
 } from "./explorerCore.js";
+import { buildExplorerExport, downloadExplorerExport } from "./explorerExport.js";
 
 const fmt = (v, unit = "") => v == null || !Number.isFinite(v) ? "null / 未覆盖" : `${Number(v.toFixed(3)).toLocaleString("zh-CN")}${unit ? ` ${unit}` : ""}`;
 const txt = (v) => esc(v ?? "null / 未覆盖");
@@ -264,6 +265,8 @@ function explorer(ctx) {
     <div class="adv-row"><label class="adv-select">数据层级 <select data-explorer-level aria-label="Explorer 数据层级">${model.order.map((id) => `<option value="${id}">${esc(model.levels[id].label)}</option>`).join("")}</select></label></div>
     <div class="adv-tsearch"><input type="search" data-explorer-query aria-label="搜索当前层级的中英文名称、别名或 ID" placeholder="搜索中文 / English / ID"><span class="cnt" data-explorer-count aria-live="polite"></span></div>
     <div class="adv-row"><details class="adv-cols" data-explorer-columns><summary class="adv-mini">字段 / 列（增删）</summary><div class="adv-cols-pop" data-explorer-column-list></div></details><button type="button" class="adv-mini" data-explorer-reset-columns>重置列</button></div>
+    <div class="adv-row"><button type="button" class="adv-mini" data-explorer-export>下载当前结果 CSV</button><span class="adv-note" data-explorer-export-summary></span></div>
+    <p class="adv-note" role="status" aria-live="polite" data-explorer-export-status></p>
     <div class="adv-fbuild"><label class="adv-select">过滤字段 <select data-explorer-filter-field aria-label="过滤字段"></select></label><label class="adv-select">比较 <select data-explorer-op aria-label="过滤比较操作"></select></label><label class="adv-select">值 <input type="text" data-explorer-filter-value aria-label="过滤值" autocomplete="off"></label><button type="button" class="adv-mini" data-explorer-apply-filter>应用过滤</button><button type="button" class="adv-mini" data-explorer-clear-filter>清除过滤</button></div>
     <p class="adv-empty" role="alert" data-explorer-filter-error></p><p class="adv-note" data-explorer-active-filter></p>
     <div class="adv-row"><label class="adv-select">排序字段 <select data-explorer-sort aria-label="排序字段"></select></label><label class="adv-select">方向 <select data-explorer-direction aria-label="排序方向"><option value="asc">升序</option><option value="desc">降序</option></select></label></div>
@@ -341,6 +344,11 @@ function explorer(ctx) {
     const paged = paginateExplorerRows(rows, state.page);
     state.page = paged.page;
     $("[data-explorer-count]").textContent = `${rows.length.toLocaleString("zh-CN")} / ${current.rows.length.toLocaleString("zh-CN")} 条`;
+    $("[data-explorer-export]").disabled = rows.length === 0;
+    $("[data-explorer-export-summary]").textContent = rows.length
+      ? `导出全部 ${rows.length.toLocaleString("zh-CN")} 条当前结果（跨 ${paged.totalPages} 页；本页 ${paged.start}–${paged.end}），按当前排序，含稳定行 ID 与 ${state.columns.length} 个可见列；null 为空，0 保留为 0。`
+      : "当前结果 0 条，没有可下载记录；请调整搜索或过滤。null 为空，真实 0 不会转为空。";
+    $("[data-explorer-export-status]").textContent = "";
     const activeFilter = state.filter ? getExplorerField(current, state.filter.field) : null;
     $("[data-explorer-active-filter]").textContent = activeFilter ? `当前过滤：${activeFilter.label} ${state.filter.op} ${state.filter.value}；null 不参与该字段比较。` : "当前无字段过滤；空输入不会被当作无过滤。";
     const table = $("[data-explorer-table]");
@@ -402,6 +410,13 @@ function explorer(ctx) {
   sortField.onchange = () => { state.sort.field = sortField.value; state.page = 1; renderResults(); };
   sortDirection.onchange = () => { state.sort.direction = sortDirection.value; state.page = 1; renderResults(); };
   $("[data-explorer-reset-columns]").onclick = () => { state.columns = [...level().defaults]; state.page = 1; renderColumns(); renderMetadata(); renderResults(); };
+  $("[data-explorer-export]").onclick = () => {
+    const current = level(), rows = selectExplorerRows(current, state);
+    if (!rows.length) return;
+    const result = buildExplorerExport(current, state, rows);
+    downloadExplorerExport(result);
+    $("[data-explorer-export-status]").textContent = `已生成 ${result.filename}：${result.rowCount.toLocaleString("zh-CN")} 条记录、${result.columns.length} 列（含稳定行 ID）。`;
+  };
   $("[data-explorer-previous]").onclick = () => { if (state.page > 1) { state.page--; renderResults(); } };
   $("[data-explorer-next]").onclick = () => { state.page++; renderResults(); };
   renderLevel();
