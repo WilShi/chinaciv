@@ -324,6 +324,14 @@
 .adv-logs { display: inline-flex; gap: 10px; }
 .adv-fieldinfo p { margin: 3px 0; font-size: 11.5px; color: var(--ink-dim); }
 .adv-fieldinfo b { color: var(--ink); }
+.adv-scatter { margin: 10px 0 12px; padding-top: 10px; border-top: 1px solid rgba(201,164,92,.18); }
+.adv-scatter h4 { margin: 0 0 4px; color: var(--gold-bright); font: 14px var(--serif); }
+.adv-scatter .adv-axes select { max-width: min(220px, calc(100vw - 150px)); }
+.adv-scatter-canvas { display: block; width: 100%; max-width: 720px; height: auto; aspect-ratio: 2; border: 1px solid var(--line); border-radius: 4px; touch-action: pan-y; }
+.adv-scatter-canvas[hidden] { display: none; }
+.adv-scatter-canvas:focus { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+.adv-scatter-current { min-height: 2.8em; margin: 6px 0; color: var(--ink); font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+.adv-scatter [data-explorer-chart-metadata] { margin: 4px 0 8px; }
 
 /* ---------- map tooltip for the dashboards' own marks ---------- */
 .adv-maptip {

@@ -6,6 +6,7 @@ import {
   selectExplorerRows, validateExplorerFilter,
 } from "./explorerCore.js";
 import { buildExplorerExport, downloadExplorerExport } from "./explorerExport.js";
+import { createExplorerChart } from "./explorerChart.js";
 
 const fmt = (v, unit = "") => v == null || !Number.isFinite(v) ? "null / 未覆盖" : `${Number(v.toFixed(3)).toLocaleString("zh-CN")}${unit ? ` ${unit}` : ""}`;
 const txt = (v) => esc(v ?? "null / 未覆盖");
@@ -271,6 +272,7 @@ function explorer(ctx) {
     <p class="adv-empty" role="alert" data-explorer-filter-error></p><p class="adv-note" data-explorer-active-filter></p>
     <div class="adv-row"><label class="adv-select">排序字段 <select data-explorer-sort aria-label="排序字段"></select></label><label class="adv-select">方向 <select data-explorer-direction aria-label="排序方向"><option value="asc">升序</option><option value="desc">降序</option></select></label></div>
     <details data-explorer-metadata><summary class="adv-mini">当前列的中文口径、单位、来源、年份与适用范围</summary><div class="adv-fieldinfo" data-explorer-field-info></div></details>
+    <div data-explorer-chart-host></div>
     <div style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain" data-explorer-table-wrap><table data-explorer-table><caption class="sr-only">Explorer 真实记录；每页最多 ${EXPLORER_PAGE_SIZE} 条</caption><thead></thead><tbody></tbody></table></div>
     <div class="adv-row" data-explorer-page><button type="button" class="adv-mini" data-explorer-previous>上一页</button><span class="adv-note" data-explorer-page-label></span><button type="button" class="adv-mini" data-explorer-next>下一页</button></div>
     <p class="adv-note">点击名称使用真实省级选择、城市点或行政区几何框选与高亮。表格每页最多 ${EXPLORER_PAGE_SIZE} 行，不一次挂载全国县级 DOM。</p>
@@ -338,9 +340,14 @@ function explorer(ctx) {
     else fly(app, { ...row.ref, id: row.id, name: row.name });
   }
 
+  const chart = createExplorerChart($("[data-explorer-chart-host]"), {
+    onActivate: (id) => selectRow(level().rows.find((row) => row.id === id)),
+  });
+
   function renderResults() {
     const current = level();
     const rows = selectExplorerRows(current, state);
+    chart.render(current, state);
     const paged = paginateExplorerRows(rows, state.page);
     state.page = paged.page;
     $("[data-explorer-count]").textContent = `${rows.length.toLocaleString("zh-CN")} / ${current.rows.length.toLocaleString("zh-CN")} 条`;
