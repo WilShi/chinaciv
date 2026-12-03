@@ -6,15 +6,17 @@
 
 当前打包验收基线：**Phase 5AK + Phase 5AL recovery · 自包含 npm manifests、外部解压源码显式 prefix 测试、deterministic ZIP、真实 Help 下载与四图独立媒体审计的限定 Chromium 验收**
 
-当前 Almanac 验收基线：**Phase 5AW + Phase 5AP + Phase 5AN + Phase 5AM + Phase 5AJ · 真实交通设施/机场/港口与七类资源目录、既有地图联动、20 透镜/10 group、34 省目录及九页 deep links/history 的限定 Chromium 验收**
+当前 Almanac 验收基线：**Phase 5AY + Phase 5AW + Phase 5AP + Phase 5AN + Phase 5AM + Phase 5AJ · 851 条 USGS 物理事件、真实交通设施/机场/港口与七类资源目录、既有地图联动、20 透镜/10 group、34 省目录及九页 deep links/history 的限定 Chromium 验收**
 
 当前 Art Gallery 验收基线：**Phase 5AQ + Phase 5AI · 98 canonical/35 alias 图标、安全 fallback、完整 SVG/Canvas/DPR 矩阵及真实 renderer 生命周期的限定 Chromium 验收**
 
-当前 Explorer 验收基线：**Phase 5AU + Phase 5AR · 真实字段过滤、列配置、null-last 排序、搜索、分页、版本化恢复与当前全集安全 CSV 下载的限定 Chromium 验收**
+当前 Explorer 验收基线：**Phase 5AX + Phase 5AU + Phase 5AR · 真实字段过滤、列配置、null-last 排序、搜索、分页、版本化恢复、当前全集安全 CSV 下载及全结果数值散点图的限定 Chromium 验收**
 
 当前 City View Compare 验收基线：**Phase 5AS · NE 人口规模与 NBS 2024 行政区两组独立口径、null、peer 与 URL/history 的限定 Chromium 验收**
 
 当前 City View Districts 验收基线：**Phase 5AV · 审核行政区 GDP/医师/本专科生、正确单位、null/0 与无行业数据边界的限定 Chromium 验收**
+
+当前中国报告验收基线：**Phase 5AZ · 2020 普查人口、2024(r) 百万 CNY GDP、NBS 2024 三次产业就业、同口径排行榜及失业/科技/文化诚实 null 的限定 Chromium 验收**
 
 当前渲染诊断验收基线：**Phase 5AT · 真实 cache/RAF/warm-up/sprite 快照、DPR-only 修复、idle 与有限动画的限定 Chromium 验收**
 
@@ -234,6 +236,20 @@ python3 -m pipeline check
 ---
 
 ## 验收与复现证据
+
+### Phase 5AX–5AZ 三路并行开发与联合验收
+
+三个独立 Kimi Code worktree 分别完成 Explorer 全结果数值散点图、Almanac 851 条 USGS 物理事件目录和中国 top-bar 报告口径修复，再由主线逐一审查 exitcode/diff/局部提交、独立预合并复跑、cherry-pick 与组合验收。5AX 保留稳定 ID、0/负数/null、linear/log 排除计数、键盘点导航、地图选择、5AR 状态与 5AU CSV 字节契约；5AY 复用共享 disasters loader 和既有 earthquakes 图层，提供真实搜索/筛选/排序/分页；5AZ 严格分离 2024(r) GDP、2020 普查人口与 NBS 2024 就业，不生成跨年份人均、增长、失业或城市行业结论。
+
+| 联合检查 | 主线实测 |
+|---|---:|
+| 组合 JS / 语法 / HTTP | **239/239 + MP4；261/261；127/127 PASS** |
+| full 生产契约 / 根 MVP | **16/16；15/15 PASS** |
+| 5AX / 5AY / 5AZ | **40/40；82/82；66/66 Chromium** |
+| 5AU / 5AW / 5Y 直接回归 | **27/27；92/92；68/68 Chromium** |
+| 总计 / 独立媒体 | **375/375 Chromium；12/12 media PASS** |
+
+两条重型浏览器 lane 均完成，无需隔离恢复。5AX 的干净输出使用基线真实 before 报告与上海 CSV fixture，并强制原 baseline ID 和两份证据的精确 SHA-256；所有 after 功能与 CSV 字节断言仍实际执行。详见 [5AX](full/docs/PHASE5AX_REPORT.md)、[5AY](full/docs/PHASE5AY_REPORT.md)、[5AZ](full/docs/PHASE5AZ_REPORT.md) 和 [主线联合验收报告](full/docs/PHASE5AX_5AZ_INTEGRATION.md)。本批未改生产 JSON，不冒称点大小/颜色、brush、单事件定位、灾害损失/死亡/风险、完整 Almanac、全国数据、公开地图合规、非 Chromium、完整离线重建或远程 CI 已完成；没有 push 或部署。
 
 ### Phase 5AU–5AW 三路并行开发与联合验收
 
@@ -522,6 +538,10 @@ node web/dev/trailer/mp4.test.js
 
 ### 主要报告
 
+- [Phase 5AX–5AZ：三路并行开发的主线集成与联合验收](full/docs/PHASE5AX_5AZ_INTEGRATION.md)
+- [Phase 5AX：Explorer 全结果真实数值散点图](full/docs/PHASE5AX_REPORT.md)
+- [Phase 5AY：Almanac 851 条 USGS 物理事件目录](full/docs/PHASE5AY_REPORT.md)
+- [Phase 5AZ：中国 top-bar 报告的真实口径与排行榜](full/docs/PHASE5AZ_REPORT.md)
 - [Phase 5AU–5AW：三路并行开发的主线集成与联合验收](full/docs/PHASE5AU_5AW_INTEGRATION.md)
 - [Phase 5AU：Explorer 当前全集的安全 CSV 导出](full/docs/PHASE5AU_REPORT.md)
 - [Phase 5AV：City View Districts 行政区指标与无行业数据语义](full/docs/PHASE5AV_REPORT.md)

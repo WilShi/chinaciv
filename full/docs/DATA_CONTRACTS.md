@@ -1,4 +1,4 @@
-# ChinaCiv data contracts through Phase 5AM
+# ChinaCiv data contracts through Phase 5AZ
 
 All JSON is deterministic UTF-8 with sorted keys and no generation timestamp. `null` means unavailable/not covered, never zero. Coordinates are projected map kilometres with y down unless a field explicitly says longitude/latitude.
 
@@ -61,6 +61,7 @@ An 80-row array sorted by Natural Earth `pop_max` descending. Each row has:
 - `nation.population` and `nation.gdp` are sums of the 31 covered mainland rows only.
 - Five original yield definitions remain. Gold uses `unit: "million_cny"`; primary/secondary employment yields use national NBS control-row counts, not a re-sum of provincial records. Unsupported worker-based yields remain null.
 - `official` contains the national NBS control rows for employment, income, freight and census models, plus `nbs_yearbook_2024_sum_31_provinces` for the explicitly separate provincial sum. Provincial sums are not substituted for a published national total.
+- Phase 5AZ's pure China report model requires `gold.unit=million_cny` and the actual production GDP vintage, keeps 2024(r) GDP separate from the 2020 census denominator, and ranks only the 31 compatible mainland provincial records. Population reports distinguish those records from 80 Natural Earth `pop_max` points. NBS 2024 employment uses the national control and same-year/same-unit provincial counts only. Science, culture and unemployment remain `null / 待接入` without empty rankings or unsupported growth, per-capita, city-industry or labour-force conclusions.
 - `industries: {}` rather than invented industry labels. `coverage` records selected NE cities, reviewed administrative-city joins and total NBS 25-2 source rows.
 
 ## `lenses.json`
@@ -109,6 +110,7 @@ Version 2, `kind: "recorded_physical_earthquakes"`, `status: "partial_phase_3"`.
 - The cached query has 2,641 rows; 851 events whose points fall inside reviewed province polygons are emitted, sorted by time/ID and deduplicated. Event fields include USGS ID/time/year, magnitude/type, depth km, place, coordinates, projected point/cell/province, `event_kind` and source.
 - `summary` recomputes total/year/province/cell counts, maximum magnitude and depth range. It does not summarize declarations or impacts.
 - `unavailable.declarations`, `losses`, `deaths`, and `fema_equivalent` are all null. The note explicitly distinguishes recorded physical events from disaster declarations, losses, deaths and FEMA semantics.
+- Phase 5AY derives the Almanac Events catalogue directly from all 851 production events and real sources through the same `app.loadData("disasters")` Promise used by the map. It preserves every stable USGS ID and original record order, exact UTC strings, published magnitude scales, depth kilometres, review status and query bounds. Search/year/magnitude/depth filters, stable null-last sorting and bounded pagination never turn null into zero. The only map action adds the existing `layers=earthquakes` hash while preserving compatible state; no event-selection URL, single-event coordinate, loss, death, declaration or risk contract is introduced.
 
 ## `sources.json`
 
@@ -215,11 +217,12 @@ Version 2, `status: "partial_phase_4a"`, `year: 2024`, `sources: ["nbs_yearbook_
 
 The frontend keeps the original lazy/eager loading, extension registration, City View, Advisors + Explorer, art gallery, trailer maker, sharing, URL state and packaging paths. Missing-data destinations render explicit explanations instead of US sample metrics.
 
-## Explorer derived-view and CSV contract (Phase 5AR / Phase 5AU)
+## Explorer derived-view, scatterplot and CSV contract (Phase 5AR / Phase 5AU / Phase 5AX)
 
 - Explorer rows are derived from existing production records without changing their JSON. Numeric/text filters, normalized search, deterministic columns, null-last sorting and bounded pagination operate on one schema-driven model; null is never converted to zero and county geometry does not acquire province/city statistics.
 - Phase 5AU exports every row returned by the current filter/search/sort model, not only the visible page. The CSV contains a stable `row.id` first column followed by the currently visible fields in their displayed order, with real Chinese labels, keys and units. UTF-8 BOM and CRLF are explicit; quotes, commas and embedded CR/LF are escaped. Text beginning with optional whitespace followed by `=`, `+`, `-` or `@` is prefixed against spreadsheet formula execution, while finite numeric values—including negative numbers and real zero—remain numeric. Null and non-finite values are empty, never `undefined`, `NaN` or `Infinity`.
-- Downloads use a local Blob/object URL with revocation and a level-token-only filename. They do not call an external service or alter Explorer storage, pagination, selection or advisor hash. Chart encodings, brushing and unsupported public local measures remain outside this contract.
+- Downloads use a local Blob/object URL with revocation and a level-token-only filename. They do not call an external service or alter Explorer storage, pagination, selection or advisor hash.
+- Phase 5AX derives a bounded Canvas scatterplot from the full current `selectExplorerRows` result and actual numeric schema, never from only the 100-row table page. Points retain stable row IDs, original order, field labels/units/sources/years/scopes and raw values. Linear scales preserve real zero and negatives; null/non-finite values are excluded and counted. Log scales accept only strictly positive X/Y pairs and separately report zero and negative exclusions without absolute values or pseudo-offsets. Empty, all-missing, single-point and constant-axis states remain explicit and finite. Keyboard/hover point activation reuses the existing Explorer map selection without changing localStorage v1, CSV bytes, table pagination or advisor hash. Point size/colour encoding, brushing, chart export and unsupported local measures remain outside this contract.
 
 ## Browser optional-data lifecycle (Phase 5AL)
 

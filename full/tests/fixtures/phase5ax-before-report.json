@@ -1,0 +1,79 @@
+{
+  "phase": "Phase 5AX",
+  "mode": "before",
+  "baseline": "8640cfb4beebff0c616a15df24bca8e3504954a5",
+  "browser": "149.0.7827.55",
+  "assertions": 8,
+  "passed": 8,
+  "failed": 0,
+  "pass": true,
+  "failure": null,
+  "results": [
+    {
+      "name": "before uses real unmodified Chromium 149",
+      "pass": true,
+      "evidence": "149.0.7827.55"
+    },
+    {
+      "name": "before local production server is ready",
+      "pass": true,
+      "evidence": "http://127.0.0.1:40491"
+    },
+    {
+      "name": "before Explorer has only its real bounded table and CSV entry, with no chart",
+      "pass": true,
+      "evidence": {
+        "tableCount": 1,
+        "rowCount": 34,
+        "exportCount": 1,
+        "chartCount": 0
+      }
+    },
+    {
+      "name": "before keeps exact Phase5AR localStorage v1 shape and advisor hash",
+      "pass": true,
+      "evidence": {
+        "version": 1,
+        "stateKeys": [
+          "level",
+          "query",
+          "columns",
+          "filter",
+          "sort",
+          "page"
+        ],
+        "hash": "#at=1436,2129,-0.02&advisor=explorer"
+      }
+    },
+    {
+      "name": "before real Shanghai row retains Chinese identity, zero and exact official GDP",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "before Phase5AU real CSV download succeeds",
+      "pass": true,
+      "evidence": {
+        "filename": "chinaciv-explorer-cities.csv",
+        "bytes": 471,
+        "sha256": "cb3208a949b535151d592cebea6e5a1809a41957d75618582045fb61160d010b"
+      }
+    },
+    {
+      "name": "before table activation uses existing real city selection",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "before has no console/page errors or failed requests",
+      "pass": true,
+      "evidence": {
+        "consoleErrors": [],
+        "failedRequests": []
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "jpeg": []
+}

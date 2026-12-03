@@ -168,6 +168,21 @@ jobs:
         env:
           CHINACIV_OUT: ${{ github.workspace }}/out
         run: npm run test:browser:phase5aw
+      - name: Real Chromium Phase 5AX Explorer full-result scatterplot and independent JPEG audit
+        working-directory: full
+        env:
+          CHINACIV_OUT: ${{ github.workspace }}/out
+        run: npm run test:browser:phase5ax
+      - name: Real Chromium Phase 5AY USGS event catalogue, loader lifecycle and map links
+        working-directory: full
+        env:
+          CHINACIV_OUT: ${{ github.workspace }}/out
+        run: npm run test:browser:phase5ay
+      - name: Real Chromium Phase 5AZ China report semantics and independent JPEG audit
+        working-directory: full
+        env:
+          CHINACIV_OUT: ${{ github.workspace }}/out
+        run: npm run test:browser:phase5az
       - name: Real Chromium Phase 5AB search, entity navigation and JPEG acceptance
         working-directory: full
         env:

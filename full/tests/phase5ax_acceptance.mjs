@@ -10,8 +10,23 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.resolve(process.env.CHINACIV_OUT || path.join(ROOT, "out"), "progress", "phase5ax");
 const MEDIA = path.join(OUT, "media");
 const jpegNames = ["phase5ax-desktop-log-cities.jpg", "phase5ax-mobile-390-shanghai.jpg"];
-const before = JSON.parse(await readFile(path.join(OUT, "phase5ax-before-report.json"), "utf8"));
-const beforeCsv = await readFile(path.join(OUT, "phase5ax-before-shanghai.csv"));
+async function authenticBaseline(file) {
+  const output = path.join(OUT, file);
+  try {
+    return await readFile(output);
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    // A clean integrated/CI output cannot rerun the removed UI. Preserve and reuse the authentic
+    // pinned-Chromium baseline; the first after assertion verifies its exact bytes and baseline ID.
+    const bytes = await readFile(path.join(ROOT, "tests/fixtures", file));
+    await mkdir(OUT, { recursive: true });
+    await writeFile(output, bytes);
+    return bytes;
+  }
+}
+const beforeText = await authenticBaseline("phase5ax-before-report.json");
+const beforeCsv = await authenticBaseline("phase5ax-before-shanghai.csv");
+const before = JSON.parse(beforeText.toString("utf8"));
 const results = [], captures = new Map(), finalFrames = [];
 const consoleErrors = [], failedRequests = [], externalRequests = [];
 const sha = (value) => createHash("sha256").update(value).digest("hex");
@@ -152,7 +167,9 @@ try {
   await Promise.all(jpegNames.map((name) => unlink(path.join(MEDIA, name)).catch(() => {})));
   check("authentic unmodified before audit and real CSV baseline are available", before.pass === true && before.mode === "before"
     && before.baseline === "8640cfb4beebff0c616a15df24bca8e3504954a5" && before.assertions === 8 && before.jpeg.length === 0
-    && beforeCsv[0] === 0xef && beforeCsv[1] === 0xbb && beforeCsv[2] === 0xbf, { beforeAssertions: before.assertions, csvSha256: sha(beforeCsv) });
+    && sha(beforeText) === "6ae3f3f39a213cf4b29f9c3721eaf810120252a1360b5d39a31e9e1d76c5e173"
+    && sha(beforeCsv) === "cb3208a949b535151d592cebea6e5a1809a41957d75618582045fb61160d010b"
+    && beforeCsv[0] === 0xef && beforeCsv[1] === 0xbb && beforeCsv[2] === 0xbf, { beforeAssertions: before.assertions, beforeSha256: sha(beforeText), csvSha256: sha(beforeCsv) });
   browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
   check("Phase5AX uses real unmodified Chromium 149", browser.version().startsWith("149."), browser.version());
   const probe = await browser.newPage(); let serverReady = false;
