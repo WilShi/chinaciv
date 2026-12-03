@@ -15,14 +15,14 @@
 //   makePattern(ctx, key, sizePx, dpr, paint) → CanvasPattern   a cached repeating tile of sizePx css px
 //                                              (paint(g, size) in css px; wrap shapes yourself, see wrapDraw)
 //   rng(seed) → () => [0, 1)                    small deterministic PRNG (mulberry32) for painting variants
-//   spriteStats()                               {count, pixels, hits, misses, painted ms} for profiling
+//   spriteStats()                               {count, pixels, hits, misses, painted ms, evictions, budgetPixels}
 //   clearSprites()                              drop everything (e.g. after a palette change)
 //
 // Memory: canvases are evicted least-recently-used once the cache holds more than BUDGET_PX device pixels.
 
 const BUDGET_PX = 24e6; // ~96 MB of RGBA at most
 const cache = new Map(); // key → sprite; Map order = recency (re-inserted on use)
-const stats = { count: 0, pixels: 0, hits: 0, misses: 0, painted: 0 };
+const stats = { count: 0, pixels: 0, hits: 0, misses: 0, painted: 0, evictions: 0 };
 
 function newCanvas(w, h) {
   if (typeof document !== "undefined") {
@@ -81,6 +81,7 @@ function evict() {
     cache.delete(k);
     stats.count--;
     stats.pixels -= spr.px;
+    stats.evictions++;
   }
 }
 
@@ -127,7 +128,7 @@ export function rng(seed) {
   };
 }
 
-export const spriteStats = () => ({ ...stats, painted: Math.round(stats.painted * 10) / 10 });
+export const spriteStats = () => ({ ...stats, budgetPixels: BUDGET_PX, painted: Math.round(stats.painted * 10) / 10 });
 
 export function clearSprites() {
   cache.clear();

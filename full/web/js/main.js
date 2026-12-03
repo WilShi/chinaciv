@@ -24,6 +24,8 @@ import { initHelp } from "./app/help.js";
 import { installChina, showChinaRecord } from "./app/china.js";
 import { COMPACT_LANDSCAPE_QUERY, compactDockWidth } from "./app/layout.js";
 import { createDataLoader } from "./app/dataLoader.js";
+import { staticCacheKey, staticCacheSignature, timingDistribution } from "./render/performance.js";
+import { spriteStats } from "./render/art/sprites.js";
 
 const { drawStatic, drawOverlay, OCEAN_BG } = mapRender;
 
@@ -94,6 +96,8 @@ async function main() {
     requestDraw();
   });
   let dpr = 1;
+  let dprQuery = null;
+  const dprChanged = () => resize();
   let hits = [];
   let queued = false;
   let userMoved = false;
@@ -104,6 +108,11 @@ async function main() {
   let lastCamSig = "";
   let lastUrlCamSig = "";
   const perf = { static: [], frame: [], warm: [] }; // ms per static render / frame / idle warm-up strip
+  const diagnostics = {
+    cache: { hits: 0, misses: 0, invalidations: 0, renders: 0, missReasons: { key: 0, coverage: 0, settledZoom: 0, blur: 0 } },
+    raf: { requested: 0, fired: 0 },
+    warm: { scheduled: 0, callbacks: 0, cancelled: 0, hiddenSkips: 0, abandoned: 0, strips: 0 },
+  };
 
   const minimap = new Minimap(document.getElementById("minimap"), w, cam, (x, y) => {
     userMoved = true;
@@ -117,7 +126,7 @@ async function main() {
   // --- static layer cache ----------------------------------------------------------------------------------------
   // Tiles, glyphs, rivers, borders, labels and resources are rendered into an offscreen canvas covering the view
   // plus a margin. Panning blits it; zooming blits it scaled and re-renders once the camera settles.
-  const cache = { cv: document.createElement("canvas"), key: null, vp: null, hits: { resources: [] } };
+  const cache = { cv: document.createElement("canvas"), key: null, keyParts: null, vp: null, hits: { resources: [] } };
   const cctx = cache.cv.getContext("2d");
   // Each registered layer's id, visibility and own sig() are part of the key, so toggling or restyling a layer
   // re-renders the cache (and nothing else does).
@@ -131,14 +140,22 @@ async function main() {
     }
     return `${l.id}:${vis}:${sig}`;
   }).join(";");
-  const cacheKey = () =>
-    `${lensBandCacheKey(state.lens, state.band)}|${state.showResources ? 1 : 0}|${dpr}|${cam.w}x${cam.h}` +
-    `|${state.selectedCity?.id ?? ""}|${resourceFilterSig(state.resourceFilter)}|${layersSig()}`;
+  const cacheKeyParts = () => ({
+    lensBand: lensBandCacheKey(state.lens, state.band), showResources: state.showResources, dpr,
+    view: `${cam.w}x${cam.h}`, selectedCity: state.selectedCity?.id ?? "",
+    resourceFilter: resourceFilterSig(state.resourceFilter), layers: layersSig(),
+  });
+  const cacheKey = () => staticCacheKey(cacheKeyParts());
+  function invalidateCache() {
+    cache.key = null;
+    diagnostics.cache.invalidations++;
+  }
 
   // lead: [-1|0|1, -1|0|1], the direction a pan ran off the cache; the new cache reaches further that way (and less
   // the other way, same size), so a steady pan re-renders less often.
   function renderStatic(lead = null) {
     const t0 = performance.now();
+    diagnostics.cache.renders++;
     const s = cam.scale;
     const v = cam.view();
     const m = CACHE_MARGIN / s;
@@ -172,7 +189,8 @@ async function main() {
     });
     cache.hits = { resources: hitsOut.resources || [] };
     cache.vp = vp;
-    cache.key = cacheKey();
+    cache.keyParts = cacheKeyParts();
+    cache.key = staticCacheKey(cache.keyParts);
     record(perf.static, performance.now() - t0);
   }
 
@@ -190,7 +208,11 @@ async function main() {
   const warmSig = () => `${cam.x},${cam.y},${cam.scale}|${cacheKey()}`;
   function scheduleWarm() {
     if (typeof mapRender.warmSprites !== "function") return;
-    if (warm.handle) cancelIdle(warm.handle);
+    diagnostics.warm.scheduled++;
+    if (warm.handle) {
+      diagnostics.warm.cancelled++;
+      cancelIdle(warm.handle);
+    }
     warm.handle = 0;
     warm.jobs = [];
     warm.sig = warmSig();
@@ -209,7 +231,17 @@ async function main() {
   }
   function runWarm(deadline) {
     warm.handle = 0;
-    if (document.hidden || cam.moving || gestureZoom || warm.sig !== warmSig()) { warm.jobs = []; return; }
+    diagnostics.warm.callbacks++;
+    if (document.hidden) {
+      diagnostics.warm.hiddenSkips++;
+      warm.jobs = [];
+      return;
+    }
+    if (cam.moving || gestureZoom || warm.sig !== warmSig()) {
+      diagnostics.warm.abandoned++;
+      warm.jobs = [];
+      return;
+    }
     if (!warm.cv) {
       warm.cv = document.createElement("canvas");
       warm.cv.width = warm.cv.height = 8; // stamps land off-canvas; only the sprite caches get painted
@@ -220,6 +252,7 @@ async function main() {
       try {
         const t0 = performance.now();
         mapRender.warmSprites(warm.ctx, vp, w, { lens: state.lens, selectedCity: state.selectedCity, layers: staticLayers, app });
+        diagnostics.warm.strips++;
         record(perf.warm, performance.now() - t0);
       } catch (err) {
         console.warn("sprite warm-up failed", err);
@@ -244,12 +277,20 @@ async function main() {
     // Re-render when the cache misses the view, when the zoom has settled, or when a zoom-in gets too blurry.
     // A pinch counts as moving: the scale changes every pointer event, and re-rendering each one would stall.
     const settling = moving || gestureZoom;
-    if (!covers || (!settling && Math.abs(ratio - 1) > 1e-3) || ratio > 2) {
+    let missReason = null;
+    if (!covers) missReason = sameKey ? "coverage" : "key";
+    else if (ratio > 2) missReason = "blur";
+    else if (!settling && Math.abs(ratio - 1) > 1e-3) missReason = "settledZoom";
+    if (missReason) {
+      diagnostics.cache.misses++;
+      diagnostics.cache.missReasons[missReason]++;
       // A pure pan (same layer, same zoom) that ran off an edge: lead the new cache in that direction.
       const pan = sameKey && cam.scale === c.s && !gestureZoom
         ? [v.x0 < c.x0 ? -1 : v.x1 > c.x1 ? 1 : 0, v.y0 < c.y0 ? -1 : v.y1 > c.y1 ? 1 : 0] : null;
       renderStatic(pan);
       if (!settling) scheduleWarm();
+    } else {
+      diagnostics.cache.hits++;
     }
 
     const vp = cache.vp;
@@ -280,6 +321,7 @@ async function main() {
 
   function frame(now) {
     queued = false;
+    diagnostics.raf.fired++;
     const dt = lastFrame ? (now - lastFrame) / 1000 : 1 / 60;
     const moving = cam.step(dt);
     draw(moving);
@@ -309,8 +351,10 @@ async function main() {
     return state.selectedState != null && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
   function requestDraw() {
+    if ((window.devicePixelRatio || 1) !== dpr) resize();
     if (!queued) {
       queued = true;
+      diagnostics.raf.requested++;
       requestAnimationFrame(frame);
     }
   }
@@ -377,6 +421,12 @@ async function main() {
     return true;
   }
 
+  function watchDpr() {
+    dprQuery?.removeEventListener?.("change", dprChanged);
+    dprQuery = matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`);
+    dprQuery.addEventListener?.("change", dprChanged, { once: true });
+  }
+
   function resize() {
     dpr = window.devicePixelRatio || 1;
     const cw = Math.max(1, innerWidth), ch = Math.max(1, innerHeight);
@@ -388,6 +438,7 @@ async function main() {
     else updateMinScale();
     requestDraw();
     events.emit("resize", { w: cam.w, h: cam.h, dpr });
+    watchDpr();
   }
 
   function moved() {
@@ -1219,7 +1270,7 @@ async function main() {
     if (k >= 0) staticLayers.splice(k, 1);
     staticLayers.push(l);
     staticLayers.sort((a, b) => (a.z ?? 0) - (b.z ?? 0));
-    cache.key = null;
+    invalidateCache();
     scheduleWarm();
     requestDraw();
     return () => unregisterStaticLayer(l);
@@ -1228,9 +1279,24 @@ async function main() {
     const k = staticLayers.findIndex((x) => x === idOrLayer || x.id === idOrLayer);
     if (k < 0) return false;
     staticLayers.splice(k, 1);
-    cache.key = null;
+    invalidateCache();
     requestDraw();
     return true;
+  }
+  function performanceSnapshot() {
+    const vp = cache.vp;
+    return {
+      cache: {
+        key: cache.key ? staticCacheSignature(cache.key, vp) : null,
+        keyParts: cache.keyParts ? { ...cache.keyParts } : null,
+        viewport: vp ? { x0: vp.x0, y0: vp.y0, x1: vp.x1, y1: vp.y1, s: vp.s, dpr: vp.dpr, cssW: vp.cssW, cssH: vp.cssH } : null,
+        counters: { ...diagnostics.cache, missReasons: { ...diagnostics.cache.missReasons } },
+      },
+      raf: { ...diagnostics.raf, pending: queued ? 1 : 0, animationTimers: animTimer ? 1 : 0 },
+      warm: { ...diagnostics.warm, pending: warm.handle ? 1 : 0, jobsPending: warm.jobs.length },
+      timings: { static: timingDistribution(perf.static), frame: timingDistribution(perf.frame), warm: timingDistribution(perf.warm) },
+      sprites: spriteStats(),
+    };
   }
   Object.assign(app, {
     // data. Optional files arrive via loadData(name) (and the "data" event); see docs/DATA_CONTRACTS.md.
@@ -1241,7 +1307,7 @@ async function main() {
     w, cam, state, cityById, lensById,
     // drawing
     requestDraw,
-    invalidate() { cache.key = null; invalidateHighlight(); requestDraw(); },
+    invalidate() { invalidateCache(); invalidateHighlight(); requestDraw(); },
     registerOverlay(o) {
       if (!o || typeof o.draw !== "function") throw new Error("registerOverlay({id, z, space, draw})");
       const k = overlays.findIndex((x) => x.id === o.id && o.id != null);
@@ -1309,7 +1375,8 @@ async function main() {
     panels: { city: openCityPanel, state: openStatePanel, close: closeCityPanel, element: panelEl },
     // the built-in modules, for poking at things from the console
     search, share, help, lensDock: dock, reports, pedia, minimap, shareInfo, url, perf,
-    cacheSignature: () => cache.key ? `${cache.key}|${cache.vp?.x0},${cache.vp?.y0},${cache.vp?.x1},${cache.vp?.y1},${cache.vp?.s}` : null,
+    cacheSignature: () => staticCacheSignature(cache.key, cache.vp),
+    performanceSnapshot,
     stats() {
       const avg = (a) => (a.length ? a.reduce((p, q) => p + q, 0) / a.length : 0);
       return { staticAvg: avg(perf.static), staticLast: perf.static.at(-1), frameAvg: avg(perf.frame), frameLast: perf.frame.at(-1) };
