@@ -1,0 +1,50 @@
+#pedia-body .event-catalog { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+#pedia-body .event-catalog h3 span { color: var(--ink-dim); font-family: var(--sans); font-size: 11px; letter-spacing: 0; }
+#pedia-body .event-catalog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; min-width: 0; }
+#pedia-body .event-catalog-head h3 { min-width: 0; flex-wrap: wrap; }
+#pedia-body .event-layer-link { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 44px; max-width: 260px; padding: 8px 12px; border: 1px solid var(--gold); border-radius: 4px; background: rgba(201,164,92,.12); text-align: center; text-decoration: none; }
+#pedia-body .event-layer-link:hover { background: rgba(201,164,92,.25); }
+#pedia-body .event-controls { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: end; gap: 10px; margin: 16px 0 10px; padding: 12px; border: 1px solid var(--line); border-radius: 5px; background: rgba(20,32,43,.45); }
+#pedia-body .event-controls label { min-width: 0; color: var(--gold); font-size: 11px; }
+#pedia-body .event-controls input, #pedia-body .event-controls select { display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; background: #131e2a; color: var(--ink); font: inherit; font-size: 13px; }
+#pedia-body .event-search { grid-column: span 2; }
+#pedia-body .event-direction, #pedia-body .event-reset { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; min-width: 0; min-height: 44px; padding: 6px 10px; border: 1px solid var(--gold); border-radius: 4px; background: rgba(201,164,92,.12); color: var(--ink); cursor: pointer; }
+#pedia-body .event-direction small { color: var(--ink-dim); font-size: 10px; }
+#pedia-body .event-result-status { margin: 10px 0; color: var(--gold-bright); }
+#pedia-body .event-catalog-table { table-layout: fixed; min-width: 0; max-width: 100%; margin: 8px 0 12px; overflow-wrap: anywhere; }
+#pedia-body .event-catalog-table caption { padding: 0 0 7px; color: var(--gold-bright); text-align: left; }
+#pedia-body .event-catalog-table thead th { color: var(--gold-bright); }
+#pedia-body .event-catalog-table thead th:nth-child(1) { width: 11%; }
+#pedia-body .event-catalog-table thead th:nth-child(2) { width: 20%; }
+#pedia-body .event-catalog-table thead th:nth-child(3) { width: 17%; }
+#pedia-body .event-catalog-table thead th:nth-child(4) { width: 10%; }
+#pedia-body .event-catalog-table thead th:nth-child(5) { width: 10%; }
+#pedia-body .event-catalog-table thead th:nth-child(6) { width: 8%; }
+#pedia-body .event-catalog-table thead th:nth-child(7) { width: 15%; }
+#pedia-body .event-catalog-table tbody tr { background: rgba(20,32,43,.32); }
+#pedia-body .event-catalog-table tbody th, #pedia-body .event-catalog-table tbody td { min-width: 0; padding: 9px 6px; }
+#pedia-body .event-catalog-table time { overflow-wrap: anywhere; }
+#pedia-body .event-catalog-table small { display: block; margin-top: 4px; color: var(--ink-dim); font-family: var(--sans); font-size: 10px; letter-spacing: 0; }
+#pedia-body .event-catalog-table .event-place { color: var(--ink); }
+#pedia-body .event-empty td { padding: 20px; text-align: center; }
+#pedia-body .event-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 12px 0; }
+#pedia-body .event-pagination button { box-sizing: border-box; min-width: 44px; min-height: 44px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 4px; background: rgba(201,164,92,.08); color: var(--ink); cursor: pointer; }
+#pedia-body .event-pagination button[aria-current="page"] { border-color: var(--gold-bright); background: rgba(201,164,92,.25); color: var(--gold-bright); }
+#pedia-body .event-pagination button:disabled { opacity: .45; cursor: default; }
+#pedia-body .event-status { padding: 14px; border: 1px solid var(--line); border-radius: 5px; }
+#pedia-body .event-catalog input:focus-visible, #pedia-body .event-catalog select:focus-visible,
+#pedia-body .event-catalog button:focus-visible, #pedia-body .event-catalog a:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 3px; }
+
+@media (max-width: 700px) {
+  #pedia-body .event-catalog-head { flex-direction: column; }
+  #pedia-body .event-layer-link { width: 100%; max-width: none; }
+  #pedia-body .event-controls { grid-template-columns: minmax(0,1fr); padding: 10px; }
+  #pedia-body .event-search { grid-column: auto; }
+  #pedia-body .event-catalog-table, #pedia-body .event-catalog-table tbody { display: block; width: 100%; }
+  #pedia-body .event-catalog-table thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  #pedia-body .event-catalog-table tbody tr { display: block; box-sizing: border-box; width: 100%; margin: 0 0 12px; padding: 10px; border: 1px solid var(--line); border-radius: 5px; }
+  #pedia-body .event-catalog-table tbody th, #pedia-body .event-catalog-table tbody td { display: grid; grid-template-columns: minmax(0,1fr); gap: 4px; width: auto; padding: 7px 4px; border: 0; border-bottom: 1px solid rgba(201,164,92,.14); text-align: left; }
+  #pedia-body .event-catalog-table tbody td:last-child { border-bottom: 0; }
+  #pedia-body .event-catalog-table [data-label]::before { content: attr(data-label); color: var(--gold); font-size: 11px; font-weight: normal; }
+  #pedia-body [data-event-source] { display: inline-flex; align-items: center; min-height: 44px; }
+}

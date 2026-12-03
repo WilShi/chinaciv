@@ -6,6 +6,7 @@ import { renderStateCatalog } from "./pediaCatalog.js";
 import { renderLensCatalog } from "./pediaLensCatalog.js";
 import { renderResourceCatalog } from "./pediaResourceCatalog.js";
 import { infrastructureLayerHref, renderInfrastructureCatalog, renderInfrastructureStatus } from "./pediaInfrastructureCatalog.js";
+import { earthquakeLayerHref, renderEventCatalog, renderEventStatus } from "./pediaEventCatalog.js";
 
 function injectResourceCatalogCss() {
   if (document.getElementById("pedia-resources-css")) return;
@@ -16,8 +17,18 @@ function injectResourceCatalogCss() {
   document.head.appendChild(link);
 }
 
+function injectEventCatalogCss() {
+  if (document.getElementById("pedia-events-css")) return;
+  const link = document.createElement("link");
+  link.id = "pedia-events-css";
+  link.rel = "stylesheet";
+  link.href = new URL("../../css/pedia-events.css", import.meta.url).href;
+  document.head.appendChild(link);
+}
+
 export function initPedia(data) {
   injectResourceCatalogCss();
+  injectEventCatalogCss();
   const landCoverage = data.world.land_cover.coverage;
   const phase5wAddedTileCount = landCoverage.tile_count - 63;
   const modal = document.getElementById("pedia");
@@ -33,6 +44,13 @@ export function initPedia(data) {
   const infrastructureMarkup = () => infrastructureState.status === "ready"
     ? renderInfrastructureCatalog(infrastructureState.data, data.sources, location.hash, infrastructureView)
     : renderInfrastructureStatus(infrastructureState.status === "idle" ? "loading" : infrastructureState.status, infrastructureState.error);
+  const eventDefaults = { query: "", year: "all", minMagnitude: "", maxMagnitude: "", minDepth: "", maxDepth: "", sort: "original", direction: "asc", page: 1, pageSize: 25 };
+  const eventView = { ...eventDefaults };
+  let eventState = { status: "idle", data: null, error: null };
+  let eventGeneration = 0;
+  const eventMarkup = () => eventState.status === "ready"
+    ? renderEventCatalog(eventState.data, data.sources, location.hash, eventView)
+    : renderEventStatus(eventState.status === "idle" ? "loading" : eventState.status, eventState.error);
   const h2 = (text) => `<h2>${icon("pedia", "📖", { size: 24 })}<span>${esc(text)}</span></h2>`;
   const pages = {
     "关于本图": () => `${h2("关于 ChinaCiv / 中华方略图")}
@@ -62,8 +80,7 @@ export function initPedia(data) {
       ${renderResourceCatalog(data.resources, data.sources, location.hash)}
       ${infrastructureMarkup()}`,
     "物理事件": () => `${h2("USGS 记录地震事件")}
-      <p>固定查询为 M≥4.5、2020-01-01 至 2025-01-01（排他结束边界），17–55°N、72–136°E。只保留落入现有中国省级几何的事件点。</p>
-      <p>震级使用事件发布的 scale，深度单位为 km。事件不是灾害声明、损失、死亡或风险等级；0 只表示没有符合筛选条件的目录记录。缺失深度为 null。</p>`,
+      ${eventMarkup()}`,
     "高级模块": () => `${h2("高级模块状态")}
       <p>City View、九位 Advisors 与 Explorer、资源、道路铁路、军事、奇观、贸易、公民与城区模块均通过扩展 API 保留。Phase 3 已填充真实资源、交通、机场与物理事件。</p>
       <p>Phase 4A 加入 NBS 2025 年鉴与 2020 人口普查的官方核验字段：31 个省级公民背景、33 个行政区城市指标和 3 个未映射来源行。市民与城区只呈现有依据的省级背景，不生成就业城区、LQ 或徽章。</p>
@@ -135,6 +152,43 @@ export function initPedia(data) {
       redrawInfrastructure();
     });
   };
+  const redrawEvents = (focus = null) => {
+    if (body.dataset.page !== "events") return;
+    const catalog = body.querySelector("[data-event-catalog]");
+    if (!catalog) return;
+    const scrollTop = body.scrollTop;
+    catalog.outerHTML = eventMarkup();
+    body.scrollTop = scrollTop;
+    if (!focus) return;
+    const target = body.querySelector(focus.selector);
+    if (!target) return;
+    target.focus({ preventScroll: true });
+    if (Number.isInteger(focus.selection) && typeof target.setSelectionRange === "function") {
+      target.setSelectionRange(focus.selection, focus.selection);
+    }
+  };
+  const ensureEvents = () => {
+    if (eventState.status !== "idle") return;
+    if (typeof data.loadDisasters !== "function") {
+      eventState = { status: "failed", data: null, error: new Error("app.loadData is unavailable") };
+      redrawEvents();
+      return;
+    }
+    const generation = ++eventGeneration;
+    eventState = { status: "loading", data: null, error: null };
+    redrawEvents();
+    Promise.resolve().then(() => data.loadDisasters()).then((value) => {
+      if (generation !== eventGeneration) return;
+      eventState = value == null
+        ? { status: "unavailable", data: null, error: null }
+        : { status: "ready", data: value, error: null };
+      redrawEvents();
+    }, (error) => {
+      if (generation !== eventGeneration) return;
+      eventState = { status: "failed", data: null, error };
+      redrawEvents();
+    });
+  };
   const revealActive = () => {
     nav.querySelector("button.active")?.scrollIntoView({ block: "nearest", inline: "nearest" });
   };
@@ -147,6 +201,7 @@ export function initPedia(data) {
     body.innerHTML = pages[page.name]();
     body.scrollTop = 0;
     if (page.slug === "resources") ensureInfrastructure();
+    if (page.slug === "events") ensureEvents();
     nav.querySelectorAll("button").forEach((button) => {
       const on = button.dataset.page === page.name;
       button.classList.toggle("active", on);
@@ -188,16 +243,38 @@ export function initPedia(data) {
   body.addEventListener("touchend", stopBodyMomentum);
   body.addEventListener("touchcancel", stopBodyMomentum);
   body.addEventListener("input", (event) => {
-    if (!event.target.matches("[data-airport-search]")) return;
-    infrastructureView.query = event.target.value;
-    infrastructureView.page = 1;
-    redrawInfrastructure({ selector: "[data-airport-search]", selection: event.target.selectionStart });
+    if (event.target.matches("[data-airport-search]")) {
+      infrastructureView.query = event.target.value;
+      infrastructureView.page = 1;
+      redrawInfrastructure({ selector: "[data-airport-search]", selection: event.target.selectionStart });
+      return;
+    }
+    const fields = [
+      ["[data-event-search]", "query"], ["[data-event-min-magnitude]", "minMagnitude"],
+      ["[data-event-max-magnitude]", "maxMagnitude"], ["[data-event-min-depth]", "minDepth"], ["[data-event-max-depth]", "maxDepth"],
+    ];
+    const field = fields.find(([selector]) => event.target.matches(selector));
+    if (!field) return;
+    eventView[field[1]] = event.target.value;
+    eventView.page = 1;
+    redrawEvents({ selector: field[0], selection: event.target.selectionStart });
   });
   body.addEventListener("change", (event) => {
-    if (!event.target.matches("[data-airport-sort]")) return;
-    infrastructureView.sort = event.target.value;
-    infrastructureView.page = 1;
-    redrawInfrastructure({ selector: "[data-airport-sort]" });
+    if (event.target.matches("[data-airport-sort]")) {
+      infrastructureView.sort = event.target.value;
+      infrastructureView.page = 1;
+      redrawInfrastructure({ selector: "[data-airport-sort]" });
+      return;
+    }
+    if (event.target.matches("[data-event-year-filter]")) {
+      eventView.year = event.target.value;
+      eventView.page = 1;
+      redrawEvents({ selector: "[data-event-year-filter]" });
+    } else if (event.target.matches("[data-event-sort]")) {
+      eventView.sort = event.target.value;
+      eventView.page = 1;
+      redrawEvents({ selector: "[data-event-sort]" });
+    }
   });
   body.onclick = (event) => {
     const direction = event.target.closest("[data-airport-direction]");
@@ -211,6 +288,30 @@ export function initPedia(data) {
     if (airportPage && !airportPage.disabled) {
       infrastructureView.page = Number(airportPage.dataset.airportPage);
       redrawInfrastructure({ selector: `.infrastructure-pagination [data-airport-page="${infrastructureView.page}"][aria-label]` });
+      return;
+    }
+    const eventDirection = event.target.closest("[data-event-direction]");
+    if (eventDirection) {
+      eventView.direction = eventView.direction === "desc" ? "asc" : "desc";
+      eventView.page = 1;
+      redrawEvents({ selector: "[data-event-direction]" });
+      return;
+    }
+    const eventPage = event.target.closest("[data-event-page]");
+    if (eventPage && !eventPage.disabled) {
+      eventView.page = Number(eventPage.dataset.eventPage);
+      redrawEvents({ selector: `.event-pagination [data-event-page="${eventView.page}"][aria-label]` });
+      return;
+    }
+    if (event.target.closest("[data-event-reset]")) {
+      Object.assign(eventView, eventDefaults);
+      redrawEvents({ selector: "[data-event-search]" });
+      return;
+    }
+    const eventLink = event.target.closest("[data-event-link]");
+    if (eventLink) {
+      eventLink.setAttribute("href", earthquakeLayerHref(location.hash));
+      if (event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) close({ sync: false });
       return;
     }
     const lensLink = event.target.closest("[data-lens-link]");
