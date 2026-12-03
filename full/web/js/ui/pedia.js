@@ -1,12 +1,22 @@
 // ChinaCiv Almanac: methods, limitations, and the exact cached source bibliography.
 import { esc } from "../format.js";
-import { icon, glyph } from "./icon.js";
+import { icon } from "./icon.js";
 import { PEDIA_PAGES, formatPediaPage, normalizePediaHash, resolvePediaPage, sourceFileModel } from "./pediaCore.js";
 import { renderStateCatalog } from "./pediaCatalog.js";
 import { renderLensCatalog } from "./pediaLensCatalog.js";
 import { renderResourceCatalog } from "./pediaResourceCatalog.js";
 import { infrastructureLayerHref, renderInfrastructureCatalog, renderInfrastructureStatus } from "./pediaInfrastructureCatalog.js";
 import { earthquakeLayerHref, renderEventCatalog, renderEventStatus } from "./pediaEventCatalog.js";
+import { renderYieldCatalog } from "./pediaYieldCatalog.js";
+
+function injectYieldCatalogCss() {
+  if (document.getElementById("pedia-yields-css")) return;
+  const link = document.createElement("link");
+  link.id = "pedia-yields-css";
+  link.rel = "stylesheet";
+  link.href = new URL("../../css/pedia-yields.css", import.meta.url).href;
+  document.head.appendChild(link);
+}
 
 function injectResourceCatalogCss() {
   if (document.getElementById("pedia-resources-css")) return;
@@ -27,6 +37,7 @@ function injectEventCatalogCss() {
 }
 
 export function initPedia(data) {
+  injectYieldCatalogCss();
   injectResourceCatalogCss();
   injectEventCatalogCss();
   const landCoverage = data.world.land_cover.coverage;
@@ -60,8 +71,7 @@ export function initPedia(data) {
       <p><b>地图声明：</b>${esc(data.nation.map_notice)}</p>
       <p>USACIV 原作者 Andrej Karpathy，中国适配不改变原数据权利。阅读 <a href="LICENSE" target="_blank" rel="noopener">MIT LICENSE</a> 与 <a href="NOTICE" target="_blank" rel="noopener">第三方权利 NOTICE</a>；代码许可不把数据、几何或媒体重新许可为 MIT。</p>`,
     "核心指标": () => `${h2("核心指标与缺失值")}
-      <table>${data.nation.yields.map((y) => `<tr><td class="ic" style="color:${esc(y.color)}">${glyph(y, 26)}</td><td><b>${esc(y.label)}</b><br>${esc(y.description)}</td></tr>`).join("")}</table>
-      <p>全国 GDP 与人口分别是有值的 31 个大陆省级单元之和，不冒充包含港澳台的完整全国值。Natural Earth 城市人口是 pop_max 估计，不是当前官方统计。</p>`,
+      ${renderYieldCatalog({ nation: data.nation, states: data.states, cities: data.cities || [...data.w.cityByCell.values()], lenses: data.lenses.lenses, sources: data.sources }, location.hash)}`,
     "省级区域": () => `${h2("省级区域")}
       ${renderStateCatalog(data.states, location.hash)}
       <p><code>100000_JD</code> 是南海断续线几何，不是省份，不生成省份面板或六边形归属，也不出现在上方目录中。台湾省缺少的专题资料明确标为“台湾省资料暂缺”，24 个网格的 WorldCover 值继续为 null。</p>`,
@@ -319,6 +329,11 @@ export function initPedia(data) {
       if (event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) close({ sync: false });
       return;
     }
+    const yieldLink = event.target.closest("[data-yield-state-link], [data-yield-advisor-link]");
+    if (yieldLink) {
+      if (event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) close({ sync: false });
+      return;
+    }
     const resourceLink = event.target.closest("[data-resource-link]");
     if (resourceLink) {
       if (event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) close({ sync: false });
@@ -333,6 +348,7 @@ export function initPedia(data) {
     if (!event.target.closest("[data-pedia-sources]")) return;
     event.preventDefault();
     show("sources");
+    nav.querySelector("button.active")?.focus({ preventScroll: true });
   };
   const close = ({ sync = true } = {}) => {
     if (modal.hidden) return false;
