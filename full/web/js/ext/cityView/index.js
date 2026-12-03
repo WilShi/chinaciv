@@ -2,7 +2,7 @@
 //
 //   * Clicking a city on the map opens it directly; the quick city panel (search, reports, state lists) gets an
 //     "Open City View" button. Esc or the ✕ leaves it and flies back to the camera from before.
-//   * URL: #city=<id>&view=city round-trips; an explicit section=<id> selects a section and survives history/reload.
+//   * URL: #city=<id>&view=city round-trips; explicit section=<id> and compare=size|official survive history/reload.
 //   * Map: the metro footprint is outlined in its state colour with a glow, the rest is dimmed; each hex shows
 //     estimated residents and its main land use; the metro's resource sites are labelled; its real districts
 //     (districts.json, BLS QCEW, plus military.json's Encampment) stand on nearby hexes at schematic positions.
@@ -17,6 +17,7 @@ import { createBannerFocus } from "./bannerFocus.js";
 import { render, goToSection } from "./screen.js";
 import { destroyCityRender, resetCitySections } from "./navigation.js";
 import { validCitySection } from "./sections.js";
+import { normalizeCityCompareSet } from "./cityCompare.js";
 import { icon } from "../../ui/icon.js";
 import { esc } from "../../format.js";
 import { beginSheetSwipe, cityEntryHash, cityEntryState, cityHashTarget, finishSheetSwipe, moveSheetSwipe, resourceRestore, validCameraParameter } from "./state.js";
@@ -53,10 +54,13 @@ export async function install(app, { initialHash = location.hash, didNavigate = 
   }
   const banners = createBannerFocus(app);
   const layer = createMapLayer(app, { focusRect: banners.focusRect });
+  const COMPARE_STORAGE = "cityview.compareSet";
+  let initialCompareSet = "size";
+  try { initialCompareSet = normalizeCityCompareSet(localStorage.getItem(COMPARE_STORAGE)); } catch { /* storage blocked */ }
   const cv = {
     city: null, model: null, dock: null, legend: null, highlight: null,
     pinned: -1, prevCam: null, fromPreview: false, restoreCam: true, exiting: false, resForced: false, timer: 0, fitEntry: true,
-    section: null, sectionInHash: false, activeSection: "citizens",
+    section: null, sectionInHash: false, activeSection: "citizens", compareSet: initialCompareSet,
   };
   const origCityPanel = app.panels.city;
   let lastCtx = null;
@@ -108,6 +112,11 @@ export async function install(app, { initialHash = location.hash, didNavigate = 
     onCity: (c) => app.selectCity(c, { fly: true }),
   });
 
+  function rememberCompareSet(value) {
+    cv.compareSet = normalizeCityCompareSet(value);
+    try { localStorage.setItem(COMPARE_STORAGE, cv.compareSet); } catch { /* storage blocked */ }
+  }
+
   // Explicit section actions/deep links use section=<id>; ordinary City View URLs retain their Phase 5Z form.
   function openCityView(city, opts = {}) {
     if (!city) return;
@@ -130,6 +139,7 @@ export async function install(app, { initialHash = location.hash, didNavigate = 
     cv.city = city;
     const m = buildModel(app, city);
     m.cityList = app.data.cities;
+    m.compareSet = cv.compareSet;
     m.landColor = layer.landColor;
     cv.model = m;
     layer.set(m); // a new model restarts the border animation
@@ -142,7 +152,13 @@ export async function install(app, { initialHash = location.hash, didNavigate = 
       render(cv.dock, m, {
         onClose: () => leave(true),
         onState: (idx) => { leave(false); app.selectState(idx, { fly: true }); },
-        onPeer: (id) => openCityView(app.cityById.get(id)),
+        onPeer: (id) => openCityView(app.cityById.get(id), { section: cv.sectionInHash ? cv.activeSection : null }),
+        onCompareSet: (set) => {
+          rememberCompareSet(set);
+          cv.sectionInHash = true;
+          cv.activeSection = "compare";
+          app.hash.update();
+        },
         onSite: (s) => flyToSite(s),
         onSiteHover: (s) => layer.focus(s ? s.item.cell ?? -1 : cv.pinned),
         onPedia: () => {
@@ -514,12 +530,23 @@ export async function install(app, { initialHash = location.hash, didNavigate = 
       app.hash.update();
     },
   });
+  app.hash.register("compare", {
+    get: () => (app.mode === MODE && cv.city && cv.sectionInHash && cv.activeSection === "compare" ? cv.compareSet : null),
+    set(value) {
+      if (value == null) return;
+      rememberCompareSet(value);
+      if (cv.model) cv.model.compareSet = cv.compareSet;
+      cv.dock?._cvCompareSet?.(cv.compareSet);
+      app.hash.update();
+    },
+  });
   queueMicrotask(() => {
     const request = pendingEntry;
     pendingEntry = null;
     if (request && app.mode !== MODE && app.state.selectedCity?.id === request.city) {
       cv.section = request.section || null;
       cv.sectionInHash = !!cv.section;
+      if (request.compare) rememberCompareSet(request.compare);
       app.setMode(MODE, { id: request.city, explicitCamera: request.explicitCamera });
     }
   });

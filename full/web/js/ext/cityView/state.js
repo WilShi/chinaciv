@@ -1,5 +1,6 @@
 import { parseCamera } from "../../app/urlstate.js";
 import { validCitySection } from "./sections.js";
+import { validCityCompareSet } from "./cityCompare.js";
 
 export const SHEET_SWIPE_CLOSE = 80;
 
@@ -26,8 +27,8 @@ export function cityHashTarget(view, selectedCity) {
 export function cityEntryHash(hash, validSection = validCitySection) {
   const params = new URLSearchParams(String(hash || "").replace(/^#/, ""));
   if (params.get("view") !== "city" || !params.get("city")) return null;
-  const section = validSection(params.get("section"));
-  return { city: params.get("city"), explicitCamera: validCameraParameter(params.get("at")), ...(section ? { section } : {}) };
+  const section = validSection(params.get("section")), compare = validCityCompareSet(params.get("compare"));
+  return { city: params.get("city"), explicitCamera: validCameraParameter(params.get("at")), ...(section ? { section } : {}), ...(compare ? { compare } : {}) };
 }
 
 export function beginSheetSwipe({ pointerType, mobile, dock, head, scrollTop, control, pointerId, clientY, active }) {

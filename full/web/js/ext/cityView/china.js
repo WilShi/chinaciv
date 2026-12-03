@@ -1,10 +1,11 @@
-import { esc, int } from "../../format.js";
+import { esc } from "../../format.js";
 import { glyph } from "../../ui/icon.js";
 import { currentCityHost, mountSectionNavigation } from "./navigation.js";
 import { optionalDataState } from "./sections.js";
 import { compact } from "./fmt.js";
 import { resourceValue } from "./model.js";
 import { mappedResourceSubtotals } from "./cityResources.js";
+import { buildCityCompare, normalizeCityCompareSet } from "./cityCompare.js";
 
 const num = (value, unit = "") => value == null || !Number.isFinite(value) ? "null / 未核验" : `${Number(value.toFixed(3)).toLocaleString("zh-CN")}${unit ? ` ${unit}` : ""}`;
 const share = (value) => value == null ? "null" : `${(value * 100).toFixed(2)}%`;
@@ -56,6 +57,28 @@ function workforceHtml(state) {
   return `<p class="cv-lead">${esc(state.name)} · 2024 年底就业人员构成</p>${shareRows({ total: employment.counts.employment_total, counts: employment.counts, shares: employment.shares }, groups, null)}<p class="cv-note">NBS 4-3 源单位为万人；此处换算为人。是省级背景，不是该城市岗位、雇主地点或通勤数据。</p>`;
 }
 
+function compareHtml(city, peers, set) {
+  const model = buildCityCompare({ city, peers, set });
+  const rows = model.rows.map((row) => {
+    const identity = row.current
+      ? `<b class="cv-cmp-n">${esc(row.name)}</b><small>当前城市 · ${esc(row.nameEn)}</small>`
+      : `<button type="button" class="cv-cmp-n" data-peer="${esc(row.id)}" title="在 City View 打开 ${esc(row.full)}" aria-label="在 City View 打开 ${esc(row.full)}">${esc(row.name)}</button><small>NE peer · ${esc(row.nameEn)}</small>`;
+    const values = model.columns.map((column) => {
+      const value = row.values[column.key], missing = value == null;
+      const ratio = missing ? 0 : Math.min(1, Math.abs(value) / model.maxima[column.key]);
+      return `<span role="cell" data-compare-field="${esc(column.key)}" data-value="${value ?? ""}" data-null="${missing}"><em>${missing ? "null / 不可用" : esc(value.toLocaleString("zh-CN"))}</em><span class="cv-bar${missing ? " is-null" : ""}" data-compare-bar data-null="${missing}" aria-hidden="true"><i style="width:${ratio * 100}%;background:${row.current ? "#ecd08e" : "#8fa6bd"}"></i></span></span>`;
+    }).join("");
+    return `<div class="cv-cmp-r cv-cmp-cn-r${row.current ? " me" : ""}" role="row"${row.current ? ` data-current-city="${esc(row.id)}" aria-current="true"` : ""}><span role="cell">${identity}</span>${values}</div>`;
+  }).join("");
+  return `<div class="cv-cmp cv-cmp-cn" role="table" aria-label="${esc(city.name)}与既有 NE 人口 peers" aria-describedby="cv-compare-method"><div class="cv-cmp-r cv-cmp-cn-r cv-cmp-h" role="row"><span role="columnheader">城市 / NE peer</span>${model.columns.map((column) => `<span role="columnheader" data-compare-column="${esc(column.key)}"><b>${esc(column.label)}</b><small>${column.year ? `${column.year} · ` : ""}${esc(column.unit || "排名")}</small></span>`).join("")}</div>${rows}</div>`;
+}
+
+function compareMethod(set) {
+  return set === "official"
+    ? "official：三列只来自各城市已审核 official_city（NBS 2025 年鉴表 25-2，2024 行政区，包括市辖县）。没有 official_city 或字段即为 null / 不可用，不是 0；绝不与 NE pop_max/pop_min 组成人均值。"
+    : "size：三列只来自同一 Natural Earth 点记录的 pop_max、pop_min 与人口 rank；年份和聚居地定义不一。peers 仅按既有 NE 人口关系保留原顺序，不表示行政区指标相近。";
+}
+
 function landcoverHtml(city, data, failed = false) {
   if (failed) return `<p class="adv-empty" data-optional-error>land_cover.json 请求失败；不重试、不把失败当成土地覆盖 null。</p>`;
   if (!data?.cells) return `<p class="adv-empty">land_cover.json 不可用；土地覆盖保持 null，不是 0。</p>`;
@@ -99,14 +122,33 @@ export function renderChinaCity(el, m, h, generation) {
     `<section class="cv-sec" data-sec="economy"><h3>经济 · 严格分列</h3>${economyHtml(city, state)}</section>`,
     `<section class="cv-sec" data-sec="workforce"><h3>就业 · 省级同年构成</h3>${workforceHtml(state)}</section>`,
     `<section class="cv-sec cv-resources" data-sec="resources"><h3>资源 · 同一25 km网格</h3><div data-resources data-optional-state="${m.resourcesAvailable ? "ready" : "unavailable"}">${resourcesHtml(m)}</div></section>`,
-    `<section class="cv-sec" data-sec="compare"><h3>相近 Natural Earth 估计人口城市</h3><p class="cv-note">只比较同一 NE 点位的 pop_max，不混入行政区 GDP。</p><div class="city-list">${m.peers.map((p) => `<button class="city-row" data-peer="${esc(p.id)}"><span>${esc(p.name)}</span><b>${int(p.population)}</b></button>`).join("")}</div></section>`,
+    `<section class="cv-sec" data-sec="compare"><h3>比较 · 两组真实口径</h3><p class="cv-lead">当前城市与既有 NE 人口 peers；只切换指标，不重选或重排城市。</p><div class="cv-seg" role="group" aria-label="比较指标口径"><button type="button" data-compare-set="size" aria-pressed="${m.compareSet !== "official"}">NE 人口规模</button><button type="button" data-compare-set="official" aria-pressed="${m.compareSet === "official"}">NBS 2024 行政区</button></div><div data-compare data-compare-set="${m.compareSet === "official" ? "official" : "size"}"></div><p class="cv-note" id="cv-compare-method" data-compare-method></p></section>`,
   ];
   el.innerHTML = `<div class="sheet-grip cv-grip" aria-hidden="true"></div><header class="cv-head"><button class="icon-btn cv-close" data-close aria-label="关闭 City View">✕</button><div class="cv-kind">City View · NE 点位 + 明确行政区/省级背景</div><h2 class="cv-name" tabindex="-1">${city.capital ? "★ " : ""}${esc(city.name)}</h2><p>${esc(city.full)}</p><div class="chips">${m.states.map((s) => `<button class="chip" data-state="${s.index}">${esc(s.name)}</button>`).join("")}</div></header><nav class="cv-tabs">${tabs.map(([id, label]) => `<button data-tab="${id}">${label}</button>`).join("")}</nav>${sections.join("")}<div class="cv-foot">来源：Natural Earth；NBS 2025 年鉴与 2020 人口普查核验表；WRI v1.3.0 / USGS MRDS 映射记录。 <a href="#" data-pedia>来源与方法 ›</a></div>`;
   el.scrollTop = 0;
   el.querySelector("[data-close]").onclick = () => h.onClose();
   el.querySelectorAll("[data-state]").forEach((button) => (button.onclick = () => h.onState(+button.dataset.state)));
   el.querySelector("[data-pedia]").onclick = (event) => { event.preventDefault(); h.onPedia(); };
-  el.querySelectorAll("[data-peer]").forEach((button) => (button.onclick = () => h.onPeer(button.dataset.peer)));
+  const compareHost = el.querySelector("[data-compare]");
+  const paintCompare = (value) => {
+    const set = normalizeCityCompareSet(value);
+    compareHost.dataset.compareSet = set;
+    compareHost.innerHTML = compareHtml(city, m.peers, set);
+    el.querySelector("[data-compare-method]").textContent = compareMethod(set);
+    el.querySelectorAll("button[data-compare-set]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.compareSet === set)));
+  };
+  el._cvCompareSet = paintCompare;
+  paintCompare(m.compareSet);
+  el.querySelectorAll("button[data-compare-set]").forEach((button) => {
+    button.onclick = () => {
+      paintCompare(button.dataset.compareSet);
+      h.onCompareSet?.(button.dataset.compareSet);
+    };
+  });
+  compareHost.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-peer]");
+    if (button) h.onPeer(button.dataset.peer);
+  });
   el.querySelectorAll("[data-site]").forEach((button) => {
     const site = m.sites[+button.dataset.site];
     button.onclick = () => h.onSite(site);
