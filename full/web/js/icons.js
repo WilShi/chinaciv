@@ -948,7 +948,11 @@ export const ALIASES = {
 export const ICONS = { ...RAW };
 for (const [a, t] of Object.entries(ALIASES)) ICONS[a] = RAW[t];
 
-const resolve = (id) => (RAW[id] ? id : ALIASES[id] && RAW[ALIASES[id]] ? ALIASES[id] : null);
+const resolve = (id) => {
+  if (Object.hasOwn(RAW, id)) return id;
+  const target = Object.hasOwn(ALIASES, id) ? ALIASES[id] : null;
+  return target && Object.hasOwn(RAW, target) ? target : null;
+};
 
 export function hasIcon(id) {
   return resolve(id) !== null;

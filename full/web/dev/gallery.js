@@ -15,7 +15,8 @@ import { drawTerrainGlyphs, GLYPHS_MIN_RPX, terrainArtStats } from "../js/render
 import { drawCityTile, cityTileVisible, cityIsDot, cityClass } from "../js/render/art/city.js";
 import { drawOceanTexture, drawWaterGlyphs, drawRivers } from "../js/render/art/water.js";
 import { lodFor } from "../js/render/art/lod.js";
-import { drawIcon, ICON_IDS, ALIASES } from "../js/icons.js";
+import { ICON_IDS, ALIASES } from "../js/icons.js";
+import { renderIconMatrix } from "./icon-matrix.js";
 import { drawBanners } from "../js/render/banners.js";
 import { drawPort, drawAirport, drawTradeMarker, MODE_STYLE } from "../js/render/art/improvements.js";
 import { drawFort, drawWonder, drawPlaque, WONDER_MOTIFS } from "../js/render/art/sites.js";
@@ -32,7 +33,7 @@ export const GALLERY_MANIFEST = [
   { id: "layers", title: "Map layers", renderer: "ext/layers/layers.js makeLayers; render/map.js drawStatic", synthetic: true, canvases: 4, specimens: "roads/rail/ports/airports/forts/range/wonders/4 trade modes × 4 LOD" },
   { id: "sites", title: "Sites", renderer: "render/art/sites.js; render/art/improvements.js; ext/layers/model.js SITE_RULES", synthetic: true, canvases: 13, specimens: "15 fort variants + every wonder motif + 15 port/airport/marker variants × 4 LOD + 4 plaques" },
   { id: "citizens", title: "Citizens", renderer: "render/art/people.js drawCitizen/citizenSVG", synthetic: true, canvases: 10, specimens: "every CITIZEN_ROWS kind at 4 canvas sizes + 5 variants/dim/disk + SVG" },
-  { id: "icons", title: "Icons", renderer: "icons.js drawIcon", synthetic: true, canvases: 3, specimens: "every ICON_IDS canonical glyph + every alias + value pips" },
+  { id: "icons", title: "Icons", renderer: "icons.js drawIcon; ui/icon.js icon; icon-matrix.js", synthetic: true, canvases: 3, specimens: "every canonical/alias/fallback × light/dark × SVG/Canvas × bare/medallion × 14/20/32 px + aliases + value pips" },
   { id: "banners", title: "City banners", renderer: "render/banners.js drawBanners", synthetic: false, canvases: 3, specimens: "7 sourced production cities at national/zoomed-out/zoomed-in sizes" },
 ];
 export function gallerySpecimenInventory() {
@@ -433,43 +434,9 @@ function renderWater() {
 // --- 5. icons ------------------------------------------------------------------------------------------------------
 
 function renderIcons() {
-  const ids = ICON_IDS.filter((id) => !(id in ALIASES)).sort();
-  const sec = section("icons", `Icons (${ids.length} + ${Object.keys(ALIASES).length} aliases)`,
-    "Every canonical icon and alias in <code>icons.js</code> as drawn on the map by <code>drawIcon()</code>: medallions at 14, 20 and 32 px, then the bare glyph at 32 px. " +
-    "Aliases are rendered separately and labelled with their canonical target.");
-  const cellW = 150, cellH = 64, perRow = Math.max(1, Math.floor((Math.min(window.innerWidth, 1800) - 60) / cellW));
-  const rows = Math.ceil(ids.length / perRow);
-  const ctx = makeCanvas(sec, cellW * perRow + 10, rows * cellH + 10);
-  ids.forEach((id, k) => {
-    const x = (k % perRow) * cellW + 8, y = Math.floor(k / perRow) * cellH + 6;
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    let cx = x + 10;
-    for (const size of [14, 20, 32]) {
-      drawIcon(ctx, id, cx, y + 22, size);
-      cx += size + 8;
-    }
-    drawIcon(ctx, id, cx + 12, y + 22, 32, { medallion: false, color: "#f8f0d8" });
-    text(ctx, id, x + cellW / 2 - 8, y + 50, { color: dimColor(), font: "10.5px ui-monospace, Menlo, monospace" });
-  });
-  const aliasIds = Object.keys(ALIASES).sort();
-  const aliasRows = Math.ceil(aliasIds.length / perRow);
-  const aliases = makeCanvas(tierBlock(sec, `Aliases (${aliasIds.length})`), cellW * perRow + 10, aliasRows * cellH + 10);
-  aliasIds.forEach((id, k) => {
-    const x = (k % perRow) * cellW + 8, y = Math.floor(k / perRow) * cellH + 6;
-    aliases.setTransform(DPR, 0, 0, DPR, 0, 0);
-    drawIcon(aliases, id, x + 24, y + 22, 32);
-    drawIcon(aliases, id, x + 70, y + 22, 32, { medallion: false, color: "#f8f0d8" });
-    text(aliases, `${id} → ${ALIASES[id]}`, x + cellW / 2, y + 50, { color: dimColor(), font: "9.5px ui-monospace, Menlo, monospace" });
-  });
-  // Resource medallions with the value-pip ring (map.js passes 1–5 pips from the site's size within its type).
-  const pipIds = ["r-nuclear", "r-wind", "r-solar", "r-coal_mine", "r-oil"].filter((id) => ICON_IDS.includes(id));
-  if (pipIds.length) {
-    const c2 = makeCanvas(tierBlock(sec, "value pips (1–5) at 24 px"), 5 * 44 * pipIds.length / 2 + 40, 6 + 40 * Math.ceil(pipIds.length / 2));
-    c2.setTransform(DPR, 0, 0, DPR, 0, 0);
-    pipIds.forEach((id, k) => {
-      for (let p = 1; p <= 5; p++) drawIcon(c2, id, 24 + ((k % 2) * 5 + p - 1) * 44, 24 + Math.floor(k / 2) * 40, 24, { pips: p });
-    });
-  }
+  const ids = ICON_IDS.filter((id) => !(id in ALIASES));
+  const sec = section("icons", `Icons (${ids.length} + ${Object.keys(ALIASES).length} aliases + fallback)`);
+  renderIconMatrix(sec, { makeCanvas, tierBlock, text, DPR, dimColor });
 }
 
 // --- 6. banners ----------------------------------------------------------------------------------------------------

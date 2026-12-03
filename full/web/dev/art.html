@@ -37,6 +37,23 @@
     body.light .tier h3 { color: #7a5a1c; }
     .tier h3 .muted { color: var(--ink-dim); font: 12px var(--sans); letter-spacing: 0; text-transform: none; margin-left: 8px; }
     .scroll { overflow-x: auto; background: var(--card); border: 1px solid rgba(201,164,92,.3); border-radius: 6px; padding: 6px; }
+    .icon-matrix-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0; }
+    .icon-matrix-controls button:disabled { opacity: .45; cursor: default; }
+    .icon-matrix-page { color: var(--ink-dim); font-size: 12px; }
+    .icon-svg-grid { display: grid; grid-template-columns: repeat(4, 268px); gap: 6px; width: max-content; }
+    section button.icon-matrix-item { display: flex; flex-direction: column; gap: 3px; width: 268px; min-height: 108px; padding: 4px; color: var(--ink); background: var(--card); border: 1px solid rgba(201,164,92,.35); border-radius: 4px; font: 10px var(--sans); text-align: left; }
+    section button.icon-matrix-item.is-selected { outline: 3px solid #f2d27a; outline-offset: 1px; }
+    section button.icon-matrix-item.is-fallback { border-color: #f08a6a; }
+    .icon-theme-row { display: grid; grid-template-columns: repeat(6, 1fr); align-items: center; min-height: 42px; padding: 2px 4px; border-radius: 3px; }
+    .icon-theme-row.dark { background: #121d29; color: #f8f0d8; }
+    .icon-theme-row.light { background: #e8dfcb; color: #2a2116; }
+    .icon-svg-state { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 38px; }
+    .icon-svg-frame { display: inline-flex; align-items: center; justify-content: center; flex: none; border-radius: 50%; }
+    .icon-svg-frame.medallion { border: 1px solid #c9a45c; box-shadow: 0 1px 2px #0008; }
+    .icon-svg-frame.bare { border-radius: 0; }
+    .icon-size-label { font: 8px ui-monospace, monospace; opacity: .75; }
+    .icon-entry-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-dim); font: 9px ui-monospace, monospace; }
+    .is-fallback .icon-entry-label { color: #f08a6a; font-weight: 700; }
     canvas { display: block; }
     .err { color: #f08a6a; font-weight: 700; }
     .synthetic, .real-record { padding: 6px 8px; border-left: 4px solid var(--gold); background: rgba(201,164,92,.1); font-weight: 650; }
