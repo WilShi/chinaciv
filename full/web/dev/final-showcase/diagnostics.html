@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ChinaCiv · 真实性能诊断</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#0b1622;color:#edf2f4;font:18px/1.5 system-ui,"WenQuanYi Zen Hei",sans-serif}
+    header{height:94px;padding:20px 48px;border-bottom:1px solid #806a3d;background:#111f2d;display:flex;align-items:center;gap:28px}
+    h1{font-size:30px;margin:0;color:#ecd08e}header p{margin:0;color:#b8c7d2}.layout{display:grid;grid-template-columns:1280px 1fr;gap:24px;padding:24px 40px}
+    iframe{display:block;width:1280px;height:800px;border:2px solid #c9a45c;border-radius:8px;background:#0b1622}
+    aside{border:1px solid #806a3d;border-radius:8px;background:#132333;padding:22px;height:800px;overflow:hidden}h2{font-size:24px;color:#ecd08e;margin:0 0 12px}
+    dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:18px 0}dt{color:#b8c7d2}dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
+    button{font:inherit;color:#fff;background:#28445a;border:1px solid #c9a45c;border-radius:6px;padding:12px 16px;margin:4px 6px 12px 0;cursor:pointer}
+    #head{font:14px/1.4 ui-monospace,monospace;overflow-wrap:anywhere;color:#c5d1dc}#status{min-height:54px;color:#ecd08e}.note{font-size:15px;color:#a9b9c5}
+  </style>
+</head>
+<body>
+  <header><h1>性能诊断 · 开发工具</h1><p>同源嵌入未修改的最终应用，数值来自 performanceSnapshot()</p></header>
+  <div class="layout">
+    <iframe id="product" src="/" title="ChinaCiv 最终产品真实画面"></iframe>
+    <aside>
+      <h2>实时渲染与缓存</h2>
+      <div id="status">正在载入最终应用…</div>
+      <dl>
+        <dt>RAF fired / pending</dt><dd id="raf">—</dd>
+        <dt>缓存命中 / 未命中</dt><dd id="cache">—</dd>
+        <dt>主动失效次数</dt><dd id="invalidations">—</dd>
+        <dt>DPR / CSS 视口</dt><dd id="viewport">—</dd>
+        <dt>静态 / 帧耗时中位数</dt><dd id="timings">—</dd>
+        <dt>精灵像素预算</dt><dd id="sprites">—</dd>
+        <dt>当前透镜 / band</dt><dd id="lens">—</dd>
+      </dl>
+      <button id="redraw" type="button">真实 requestDraw</button>
+      <button id="invalidate" type="button">真实缓存失效</button>
+      <p class="note">也可直接在左侧地图拖动、缩放。诊断只读公开状态，不替换生产渲染器或统计。</p>
+      <p id="head"></p>
+    </aside>
+  </div>
+  <script type="module">
+    const frame = document.getElementById("product");
+    const params = new URLSearchParams(location.search);
+    document.getElementById("head").textContent = `sourceHead: ${params.get("head") || "未提供"}`;
+    let ready = false;
+    function snapshot() {
+      if (!ready) return null;
+      return frame.contentWindow.__app.performanceSnapshot();
+    }
+    function refresh() {
+      if (!ready) return;
+      const app = frame.contentWindow.__app, value = snapshot();
+      document.getElementById("raf").textContent = `${value.raf.fired} / ${value.raf.pending}`;
+      document.getElementById("cache").textContent = `${value.cache.counters.hits} / ${value.cache.counters.misses}`;
+      document.getElementById("invalidations").textContent = value.cache.counters.invalidations;
+      document.getElementById("viewport").textContent = `${value.cache.viewport.dpr} / ${value.cache.viewport.cssW}×${value.cache.viewport.cssH}`;
+      document.getElementById("timings").textContent = `${value.timings.static.median.toFixed(2)} / ${value.timings.frame.median.toFixed(2)} ms`;
+      document.getElementById("sprites").textContent = `${value.sprites.budgetPixels.toLocaleString("zh-CN")} px`;
+      document.getElementById("lens").textContent = `${app.state.lens?.id || "geography"} / ${app.state.band ? app.state.band.join("–") : "全部"}`;
+      document.getElementById("status").textContent = `真实 ${app.w.grid.size.toLocaleString("zh-CN")} 网格 · ${app.data.states.length} 省级单元 · ${app.data.cities.length} 城市点`;
+    }
+    frame.addEventListener("load", async () => {
+      const win = frame.contentWindow;
+      for (let i = 0; i < 600; i++) {
+        if (win.__app?.extensions?.length === 3 && !frame.contentDocument.getElementById("loading")) break;
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }
+      if (!win.__app?.performanceSnapshot) throw new Error("embedded final application did not become ready");
+      ready = true; refresh();
+      window.__diagnostics.ready = true;
+    });
+    document.getElementById("redraw").addEventListener("click", () => { frame.contentWindow.__app.requestDraw(); setTimeout(refresh, 150); });
+    document.getElementById("invalidate").addEventListener("click", () => { frame.contentWindow.__app.invalidate(); setTimeout(refresh, 250); });
+    window.__diagnostics = { ready: false, snapshot };
+    setInterval(refresh, 400);
+  </script>
+</body>
+</html>
