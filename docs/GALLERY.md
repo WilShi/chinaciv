@@ -64,6 +64,19 @@
 
 ## 视频
 
+### 最终中文长介绍视频（158 秒）
+
+本视频是与上方最终截图同一产品 HEAD 的真实操作录屏，不是旧预告片加长或静态幻灯片。十三个章节覆盖全国的导航/搜索、透镜/band、WorldCover 有效值与 null、资源地图、City View Resources/Compare/Citizens、Explorer 过滤/散点/CSV、Almanac、Advisor/报告、分享下载、真实 390×844 移动操作、艺术/性能诊断以及数据和产品边界。
+
+- **158.000 秒 / 4,740 帧 / 30 fps / 1920×1080**
+- H.264 High/yuv420p + AAC-LC 48 kHz 立体声；中文字幕与原创章节同步合成音轨
+- 独立验收 **64/64 PASS**：完整解码、黑帧、Fast Start、帧差异性、逐章 UI/map 对账、字幕、下载内容与响度均通过
+- 4,664 个不同解码帧，最长连续相同帧仅 3 帧；−16.12 LUFS / −4.52 dBTP
+- SHA-256：`96140bfc802ae37407ddcb7de832cd23944dff0d7532314bfa0dedeeb4bc3bda`
+- [完整制作和验收报告](../full/docs/FINAL_SHOWCASE_VIDEO.md) · [manifest](media/showcase/final-video-manifest.json)
+
+本地 MP4 位于 `outputs/chinaciv/final-showcase/video/chinaciv-final-showcase-1080p.mp4`，未直接提交到 Git 历史。目标私有 Release `chinaciv-final-showcase-v1` 因当前 GitHub API TLS 网络阻塞尚未创建；因此这里没有伪装成可播放的远程链接，Asset API 回读与上传后完整解码也仍待执行。
+
 ### 完整 1080p 预告片
 
 [![ChinaCiv 预告片动态预览](https://github.com/WilShi/chinaciv/releases/download/chinaciv-media-v1/chinaciv-preview.gif)](https://github.com/WilShi/chinaciv/releases/download/chinaciv-media-v1/chinaciv-trailer-1080p.mp4)

@@ -50,6 +50,17 @@
 
 ![ChinaCiv 最终全国地图与中英文城市搜索](docs/media/showcase/01-national-search.jpg)
 
+### 2 分 38 秒中文长介绍视频
+
+最终长介绍视频已在本地完成：**158.000 秒、1920×1080、30 fps、4,740 帧**，包含真实连续操作、中文字幕、原创合成音轨和 AAC-LC 立体声。它与上方 20 张最终截图均采集自同一产品提交 `3cf113e66a8ec4422b512343e272d47b43592529`；后续提交只加入媒体、工具和文档。
+
+- H.264 High/yuv420p + 48 kHz AAC-LC；独立媒体验收 **64/64 PASS**
+- 完整音视频解码零错误、无黑帧、Fast Start；实测 −16.12 LUFS / −4.52 dBTP
+- MP4：39,167,440 bytes；SHA-256 `96140bfc802ae37407ddcb7de832cd23944dff0d7532314bfa0dedeeb4bc3bda`
+- [视频制作、章节、真实操作及完整验收报告](full/docs/FINAL_SHOWCASE_VIDEO.md) · [机器可读 manifest](docs/media/showcase/final-video-manifest.json)
+
+本地交付路径为 `outputs/chinaciv/final-showcase/video/chinaciv-final-showcase-1080p.mp4`（在本工作区的绝对路径见报告）。大文件未塞进 Git 历史。目标私有 Release 为 `chinaciv-final-showcase-v1`，但当前环境到 `api.github.com` 的 TLS 连接失败，**上传、Asset API 回读及正式 Release 链接仍待完成，尚不能视为已远程交付**。
+
 ### 30 秒完整预告片
 
 [![ChinaCiv 预告片动态预览](https://github.com/WilShi/chinaciv/releases/download/chinaciv-media-v1/chinaciv-preview.gif)](https://github.com/WilShi/chinaciv/releases/download/chinaciv-media-v1/chinaciv-trailer-1080p.mp4)
@@ -104,7 +115,7 @@ python3 scripts/restore_media.py
 | 港口与商业 | 23 个沿海港口的 2024 年官方吞吐量及全国控制值；坐标未审核前全部为 `null` |
 | 土地覆盖 | ESA WorldCover 2021，当前 **21 个省级范围、64 tiles、2,284 个覆盖网格、71,950,435 个有效样本** |
 | 顾问与浏览器 | 9 个 Advisors、Explorer、来源/年份感知详情、Almanac、City View、移动端布局 |
-| 美术与影像 | 原创开发美术、城市视图、30 秒中国主题预告片与 20 张同一最终产品 HEAD 的展示 JPEG |
+| 美术与影像 | 原创开发美术、城市视图、158 秒中文长介绍视频、30 秒预告片与 20 张同一最终产品 HEAD 的展示 JPEG |
 | 离线与复现 | 生成数据随仓库提供；来源缓存、SHA-256、确定性构建、契约与浏览器测试 |
 
 ### 南京与宁波的永久保护

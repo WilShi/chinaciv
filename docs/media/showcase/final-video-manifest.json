@@ -1,0 +1,198 @@
+{
+  "product": "ChinaCiv · 中华方略图",
+  "sourceHead": "3cf113e66a8ec4422b512343e272d47b43592529",
+  "branch": "parallel/final-showcase-video",
+  "file": "chinaciv-final-showcase-1080p.mp4",
+  "absolutePath": "/home/node/.openclaw/workspace/outputs/chinaciv/final-showcase/video/chinaciv-final-showcase-1080p.mp4",
+  "bytes": 39167440,
+  "sha256": "96140bfc802ae37407ddcb7de832cd23944dff0d7532314bfa0dedeeb4bc3bda",
+  "durationSeconds": 158.0,
+  "storyboardTargetSeconds": 158.0,
+  "frameCount": 4740,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": "30/1",
+  "video": {
+    "codec_name": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "bit_rate": "1779783"
+  },
+  "containerBitRate": "1983161",
+  "audio": {
+    "codec_name": "aac",
+    "profile": "LC",
+    "sample_rate": "48000",
+    "channels": 2,
+    "channel_layout": "stereo",
+    "bit_rate": "194469",
+    "duration": "158.000000"
+  },
+  "subtitles": {
+    "language": "zh-CN",
+    "burnedIn": true,
+    "files": [
+      "subtitles.ass",
+      "subtitles.zh-CN.srt"
+    ]
+  },
+  "soundtrack": {
+    "samples": 7584000,
+    "bytes": 30336044,
+    "peak": 0.17832566797733307,
+    "rms": 0.03414596980221022,
+    "chapters": 13,
+    "synthesis": "original oscillators and seeded filtered noise; no samples"
+  },
+  "technicalPath": "Real Chromium Page.startScreencast JPEG frames of the unmodified final application; segmented desktop 1920x1080 and genuine 390x844 touch capture; mobile composited into an explicitly labelled 1080p chapter; FFmpeg constant-30fps H.264, ASS Chinese subtitles, original Web Audio WAV and system FFmpeg AAC-LC/loudnorm/faststart.",
+  "sceneEvidence": [
+    {
+      "id": "national-search",
+      "evidence": "evidence/scenes/national-search.jpg",
+      "mapSha256": "cdbe9b616fa2f716570ad42d70c0aee882ce3b487156b4e9d9a839243cd1a837"
+    },
+    {
+      "id": "lenses-bands",
+      "evidence": "evidence/scenes/lenses-bands.jpg",
+      "mapSha256": "2056e8a3c9564b2d1062a0d5aa3c09e26b72190b991dcaa5125234e13e1a3c75"
+    },
+    {
+      "id": "worldcover-null",
+      "evidence": "evidence/scenes/worldcover-null.jpg",
+      "mapSha256": "0818704d0aba3e2ffabb6dc9128904e4f212108040bb1d865cbc337066f68489"
+    },
+    {
+      "id": "resources-map",
+      "evidence": "evidence/scenes/resources-map.jpg",
+      "mapSha256": "17a0f71da5ce8bef24a209d23d7facc5393383ecf49ef3ca8c7d6a02508ec050"
+    },
+    {
+      "id": "city-resources-compare",
+      "evidence": "evidence/scenes/city-resources-compare.jpg",
+      "mapSha256": "df112f7546ece3edd27161818c6d2f31362f53baec31551323ec74d2ab6724b5"
+    },
+    {
+      "id": "citizens-census",
+      "evidence": "evidence/scenes/citizens-census.jpg",
+      "mapSha256": "2cc158de0108fc5f87f1c47e9ea6ef0ec8136507d7b62bb4e2b4b12266ce4d84"
+    },
+    {
+      "id": "explorer",
+      "evidence": "evidence/scenes/explorer.jpg",
+      "mapSha256": "77b9cfb8302197278379aea04a1f463fa9d3d3f3bd93dfb3d4ab1edee6ec0c69"
+    },
+    {
+      "id": "almanac",
+      "evidence": "evidence/scenes/almanac.jpg",
+      "mapSha256": "6cfe8907d46096c80d8520513932687707ea284ec75ec54eb77aebb9b5f00bba"
+    },
+    {
+      "id": "advisor-report",
+      "evidence": "evidence/scenes/advisor-report.jpg",
+      "mapSha256": "f4862458bcdd0b2303452f7828a214fe249c3b8f8ae635e986d6a3eb4417edc1"
+    },
+    {
+      "id": "share-download",
+      "evidence": "evidence/scenes/share-download.jpg",
+      "mapSha256": "67d82c2571877ddb1747152f4203ccc5682f2c2f27354fa0f1219e78b7d632aa"
+    },
+    {
+      "id": "mobile",
+      "evidence": "evidence/scenes/mobile.jpg",
+      "mapSha256": "e4696b281c4668364740c44dcbdbf9f9a06386a05bb2b2336521322626e7a259"
+    },
+    {
+      "id": "gallery-performance",
+      "evidence": "evidence/scenes/gallery-performance.jpg",
+      "mapSha256": "31b7b0fc289d0c9f1acda0f8c9f5a3ff5231a40a14677cef16be65a04f0800bb"
+    },
+    {
+      "id": "sources-boundaries",
+      "evidence": "evidence/scenes/sources-boundaries.jpg",
+      "mapSha256": "6cfe8907d46096c80d8520513932687707ea284ec75ec54eb77aebb9b5f00bba"
+    }
+  ],
+  "downloads": [
+    {
+      "file": "evidence/downloads/chinaciv-explorer-cities.csv",
+      "bytes": 415,
+      "sha256": "05accb9345c0d09c337d03fe636c351f78bba25d74e390a04af9d3c86e8e620a"
+    },
+    {
+      "file": "evidence/downloads/chinaciv-landcover-tree-share-nanjing.png",
+      "bytes": 1755867,
+      "sha256": "1c3203efedf393f03514c7b17b9431ada59d5f55a0a701bfc58424fb1f6ff939"
+    }
+  ],
+  "productionSha256": {
+    "full/web/data/admin_areas.json": "a0d25d3e2f7ca8f4b2aa76042e63b81651ec9f3733acc678a156e0d7a48cc954",
+    "full/web/data/cities.json": "0d262dd9dd5bbcc5be0a977ade072c04d9a25079205e695a9fc522981c79c164",
+    "full/web/data/citizens.json": "e53a12b9668d1ee0d99f7f066eb9f18c0bb1c79329603b04c9a47e0a9c39ab45",
+    "full/web/data/counties.json": "e8d3622763595f856d4bcaa8e56c83310659c9392c04d3441961517dd5bab7c0",
+    "full/web/data/disasters.json": "01319ccc48bce6b806b0db82976bac506b8f5d131d8725da069fab4ef3924815",
+    "full/web/data/districts.json": "5a27e0a217d93ec0bbc846dfec9e19ebb8b350f9e7f7fd203d1a4c784a47bbb4",
+    "full/web/data/infrastructure.json": "ed228c0b3555b553ee1ac4b43726e6475ef1bfb9cf79ea117b37cf1eb5bd3d7f",
+    "full/web/data/land_cover.json": "5de6e9cf805d3a26283037191b32c4d5742733d41d86d5e6ed95852edd7e668d",
+    "full/web/data/lenses.json": "300033eeb2efc70eab83e50d965dc25f6a961c5416587bf0c3eadb70364aa0f0",
+    "full/web/data/military.json": "08680ab0f2143611ded155bf48915e746f68fda9247e5f3e982d753e8d8465b5",
+    "full/web/data/nation.json": "e635ff7862f3ee12cfecd21dd0e62121a76c13a04fd9e82bde407d87c1d5db8b",
+    "full/web/data/resources.json": "70991fdb7a6ee03b025a0b7e9c77b78d788d9a26bb3a996b3c93878408f4880f",
+    "full/web/data/sources.json": "ca696f4cbb150d097acccfc912f2f2aab436ea66247ffa4384c69236291247f8",
+    "full/web/data/states.json": "e0633f7e926242049c727e5f26c723f34e2c954980875a3ca7aaab75073a613f",
+    "full/web/data/trade.json": "b9a7998c19ec93607eacc85a2d6df80a0708f125e9e8b61431b37802734f1189",
+    "full/web/data/wonders.json": "a37bd201778625cedf64678c95be3ec27c645413262de7f3233734df88e10977",
+    "full/web/data/world.json": "c086716204eaafdf11a26965a51e52dcfd1bbc0d4aabb774280b94a54ddfeed0"
+  },
+  "sourceSha256": {
+    "full/tests/render_final_showcase.mjs": "884e991ac3f124e33b05b6a1d1f0026e0d2d4ffd19039a1258447586f51e22b5",
+    "full/tests/verify_final_showcase.py": "d7c025739a90703cae48647d6d45997d7aa2388c30c6bfcd443bb91db1700326",
+    "full/web/dev/final-showcase/storyboard.json": "76a301cf59b57dc20641a2c7baa36d08cec21e9f0e65ecafdae7a2f7e121da97",
+    "full/web/dev/final-showcase/score.html": "be0768ae0f27bc155f00ceb2c74cec6ac522a061d544d81b34cd748cf053e2bd",
+    "full/web/dev/final-showcase/score.js": "afa94c8eca6ef0e5e87c1b44d32b0da306c412af952146a1544a7d0ab9c9fac7",
+    "full/web/dev/final-showcase/diagnostics.html": "ba945ea6fb8a12659322d5ff9fff4b6f30f111effaad4f6e24325baa67377a0c"
+  },
+  "verificationReport": "main-verification.json",
+  "verification": {
+    "ok": true,
+    "checks": 64,
+    "fullDecode": true,
+    "blackIntervals": 0,
+    "loudness": {
+      "input_i": "-16.12",
+      "input_tp": "-4.52",
+      "input_lra": "1.30",
+      "input_thresh": "-26.14",
+      "output_i": "-15.88",
+      "output_tp": "-4.20",
+      "output_lra": "1.10",
+      "output_thresh": "-25.89",
+      "normalization_type": "dynamic",
+      "target_offset": "-0.12"
+    },
+    "frameUniqueness": {
+      "unique": 4664,
+      "total": 4740,
+      "ratio": 0.9839662447257383,
+      "longestRun": 3
+    }
+  },
+  "release": {
+    "repository": "WilShi/chinaciv",
+    "visibility": "private",
+    "tag": "chinaciv-final-showcase-v1",
+    "intendedUrl": "https://github.com/WilShi/chinaciv/releases/tag/chinaciv-final-showcase-v1",
+    "status": "blocked-network",
+    "created": false,
+    "uploadedAssets": [],
+    "assetApiReadback": false,
+    "postUploadFullDecode": false,
+    "error": "curl http=000: OpenSSL SSL_connect SSL_ERROR_SYSCALL to api.github.com:443; git ls-remote also failed gnutls_handshake",
+    "lastCheckedAt": "2026-12-03T17:32:00Z"
+  },
+  "mainIntegration": {
+    "pipelineCommit": "2f14186",
+    "verification": "64/64 media; 267/267 JS + trailer assertions; 279/279 syntax; 129/129 HTTP; 15/15 root MVP; 16/16 contracts"
+  }
+}
