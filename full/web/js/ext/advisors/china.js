@@ -1,5 +1,10 @@
 // Real China Phase 3 dashboards. These never reuse FAA/FAF/FEMA semantics.
 import { esc } from "./core/util.js";
+import {
+  CHINA_SOCIO, EXPLORER_PAGE_SIZE, NUMERIC_OPERATORS, TEXT_OPERATORS, buildExplorerModel, defaultExplorerState,
+  formatExplorerValue, getExplorerField, paginateExplorerRows, persistExplorerState, restoreExplorerState,
+  selectExplorerRows, validateExplorerFilter,
+} from "./explorerCore.js";
 
 const fmt = (v, unit = "") => v == null || !Number.isFinite(v) ? "null / 未覆盖" : `${Number(v.toFixed(3)).toLocaleString("zh-CN")}${unit ? ` ${unit}` : ""}`;
 const txt = (v) => esc(v ?? "null / 未覆盖");
@@ -11,26 +16,7 @@ const fly = (app, row) => {
 };
 
 const valueAt = (row, path) => path.split(".").reduce((value, key) => value == null ? null : value[key], row);
-const SOCIO = {
-  wikipedia_gdp: { label: "Wikipedia GDP 2024(r)", unit: "百万 CNY", path: "gdp", lens: "gdp" },
-  nbs_gdp: { label: "NBS 年鉴 GDP 2024", unit: "百万 CNY", path: "nbs_yearbook_2024", lens: "nbs_gdp_2024" },
-  population_2020: { label: "普查人口 2020", unit: "人", path: "population", lens: "population" },
-  year_end_population: { label: "年末人口 2024", unit: "人", path: "year_end_population_2024", lens: "year_end_population_2024" },
-  employment_total: { label: "就业人员 2024 年底", unit: "人", path: "employment_2024.counts.employment_total" },
-  primary_share: { label: "第一产业就业构成", unit: "比例", path: "employment_2024.shares.employment_primary", pct: true },
-  secondary_share: { label: "第二产业就业构成", unit: "比例", path: "employment_2024.shares.employment_secondary", pct: true },
-  tertiary_share: { label: "第三产业就业构成", unit: "比例", path: "employment_2024.shares.employment_tertiary", pct: true, lens: "employment_tertiary_share_2024" },
-  income: { label: "居民人均可支配收入 2024", unit: "CNY/人/年", path: "disposable_income_2024", lens: "disposable_income_2024" },
-  age60: { label: "60 岁及以上占比 2020", unit: "比例", path: "census_2020.age.shares.age_60_plus", pct: true, lens: "age_60_plus_share_2020" },
-  college: { label: "大专及以上占 3+ 人口 2020", unit: "比例", path: "census_2020.education.college_plus_share", pct: true, lens: "college_plus_share_2020" },
-  migration: { label: "登记地在省外占比 2020", unit: "比例", path: "census_2020.migration.shares.outside_province", pct: true, lens: "migration_outside_share_2020" },
-  rd_exp: { label: "规上工业 R&D 经费 2024", unit: "百万 CNY", path: "rd_2024.expenditure_million_cny", lens: "rd_expenditure_2024" },
-  rd_people: { label: "R&D 人员全时当量 2024", unit: "人年", path: "rd_2024.personnel_fte_person_years" },
-  students: { label: "本专科在校生 2024", unit: "人", path: "students_2024", lens: "students_2024" },
-  health: { label: "每千人口卫生技术人员 2024", unit: "人/千人", path: "health_2024.technicians_per_1000", lens: "health_technicians_2024" },
-  libraries: { label: "公共图书馆 2024", unit: "个", path: "culture_2024.public_libraries", lens: "public_libraries_2024" },
-  freight: { label: "货运量 2024", unit: "万吨", path: "freight_2024.volume_10k_tonnes", lens: "freight_2024" },
-};
+const SOCIO = CHINA_SOCIO;
 const socioValue = (row, key) => valueAt(row, SOCIO[key].path);
 const socioText = (value, metric) => metric.pct ? (value == null ? "null" : `${(value * 100).toFixed(2)}%`) : fmt(value, metric.unit);
 
@@ -262,47 +248,163 @@ function land(ctx) {
 }
 
 function explorer(ctx) {
-  const { app, data, el } = ctx;
-  const resources = app.data.resources?.items || [];
-  const airports = app.data.infrastructure?.airports || [];
-  const earthquakes = app.data.disasters?.events || [];
-  const adminAreas = app.data.admin_areas?.areas || [];
-  const adminCoverage = app.data.admin_areas?.coverage || {};
-  const levels = {
-    provinces: { label: "省级区域", rows: data.levels.states.rows.map((r) => { const source = app.data.states[r.ref]; return { id: r.key, name: r.name, ...r.v, ...Object.fromEntries(Object.keys(SOCIO).map((key) => [key, socioValue(source, key)])) }; }), metrics: ["population", "gdp", ...Object.keys(SOCIO)] },
-    cities: { label: "Natural Earth 城市点 + 审核行政区指标", rows: data.levels.metros.rows.map((r) => ({ id: r.key, name: r.name, x: r.ref.x, y: r.ref.y, cell: r.ref.cell, ...r.v, official_gdp: r.ref.official_city?.gdp_million_cny ?? null, official_students: r.ref.official_city?.higher_education_students ?? null, official_doctors: r.ref.official_city?.doctors ?? null })), metrics: ["population", "official_gdp", "official_students", "official_doctors"] },
-    prefectures: { label: `全国地级几何 · ${adminCoverage.prefecture?.included ?? 0}/${adminCoverage.prefecture?.inventory ?? 333}`, rows: adminAreas.filter((r) => r.level === "prefecture").map((r) => ({ ...r, state: r.province_name })), metrics: [] },
-    counties: { label: `全国县级几何 · ${adminCoverage.county?.included ?? 0}/${adminCoverage.county?.inventory ?? 2842} · 缺口${adminCoverage.missing_counties ?? 0}`, rows: adminAreas.filter((r) => r.level === "county").map((r) => ({ ...r, state: `${r.province_name}${r.parent_name}` })), metrics: [] },
-    power: { label: "WRI 电厂", rows: resources.filter((r) => r.source === "wri_power"), metrics: ["capacity_mw", "commissioning_year"] },
-    deposits: { label: "MRDS 矿床记录", rows: resources.filter((r) => r.source === "usgs_mrds"), metrics: [] },
-    airports: { label: "机场", rows: airports, metrics: ["passengers", "cargo_tonnes", "movements", "elevation_ft"] },
-    earthquakes: { label: "USGS 地震", rows: earthquakes, metrics: ["magnitude", "depth_km", "year"] },
-  };
-  const state = { level: "provinces", metric: "population", query: "", min: "" };
-  const metricLabel = (key) => SOCIO[key]?.label || ({ population: "人口（依记录口径）", gdp: "Wikipedia GDP 2024(r)", official_gdp: "NBS 行政区 GDP 2024 · 百万 CNY", official_students: "行政区本专科在校生 2024", official_doctors: "行政区医师 2024" }[key] || key);
+  const { app, el } = ctx;
+  const model = buildExplorerModel({
+    states: app.data.states, cities: app.data.cities, adminAreas: app.data.admin_areas,
+    resources: app.data.resources, infrastructure: app.data.infrastructure, disasters: app.data.disasters,
+  });
+  const restored = restoreExplorerState(localStorage, model);
+  const state = restored.state;
+  let draft = { field: "population", op: ">", value: "" };
+  const level = () => model.levels[state.level];
   const adminFailure = app.data.admin_areas ? "" : `<p class="adv-empty pad" data-admin-unavailable>admin_areas.json 不可用；省份与城市记录仍可浏览，地级/县级几何保持不可用，不生成空几何。</p>`;
-  el.innerHTML = `<h3>Explorer · 真实可用字段</h3>${adminFailure}<div class="adv-row"><label>数据层级 <select data-level>${Object.entries(levels).map(([key, l]) => `<option value="${key}">${l.label}</option>`).join("")}</select></label><label>数值字段 <select data-metric></select></label></div>
-    <div class="adv-row"><label>搜索 <input type="search" data-query></label><label>最小数值 <input type="number" data-min min="0" placeholder="不限"></label></div><div data-chart></div><div data-table></div><p class="adv-note">全国县级已核验2819/2842，23个新 adcode 保持真实缺口；不复制人口/经济值，null 不转为 0。点击记录按真实几何框选。MRDS 不提供可加产量，因此不提供数值字段。</p>`;
-  const render = () => {
-    const level = levels[state.level];
-    if (!level.metrics.includes(state.metric)) state.metric = level.metrics[0] || "";
-    const metricSelect = el.querySelector("[data-metric]");
-    metricSelect.innerHTML = level.metrics.length ? level.metrics.map((m) => `<option value="${m}" ${m === state.metric ? "selected" : ""}>${esc(metricLabel(m))}</option>`).join("") : `<option value="">无数值字段</option>`;
-    const q = state.query.toLocaleLowerCase();
-    const rows = level.rows.filter((r) => (!q || `${r.name || ""} ${r.state || ""} ${r.id || ""}`.toLocaleLowerCase().includes(q)) && (!state.metric || state.min === "" || !Number.isFinite(r[state.metric]) || r[state.metric] >= state.min));
-    rows.sort((a, b) => state.metric ? (b[state.metric] ?? -Infinity) - (a[state.metric] ?? -Infinity) : String(a.name).localeCompare(String(b.name)));
-    const max = Math.max(...rows.map((r) => r[state.metric]).filter(Number.isFinite), 1);
-    // The nationwide prefecture release must expose all 333 rows, not hide 133 behind a display cap.
-    const pageRows = ["prefectures", "counties"].includes(state.level) ? rows : rows.slice(0, 200);
-    el.querySelector("[data-chart]").innerHTML = state.metric ? rows.slice(0, 10).map((r) => bar(r.name, r[state.metric], max, fmt(r[state.metric]), r.id)).join("") : "";
-    el.querySelector("[data-table]").innerHTML = `<p class="adv-note">${rows.length.toLocaleString()} / ${level.rows.length.toLocaleString()} 条真实记录</p><table><thead><tr><th>名称</th><th>省份</th><th>${esc(state.metric ? metricLabel(state.metric) : "数值不可用")}</th></tr></thead><tbody>${pageRows.map((r) => `<tr><td><button type="button" data-id="${esc(r.id)}">${esc(r.name)}</button></td><td>${txt(r.state)}</td><td>${state.metric ? fmt(r[state.metric]) : "null / 不适用"}</td></tr>`).join("")}</tbody></table>`;
-    installRowLinks(el, app, rows);
+  el.innerHTML = `<section class="adv-sec" data-explorer>
+    <h3>Explorer · 真实字段与记录</h3><p class="adv-note">层级、列、搜索、类型化过滤和稳定排序均直接读取现有生产记录。null 始终最后且不等于 0；县级不继承省级或城市指标。</p>
+    ${adminFailure}<p class="adv-note" role="status" data-explorer-storage>${esc(restored.message)}</p>
+    <div class="adv-row"><label class="adv-select">数据层级 <select data-explorer-level aria-label="Explorer 数据层级">${model.order.map((id) => `<option value="${id}">${esc(model.levels[id].label)}</option>`).join("")}</select></label></div>
+    <div class="adv-tsearch"><input type="search" data-explorer-query aria-label="搜索当前层级的中英文名称、别名或 ID" placeholder="搜索中文 / English / ID"><span class="cnt" data-explorer-count aria-live="polite"></span></div>
+    <div class="adv-row"><details class="adv-cols" data-explorer-columns><summary class="adv-mini">字段 / 列（增删）</summary><div class="adv-cols-pop" data-explorer-column-list></div></details><button type="button" class="adv-mini" data-explorer-reset-columns>重置列</button></div>
+    <div class="adv-fbuild"><label class="adv-select">过滤字段 <select data-explorer-filter-field aria-label="过滤字段"></select></label><label class="adv-select">比较 <select data-explorer-op aria-label="过滤比较操作"></select></label><label class="adv-select">值 <input type="text" data-explorer-filter-value aria-label="过滤值" autocomplete="off"></label><button type="button" class="adv-mini" data-explorer-apply-filter>应用过滤</button><button type="button" class="adv-mini" data-explorer-clear-filter>清除过滤</button></div>
+    <p class="adv-empty" role="alert" data-explorer-filter-error></p><p class="adv-note" data-explorer-active-filter></p>
+    <div class="adv-row"><label class="adv-select">排序字段 <select data-explorer-sort aria-label="排序字段"></select></label><label class="adv-select">方向 <select data-explorer-direction aria-label="排序方向"><option value="asc">升序</option><option value="desc">降序</option></select></label></div>
+    <details data-explorer-metadata><summary class="adv-mini">当前列的中文口径、单位、来源、年份与适用范围</summary><div class="adv-fieldinfo" data-explorer-field-info></div></details>
+    <div style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain" data-explorer-table-wrap><table data-explorer-table><caption class="sr-only">Explorer 真实记录；每页最多 ${EXPLORER_PAGE_SIZE} 条</caption><thead></thead><tbody></tbody></table></div>
+    <div class="adv-row" data-explorer-page><button type="button" class="adv-mini" data-explorer-previous>上一页</button><span class="adv-note" data-explorer-page-label></span><button type="button" class="adv-mini" data-explorer-next>下一页</button></div>
+    <p class="adv-note">点击名称使用真实省级选择、城市点或行政区几何框选与高亮。表格每页最多 ${EXPLORER_PAGE_SIZE} 行，不一次挂载全国县级 DOM。</p>
+  </section>`;
+
+  const $ = (selector) => el.querySelector(selector);
+  const levelSelect = $("[data-explorer-level]"), queryInput = $("[data-explorer-query]");
+  const filterField = $("[data-explorer-filter-field]"), filterOp = $("[data-explorer-op]"), filterValue = $("[data-explorer-filter-value]");
+  const sortField = $("[data-explorer-sort]"), sortDirection = $("[data-explorer-direction]");
+
+  function syncFilterOperator() {
+    const definition = getExplorerField(level(), filterField.value);
+    const operators = definition?.type === "number" ? NUMERIC_OPERATORS : TEXT_OPERATORS;
+    if (!operators.includes(draft.op)) draft.op = operators[0];
+    filterOp.innerHTML = operators.map((op) => `<option value="${op}">${op === "contains" ? "contains（包含）" : op}</option>`).join("");
+    filterOp.value = draft.op;
+    filterValue.inputMode = definition?.type === "number" ? "decimal" : "text";
+    filterValue.placeholder = definition?.type === "number" ? "有限数值，包括 0 和负数" : "非空文本";
+  }
+
+  function renderColumns() {
+    const selected = new Set(state.columns);
+    $("[data-explorer-column-list]").innerHTML = `<fieldset><legend>按生产 schema 顺序显示</legend>${level().fields.map((definition) => `<label title="${esc(`${definition.source} · ${definition.year} · ${definition.scope}`)}"><input type="checkbox" data-explorer-column="${definition.key}" ${selected.has(definition.key) ? "checked" : ""} ${definition.key === "name" ? "disabled" : ""}><span>${esc(definition.label)} · ${definition.type === "number" ? "数值" : "文本"}${definition.unit ? ` · ${esc(definition.unit)}` : ""}</span></label>`).join("")}</fieldset>`;
+    $("[data-explorer-column-list]").querySelectorAll("[data-explorer-column]").forEach((input) => {
+      input.onchange = () => {
+        const chosen = new Set(state.columns);
+        if (input.checked) chosen.add(input.dataset.explorerColumn); else chosen.delete(input.dataset.explorerColumn);
+        chosen.add("name");
+        state.columns = level().fields.filter((definition) => chosen.has(definition.key)).map((definition) => definition.key);
+        state.page = 1;
+        renderColumns(); renderMetadata(); renderResults();
+      };
+    });
+  }
+
+  function renderMetadata() {
+    $("[data-explorer-field-info]").innerHTML = state.columns.map((key) => {
+      const definition = getExplorerField(level(), key);
+      return `<p><b>${esc(definition.label)}</b>（${definition.key}）· ${definition.type === "number" ? "数值" : "文本"} · 单位：${esc(definition.unit || "无")} · 年份：${esc(definition.year)}<br>来源：${esc(definition.source)}<br>适用范围：${esc(definition.scope)}</p>`;
+    }).join("");
+  }
+
+  function renderLevel() {
+    levelSelect.value = state.level;
+    queryInput.value = state.query;
+    sortField.innerHTML = level().fields.map((definition) => `<option value="${definition.key}">${esc(definition.label)}</option>`).join("");
+    sortField.value = state.sort.field;
+    sortDirection.value = state.sort.direction;
+    filterField.innerHTML = level().fields.map((definition) => `<option value="${definition.key}">${esc(definition.label)} · ${definition.type === "number" ? "数值" : "文本"}</option>`).join("");
+    const defaultField = level().fields.some((definition) => definition.key === "population") ? "population" : level().fields.find((definition) => definition.type === "number")?.key || "name";
+    draft = state.filter ? { ...state.filter, value: String(state.filter.value) } : { field: defaultField, op: getExplorerField(level(), defaultField)?.type === "number" ? ">" : "contains", value: "" };
+    filterField.value = draft.field;
+    filterValue.value = draft.value;
+    syncFilterOperator();
+    $("[data-explorer-filter-error]").textContent = "";
+    filterValue.removeAttribute("aria-invalid");
+    renderColumns(); renderMetadata(); renderResults();
+  }
+
+  function selectRow(row) {
+    if (!row) return;
+    if (row.kind === "state") app.selectState(app.data.states.indexOf(row.ref), { fly: true });
+    else if (row.kind === "city") app.selectCity(row.ref, { fly: true });
+    else if (row.kind === "admin" && app.adminAreas) app.adminAreas.select(row.ref);
+    else fly(app, { ...row.ref, id: row.id, name: row.name });
+  }
+
+  function renderResults() {
+    const current = level();
+    const rows = selectExplorerRows(current, state);
+    const paged = paginateExplorerRows(rows, state.page);
+    state.page = paged.page;
+    $("[data-explorer-count]").textContent = `${rows.length.toLocaleString("zh-CN")} / ${current.rows.length.toLocaleString("zh-CN")} 条`;
+    const activeFilter = state.filter ? getExplorerField(current, state.filter.field) : null;
+    $("[data-explorer-active-filter]").textContent = activeFilter ? `当前过滤：${activeFilter.label} ${state.filter.op} ${state.filter.value}；null 不参与该字段比较。` : "当前无字段过滤；空输入不会被当作无过滤。";
+    const table = $("[data-explorer-table]");
+    table.querySelector("thead").innerHTML = `<tr>${state.columns.map((key) => {
+      const definition = getExplorerField(current, key), active = state.sort.field === key;
+      const ariaSort = active ? (state.sort.direction === "asc" ? "ascending" : "descending") : "none";
+      return `<th scope="col" aria-sort="${ariaSort}"><button type="button" class="adv-link" data-explorer-header="${key}" aria-label="按${esc(definition.label)}排序">${esc(definition.label)}${definition.unit ? ` · ${esc(definition.unit)}` : ""}${active ? (state.sort.direction === "asc" ? " ▲" : " ▼") : ""}</button></th>`;
+    }).join("")}</tr>`;
+    table.querySelector("tbody").innerHTML = paged.pageRows.length ? paged.pageRows.map((row) => `<tr data-explorer-row="${esc(row.id)}" data-source-index="${row.sourceIndex}">${state.columns.map((key) => {
+      const definition = getExplorerField(current, key), value = row.v[key];
+      const display = formatExplorerValue(value, definition);
+      return `<td data-field="${key}" data-value="${esc(value == null ? "" : String(value))}">${key === "name" ? `<button type="button" data-id="${esc(row.id)}" data-explorer-select="${esc(row.id)}" aria-label="在地图选择 ${esc(row.name)}">${esc(display)}</button>` : esc(display)}</td>`;
+    }).join("")}</tr>`).join("") : `<tr><td colspan="${state.columns.length}" class="adv-empty">无符合搜索与过滤条件的真实记录。</td></tr>`;
+    table.querySelectorAll("[data-explorer-header]").forEach((button) => {
+      button.onclick = () => {
+        if (state.sort.field === button.dataset.explorerHeader) state.sort.direction = state.sort.direction === "asc" ? "desc" : "asc";
+        else state.sort = { field: button.dataset.explorerHeader, direction: "asc" };
+        state.page = 1;
+        sortField.value = state.sort.field; sortDirection.value = state.sort.direction;
+        renderResults();
+      };
+    });
+    table.querySelectorAll("[data-explorer-select]").forEach((button) => {
+      button.onclick = () => selectRow(current.rows.find((row) => row.id === button.dataset.explorerSelect));
+    });
+    $("[data-explorer-page-label]").textContent = `第 ${paged.page} / ${paged.totalPages} 页 · ${paged.start}–${paged.end}`;
+    $("[data-explorer-previous]").disabled = paged.page <= 1;
+    $("[data-explorer-next]").disabled = paged.page >= paged.totalPages;
+    persistExplorerState(localStorage, model, state);
+  }
+
+  levelSelect.onchange = () => {
+    const replacement = defaultExplorerState(model, levelSelect.value);
+    Object.assign(state, replacement);
+    renderLevel();
   };
-  el.querySelector("[data-level]").onchange = (e) => { state.level = e.target.value; state.metric = levels[state.level].metrics[0] || ""; render(); };
-  el.querySelector("[data-metric]").onchange = (e) => { state.metric = e.target.value; render(); };
-  el.querySelector("[data-query]").oninput = (e) => { state.query = e.target.value; render(); };
-  el.querySelector("[data-min]").oninput = (e) => { state.min = e.target.value === "" ? "" : +e.target.value; render(); };
-  render();
+  queryInput.oninput = () => { state.query = queryInput.value; state.page = 1; renderResults(); };
+  filterField.onchange = () => { draft.field = filterField.value; draft.op = getExplorerField(level(), draft.field)?.type === "number" ? ">" : "contains"; syncFilterOperator(); };
+  filterOp.onchange = () => { draft.op = filterOp.value; };
+  filterValue.oninput = () => { draft.value = filterValue.value; };
+  $("[data-explorer-apply-filter]").onclick = () => {
+    draft = { field: filterField.value, op: filterOp.value, value: filterValue.value };
+    const checked = validateExplorerFilter(level(), draft);
+    if (!checked.ok) {
+      $("[data-explorer-filter-error]").textContent = checked.error;
+      filterValue.setAttribute("aria-invalid", "true");
+      filterValue.focus();
+      return;
+    }
+    state.filter = checked.value; state.page = 1;
+    $("[data-explorer-filter-error]").textContent = ""; filterValue.removeAttribute("aria-invalid");
+    renderResults();
+  };
+  $("[data-explorer-clear-filter]").onclick = () => {
+    state.filter = null; state.page = 1; draft.value = ""; filterValue.value = "";
+    $("[data-explorer-filter-error]").textContent = ""; filterValue.removeAttribute("aria-invalid");
+    renderResults();
+  };
+  sortField.onchange = () => { state.sort.field = sortField.value; state.page = 1; renderResults(); };
+  sortDirection.onchange = () => { state.sort.direction = sortDirection.value; state.page = 1; renderResults(); };
+  $("[data-explorer-reset-columns]").onclick = () => { state.columns = [...level().defaults]; state.page = 1; renderColumns(); renderMetadata(); renderResults(); };
+  $("[data-explorer-previous]").onclick = () => { if (state.page > 1) { state.page--; renderResults(); } };
+  $("[data-explorer-next]").onclick = () => { state.page++; renderResults(); };
+  renderLevel();
 }
 
 export async function mountChinaAdvisor(ctx, adv, module) {
