@@ -1,13 +1,26 @@
 import { chromium } from "playwright";
 import { createHash } from "node:crypto";
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.resolve(process.env.CHINACIV_OUT || path.join(ROOT, "out"), "progress", "phase5ba");
+async function authenticBaseline(file) {
+  const output = path.join(OUT, file);
+  try {
+    return await readFile(output);
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    const bytes = await readFile(path.join(ROOT, "tests/fixtures", file));
+    await mkdir(OUT, { recursive: true });
+    await writeFile(output, bytes);
+    return bytes;
+  }
+}
 const report = JSON.parse(await readFile(path.join(OUT, "phase5ba-browser-report.json"), "utf8"));
-const before = JSON.parse(await readFile(path.join(OUT, "phase5ba-before-report.json"), "utf8"));
+const beforeText = await authenticBaseline("phase5ba-before-report.json");
+const before = JSON.parse(beforeText.toString("utf8"));
 const expected = ["phase5ba-desktop-encoding-cities.jpg", "phase5ba-mobile-390-shanghai.jpg"];
 const results = [], fingerprints = [];
 const sha = (value) => createHash("sha256").update(value).digest("hex");
@@ -70,6 +83,9 @@ try {
 
 const browserPass = report.pass === true && report.failed === 0 && report.assertions > 0 && report.passed === report.assertions;
 const pass = !failure && browserPass && before.pass === true && before.mode === "before"
+  && before.baseline === "481635a655cf29d088dac30de25d9cb3f470b6a2" && before.assertions === 8 && before.passed === 8 && before.failed === 0
+  && sha(beforeText) === "7167141bb307c97cf2da209366954e57ab67cdfd9c1358d197774724667d63d3"
+  && report.beforeSha256 === sha(beforeText) && report.beforeCsvSha256 === "cb3208a949b535151d592cebea6e5a1809a41957d75618582045fb61160d010b"
   && report.consoleErrors.length === 0 && report.failedRequests.length === 0 && report.externalRequests.length === 0
   && report.jpegWrittenOnlyAfterAllAssertionsPassed === true && report.processId !== process.pid
   && results.length === 2 && results.every((row) => row.pass)

@@ -11,10 +11,22 @@ const OUT = path.resolve(process.env.CHINACIV_OUT || path.join(ROOT, "out"), "pr
 const MEDIA = path.join(OUT, "media");
 const jpegNames = ["phase5ba-desktop-encoding-cities.jpg", "phase5ba-mobile-390-shanghai.jpg"];
 const DATA_FILES = ["states", "cities", "admin_areas", "resources", "infrastructure", "disasters"];
+async function authenticBaseline(file) {
+  const output = path.join(OUT, file);
+  try {
+    return await readFile(output);
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    const bytes = await readFile(path.join(ROOT, "tests/fixtures", file));
+    await mkdir(OUT, { recursive: true });
+    await writeFile(output, bytes);
+    return bytes;
+  }
+}
 const productionText = Object.fromEntries(await Promise.all(DATA_FILES.map(async (name) => [name, await readFile(path.join(ROOT, `web/data/${name}.json`), "utf8")])));
-const beforeText = await readFile(path.join(OUT, "phase5ba-before-report.json"), "utf8");
-const beforeCsv = await readFile(path.join(OUT, "phase5ba-before-shanghai.csv"));
-const before = JSON.parse(beforeText);
+const beforeText = await authenticBaseline("phase5ba-before-report.json");
+const beforeCsv = await authenticBaseline("phase5ba-before-shanghai.csv");
+const before = JSON.parse(beforeText.toString("utf8"));
 const results = [], captures = new Map(), finalFrames = [];
 const consoleErrors = [], failedRequests = [], externalRequests = [];
 const sha = (value) => createHash("sha256").update(value).digest("hex");
@@ -141,10 +153,13 @@ async function captureFinal(page, name, scenario) {
 try {
   await mkdir(MEDIA, { recursive: true }); await Promise.all(jpegNames.map((name) => unlink(path.join(MEDIA, name)).catch(() => {})));
   check("authentic unmodified before and historical 8/40 Phase5AX evidence remain explicit", before.pass === true && before.mode === "before"
-    && before.baseline === "481635a655cf29d088dac30de25d9cb3f470b6a2" && before.assertions === 8 && before.jpeg.length === 0
+    && before.baseline === "481635a655cf29d088dac30de25d9cb3f470b6a2" && before.assertions === 8 && before.passed === 8 && before.failed === 0 && before.jpeg.length === 0
+    && sha(beforeText) === "7167141bb307c97cf2da209366954e57ab67cdfd9c1358d197774724667d63d3"
+    && sha(beforeCsv) === "cb3208a949b535151d592cebea6e5a1809a41957d75618582045fb61160d010b"
+    && beforeCsv.length === 471 && beforeCsv[0] === 0xef && beforeCsv[1] === 0xbb && beforeCsv[2] === 0xbf
     && before.historicalEvidence.phase5axBeforeAssertions === 8 && before.historicalEvidence.phase5axAfterAssertions === 40
     && before.results.some((row) => row.pass && row.name.includes("no size or colour controls")) && beforeCsv.equals(await readFile(path.join(OUT, "phase5ba-before-shanghai.csv"))),
-  { beforeAssertions: before.assertions, beforeSha256: sha(beforeText), csvSha256: sha(beforeCsv) });
+  { beforeAssertions: before.assertions, beforeSha256: sha(beforeText), csvSha256: sha(beforeCsv), csvBytes: beforeCsv.length, bom: [...beforeCsv.subarray(0, 3)] });
   browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
   check("Phase5BA uses real unmodified Chromium 149", browser.version().startsWith("149."), browser.version());
   const probe = await browser.newPage(); let serverReady = false;

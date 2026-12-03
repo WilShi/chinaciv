@@ -19,6 +19,19 @@
 
 证据：`out/progress/phase5ba/phase5ba-before-report.json`、`phase5ba-before-shanghai.csv`。
 
+### Clean-checkout 可复现修复
+
+已审查提交 `3a3f29ed581816b7f681d5e93d1aea2f45624d8d` 的集成审查发现，全新输出目录缺少上述 before 文件时，after 会在断言前退出。修复不重新运行或伪造 before，而是把两份真实字节原样固定为：
+
+| Fixture | 字节 | SHA-256 |
+| --- | ---: | --- |
+| `full/tests/fixtures/phase5ba-before-report.json` | 4,156 | `7167141bb307c97cf2da209366954e57ab67cdfd9c1358d197774724667d63d3` |
+| `full/tests/fixtures/phase5ba-before-shanghai.csv` | 471 | `cb3208a949b535151d592cebea6e5a1809a41957d75618582045fb61160d010b` |
+
+`phase5ba_acceptance.mjs` 与 `phase5ba_media_audit.mjs` 采用 5AX 的 `authenticBaseline` 模式：优先读取当前输出；只在 `ENOENT` 时从固定 fixture 复制字节到当前输出，其他错误继续抛出，已有证据始终优先。首个 after 断言严格核验两个 SHA-256、原始 baseline、before 8/8、CSV 471 字节及 UTF-8 BOM；后续 CSV 逐字节比较和全部 46 个 after 门槛不变，独立媒体审计另核验 before/after 哈希契约。
+
+使用事先不存在、没有预复制 before 文件的 `CHINACIV_OUT=/home/node/.openclaw/workspace/outputs/chinaciv/parallel/phase5ba/clean-checkout-repair-out` 完整复跑，Chromium **46/46**、独立媒体 **2/2** 通过。新输出中的两份 before 与 fixtures 逐字节一致，两张 JPEG 的 SHA-256 也与下表一致；原始 `out/progress/phase5ba/` before 证据未被改写。
+
 ## 实现
 
 - 纯 `buildExplorerChartModel` 新增 `size` / `colour` 选项；两者只接受当前层级 schema 的真实 `number` 字段，非法字段回退 `none`。输入仍是当前过滤、搜索和稳定排序的全部结果，分页与可见列不参与。

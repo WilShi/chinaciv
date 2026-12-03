@@ -1,0 +1,114 @@
+{
+  "phase": "Phase 5BA",
+  "mode": "before",
+  "baseline": "481635a655cf29d088dac30de25d9cb3f470b6a2",
+  "historicalEvidence": {
+    "phase5axBeforeAssertions": 8,
+    "phase5axAfterAssertions": 40,
+    "meaning": "historical Phase5AX report counts; not claimed as Phase5BA counts"
+  },
+  "browser": "149.0.7827.55",
+  "assertions": 8,
+  "passed": 8,
+  "failed": 0,
+  "pass": true,
+  "failure": null,
+  "results": [
+    {
+      "name": "unmodified Phase5AX application runs in real Chromium 149",
+      "pass": true,
+      "evidence": "149.0.7827.55"
+    },
+    {
+      "name": "before exposes X/Y/linear-log but explicitly has no size or colour controls",
+      "pass": true,
+      "evidence": {
+        "x": "population",
+        "y": "gdp",
+        "scale": "linear",
+        "total": 34,
+        "points": 31,
+        "summary": "当前全部结果 34 条；可绘制 31 点，排除 3 条；跨全部表格分页。",
+        "exclusions": "X 缺失/非有限 3（null 3，NaN/±Infinity 0）；Y 缺失/非有限 3（null 3，NaN/±Infinity 0）；linear 保留真实 0 和负数；null、NaN、Infinity 不绘制。"
+      }
+    },
+    {
+      "name": "before default provinces retain all 34 results, 31 real points and 3 null exclusions",
+      "pass": true,
+      "evidence": {
+        "x": "population",
+        "y": "gdp",
+        "scale": "linear",
+        "total": 34,
+        "points": 31,
+        "summary": "当前全部结果 34 条；可绘制 31 点，排除 3 条；跨全部表格分页。",
+        "exclusions": "X 缺失/非有限 3（null 3，NaN/±Infinity 0）；Y 缺失/非有限 3（null 3，NaN/±Infinity 0）；linear 保留真实 0 和负数；null、NaN、Infinity 不绘制。"
+      }
+    },
+    {
+      "name": "before X/Y/scale controls each change real Canvas pixels",
+      "pass": true,
+      "evidence": {
+        "linear": "4ef587c349b8a9ce9636afdb03c7cea9f583a6eaf27f28f937c87130ff0e1871",
+        "x": "1ae9e23766ea3575869c6329976eeb99abe35a8e170103f4659975b1a338cef9",
+        "y": "c76534d3a18eedfb9b8132856ee4cdfc1652a7214c07eec79d79b574be6ea2ff",
+        "scale": "0288428a1cd1999a8a1e2883a3e64ee692b7dac0c5276ee2fddea83ce197afaf"
+      }
+    },
+    {
+      "name": "before city linear/log semantics retain 80 results and exclude exactly two real zero ranks in log",
+      "pass": true,
+      "evidence": {
+        "x": "scalerank",
+        "y": "population",
+        "scale": "log",
+        "total": 80,
+        "points": 78,
+        "summary": "当前全部结果 80 条；可绘制 78 点，排除 2 条；跨全部表格分页。",
+        "exclusions": "X 缺失/非有限 0（null 0，NaN/±Infinity 0）；Y 缺失/非有限 0（null 0，NaN/±Infinity 0）；log 排除：X 0=2、负数=0；Y 0=0、负数=0"
+      }
+    },
+    {
+      "name": "before keyboard point activation reuses Shanghai city selection and raw values",
+      "pass": true,
+      "evidence": {
+        "current": "上海（ne-1159151605） · X Natural Earth 显示等级=0 等级 · Y 行政区 GDP 2024=5392700 百万 CNY · 1/1",
+        "beforeMap": "d9a46adcbd7af471216002e1e4339597e6968bd3e8cf91bcc22312fb070e2c4e",
+        "afterMap": "4ed3e5c26ee0e2e9e42b55be3e880ee566c725612a7eca8c1c1895678bc0a844"
+      }
+    },
+    {
+      "name": "before Shanghai CSV and storage/hash contracts are captured without chart settings",
+      "pass": true,
+      "evidence": {
+        "bytes": 471,
+        "sha256": "cb3208a949b535151d592cebea6e5a1809a41957d75618582045fb61160d010b",
+        "storageKeys": [
+          "level",
+          "query",
+          "columns",
+          "filter",
+          "sort",
+          "page"
+        ],
+        "hash": "#city=ne-1159151605&at=4332,2675,2.01&advisor=explorer"
+      }
+    },
+    {
+      "name": "before has no console errors or failed requests",
+      "pass": true,
+      "evidence": {
+        "consoleErrors": [],
+        "failedRequests": []
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "jpeg": [],
+  "csv": {
+    "file": "phase5ba-before-shanghai.csv",
+    "bytes": 471,
+    "sha256": "cb3208a949b535151d592cebea6e5a1809a41957d75618582045fb61160d010b"
+  }
+}
