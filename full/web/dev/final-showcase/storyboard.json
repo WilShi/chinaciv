@@ -1,155 +1,176 @@
 {
-  "id": "chinaciv-final-showcase",
+  "id": "chinaciv-promo-v2",
   "language": "zh-CN",
   "width": 1920,
   "height": 1080,
   "fps": 30,
   "targetDuration": 158,
   "mobile": { "width": 390, "height": 844, "x": 765, "y": 118 },
+  "mobileOverlay": {
+    "leftTitle": "移动探索",
+    "leftSubtitle": "地图 · 搜索 · 城市",
+    "rightTitle": "随时随地",
+    "rightSubtitle": "发现你的下一站"
+  },
   "scenes": [
     {
       "id": "national-search",
-      "title": "全国导航与搜索",
+      "title": "从全国地图开始探索",
+      "feature": "全国浏览与地名搜索",
       "duration": 12,
       "capture": "desktop",
       "cues": [
-        { "start": 0.2, "end": 3.8, "text": "ChinaCiv 中华方略图：来自最终产品的真实操作录屏。" },
-        { "start": 3.9, "end": 7.4, "text": "拖动、缩放全国六边形地图，使用中英文搜索定位真实地点。" },
-        { "start": 7.5, "end": 11.7, "text": "同名结果附有省份与稳定 ID；选择苏州，再切换到深圳。" }
+        { "start": 0.2, "end": 2.2, "text": "ChinaCiv 中华方略图" },
+        { "start": 2.3, "end": 4.5, "text": "拖动、缩放，一张地图尽览全国风貌" },
+        { "start": 4.6, "end": 8.0, "text": "输入地名，快速找到你关心的城市" },
+        { "start": 8.1, "end": 11.7, "text": "选择苏州或深圳，开启城市探索" }
       ]
     },
     {
       "id": "lenses-bands",
-      "title": "透镜与数值 band",
+      "title": "切换主题，发现区域差异",
+      "feature": "主题透镜与范围筛选",
       "duration": 13,
       "capture": "desktop",
       "cues": [
-        { "start": 0.2, "end": 3.8, "text": "GDP 透镜把真实省级数值映射到地图与直方图。" },
-        { "start": 3.9, "end": 7.7, "text": "悬停或反向拖动 band，只突出落入范围的真实网格。" },
-        { "start": 7.8, "end": 12.7, "text": "地形是四类离散透镜；类别选择与清除都会同步地图和小地图。" }
+        { "start": 0.2, "end": 4.2, "text": "切换 GDP、人口、地形等主题，发现区域差异" },
+        { "start": 4.3, "end": 8.0, "text": "拖动数值范围，聚焦你关心的区域" },
+        { "start": 8.1, "end": 12.7, "text": "点选地形类别，地图与小地图同步呈现" }
       ]
     },
     {
       "id": "worldcover-null",
-      "title": "WorldCover 覆盖与 null 边界",
+      "title": "土地覆盖，看见绿色分布",
+      "feature": "土地覆盖浏览",
       "duration": 13,
       "capture": "desktop",
       "cues": [
-        { "start": 0.2, "end": 4.2, "text": "土地顾问列出 ESA WorldCover 2021 的实际覆盖与来源切片。" },
-        { "start": 4.3, "end": 8.0, "text": "树木覆盖透镜只使用已核验的 21 个省级区域，不宣称全国覆盖。" },
-        { "start": 8.1, "end": 12.7, "text": "未覆盖区域保留 null／未覆盖，绝不填成零或估计值。" }
+        { "start": 0.2, "end": 4.0, "text": "打开土地顾问，认识森林、农田与水体" },
+        { "start": 4.1, "end": 8.0, "text": "切换树木覆盖，观察城市周边的绿色分布" },
+        { "start": 8.1, "end": 12.7, "text": "放大地图，细看土地覆盖与地形变化" }
       ]
     },
     {
       "id": "resources-map",
-      "title": "资源与地图联动",
+      "title": "资源地图，点出更多细节",
+      "feature": "资源图层筛选与详情",
       "duration": 11,
       "capture": "desktop",
       "cues": [
-        { "start": 0.2, "end": 3.7, "text": "打开资源图层和能源顾问，按真实资源类型筛选。" },
-        { "start": 3.8, "end": 7.5, "text": "地图点位来自 WRI、USGS MRDS 等缓存记录。" },
-        { "start": 7.6, "end": 10.7, "text": "点击地图资源，打开对应的来源、类型、数值与数据边界说明。" }
+        { "start": 0.2, "end": 3.7, "text": "打开资源图层，发现能源与矿产分布" },
+        { "start": 3.8, "end": 7.5, "text": "按类型筛选，让关注的资源清晰可见" },
+        { "start": 7.6, "end": 10.7, "text": "点击地图点位，查看资源详情" }
       ]
     },
     {
       "id": "city-resources-compare",
-      "title": "City View：Resources 与 Compare",
+      "title": "走进城市，多维比较",
+      "feature": "城市资源详情与多维比较",
       "duration": 13,
       "capture": "desktop",
       "cues": [
-        { "start": 0.2, "end": 4.1, "text": "南京 Resources 展示同一 25 km 网格内的六条真实记录。" },
-        { "start": 4.2, "end": 7.2, "text": "WRI 数值可按类型小计；MRDS null 不合计，也不代表矿山产量。" },
-        { "start": 7.3, "end": 12.7, "text": "Compare 在 Natural Earth 人口与 2024 官方城市指标之间切换，口径不混用。" }
+        { "start": 0.2, "end": 3.8, "text": "点击城市，查看资源、人口背景与官方指标" },
+        { "start": 3.9, "end": 7.2, "text": "切换比较维度，认识城市的不同侧面" },
+        { "start": 7.3, "end": 12.7, "text": "对照人口规模与城市指标，发现更多细节" }
       ]
     },
     {
       "id": "citizens-census",
-      "title": "Citizens：2020 普查交互",
+      "title": "阅读城市人口背景",
+      "feature": "人口普查分组阅读",
       "duration": 11,
       "capture": "desktop",
       "cues": [
-        { "start": 0.2, "end": 3.5, "text": "Citizens 按城市 province_id 接入省级与全国 2020 普查对照。" },
-        { "start": 3.6, "end": 7.2, "text": "年龄、三岁及以上教育、户口登记地均可展开并逐项查看精确计数。" },
-        { "start": 7.3, "end": 10.7, "text": "这些是省级背景，不是城市普查；户口登记地也不等于出生地。" }
+        { "start": 0.2, "end": 3.5, "text": "打开城市人口页，阅读第七次人口普查内容" },
+        { "start": 3.6, "end": 7.2, "text": "展开年龄与教育分组，查看人口结构" },
+        { "start": 7.3, "end": 10.7, "text": "对照省份与全国，理解人口流动背景" }
       ]
     },
     {
       "id": "explorer",
-      "title": "Explorer：过滤、表格、散点与 CSV",
+      "title": "用图表发现城市关系",
+      "feature": "散点对照、筛选、导出与地图联动",
       "duration": 17,
       "capture": "desktop",
       "cues": [
-        { "start": 0.2, "end": 4.1, "text": "Explorer 对全部 80 个城市点绘制散点，而非只画当前表格页。" },
-        { "start": 4.2, "end": 8.0, "text": "点大小与颜色使用真实 linear 原值；缺失编码不会删除可绘制的 X／Y 点。" },
-        { "start": 8.1, "end": 12.0, "text": "组合过滤、搜索与表格保持同步，null 不会被当成零。" },
-        { "start": 12.1, "end": 16.7, "text": "导出当前上海结果的真实 CSV，并把散点选择联动回地图。" }
+        { "start": 0.2, "end": 4.1, "text": "多维筛选与散点对照，让数据关系一目了然" },
+        { "start": 4.2, "end": 8.0, "text": "调整坐标、颜色与点大小，换角度观察城市" },
+        { "start": 8.1, "end": 12.0, "text": "搜索并筛选，表格与图表同步更新" },
+        { "start": 12.1, "end": 13.9, "text": "导出 CSV，把感兴趣的发现带走" },
+        { "start": 14.0, "end": 16.7, "text": "点选城市，让图表发现回到地图" }
       ]
     },
     {
       "id": "almanac",
-      "title": "Almanac：指标、事件、资源设施与 Sources",
+      "title": "图纳阅读，连接地理知识",
+      "feature": "图纳指标、事件与设施阅读",
       "duration": 17,
       "capture": "desktop",
       "cues": [
-        { "start": 0.2, "end": 4.0, "text": "Almanac 核心指标由生产数据派生，标注年份、覆盖、null 与独立合计。" },
-        { "start": 4.1, "end": 7.8, "text": "事件目录检索真实 USGS 地震记录，并明确损失等未接入字段。" },
-        { "start": 7.9, "end": 12.0, "text": "资源与设施目录连接真实能源、矿点、机场和交通图层。" },
-        { "start": 12.1, "end": 16.7, "text": "Sources 列出缓存文件、字节数、SHA-256、来源与许可。" }
+        { "start": 0.2, "end": 4.0, "text": "翻开图纳，浏览指标、资源与地理知识" },
+        { "start": 4.1, "end": 7.8, "text": "检索地震事件，按年份与震级缩小范围" },
+        { "start": 7.9, "end": 11.8, "text": "浏览资源与设施目录，找到感兴趣的条目" },
+        { "start": 11.9, "end": 16.7, "text": "按名称查找机场，规划下一次地图探索" }
       ]
     },
     {
       "id": "advisor-report",
-      "title": "Advisor 与中国报告",
+      "title": "顾问报告，读懂区域经济",
+      "feature": "经济顾问与全国报告",
       "duration": 10,
       "capture": "desktop",
       "cues": [
-        { "start": 0.2, "end": 3.8, "text": "经济 Advisor 使用 NBS 中国指标，不沿用美国模板数值。" },
-        { "start": 3.9, "end": 7.1, "text": "全国 GDP 报告展示 2024(r) 口径、排行榜与来源。" },
-        { "start": 7.2, "end": 9.7, "text": "相关链接回到真实 Advisor；跨年份人均等不支持计算明确禁用。" }
+        { "start": 0.2, "end": 3.8, "text": "打开经济顾问，浏览全国与区域指标" },
+        { "start": 3.9, "end": 7.1, "text": "进入全国报告，查看 GDP 排行与城市亮点" },
+        { "start": 7.2, "end": 9.7, "text": "从报告返回顾问，继续切换关注主题" }
       ]
     },
     {
       "id": "share-download",
-      "title": "真实分享与下载",
+      "title": "保存视角，分享发现",
+      "feature": "视角链接与分享图",
       "duration": 9,
       "capture": "desktop",
       "cues": [
-        { "start": 0.2, "end": 3.3, "text": "分享对话框复制当前 City View、透镜与地图状态的完整链接。" },
-        { "start": 3.4, "end": 6.6, "text": "下载按钮由同一实时状态合成 1600×900 PNG 分享图。" },
-        { "start": 6.7, "end": 8.7, "text": "文件在本地真实保存并校验，不上传、不伪称公开发布。" }
+        { "start": 0.2, "end": 3.3, "text": "复制当前视角链接，邀请朋友一起探索" },
+        { "start": 3.4, "end": 6.6, "text": "生成分享图，把当前视角分享给朋友" },
+        { "start": 6.7, "end": 8.7, "text": "带回地图，调整视角后继续探索" }
       ]
     },
     {
       "id": "mobile",
-      "title": "390×844 移动端",
+      "title": "手机探索，随时出发",
+      "feature": "手机触控探索",
       "duration": 12,
       "capture": "mobile",
       "cues": [
-        { "start": 0.2, "end": 3.5, "text": "这一段是同一 HEAD 的 390×844 真实移动录屏，不是桌面画面缩放。" },
-        { "start": 3.6, "end": 7.2, "text": "触控拖动地图、搜索并选择真实城市结果。" },
-        { "start": 7.3, "end": 11.7, "text": "进入 City View Citizens，触控选择普查类别并读取精确对照。" }
+        { "start": 0.2, "end": 3.5, "text": "手机上也能随时探索" },
+        { "start": 3.6, "end": 7.2, "text": "触控拖动地图，搜索并选择城市" },
+        { "start": 7.3, "end": 11.7, "text": "打开城市人口页，掌上查看普查内容" }
       ]
     },
     {
       "id": "gallery-performance",
-      "title": "艺术画廊与性能诊断",
+      "title": "主题回顾，发现更多视角",
+      "feature": "主题视角回顾",
       "duration": 12,
       "capture": "desktop",
       "cues": [
-        { "start": 0.2, "end": 4.0, "text": "开发艺术画廊逐项绘制真实渲染组件，并标注合成样例边界。" },
-        { "start": 4.1, "end": 7.8, "text": "同源诊断页嵌入真实应用，读取帧、缓存、DPR 与精灵预算。" },
-        { "start": 7.9, "end": 11.7, "text": "实际平移与缓存失效会更新诊断计数，不是写死的性能数字。" }
+        { "start": 0.2, "end": 3.8, "text": "从人口到经济，换个主题再看中国" },
+        { "start": 3.9, "end": 7.8, "text": "从地形到土地覆盖，每层都有新发现" },
+        { "start": 7.9, "end": 11.7, "text": "选择感兴趣的视角，开始你的探索" }
       ]
     },
     {
       "id": "sources-boundaries",
-      "title": "来源、许可与产品边界",
+      "title": "ChinaCiv 中华方略图",
+      "feature": "品牌探索收束",
       "duration": 8,
       "capture": "desktop",
       "cues": [
-        { "start": 0.2, "end": 3.4, "text": "数据来自已记录年份与许可的缓存来源；估计人口与官方统计分开呈现。" },
-        { "start": 3.5, "end": 6.0, "text": "null 表示缺失或未覆盖，不是零；估计也不冒充实测。" },
-        { "start": 6.1, "end": 7.8, "text": "ChinaCiv 当前是真实数据可视化产品，不是完整回合制游戏。" }
+        { "start": 0.2, "end": 2.5, "text": "从一座城市，到一片山河" },
+        { "start": 2.6, "end": 5.4, "text": "每一次点击，都是新的发现" },
+        { "start": 5.5, "end": 7.8, "text": "ChinaCiv 中华方略图 · 换个视角，探索中国" }
       ]
     }
   ]

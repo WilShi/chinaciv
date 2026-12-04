@@ -11,9 +11,10 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = path.resolve(ROOT, "..");
 const DEV = path.join(ROOT, "web/dev/final-showcase");
-const OUT = path.resolve(process.env.CHINACIV_OUT || "/home/node/.openclaw/workspace/outputs/chinaciv/final-showcase/video");
-const EXPECTED_HEAD = "3cf113e66a8ec4422b512343e272d47b43592529";
-const MP4_NAME = "chinaciv-final-showcase-1080p.mp4";
+const OUT = path.resolve(process.env.CHINACIV_OUT || "/home/node/.openclaw/workspace/outputs/chinaciv/promo-v2");
+const PRODUCT_BASELINE = "054799f4b1d8580273912c8cccf5be566e9fe941";
+const MP4_NAME = "chinaciv-promo-v2-1080p.mp4";
+const PREVIEW_NAME = "chinaciv-promo-v2-preview.mp4";
 const storyboard = JSON.parse(await readFile(path.join(DEV, "storyboard.json"), "utf8"));
 const startedAt = new Date().toISOString();
 const RUN = startedAt.replaceAll(":", "-").replaceAll(".", "-");
@@ -23,12 +24,16 @@ const DOWNLOADS = path.join(EVIDENCE, "downloads");
 const RESULT = path.join(OUT, "render-result.json");
 const sourceHead = execFileSync("git", ["rev-parse", "HEAD"], { cwd: REPO, encoding: "utf8" }).trim();
 const branch = execFileSync("git", ["rev-parse", "--abbrev-ref", "HEAD"], { cwd: REPO, encoding: "utf8" }).trim();
-if (sourceHead !== EXPECTED_HEAD) throw new Error(`source HEAD ${sourceHead} does not match required product baseline ${EXPECTED_HEAD}`);
-if (branch !== "parallel/final-showcase-video") throw new Error(`unexpected branch ${branch}`);
+if (spawnSync("git", ["merge-base", "--is-ancestor", PRODUCT_BASELINE, sourceHead], { cwd: REPO }).status !== 0) {
+  throw new Error(`source HEAD ${sourceHead} is not the required product baseline ${PRODUCT_BASELINE} or its descendant`);
+}
+if (branch !== "parallel/promo-v2") throw new Error(`unexpected branch ${branch}`);
+if (storyboard.id !== "chinaciv-promo-v2") throw new Error("promo V2 storyboard is required");
 if (storyboard.targetDuration !== storyboard.scenes.reduce((sum, scene) => sum + scene.duration, 0)) throw new Error("storyboard duration mismatch");
-if (storyboard.targetDuration < 120 || storyboard.targetDuration > 180) throw new Error("storyboard duration outside acceptance range");
+if (storyboard.targetDuration < 140 || storyboard.targetDuration > 170) throw new Error("storyboard duration outside acceptance range");
 await mkdir(WORK, { recursive: true });
 await mkdir(DOWNLOADS, { recursive: true });
+await writeFile(path.join(OUT, "storyboard.json"), JSON.stringify(storyboard, null, 2) + "\n");
 await access(process.env.TMPDIR || "/tmp", constants.W_OK);
 const space = await statfs(OUT);
 const freeBytes = Number(space.bavail) * Number(space.bsize);
@@ -52,6 +57,7 @@ let failure = null;
 let result = null;
 const resumePath = process.env.CHINACIV_FINAL_RESUME_FROM ? path.resolve(process.env.CHINACIV_FINAL_RESUME_FROM) : null;
 const resume = resumePath ? JSON.parse(await readFile(resumePath, "utf8")) : null;
+const recapture = new Set((process.env.CHINACIV_FINAL_RECAPTURE || "").split(",").filter(Boolean));
 if (resume) {
   if (resume.sourceHead !== sourceHead) throw new Error("resume source HEAD differs from the required product baseline");
   operations.push(...resume.operations);
@@ -116,15 +122,6 @@ async function settle(page) {
 }
 async function ready(page, target = base) {
   await page.goto(target, { waitUntil: "networkidle", timeout: 120000 });
-  if (target.includes("/dev/art.html")) {
-    await page.waitForFunction(() => document.querySelectorAll("main section").length === 9
-      && [...document.querySelectorAll("main section")].every((section) => section.dataset.status === "complete"), null, { timeout: 120000 });
-    return;
-  }
-  if (target.includes("/dev/final-showcase/diagnostics.html")) {
-    await page.waitForFunction(() => window.__diagnostics?.ready, null, { timeout: 120000 });
-    return;
-  }
   await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"), null, { timeout: 120000 });
   if (target.includes("page=events")) await page.waitForSelector('[data-event-catalog][data-status="ready"]', { timeout: 60000 });
   if (target.includes("page=yields")) await page.waitForSelector("[data-yield-catalog]", { timeout: 60000 });
@@ -231,27 +228,6 @@ async function saveEvidence(page, scene, expectedText) {
   return { file: path.relative(OUT, file), bytes: body.length, sha256: sha(body), expectedText, state };
 }
 
-async function hoverVisibleNull(page) {
-  const candidates = await page.evaluate(() => {
-    const app = window.__app, out = [];
-    for (let i = 0; i < app.state.lens.values.length; i++) {
-      if (app.state.lens.values[i] != null || app.w.raw.owner[i] < 0 || app.w.cityByCell.has(i)) continue;
-      const [x, y] = app.cam.toScreen(app.w.grid.cx(i), app.w.grid.cy(i));
-      if (x < 25 || x > innerWidth - 25 || y < 90 || y > innerHeight - 100) continue;
-      if (app.cellAt(x, y) !== i || document.elementFromPoint(x, y)?.id !== "map") continue;
-      out.push({ cell: i, x, y });
-      if (out.length >= 80) break;
-    }
-    return out;
-  });
-  for (const candidate of candidates) {
-    await page.mouse.move(candidate.x, candidate.y);
-    await page.waitForTimeout(90);
-    const actual = await page.evaluate(() => ({ hidden: document.getElementById("tooltip").hidden, text: document.getElementById("tooltip").innerText }));
-    if (!actual.hidden && actual.text.includes("null / 未覆盖")) return { ...candidate, ...actual };
-  }
-  return null;
-}
 async function visibleResource(page) {
   return page.evaluate(() => {
     const app = window.__app;
@@ -277,19 +253,19 @@ async function selectChart(page, x, y, size, colour) {
 
 const handlers = {
   "national-search": async ({ page, at, scene }) => {
-    await at(1.4, async () => {
+    await at(2.4, async () => {
       await page.mouse.move(850, 500); await page.mouse.down(); await page.mouse.move(1010, 550, { steps: 18 }); await page.mouse.up();
     });
-    await at(3.2, async () => { await page.mouse.move(900, 500); await page.mouse.wheel(0, -180); });
+    await at(3.6, async () => { await page.mouse.move(900, 500); await page.mouse.wheel(0, -180); });
     await at(4.8, async () => { await page.locator("#search-input").fill("Suzhou"); await page.waitForFunction(() => window.__app.search.adminState !== "loading"); });
-    await at(6.8, async () => { await page.locator("#sr-1").hover(); });
-    await at(7.6, async () => { await page.locator("#sr-1").click(); await settle(page); });
-    await at(9.1, async () => { await page.locator("#search-input").fill("Shenzhen"); await page.locator("#search-input").press("Enter"); await settle(page); });
+    await at(7.2, async () => { await page.locator("#sr-1").click(); await settle(page); });
+    await at(9.3, async () => { await page.locator("#search-input").fill("Shenzhen"); await page.locator("#search-input").press("Enter"); await settle(page); });
     check(scene.id, "search selects real Shenzhen", await page.evaluate(() => window.__app.state.selectedCity?.id === "ne-1159151215" && document.querySelector("#city-panel .cv-open")));
   },
   "lenses-bands": async ({ page, at, scene }) => {
-    await at(0.8, async () => { await page.locator('#lens-quick [data-id="gdp"]').click(); await settle(page); });
-    await at(2.7, async () => {
+    await at(0.6, async () => { await page.locator('#lens-quick [data-id="population"]').click(); await settle(page); });
+    await at(1.8, async () => { await page.locator('#lens-quick [data-id="gdp"]').click(); await settle(page); });
+    await at(2.9, async () => {
       const box = await page.locator(".lg-scale").boundingBox(); await page.mouse.move(box.x + box.width * 0.5, box.y + Math.min(8, box.height / 2));
     });
     await at(4.5, async () => {
@@ -305,15 +281,14 @@ const handlers = {
   },
   "worldcover-null": async ({ page, at, scene }) => {
     await page.waitForSelector("[data-tree-lens]", { timeout: 60000 });
-    await at(2.0, async () => { await page.locator("[data-tree-lens]").click(); await settle(page); });
-    await at(4.8, async () => { await page.locator(".adv-close").click(); });
-    await at(6.0, async () => { await page.locator("#search-input").fill("710000"); await page.locator("#search-input").press("Enter"); await settle(page); });
-    await at(7.8, async () => { if (await page.locator("#city-panel").isVisible()) await page.keyboard.press("Escape"); });
-    await at(8.4, async () => { await page.locator("#btn-lenses").click(); await page.locator('.lp-tile[data-id="landcover_tree_share"]').click(); await settle(page); });
-    await at(9.4, async () => {
-      const tooltip = await hoverVisibleNull(page);
-      check(scene.id, "uncovered tooltip stays explicit null", Boolean(tooltip), tooltip);
+    await at(1.6, async () => { await page.locator("[data-tree-lens]").click(); await settle(page); });
+    await at(4.4, async () => { await page.locator(".adv-close").click(); });
+    await at(5.6, async () => { await page.mouse.move(900, 500); await page.mouse.wheel(0, -240); await settle(page); });
+    await at(7.0, async () => {
+      await page.mouse.move(820, 480); await page.mouse.down(); await page.mouse.move(970, 540, { steps: 16 }); await page.mouse.up();
     });
+    await at(8.4, async () => { await page.locator("#btn-lenses").click(); await page.locator('.lp-tile[data-id="relief"]').click(); await settle(page); });
+    await at(10.4, async () => { await page.locator("#btn-lenses").click(); await page.locator('.lp-tile[data-id="landcover_tree_share"]').click(); await settle(page); });
     check(scene.id, "tree lens is active", await page.evaluate(() => window.__app.state.lens?.id === "landcover_tree_share"));
   },
   "resources-map": async ({ page, at, scene }) => {
@@ -322,8 +297,8 @@ const handlers = {
       await page.locator("#btn-advisors").click(); await page.locator('.adv-tabs [data-adv="energy"]').click();
     });
     await at(3.0, async () => { await page.locator('.adv-chip[data-key="coal_plant"]').click(); await settle(page); });
-    await at(5.0, async () => { await page.locator(".adv-close").click(); await settle(page); });
-    await at(6.5, async () => {
+    await at(5.8, async () => { await page.locator(".adv-close").click(); await settle(page); });
+    await at(8.0, async () => {
       const target = await visibleResource(page);
       check(scene.id, "visible resource hit uses production record", Boolean(target), target);
       await page.mouse.move(target.x, target.y); await page.waitForTimeout(150);
@@ -381,7 +356,8 @@ const handlers = {
         { bytes: body.length, sha256: sha(body) });
     });
     await at(14.2, async () => {
-      const canvas = page.locator("[data-explorer-chart-canvas]"); await canvas.focus(); await canvas.press("Enter"); await settle(page);
+      const canvas = page.locator("[data-explorer-chart-canvas]"); await canvas.focus(); await canvas.press("Enter");
+      await page.waitForFunction(() => window.__app.state.selectedCity?.id === "ne-1159151605");
     });
     check(scene.id, "scatter point activates Shanghai on map", await page.evaluate(() => window.__app.state.selectedCity?.id === "ne-1159151605"));
   },
@@ -400,11 +376,12 @@ const handlers = {
     await at(8.8, async () => { await page.locator("[data-airport-search]").fill("HLD"); });
     await at(9.4, async () => { await page.locator("[data-airport-search]").fill(""); });
     await at(10.2, async () => { await page.locator('[data-infrastructure-airport]').first().evaluate((element) => element.scrollIntoView({ block: "start" })); });
-    await at(12.0, async () => { await page.locator('#pedia-nav [data-slug="sources"]').click(); });
-    await at(13.2, async () => {
+    await at(12.0, async () => {
       await page.locator("#pedia-body").hover();
-      for (let i = 0; i < 10; i++) { await page.mouse.wheel(0, 480); await page.waitForTimeout(90); }
+      for (let i = 0; i < 4; i++) { await page.mouse.wheel(0, 240); await page.waitForTimeout(120); }
     });
+    await at(14.2, async () => { await page.locator("[data-airport-search]").fill("HLD"); });
+    await at(15.4, async () => { await page.locator("[data-airport-search]").fill(""); });
   },
   "advisor-report": async ({ page, at, scene }) => {
     await at(0.7, async () => { await page.locator("#btn-advisors").click(); await page.locator('.adv-tabs [data-adv="economy"]').click(); });
@@ -448,46 +425,48 @@ const handlers = {
     await at(9.2, async () => { await page.locator('[data-census-key="age_60_plus"]').tap(); });
     check(scene.id, "touch census category is pinned", await page.locator('[data-census-key="age_60_plus"]').getAttribute("aria-pressed") === "true");
   },
-  "gallery-performance": async ({ page, at, scene, base }) => {
-    await at(1.8, async () => { await page.locator("#opt-outline").check(); });
-    await at(3.0, async () => { await page.locator("header nav a[href='#cities']").click(); });
-    await at(4.0, async () => { await ready(page, `${base}/dev/final-showcase/diagnostics.html?head=${sourceHead}`); });
-    await at(6.5, async () => {
-      await page.mouse.move(520, 520); await page.mouse.down(); await page.mouse.move(680, 560, { steps: 12 }); await page.mouse.up();
+  "gallery-performance": async ({ page, at, scene }) => {
+    await at(0.6, async () => { await page.locator('#lens-quick [data-id="population"]').click(); await settle(page); });
+    await at(2.4, async () => { await page.locator('#lens-quick [data-id="gdp"]').click(); await settle(page); });
+    await at(3.4, async () => {
+      await page.mouse.move(800, 480); await page.mouse.down(); await page.mouse.move(940, 525, { steps: 18 }); await page.mouse.up();
     });
-    await at(8.4, async () => { await page.locator("#invalidate").click(); });
-    await at(9.8, async () => {
-      const state = await page.evaluate(() => window.__diagnostics.snapshot());
-      check(scene.id, "diagnostics are finite and cache invalidation advanced", state && state.cache.counters.invalidations > 0 && state.raf.fired > 0,
-        { cache: state.cache.counters, raf: state.raf });
+    await at(4.0, async () => { await page.locator("#btn-lenses").click(); await page.locator('.lp-tile[data-id="relief"]').click(); await settle(page); });
+    await at(6.2, async () => { await page.locator("#btn-lenses").click(); await page.locator('.lp-tile[data-id="landcover_tree_share"]').click(); await settle(page); });
+    await at(8.2, async () => { await page.locator("#btn-lenses").click(); await page.locator('.lp-tile[data-id="city_population"]').click(); await settle(page); });
+    await at(10.0, async () => { await page.locator("#btn-lenses").click(); await page.locator('.lp-tile[data-id="gdp"]').click(); await settle(page); });
+    await at(10.9, async () => {
+      await page.mouse.move(900, 500); await page.mouse.down(); await page.mouse.move(1030, 535, { steps: 18 }); await page.mouse.up();
     });
+    check(scene.id, "theme recap ends on the GDP map", await page.evaluate(() => window.__app.state.lens?.id === "gdp"));
   },
-  "sources-boundaries": async ({ page, at }) => {
-    await at(0.4, async () => {
-      await page.locator("#pedia-body").hover();
-      for (let i = 0; i < 12; i++) { await page.mouse.wheel(0, 320); await page.waitForTimeout(70); }
+  "sources-boundaries": async ({ page, at, scene }) => {
+    await at(0.8, async () => { await page.mouse.move(900, 500); await page.mouse.wheel(0, 160); await settle(page); });
+    await at(2.8, async () => {
+      await page.mouse.move(820, 500); await page.mouse.down(); await page.mouse.move(960, 530, { steps: 14 }); await page.mouse.up();
     });
-    await at(2.2, async () => { await page.locator('#pedia-nav [data-slug="lenses"]').click(); });
-    await at(3.2, async () => { await page.locator('#pedia-nav [data-slug="resources"]').click(); });
-    await at(4.2, async () => { await page.locator('#pedia-nav [data-slug="modules"]').click(); });
-    await at(5.8, async () => { await page.locator("#pedia [data-close]").click(); });
+    await at(4.8, async () => { await page.mouse.move(900, 500); await page.mouse.wheel(0, 120); await settle(page); });
+    await at(6.2, async () => {
+      await page.mouse.move(880, 500); await page.mouse.down(); await page.mouse.move(990, 520, { steps: 18 }); await page.mouse.up();
+    });
+    check(scene.id, "brand closing remains on the interactive national map", await page.evaluate(() => Boolean(window.__app && !window.__app.cam.moving)));
   },
 };
 
 const expectedText = {
   "national-search": ["深圳", "3,680,200"],
   "lenses-bands": ["地形", "丘陵"],
-  "worldcover-null": ["null / 未覆盖", "ESA 2021"],
-  "resources-map": ["真实来源记录", "wri_power", "映射记录不是"],
-  "city-resources-compare": ["2024", "百万 CNY", "official_city"],
-  "citizens-census": ["登记地在省外", "全国同表", "不等于出生地"],
+  "worldcover-null": ["树木覆盖"],
+  "resources-map": ["真实来源记录", "wri_power"],
+  "city-resources-compare": ["2024", "南京"],
+  "citizens-census": ["登记地在省外", "全国同表"],
   explorer: ["上海", "5392700", "CSV"],
-  almanac: ["数据来源与缓存校验", "SHA-256"],
+  almanac: ["机场"],
   "advisor-report": ["经济 · NBS", "2024"],
   "share-download": ["南京", "树木覆盖"],
   mobile: ["60 岁及以上", "18,505,345", "全国同表"],
-  "gallery-performance": ["性能诊断", "缓存命中", sourceHead],
-  "sources-boundaries": ["数据可视化，不是回合制游戏", "未接入的数据明确留空"],
+  "gallery-performance": ["GDP"],
+  "sources-boundaries": ["中华方略图"],
 };
 
 function assTime(seconds) {
@@ -499,7 +478,7 @@ function srtTime(seconds) {
   return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")},${String(ms % 1000).padStart(3, "0")}`;
 }
 async function writeSubtitles() {
-  const ass = ["[Script Info]", "Title: ChinaCiv Final Showcase Chinese Subtitles", "ScriptType: v4.00+", "PlayResX: 1920", "PlayResY: 1080", "WrapStyle: 0", "",
+  const ass = ["[Script Info]", "Title: ChinaCiv Promo V2 Chinese Subtitles", "ScriptType: v4.00+", "PlayResX: 1920", "PlayResY: 1080", "WrapStyle: 0", "",
     "[V4+ Styles]", "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
     "Style: Chinese,WenQuanYi Zen Hei,42,&H00FFFFFF,&H000000FF,&H00101A24,&H9C101A24,0,0,0,0,100,100,0,0,3,5,0,2,90,90,32,1", "",
     "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"];
@@ -526,8 +505,9 @@ async function composeVideo(sceneArtifacts) {
     if (scene.capture === "mobile") {
       file = path.join(WORK, "mobile-1080p.mp4");
       const font = "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc";
+      const overlay = storyboard.mobileOverlay;
       ffmpeg(["-y", "-v", "error", "-i", artifact.file, "-f", "lavfi", "-i", `color=c=0x0b1622:s=1920x1080:r=30:d=${scene.duration}`,
-        "-filter_complex", `[1:v][0:v]overlay=(W-w)/2:(H-h)/2:shortest=1,drawbox=x=725:y=78:w=470:h=924:color=0xc9a45c@0.85:t=2,drawtext=fontfile=${font}:text='390 × 844':fontcolor=0xecd08e:fontsize=58:x=150:y=330,drawtext=fontfile=${font}:text='真实移动端操作':fontcolor=white:fontsize=40:x=150:y=420,drawtext=fontfile=${font}:text='同一最终 HEAD':fontcolor=0xc5d1dc:fontsize=32:x=1250:y=350,drawtext=fontfile=${font}:text='触控 · 搜索 · 普查':fontcolor=0xc5d1dc:fontsize=32:x=1250:y=420[v]`,
+        "-filter_complex", `[1:v][0:v]overlay=(W-w)/2:(H-h)/2:shortest=1,drawbox=x=725:y=78:w=470:h=924:color=0xc9a45c@0.85:t=2,drawtext=fontfile=${font}:text='${overlay.leftTitle}':fontcolor=0xecd08e:fontsize=58:x=150:y=330,drawtext=fontfile=${font}:text='${overlay.leftSubtitle}':fontcolor=white:fontsize=40:x=150:y=420,drawtext=fontfile=${font}:text='${overlay.rightTitle}':fontcolor=0xc5d1dc:fontsize=36:x=1250:y=350,drawtext=fontfile=${font}:text='${overlay.rightSubtitle}':fontcolor=0xc5d1dc:fontsize=32:x=1250:y=420[v]`,
         "-map", "[v]", "-frames:v", String(scene.duration * 30), "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-pix_fmt", "yuv420p", "-an", file]);
     }
     inputs.push({ scene: scene.id, file, start: offset, end: offset + scene.duration });
@@ -535,7 +515,7 @@ async function composeVideo(sceneArtifacts) {
   }
   const concatFile = path.join(WORK, "scenes.concat");
   await writeFile(concatFile, inputs.map(({ file }) => `file '${file}'`).join("\n") + "\n");
-  const videoOnly = path.join(OUT, "chinaciv-final-showcase-video-only.mp4");
+  const videoOnly = path.join(OUT, "chinaciv-promo-v2-video-only.mp4");
   ffmpeg(["-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", concatFile, "-c", "copy", "-movflags", "+faststart", videoOnly]);
   await writeSubtitles();
   const finalMp4 = path.join(OUT, MP4_NAME);
@@ -544,7 +524,14 @@ async function composeVideo(sceneArtifacts) {
     "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
     "-r", "30", "-c:a", "aac", "-profile:a", "aac_low", "-b:a", "192k", "-ar", "48000", "-ac", "2",
     "-movflags", "+faststart", "-shortest", finalMp4], 1800000);
-  return { finalMp4, videoOnly, inputs };
+  const previewMp4 = path.join(OUT, PREVIEW_NAME);
+  ffmpeg(["-y", "-v", "error", "-i", finalMp4, "-vf", "scale=960:540", "-c:v", "libx264", "-preset", "medium",
+    "-crf", "28", "-maxrate", "1100k", "-bufsize", "2200k", "-pix_fmt", "yuv420p", "-r", "30",
+    "-c:a", "aac", "-profile:a", "aac_low", "-b:a", "96k", "-ar", "48000", "-ac", "2",
+    "-movflags", "+faststart", previewMp4], 1800000);
+  const previewStat = await stat(previewMp4);
+  if (previewStat.size >= 30 * 1024 * 1024) throw new Error(`preview MP4 exceeds 30 MiB: ${previewStat.size}`);
+  return { finalMp4, previewMp4, previewBytes: previewStat.size, videoOnly, inputs };
 }
 
 try {
@@ -580,8 +567,10 @@ try {
   const sceneArtifacts = new Map();
   const reusedScenes = [];
   for (const scene of storyboard.scenes) {
-    const previous = resume?.scenes?.find((row) => row.id === scene.id);
+    const previous = recapture.has(scene.id) ? null : resume?.scenes?.find((row) => row.id === scene.id);
     if (previous) {
+      const { start, artifact: previousArtifact, evidence: previousEvidence, ...previousScene } = previous;
+      if (JSON.stringify(previousScene) !== JSON.stringify(scene)) throw new Error(`resume storyboard version differs for ${scene.id}`);
       const artifact = previous.artifact;
       const captured = await stat(artifact.file);
       if (captured.size < 10000 || previous.evidence?.sha256 !== sha(await readFile(path.join(OUT, previous.evidence.file)))) throw new Error(`invalid resume evidence for ${scene.id}`);
@@ -604,9 +593,8 @@ try {
     if (scene.id === "city-resources-compare") target = `${base}/#city=ne-1159151385&view=city&section=resources&at=4094,2633,2`;
     if (scene.id === "citizens-census") target = `${base}/#city=ne-1159151385&view=city&section=citizens&at=4094,2633,2`;
     if (scene.id === "explorer") target = `${base}/#advisor=explorer`;
-    if (scene.id === "almanac" || scene.id === "sources-boundaries") target = `${base}/#page=${scene.id === "almanac" ? "yields" : "sources"}`;
+    if (scene.id === "almanac") target = `${base}/#page=yields`;
     if (scene.id === "share-download") target = `${base}/#city=ne-1159151385&view=city&section=landcover`;
-    if (scene.id === "gallery-performance") target = `${base}/dev/art.html`;
     await ready(page, target);
     log(scene.id, "ready", { target });
     const capture = await startCapture(page, scene);
@@ -653,19 +641,19 @@ try {
   if (finalStat.size < 10e6) throw new Error(`final MP4 unexpectedly small ${finalStat.size}`);
   const productionAfter = await productionHashes();
   check("production", "all production JSON bytes unchanged", JSON.stringify(productionBefore) === JSON.stringify(productionAfter));
-  const gitProduction = spawnSync("git", ["diff", "--exit-code", "--", "full/web/data", "data", "reference", "pipeline", "web"], { cwd: REPO, encoding: "utf8" });
+  const gitProduction = spawnSync("git", ["diff", "--exit-code", PRODUCT_BASELINE, "--", "full/web/data", "data", "reference", "pipeline", "web"], { cwd: REPO, encoding: "utf8" });
   check("production", "protected product inputs have no git diff", gitProduction.status === 0, gitProduction.stdout || gitProduction.stderr);
-  const sourceFiles = ["full/tests/render_final_showcase.mjs", "full/tests/verify_final_showcase.py",
+  const sourceFiles = ["full/tests/render_final_showcase.mjs", "full/tests/verify_final_showcase.py", "full/tests/test_promo_v2_content.mjs",
     ...["storyboard.json", "score.html", "score.js", "diagnostics.html"].map((name) => `full/web/dev/final-showcase/${name}`)];
   const sourceSha256 = {};
   for (const name of sourceFiles) sourceSha256[name] = sha(await readFile(path.join(REPO, name)));
   result = {
-    ok: true, startedAt, finishedAt: new Date().toISOString(), sourceHead, branch,
-    technicalPath: "Real Chromium Page.startScreencast JPEG frames of the unmodified final application; segmented desktop 1920x1080 and genuine 390x844 touch capture; mobile composited into an explicitly labelled 1080p chapter; FFmpeg constant-30fps H.264, ASS Chinese subtitles, original Web Audio WAV and system FFmpeg AAC-LC/loudnorm/faststart.",
+    ok: true, startedAt, finishedAt: new Date().toISOString(), sourceHead, productBaseline: PRODUCT_BASELINE, branch,
+    technicalPath: "Real Chromium Page.startScreencast JPEG frames of the unmodified final application; segmented desktop 1920x1080 and genuine 390x844 touch capture; mobile composited into a promotional 1080p chapter; FFmpeg constant-30fps H.264, ASS Chinese subtitles, original Web Audio WAV and system FFmpeg AAC-LC/loudnorm/faststart; a complete 960x540 preview is derived from the verified master timeline.",
     browser: browser.version(), storyboard, scenes: sceneResults, operations,
-    artifacts: { mp4: path.basename(composed.finalMp4), videoOnly: path.basename(composed.videoOnly), audio: "original-score.wav", subtitles: ["subtitles.ass", "subtitles.zh-CN.srt"], bytes: finalStat.size },
+    artifacts: { mp4: path.basename(composed.finalMp4), preview: path.basename(composed.previewMp4), previewBytes: composed.previewBytes, videoOnly: path.basename(composed.videoOnly), audio: "original-score.wav", storyboard: "storyboard.json", subtitles: ["subtitles.ass", "subtitles.zh-CN.srt"], bytes: finalStat.size },
     audio: audioStats, receiverPosts: posted, productionSha256: productionAfter, sourceSha256,
-    recovery: resumePath ? { resumedFrom: resumePath, reusedScenes } : null,
+    recovery: resumePath ? { resumedFrom: resumePath, reusedScenes, recapturedScenes: [...recapture] } : null,
     browserErrors, failedRequests, externalRequests, freeBytesAtStart: freeBytes, workDirectory: WORK,
   };
   await writeFile(RESULT, JSON.stringify(result, null, 2) + "\n");

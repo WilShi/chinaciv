@@ -14,11 +14,12 @@ from PIL import Image, ImageChops, ImageStat
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
-OUT = Path(os.environ.get("CHINACIV_OUT", "/home/node/.openclaw/workspace/outputs/chinaciv/final-showcase/video")).expanduser().resolve()
-MP4 = Path(os.environ.get("CHINACIV_FINAL_SHOWCASE_MP4", OUT / "chinaciv-final-showcase-1080p.mp4")).resolve()
+OUT = Path(os.environ.get("CHINACIV_OUT", "/home/node/.openclaw/workspace/outputs/chinaciv/promo-v2")).expanduser().resolve()
+MP4 = Path(os.environ.get("CHINACIV_FINAL_SHOWCASE_MP4", OUT / "chinaciv-promo-v2-1080p.mp4")).resolve()
+PREVIEW = Path(os.environ.get("CHINACIV_FINAL_SHOWCASE_PREVIEW_MP4", OUT / "chinaciv-promo-v2-preview.mp4")).resolve()
 REPORT = Path(os.environ.get("CHINACIV_FINAL_SHOWCASE_VERIFY_REPORT", OUT / "verification.json")).resolve()
 MANIFEST = OUT / "manifest.json"
-EXPECTED_HEAD = "3cf113e66a8ec4422b512343e272d47b43592529"
+PRODUCT_BASELINE = "054799f4b1d8580273912c8cccf5be566e9fe941"
 
 
 def sha256(path: Path) -> str:
@@ -94,12 +95,23 @@ def main() -> None:
         render_path = OUT / "render-result.json"
         render = json.loads(render_path.read_text("utf-8"))
         check("successful_real_render", render.get("ok") is True, {"ok": render.get("ok"), "error": render.get("error")})
-        check("complete_final_source_head", render.get("sourceHead") == EXPECTED_HEAD, render.get("sourceHead"))
+        check("required_product_baseline", render.get("productBaseline") == PRODUCT_BASELINE, render.get("productBaseline"))
+        source_head = render.get("sourceHead", "")
+        ancestry = subprocess.run(["git", "merge-base", "--is-ancestor", PRODUCT_BASELINE, source_head], cwd=REPO, capture_output=True)
+        check("source_is_baseline_or_descendant", ancestry.returncode == 0, source_head)
+        check("promo_v2_storyboard_identity", render.get("storyboard", {}).get("id") == "chinaciv-promo-v2", render.get("storyboard", {}).get("id"))
+        content_report = json.loads((OUT / "content-verification.json").read_text("utf-8"))
+        check("promotional_content_acceptance", content_report.get("ok") is True
+              and content_report.get("storyboard") == "chinaciv-promo-v2" and content_report.get("cueCount") == 43
+              and content_report.get("subtitles", {}).get("synchronized") is True
+              and content_report.get("subtitles", {}).get("overlaps") == 0,
+              {"ok": content_report.get("ok"), "storyboard": content_report.get("storyboard"),
+               "cueCount": content_report.get("cueCount"), "subtitles": content_report.get("subtitles")})
         storyboard = render["storyboard"]
         scenes = storyboard["scenes"]
         target_duration = sum(float(scene["duration"]) for scene in scenes)
         target_frames = round(target_duration * 30)
-        check("storyboard_target_duration", abs(target_duration - float(storyboard["targetDuration"])) < 1e-9 and 120 <= target_duration <= 180,
+        check("storyboard_target_duration", abs(target_duration - float(storyboard["targetDuration"])) < 1e-9 and 140 <= target_duration <= 170,
               {"target": storyboard["targetDuration"], "sum": target_duration, "frames": target_frames})
         check("thirteen_distinct_real_capture_scenes", len(scenes) == 13 and len(render.get("scenes", [])) == 13
               and any(scene["capture"] == "mobile" for scene in scenes)
@@ -138,6 +150,34 @@ def main() -> None:
 
         decode = run(["ffmpeg", "-v", "error", "-xerror", "-i", str(MP4), "-map", "0:v:0", "-map", "0:a:0", "-f", "null", "-"], timeout=1200)
         check("complete_audio_video_decode_zero_errors", decode.stderr.strip() == "", decode.stderr[-4000:])
+
+        check("preview_exists", PREVIEW.is_file(), str(PREVIEW))
+        preview_body = PREVIEW.read_bytes()
+        check("preview_under_30_mib", len(preview_body) < 30 * 1024 * 1024,
+              {"bytes": len(preview_body), "mib": round(len(preview_body) / (1024 * 1024), 3)})
+        preview_probe = json.loads(run(["ffprobe", "-v", "error", "-count_frames", "-show_streams", "-show_format", "-of", "json", str(PREVIEW)], timeout=900).stdout)
+        preview_videos = [stream for stream in preview_probe["streams"] if stream.get("codec_type") == "video"]
+        preview_audios = [stream for stream in preview_probe["streams"] if stream.get("codec_type") == "audio"]
+        check("preview_one_video_and_one_audio_stream", len(preview_videos) == 1 and len(preview_audios) == 1,
+              {"video": len(preview_videos), "audio": len(preview_audios)})
+        preview_video, preview_audio = preview_videos[0], preview_audios[0]
+        check("preview_960x540_30fps", preview_video.get("width") == 960 and preview_video.get("height") == 540
+              and preview_video.get("r_frame_rate") == "30/1" and preview_video.get("avg_frame_rate") == "30/1",
+              {key: preview_video.get(key) for key in ("codec_name", "width", "height", "r_frame_rate", "avg_frame_rate")})
+        check("preview_exact_decoded_frame_count", int(preview_video.get("nb_read_frames", -1)) == target_frames,
+              {"actual": preview_video.get("nb_read_frames"), "expected": target_frames})
+        preview_duration = float(preview_probe["format"]["duration"])
+        check("preview_duration_matches_storyboard", abs(preview_duration - target_duration) <= 0.08,
+              {"actual": preview_duration, "target": target_duration})
+        check("preview_aac_lc_48khz_stereo", preview_audio.get("codec_name") == "aac" and preview_audio.get("profile") == "LC"
+              and preview_audio.get("sample_rate") == "48000" and preview_audio.get("channels") == 2,
+              {key: preview_audio.get(key) for key in ("codec_name", "profile", "sample_rate", "channels", "bit_rate")})
+        preview_boxes = top_boxes(preview_body)
+        check("preview_faststart", "moov" in preview_boxes and "mdat" in preview_boxes
+              and preview_boxes.index("moov") < preview_boxes.index("mdat"), preview_boxes)
+        preview_decode = run(["ffmpeg", "-v", "error", "-xerror", "-i", str(PREVIEW), "-map", "0:v:0", "-map", "0:a:0", "-f", "null", "-"], timeout=1200)
+        check("preview_complete_audio_video_decode_zero_errors", preview_decode.stderr.strip() == "", preview_decode.stderr[-4000:])
+
         black = run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(MP4), "-map", "0:v:0", "-vf",
                      "blackdetect=d=0.04:pix_th=0.02:pic_th=0.99", "-an", "-f", "null", "-"], timeout=1200)
         black_intervals = re.findall(r"black_start:[^\s]+", black.stderr)
@@ -240,6 +280,19 @@ def main() -> None:
             "loudness": loudness,
             "frameUniqueness": {"unique": len(set(hashes)), "total": len(hashes), "ratio": unique_ratio, "longestRun": longest_run},
             "fullDecode": {"video": True, "audio": True, "errors": decode.stderr},
+            "preview": {
+                "file": PREVIEW.name,
+                "absolutePath": str(PREVIEW),
+                "bytes": len(preview_body),
+                "sha256": hashlib.sha256(preview_body).hexdigest(),
+                "duration": preview_duration,
+                "frameCount": target_frames,
+                "resolution": [960, 540],
+                "fps": "30/1",
+                "fullDecode": True,
+                "decodeErrors": preview_decode.stderr,
+                "ffprobe": preview_probe,
+            },
             "blackIntervals": black_intervals,
             "downloads": downloads,
         })
@@ -261,6 +314,25 @@ def main() -> None:
             "containerBitRate": probe["format"].get("bit_rate"),
             "audio": {key: audio.get(key) for key in ("codec_name", "profile", "sample_rate", "channels", "channel_layout", "bit_rate", "duration")},
             "subtitles": {"language": "zh-CN", "burnedIn": True, "files": ["subtitles.ass", "subtitles.zh-CN.srt"]},
+            "storyboard": "storyboard.json",
+            "contentVerification": {
+                "file": "content-verification.json",
+                "ok": True,
+                "cueCount": content_report["cueCount"],
+                "forbiddenRuleCount": content_report["forbiddenRuleCount"],
+            },
+            "preview": {
+                "file": PREVIEW.name,
+                "absolutePath": str(PREVIEW),
+                "bytes": len(preview_body),
+                "sha256": result["preview"]["sha256"],
+                "durationSeconds": preview_duration,
+                "frameCount": target_frames,
+                "resolution": [960, 540],
+                "fps": "30/1",
+                "under30MiB": True,
+                "fullDecode": True,
+            },
             "soundtrack": render["audio"],
             "technicalPath": render["technicalPath"],
             "sceneEvidence": [{"id": scene["id"], "evidence": scene["evidence"]["file"], "mapSha256": scene["evidence"]["state"].get("mapSha256")} for scene in render["scenes"]],
@@ -274,6 +346,7 @@ def main() -> None:
         MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", "utf-8")
         print(json.dumps({"ok": True, "file": str(MP4), "duration": duration, "frames": target_frames,
                           "resolution": "1920x1080", "fps": "30/1", "sha256": result["sha256"],
+                          "preview": {"file": str(PREVIEW), "bytes": len(preview_body), "sha256": result["preview"]["sha256"], "fullDecode": True},
                           "checks": len(checks), "loudness": loudness, "report": str(REPORT), "manifest": str(MANIFEST)}, ensure_ascii=False, indent=2))
     except Exception as error:
         result["error"] = str(error)
