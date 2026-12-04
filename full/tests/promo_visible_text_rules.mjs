@@ -14,6 +14,8 @@ export const VISIBLE_TEXT_RULES = [
   ["nonfinite implementation values", /\b(?:NaN|Infinity)\b|no-data|\bLQ\b/i],
   ["awkward replacement grammar", /尚暂无数据|保持\s*暂无数据|暂无数据兼容|数据更新|为\s*暂无数据|暂无数据\s*(?:始终|为空)|暂无数据\s*\/\s*暂无数据|data-update/i],
   ["development acceptance wording", /严格由生产|每条恰好一次|不生成演示|不生成地图|有限已知值|真实\s*0\s*为|生产(?:记录|文件|目录|机场)|映射(?:记录|子集)|稳定行\s*ID|row\.id|保留类型原始顺序/i],
+  ["development roadmap wording", /未实现|不生成城区|不进入\s*URL|跨重载存储|\bnone\s*（/i],
+  ["encoding assignment copy", /(?:大小|颜色)[^=\n]*=/],
 ];
 
 export function scanVisibleText(visibleText) {

@@ -209,7 +209,9 @@ try {
   await canvas.press("ArrowRight"); const secondCurrent = await canvas.getAttribute("data-current-id");
   check("single Tab-stop canvas supports keyboard point navigation with stable IDs and raw unit-bearing descriptions", firstCurrent && secondCurrent && firstCurrent !== secondCurrent
     && (await page.locator("[data-explorer-chart-current]").textContent()).includes("人")
-    && (await page.locator("[data-explorer-chart-current]").textContent()).includes("百万 CNY"),
+    && (await page.locator("[data-explorer-chart-current]").textContent()).includes("百万 CNY")
+    && (await page.locator("[data-explorer-chart-current]").textContent()).includes("大小：关闭")
+    && (await page.locator("[data-explorer-chart-current]").textContent()).includes("颜色：关闭"),
   { firstCurrent, secondCurrent, text: await page.locator("[data-explorer-chart-current]").textContent() });
 
   await applyFilter(page, "population", ">=", "50000000");
@@ -277,6 +279,10 @@ try {
     && chart.exclusions.includes("横轴 0 共 2 条、负数 0 条") && cityLinearPixels !== cityLogPixels, { chart, cityLinearPixels, cityLogPixels });
 
   await configureChart(page, "scalerank", "official_gdp"); await setColumn(page, "scalerank", true); await closeColumns(page);
+  await page.locator("[data-explorer-chart-size]").focus();
+  await page.locator("[data-explorer-chart-size]").selectOption("official_students");
+  await page.locator("[data-explorer-chart-colour]").focus();
+  await page.locator("[data-explorer-chart-colour]").selectOption("official_gdp");
   await page.locator("[data-explorer-query]").fill(" ＳＨＡＮＧＨＡＩ， ");
   chart = await chartState(page);
   check("Shanghai single-point chart preserves exact zero, official GDP and stable Natural Earth ID", chart.status === "single" && chart.total === 1 && chart.points === 1
@@ -285,7 +291,9 @@ try {
   await hoverSinglePoint(page);
   check("Shanghai hover exposes exact original 0 and 5392700 with field units", (await page.locator("[data-explorer-chart-current]").textContent()).includes("上海 · 横轴")
     && (await page.locator("[data-explorer-chart-current]").textContent()).includes("：0 等级")
-    && (await page.locator("[data-explorer-chart-current]").textContent()).includes("：5392700 百万 CNY"), await page.locator("[data-explorer-chart-current]").textContent());
+    && (await page.locator("[data-explorer-chart-current]").textContent()).includes("：5392700 百万 CNY")
+    && (await page.locator("[data-explorer-chart-current]").textContent()).includes("大小 行政区本专科在校生 2024：587313 人")
+    && (await page.locator("[data-explorer-chart-current]").textContent()).includes("颜色 行政区 GDP 2024：5392700 百万 CNY"), await page.locator("[data-explorer-chart-current]").textContent());
   const pending = page.waitForEvent("download"); await page.locator("[data-explorer-export]").click();
   const download = await pending, afterCsv = await readFile(await download.path());
   check("Phase5AU Shanghai CSV is byte-identical to the authentic before download", await download.failure() === null

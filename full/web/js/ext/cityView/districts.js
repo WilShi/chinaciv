@@ -216,7 +216,7 @@ export function chinaDistrictsHtml(city, data, failed = false) {
   if (model.status === "loading") return `<p class="cv-note" data-district-loading>加载行政区指标…</p>`;
   if (model.status === "failed") return `<p class="adv-empty" data-optional-error>行政区数据加载失败，请稍后重试。</p>`;
   if (model.status === "unavailable") return `<p class="adv-empty" data-district-unavailable>行政区数据暂不可用。</p>`;
-  if (model.status === "missing") return `<p class="adv-empty" data-empty>该 Natural Earth 点没有审核连接的 NBS 25-2 行政区城市行。无岗位数据，不生成城区。</p>`;
+  if (model.status === "missing") return `<p class="adv-empty" data-empty>该 Natural Earth 城市点暂无已审核的 NBS 25-2 行政区指标连接，岗位与城区数据暂不可用。</p>`;
   if (model.status === "invalid") return `<p class="adv-empty" data-empty data-invalid-record>该城市的行政区记录暂无法读取，相关指标显示“暂无数据”。</p>`;
   const year = model.year ?? unavailable();
   const rows = CHINA_DISTRICT_INDICATORS.map((indicator) => {

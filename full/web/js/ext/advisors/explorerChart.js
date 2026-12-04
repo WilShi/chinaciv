@@ -148,9 +148,9 @@ export function buildExplorerChartModel(level, state, options = {}) {
 }
 
 function encodingDescription(label, field, value, missing) {
-  if (!field) return `${label}=关闭`;
+  if (!field) return `${label}：关闭`;
   const raw = value == null ? "暂无数据" : String(value);
-  return `${label} ${field.label}=${raw}${field.unit ? ` ${field.unit}` : ""}${missing ? "（缺失/非有限，仅保留 X/Y 点）" : ""}`;
+  return `${label} ${field.label}：${raw}${field.unit ? ` ${field.unit}` : ""}${missing ? "（该字段暂缺，仍保留可绘制点）" : ""}`;
 }
 
 function pointDescription(model, point) {
@@ -217,7 +217,7 @@ export function createExplorerChart(host, { onActivate } = {}) {
       aria-label="当前结果数值散点图；方向键导航点，Enter 选择地图记录" aria-describedby="${descriptionId}">当前浏览器不支持 Canvas；真实记录仍可在下表与 CSV 中查看。</canvas>
     <p class="adv-scatter-current" id="${descriptionId}" data-explorer-chart-current aria-live="polite"></p>
     <details data-explorer-chart-metadata><summary class="adv-mini">散点字段的单位、来源、年份与适用范围</summary><div class="adv-fieldinfo" data-explorer-chart-field-info></div></details>
-    <p class="adv-note">未实现框选、仅显示已选记录或图表导出；点激活仍调用 Explorer 既有地图选择。大小/颜色设置不进入 URL 或跨重载存储。</p>
+    <p class="adv-note">可通过搜索、筛选和点选浏览当前结果；大小与颜色设置仅用于本次查看。</p>
   </section>`;
   const $ = (selector) => host.querySelector(selector);
   const section = $("[data-explorer-chart]"), xSelect = $("[data-explorer-chart-x]"), ySelect = $("[data-explorer-chart-y]");
@@ -311,9 +311,9 @@ export function createExplorerChart(host, { onActivate } = {}) {
 
   function ensureEncodingOptions(select, kind, populate = true) {
     if (!model || select.dataset.level === level.id) return;
-    const options = populate ? [`<option value="">none（统一${kind === "size" ? "点径" : "颜色"}）</option>`]
+    const options = populate ? [`<option value="">不设置（统一${kind === "size" ? "点径" : "颜色"}）</option>`]
       .concat(model.numericFields.map((field) => `<option value="${esc(field.key)}">${esc(field.label)}${field.unit ? ` · ${esc(field.unit)}` : ""}</option>`)).join("")
-      : [`<option value="">none（统一${kind === "size" ? "点径" : "颜色"}）</option>`];
+      : [`<option value="">不设置（统一${kind === "size" ? "点径" : "颜色"}）</option>`];
     select.innerHTML = options; select.dataset.level = populate ? level.id : ""; select.value = chartState[kind];
   }
 
