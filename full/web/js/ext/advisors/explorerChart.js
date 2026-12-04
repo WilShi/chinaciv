@@ -274,7 +274,7 @@ export function createExplorerChart(host, { onActivate } = {}) {
       context.globalAlpha = 1;
     }
     context.fillStyle = "#d5dee5"; context.textAlign = "center"; context.textBaseline = "top";
-    context.fillText(`${model.xField.label}${model.xField.unit ? ` · ${model.xField.unit}` : ""} · ${model.scale}`, (left + right) / 2, height - 25, right - left);
+    context.fillText(`${model.xField.label}${model.xField.unit ? ` · ${model.xField.unit}` : ""} · ${model.scale === "log" ? "对数刻度" : "线性刻度"}`, (left + right) / 2, height - 25, right - left);
     context.save(); context.translate(17, (top + bottom) / 2); context.rotate(-Math.PI / 2); context.textBaseline = "middle";
     context.fillText(`${model.yField.label}${model.yField.unit ? ` · ${model.yField.unit}` : ""}`, 0, 0, bottom - top); context.restore();
     const point = model.points[cursor];
@@ -369,8 +369,8 @@ export function createExplorerChart(host, { onActivate } = {}) {
       : model.status === "empty" ? "当前结果为空；没有可绘制记录。"
         : model.status === "all-missing" ? "没有横轴与纵轴均为有效数值的记录；暂无数据不会转为 0。"
           : model.status === "no-positive" ? "没有同时满足有效且大于 0 的记录；对数刻度已排除 0 与负数。"
-            : model.status === "single" ? "仅 1 个可绘制点；显示域留白用于突出该点。"
-              : axisConstants ? `${axisConstants}；仅为可见性扩展该轴显示域，原始值不变。` : "每个点对应一条城市记录；悬停或聚焦后使用方向键查看原始数值。";
+            : model.status === "single" ? "仅 1 个可绘制点；图表保留适度留白，便于辨认。"
+              : axisConstants ? `${axisConstants}；为方便辨认，仅调整显示范围，原始数值不变。` : "每个点对应一条城市记录；悬停或聚焦后使用方向键查看原始数值。";
     let legendHost = $("[data-explorer-chart-legends]");
     if (!model.sizeField && !model.colourField) legendHost?.remove();
     else {

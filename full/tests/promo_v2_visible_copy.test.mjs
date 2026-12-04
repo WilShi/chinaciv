@@ -24,7 +24,7 @@ test("expanded public-copy rules reject residual fields, IDs, assignments and gr
     "不生成演示记录", "不生成地图点", "真实 0 为 0 条", "有限已知值 670 条",
     "稳定行 ID（row.id）", "NE 人口 rank", "NaN/Infinity", "no-data", "LQ",
     "未实现框选；设置不进入 URL 或跨重载存储", "无岗位数据，不生成城区", "none（统一点径）",
-    "大小 行政区 GDP=5392700 百万 CNY", "大小=关闭",
+    "大小 行政区 GDP=5392700 百万 CNY", "大小=关闭", "仅为可见性扩展该轴显示域",
   ];
   for (const text of blocked) assert.ok(scanVisibleText(text).length > 0, text);
   assert.ok(VISIBLE_TEXT_RULES.length >= 25);
