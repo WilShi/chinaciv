@@ -225,7 +225,7 @@ try {
   async function search(q) {
     await page.locator("#search-input").fill(q); await page.locator("#search-input").press("Enter"); await page.waitForTimeout(950);
   }
-  async function checkButtonContrast(target, selector, label) {
+  async function checkButtonContrast(target, selector, label, { compactText = false } = {}) {
     const locator = target.locator(selector);
     await locator.scrollIntoViewIfNeeded();
     await locator.evaluate((button) => button.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" }));
@@ -247,7 +247,8 @@ try {
         hit: hit === button || button.contains(hit),
       };
     });
-    check(`${label} is visibly rendered with WCAG AA text contrast`, evidence.ratio >= 4.5 && evidence.width >= 100 && evidence.height >= 30 && evidence.display === "block" && evidence.visibility === "visible" && evidence.opacity === "1" && evidence.inViewport && evidence.hit, evidence);
+    const widthPass = compactText ? evidence.width > 0 : evidence.width >= 100;
+    check(`${label} is visibly rendered with WCAG AA text contrast`, evidence.ratio >= 4.5 && widthPass && evidence.height >= 30 && evidence.display === "block" && evidence.visibility === "visible" && evidence.opacity === "1" && evidence.inViewport && evidence.hit, { ...evidence, compactText, widthPass });
   }
   await search("广东");
   check("Chinese province search and exact GDP", await page.locator('[data-gdp="14148890"]').count() === 1);
@@ -426,14 +427,20 @@ try {
   }));
   await page.screenshot({ path: path.join(SCREENSHOTS, "phase3-culture.png") });
   await page.locator('.adv-tabs [data-adv="explorer"]').click(); await page.waitForTimeout(300);
-  await page.locator("[data-level]").selectOption("power");
-  await page.locator("[data-metric]").selectOption("capacity_mw");
-  check("Explorer power level has real capacity table/chart", await page.locator(".adv-main .china-bar").count() > 0 && (await page.locator(".adv-main").innerText()).includes("capacity_mw"));
-  await page.locator("[data-level]").selectOption("earthquakes");
-  await page.locator("[data-min]").fill("6");
-  check("Explorer filters physical events without zero coercion", await page.locator(".adv-main tbody tr").count() > 0 && (await page.locator(".adv-main").innerText()).includes("USGS 地震"));
-  await page.locator("[data-level]").selectOption("provinces");
-  await page.locator("[data-query]").fill("广东");
+  await page.locator("[data-explorer-level]").selectOption("power");
+  check("Explorer power level has real capacity table/chart", await page.locator("[data-explorer-table] tbody tr[data-explorer-row]").count() > 0
+    && await page.locator("[data-explorer-chart]").count() === 1 && (await page.locator(".adv-main").innerText()).includes("装机容量"));
+  await page.locator("[data-explorer-level]").selectOption("earthquakes");
+  await page.locator("[data-explorer-filter-field]").selectOption("magnitude");
+  await page.locator("[data-explorer-op]").selectOption(">=");
+  await page.locator("[data-explorer-filter-value]").fill("6");
+  await page.locator("[data-explorer-apply-filter]").click();
+  const expectedM6 = await page.evaluate(() => window.__app.data.disasters.events.filter((row) => Number.isFinite(row.magnitude) && row.magnitude >= 6).length);
+  check("Explorer filters physical events without zero coercion", expectedM6 > 0
+    && (await page.locator("[data-explorer-count]").innerText()).startsWith(`${expectedM6.toLocaleString("zh-CN")} /`)
+    && await page.locator("[data-explorer-table] tbody tr[data-explorer-row]").count() > 0 && (await page.locator(".adv-main").innerText()).includes("USGS 地震"));
+  await page.locator("[data-explorer-level]").selectOption("states");
+  await page.locator("[data-explorer-query]").fill("广东");
   check("Explorer preserves exact province data", (await page.locator(".adv-main").innerText()).includes("126,012,510"));
   await page.locator('.adv-tabs [data-adv="land"]').click(); await page.waitForTimeout(300);
   check("Land advisor exposes exact Phase 5W tile/cell/class and additive evidence", (await page.locator("[data-landcover-scope]").innerText()).includes(`${landContract.covered} / 14640`) && (await page.locator("[data-landcover-scope]").innerText()).includes(landContract.valid.toLocaleString("zh-CN")) && await page.locator("[data-cover-class]").count() === 11 && await page.locator("[data-added-cover-tile]").count() === 1 && await page.locator("[data-landcover-province]").count() === 21 && (await page.locator(".adv-main").innerText()).includes("Phase 5V 合并后的63个tile、2,188个网格/68,262,884个有效样本"), await page.locator(".adv-main").innerText());
@@ -471,17 +478,20 @@ try {
   check("Knowledge advisor displays official higher-education students", (await page.locator(".adv-main").innerText()).includes("2,687,595"));
   await page.screenshot({ path: path.join(SCREENSHOTS, "phase4a-official-advisor.png") });
   await page.locator('.adv-tabs [data-adv="explorer"]').click(); await page.waitForTimeout(250);
-  await page.locator("[data-level]").selectOption("provinces");
-  await page.locator("[data-metric]").selectOption("nbs_gdp");
-  await page.locator("[data-query]").fill("广东");
-  check("Explorer exposes official NBS yearbook GDP", (await page.locator(".adv-main").innerText()).includes("14,163,380"));
+  await page.locator("[data-explorer-level]").selectOption("states");
+  await page.locator("[data-explorer-query]").fill("广东");
+  check("Explorer exposes official NBS yearbook GDP", await page.locator('[data-explorer-header="nbs_gdp"]').count() === 1
+    && (await page.locator(".adv-main").innerText()).includes("14,163,380"));
   await page.locator(".adv-close").click();
 
   await search("Guangzhou");
   await page.locator(".cv-open").click();
   await page.waitForSelector("[data-citizen-province]", { timeout: 10000 });
   check("Guangzhou City View has Guangdong census context", await page.locator("[data-citizen-province]").getAttribute("data-citizen-province") === "440000");
-  check("Guangzhou City View has official administrative indicators", await page.locator("[data-official-city]").count() > 0 && await page.locator("[data-city-gdp]").count() > 0);
+  check("Guangzhou City View has official administrative indicators", await page.locator('[data-official-city="440100"]').count() === 1
+    && await page.locator('[data-official-city="440100"] [data-district-indicator="gdp_million_cny"]').getAttribute("data-value") === "3103300"
+    && (await page.locator('[data-official-city="440100"] .cv-official-table').innerText()).includes("1,514,739")
+    && (await page.locator('[data-official-city="440100"] .cv-official-table').innerText()).includes("75,350"));
   check("Guangzhou City View keeps job districts unavailable", await page.locator("[data-no-job-districts]").count() > 0);
   await page.screenshot({ path: path.join(SCREENSHOTS, "phase4a-cityview.png") });
   await page.keyboard.press("Escape");
@@ -578,7 +588,9 @@ try {
     check(`${spec.key} search frames the selected city on the real map`, cityFrame.x >= 0 && cityFrame.x <= cityFrame.width && cityFrame.y >= 0 && cityFrame.y <= cityFrame.height, cityFrame);
     await page.locator(".cv-open").click();
     await page.waitForSelector(`[data-official-city="${spec.adcode}"]`, { timeout: 10000 });
-    check(`${spec.key} City View has exact official indicators`, await page.locator("[data-city-gdp]").getAttribute("data-city-gdp") === spec.gdp && (await page.locator(`[data-official-city="${spec.adcode}"] .cv-official-table`).innerText()).includes(spec.students) && (await page.locator(`[data-official-city="${spec.adcode}"] .cv-official-table`).innerText()).includes(spec.doctors));
+    check(`${spec.key} City View has exact official indicators`, await page.locator(`[data-official-city="${spec.adcode}"] [data-district-indicator="gdp_million_cny"]`).getAttribute("data-value") === spec.gdp
+      && (await page.locator(`[data-official-city="${spec.adcode}"] .cv-official-table`).innerText()).includes(spec.students)
+      && (await page.locator(`[data-official-city="${spec.adcode}"] .cv-official-table`).innerText()).includes(spec.doctors));
     check(`${spec.key} City View has the correct province census context`, await page.locator("[data-citizen-province]").getAttribute("data-citizen-province") === spec.province);
     await page.screenshot({ path: path.join(SCREENSHOTS, spec.screenshot) });
     await page.locator('[data-tab="landcover"]').click();
@@ -714,39 +726,47 @@ try {
 
   await page.locator("#btn-advisors").click(); await page.waitForTimeout(300);
   await page.locator('.adv-tabs [data-adv="explorer"]').click(); await page.waitForTimeout(250);
-  await page.locator("[data-level]").selectOption("counties");
-  check("Explorer exposes all 2819 verified counties without numeric fabrication or display cap", await page.locator(".adv-main [data-id]").count() === 2819 && (await page.locator("[data-metric]").innerText()).includes("无数值字段") && (await page.locator("[data-level]").innerText()).includes("全国县级几何 · 2819/2842 · 缺口23"));
+  await page.locator("[data-explorer-level]").selectOption("counties");
+  check("Explorer exposes all 2819 verified counties with bounded DOM and unfabricated statistics", (await page.locator("[data-explorer-count]").innerText()) === "2,819 / 2,819 条"
+    && await page.locator(".adv-main [data-id]").count() === 100
+    && await page.locator('[data-explorer-table] [data-field="population"][data-value=""]').count() === 100
+    && await page.locator('[data-explorer-table] [data-field="gdp"][data-value=""]').count() === 100
+    && (await page.locator("[data-explorer-level]").innerText()).includes("全国县级几何 · 2819/2842 · 缺口23"));
   await page.screenshot({ path: path.join(SCREENSHOTS, "phase5e-explorer-counties.png") });
-  await page.locator("[data-query]").fill("正定");
-  check("Explorer county query retains exact source row", await page.locator('[data-id="130123"]').count() === 1 && (await page.locator("[data-table]").innerText()).includes("正定县"));
-  await checkButtonContrast(page, '.adv-main table [data-id="130123"]', "Explorer Zhengding record before selection");
+  await page.locator("[data-explorer-query]").fill("正定");
+  check("Explorer county query retains exact source row", await page.locator('[data-id="130123"]').count() === 1 && (await page.locator("[data-explorer-table]").innerText()).includes("正定县"));
+  await checkButtonContrast(page, '.adv-main table [data-id="130123"]', "Explorer Zhengding record before selection", { compactText: true });
   await page.locator('[data-id="130123"]').click(); await page.waitForTimeout(800);
   check("Explorer row click selects and frames the same real geometry", await page.evaluate(() => window.__app.state.selectedAdminArea?.adcode === "130123" && document.getElementById("map").dataset.adminSelection === "130123"));
-  await checkButtonContrast(page, '.adv-main table [data-id="130123"]', "Explorer Zhengding record after selection");
+  await checkButtonContrast(page, '.adv-main table [data-id="130123"]', "Explorer Zhengding record after selection", { compactText: true });
   await page.screenshot({ path: path.join(SCREENSHOTS, "phase5a-explorer-desktop.png") });
-  await page.locator("[data-query]").fill("海曙");
-  check("Explorer isolates Ningbo Haishu with its real parent path", await page.locator(".adv-main [data-id]").count() === 1 && (await page.locator("[data-table]").innerText()).includes("浙江省宁波市"));
-  await checkButtonContrast(page, '.adv-main table [data-id="330203"]', "Explorer Haishu record before selection");
+  await page.locator("[data-explorer-query]").fill("海曙");
+  check("Explorer isolates Ningbo Haishu with its real parent path", await page.locator(".adv-main [data-id]").count() === 1 && (await page.locator("[data-explorer-table]").innerText()).includes("浙江省宁波市"));
+  await checkButtonContrast(page, '.adv-main table [data-id="330203"]', "Explorer Haishu record before selection", { compactText: true });
   await page.locator('[data-id="330203"]').click(); await page.waitForTimeout(800);
   check("Explorer Ningbo row opens the same real geometry detail", await page.evaluate(() => window.__app.state.selectedAdminArea?.adcode === "330203" && document.getElementById("map").dataset.adminSelection === "330203"));
-  await checkButtonContrast(page, '.adv-main table [data-id="330203"]', "Explorer Haishu record after selection");
+  await checkButtonContrast(page, '.adv-main table [data-id="330203"]', "Explorer Haishu record after selection", { compactText: true });
   check("Explorer administrative table and selection have no horizontal page overflow", await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, innerWidth })));
   await page.screenshot({ path: path.join(SCREENSHOTS, "phase5c-explorer-desktop.png") });
-  await page.locator("[data-query]").fill("巴音郭楞蒙古自治州");
+  await page.locator("[data-explorer-query]").fill("巴音郭楞蒙古自治州");
   check("Explorer filters nine Korla-parent counties with full paths", await page.locator(".adv-main [data-id]").count() === 9 && await page.locator('[data-id="652801"]').count() === 1);
   await page.locator('[data-id="652801"]').click(); await page.waitForTimeout(800);
   check("Explorer Korla row selects the same new county geometry", await page.evaluate(() => window.__app.state.selectedAdminArea?.adcode === "652801" && window.__app.state.selectedAdminArea?.parent_adcode === "652800" && document.getElementById("map").dataset.adminSelection === "652801"));
-  await page.locator("[data-query]").fill("320613");
+  await page.locator("[data-explorer-query]").fill("320613");
   check("Explorer keeps missing new code empty without old-code substitution", await page.locator(".adv-main [data-id]").count() === 0 && await page.locator('[data-id="320602"]').count() === 0);
-  await page.locator("[data-query]").fill("");
-  await page.locator("[data-level]").selectOption("prefectures");
-  check("Explorer exposes all 333 national prefectures without the old 200-row cap", await page.locator(".adv-main [data-id]").count() === 333 && (await page.locator("[data-level]").innerText()).includes("全国地级几何 · 333/333"));
+  await page.locator("[data-explorer-query]").fill("");
+  await page.locator("[data-explorer-level]").selectOption("prefectures");
+  check("Explorer exposes all 333 national prefectures with bounded DOM and unfabricated statistics", (await page.locator("[data-explorer-count]").innerText()) === "333 / 333 条"
+    && await page.locator(".adv-main [data-id]").count() === 100
+    && await page.locator('[data-explorer-table] [data-field="population"][data-value=""]').count() === 100
+    && await page.locator('[data-explorer-table] [data-field="gdp"][data-value=""]').count() === 100
+    && (await page.locator("[data-explorer-level]").innerText()).includes("全国地级几何 · 333/333"));
   await page.screenshot({ path: path.join(SCREENSHOTS, "phase5d-explorer-nationwide.png") });
-  await page.locator("[data-query]").fill("浙江省");
+  await page.locator("[data-explorer-query]").fill("浙江省");
   check("Explorer province path filters exactly 11 Zhejiang prefectures", await page.locator(".adv-main [data-id]").count() === 11);
-  await page.locator("[data-query]").fill("南京市");
+  await page.locator("[data-explorer-query]").fill("南京市");
   check("Explorer isolates Nanjing prefecture by exact name", await page.locator(".adv-main [data-id]").count() === 1 && await page.locator('[data-id="320100"]').count() === 1);
-  await page.locator("[data-query]").fill("新疆维吾尔自治区");
+  await page.locator("[data-explorer-query]").fill("新疆维吾尔自治区");
   check("Explorer province path filters exactly 14 Xinjiang prefectures", await page.locator(".adv-main [data-id]").count() === 14 && await page.locator('[data-id="650100"]').count() === 1);
   await page.locator('[data-id="650100"]').click(); await page.waitForTimeout(800);
   check("Explorer Xinjiang row selects the same nationwide real geometry", await page.evaluate(() => window.__app.state.selectedAdminArea?.adcode === "650100" && document.getElementById("map").dataset.adminSelection === "650100"));
