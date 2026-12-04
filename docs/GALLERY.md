@@ -83,7 +83,7 @@ V2 本地文件位于 `outputs/chinaciv/promo-v2/chinaciv-promo-v2-1080p.mp4`，
 
 **[▶ 播放 / 下载完整 MP4](https://github.com/WilShi/chinaciv/releases/download/chinaciv-media-v1/chinaciv-trailer-1080p.mp4)**
 
-以上 MP4/GIF 链接指向私有 Release **`chinaciv-media-v1`**，需要仓库授权。需要本地或离线验收时，从仓库根目录运行：
+以上 MP4/GIF 链接指向早期预告片 Release **`chinaciv-media-v1`**；其当前远程可见性尚未重新核验，公开流程完成后只保留匿名验证通过的访问说明。需要本地或离线验收时，从仓库根目录运行：
 
 ```bash
 # 需要认证时，在环境中设置 CHINACIV_RELEASE_TOKEN

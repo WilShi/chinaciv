@@ -13,6 +13,7 @@ PUBLIC_DOCS = (
     "docs/DEVELOPMENT.md",
     "docs/TESTING.md",
     "docs/DATA_GOVERNANCE.md",
+    "docs/GALLERY.md",
     "docs/OPEN_SOURCE.md",
     "full/docs/PUBLIC_DOCS_REPORT.md",
     ".github/PULL_REQUEST_TEMPLATE.md",
@@ -176,6 +177,13 @@ class PublicReadmeTests(unittest.TestCase):
         self.assertFalse({"19-art-gallery.jpg", "20-performance-diagnostics.jpg"} & images)
         for name in images:
             self.assertTrue((ROOT / "docs/media/showcase" / name).is_file())
+
+    def test_gallery_does_not_present_early_release_as_currently_private(self):
+        gallery = document("docs/GALLERY.md")
+        self.assertIn("早期预告片 Release", gallery)
+        self.assertIn("当前远程可见性尚未重新核验", gallery)
+        self.assertNotIn("指向私有 Release", gallery)
+        self.assertNotIn("需要仓库授权。需要本地或离线验收", gallery)
 
     def test_history_is_indexed_not_rewritten(self):
         self.assertIn("历史验收索引", self.open_source)
