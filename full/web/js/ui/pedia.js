@@ -1,5 +1,5 @@
 // ChinaCiv Almanac: methods, limitations, and the exact cached source bibliography.
-import { esc } from "../format.js";
+import { esc, cleanVisibleCopy } from "../format.js";
 import { icon } from "./icon.js";
 import { PEDIA_PAGES, formatPediaPage, normalizePediaHash, resolvePediaPage, sourceFileModel } from "./pediaCore.js";
 import { renderStateCatalog } from "./pediaCatalog.js";
@@ -46,6 +46,8 @@ export function initPedia(data) {
   const card = modal.querySelector(".modal-card");
   const nav = document.getElementById("pedia-nav");
   const body = document.getElementById("pedia-body");
+  const copyObserver = new MutationObserver(() => cleanVisibleCopy(body));
+  copyObserver.observe(body, { childList: true, subtree: true });
   let restoreFocus = null;
   let currentPage = null;
   let syncUrl = () => {};

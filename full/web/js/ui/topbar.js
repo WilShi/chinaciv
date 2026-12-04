@@ -20,7 +20,7 @@ export function renderTopbar(nation) {
   if (typeof ResizeObserver === "function") new ResizeObserver(check).observe(el);
   check();
   watchBarOverflow(document.getElementById("topbar"));
-  document.getElementById("turn").innerHTML = `<b>${esc(nation.phase || "ChinaCiv")}</b> · GDP ${esc(nation.year ?? "")} · 人口 2020`;
+  document.getElementById("turn").innerHTML = `<b>全国探索</b> · GDP ${esc(nation.year ?? "")} · 人口 2020`;
 }
 
 // Phones scroll the whole bar sideways. Mark which ends have more to show (.more-l / .more-r) so CSS can fade

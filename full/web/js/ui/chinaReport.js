@@ -27,7 +27,7 @@ export function count3(n) {
 }
 
 export function fmtStat(def, v) {
-  if (!fin(v) || (def.key === "gold" && def.unit !== "million_cny")) return def.key === "population" ? "– / 待接入" : "null / 待接入";
+  if (!fin(v) || (def.key === "gold" && def.unit !== "million_cny")) return "暂无数据";
   if (def.unit === "usd") return money(v);
   if (def.unit === "million_cny") return millionCny(v);
   if (def.unit === "rate") return pct(v);
@@ -68,7 +68,7 @@ export function statDefs(nation) {
     },
     ...yields,
     {
-      key: "unemployment", label: "失业率", name: "失业率（待接入）", color: "#e8dcc0", iconId: "unemployment", emoji: "😐",
+      key: "unemployment", label: "失业率", name: "失业率", color: "#e8dcc0", iconId: "unemployment", emoji: "😐",
       unit: "rate", description: "中国失业率数据尚未接入；null 不是 0，不生成极值、中位数或就业人口推断。",
       source: "当前生产 nation.json、states.json、cities.json 均为 null；公共来源待接入。", value: fin(n.unemployment) ? n.unemployment : null,
     },

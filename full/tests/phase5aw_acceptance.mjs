@@ -257,7 +257,7 @@ try {
     && ports.every((row, index) => row.id === production.ports[index].id && row.tons10k === production.ports[index].tons_10k
       && row.tons === production.ports[index].tons && row.location === production.ports[index].location_status
       && row.text.includes(production.ports[index].name) && row.text.includes(production.ports[index].source_table)
-      && row.text.includes(String(production.ports[index].year)) && row.text.includes("coordinates / cell / x / y = null")), ports.slice(0, 3));
+      && row.text.includes(String(production.ports[index].year)) && row.text.includes("coordinates / cell / x / y = 暂无数据")), ports.slice(0, 3));
   check("port UI separates listed sum from national control and offers no port map operation", await page.locator(".infrastructure-ports").evaluate((section) => section.innerText.includes("全国发布控制行（独立，不是逐行之和）")
     && section.innerText.includes("23 行列出值之和（另行计算）") && !section.querySelector("[data-infrastructure-link]") && !document.querySelector('[data-infrastructure-link="ports"]')));
   await page.evaluate(() => {
@@ -354,7 +354,7 @@ try {
   releaseInfrastructure();
   await loading.waitForFunction(() => window.__app.dataStatus.infrastructure === "ready" && window.__app.data.infrastructure?.airports.length === 585);
   check("page switch prevents the stale response from replacing the Sources page", await loading.evaluate(() => window.__app.pedia.page === "sources"
-    && !document.querySelector("[data-infrastructure-catalog]") && document.querySelector("#pedia-body").innerText.includes("数据来源与缓存校验")));
+    && !document.querySelector("[data-infrastructure-catalog]") && document.querySelector("#pedia-body").innerText.includes("数据来源与资料校验")));
   await loading.locator('#pedia-nav [data-slug="resources"]').click();
   await loading.waitForSelector('[data-infrastructure-catalog][data-status="ready"]');
   check("returning to Resources renders the cached ready response without another request", delayedRequests === 1

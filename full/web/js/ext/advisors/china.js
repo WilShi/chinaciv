@@ -7,9 +7,18 @@ import {
 } from "./explorerCore.js";
 import { buildExplorerExport, downloadExplorerExport } from "./explorerExport.js";
 import { createExplorerChart } from "./explorerChart.js";
+import { cleanVisibleCopy } from "../../format.js";
 
-const fmt = (v, unit = "") => v == null || !Number.isFinite(v) ? "null / 未覆盖" : `${Number(v.toFixed(3)).toLocaleString("zh-CN")}${unit ? ` ${unit}` : ""}`;
-const txt = (v) => esc(v ?? "null / 未覆盖");
+const advisorCopyObservers = new WeakMap();
+function maintainVisibleCopy(el) {
+  if (advisorCopyObservers.has(el)) return;
+  const observer = new MutationObserver(() => cleanVisibleCopy(el));
+  observer.observe(el, { childList: true, subtree: true });
+  advisorCopyObservers.set(el, observer);
+}
+
+const fmt = (v, unit = "") => v == null || !Number.isFinite(v) ? "暂无数据" : `${Number(v.toFixed(3)).toLocaleString("zh-CN")}${unit ? ` ${unit}` : ""}`;
+const txt = (v) => esc(v ?? "暂无数据");
 const bar = (label, value, max, text, id) => `<button type="button" class="china-bar" data-id="${esc(id ?? label)}"><span>${esc(label)}</span><i style="width:${value == null ? 0 : Math.max(1, value / Math.max(max, 1e-9) * 100)}%"></i><b>${esc(text)}</b></button>`;
 const fly = (app, row) => {
   if (!Number.isFinite(row?.x) || !Number.isFinite(row?.y)) return;
@@ -242,7 +251,7 @@ function land(ctx) {
     <h3>四川行政区代表格</h3><table><thead><tr><th>行政区</th><th>有效样本</th><th>树木覆盖</th><th>建成区</th></tr></thead><tbody>${sichuanAdminRows}</tbody></table><p class="adv-note">成都510100与绵阳510700使用既有行政区代表格；县级路径分别经510100、510700到四川省510000，不创建新的Natural Earth点或未经审核join。</p>
     <h3>重庆直辖市县级行政区代表格</h3><table><thead><tr><th>行政区</th><th>有效样本</th><th>树木覆盖</th><th>建成区</th></tr></thead><tbody>${chongqingAdminRows}</tbody></table><p class="adv-note">渝中500103与万州500101均使用既有DataV县级代表格，父级直接为重庆市500000；不虚构地级层级、Natural Earth点或审核join。</p>
     <h3>海南行政区代表格 / 三沙无代表格</h3><table><thead><tr><th>行政区</th><th>有效样本</th><th>树木覆盖</th><th>建成区</th></tr></thead><tbody>${hainanAdminRows}</tbody></table><p class="adv-note">三亚使用既有460200行政区代表格，不创建Natural Earth城市点或未经审核join；三沙460300保持cell=null、land_cover=null，海域/无数据格不冒充覆盖。</p>
-    <details open><summary>11个已发布类别（0是有效样本中的真实零）</summary><table><thead><tr><th>源类别</th><th>有效样本</th><th>作为主导的网格</th></tr></thead><tbody>${classRows}</tbody></table></details><p class="adv-note">没有森林亚类或独立牧场；pasture=null。永久水体80保留为源类别，不改写ETOPO水深/Natural Earth湖泊。</p>
+    <details open><summary>11个已发布类别（0是有效样本中的真实零）</summary><table><thead><tr><th>源类别</th><th>有效样本</th><th>作为主导的网格</th></tr></thead><tbody>${classRows}</tbody></table></details><p class="adv-note">没有森林亚类或独立牧场数据。永久水体80保留为源类别，不改写ETOPO水深/Natural Earth湖泊。</p>
     <h3>ETOPO1 地形</h3><p class="adv-note">陆地均值 ${Math.min(...elevations).toLocaleString()}–${Math.max(...elevations).toLocaleString()} m；水面 relief=null。</p><div>${counts.map((n, k) => bar(labels[k], n, Math.max(...counts), `${n.toLocaleString()} 个陆地网格`, String(k))).join("")}</div>
     <p class="adv-note">Natural Earth：${w.physical.lake_cells} 个湖泊网格、${w.physical.river_parts} 段有界河线。DataV GCJ-02与ESA WGS84直接对齐的偏移未消除；仅作研究演示。</p>`;
   el.querySelector("[data-relief]").onclick = () => ctx.setLens("relief");
@@ -430,6 +439,8 @@ function explorer(ctx) {
 }
 
 export async function mountChinaAdvisor(ctx, adv, module) {
+  maintainVisibleCopy(ctx.el);
+  cleanVisibleCopy(ctx.el);
   if (adv.id === "energy" && ctx.app.data.resources?.items?.length) return (await module.mount(ctx)) || {};
   if (adv.id === "economy") return socioDashboard(ctx, "经济 · NBS 年鉴与 Wikipedia 修订口径分列", "GDP、就业、研发与货运只展示已核验字段；NBS 年鉴与 Wikipedia 修订 GDP 不互相替换。", ["wikipedia_gdp", "nbs_gdp", "income", "rd_exp", "rd_people", "freight"], true);
   if (adv.id === "people") return socioDashboard(ctx, "人口 · 普查、年末人口、就业与迁移", "2020 普查与 2024 年末人口是不同口径；产业构成由同年计数计算，西藏等未核验构成比保持 null。", ["population_2020", "year_end_population", "employment_total", "primary_share", "secondary_share", "tertiary_share", "age60", "migration"]);

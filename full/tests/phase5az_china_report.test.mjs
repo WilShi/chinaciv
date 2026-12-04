@@ -45,13 +45,13 @@ test("statDefs expose every production China stat with its own unit, year, value
 });
 
 test("formatting distinguishes null, zero, million CNY and an invalid gold unit", () => {
-  assert.equal(fmtStat({ key: "unemployment", unit: "rate" }, null), "null / 待接入");
+  assert.equal(fmtStat({ key: "unemployment", unit: "rate" }, null), "暂无数据");
   assert.equal(fmtStat({ key: "unemployment", unit: "rate" }, 0), "0.0%");
   assert.equal(fmtStat({ key: "food", unit: "workers" }, 0), "0 人");
-  assert.equal(fmtStat({ key: "population", unit: "people" }, null), "– / 待接入");
+  assert.equal(fmtStat({ key: "population", unit: "people" }, null), "暂无数据");
   assert.equal(fmtStat({ key: "gold", unit: "million_cny" }, 133760580), "¥133.76 万亿");
   assert.equal(fmtStat({ key: "gold", unit: "million_cny" }, 0), "¥0 百万");
-  assert.equal(fmtStat({ key: "gold", unit: "usd" }, 123), "null / 待接入");
+  assert.equal(fmtStat({ key: "gold", unit: "usd" }, 123), "暂无数据");
   assert.equal(count3(0), "0");
   assert.equal(count3(null), "–");
 });
@@ -148,7 +148,7 @@ test("science, culture and unemployment remain honest null reports without empty
   for (const key of ["science", "culture", "unemployment"]) {
     const r = report(key);
     assert.equal(r.total, null);
-    assert.equal(r.totalText, "null / 待接入");
+    assert.equal(r.totalText, "暂无数据");
     assert.equal(r.breakdown, null);
     assert.deepEqual(r.boards.modes, []);
     assert.equal(r.lens, null);
@@ -186,7 +186,7 @@ test("invalid gold unit and unrelated/missing lenses fail closed", () => {
   nation.yields.find((y) => y.key === "gold").unit = "usd";
   const r = report("gold", { ...production, nation });
   assert.equal(r.total, null);
-  assert.equal(r.totalText, "null / 待接入");
+  assert.equal(r.totalText, "暂无数据");
   assert.deepEqual(r.boards.modes, []);
   assert.equal(r.actionsEnabled, false);
   assert.equal(r.lens, null);

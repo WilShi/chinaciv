@@ -5,6 +5,7 @@ import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { displayText } from "../web/js/format.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.resolve(process.env.CHINACIV_OUT || path.join(ROOT, "out", "progress", "phase5ao"));
@@ -153,16 +154,16 @@ try {
     && state.rows.every((row) => row.cell === 8635 && production.get(row.id)?.index === row.index && production.get(row.id)?.item.cell === row.cell), brief(state));
   check("values, units, source/id/type/province/cell/detail and MRDS null semantics reconcile to production", state.rows.every((row) => {
     const item = production.get(row.id).item;
-    const text = row.text.replace(/\s+/g, " "), detail = item.detail.replace(/\s+/g, " ");
+    const text = row.text.replace(/\s+/g, " "), detail = displayText(item.detail).replace(/\s+/g, " ");
     return row.value === item.value && row.type === item.type && text.includes(item.source) && text.includes(item.id)
-      && text.includes(item.type) && text.includes(item.province_id) && text.includes(`cell #${item.cell}`) && text.includes(detail);
+      && text.includes(item.type) && text.includes(item.province_id) && text.includes(`地图网格 #${item.cell}`) && text.includes(detail);
   }) && state.rows.slice(0, 3).every((row) => row.text.includes("MW"))
-    && state.rows.slice(3).every((row) => row.value === null && row.text.includes("null / 未核验") && row.text.includes("不合计"))
-    && state.text.includes("MRDS value=null 不合计") && state.text.includes("不是运营矿山") && state.text.includes("不表示矿山产量"), state.rows);
+    && state.rows.slice(3).every((row) => row.value === null && row.text.includes("暂无数据"))
+    && state.text.includes("MRDS 展示矿床与地点记录") && state.text.includes("不提供可合计的矿山产量"), state.rows);
   const subtotals = await desktop.locator("[data-resource-subtotal]").evaluateAll((rows) => rows.map((row) => ({ type: row.dataset.resourceSubtotal, value: Number(row.dataset.value), unit: row.dataset.unit, text: row.innerText })));
   check("WRI subtotals are separate same-type MW mapped subsets, never a city capacity total", JSON.stringify(subtotals.map((row) => [row.type, row.value, row.unit]))
-    === JSON.stringify([["coal_plant", 2060, "MW"], ["gas_plant", 1480, "MW"]]) && state.text.includes("WRI 映射子集小计")
-    && state.text.includes("不是城市总容量或发电量") && state.text.includes("同一25 km网格空间相交，不代表城市行政归属、运营状态或城市总容量"), subtotals);
+    === JSON.stringify([["coal_plant", 2060, "MW"], ["gas_plant", 1480, "MW"]]) && state.text.includes("WRI 资源小计")
+    && state.text.includes("小计仅用于浏览当前资源记录") && state.text.includes("同一网格相交不代表城市行政归属或运营状态"), subtotals);
   check("the existing highlight uses the six original production resource indices", JSON.stringify(state.highlightIndices) === JSON.stringify([387, 598, 659, 1194, 1589, 1613]), state.highlightIndices);
 
   const firstRow = desktop.locator('[data-resource-id="wri-WRI1070758"]');
@@ -214,7 +215,7 @@ try {
   state = await snapshot(desktop);
   check("desktop Shenzhen is a ready exact-cell empty intersection, not a claim of no local resources", state.city === EMPTY && state.cell === 12164
     && state.active === "resources" && state.hash.includes("section=resources") && state.resourceState === "ready" && state.resourceCount === 0 && state.rows.length === 0
-    && state.text.includes("没有精确 cell 相交记录") && state.text.includes("不代表当地没有资源") && !state.text.includes("WRI 映射子集小计"), brief(state));
+    && state.text.includes("这些网格暂无相交的资源记录") && !state.text.includes("WRI 资源小计"), brief(state));
   const unavailable = await desktop.evaluate((id) => {
     const app = window.__app; window.__phase5aoResources = app.data.resources; app.data.resources = null;
     app.cityView.open(app.cityById.get(id), { section: "resources" }); return true;
@@ -223,7 +224,7 @@ try {
   await desktop.waitForFunction(() => document.querySelector("[data-resources]")?.dataset.optionalState === "unavailable");
   state = await snapshot(desktop);
   check("unavailable resource data is not rendered as an empty intersection or zero", state.resourceState === "unavailable" && state.rows.length === 0
-    && state.text.includes("请求失败或数据不可用") && !state.text.includes("没有精确 cell 相交记录"), brief(state));
+    && state.text.includes("资源数据暂不可用") && !state.text.includes("这些网格暂无相交的资源记录"), brief(state));
   await desktop.evaluate(() => {
     const app = window.__app; app.data.resources = window.__phase5aoResources; delete window.__phase5aoResources;
   });
@@ -258,7 +259,7 @@ try {
   await openCity(mobile, EMPTY);
   state = await snapshot(mobile, "mobileEmpty");
   check("390x844 touch Shenzhen empty intersection remains distinct, reachable and overflow-free", state.city === EMPTY && state.active === "resources"
-    && state.hash.includes("section=resources") && state.resourceState === "ready" && state.rows.length === 0 && state.text.includes("没有精确 cell 相交记录") && state.text.includes("不代表当地没有资源") && state.scrollWidth <= 390, brief(state));
+    && state.hash.includes("section=resources") && state.resourceState === "ready" && state.rows.length === 0 && state.text.includes("这些网格暂无相交的资源记录") && state.scrollWidth <= 390, brief(state));
   await mobileContext.close();
 
   check("all desktop/mobile normal and labelled in-memory scenarios have zero console errors", consoleErrors.length === 0, consoleErrors);

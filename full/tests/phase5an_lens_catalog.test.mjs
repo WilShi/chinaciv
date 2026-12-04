@@ -53,7 +53,7 @@ test("null and real zero remain distinct and are recomputed rather than hardcode
     assert.equal(row.zeroCount, lens.values.filter((value) => value === 0).length);
     assert.equal(row.nullCount, lens.values.filter((value) => value === null).length);
     assert.ok(row.zeroCount > 0 && row.nullCount > 0);
-    assert.equal(formatLensValue(lens, null), "null / 未覆盖");
+    assert.equal(formatLensValue(lens, null), "暂无数据");
     assert.notEqual(formatLensValue(lens, 0), formatLensValue(lens, null));
   }
   const changed = clone();

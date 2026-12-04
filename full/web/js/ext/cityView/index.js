@@ -74,7 +74,7 @@ export async function install(app, { initialHash = location.hash, didNavigate = 
     b.type = "button";
     b.className = "cv-open";
     b.innerHTML = `<span class="cv-open-ic" aria-hidden="true">${icon("layers", "▦", { size: 15 })}</span><span>打开 City View</span><span class="cv-open-go" aria-hidden="true">›</span>`;
-    b.title = `打开${city.name}的 City View：位置、Natural Earth 人口、同类城市与待接入数据说明`;
+    b.title = `打开${city.name}的 City View：浏览位置、人口、城市比较与区域背景`;
     b.onclick = () => openCityView(city);
     head.appendChild(b);
     addDistrictsLink(panel, city);
@@ -87,7 +87,7 @@ export async function install(app, { initialHash = location.hash, didNavigate = 
     const p = document.createElement("p");
     p.className = "cv-plink";
     p.innerHTML = app.data.nation.country === "CN"
-      ? `行政区指标与就业城区数据边界见 City View。<button type="button">城区章节 ›</button>`
+      ? `在 City View 查看行政区指标与城区说明。<button type="button">城区章节 ›</button>`
       : `These are residents' industries (ACS). The metro's specialised districts, from jobs counted at employers (BLS QCEW), are in the City View. <button type="button">Districts ›</button>`;
     p.querySelector("button").onclick = () => openCityView(city, { section: "districts" });
     sec.appendChild(p);
@@ -253,7 +253,7 @@ export async function install(app, { initialHash = location.hash, didNavigate = 
     const n = m.footprint.length;
     cv.legend.setAttribute("aria-label", `${m.city.name} metro on the map`);
     if (m.nation.country === "CN") {
-      cv.legend.innerHTML = `<div class="cv-ml-t"><i class="cv-ml-sw" style="--sc:${col}"></i><b>${esc(m.city.name)}</b><span class="cv-ml-k">· ${n} 个锚点</span></div><div class="cv-ml-sch">位置来自 Natural Earth；城区与居民结构待接入</div>`;
+      cv.legend.innerHTML = `<div class="cv-ml-t"><i class="cv-ml-sw" style="--sc:${col}"></i><b>${esc(m.city.name)}</b><span class="cv-ml-k">· ${n} 个锚点</span></div><div class="cv-ml-sch">位置来自 Natural Earth；城区与居民结构暂不可用</div>`;
     } else {
       cv.legend.innerHTML = `
       <div class="cv-ml-t"><i class="cv-ml-sw" style="--sc:${col}"></i><b title="${esc(m.city.full || m.city.name)}">${esc(m.city.name)}</b><span class="cv-ml-k">· ${n} hex${n === 1 ? "" : "es"}</span><button type="button" class="cv-ml-i" aria-controls="cv-ml-body" title="Map key">i</button></div>

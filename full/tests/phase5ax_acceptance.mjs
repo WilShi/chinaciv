@@ -184,7 +184,7 @@ try {
   let chart = await chartState(page);
   check("after adds one bounded canvas fed by all 34 current province results with 31 real points and 3 null exclusions", chart.canvasNodes === 1
     && chart.total === 34 && chart.points === 31 && chart.x === "population" && chart.y === "gdp" && chart.scale === "linear"
-    && chart.summary.includes("排除 3") && chart.exclusions.includes("null 3") && chart.exclusions.includes("linear 保留真实 0 和负数"), chart);
+    && chart.summary.includes("排除 3") && chart.exclusions.includes("暂无数据 3") && chart.exclusions.includes("线性刻度 保留真实 0 和负数"), chart);
   check("X/Y selectors contain only actual numeric schema fields", await page.locator("[data-explorer-chart-x] option").evaluateAll((nodes) => nodes.map((node) => node.value))
     .then((keys) => keys.length === 18 && !keys.includes("name") && keys.includes("population") && keys.includes("age60"))
     && await page.locator("[data-explorer-chart-y] option").count() === 18);
@@ -237,7 +237,7 @@ try {
   await page.locator("[data-explorer-query]").fill(""); await clearFilter(page);
   await configureChart(page, "population", "gdp");
   chart = await chartState(page);
-  check("clearing search/filter restores all province chart exclusions without changing real nulls", chart.total === 34 && chart.points === 31 && chart.exclusions.includes("null 3"), chart);
+  check("clearing search/filter restores all province chart exclusions without changing real nulls", chart.total === 34 && chart.points === 31 && chart.exclusions.includes("暂无数据 3"), chart);
 
   await page.locator("[data-explorer-level]").selectOption("counties");
   await configureChart(page, "source_polygon_count", "source_vertex_count");

@@ -36,7 +36,7 @@ test("all statDefs branches become seven production-derived entries with exact u
   assert.deepEqual(model.map((row) => row.coverage.covered), [31, 31, 31, 31, 0, 0, 0]);
   assert.deepEqual(model.map((row) => row.coverage.null), [3, 3, 3, 3, 34, 34, 34]);
   for (const key of ["science", "culture", "unemployment"]) {
-    assert.equal(entry(key).totalText, "null / 待接入");
+    assert.equal(entry(key).totalText, "暂无数据");
     assert.equal(entry(key).independentTotal, null);
     assert.deepEqual(entry(key).rankings, []);
     assert.deepEqual(entry(key).cityRows, []);
@@ -101,7 +101,7 @@ test("production renderer exposes exact values, source provenance, scopes and no
   assert.match(html, /pop_max 不是官方城市或都市区人口/);
   for (const key of ["science", "culture", "unemployment"]) {
     const section = html.match(new RegExp(`<article[^>]+data-yield-stat="${key}"[\\s\\S]*?</article>`))?.[0];
-    assert.ok(section?.includes("null / 待接入"));
+    assert.ok(section?.includes("暂无数据"));
     assert.ok(!section?.includes(`data-yield-rank="${key}"`));
     assert.ok(!section?.includes("<ol>"));
   }
@@ -158,7 +158,7 @@ test("real zero is distinct from null and can rank while malformed and uncovered
 test("invalid national units, years and employment controls fail closed without false zero or empty boards", () => {
   let data = clone(production); data.nation.yields.find((row) => row.key === "gold").unit = "usd";
   let actual = entry("gold", data);
-  assert.equal(actual.total, null); assert.equal(actual.totalText, "null / 待接入"); assert.deepEqual(actual.rankings, []);
+  assert.equal(actual.total, null); assert.equal(actual.totalText, "暂无数据"); assert.deepEqual(actual.rankings, []);
   assert.equal(actual.report.lens, null); assert.equal(actual.advisor, null); assert.match(actual.unitLabel, /非法单位/);
   data = clone(production); data.nation.nation.gdp_year = 2023;
   actual = entry("gold", data); assert.equal(actual.total, null); assert.deepEqual(actual.rankings, []); assert.match(actual.year, /非法/);

@@ -1,6 +1,6 @@
 // Lens dock: a quick row (Terrain + the 3 most recent lenses), a grouped lens picker, and a rich legend with a
 // histogram of hex values whose ramp can be hovered or dragged to highlight a band of values on the map.
-import { compact, esc } from "../format.js";
+import { compact, esc, displayText } from "../format.js";
 import { lensScale, lensValuePosition } from "../world.js";
 import { rampColor, parseHex } from "../color.js";
 import { icon, glyph } from "./icon.js";
@@ -15,9 +15,9 @@ const significant = (v) => String(+v.toPrecision(2));
 const preserveSmall = (v, s) => v !== 0 && /^-?0(?:\.0+)?$/.test(s) ? significant(v) : s;
 
 export function formatLensValue(lens, v) {
-  if (v == null || !Number.isFinite(v)) return "null / 未覆盖";
+  if (v == null || !Number.isFinite(v)) return "暂无数据";
   switch (lens.format) {
-    case "category": return Number.isInteger(v) && lens.categories?.[v] ? lens.categories[v].name : "null / 未覆盖";
+    case "category": return Number.isInteger(v) && lens.categories?.[v] ? lens.categories[v].name : "暂无数据";
     case "usd": return "$" + preserveSmall(v, compact(v));
     case "pct": {
       const pct = v * 100;
@@ -57,6 +57,14 @@ export function lensValueAt(lens, t) {
 }
 
 const TERRAIN = { id: null, icon: "terrain", emoji: "🗺️", name: "地理" };
+const LENS_DESCRIPTIONS = {
+  gdp: "2024 年省级 GDP，查看各地区经济规模差异。",
+  population: "2020 年省级普查人口，观察人口分布。",
+  city_population: "Natural Earth 主要城市人口，比较城市规模。",
+  relief: "根据高程与地形起伏，浏览平缓、丘陵、山地和高山。",
+  landcover_tree_share: "ESA WorldCover 2021 树木覆盖抽样，观察城市与山水的绿色分布。",
+};
+const lensDescription = (lens) => LENS_DESCRIPTIONS[lens.id] || displayText(lens.description || lens.unit || "");
 const RECENT_KEY = "chinaciv.recentLenses";
 const DEFAULT_RECENT = ["gdp", "population", "city_population"];
 const RECENT_LIMIT = 3;
@@ -200,7 +208,7 @@ export function initLensDock(opts) {
     const known = new Set(groups.map((g) => g.id));
     if (lenses.some((l) => !known.has(l.group))) groups.push({ id: "__other", name: "Other" });
     const tile = (l) => `<button class="lp-tile ${isActive(l) ? "active" : ""}" data-id="${esc(l.id ?? "")}" aria-pressed="${isActive(l)}"
-        title="${esc(l.description || l.name)}">
+        title="${esc(lensDescription(l) || l.name)}">
         <span class="lp-ic">${glyph(l, 20)}</span><span class="lp-nm">${esc(l.name)}</span>
         ${l.ramp ? `<i class="lp-ramp" style="background:linear-gradient(90deg, ${rampStops(l)})"></i>` : `<i class="lp-ramp terrain"></i>`}
       </button>`;
@@ -283,7 +291,7 @@ export function initLensDock(opts) {
 
   function sourceLine(lens) {
     const { name, vintage } = lensSourceDetails(lens, sources, lensFile?.vintage);
-    return [name, vintage].filter(Boolean).map(esc).join(" · ");
+    return [name, vintage].filter(Boolean).map((value) => esc(displayText(value))).join(" · ");
   }
 
   // Categorical lenses (format "category"): values are indices into lens.categories, whose colours are the ramp
@@ -295,7 +303,7 @@ export function initLensDock(opts) {
     if (!histCache.has(key)) histCache.set(key, buildCategoryCounts(l, w.raw.owner));
     return histCache.get(key);
   };
-  const noteHtml = (l) => (l.note ? `<div class="lg-note">${esc(l.note)}</div>` : "");
+  const noteHtml = (l) => (l.note ? `<div class="lg-note">${esc(l.note.includes("灰色") ? "灰色表示暂无数据、无样本或不适用，不代表数值为 0。" : displayText(l.note))}</div>` : "");
 
   function renderCategoricalLegend(l) {
     const counts = catCounts(l);
@@ -306,7 +314,7 @@ export function initLensDock(opts) {
       <div class="lg-head"><span class="lg-ic">${glyph(l, 18)}</span><span class="title">${esc(l.name)}</span>
         <button class="icon-btn lg-more" aria-expanded="${legendExpanded}" aria-label="Show the full legend" title="Details">${legendExpanded ? "−" : "+"}</button>
         <button class="icon-btn lg-close" aria-label="Turn the lens off (back to terrain)" title="Back to terrain">${icon("close", "✕", { size: 11 })}</button></div>
-      <div class="desc">${esc(l.description || l.unit || "")}</div>
+      <div class="desc">${esc(lensDescription(l))}</div>
       ${noteHtml(l)}
       <div class="lg-cats" role="group" aria-label="${esc(l.name)} categories: click one to show only it">${sw}</div>
       <div class="lg-meta"><span class="src">${sourceLine(l)}</span></div>
@@ -363,7 +371,7 @@ export function initLensDock(opts) {
       <div class="lg-head"><span class="lg-ic">${glyph(l, 18)}</span><span class="title">${esc(l.name)}</span>
         <button class="icon-btn lg-more" aria-expanded="${legendExpanded}" aria-label="Show the full legend" title="Details">${legendExpanded ? "−" : "+"}</button>
         <button class="icon-btn lg-close" aria-label="Turn the lens off (back to terrain)" title="Back to terrain">${icon("close", "✕", { size: 11 })}</button></div>
-      <div class="desc">${esc(l.description || l.unit || "")}</div>
+      <div class="desc">${esc(lensDescription(l))}</div>
       ${noteHtml(l)}
       <div class="lg-scale" role="slider" tabindex="0" aria-label="Highlight a range of ${esc(l.name)} values. Hover or drag; arrow keys move the highlight, Escape clears it."
         aria-valuemin="0" aria-valuemax="100">

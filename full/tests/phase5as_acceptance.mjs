@@ -170,10 +170,10 @@ try {
       && state.headers.length === 4 && state.headers[1].includes("2024") && state.headers[1].includes("百万 CNY")
       && state.headers[2].includes("执业（助理）医师") && state.headers[2].includes("人")
       && state.headers[3].includes("普通、职业本专科在校生") && state.headers[3].includes("名学生")
-      && state.text.includes("official_city") && state.text.includes("绝不与 NE pop_max/pop_min 组成人均值"), brief(state));
+      && state.text.includes("官方指标") && state.text.includes("不与估计人口组成人均值"), brief(state));
     if (key === "dongguan") check("Dongguan and Hechi official nulls have three explicit null texts and null bars, never zero", state.rows[0].id === id
       && Object.values(state.rows[0].values).every((value) => value === null) && state.rows[0].nullBars === 3
-      && (state.rows[0].text.match(/null \/ 不可用/g) || []).length === 3
+      && (state.rows[0].text.match(/暂无数据/g) || []).length === 3
       && Object.values(state.rows[4].values).every((value) => value === null) && state.rows[4].nullBars === 3
       && !state.rows[0].text.includes(">0<"), state.rows);
     if (key === "nanjing") check("the pre-existing seven sections and six Nanjing Resources rows remain live", state.resources === 6

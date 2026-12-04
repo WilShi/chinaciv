@@ -175,11 +175,11 @@ try {
     && await page.locator(".cv-census-group > summary").count() === 3, state.groups.map((row) => ({ key: row.key, open: row.open })));
   check("Citizens keeps seven sections, deep link, table names, exact scope and null boundaries", state.tabs.join(",") === SECTIONS.join(",")
     && state.active === "citizens" && state.hash.includes("section=citizens") && state.text.includes("江苏省 · 2020 普查省级背景")
-    && state.text.includes("这不是 南京 城市或都市区观测") && state.text.includes("province_id") && state.text.includes("cities={}、counties={}")
+    && state.text.includes("所在省份的 2020 普查背景") && state.text.includes("而非城市普查结果")
     && state.text.includes("年龄 · 全数表 1-5") && state.text.includes("受教育程度 · 3 岁及以上 · 全数表 1-6")
     && state.text.includes("大专及以上（含专科，不是学士学位比例）：15,816,765 人")
-    && state.text.includes("户口登记地 · 全数表 7-1") && state.text.includes("不等于出生地或外国出生")
-    && state.text.includes("行业/职业长表与通勤") && state.text.includes("不生成职业、通勤或城市排名"), state.text);
+    && state.text.includes("户口登记地 · 全数表 7-1") && state.text.includes("而非出生地点")
+    && state.text.includes("行业、职业与通勤数据暂不可用"), state.text);
   check("every category is a native keyboard button with a live exact read-out association", state.groups.every((item) => item.live === "polite"
     && item.categories.every((category) => category.pressed === "false" && category.describedBy === `cv-census-readout-${item.key}`)), state.groups);
 
@@ -212,7 +212,7 @@ try {
   check("migration summary/category Enter reviews 户口登记地 without converting it to birthplace", group(state, "migration").open === true
     && group(state, "migration").activeKey === "outside_province"
     && group(state, "migration").readout.includes("登记地在省外：江苏省 10,308,610 人") && group(state, "migration").readout.includes("全国同表 124,837,153 人")
-    && state.text.includes("不等于出生地或外国出生"), group(state, "migration"));
+    && state.text.includes("而非出生地点"), group(state, "migration"));
   await reload(page); const reloaded = await stableFrame(page);
   check("Reload restores city, Citizens deep link, map and heading focus", reloaded.city === IDS.nanjing && reloaded.active === "citizens"
     && reloaded.hash === state.hash && sha(reloaded.map) === sha(state.map) && reloaded.focus.className === "cv-name", { before: brief(state), after: brief(reloaded) });
@@ -245,7 +245,7 @@ try {
   check("real Shanghai age null stays null while 11 education/migration categories remain exact", productionPass(state, IDS.shanghai, "310000")
     && state.nulls === 1 && state.tables === 2 && group(state, "age").categories.length === 0
     && group(state, "education").categories.length === 9 && group(state, "migration").categories.length === 2
-    && state.text.includes("该省此表为 null / 不可用") && !group(state, "age").readout, { nulls: state.nulls, groups: state.groups });
+    && state.text.includes("该省此项人口普查数据暂不可用") && !group(state, "age").readout, { nulls: state.nulls, groups: state.groups });
   await nullContext.close();
 
   for (const status of [404, 500]) {
@@ -255,7 +255,7 @@ try {
     await ready(fault, url(IDS.nanjing)); state = await observe(fault);
     check(`real citizens ${status} keeps distinct optional lifecycle and never becomes zero`, state.optionalState === (status === 404 ? "unavailable" : "failed")
       && state.dataStatus === state.optionalState && state.tables === 0 && state.groups.length === 0 && requestCounts[`fault-${status}`] === 1
-      && state.text.includes(status === 404 ? "不可用；不把缺失当成零" : "请求失败；不重试、不把失败当成零"), { state: brief(state), requests: requestCounts });
+      && state.text.includes(status === 404 ? "人口普查数据暂不可用" : "人口普查数据加载失败"), { state: brief(state), requests: requestCounts });
     await faultContext.close();
   }
 

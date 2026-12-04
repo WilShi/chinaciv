@@ -56,11 +56,11 @@ test("field nulls, absent indicator objects and real zero never become fabricate
   assert.equal(zero.industry.emp, 0);
   const zeroHtml = chinaDistrictsHtml(city("sample"), readyData(readyRow({ emp: 0, indicators: { gdp_million_cny: 0, doctors: 0, higher_education_students: 0 } })));
   assert.equal((zeroHtml.match(/data-value="0" data-null="false">0</g) || []).length, 3);
-  assert.match(zeroHtml, /emp=0; top=\[\]; districts=\[\]/);
+  assert.match(zeroHtml, /就业企业：0；重点行业：暂无记录；城区记录：暂无记录/);
   const missing = chinaDistrictModel(readyData(readyRow({ indicators: null })), "sample");
   assert.deepEqual(missing.indicators, { gdp_million_cny: null, doctors: null, higher_education_students: null });
   const nullHtml = chinaDistrictsHtml(city("sample"), readyData(readyRow({ indicators: { gdp_million_cny: null, doctors: null, higher_education_students: null } })));
-  assert.equal((nullHtml.match(/data-value="" data-null="true">null \/ 不可用/g) || []).length, 3);
+  assert.equal((nullHtml.match(/data-value="" data-null="true">暂无数据/g) || []).length, 3);
   assert.doesNotMatch(nullHtml, /data-value="0"/);
 });
 
@@ -76,7 +76,7 @@ test("indicator definitions use exact labels, units and GDP/doctors/students ord
   assert.equal((html.match(/<th scope="row">/g) || []).length, 3);
   assert.ok(html.indexOf("1,850,100") < html.indexOf("45,824") && html.indexOf("45,824") < html.indexOf("834,347"));
   assert.match(html, /834,347<\/td><td>名学生/);
-  assert.match(html, /administrative_city_including_municipal_counties/);
+  assert.match(html, /行政区（含市辖县）/);
   assert.match(html, /行政区包括市辖县；不是 NE 点人口或都市区指标/);
   assert.match(html, /NBS 2025 年鉴 25-2，2024 参考期/);
 });
@@ -89,8 +89,8 @@ test("China output has no US industry copy, job table, badge, specialization or 
   assert.doesNotMatch(html, /\bBLS\b|\bQCEW\b|×US|美国平均薪酬|diversified/i);
   assert.doesNotMatch(html, /cv-dc|cv-top|cv-lq|cv-type|injected badge|injected plaque|999/);
   assert.match(html, /data-no-job-districts data-map-plaques="0"/);
-  assert.match(html, /不生成 LQ、strength、专业化城区、城市类型徽章或地图 plaque/);
-  assert.match(html, /空行业表不代表产业多元化/);
+  assert.match(html, /暂无数据时，不显示行业专业化分类或城区徽章/);
+  assert.match(html, /重点行业：1 条记录；城区记录：1 条记录/);
 });
 
 test("XSS and illegal field values are escaped or normalized to unavailable", () => {

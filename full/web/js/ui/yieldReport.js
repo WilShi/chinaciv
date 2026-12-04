@@ -1,5 +1,5 @@
 // Top-bar reports use the pure China model and retain the existing non-modal dropdown interactions.
-import { esc } from "../format.js";
+import { esc, displayText, cleanVisibleCopy } from "../format.js";
 import { icon, glyph } from "./icon.js";
 import { buildReport as buildChinaReport, count3, fmtStat, signedPct, statDefs as chinaStatDefs } from "./chinaReport.js";
 
@@ -72,6 +72,8 @@ export function initYieldReports(opts) {
   const pop = document.getElementById("yield-report");
   const none = { open() {}, close() {}, toggle() {}, get isOpen() { return false; }, build: () => null };
   if (!bar || !pop) return none;
+  const copyObserver = new MutationObserver(() => cleanVisibleCopy(pop));
+  copyObserver.observe(pop, { childList: true, subtree: true });
   const data = { nation: opts.nation, states: opts.states, cities: opts.cities, lenses: opts.lenses, lensVintage: opts.lensVintage };
   const cityById = new Map((opts.cities || []).map((c) => [String(c.id), c]));
   const cache = new Map();
@@ -118,9 +120,9 @@ export function initYieldReports(opts) {
         <button class="icon-btn yr-close" aria-label="关闭报告（Esc）" title="关闭（Esc）">${icon("close", "✕", { size: 12 })}</button>
       </div>
       <div class="yr-total"><b style="color:${esc(def.color)}">${esc(rep.totalText)}</b>
-        ${rep.context.length ? `<ul class="yr-ctx">${rep.context.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}</div>
-      ${rep.definition ? `<p class="yr-def">${esc(rep.definition)}</p>` : ""}
-      ${rep.source ? `<div class="yr-src">来源：${esc(rep.source)}</div>` : ""}
+        ${rep.context.length ? `<ul class="yr-ctx">${rep.context.map((c) => `<li>${esc(displayText(c))}</li>`).join("")}</ul>` : ""}</div>
+      ${rep.definition ? `<p class="yr-def">${esc(displayText(rep.definition))}</p>` : ""}
+      ${rep.source ? `<div class="yr-src">来源：${esc(displayText(rep.source))}</div>` : ""}
       ${rep.breakdown ? `<section class="yr-sec"><h3>${esc(rep.breakdown.title)}</h3>
         ${rep.breakdown.note ? `<p class="yr-note">${esc(rep.breakdown.note)}</p>` : ""}
         <div class="yr-bars">${barsHtml(rep.breakdown, expanded)}</div></section>` : ""}

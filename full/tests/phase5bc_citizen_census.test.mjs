@@ -82,7 +82,7 @@ test("real null tables never borrow national values while other verified tables 
   const html = chinaCitizensHtml({ name: "上海", province_id: "310000" }, production);
   assert.equal((html.match(/data-official-null/g) || []).length, 1);
   assert.equal((html.match(/data-census-key=/g) || []).length, 11);
-  assert.match(html, /不画成 0，也不用全国值填补/);
+  assert.match(html, /该省此项人口普查数据暂不可用/);
   assert.doesNotMatch(html, /data-census-group="age"[\s\S]*?253,383,938/);
 });
 
@@ -108,7 +108,7 @@ test("a tiny nonzero category retains exact count and nonzero text in the exact 
   const html = chinaCitizensHtml(city, data);
   assert.match(html, /data-census-key="age_0_14"[\s\S]*?>1 人</);
   assert.ok(html.includes(text));
-  assert.equal(censusPercent(0), "0.00%"); assert.equal(censusPercent(null), "null / 不可用");
+  assert.equal(censusPercent(0), "0.00%"); assert.equal(censusPercent(null), "暂无数据");
   assert.notEqual(censusPercent(1e-15), "0.00%");
 });
 
@@ -146,8 +146,8 @@ test("exact table titles, scope, education universe and migration boundaries are
   ]);
   const html = chinaCitizensHtml(city, production);
   for (const text of ["年龄 · 全数表 1-5", "受教育程度 · 3 岁及以上 · 全数表 1-6", "大学专科", "含专科，不是学士学位比例",
-    "户口登记地 · 全数表 7-1", "不等于出生地或外国出生", "这不是 南京 城市或都市区观测", "province_id",
-    "cities={}、counties={}", "行业/职业长表与通勤", "不生成职业、通勤或城市排名", "计数独立合计", "精确计数与份额见表"]) assert.ok(html.includes(text), text);
+    "户口登记地 · 全数表 7-1", "而非出生地点", "所在省份的 2020 普查背景", "而非城市普查结果",
+    "行业、职业与通勤数据暂不可用", "计数独立合计", "选择类别，查看精确计数与份额"]) assert.ok(html.includes(text), text);
   assert.doesNotMatch(html, /\bACS\b|\bUS\b|Workforce|Commute|Origins|foreign-born|birthplace|城市普查值/);
   assert.equal((html.match(/<th scope="row"><button type="button" class="cv-census-category"/g) || []).length, 14);
   assert.equal((html.match(/aria-live="polite"/g) || []).length, 3);

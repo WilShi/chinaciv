@@ -118,7 +118,7 @@ try {
   check("top bar distinguishes population, GDP, workers and null without US dollars", topbar[0].value.includes("1.4B 人")
     && topbar.some((x) => x.key === "gold" && x.value.includes("¥133.76 万亿"))
     && topbar.some((x) => x.key === "food" && x.value.includes("163M 人"))
-    && topbar.filter((x) => ["science", "culture", "unemployment"].includes(x.key)).every((x) => x.value.includes("null / 待接入"))
+    && topbar.filter((x) => ["science", "culture", "unemployment"].includes(x.key)).every((x) => x.value.includes("暂无数据"))
     && !topbar.some((x) => x.value.includes("$")), topbar);
 
   const desktopReports = {};
@@ -159,7 +159,7 @@ try {
     && JSON.stringify(productionReport.lenses) === "[]", productionReport.advisors);
   for (const key of ["science", "culture", "unemployment"]) {
     const r = desktopReports[key];
-    check(`${key} null report has no breakdown, leaderboard, lens or unsupported conclusion`, r.total === "null / 待接入"
+    check(`${key} null report has no breakdown, leaderboard, lens or unsupported conclusion`, r.total === "暂无数据"
       && r.sections.length === 0 && r.rows.length === 0 && r.lenses.length === 0 && !/Highest|Lowest|Median|About 1 in/.test(r.text), r);
   }
   check("science/culture advisors are real related targets and unemployment has none", JSON.stringify(desktopReports.science.advisors) === JSON.stringify(["knowledge"])

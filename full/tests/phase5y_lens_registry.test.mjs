@@ -13,7 +13,7 @@ const lensFile = readJSON("lenses");
 const sources = readJSON("sources");
 const world = readJSON("world");
 const sourceById = new Map(sources.map((source) => [source.id, source]));
-const NO_DATA = "null / 未覆盖";
+const NO_DATA = "暂无数据";
 
 test("production registry has exactly 20 referenced lenses in 10 unique groups", () => {
   assert.equal(lensFile.lenses.length, 20);

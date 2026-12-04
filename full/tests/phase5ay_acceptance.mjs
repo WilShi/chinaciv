@@ -168,7 +168,7 @@ try {
     && catalog.loaderStatus === "ready" && catalog.productionReference === production.events[0].id
     && catalog.text.includes("M≥4.5") && catalog.text.includes("2020-01-01 至 2025-01-01（排他结束）")
     && catalog.text.includes("17–55°N / 72–136°E") && catalog.text.includes("现有中国省级几何")
-    && catalog.text.includes("事件发布的 scale") && catalog.text.includes("deaths / declarations / losses / fema_equivalent 均为 null"), { ...catalog, text: undefined });
+    && catalog.text.includes("事件发布的 scale") && catalog.text.includes("deaths / declarations / losses / fema_equivalent 均为 暂无数据"), { ...catalog, text: undefined });
   const first = await page.locator('[data-event-id="us70006t1x"]').evaluate((row) => ({ text: row.innerText,
     year: row.dataset.eventYear, magnitude: row.dataset.eventMagnitude, depth: row.dataset.eventDepth }));
   check("desktop first row exposes exact real USGS fields without locale conversion", first.year === String(production.events[0].year)
@@ -342,7 +342,7 @@ try {
   releaseDisasters();
   await loading.waitForFunction(() => window.__app.dataStatus.disasters === "ready" && window.__app.data.disasters?.events.length === 851);
   check("page switch prevents the stale response from replacing the Sources page", await loading.evaluate(() => window.__app.pedia.page === "sources"
-    && !document.querySelector("[data-event-catalog]") && document.querySelector("#pedia-body").innerText.includes("数据来源与缓存校验")));
+    && !document.querySelector("[data-event-catalog]") && document.querySelector("#pedia-body").innerText.includes("数据来源与资料校验")));
   await loading.locator('#pedia-nav [data-slug="events"]').click();
   await loading.waitForSelector('[data-event-catalog][data-status="ready"]');
   check("returning to Events renders the cached ready response without another request", delayedRequests === 1

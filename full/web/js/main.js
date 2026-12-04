@@ -919,9 +919,9 @@ async function main() {
   const resBtn = document.getElementById("btn-res");
   if (resBtn) {
     resBtn.hidden = !w.resources;
-    resBtn.innerHTML = `${icon("resources", "⛏️", { size: 15 })}<span>${w.resources.count ? "资源" : "资源（待接入）"}</span>`;
+    resBtn.innerHTML = `${icon("resources", "⛏️", { size: 15 })}<span>${w.resources.count ? "资源" : "资源（暂无数据）"}</span>`;
     resBtn.disabled = !w.resources.count;
-    resBtn.title = w.resources.count ? `${w.resources.count} 条真实 WRI/MRDS 记录` : "资源数据待接入";
+    resBtn.title = w.resources.count ? `${w.resources.count} 条 WRI/MRDS 资源记录` : "资源数据暂不可用";
     const sync = () => {
       resBtn.classList.toggle("active", state.showResources);
       resBtn.setAttribute("aria-pressed", String(state.showResources));
@@ -1140,7 +1140,7 @@ async function main() {
       if (events.emit("mapclick", ev)) return;
       if (modes.mode && layerClick()) return;
       if (resource) {
-        showChinaRecord(app, resource.name, [["类型", resource.type], ["数值", resource.value == null ? "null" : `${resource.value} ${w.resources?.typeById.get(resource.type)?.unit || ""}`], ["来源", resource.source], ["省份", resource.state], ["详情", resource.detail]], "映射记录不是省级/全国总量；未知值保持 null。");
+        showChinaRecord(app, resource.name, [["类型", resource.type], ["数值", resource.value == null ? "null" : `${resource.value} ${w.resources?.typeById.get(resource.type)?.unit || ""}`], ["来源", resource.source], ["省份", resource.state], ["详情", resource.detail]], "这里展示当前资源记录；暂缺的字段会标为“暂无数据”。");
         return;
       }
       if (city) selectCity(city);

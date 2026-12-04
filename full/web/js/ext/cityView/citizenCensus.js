@@ -103,7 +103,7 @@ export function chinaCensusModel(data, provinceId, failed = false) {
 }
 
 export function censusPercent(value) {
-  if (value == null) return "null / 不可用";
+  if (value == null) return "暂无数据";
   if (value === 0) return "0.00%";
   let places = 4, text = (value * 100).toFixed(places);
   while (Number(text) === 0 && places < 16) { places += 2; text = (value * 100).toFixed(places); }
@@ -113,7 +113,7 @@ export function censusPercent(value) {
 }
 
 const countText = (value) => `${value.toLocaleString("zh-CN")} 人`;
-const readoutDefault = "Tab 审查；Enter/空格/触控固定。精确计数与份额见表。";
+const readoutDefault = "选择类别，查看精确计数与份额。";
 
 function supplementHtml(table) {
   const item = table.supplement;
@@ -122,19 +122,19 @@ function supplementHtml(table) {
 
 function tableHtml(table, provinceName) {
   const titleId = `cv-census-title-${table.key}`, readoutId = `cv-census-readout-${table.key}`;
-  if (table.status === "null") return `<section class="cv-census-group" data-census-group="${table.key}" data-table-status="null" aria-labelledby="${titleId}"><h4 id="${titleId}">${esc(table.title)}</h4><p class="adv-empty" data-official-null data-null="true">该省此表为 null / 不可用：未完整通过双次 OCR 与合计核验；不画成 0，也不用全国值填补。</p></section>`;
+  if (table.status === "null") return `<section class="cv-census-group" data-census-group="${table.key}" data-table-status="null" aria-labelledby="${titleId}"><h4 id="${titleId}">${esc(table.title)}</h4><p class="adv-empty" data-official-null data-null="true">该省此项人口普查数据暂不可用。</p></section>`;
   const rows = table.categories.map((item) => `<tr class="cv-census-row" data-citizen-key="${esc(item.key)}" data-count="${item.count}" data-share="${item.share}" data-national-count="${item.nationalCount}" data-national-share="${item.nationalShare}" data-null="false"><th scope="row"><button type="button" class="cv-census-category" data-census-key="${esc(item.key)}" aria-pressed="false" aria-describedby="${readoutId}"><span>${esc(item.label)}</span></button></th><td data-label="省级计数" data-census-count>${countText(item.count)}</td><td data-label="省级份额" data-census-share>${censusPercent(item.share)}</td><td data-label="全国计数" data-census-national-count>${countText(item.nationalCount)}</td><td data-label="全国份额" data-census-national-share>${censusPercent(item.nationalShare)}</td></tr>`).join("");
-  return `<details class="cv-census-group" data-census-group="${table.key}" data-table-status="ready" aria-labelledby="${titleId}"${table.key === "age" ? " open" : ""}><summary id="${titleId}">${esc(table.title)}</summary>${table.key === "education" ? supplementHtml(table) : ""}<table class="cv-census-table"><caption>${esc(provinceName)}与全国对照；类别顺序与 citizens.json 一致</caption><thead><tr><th scope="col">类别</th><th scope="col">省级计数</th><th scope="col">省级份额</th><th scope="col">全国计数</th><th scope="col">全国份额</th></tr></thead><tbody>${rows}</tbody></table><p class="cv-census-readout" id="${readoutId}" data-census-readout data-active-key="" aria-live="polite">${readoutDefault}</p><p class="cv-note" data-census-total="${table.total}" data-national-total="${table.nationalTotal}">省级总体：${countText(table.total)}；全国同表总体：${countText(table.nationalTotal)}。</p></details>`;
+  return `<details class="cv-census-group" data-census-group="${table.key}" data-table-status="ready" aria-labelledby="${titleId}"${table.key === "age" ? " open" : ""}><summary id="${titleId}">${esc(table.title)}</summary>${table.key === "education" ? supplementHtml(table) : ""}<table class="cv-census-table"><caption>${esc(provinceName)}与全国人口普查数据对照</caption><thead><tr><th scope="col">类别</th><th scope="col">省级计数</th><th scope="col">省级份额</th><th scope="col">全国计数</th><th scope="col">全国份额</th></tr></thead><tbody>${rows}</tbody></table><p class="cv-census-readout" id="${readoutId}" data-census-readout data-active-key="" aria-live="polite">${readoutDefault}</p><p class="cv-note" data-census-total="${table.total}" data-national-total="${table.nationalTotal}">省级总体：${countText(table.total)}；全国同表总体：${countText(table.nationalTotal)}。</p></details>`;
 }
 
 export function chinaCitizensHtml(city, data, failed = false) {
   const model = chinaCensusModel(data, city?.province_id, failed);
-  if (model.status === "failed") return `<p class="adv-empty" data-optional-error>citizens.json 请求失败；不重试、不把失败当成零。</p>`;
+  if (model.status === "failed") return `<p class="adv-empty" data-optional-error>人口普查数据加载失败，请稍后重试。</p>`;
   if (model.status === "loading") return `<p class="cv-note" data-census-loading>加载省级普查背景…</p>`;
-  if (model.status === "unavailable") return `<p class="adv-empty" data-census-unavailable>citizens.json 不可用；不把缺失当成零。</p>`;
+  if (model.status === "unavailable") return `<p class="adv-empty" data-census-unavailable>人口普查数据暂不可用。</p>`;
   if (model.status === "missing") return `<p class="adv-empty" data-empty>该城市所在地区没有已核验的省级普查背景。</p>`;
   if (model.status === "invalid") return `<p class="adv-empty" data-invalid-record>省级或全国普查记录的类别、计数、份额或合计不一致；三组均不显示，不以全国值或 0 填补。</p>`;
-  return `<div class="cv-province-context cv-census" data-citizen-province="${esc(model.provinceId)}" data-census-geography="province" data-city-observations="null" data-county-observations="null"><p class="cv-lead"><b>${esc(model.name)} · 2020 普查省级背景</b></p><p class="cv-note" data-census-scope>这不是 ${esc(city.name)} 城市或都市区观测。只读取当前城市的 province_id；citizens.json 的 cities={}、counties={}，不把省级值复制成城市或县级值。</p><p class="cv-note">Tab 逐类审查；Enter、空格或触控固定。精确计数与份额见表及读数。计数独立合计，份额=计数/同表总体。</p>${model.tables.map((table) => tableHtml(table, model.name)).join("")}<p class="cv-note" data-census-boundaries>行业/职业长表与通勤没有通过本次核验，继续为 null；不生成职业、通勤或城市排名。国内户口登记地不等于出生地或外国出生。</p></div>`;
+  return `<div class="cv-province-context cv-census" data-citizen-province="${esc(model.provinceId)}" data-census-geography="province" data-city-observations="null" data-county-observations="null"><p class="cv-lead"><b>${esc(model.name)} · 2020 普查省级背景</b></p><p class="cv-note" data-census-scope>这里展示 ${esc(city.name)} 所在省份的 2020 普查背景，用于理解区域人口情况，而非城市普查结果。</p><p class="cv-note">选择类别，查看精确计数与份额；计数独立合计，份额按同表总体计算。省份与全国数据并列展示，便于理解不同年龄和教育程度的分布。</p>${model.tables.map((table) => tableHtml(table, model.name)).join("")}<p class="cv-note" data-census-boundaries>行业、职业与通勤数据暂不可用。户口登记地反映登记信息，而非出生地点。</p></div>`;
 }
 
 export function mountChinaCitizens(host) {

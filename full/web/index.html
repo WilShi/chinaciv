@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ChinaCiv · 中华方略图</title>
-  <meta name="description" content="以真实缓存数据绘制中国：省级 GDP、普查人口、Natural Earth 主要城市、25 km 六边形与策略地图视觉。数据可视化，不是回合制游戏。">
+  <meta name="description" content="ChinaCiv 中华方略图：浏览中国地理、经济、人口、资源与交通，用数据换个视角探索中国。">
   <meta name="theme-color" content="#131e2a">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23120d06'/%3E%3Ccircle cx='32' cy='32' r='29' fill='%23c9a45c'/%3E%3Cpath fill='%23f8f0d8' d='M32 14l4.9 11.3 12.2 1.1-9.3 8.1 2.8 12-10.6-6.4-10.6 6.4 2.8-12-9.3-8.1 12.2-1.1z'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
@@ -34,7 +34,7 @@
   <div class="topbar-fade topbar-fade-r" aria-hidden="true" hidden></div>
 
   <canvas id="map" role="img" tabindex="0" aria-label="中国省级六边形地图，含南海诸岛附图"></canvas>
-  <div id="phase-notice" role="note"><b>ChinaCiv · 中华方略图</b>　数据可视化，不是回合制游戏。高级模块保留；未接入的数据明确留空。<button type="button" id="notice-sources">来源与地图声明</button></div>
+  <div id="phase-notice" role="note"><b>ChinaCiv · 中华方略图</b>　用数据换个视角探索中国<button type="button" id="notice-sources">来源与地图说明</button></div>
 
   <div id="tooltip" class="tooltip" hidden></div>
   <aside id="city-panel" class="panel" hidden role="region" aria-label="详情"></aside>
@@ -42,7 +42,7 @@
     <div id="lens-picker" class="panel lens-picker" hidden role="dialog" aria-label="选择数据透镜"></div>
     <div id="legend" class="panel legend" hidden role="group" aria-label="透镜图例"></div>
     <div id="lens-dock" class="panel lens-dock" role="toolbar" aria-label="地图透镜">
-      <button id="btn-res" class="lens-btn res-toggle" aria-pressed="false" aria-label="资源图层" title="资源数据待接入" hidden></button>
+      <button id="btn-res" class="lens-btn res-toggle" aria-pressed="false" aria-label="资源图层" title="浏览资源数据" hidden></button>
       <div id="lens-quick" class="lens-quick"></div>
       <button id="btn-lenses" class="lens-btn lens-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="lens-picker"></button>
     </div>

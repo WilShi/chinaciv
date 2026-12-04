@@ -5,6 +5,7 @@ import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { displayText } from "../web/js/format.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.resolve(process.env.CHINACIV_OUT || path.join(ROOT, "out", "progress", "phase5av"));
@@ -170,15 +171,16 @@ try {
       && state.hash.includes("section=districts") && state.optionalState === "ready" && state.status === "ready"
       && (!row || JSON.stringify(state.values) === JSON.stringify(expectedValues(id))) && state.adcode === (row?.adcode || null)
       && (row ? state.table.headers === 3 && state.table.rows === 3 && state.table.definitions === 4
-        && state.meta["行政区名称"] === row.name && state.meta.scope === row.scope && state.text.includes(row.pending_reason)
+        && state.meta["行政区名称"] === row.name && state.meta["统计口径"] === "行政区（含市辖县）"
+        && row.scope === "administrative_city_including_municipal_counties" && state.text.includes(displayText(row.pending_reason))
         && state.units.gdp_million_cny === "百万 CNY" && state.units.doctors === "人" && state.units.higher_education_students === "名学生"
         && state.text.includes("行政区包括市辖县") && state.text.includes("不是 NE 点人口或都市区指标") && state.text.includes(districts.vintage)
-        && state.text.includes("emp=null; top=[]; districts=[]") && state.empty === 0
+        && state.text.includes("就业企业：暂无数据；重点行业：暂无记录；城区记录：暂无记录") && state.empty === 0
         : state.empty === 1 && state.table.rows === 0 && state.text.includes("没有审核连接")), brief(state));
     check(`${key} Districts has no US industry copy, badge, specialization or map plaque`, noLegacy(state)
       && !state.sectionText.includes("就业岗位计数") && state.resources === (key === "nanjing" ? 6 : state.resources), brief(state));
     if (key === "zhengzhou") check("Zhengzhou doctors is visibly null/unavailable and never zero", state.values.doctors === null && state.nullCells === 1
-      && state.text.includes("null / 不可用") && state.values.gdp_million_cny === 1453200 && state.values.higher_education_students === 1432172, state.values);
+      && state.text.includes("暂无数据") && state.values.gdp_million_cny === 1453200 && state.values.higher_education_students === 1432172, state.values);
     await ready(page, compareUrl(id)); const compare = await compareCurrent(page); observations[key].compare = compare;
     check(`${key} Districts and Compare use identical official values without NE/metro conflation`, compare.id === id
       && (row ? JSON.stringify(compare.values) === JSON.stringify(state.values)
