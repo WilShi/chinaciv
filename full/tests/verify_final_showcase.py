@@ -14,12 +14,12 @@ from PIL import Image, ImageChops, ImageStat
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
-OUT = Path(os.environ.get("CHINACIV_OUT", "/home/node/.openclaw/workspace/outputs/chinaciv/promo-v2")).expanduser().resolve()
-MP4 = Path(os.environ.get("CHINACIV_FINAL_SHOWCASE_MP4", OUT / "chinaciv-promo-v2-1080p.mp4")).resolve()
-PREVIEW = Path(os.environ.get("CHINACIV_FINAL_SHOWCASE_PREVIEW_MP4", OUT / "chinaciv-promo-v2-preview.mp4")).resolve()
+OUT = Path(os.environ.get("CHINACIV_OUT", "/home/node/.openclaw/workspace/outputs/chinaciv/promo-v2-clean")).expanduser().resolve()
+MP4 = Path(os.environ.get("CHINACIV_FINAL_SHOWCASE_MP4", OUT / "chinaciv-promo-v2-clean-1080p.mp4")).resolve()
+PREVIEW = Path(os.environ.get("CHINACIV_FINAL_SHOWCASE_PREVIEW_MP4", OUT / "chinaciv-promo-v2-clean-preview-1080p.mp4")).resolve()
 REPORT = Path(os.environ.get("CHINACIV_FINAL_SHOWCASE_VERIFY_REPORT", OUT / "verification.json")).resolve()
 MANIFEST = OUT / "manifest.json"
-PRODUCT_BASELINE = "054799f4b1d8580273912c8cccf5be566e9fe941"
+PRODUCT_BASELINE = "b0289437f4a7852a2c8e66378db7041c813ab6de"
 
 
 def sha256(path: Path) -> str:
@@ -99,14 +99,21 @@ def main() -> None:
         source_head = render.get("sourceHead", "")
         ancestry = subprocess.run(["git", "merge-base", "--is-ancestor", PRODUCT_BASELINE, source_head], cwd=REPO, capture_output=True)
         check("source_is_baseline_or_descendant", ancestry.returncode == 0, source_head)
-        check("promo_v2_storyboard_identity", render.get("storyboard", {}).get("id") == "chinaciv-promo-v2", render.get("storyboard", {}).get("id"))
+        check("promo_v2_storyboard_identity", render.get("storyboard", {}).get("id") == "chinaciv-promo-v2-clean", render.get("storyboard", {}).get("id"))
         content_report = json.loads((OUT / "content-verification.json").read_text("utf-8"))
         check("promotional_content_acceptance", content_report.get("ok") is True
-              and content_report.get("storyboard") == "chinaciv-promo-v2" and content_report.get("cueCount") == 43
+              and content_report.get("storyboard") == "chinaciv-promo-v2-clean" and content_report.get("cueCount") == 43
               and content_report.get("subtitles", {}).get("synchronized") is True
               and content_report.get("subtitles", {}).get("overlaps") == 0,
               {"ok": content_report.get("ok"), "storyboard": content_report.get("storyboard"),
-               "cueCount": content_report.get("cueCount"), "subtitles": content_report.get("subtitles")})
+               "cueCount": content_report.get("cueCount"), "subtitles": content_report.get("subtitles"),
+               "visibleProductText": content_report.get("visibleProductText")})
+        check("thirty_nine_clean_visible_text_snapshots", len(render.get("visibleTextSnapshots", [])) == 39
+              and all(row.get("pass") is True and not row.get("matches") for row in render.get("visibleTextSnapshots", []))
+              and content_report.get("visibleProductText", {}).get("matches") == 0
+              and content_report.get("visibleProductText", {}).get("snapshots") == 39,
+              {"snapshots": len(render.get("visibleTextSnapshots", [])),
+               "phases": [f"{row.get('scene')}:{row.get('phase')}" for row in render.get("visibleTextSnapshots", [])]})
         storyboard = render["storyboard"]
         scenes = storyboard["scenes"]
         target_duration = sum(float(scene["duration"]) for scene in scenes)
@@ -161,7 +168,7 @@ def main() -> None:
         check("preview_one_video_and_one_audio_stream", len(preview_videos) == 1 and len(preview_audios) == 1,
               {"video": len(preview_videos), "audio": len(preview_audios)})
         preview_video, preview_audio = preview_videos[0], preview_audios[0]
-        check("preview_960x540_30fps", preview_video.get("width") == 960 and preview_video.get("height") == 540
+        check("preview_1920x1080_30fps", preview_video.get("width") == 1920 and preview_video.get("height") == 1080
               and preview_video.get("r_frame_rate") == "30/1" and preview_video.get("avg_frame_rate") == "30/1",
               {key: preview_video.get(key) for key in ("codec_name", "width", "height", "r_frame_rate", "avg_frame_rate")})
         check("preview_exact_decoded_frame_count", int(preview_video.get("nb_read_frames", -1)) == target_frames,
@@ -287,7 +294,7 @@ def main() -> None:
                 "sha256": hashlib.sha256(preview_body).hexdigest(),
                 "duration": preview_duration,
                 "frameCount": target_frames,
-                "resolution": [960, 540],
+                "resolution": [1920, 1080],
                 "fps": "30/1",
                 "fullDecode": True,
                 "decodeErrors": preview_decode.stderr,
@@ -320,6 +327,8 @@ def main() -> None:
                 "ok": True,
                 "cueCount": content_report["cueCount"],
                 "forbiddenRuleCount": content_report["forbiddenRuleCount"],
+                "visibleProductText": content_report["visibleProductText"],
+                "visibleTextReport": "visible-text-verification.json",
             },
             "preview": {
                 "file": PREVIEW.name,
@@ -328,7 +337,7 @@ def main() -> None:
                 "sha256": result["preview"]["sha256"],
                 "durationSeconds": preview_duration,
                 "frameCount": target_frames,
-                "resolution": [960, 540],
+                "resolution": [1920, 1080],
                 "fps": "30/1",
                 "under30MiB": True,
                 "fullDecode": True,

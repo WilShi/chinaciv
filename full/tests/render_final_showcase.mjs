@@ -7,14 +7,15 @@ import { constants } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { scanVisibleText, VISIBLE_TEXT_RULES } from "./promo_visible_text_rules.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = path.resolve(ROOT, "..");
 const DEV = path.join(ROOT, "web/dev/final-showcase");
-const OUT = path.resolve(process.env.CHINACIV_OUT || "/home/node/.openclaw/workspace/outputs/chinaciv/promo-v2");
-const PRODUCT_BASELINE = "054799f4b1d8580273912c8cccf5be566e9fe941";
-const MP4_NAME = "chinaciv-promo-v2-1080p.mp4";
-const PREVIEW_NAME = "chinaciv-promo-v2-preview.mp4";
+const OUT = path.resolve(process.env.CHINACIV_OUT || "/home/node/.openclaw/workspace/outputs/chinaciv/promo-v2-clean");
+const PRODUCT_BASELINE = "b0289437f4a7852a2c8e66378db7041c813ab6de";
+const MP4_NAME = "chinaciv-promo-v2-clean-1080p.mp4";
+const PREVIEW_NAME = "chinaciv-promo-v2-clean-preview-1080p.mp4";
 const storyboard = JSON.parse(await readFile(path.join(DEV, "storyboard.json"), "utf8"));
 const startedAt = new Date().toISOString();
 const RUN = startedAt.replaceAll(":", "-").replaceAll(".", "-");
@@ -28,7 +29,7 @@ if (spawnSync("git", ["merge-base", "--is-ancestor", PRODUCT_BASELINE, sourceHea
   throw new Error(`source HEAD ${sourceHead} is not the required product baseline ${PRODUCT_BASELINE} or its descendant`);
 }
 if (branch !== "parallel/promo-v2") throw new Error(`unexpected branch ${branch}`);
-if (storyboard.id !== "chinaciv-promo-v2") throw new Error("promo V2 storyboard is required");
+if (storyboard.id !== "chinaciv-promo-v2-clean") throw new Error("clean promo V2 storyboard is required");
 if (storyboard.targetDuration !== storyboard.scenes.reduce((sum, scene) => sum + scene.duration, 0)) throw new Error("storyboard duration mismatch");
 if (storyboard.targetDuration < 140 || storyboard.targetDuration > 170) throw new Error("storyboard duration outside acceptance range");
 await mkdir(WORK, { recursive: true });
@@ -50,6 +51,7 @@ const browserErrors = [];
 const failedRequests = [];
 const externalRequests = [];
 const posted = [];
+const visibleTextSnapshots = [];
 let browser = null;
 let receiver = null;
 let site = null;
@@ -59,8 +61,12 @@ const resumePath = process.env.CHINACIV_FINAL_RESUME_FROM ? path.resolve(process
 const resume = resumePath ? JSON.parse(await readFile(resumePath, "utf8")) : null;
 const recapture = new Set((process.env.CHINACIV_FINAL_RECAPTURE || "").split(",").filter(Boolean));
 if (resume) {
-  if (resume.sourceHead !== sourceHead) throw new Error("resume source HEAD differs from the required product baseline");
+  const relativeResume = path.relative(OUT, resumePath);
+  if (relativeResume.startsWith("..") || path.isAbsolute(relativeResume)) throw new Error("clean render cannot resume from another output directory");
+  if (resume.sourceHead !== sourceHead || resume.productBaseline !== PRODUCT_BASELINE) throw new Error("resume source differs from the clean product checkpoint");
+  if (resume.storyboard?.id !== storyboard.id) throw new Error("resume storyboard is not the clean promotional version");
   operations.push(...resume.operations);
+  visibleTextSnapshots.push(...(resume.visibleTextSnapshots || []).filter((row) => !recapture.has(row.scene)));
 }
 
 function log(scene, operation, evidence = null) {
@@ -71,6 +77,23 @@ function log(scene, operation, evidence = null) {
 function check(scene, name, ok, evidence = null) {
   log(scene, name, { pass: Boolean(ok), evidence });
   if (!ok) throw new Error(`${scene}: ${name}: ${JSON.stringify(evidence)?.slice(0, 3000)}`);
+}
+async function recordVisibleTextSnapshot(page, scene, phase) {
+  const visibleText = await page.evaluate(() => document.body.innerText);
+  const matches = scanVisibleText(visibleText);
+  const file = path.join(EVIDENCE, "visible-text", `${scene.id}-${phase}.json`);
+  const row = { scene: scene.id, phase, at: new Date().toISOString(), pass: matches.length === 0, visibleText, matches,
+    file: path.relative(OUT, file) };
+  visibleTextSnapshots.push(row);
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, JSON.stringify(row, null, 2) + "\n");
+  await writeFile(path.join(OUT, "visible-text-verification.json"), JSON.stringify({
+    ok: visibleTextSnapshots.every((item) => item.pass), ruleCount: VISIBLE_TEXT_RULES.length,
+    snapshotCount: visibleTextSnapshots.length, snapshots: visibleTextSnapshots,
+  }, null, 2) + "\n");
+  check(scene.id, `visible product text ${phase} is clean`, matches.length === 0,
+    { rules: VISIBLE_TEXT_RULES.length, characters: visibleText.length, matches, file: row.file });
+  return row;
 }
 function ffmpeg(args, timeout = 900000) {
   log("ffmpeg", args.join(" "));
@@ -217,6 +240,7 @@ async function sceneState(page) {
   return state;
 }
 async function saveEvidence(page, scene, expectedText) {
+  await recordVisibleTextSnapshot(page, scene, "end");
   const state = await sceneState(page);
   const body = await page.screenshot({ type: "jpeg", quality: 90 });
   const file = path.join(EVIDENCE, "scenes", `${scene.id}.jpg`);
@@ -306,7 +330,7 @@ const handlers = {
       await page.mouse.click(target.x, target.y); await page.waitForTimeout(500); await settle(page);
     });
     await page.waitForSelector('#city-panel[data-kind="record"]:not([hidden])', { timeout: 30000 });
-    check(scene.id, "map resource opens its real source record", (await page.locator("#city-panel").innerText()).includes("真实来源记录")
+    check(scene.id, "map resource opens its real source record", (await page.locator("#city-panel").innerText()).includes("资源详情")
       && (await page.locator("#city-panel").innerText()).includes("wri_power"));
   },
   "city-resources-compare": async ({ page, at, scene }) => {
@@ -457,7 +481,7 @@ const expectedText = {
   "national-search": ["深圳", "3,680,200"],
   "lenses-bands": ["地形", "丘陵"],
   "worldcover-null": ["树木覆盖"],
-  "resources-map": ["真实来源记录", "wri_power"],
+  "resources-map": ["资源详情", "wri_power"],
   "city-resources-compare": ["2024", "南京"],
   "citizens-census": ["登记地在省外", "全国同表"],
   explorer: ["上海", "5392700", "CSV"],
@@ -515,7 +539,7 @@ async function composeVideo(sceneArtifacts) {
   }
   const concatFile = path.join(WORK, "scenes.concat");
   await writeFile(concatFile, inputs.map(({ file }) => `file '${file}'`).join("\n") + "\n");
-  const videoOnly = path.join(OUT, "chinaciv-promo-v2-video-only.mp4");
+  const videoOnly = path.join(OUT, "chinaciv-promo-v2-clean-video-only.mp4");
   ffmpeg(["-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", concatFile, "-c", "copy", "-movflags", "+faststart", videoOnly]);
   await writeSubtitles();
   const finalMp4 = path.join(OUT, MP4_NAME);
@@ -525,8 +549,8 @@ async function composeVideo(sceneArtifacts) {
     "-r", "30", "-c:a", "aac", "-profile:a", "aac_low", "-b:a", "192k", "-ar", "48000", "-ac", "2",
     "-movflags", "+faststart", "-shortest", finalMp4], 1800000);
   const previewMp4 = path.join(OUT, PREVIEW_NAME);
-  ffmpeg(["-y", "-v", "error", "-i", finalMp4, "-vf", "scale=960:540", "-c:v", "libx264", "-preset", "medium",
-    "-crf", "28", "-maxrate", "1100k", "-bufsize", "2200k", "-pix_fmt", "yuv420p", "-r", "30",
+  ffmpeg(["-y", "-v", "error", "-i", finalMp4, "-vf", "scale=1920:1080", "-c:v", "libx264", "-preset", "medium",
+    "-crf", "30", "-maxrate", "1000k", "-bufsize", "2000k", "-pix_fmt", "yuv420p", "-r", "30",
     "-c:a", "aac", "-profile:a", "aac_low", "-b:a", "96k", "-ar", "48000", "-ac", "2",
     "-movflags", "+faststart", previewMp4], 1800000);
   const previewStat = await stat(previewMp4);
@@ -599,15 +623,22 @@ try {
     log(scene.id, "ready", { target });
     const capture = await startCapture(page, scene);
     const begin = Date.now();
+    await recordVisibleTextSnapshot(page, scene, "start");
+    let midCaptured = false;
     const at = async (offset, action) => {
       const wait = begin + offset * 1000 - Date.now();
       if (wait > 0) await page.waitForTimeout(wait);
       await action();
       log(scene.id, `operation@${offset}`, { actualOffset: +((Date.now() - begin) / 1000).toFixed(3) });
+      if (!midCaptured && offset >= scene.duration / 2 && offset < scene.duration - 0.65) {
+        await recordVisibleTextSnapshot(page, scene, "mid");
+        midCaptured = true;
+      }
     };
     let evidence;
     try {
       await handlers[scene.id]({ page, at, scene, base });
+      check(scene.id, "mid-operation visible text snapshot recorded", midCaptured);
       await at(scene.duration - 0.65, async () => { evidence = await saveEvidence(page, scene, expectedText[scene.id]); });
       await at(scene.duration - 0.2, async () => {
         await page.evaluate(() => {
@@ -644,13 +675,14 @@ try {
   const gitProduction = spawnSync("git", ["diff", "--exit-code", PRODUCT_BASELINE, "--", "full/web/data", "data", "reference", "pipeline", "web"], { cwd: REPO, encoding: "utf8" });
   check("production", "protected product inputs have no git diff", gitProduction.status === 0, gitProduction.stdout || gitProduction.stderr);
   const sourceFiles = ["full/tests/render_final_showcase.mjs", "full/tests/verify_final_showcase.py", "full/tests/test_promo_v2_content.mjs",
+    "full/tests/promo_visible_text_rules.mjs", "full/tests/promo_v2_visible_copy.mjs", "full/tests/promo_v2_visible_copy.test.mjs",
     ...["storyboard.json", "score.html", "score.js", "diagnostics.html"].map((name) => `full/web/dev/final-showcase/${name}`)];
   const sourceSha256 = {};
   for (const name of sourceFiles) sourceSha256[name] = sha(await readFile(path.join(REPO, name)));
   result = {
     ok: true, startedAt, finishedAt: new Date().toISOString(), sourceHead, productBaseline: PRODUCT_BASELINE, branch,
-    technicalPath: "Real Chromium Page.startScreencast JPEG frames of the unmodified final application; segmented desktop 1920x1080 and genuine 390x844 touch capture; mobile composited into a promotional 1080p chapter; FFmpeg constant-30fps H.264, ASS Chinese subtitles, original Web Audio WAV and system FFmpeg AAC-LC/loudnorm/faststart; a complete 960x540 preview is derived from the verified master timeline.",
-    browser: browser.version(), storyboard, scenes: sceneResults, operations,
+    technicalPath: "Real Chromium Page.startScreencast JPEG frames of the unmodified final application; segmented desktop 1920x1080 and genuine 390x844 touch capture; mobile composited into a promotional 1080p chapter; FFmpeg constant-30fps H.264, ASS Chinese subtitles, original Web Audio WAV and system FFmpeg AAC-LC/loudnorm/faststart; a complete 1080p preview is derived from the verified master timeline.",
+    browser: browser.version(), storyboard, scenes: sceneResults, operations, visibleTextSnapshots,
     artifacts: { mp4: path.basename(composed.finalMp4), preview: path.basename(composed.previewMp4), previewBytes: composed.previewBytes, videoOnly: path.basename(composed.videoOnly), audio: "original-score.wav", storyboard: "storyboard.json", subtitles: ["subtitles.ass", "subtitles.zh-CN.srt"], bytes: finalStat.size },
     audio: audioStats, receiverPosts: posted, productionSha256: productionAfter, sourceSha256,
     recovery: resumePath ? { resumedFrom: resumePath, reusedScenes, recapturedScenes: [...recapture] } : null,
@@ -662,7 +694,7 @@ try {
 } catch (error) {
   failure = String(error?.stack || error);
   console.error(failure);
-  result = { ok: false, startedAt, finishedAt: new Date().toISOString(), sourceHead, branch, error: failure, scenes: sceneResults, operations,
+  result = { ok: false, startedAt, finishedAt: new Date().toISOString(), sourceHead, productBaseline: PRODUCT_BASELINE, branch, storyboard, error: failure, scenes: sceneResults, operations, visibleTextSnapshots,
     browserErrors, failedRequests, externalRequests, receiverPosts: posted, workDirectory: WORK };
   await writeFile(RESULT, JSON.stringify(result, null, 2) + "\n");
   await writeFile(path.join(OUT, "operations.jsonl"), operations.map((row) => JSON.stringify(row)).join("\n") + "\n");

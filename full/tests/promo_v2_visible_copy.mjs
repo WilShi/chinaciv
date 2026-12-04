@@ -4,20 +4,11 @@ import { createServer } from "node:net";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { VISIBLE_TEXT_RULES } from "./promo_visible_text_rules.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.resolve(process.env.CHINACIV_OUT || "/home/node/.openclaw/workspace/outputs/chinaciv/promo-v2-clean");
-const rules = [
-  ["null", /\bn\s*u\s*l\s*l\b/i], ["province_id", /province\s*_\s*id/i],
-  ["citizens.json", /citizens\s*\.\s*json/i], ["internal JSON filename", /\b[\w-]+\s*\.\s*json\b/i],
-  ["Phase marker", /Phase\s*\d+/i], ["pending integration", /(?:待|未)\s*接\s*入/],
-  ["HEAD", /\bH\s*E\s*A\s*D\b/i], ["SHA-256", /S\s*H\s*A\s*-\s*2\s*5\s*6/i],
-  ["DPR", /\bD\s*P\s*R\b/i], ["cache", /缓存/], ["linear", /\blinear\b/i],
-  ["performance diagnostics", /性能\s*诊断/], ["test acceptance", /测试\s*验收/],
-  ["publication disclaimer", /不\s*伪\s*称/], ["technical boundary", /(?:技术|数据)\s*边界/],
-  ["turn-based product disclaimer", /回合制/], ["development gallery", /开发\s*艺术\s*画廊/],
-  ["raw value assignment", /\b(?:value|emp|pasture|official_city)\s*=/i], ["mapped-sum", /mapped-sum|null-last/i],
-];
+const rules = VISIBLE_TEXT_RULES;
 const snapshots = [], errors = [], failedRequests = [];
 const freePort = () => new Promise((resolve, reject) => {
   const server = createServer(); server.on("error", reject);

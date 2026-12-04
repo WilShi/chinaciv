@@ -4,10 +4,11 @@ import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { scanVisibleText, VISIBLE_TEXT_RULES } from "./promo_visible_text_rules.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DEV = path.join(ROOT, "web/dev/final-showcase");
-const OUT = path.resolve(process.env.CHINACIV_OUT || "/home/node/.openclaw/workspace/outputs/chinaciv/promo-v2");
+const OUT = path.resolve(process.env.CHINACIV_OUT || "/home/node/.openclaw/workspace/outputs/chinaciv/promo-v2-clean");
 const expectedFeatures = {
   "national-search": "全国浏览与地名搜索",
   "lenses-bands": "主题透镜与范围筛选",
@@ -59,7 +60,7 @@ function sha256(body) {
 test("promo V2 visible content, timing, storyboard, ASS and SRT stay in sync", async () => {
   const storyboardBody = await readFile(path.join(DEV, "storyboard.json"), "utf8");
   const storyboard = JSON.parse(storyboardBody);
-  assert.equal(storyboard.id, "chinaciv-promo-v2");
+  assert.equal(storyboard.id, "chinaciv-promo-v2-clean");
   assert.equal(storyboard.language, "zh-CN");
   assert.equal(storyboard.width, 1920);
   assert.equal(storyboard.height, 1080);
@@ -116,6 +117,29 @@ test("promo V2 visible content, timing, storyboard, ASS and SRT stay in sync", a
   });
   assert.ok(render.scenes.every((scene) => scene.evidence?.file && scene.artifact?.distinctSourceFrames >= scene.duration * 1.5));
 
+  const expectedSnapshotKeys = storyboard.scenes.flatMap((scene) => ["start", "mid", "end"].map((phase) => `${scene.id}:${phase}`));
+  assert.equal(render.visibleTextSnapshots?.length, 39, "every scene needs start, mid-operation and end text evidence");
+  assert.deepEqual(render.visibleTextSnapshots.map((row) => `${row.scene}:${row.phase}`), expectedSnapshotKeys);
+  for (const row of render.visibleTextSnapshots) {
+    const matches = scanVisibleText(row.visibleText);
+    assert.equal(row.pass, true, `${row.scene} ${row.phase} recorded a failed text scan`);
+    assert.deepEqual(row.matches, [], `${row.scene} ${row.phase} stored forbidden matches`);
+    assert.deepEqual(matches, [], `${row.scene} ${row.phase}: ${JSON.stringify(matches.slice(0, 5))}`);
+    const stored = JSON.parse(await readFile(path.join(OUT, row.file), "utf8"));
+    assert.equal(stored.visibleText, row.visibleText, `${row.scene} ${row.phase} evidence file differs`);
+    assert.equal(stored.pass, true);
+  }
+  for (const scene of render.scenes) {
+    const visibleText = scene.evidence.state.visibleText;
+    const matches = scanVisibleText(visibleText);
+    assert.deepEqual(matches, [], `${scene.id} final evidence: ${JSON.stringify(matches.slice(0, 5))}`);
+  }
+
+  const deliveredVisibleTextReport = JSON.parse(await readFile(path.join(OUT, "visible-text-verification.json"), "utf8"));
+  assert.equal(deliveredVisibleTextReport.ok, true);
+  assert.equal(deliveredVisibleTextReport.snapshotCount, 39);
+  assert.deepEqual(deliveredVisibleTextReport.snapshots, render.visibleTextSnapshots);
+
   const srt = await readFile(path.join(OUT, "subtitles.zh-CN.srt"), "utf8");
   const blocks = srt.trim().split(/\r?\n\r?\n/);
   assert.equal(blocks.length, expectedCues.length);
@@ -151,6 +175,8 @@ test("promo V2 visible content, timing, storyboard, ASS and SRT stay in sync", a
     forbiddenRuleCount: forbidden.length,
     maxSubtitleDisplayWidth: Math.max(...expectedCues.map((cue) => displayWidth(cue.text))),
     subtitles: { srtBlocks: blocks.length, assDialogue: dialogue.length, synchronized: true, overlaps: 0 },
+    visibleProductText: { ruleCount: VISIBLE_TEXT_RULES.length, snapshots: 39, finalScenes: 13, matches: 0,
+      phases: ["start", "mid", "end"] },
     artifacts: {
       storyboardSha256: sha256(JSON.stringify(deliveredStoryboard, null, 2) + "\n"),
       srtSha256: sha256(srt),
