@@ -68,9 +68,9 @@ test("Pudong exact CAAC metrics, units, join and original change fields survive 
   const markup = html.match(/<tr data-infrastructure-airport="ourairports-27223"[\s\S]*?<\/tr>/)?.[0];
   assert.ok(markup.includes("上海/浦东") && markup.includes("Shanghai Pudong International Airport"));
   assert.ok(markup.includes("76,787,039") && markup.includes("3,778,331.004") && markup.includes("528,074"));
-  assert.ok(markup.includes("变化=41%") && markup.includes("上年=54,476,397"));
+  assert.ok(markup.includes("同比 41%；上年 54,476,397"));
   assert.ok(html.includes("旅客单位为人次") && html.includes("货邮为吨") && html.includes("起降为架次"));
-  assert.ok(html.includes("joined=65 / source_rows=263"));
+  assert.ok(html.includes("其中 65 个已连接 CAAC 2024 统计"));
 });
 
 test("Chinese, English, IATA, ICAO, ident and stable-ID search use the same production records", () => {
@@ -115,7 +115,7 @@ test("unjoined CAAC values remain null, while real zero sorts as known and missi
   const markup = html.match(/<tr data-infrastructure-airport="ourairports-27190"[\s\S]*?<\/tr>/)?.[0];
   assert.ok(markup.includes('data-passengers="null"') && markup.includes('data-cargo-tonnes="null"') && markup.includes('data-movements="null"'));
   assert.ok(!markup.includes('data-passengers="0"'));
-  assert.ok(markup.includes("缺失不计算"));
+  assert.ok(markup.includes("同比变化暂缺"));
 
   const changed = clone();
   changed.airports.find((row) => row.id === "ourairports-27223").passengers = 0;
@@ -158,8 +158,8 @@ test("all 23 ports retain names, table/year, both units and unreviewed null loca
   assert.notEqual(model.portStatistics.listedSumTonnes, model.portStatistics.total_tonnes);
   const html = renderInfrastructureCatalog(production, sources);
   assert.equal((html.match(/data-infrastructure-port=/g) || []).length, production.ports.length);
-  assert.ok(html.includes("全国发布控制行（独立，不是逐行之和）") && html.includes("23 行列出值之和（另行计算）"));
-  assert.ok(html.includes("coordinates / cell / x / y = null"));
+  assert.ok(html.includes("全国港口总量") && html.includes("23 个列出港口合计"));
+  assert.ok(html.includes("位置信息暂缺"));
 });
 
 test("native layer hrefs preserve camera, selection, lens, advisor and extension hash without cell attribution", () => {

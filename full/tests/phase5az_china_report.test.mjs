@@ -26,11 +26,11 @@ test("statDefs expose every production China stat with its own unit, year, value
   assert.deepEqual(defs.map((d) => d.value), [1410326167, 162980000, 212750000, 133760580, null, null, null]);
   assert.equal(defs[0].name, "人口 · 2020 普查");
   assert.equal(defs[0].unit, "people");
-  assert.match(defs[0].source, /2020 人口普查/);
-  assert.match(defs[0].source, /Natural Earth pop_max/);
+  assert.match(defs[0].source, /人口普查参考年：2020/);
+  assert.match(defs[0].source, /Natural Earth 人口估计上限/);
   assert.equal(defs[3].name, "GDP · 2024(r)");
   assert.equal(defs[3].unit, "million_cny");
-  assert.match(defs[3].source, /2024\(r\)，百万 CNY/);
+  assert.match(defs[3].source, /2024\(r\)，单位为百万 CNY/);
   for (const key of ["food", "production"]) {
     const def = defs.find((d) => d.key === key);
     assert.equal(def.unit, "workers");
@@ -39,7 +39,7 @@ test("statDefs expose every production China stat with its own unit, year, value
     assert.match(def.source, /2024/);
   }
   assert.equal(defs[6].unit, "rate");
-  assert.match(defs[6].source, /均为 null/);
+  assert.match(defs[6].source, /暂不可用/);
   assert.deepEqual(publicStatDefs(production.nation), defs);
   assert.deepEqual(publicBuildReport("gold", production), report("gold"));
 });
@@ -78,8 +78,8 @@ test("population independently reconciles 31 mainland provinces and 80 Natural E
   for (const abbr of ["TW", "HK", "MO"]) assert.equal(mode(r).states.some((row) => row.sub === abbr), false);
   assert.match(text(r), /31 个/);
   assert.match(text(r), /80 个 Natural Earth 城市点/);
-  assert.match(text(r), /不是官方城市或都市区人口/);
-  assert.match(text(r), /不生成增长排名/);
+  assert.match(text(r), /不代表官方城市或都市区人口/);
+  assert.match(text(r), /不显示增长排名/);
   assert.doesNotMatch(text(r), /Fastest growing|Population change|Census population estimates/);
   assert.deepEqual(r.lens, { id: "population", name: "省级人口 · 2020 普查", unit: "人", vintage: "" });
 });
@@ -102,7 +102,7 @@ test("GDP uses million_cny 2024(r), independent NBS and no cross-year per-capita
   assert.match(text(r), /2024\(r\)/);
   assert.match(text(r), /134,031,280 百万 CNY/);
   assert.match(text(r), /不替换或并入/);
-  assert.match(text(r), /不计算 2024 GDP ÷ 2020 人口/);
+  assert.match(text(r), /不提供人均 GDP 排名/);
   assert.doesNotMatch(text(r), /per person|per 1,000|current dollars|Most workers|Specialisation|GDP by industry|\$/);
   assert.equal(r.lens.id, "gdp");
 });
@@ -152,10 +152,10 @@ test("science, culture and unemployment remain honest null reports without empty
     assert.equal(r.breakdown, null);
     assert.deepEqual(r.boards.modes, []);
     assert.equal(r.lens, null);
-    assert.match(text(r), /null/);
+    assert.match(text(r), /暂不可用/);
     assert.doesNotMatch(text(r), /Highest|Lowest|Median|About 1 in|Fastest|Specialisation|United States|U\.S\./);
   }
-  assert.match(text(report("unemployment")), /不生成最高\/最低、中位数/);
+  assert.match(text(report("unemployment")), /不显示极值、中位数/);
 });
 
 test("real zero ranks while null, wrong year/unit/scope and inconsistent employment records do not", () => {
@@ -190,7 +190,7 @@ test("invalid gold unit and unrelated/missing lenses fail closed", () => {
   assert.deepEqual(r.boards.modes, []);
   assert.equal(r.actionsEnabled, false);
   assert.equal(r.lens, null);
-  assert.match(text(r), /gold\.unit 必须为 million_cny/);
+  assert.match(text(r), /GDP 单位与要求不符/);
   assert.doesNotMatch(text(r), /\$|per person|Most workers/);
   const noLens = report("population", { ...production, lenses: [] });
   assert.equal(noLens.lens, null);

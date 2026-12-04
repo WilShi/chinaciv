@@ -31,7 +31,7 @@ test("all statDefs branches become seven production-derived entries with exact u
     assert.ok(row.unitLabel && row.year);
   }
   assert.deepEqual(model.map((row) => row.total), [1410326167, 162980000, 212750000, 133760580, null, null, null]);
-  assert.deepEqual(model.map((row) => row.year), ["2020 人口普查", "2024 年末", "2024 年末", "2024(r)", "待接入", "待接入", "待接入"]);
+  assert.deepEqual(model.map((row) => row.year), ["2020 人口普查", "2024 年末", "2024 年末", "2024(r)", "暂缺", "暂缺", "暂缺"]);
   assert.deepEqual(model.map((row) => row.unit), ["people", "workers", "workers", "million_cny", "workers", "workers", "rate"]);
   assert.deepEqual(model.map((row) => row.coverage.covered), [31, 31, 31, 31, 0, 0, 0]);
   assert.deepEqual(model.map((row) => row.coverage.null), [3, 3, 3, 3, 34, 34, 34]);
@@ -96,9 +96,9 @@ test("production renderer exposes exact values, source provenance, scopes and no
   }
   assert.match(html, /31 个有 2020 普查值的大陆省级单元/);
   assert.match(html, /80 个 Natural Earth 城市点/);
-  assert.match(html, /不计算 2024 GDP ÷ 2020 人口/);
-  assert.match(html, /不生成增长排名/);
-  assert.match(html, /pop_max 不是官方城市或都市区人口/);
+  assert.match(html, /不提供人均 GDP 排名/);
+  assert.match(html, /不显示增长排名/);
+  assert.match(html, /不代表官方城市或都市区人口/);
   for (const key of ["science", "culture", "unemployment"]) {
     const section = html.match(new RegExp(`<article[^>]+data-yield-stat="${key}"[\\s\\S]*?</article>`))?.[0];
     assert.ok(section?.includes("暂无数据"));
@@ -128,7 +128,7 @@ test("mutating production records and controls changes derived totals and exact 
   assert.equal(missing.independentTotal, 1410326268 - 21893095);
   assert.equal(missing.reconciles, false);
   assert.deepEqual(missing.rankings, []);
-  assert.match(renderYieldCatalog(data), /与全国总量不一致；已停止排行榜/);
+  assert.match(renderYieldCatalog(data), /与全国总量不一致，相关排名暂不显示/);
 });
 
 test("real zero is distinct from null and can rank while malformed and uncovered records stay out", () => {

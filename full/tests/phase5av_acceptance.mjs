@@ -5,7 +5,6 @@ import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { displayText } from "../web/js/format.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.resolve(process.env.CHINACIV_OUT || path.join(ROOT, "out", "progress", "phase5av"));
@@ -172,7 +171,7 @@ try {
       && (!row || JSON.stringify(state.values) === JSON.stringify(expectedValues(id))) && state.adcode === (row?.adcode || null)
       && (row ? state.table.headers === 3 && state.table.rows === 3 && state.table.definitions === 4
         && state.meta["行政区名称"] === row.name && state.meta["统计口径"] === "行政区（含市辖县）"
-        && row.scope === "administrative_city_including_municipal_counties" && state.text.includes(displayText(row.pending_reason))
+        && row.scope === "administrative_city_including_municipal_counties" && state.text.includes("行业岗位与城区分类数据暂不可用")
         && state.units.gdp_million_cny === "百万 CNY" && state.units.doctors === "人" && state.units.higher_education_students === "名学生"
         && state.text.includes("行政区包括市辖县") && state.text.includes("不是 NE 点人口或都市区指标") && state.text.includes(districts.vintage)
         && state.text.includes("就业企业：暂无数据；重点行业：暂无记录；城区记录：暂无记录") && state.empty === 0
@@ -253,7 +252,7 @@ try {
   await longPage.route("**/data/districts.json", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(longData) }));
   await ready(longPage, districtUrl(IDS.nanjing, "")); const longLayout = await layoutEvidence(longPage); const longState = await observe(longPage);
   check("labelled long Chinese/English fixture remains contained at 390x844 without altering production files", longLayout.contained && longLayout.scrollWidth <= 390
-    && longState.meta["行政区名称"] === longName && longState.text.includes("长英文pending-reason-") && noLegacy(longState),
+    && longState.meta["行政区名称"] === longName && longState.text.includes("行业岗位与城区分类数据暂不可用") && noLegacy(longState),
     { name: longName, layout: longLayout, productionSha256: sha(districtsText) });
   await longContext.close();
 

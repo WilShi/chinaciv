@@ -81,8 +81,8 @@ test("exact first, last and maximum-magnitude samples preserve all displayed sou
     const html = renderEventCatalog(production, sources, "", { query: source.id });
     assert.ok(html.includes(`data-event-id="${source.id}"`));
     assert.ok(html.includes(source.time) && html.includes(source.updated) && html.includes(source.place));
-    assert.ok(html.includes(`magnitude_type=${source.magnitude_type}`) && html.includes(`>${source.depth_km}</td>`));
-    assert.ok(html.includes(source.province_id) && html.includes(source.status) && html.includes(source.source));
+    assert.ok(html.includes(`震级类型 ${source.magnitude_type}`) && html.includes(`>${source.depth_km}</td>`));
+    assert.ok(html.includes(source.province_id) && html.includes(source.status === "reviewed" ? "已审核" : source.status) && html.includes("USGS"));
   }
   assert.equal(event("us70006t1x").time, "2020-01-01T03:01:58.092Z");
   assert.equal(event("us7000m9g4").magnitude, 7.4);
@@ -213,17 +213,17 @@ test("renderer exposes exact query scope, accessible sort headers, bounded contr
   assert.ok(html.includes('data-status="ready"') && html.includes('data-event-count="851"'));
   assert.equal((html.match(/data-event-id=/g) || []).length, 25);
   assert.equal((html.match(/data-event-link="earthquakes"/g) || []).length, 1);
-  assert.ok(html.includes("M≥4.5") && html.includes("2020-01-01 至 2025-01-01（排他结束）") && html.includes("17–55°N / 72–136°E"));
-  assert.ok(html.includes("现有中国省级几何") && html.includes("事件发布的 scale") && html.includes("深度单位为 km"));
-  assert.ok(html.includes("deaths / declarations / losses / fema_equivalent 均为 null"));
-  assert.ok(html.includes("不选择单个事件、不发明事件 ID URL 或新地点坐标"));
+  assert.ok(html.includes("M≥4.5") && html.includes("2020–2024") && html.includes("中国地图范围内"));
+  assert.ok(html.includes("震级与深度沿用 USGS 记录") && html.includes("地点保留原文"));
+  assert.ok(html.includes("伤亡、损失与灾害声明信息暂缺"));
+  assert.ok(html.includes("地图点位用于浏览事件分布"));
   assert.ok(html.includes('data-sort-field="depth_km"') && html.includes('aria-sort="descending"'));
   assert.ok(html.includes('data-event-page="2" aria-current="page"') && html.includes('aria-label="地震事件目录分页"'));
   assert.ok(html.includes('data-event-search') && html.includes('data-event-year-filter') && html.includes('data-event-sort'));
   assert.ok(html.includes('data-event-source="usgs_earthquakes"') && html.includes('target="_blank" rel="noopener"'));
   assert.ok((html.match(/<th scope="col"/g) || []).length === 8);
   const empty = renderEventCatalog(production, sources, "", { query: "not-an-event" });
-  assert.ok(empty.includes("这不等于全国无地震") && !empty.includes("data-event-id="));
+  assert.ok(empty.includes("没有符合当前筛选条件的记录") && !empty.includes("data-event-id="));
 });
 
 test("invalid query, identities, source fields, summary, UTC strings and unavailable values fail closed", () => {

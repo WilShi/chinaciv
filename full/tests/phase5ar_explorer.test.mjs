@@ -58,7 +58,7 @@ test("real zero and null remain distinct in values, formatting and both sort dir
   const shanghai = model.levels.cities.rows.find((row) => row.id === "ne-1159151605");
   assert.equal(shanghai.v.scalerank, 0);
   assert.equal(formatExplorerValue(0, getExplorerField(model.levels.cities, "scalerank")), "0");
-  assert.equal(formatExplorerValue(null, getExplorerField(model.levels.cities, "official_gdp")), "null / 未覆盖");
+  assert.equal(formatExplorerValue(null, getExplorerField(model.levels.cities, "official_gdp")), "暂无数据");
   const level = fixtureLevel(), numeric = getExplorerField(level, "n");
   assert.deepEqual(ids(sortExplorerRows(level.rows, numeric, "asc")), ["negative", "zero", "two", "two-tie", "null"]);
   assert.deepEqual(ids(sortExplorerRows(level.rows, numeric, "desc")), ["two", "two-tie", "zero", "negative", "null"]);

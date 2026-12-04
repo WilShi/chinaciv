@@ -56,7 +56,7 @@ const contentChecks = [
     && desktop.state.viewport.width === 1440 && desktop.state.viewport.height === 900 && desktop.state.rows.length === 8
     && desktop.state.rows[0].ref === "18" && desktop.state.rows[0].title.includes("14,148,890 百万 CNY")
     && desktop.state.tabs[1].disabled && desktop.state.lenses.join(",") === "gdp" && desktop.state.advisors.join(",") === "economy"
-    && desktop.state.text.includes("不计算 2024 GDP ÷ 2020 人口") && !desktop.state.text.includes("$") },
+    && desktop.state.text.includes("不提供人均 GDP 排名") && !desktop.state.text.includes("$") },
   { file: expected[1], pass: mobile?.key === "food" && mobile.state.title === "第一产业就业" && mobile.state.total === "163M 人"
     && mobile.state.viewport.width === 390 && mobile.state.viewport.height === 844 && mobile.state.documentScrollWidth <= 390
     && mobile.state.breakdown.length === 3 && mobile.state.breakdown[0].text.includes("162,980,000 人")

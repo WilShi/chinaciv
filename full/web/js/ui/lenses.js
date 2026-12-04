@@ -1,6 +1,6 @@
 // Lens dock: a quick row (Terrain + the 3 most recent lenses), a grouped lens picker, and a rich legend with a
 // histogram of hex values whose ramp can be hovered or dragged to highlight a band of values on the map.
-import { compact, esc, displayText } from "../format.js";
+import { compact, esc } from "../format.js";
 import { lensScale, lensValuePosition } from "../world.js";
 import { rampColor, parseHex } from "../color.js";
 import { icon, glyph } from "./icon.js";
@@ -64,7 +64,7 @@ const LENS_DESCRIPTIONS = {
   relief: "根据高程与地形起伏，浏览平缓、丘陵、山地和高山。",
   landcover_tree_share: "ESA WorldCover 2021 树木覆盖抽样，观察城市与山水的绿色分布。",
 };
-const lensDescription = (lens) => LENS_DESCRIPTIONS[lens.id] || displayText(lens.description || lens.unit || "");
+const lensDescription = (lens) => LENS_DESCRIPTIONS[lens.id] || lens.unit || "浏览地图主题与区域差异。";
 const RECENT_KEY = "chinaciv.recentLenses";
 const DEFAULT_RECENT = ["gdp", "population", "city_population"];
 const RECENT_LIMIT = 3;
@@ -291,7 +291,7 @@ export function initLensDock(opts) {
 
   function sourceLine(lens) {
     const { name, vintage } = lensSourceDetails(lens, sources, lensFile?.vintage);
-    return [name, vintage].filter(Boolean).map((value) => esc(displayText(value))).join(" · ");
+    return [name, vintage].filter(Boolean).map(esc).join(" · ");
   }
 
   // Categorical lenses (format "category"): values are indices into lens.categories, whose colours are the ramp
@@ -303,7 +303,7 @@ export function initLensDock(opts) {
     if (!histCache.has(key)) histCache.set(key, buildCategoryCounts(l, w.raw.owner));
     return histCache.get(key);
   };
-  const noteHtml = (l) => (l.note ? `<div class="lg-note">${esc(l.note.includes("灰色") ? "灰色表示暂无数据、无样本或不适用，不代表数值为 0。" : displayText(l.note))}</div>` : "");
+  const noteHtml = (l) => (l.note ? `<div class="lg-note">${esc(l.note.includes("灰色") ? "灰色表示暂无数据、无样本或不适用，不代表数值为 0。" : "颜色与数值范围用于比较区域差异。")}</div>` : "");
 
   function renderCategoricalLegend(l) {
     const counts = catCounts(l);

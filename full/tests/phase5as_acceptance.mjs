@@ -161,8 +161,8 @@ try {
     await ready(page, compareUrl(id, "size", "4094,2633,2"));
     let state = await snapshot(page); observations[key].size = brief(state);
     check(`${city.name} size has the current-city row, exact NE pop_max/pop_min/rank and original peer order`, rowsMatch(state, city, "size")
-      && state.headers.length === 4 && state.headers[1].includes("NE pop_max") && state.headers[1].includes("人")
-      && state.headers[2].includes("NE pop_min") && state.headers[3].includes("NE 人口 rank")
+      && state.headers.length === 4 && state.headers[1].includes("人口估计上限") && state.headers[1].includes("人")
+      && state.headers[2].includes("人口估计下限") && state.headers[3].includes("人口规模排名")
       && state.pressed.size === "true" && state.pressed.official === "false" && !state.text.includes("百万 CNY"), brief(state));
     await ready(page, compareUrl(id, "official"));
     state = await snapshot(page); observations[key].official = brief(state);

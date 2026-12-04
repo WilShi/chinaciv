@@ -39,7 +39,7 @@ function employmentSource(nation) {
   const employment = nation?.official?.employment_2024;
   return employment
     ? `NBS《中国统计年鉴2025》，表 ${employment.source_table || "C04-03"}；参考期 ${employment.year ?? 2024}；单位：人。`
-    : "当前生产记录未提供全国就业来源。";
+    : "全国就业来源暂不可用。";
 }
 
 export function statDefs(nation) {
@@ -50,27 +50,27 @@ export function statDefs(nation) {
     return {
       key: y.key,
       label: y.label,
-      name: gold ? `${y.label} · ${n.gdp_year ?? nation?.year ?? "年份待接入"}${n.gdp_year ? "(r)" : ""}` : y.label,
+      name: gold ? `${y.label} · ${n.gdp_year ?? nation?.year ?? "年份暂缺"}${n.gdp_year ? "(r)" : ""}` : y.label,
       color: y.color,
       yield: y,
       unit: y.unit,
-      description: y.description || "",
-      source: gold ? nation?.gdp_vintage || nation?.vintage || "" : hasEmployment ? employmentSource(nation) : "当前生产记录为 null；对应行业就业公共来源待接入。",
+      description: hasEmployment ? `${y.label}来自 NBS 2024 年末就业人员数据，单位为人。` : gold ? y.description || "" : "该指标数据暂不可用，暂不显示相关排名。",
+      source: gold ? "Wikipedia 2024(r)，单位为百万 CNY；NBS 年鉴 2024 总量单独展示。" : hasEmployment ? employmentSource(nation) : "对应行业就业数据暂不可用。",
       value: gold ? n.gdp ?? n.yields?.gold ?? null : n.yields?.[y.key] ?? null,
     };
   });
   return [
     {
       key: "population", label: "人口", name: "人口 · 2020 普查", color: "#e8dcc0", iconId: "pop", emoji: "👥", unit: "people",
-      description: "31 个大陆省级单元的 2020 年普查人口合计；港澳台 null 不纳入。",
-      source: "2020 人口普查口径（population_year=2020）；城市榜使用 Natural Earth pop_max（年份不一）。",
+      description: "31 个大陆省级单元的 2020 年普查人口合计；港澳台暂无数据，不纳入合计。",
+      source: "人口普查参考年：2020；城市榜使用 Natural Earth 人口估计上限（年份不一）。",
       value: n.population_year === 2020 && fin(n.population) ? n.population : null,
     },
     ...yields,
     {
       key: "unemployment", label: "失业率", name: "失业率", color: "#e8dcc0", iconId: "unemployment", emoji: "😐",
-      unit: "rate", description: "中国失业率数据尚未接入；null 不是 0，不生成极值、中位数或就业人口推断。",
-      source: "当前生产 nation.json、states.json、cities.json 均为 null；公共来源待接入。", value: fin(n.unemployment) ? n.unemployment : null,
+      unit: "rate", description: "失业率数据暂不可用，缺失不代表 0，也不显示相关排名。",
+      source: "全国与地区失业率数据暂不可用。", value: fin(n.unemployment) ? n.unemployment : null,
     },
   ];
 }
@@ -141,12 +141,12 @@ function baseReport(key, def, nation, lenses) {
 function reportPopulation(rep, st, metros) {
   const stateCount = st.filter((r) => fin(populationValue(r.o))).length;
   const cityCount = metros.filter((r) => fin(cityPopulationValue(r.o))).length;
-  rep.context.push(`省级榜覆盖 ${stateCount} 个有 2020 普查值的大陆省级单元；港澳台 null 不排名。`);
-  rep.context.push(`城市榜覆盖 ${cityCount} 个 Natural Earth 城市点；pop_max 不是官方城市或都市区人口，年份不一。`);
-  rep.context.push("未接入兼容的人口增长序列；不生成增长排名，也不把 null 当作 0。");
+  rep.context.push(`省级榜覆盖 ${stateCount} 个有 2020 普查值的大陆省级单元；港澳台暂无数据，不参与排名。`);
+  rep.context.push(`城市榜覆盖 ${cityCount} 个 Natural Earth 城市点；人口估计上限用于城市对照，不代表官方城市或都市区人口，年份不一。`);
+  rep.context.push("人口增长序列暂不可用，因此不显示增长排名；缺失数据不按 0 计算。");
   rep.boards.modes = [{
     id: "abs", label: "人口规模",
-    hint: `省级为 2020 普查人口；城市为 ${cityCount} 个 Natural Earth pop_max 点，两种范围与来源不得混算。`,
+    hint: `省级为 2020 普查人口；城市为 ${cityCount} 个 Natural Earth 人口估计上限记录，两种范围与来源分别展示。`,
     states: rank(st, populationValue, { exact: (v) => `${int(v)} 人` }),
     metros: rank(metros, cityPopulationValue, { exact: (v) => `${int(v)} 人` }),
   }];
@@ -156,20 +156,20 @@ function reportGold(rep, nation, n, st) {
   if (rep.def.unit !== "million_cny") {
     rep.total = null;
     rep.totalText = fmtStat(rep.def, null);
-    rep.context.push("gold.unit 必须为 million_cny；当前记录未通过中国 GDP 单位校验，不计算或排名。");
+    rep.context.push("GDP 单位与要求不符，暂不显示计算和排名。");
     rep.actionsEnabled = false;
     return;
   }
   const year = n.gdp_year;
-  rep.context.push(`${year ?? "年份待接入"}(r) GDP，单位：百万 CNY；全国值为 31 个大陆省级单元合计，不含港澳台。`);
-  rep.context.push("人口普查参考期为 2020；不计算 2024 GDP ÷ 2020 人口，也不生成人均 GDP 排名。");
+  rep.context.push(`${year ?? "年份暂缺"}(r) GDP，单位：百万 CNY；全国值为 31 个大陆省级单元合计，不含港澳台。`);
+  rep.context.push("人口普查参考期为 2020；GDP 与人口分别展示，因此不提供人均 GDP 排名。");
   const nbs = nation.official?.nbs_yearbook_2024_sum_31_provinces;
   if (fin(nbs)) rep.context.push(`独立 NBS 年鉴省级合计：${int(nbs)} 百万 CNY；不替换或并入本报告的 Wikipedia 2024(r) 值。`);
   const rows = rank(st, (o) => gdpValue(o, year), { fmt: millionCny, exact: (v) => `${int(v)} 百万 CNY` });
-  rep.context.push(`省级榜覆盖 ${st.filter((r) => fin(gdpValue(r.o, year))).length} 个同年同单位大陆单元；城市 Natural Earth 记录无同口径 GDP，不生成城市榜。`);
+  rep.context.push(`省级榜覆盖 ${st.filter((r) => fin(gdpValue(r.o, year))).length} 个同年同单位大陆单元；城市 Natural Earth 记录无同口径 GDP，因此城市榜不显示。`);
   if (rows.length) rep.boards.modes = [{
     id: "abs", label: "GDP（百万 CNY）",
-    hint: `${year}(r) 省级 GDP；仅 million CNY 且年份相同的真实记录参与，null 不排名。无人均或城市 GDP 榜。`,
+    hint: `${year}(r) 省级 GDP；仅年份与单位一致的大陆省级记录参与排名，暂无数据的记录不参与。无人均或城市 GDP 榜。`,
     states: rows, metros: [],
   }];
 }
@@ -178,12 +178,12 @@ function reportEmployment(rep, def, nation, st, metros) {
   const metric = EMPLOYMENT[def.key];
   const national = employmentRecord(nation.official?.employment_2024);
   if (!metric || !national) {
-    rep.context.push("全国、省级和城市同口径行业就业值待接入；null 不转为 0，不生成排行榜或全国分摊。");
+    rep.context.push("全国、省级和城市同口径行业就业数据暂不可用，因此不显示排行榜或全国分摊。");
     return;
   }
   const nationalValue = national.counts[metric.field];
   if (!fin(nationalValue) || def.value !== nationalValue) {
-    rep.context.push("全国 yield 与 NBS 2024 全国控制记录不一致或未通过单位校验；不计算构成比。");
+    rep.context.push("全国指标与 NBS 2024 控制记录不一致，暂不显示构成比。");
   }
   const control = national.counts.employment_total;
   if (fin(control)) rep.context.push(`全国就业控制值：${int(control)} 人（${national.year} 年末，表 ${national.source_table || "C04-03"}）。`);
@@ -196,30 +196,30 @@ function reportEmployment(rep, def, nation, st, metros) {
     const publishedShare = national.shares?.[item.field];
     const s = fin(publishedShare) ? publishedShare : ratio(value, control);
     return { label: item.label, full: `${item.label}就业人员`, iconId: null, emoji: item.emoji, value,
-      text: `${int(value)} 人`, sub: s == null ? "构成比待接入" : `${pct(s, 2)}（同年全国就业）`, strong: key === def.key };
+      text: `${int(value)} 人`, sub: s == null ? "构成比暂缺" : `${pct(s, 2)}（同年全国就业）`, strong: key === def.key };
   }).filter(Boolean);
   if (rows.length) rep.breakdown = {
     title: `全国三次产业就业 · ${national.year}`,
-    note: "NBS 年末就业人员，单位为人；仅展示真实全国记录，缺失部门不补零，不分摊为城市就业。",
+    note: "NBS 年末就业人员，单位为人；展示全国记录，缺失部门不补零，也不分摊为城市就业。",
     groups: [{ rows }],
   };
 
   const states = rank(st, (o) => stateEmploymentValue(o, def.key), { exact: (v) => `${int(v)} 人` });
   const stateCount = st.filter((r) => fin(stateEmploymentValue(r.o, def.key))).length;
-  rep.context.push(`省级榜覆盖 ${stateCount} 个同年同单位且与 yield 精确一致的大陆单元；城市就业均为 null，不生成城市榜或专业化指标。`);
+  rep.context.push(`省级榜覆盖 ${stateCount} 个同年同单位且与全国指标一致的大陆单元；城市就业数据暂不可用，不显示城市榜或专业化指标。`);
   if (states.length) rep.boards.modes = [{
     id: "abs", label: "就业人数",
-    hint: `${national.year} 年末${metric.label}就业人员，单位为人；仅同口径省级 counts 与 yield 精确一致的记录参与，null 不排名。`,
+    hint: `${national.year} 年末${metric.label}就业人员，单位为人；仅同口径省级记录参与排名，暂无数据不参与。`,
     states, metros: [],
   }];
 }
 
 function reportMissing(rep) {
-  rep.context.push("全国、省级和城市同口径行业就业值待接入；null 不转为 0，不生成空排行榜、全国分摊或跨指标计算。");
+  rep.context.push("全国、省级和城市同口径行业就业数据暂不可用，因此不显示排行榜、全国分摊或跨指标计算。");
 }
 
 function reportUnemployment(rep) {
-  rep.context.push("失业率保持 null / 待接入；不生成最高/最低、中位数、“约每 N 人”或省级/城市结论。");
+  rep.context.push("失业率数据暂不可用，不显示极值、中位数或省级和城市结论。");
 }
 
 export function buildReport(key, { nation, states, cities, lenses } = {}) {

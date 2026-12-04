@@ -81,7 +81,7 @@ function entryYear(nation, key) {
     return year === 2024 ? "2024 年末" : "年份非法 / 待核验";
   }
   if (key === "unemployment" && n.unemployment_year != null) return String(n.unemployment_year);
-  return "待接入";
+  return "暂缺";
 }
 
 function advisorHref(id, currentHash) {
@@ -153,7 +153,7 @@ export function buildYieldCatalog({ nation, states, cities, lenses, sources } = 
 }
 
 function exactValue(entry, value) {
-  if (!fin(value)) return "null / 待接入";
+  if (!fin(value)) return "暂无数据";
   if (entry.key === "gold") return `${int(value)} 百万 CNY`;
   if (entry.key === "unemployment") return fmtStat(entry.def, value);
   return `${int(value)} 人`;
@@ -161,13 +161,13 @@ function exactValue(entry, value) {
 
 function renderSources(entry) {
   const links = entry.sources.map((source) => `<li><a data-yield-source="${esc(source.id)}" href="${esc(source.homepage)}" target="_blank" rel="noopener">${esc(source.title)}</a>${source.vintage ? `<br><span class="muted">${esc(source.vintage)}</span>` : ""}</li>`).join("");
-  return `<div><dt>来源</dt><dd>${esc(entry.def.source || "来源待接入")}${links ? `<ul class="yield-source-list">${links}</ul>` : ""}</dd></div>`;
+  return `<div><dt>来源</dt><dd>${esc(entry.def.source || "来源暂缺")}${links ? `<ul class="yield-source-list">${links}</ul>` : ""}</dd></div>`;
 }
 
 function renderRanking(entry, currentHash) {
   if (!entry.rankings.length) return "";
   return `<section class="yield-ranking" aria-labelledby="yield-rank-${esc(entry.key)}"><h4 id="yield-rank-${esc(entry.key)}">省级前排 · 精确值</h4>
-    <p class="muted">只排同口径有效大陆省级记录；真实 0 可参与，null、非法年份/单位和不一致记录不参与。名称使用既有 <code>state=&lt;adcode&gt;</code> 入口。</p>
+    <p class="muted">仅年份、单位和范围一致的大陆省级记录参与排名；暂无数据不参与。选择省份可继续查看区域详情。</p>
     <ol>${entry.rankings.map((row) => `<li data-yield-rank="${esc(entry.key)}" data-state-ref="${row.ref}" data-adcode="${esc(row.adcode)}" data-value="${row.value}">
       <a data-yield-state-link="${esc(row.adcode)}" href="${esc(stateCatalogHref(row.adcode, currentHash))}" aria-label="打开${esc(row.name)}省份详情">${esc(row.name)}</a>
       <span><code>${esc(row.adcode)}</code> · <b>${esc(exactValue(entry, row.value))}</b></span></li>`).join("")}</ol></section>`;
@@ -176,8 +176,8 @@ function renderRanking(entry, currentHash) {
 function renderCityRanking(entry) {
   if (!entry.cityRows.length) return "";
   return `<section class="yield-city-ranking" aria-labelledby="yield-cities-${esc(entry.key)}"><h4 id="yield-cities-${esc(entry.key)}">独立 Natural Earth 城市点摘要</h4>
-    <p class="muted">仅单独说明 ${esc(entry.report.context[1] || "Natural Earth pop_max 城市点范围")} 这些点不是官方城市或都市区人口，不作为人均 GDP 分母，不与省级人口混算。</p>
-    <ol>${entry.cityRows.map((row) => `<li data-yield-city-ref="${esc(row.ref)}" data-value="${row.value}"><span>${esc(row.name)}</span><b>${esc(row.exact)}</b><code>${esc(row.ref)}</code></li>`).join("")}</ol></section>`;
+    <p class="muted">这些 Natural Earth 城市点用于对照人口规模，年份与聚居地定义各不相同。</p>
+    <ol>${entry.cityRows.map((row) => `<li data-yield-city-ref="${esc(row.ref)}" data-value="${row.value}"><span>${esc(row.name)}</span><b>${esc(row.exact)}</b></li>`).join("")}</ol></section>`;
 }
 
 function renderBreakdown(entry) {
@@ -189,23 +189,23 @@ function renderBreakdown(entry) {
 
 export function renderYieldCatalog(data, currentHash = "") {
   const entries = buildYieldCatalog(data);
-  return `<section class="yield-catalog" data-yield-catalog data-stat-count="${entries.length}" aria-label="真实核心指标目录">
-    <p>以下人口、五个 yield 与失业率直接由当前生产 <code>nation.json</code>、<code>states.json</code>、<code>cities.json</code>、<code>lenses.json</code> 和 <code>sources.json</code> 计算。全国人口/GDP 只合计有值大陆省级单元，不含港澳台；人数、人年、比例和百万 CNY 不混算。</p>
-    <p class="muted">null 不是 0。无兼容指标时不生成排行榜、增长、专业化（LQ）、人均 GDP 或城市行业值。Natural Earth <code>pop_max</code> 只作独立城市点摘要。</p>
-    <p class="yield-catalog-sources"><a href="${esc(sourcesHref(currentHash))}" data-pedia-sources>查看完整来源、缓存校验与方法 ›</a></p>
+  return `<section class="yield-catalog" data-yield-catalog data-stat-count="${entries.length}" aria-label="核心指标目录">
+    <p>这里汇总人口、经济、就业等核心指标，可查看年份、单位、适用范围和来源。</p>
+    <p class="muted">暂无数据不等于 0；缺少兼容指标时，不显示相关排名或计算结果。</p>
+    <p class="yield-catalog-sources"><a href="${esc(sourcesHref(currentHash))}" data-pedia-sources>查看指标来源与统计方法 ›</a></p>
     <div class="yield-catalog-list">${entries.map((entry) => `<article class="yield-stat ${entry.total === null ? "is-null" : ""}" data-yield-stat="${esc(entry.key)}" data-value="${entry.total === null ? "null" : entry.total}" data-state-coverage="${entry.coverage.covered}" data-null-count="${entry.coverage.null}" data-zero-count="${entry.coverage.zero}">
       <div class="yield-stat-head"><h3 id="yield-stat-${esc(entry.key)}">${esc(entry.def.name)}</h3><data ${entry.total === null ? "" : `value="${entry.total}"`}>${esc(entry.totalText)}</data></div>
       <p>${esc(entry.def.description)}</p>
       <dl class="yield-stat-meta">
-        <div><dt>年份 / 单位</dt><dd>${esc(entry.year)}<br>${esc(entry.unitLabel)} <code>${esc(entry.unit)}</code></dd></div>
-        <div><dt>适用范围 / 有效省级计数</dt><dd>${entry.coverage.covered} 个有效大陆省级单元 / ${entry.coverage.states} 条省级命名记录；null / 未覆盖 ${entry.coverage.null}；真实 0 共 ${entry.coverage.zero}；非法或不一致 ${entry.coverage.invalid}。<br>${esc(entry.report?.context.join(" ") || "无兼容生产指标。")}</dd></div>
+        <div><dt>年份与单位</dt><dd>${esc(entry.year)}<br>${esc(entry.unitLabel)}</dd></div>
+        <div><dt>适用范围</dt><dd>${entry.coverage.covered} 个省级地区有数据，${entry.coverage.null} 个暂缺；0 值 ${entry.coverage.zero} 个。${entry.coverage.invalid ? `${entry.coverage.invalid} 个不一致记录暂不参与排名。` : ""}<br>${esc(entry.report?.context.join(" ") || "当前指标暂不可用。")}</dd></div>
         ${renderSources(entry)}
-        <div><dt>独立合计对账</dt><dd>${entry.independentTotal === null ? "无有效省级值，不将缺失合计写成 0。" : `当前省级记录独立合计：${esc(exactValue(entry, entry.independentTotal))}。`}${entry.reconciles === null ? "全国值缺失，不作相等声明。" : entry.reconciles ? "与全国总量精确一致。" : "与全国总量不一致；已停止排行榜，需核验生产记录。"}</dd></div>
+        <div><dt>省级合计</dt><dd>${entry.independentTotal === null ? "暂无有效省级值可合计。" : `当前省级记录合计：${esc(exactValue(entry, entry.independentTotal))}。`}${entry.reconciles === null ? "全国总量暂缺时，仅展示省级合计。" : entry.reconciles ? "与全国总量一致。" : "与全国总量不一致，相关排名暂不显示。"}</dd></div>
       </dl>
       ${renderBreakdown(entry)}${renderRanking(entry, currentHash)}${renderCityRanking(entry)}
       <nav class="yield-actions" aria-label="${esc(entry.def.label)}相关原生入口">
-        ${entry.report?.lens ? `<a data-lens-link="${esc(entry.report.lens.id)}" data-yield-link="lens" href="${esc(lensCatalogHref(entry.report.lens.id, currentHash))}">相关地图：${esc(entry.report.lens.name)}</a><small>同口径透镜；不是另一份统计。</small>` : ""}
-        ${entry.advisor ? `<a data-yield-advisor-link="${esc(entry.advisor.id)}" data-yield-link="advisor" href="${esc(advisorHref(entry.advisor.id, currentHash))}">相关 Advisor：${esc(entry.advisor.label)}</a><small>相关而非同一指标。</small>` : ""}
+        ${entry.report?.lens ? `<a data-lens-link="${esc(entry.report.lens.id)}" data-yield-link="lens" href="${esc(lensCatalogHref(entry.report.lens.id, currentHash))}">相关地图：${esc(entry.report.lens.name)}</a><small>在地图中查看相同指标。</small>` : ""}
+        ${entry.advisor ? `<a data-yield-advisor-link="${esc(entry.advisor.id)}" data-yield-link="advisor" href="${esc(advisorHref(entry.advisor.id, currentHash))}">相关 Advisor：${esc(entry.advisor.label)}</a><small>继续浏览相关主题。</small>` : ""}
       </nav>
     </article>`).join("")}</div>
   </section>`;

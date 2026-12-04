@@ -1,5 +1,5 @@
 // ChinaCiv Almanac: methods, limitations, and the exact cached source bibliography.
-import { esc, cleanVisibleCopy } from "../format.js";
+import { esc } from "../format.js";
 import { icon } from "./icon.js";
 import { PEDIA_PAGES, formatPediaPage, normalizePediaHash, resolvePediaPage, sourceFileModel } from "./pediaCore.js";
 import { renderStateCatalog } from "./pediaCatalog.js";
@@ -46,8 +46,6 @@ export function initPedia(data) {
   const card = modal.querySelector(".modal-card");
   const nav = document.getElementById("pedia-nav");
   const body = document.getElementById("pedia-body");
-  const copyObserver = new MutationObserver(() => cleanVisibleCopy(body));
-  copyObserver.observe(body, { childList: true, subtree: true });
   let restoreFocus = null;
   let currentPage = null;
   let syncUrl = () => {};
@@ -86,9 +84,9 @@ export function initPedia(data) {
       <p>GDP 与人口透镜按省份扩展到其六边形。主要城市透镜是每省入选 80 城的 Natural Earth pop_max 合计，只是筛选子集；没有入选城市时为 null，不写 0。</p>
       ${renderLensCatalog(data.lenses, data.sources, location.hash)}`,
     "资源与设施": () => `${h2("资源与交通设施")}
-      <p>WRI v1.3.0 只展示容量 ≥500 MW 的中国电厂；容量 MW 与历史报告/估计 GWh 分开。MRDS 是矿床/地点记录，value=null，绝不作为运营矿山或产量。</p>
-      <p>Natural Earth v5.1.2 道路/铁路为概化线，不是导航网络。OurAirports 提供机场点和英尺海拔；CAAC 2024 经审核 IATA 或唯一源中文名连接，旅客为人次、货邮为吨、起降为架次。</p>
-      <p>NBS 16-25 提供 23 个沿海港口名称行的 2024 货物吞吐量与全国控制；单位为万吨并换算公吨，位置未审核、全部为 null，不绘制港口点。货运 OD、页岩与军事点位保持不可用，不生成演示记录。</p>
+      <p>WRI 提供中国电厂记录，装机容量与历史发电量分别展示。USGS MRDS 提供矿床与地点信息，用于了解矿产资源分布。</p>
+      <p>Natural Earth 提供概化道路和铁路。OurAirports 提供机场点位与海拔，CAAC 2024 提供已连接机场的旅客、货邮和起降数据。</p>
+      <p>NBS 16-25 提供沿海港口货物吞吐量，单位由万吨换算为公吨。港口位置信息暂缺，地图暂不显示港口点位；货运 OD、页岩与军事点位数据暂不可用。</p>
       ${renderResourceCatalog(data.resources, data.sources, location.hash)}
       ${infrastructureMarkup()}`,
     "物理事件": () => `${h2("USGS 记录地震事件")}

@@ -3,6 +3,11 @@ import { getExplorerField, selectExplorerRows } from "./explorerCore.js";
 export const EXPLORER_CSV_TYPE = "text/csv;charset=utf-8";
 export const EXPLORER_STABLE_ID_HEADER = "稳定行 ID（row.id）";
 const FORMULA_TEXT = /^\s*[=+\-@]/u;
+const EXPORT_LABELS = new Map([
+  ["id", "Natural Earth 稳定 ID"],
+  ["province_id", "省级 adcode"],
+  ["official_adcode", "审核行政区 adcode"],
+]);
 
 function csvText(value) {
   if (value == null || (typeof value === "number" && !Number.isFinite(value))) return "";
@@ -23,7 +28,7 @@ export function explorerExportFilename(level) {
 
 export function buildExplorerExport(level, state, rows = selectExplorerRows(level, state)) {
   const definitions = state.columns.map((key) => getExplorerField(level, key)).filter(Boolean);
-  const headings = definitions.map((definition) => `${definition.label}${definition.unit ? ` · ${definition.unit}` : ""}（${definition.key}）`);
+  const headings = definitions.map((definition) => `${EXPORT_LABELS.get(definition.key) || definition.label}${definition.unit ? ` · ${definition.unit}` : ""}（${definition.key}）`);
   const records = [
     [EXPLORER_STABLE_ID_HEADER, ...headings],
     ...rows.map((row) => [row.id, ...definitions.map((definition) => ({ value: row.v[definition.key], definition }))]),

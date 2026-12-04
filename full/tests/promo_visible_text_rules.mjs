@@ -7,7 +7,13 @@ export const VISIBLE_TEXT_RULES = [
   ["performance diagnostics", /性能\s*诊断/], ["test acceptance", /测试\s*验收/],
   ["publication disclaimer", /不\s*伪\s*称/], ["technical boundary", /(?:技术|数据)\s*边界/],
   ["turn-based product disclaimer", /回合制/], ["development gallery", /开发\s*艺术\s*画廊/],
-  ["raw value assignment", /\b(?:value|emp|pasture|official_city)\s*=/i], ["mapped-sum", /mapped-sum|null-last/i],
+  ["mapped-sum", /mapped-sum/i], ["null-last variant", /(?:null|暂无数据)\s*-\s*last/i],
+  ["internal underscore identifier", /\b[a-z][a-z0-9]*_[a-z0-9_]+\b/i],
+  ["assignment-style copy", /\b[a-z][a-z0-9_]*(?:\s*\/\s*[a-z][a-z0-9_]*)*\s*=/i],
+  ["internal field list", /types\s*\/\s*items|coordinates\s*\/\s*cell|pop_max|pop_min|NE\s+POP|NE\s+peer|\bpeers\b|NE\s+人口\s+rank/i],
+  ["nonfinite implementation values", /\b(?:NaN|Infinity)\b|no-data|\bLQ\b/i],
+  ["awkward replacement grammar", /尚暂无数据|保持\s*暂无数据|暂无数据兼容|数据更新|为\s*暂无数据|暂无数据\s*(?:始终|为空)|暂无数据\s*\/\s*暂无数据|data-update/i],
+  ["development acceptance wording", /严格由生产|每条恰好一次|不生成演示|不生成地图|有限已知值|真实\s*0\s*为|生产(?:记录|文件|目录|机场)|映射(?:记录|子集)|稳定行\s*ID|row\.id|保留类型原始顺序/i],
 ];
 
 export function scanVisibleText(visibleText) {

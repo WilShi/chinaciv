@@ -6,7 +6,7 @@
 //   badgeOf(ddata, id) → {label, text, color, icon, district} | null | undefined   the city-type badge
 //   districtsHtml(m, ddata, mil) → HTML          the section body
 //   badgeHtml(m, ddata) → HTML                   the header badge
-import { esc, int, pct, displayText } from "../../format.js";
+import { esc, int, pct } from "../../format.js";
 import { compact, money } from "./fmt.js";
 import { icon } from "../../ui/icon.js";
 import { hasIcon } from "../../icons.js";
@@ -236,9 +236,9 @@ export function chinaDistrictsHtml(city, data, failed = false) {
       <thead><tr><th scope="col">指标</th><th scope="col">精确值</th><th scope="col">单位</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>
-    <p class="cv-note">来源：${esc(displayText(model.vintage || unavailable()))}。GDP 单位为百万 CNY，医师单位为人，学生单位为名；暂缺项目显示“暂无数据”，真实 0 仍显示 0。这里展示行政区指标。</p>
+    <p class="cv-note">来源：${esc(model.vintage || unavailable())}。GDP 单位为百万 CNY，医师单位为人，学生单位为名；暂缺项目显示“暂无数据”，真实 0 仍显示 0。这里展示行政区指标。</p>
     <div class="adv-empty cv-district-boundary" data-no-job-districts data-map-plaques="0">
-      <p><b>行业数据说明</b>：${esc(displayText(model.pendingReason || unavailable()))}</p>
+      <p><b>行业数据说明</b>：行业岗位与城区分类数据暂不可用。</p>
       <p>就业企业：${esc(industryValue(model.industry.emp))}；重点行业：${esc(industryRows(model.industry.top))}；城区记录：${esc(industryRows(model.industry.districts))}。</p>
       <p>暂无数据时，不显示行业专业化分类或城区徽章。</p>
     </div>

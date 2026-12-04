@@ -1140,7 +1140,7 @@ async function main() {
       if (events.emit("mapclick", ev)) return;
       if (modes.mode && layerClick()) return;
       if (resource) {
-        showChinaRecord(app, resource.name, [["类型", resource.type], ["数值", resource.value == null ? "null" : `${resource.value} ${w.resources?.typeById.get(resource.type)?.unit || ""}`], ["来源", resource.source], ["省份", resource.state], ["详情", resource.detail]], "这里展示当前资源记录；暂缺的字段会标为“暂无数据”。");
+        showChinaRecord(app, resource.name, [["类型", w.resources?.typeById.get(resource.type)?.name || "资源记录"], ["数值", resource.value == null ? "暂无数据" : `${resource.value} ${w.resources?.typeById.get(resource.type)?.unit || ""}`], ["来源", resource.source === "wri_power" ? "WRI" : resource.source === "usgs_mrds" ? "USGS MRDS" : "来源记录"], ["省份", resource.state], ["详情", resource.detail]], "这里展示当前资源记录；暂缺的字段会标为“暂无数据”。");
         return;
       }
       if (city) selectCity(city);

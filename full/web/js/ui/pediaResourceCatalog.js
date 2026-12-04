@@ -127,17 +127,22 @@ function numberText(value) {
 }
 
 function thresholdText(row) {
-  if (row.min_value === null) return "null / 不适用；当前类型没有数值纳入阈值";
-  return `≥ ${numberText(row.min_value)}${row.unit ? ` ${row.unit}` : ""}；仅为地图纳入阈值`;
+  if (row.min_value === null) return "不适用；此类记录没有数值纳入门槛";
+  return `≥ ${numberText(row.min_value)}${row.unit ? ` ${row.unit}` : ""}；达到该数值的记录显示在地图中`;
 }
 
 function sumText(row) {
   if (row.mappedSum === null) {
     return row.unit === null
-      ? "mapped-sum=null；没有可加数值单位，不合计、不填 0"
-      : `mapped-sum=null；${row.nullCount.toLocaleString("zh-CN")} 条 null 使合计不可用，不填 0`;
+      ? "暂无可加总的数值单位"
+      : `合计暂不可用；${row.nullCount.toLocaleString("zh-CN")} 条记录暂无数据`;
   }
-  return `${numberText(row.mappedSum)} ${row.unit} · mapped-sum；仅 ${row.itemCount.toLocaleString("zh-CN")} 条当前映射记录`;
+  return `${numberText(row.mappedSum)} ${row.unit} · 当前记录合计`;
+}
+
+function resourceDescription(row) {
+  if (!row.unit) return "浏览矿床与地点记录，了解资源分布；暂缺数值不代表 0。";
+  return `浏览${row.name}记录，按 ${row.unit} 查看数值，并查阅对应来源。`;
 }
 
 function resourceRow(row, currentHash) {
@@ -145,24 +150,24 @@ function resourceRow(row, currentHash) {
   return `<tr class="resource-catalog-item" data-resource-row="${esc(row.id)}" data-category="${esc(row.category)}"
     data-item-count="${row.itemCount}" data-known-count="${row.knownCount}" data-null-count="${row.nullCount}" data-zero-count="${row.zeroCount}"
     ${row.mappedSum === null ? 'data-mapped-sum="null"' : `data-mapped-sum="${esc(row.mappedSum)}" data-mapped-sum-value="${esc(row.mappedSum)}"`}>
-    <th scope="row"><div class="resource-catalog-title"><span class="resource-catalog-icon" style="--resource-color:${esc(row.color)}">${glyph(row, 28)}</span><span><h4>${esc(row.name)} <code>${esc(row.id)}</code></h4><span class="resource-catalog-category">${esc(CATEGORY_NAMES[row.category] || row.category)} · ${esc(row.category)}</span></span></div></th>
-    <td><p>${esc(row.description)}</p>
+    <th scope="row"><div class="resource-catalog-title"><span class="resource-catalog-icon" style="--resource-color:${esc(row.color)}">${glyph(row, 28)}</span><span><h4>${esc(row.name)}</h4><span class="resource-catalog-category">${esc(CATEGORY_NAMES[row.category] || "资源")}</span></span></div></th>
+    <td><p>${esc(resourceDescription(row))}</p>
       <dl class="resource-catalog-meta">
-        <div><dt>映射记录</dt><dd><b>${row.itemCount.toLocaleString("zh-CN")}</b> 条；有限已知值 ${row.knownCount.toLocaleString("zh-CN")} 条；null ${row.nullCount.toLocaleString("zh-CN")} 条；真实 0 为 ${row.zeroCount.toLocaleString("zh-CN")} 条</dd></div>
-        <div><dt>单位 / 纳入阈值</dt><dd>${esc(row.unit ?? "null / 无可加数值单位")}<br>${esc(thresholdText(row))}</dd></div>
-        <div class="resource-catalog-sum"><dt>当前映射子集合计</dt><dd>${esc(sumText(row))}</dd></div>
-        <div><dt>来源与口径</dt><dd><a href="${esc(source.homepage)}" target="_blank" rel="noopener" data-resource-source="${esc(source.id)}">${esc(source.title)}</a><br><code>${esc(source.id)}</code> · ${esc(source.publisher)}<br>${esc(source.vintage)}<details><summary>许可与来源口径</summary><p>${esc(source.license)}</p><p>${esc(source.description)}</p></details></dd></div>
+        <div><dt>资源记录</dt><dd><b>${row.itemCount.toLocaleString("zh-CN")}</b> 条；${row.knownCount.toLocaleString("zh-CN")} 条有数值，${row.nullCount.toLocaleString("zh-CN")} 条暂无数据；其中 0 值 ${row.zeroCount.toLocaleString("zh-CN")} 条</dd></div>
+        <div><dt>单位与地图纳入条件</dt><dd>${esc(row.unit ?? "不适用")}<br>${esc(thresholdText(row))}</dd></div>
+        <div class="resource-catalog-sum"><dt>当前记录合计</dt><dd>${esc(sumText(row))}</dd></div>
+        <div><dt>来源与说明</dt><dd><a href="${esc(source.homepage)}" target="_blank" rel="noopener" data-resource-source="${esc(source.id)}">${esc(source.title)}</a><br>${esc(source.publisher)}<br>${esc(source.vintage)}<details><summary>许可与来源说明</summary><p>${esc(source.license)}</p><p>${esc(source.description)}</p></details></dd></div>
       </dl>
-      <a class="resource-catalog-apply" data-resource-link="${esc(row.id)}" href="${esc(resourceCatalogHref(row, currentHash))}" aria-label="在 Energy Advisor 与地图中查看${esc(row.name)}">在 Energy Advisor 与地图中查看</a>
+      <a class="resource-catalog-apply" data-resource-link="${esc(row.id)}" href="${esc(resourceCatalogHref(row, currentHash))}" aria-label="在能源顾问与地图中查看${esc(row.name)}">在能源顾问与地图中查看</a>
     </td></tr>`;
 }
 
 export function renderResourceCatalog(resourceFile, sources, currentHash = "") {
   const model = buildResourceCatalog(resourceFile, sources);
-  return `<section class="resource-catalog" data-resource-catalog data-catalog-count="${model.rows.length}" data-item-count="${model.itemCount}" aria-label="真实资源映射目录">
-    <p>以下 ${model.rows.length} 类、${model.itemCount.toLocaleString("zh-CN")} 条记录严格由生产 <code>resources.json</code> 的 types/items 与 <code>sources.json</code> 派生，保留类型原始顺序，每条恰好一次。</p>
-    <p class="muted">记录数与 mapped-sum 只描述当前映射子集，不是全国总容量、产量或运营设施普查。有限已知值与 null 分列；只有该类型全部记录为有限数值且单位一致时才显示 mapped-sum。MRDS 矿床/地点不是运营矿山，value=null 不填 0。</p>
-    ${model.groups.map((group) => `<section class="resource-catalog-group" data-resource-group="${esc(group.id)}" aria-labelledby="resource-group-${esc(group.id)}"><h3 class="grp" id="resource-group-${esc(group.id)}">${esc(group.name)} · ${esc(group.id)} <span>${group.rows.length}</span></h3>
+  return `<section class="resource-catalog" data-resource-catalog data-catalog-count="${model.rows.length}" data-item-count="${model.itemCount}" aria-label="资源目录">
+    <p>这里汇总 ${model.rows.length} 类、${model.itemCount.toLocaleString("zh-CN")} 条资源记录，可按类型查看数值、单位和来源。</p>
+    <p class="muted">合计只针对当前记录；暂缺数值时不计算合计。矿床与地点记录用于了解资源分布，不代表矿山产量。</p>
+    ${model.groups.map((group) => `<section class="resource-catalog-group" data-resource-group="${esc(group.id)}" aria-labelledby="resource-group-${esc(group.id)}"><h3 class="grp" id="resource-group-${esc(group.id)}">${esc(group.name)} <span>${group.rows.length}</span></h3>
       <table class="resource-catalog-table" aria-label="${esc(group.name)}资源类型"><tbody>${group.rows.map((row) => resourceRow(row, currentHash)).join("")}</tbody></table>
     </section>`).join("")}
   </section>`;

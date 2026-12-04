@@ -203,9 +203,9 @@ try {
   const suzhouCities = combo.options.filter((option) => option.key.startsWith("city:"));
   check("combobox exposes expanded list controls and one synchronized initial active option", combo.expanded === "true" && combo.controls === "search-results"
     && combo.role === "combobox" && combo.autocomplete === "list" && !combo.hidden && combo.listRole === "listbox" && combo.active === "sr-0" && combo.selected.join() === "sr-0", combo);
-  check("Suzhou visibly disambiguates 宿州/安徽 and 苏州/江苏 with both stable IDs", suzhouCities.length === 2
-    && suzhouCities[0].key === `city:${SUZHOU_ANHUI}` && suzhouCities[0].text.includes("宿州") && suzhouCities[0].text.includes("安徽省") && suzhouCities[0].text.includes(SUZHOU_ANHUI)
-    && suzhouCities[1].key === `city:${SUZHOU_JIANGSU}` && suzhouCities[1].text.includes("苏州") && suzhouCities[1].text.includes("江苏省") && suzhouCities[1].text.includes(SUZHOU_JIANGSU), suzhouCities);
+  check("Suzhou visibly disambiguates 宿州/安徽 and 苏州/江苏 with population estimates", suzhouCities.length === 2
+    && suzhouCities[0].key === `city:${SUZHOU_ANHUI}` && suzhouCities[0].text.includes("宿州") && suzhouCities[0].text.includes("安徽省") && suzhouCities[0].text.includes("2.0M")
+    && suzhouCities[1].key === `city:${SUZHOU_JIANGSU}` && suzhouCities[1].text.includes("苏州") && suzhouCities[1].text.includes("江苏省") && suzhouCities[1].text.includes("1.6M"), suzhouCities);
   await desktop.locator("#sr-1").hover();
   combo = await comboboxState(desktop);
   check("pointer movement synchronizes option selection and input aria-activedescendant", combo.active === "sr-1" && combo.selected.join() === "sr-1", combo);

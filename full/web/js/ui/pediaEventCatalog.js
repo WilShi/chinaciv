@@ -8,7 +8,7 @@ const EXPECTED_UNITS = Object.freeze({
 });
 const SORTS = new Set(["original", "time", "id", "place", "province_id", "magnitude", "depth_km"]);
 const SORT_LABELS = {
-  original: "生产文件原始顺序", time: "事件时间", id: "USGS ID", place: "地点", province_id: "province_id",
+  original: "原始顺序", time: "事件时间", id: "USGS 事件编号", place: "地点", province_id: "所属省份代码",
   magnitude: "震级", depth_km: "深度（km）",
 };
 const DEFAULT_VIEW = Object.freeze({
@@ -220,7 +220,7 @@ function externalHref(value) {
 }
 
 function valueText(value) {
-  return value === null ? "null" : String(value);
+  return value === null ? "暂无数据" : String(value);
 }
 
 function sortHeader(field, label, result) {
@@ -231,14 +231,14 @@ function sortHeader(field, label, result) {
 
 function eventRow(event) {
   return `<tr data-event-id="${esc(event.id)}" data-event-year="${event.year}" data-event-magnitude="${event.magnitude === null ? "null" : event.magnitude}" data-event-depth="${event.depth_km === null ? "null" : event.depth_km}">
-    <th scope="row" data-label="USGS ID"><code>${esc(event.id)}</code></th>
+    <th scope="row" data-label="USGS 事件编号"><code>${esc(event.id)}</code></th>
     <td data-label="地点（USGS 原文）" class="event-place">${esc(event.place)}</td>
-    <td data-label="事件时间"><time datetime="${esc(event.time)}">${esc(event.time)}</time><small>year=${event.year}</small></td>
-    <td data-label="province_id"><code>${esc(event.province_id)}</code><small>state=${esc(event.state)}</small></td>
-    <td class="num" data-label="震级 / scale">${esc(valueText(event.magnitude))}<small>magnitude_type=${esc(valueText(event.magnitude_type))}</small></td>
+    <td data-label="事件时间"><time datetime="${esc(event.time)}">${esc(event.time)}</time><small>参考年 ${event.year}</small></td>
+    <td data-label="所属省份代码"><code>${esc(event.province_id)}</code><small>省份简称 ${esc(event.state)}</small></td>
+    <td class="num" data-label="震级与类型">${esc(valueText(event.magnitude))}<small>震级类型 ${esc(valueText(event.magnitude_type))}</small></td>
     <td class="num" data-label="深度（km）">${esc(valueText(event.depth_km))}</td>
-    <td data-label="审核状态 / updated"><code>${esc(event.status)}</code><small>${esc(event.updated)}</small></td>
-    <td data-label="来源"><code>${esc(event.source)}</code></td>
+    <td data-label="记录状态与更新时间"><span>${event.status === "reviewed" ? "已审核" : esc(event.status)}</span><small>${esc(event.updated)}</small></td>
+    <td data-label="数据来源">USGS</td>
   </tr>`;
 }
 
@@ -261,26 +261,26 @@ export function renderEventCatalog(file, sources, currentHash = "", view = {}) {
   const query = model.query, source = model.sources[0], href = externalHref(source.homepage);
   const years = model.years.map((year) => `${year}=${model.byYear[year]}`).join(" · ");
   return `<section class="event-catalog" data-event-catalog data-status="ready" data-event-count="${model.count}" data-source-count="${model.sources.length}" aria-labelledby="event-catalog-title">
-    <div class="event-catalog-head"><h3 class="grp" id="event-catalog-title">USGS 真实物理事件目录 <span>由生产 disasters.json 动态派生</span></h3><a class="event-layer-link" data-event-link="earthquakes" href="${esc(earthquakeLayerHref(currentHash))}">在地图中显示既有 earthquakes 图层</a></div>
-    <p><b>${model.count.toLocaleString("zh-CN")} 条记录</b>，全部稳定 USGS ID 按生产文件顺序保留。固定查询：<b>M≥${query.min_magnitude}</b>、<b>${query.start} 至 ${query.end_exclusive}（排他结束）</b>、<b>${query.lat[0]}–${query.lat[1]}°N / ${query.lon[0]}–${query.lon[1]}°E</b>；只保留落入现有中国省级几何的事件点。</p>
-    <p class="muted">${href ? `<a href="${esc(href)}" target="_blank" rel="noopener" data-event-source="${esc(source.id)}">${esc(source.title)}</a>` : esc(source.title)} · ${esc(source.publisher)} · ${esc(model.vintage)}。年份对账：${esc(years)}。震级使用事件发布的 scale（${esc(model.units.magnitude)}），深度单位为 km；时间与 updated 原样展示记录中的 UTC 字符串，不做本地时区转换，地点保留 USGS 原文。</p>
-    <p class="muted">事件不是灾害声明、损失、死亡或风险等级；deaths / declarations / losses / fema_equivalent 均为 null。地图链接只切换既有图层并保留其他 hash 状态，不选择单个事件、不发明事件 ID URL 或新地点坐标。</p>
+    <div class="event-catalog-head"><h3 class="grp" id="event-catalog-title">USGS 地震事件目录 <span>按时间、地点与震级浏览</span></h3><a class="event-layer-link" data-event-link="earthquakes" href="${esc(earthquakeLayerHref(currentHash))}">在地图中显示地震点位</a></div>
+    <p><b>${model.count.toLocaleString("zh-CN")} 条记录</b>，收录 2020–2024 年、震级 M≥${query.min_magnitude} 且位于中国地图范围内的事件，可按年份、地点与震级筛选。</p>
+    <p class="muted">${href ? `<a href="${esc(href)}" target="_blank" rel="noopener" data-event-source="${esc(source.id)}">${esc(source.title)}</a>` : esc(source.title)} · ${esc(source.publisher)} · ${esc(model.vintage)}。震级与深度沿用 USGS 记录，时间按 UTC 显示，地点保留原文。各年份记录数：${esc(years)}。</p>
+    <p class="muted">伤亡、损失与灾害声明信息暂缺；地图点位用于浏览事件分布。</p>
     <div class="event-controls" role="group" aria-label="地震事件搜索、筛选与排序">
-      <label class="event-search">搜索 USGS ID / place / province_id<input type="search" data-event-search value="${esc(result.query)}" maxlength="200" autocomplete="off" spellcheck="false" aria-controls="event-catalog-table" placeholder="例如：us70006t1x、Zigong、510000"></label>
-      <label>年份<select data-event-year-filter><option value="all">全部真实年份</option>${model.years.map((year) => `<option value="${year}" ${result.year === year ? "selected" : ""}>${year}（${model.byYear[year]}）</option>`).join("")}</select></label>
+      <label class="event-search">搜索事件编号、地点或省份代码<input type="search" data-event-search value="${esc(result.query)}" maxlength="200" autocomplete="off" spellcheck="false" aria-controls="event-catalog-table" placeholder="例如：us70006t1x、Zigong、510000"></label>
+      <label>年份<select data-event-year-filter><option value="all">全部年份</option>${model.years.map((year) => `<option value="${year}" ${result.year === year ? "selected" : ""}>${year}（${model.byYear[year]}）</option>`).join("")}</select></label>
       <label>最小震级<input type="number" data-event-min-magnitude value="${esc(view.minMagnitude ?? "")}" step="any" inputmode="decimal" aria-controls="event-catalog-table"></label>
       <label>最大震级<input type="number" data-event-max-magnitude value="${esc(view.maxMagnitude ?? "")}" step="any" inputmode="decimal" aria-controls="event-catalog-table"></label>
       <label>最小深度（km）<input type="number" data-event-min-depth value="${esc(view.minDepth ?? "")}" step="any" inputmode="decimal" aria-controls="event-catalog-table"></label>
       <label>最大深度（km）<input type="number" data-event-max-depth value="${esc(view.maxDepth ?? "")}" step="any" inputmode="decimal" aria-controls="event-catalog-table"></label>
       <label>排序字段<select data-event-sort>${Object.entries(SORT_LABELS).map(([value, label]) => `<option value="${value}" ${value === result.sort ? "selected" : ""}>${esc(label)}</option>`).join("")}</select></label>
-      <button type="button" class="event-direction" data-event-direction="${result.direction}" aria-label="切换排序方向；当前${result.direction === "desc" ? "降序" : "升序"}，数值 null 始终最后">${result.direction === "desc" ? "降序 ↓" : "升序 ↑"}<small>null 最后 · ties 保持原顺序</small></button>
+      <button type="button" class="event-direction" data-event-direction="${result.direction}" aria-label="切换排序方向；当前${result.direction === "desc" ? "降序" : "升序"}，暂无数据排在后面">${result.direction === "desc" ? "降序 ↓" : "升序 ↑"}<small>暂无数据排在后面 · 同值保持原顺序</small></button>
       <button type="button" class="event-reset" data-event-reset>重置目录</button>
     </div>
     <p class="event-result-status" data-event-result-status role="status" aria-live="polite">匹配 ${result.matched.toLocaleString("zh-CN")} / ${result.total.toLocaleString("zh-CN")} 条目录记录；第 ${result.page} / ${result.pageCount} 页${result.matched ? `，显示第 ${result.start + 1}–${result.end} 条` : ""}。</p>
     <table class="event-catalog-table" id="event-catalog-table" data-event-page="${result.page}" data-event-page-count="${result.pageCount}" data-event-matched="${result.matched}">
-      <caption>生产 USGS 记录；数值排序 null-last，真实 0 与 null 分开</caption>
-      <thead><tr>${sortHeader("id", "USGS ID", result)}${sortHeader("place", "地点（USGS 原文）", result)}${sortHeader("time", "事件时间 / year", result)}${sortHeader("province_id", "province_id / state", result)}${sortHeader("magnitude", "震级 / scale", result)}${sortHeader("depth_km", "深度（km）", result)}<th scope="col">status / updated</th><th scope="col">source</th></tr></thead>
-      <tbody>${result.rows.length ? result.rows.map(eventRow).join("") : `<tr class="event-empty"><td colspan="8">没有符合当前筛选条件的目录记录；这不等于全国无地震，也不表示无灾害、损失或死亡。请修改筛选条件。</td></tr>`}</tbody>
+      <caption>USGS 事件记录；缺失数值排在后面，真实 0 单独保留</caption>
+      <thead><tr>${sortHeader("id", "事件编号", result)}${sortHeader("place", "地点（USGS 原文）", result)}${sortHeader("time", "事件时间 / 年份", result)}${sortHeader("province_id", "所属省份代码 / 简称", result)}${sortHeader("magnitude", "震级 / 类型", result)}${sortHeader("depth_km", "深度（km）", result)}<th scope="col">记录状态 / 更新时间</th><th scope="col">数据来源</th></tr></thead>
+      <tbody>${result.rows.length ? result.rows.map(eventRow).join("") : `<tr class="event-empty"><td colspan="8">没有符合当前筛选条件的记录，请调整筛选条件。</td></tr>`}</tbody>
     </table>
     ${pagination(result)}
   </section>`;
@@ -289,9 +289,9 @@ export function renderEventCatalog(file, sources, currentHash = "", view = {}) {
 export function renderEventStatus(status, error = null) {
   const safe = ["loading", "unavailable", "failed"].includes(status) ? status : "failed";
   const copy = {
-    loading: ["正在加载真实 USGS 事件目录", "通过既有 app.loadData 缓存加载 disasters.json；与地震地图图层共享同一请求。"],
-    unavailable: ["地震事件数据不可用", "disasters.json 返回 null 或 404；目录保持不可用，不生成演示事件。"],
-    failed: ["地震事件数据加载失败", "共享加载器报告失败；不自动重试，也不以空值或 0 代替生产记录。"],
+    loading: ["正在加载 USGS 事件目录", "地震事件数据正在载入。"],
+    unavailable: ["地震事件数据不可用", "地震事件目录暂不可用，请稍后查看。"],
+    failed: ["地震事件数据加载失败", "数据加载失败，请稍后重试。"],
   }[safe];
   return `<section class="event-catalog event-status" data-event-catalog data-status="${safe}" role="status" aria-live="polite"><h3 class="grp">${copy[0]}</h3><p>${copy[1]}</p>${safe === "failed" && error?.message ? `<p class="muted">${esc(error.message)}</p>` : ""}</section>`;
 }

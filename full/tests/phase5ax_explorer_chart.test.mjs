@@ -66,7 +66,7 @@ test("production default model uses every selected row, real schema metadata, ex
   assert.deepEqual(ids(chart.points), selected.filter((row) => Number.isFinite(row.v.population) && Number.isFinite(row.v.gdp)).map((row) => row.id));
   assert.equal(chart.xField, getExplorerField(level, "population")); assert.equal(chart.yField, getExplorerField(level, "gdp"));
   assert.equal(chart.points[0].id, "340000"); assert.equal(chart.points[0].x, 61027171); assert.equal(chart.points[0].y, 5064670);
-  assert.equal(chart.xAxis.source, "指定历史缓存表（普查口径）"); assert.equal(chart.xAxis.year, "2020");
+  assert.equal(chart.xAxis.source, "2020 人口普查数据"); assert.equal(chart.xAxis.year, "2020");
   assert.match(chart.yAxis.scope, /不向其他城市或县级复制/); assertFiniteGeometry(chart);
 });
 

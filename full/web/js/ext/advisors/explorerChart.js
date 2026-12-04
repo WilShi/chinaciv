@@ -149,14 +149,14 @@ export function buildExplorerChartModel(level, state, options = {}) {
 
 function encodingDescription(label, field, value, missing) {
   if (!field) return `${label}=关闭`;
-  const raw = value == null ? "null" : String(value);
+  const raw = value == null ? "暂无数据" : String(value);
   return `${label} ${field.label}=${raw}${field.unit ? ` ${field.unit}` : ""}${missing ? "（缺失/非有限，仅保留 X/Y 点）" : ""}`;
 }
 
 function pointDescription(model, point) {
   if (!point) return "聚焦图表后，用方向键逐点导航，Home/End 跳转，Enter 或空格激活当前点并复用地图选择。";
-  const value = (axis, raw) => `${axis.label}=${raw}${axis.unit ? ` ${axis.unit}` : ""}`;
-  return `${point.name}（${point.id}） · X ${value(model.xAxis, point.x)} · Y ${value(model.yAxis, point.y)} · ${encodingDescription("大小", model.sizeField, point.size, point.sizeMissing)} · ${encodingDescription("颜色", model.colourField, point.colour, point.colourMissing)} · ${point.order + 1}/${model.points.length}`;
+  const value = (axis, raw) => `${axis.label}：${raw}${axis.unit ? ` ${axis.unit}` : ""}`;
+  return `${point.name} · 横轴 ${value(model.xAxis, point.x)} · 纵轴 ${value(model.yAxis, point.y)} · ${encodingDescription("大小", model.sizeField, point.size, point.sizeMissing)} · ${encodingDescription("颜色", model.colourField, point.colour, point.colourMissing)} · 第 ${point.order + 1} / ${model.points.length} 点`;
 }
 
 function encodingLegend(host, kind, field, encoding) {
@@ -164,12 +164,12 @@ function encodingLegend(host, kind, field, encoding) {
   if (!field) return;
   const title = document.createElement("p");
   title.className = "adv-note";
-  title.textContent = `${kind === "size" ? "大小" : "颜色"} · ${field.label}${field.unit ? `（${field.unit}）` : ""} · 仅 linear 原值；${encoding.available} 个有值，${encoding.missing} 个缺失/非有限，缺失不删除 X/Y 点。`;
+  title.textContent = `${kind === "size" ? "大小" : "颜色"} · ${field.label}${field.unit ? `（${field.unit}）` : ""} · 按原始数值显示；${encoding.available} 条有效，${encoding.missing} 条暂缺。`;
   host.appendChild(title);
   if (encoding.empty) {
     const empty = document.createElement("span");
     empty.className = "adv-empty";
-    empty.textContent = "当前可绘制点在此编码字段上全部为 null/非有限；统一使用缺失视觉，不编造色带或大小域。";
+    empty.textContent = "当前可绘制点在此编码字段上均暂缺有效数值，统一使用缺失样式。";
     host.appendChild(empty);
     return;
   }
@@ -194,7 +194,7 @@ function encodingLegend(host, kind, field, encoding) {
   if (encoding.constant) {
     const constant = document.createElement("span");
     constant.className = "adv-note";
-    constant.textContent = "编码字段全同值：所有有值点使用中点大小/颜色，原始值不变。";
+    constant.textContent = "所有有效数值相同：各点使用一致的中点大小或颜色，原始值不变。";
     host.appendChild(constant);
   }
 }
@@ -202,13 +202,13 @@ function encodingLegend(host, kind, field, encoding) {
 export function createExplorerChart(host, { onActivate } = {}) {
   const descriptionId = `explorer-chart-current-${++chartSequence}`;
   host.innerHTML = `<section class="adv-scatter" data-explorer-chart data-status="unavailable">
-    <h4>当前真实结果 · 数值散点图</h4>
-    <p class="adv-note">直接派生当前搜索、过滤与稳定排序的全部结果，不受表格 100 行分页限制。位置不是地图空间分布；不使用伪偏移或绝对值。大小与颜色仅使用 linear 原值，不继承坐标 log。</p>
+    <h4>当前结果 · 数值散点图</h4>
+    <p class="adv-note">图表对应当前搜索、筛选与排序的全部结果，不受表格分页限制。大小与颜色按原始数值显示，便于比较城市差异。</p>
     <div class="adv-axes"><label class="adv-select">X 数值字段 <select data-explorer-chart-x aria-label="散点图 X 数值字段"></select></label>
       <label class="adv-select">Y 数值字段 <select data-explorer-chart-y aria-label="散点图 Y 数值字段"></select></label>
-      <label class="adv-select">坐标 <select data-explorer-chart-scale aria-label="散点图坐标刻度"><option value="linear">linear（保留 0 / 负数）</option><option value="log">log（仅严格大于 0）</option></select></label>
-      <label class="adv-select">大小 <select data-explorer-chart-size aria-label="散点图大小编码"><option value="">none（统一点径）</option></select></label>
-      <label class="adv-select">颜色 <select data-explorer-chart-colour aria-label="散点图颜色编码"><option value="">none（统一颜色）</option></select></label></div>
+      <label class="adv-select">坐标 <select data-explorer-chart-scale aria-label="散点图坐标刻度"><option value="linear">线性刻度（保留 0 和负数）</option><option value="log">对数刻度（仅大于 0）</option></select></label>
+      <label class="adv-select">大小 <select data-explorer-chart-size aria-label="散点图大小编码"><option value="">不设置（统一点径）</option></select></label>
+      <label class="adv-select">颜色 <select data-explorer-chart-colour aria-label="散点图颜色编码"><option value="">不设置（统一颜色）</option></select></label></div>
     <p class="adv-note" role="status" aria-live="polite" data-explorer-chart-summary></p>
     <p class="adv-note" data-explorer-chart-exclusions></p>
     <p class="adv-note" data-explorer-chart-encoding-exclusions></p>
@@ -353,24 +353,24 @@ export function createExplorerChart(host, { onActivate } = {}) {
     section.dataset.sizeMissing = String(model.excluded.size.missing); section.dataset.colourMissing = String(model.excluded.colour.missing);
     canvas.hidden = !model.points.length; canvas.dataset.currentId = ""; cursor = -1;
     $("[data-explorer-chart-summary]").textContent = unavailable
-      ? `当前 ${model.total.toLocaleString("zh-CN")} 条结果，但此层级没有真实 number 字段。`
+      ? `当前 ${model.total.toLocaleString("zh-CN")} 条结果，但此层级没有可用于图表的数值字段。`
       : `当前全部结果 ${model.total.toLocaleString("zh-CN")} 条；可绘制 ${model.points.length.toLocaleString("zh-CN")} 点，排除 ${model.excluded.rows.toLocaleString("zh-CN")} 条；跨全部表格分页。`;
     $("[data-explorer-chart-exclusions]").textContent = unavailable ? "" : [
-      `X 缺失/非有限 ${model.excluded.x.missing}（null ${model.excluded.x.null}，NaN/±Infinity ${model.excluded.x.nonFinite}）`,
-      `Y 缺失/非有限 ${model.excluded.y.missing}（null ${model.excluded.y.null}，NaN/±Infinity ${model.excluded.y.nonFinite}）`,
-      model.scale === "log" ? `log 排除：X 0=${model.excluded.x.zero}、负数=${model.excluded.x.negative}；Y 0=${model.excluded.y.zero}、负数=${model.excluded.y.negative}` : "linear 保留真实 0 和负数；null、NaN、Infinity 不绘制。",
+      `横轴暂缺或无效 ${model.excluded.x.missing} 条`,
+      `纵轴暂缺或无效 ${model.excluded.y.missing} 条`,
+      model.scale === "log" ? `对数刻度仅显示大于 0 的数值；横轴 0 共 ${model.excluded.x.zero} 条、负数 ${model.excluded.x.negative} 条；纵轴 0 共 ${model.excluded.y.zero} 条、负数 ${model.excluded.y.negative} 条。` : "线性刻度保留真实 0 和负数；暂无数据或无效数值不绘制。",
     ].join("；");
     $("[data-explorer-chart-encoding-exclusions]").textContent = [
-      model.sizeField ? `大小 ${model.sizeField.label}：有值 ${model.encoding.size.available}，缺失/非有限 ${model.excluded.size.missing}（null ${model.excluded.size.null}，NaN/±Infinity ${model.excluded.size.nonFinite}）；虚线轮廓表示大小缺失` : "大小编码关闭",
-      model.colourField ? `颜色 ${model.colourField.label}：有值 ${model.encoding.colour.available}，缺失/非有限 ${model.excluded.colour.missing}（null ${model.excluded.colour.null}，NaN/±Infinity ${model.excluded.colour.nonFinite}）；灰色斜线表示颜色缺失` : "颜色编码关闭",
-    ].join("；") + "。编码缺失不删除 X/Y 点。";
-    const axisConstants = [model.xAxis?.constant ? "X 全同值" : "", model.yAxis?.constant ? "Y 全同值" : ""].filter(Boolean).join("、");
-    $("[data-explorer-chart-state]").textContent = model.status === "unavailable" ? "无数值字段，图表保持不可用；表格与 CSV 不受影响。"
+      model.sizeField ? `大小 ${model.sizeField.label}：可显示 ${model.encoding.size.available} 条，暂缺或无效 ${model.excluded.size.missing} 条；虚线轮廓表示大小缺失` : "大小编码关闭",
+      model.colourField ? `颜色 ${model.colourField.label}：可显示 ${model.encoding.colour.available} 条，暂缺或无效 ${model.excluded.colour.missing} 条；灰色斜线表示颜色缺失` : "颜色编码关闭",
+    ].join("；") + "。暂缺大小编码或颜色编码时，仍保留可绘制的城市点。";
+    const axisConstants = [model.xAxis?.constant ? "横轴数值相同" : "", model.yAxis?.constant ? "纵轴数值相同" : ""].filter(Boolean).join("、");
+    $("[data-explorer-chart-state]").textContent = model.status === "unavailable" ? "无数值字段，图表暂不可用；表格与 CSV 不受影响。"
       : model.status === "empty" ? "当前结果为空；没有可绘制记录。"
-        : model.status === "all-missing" ? "没有 X/Y 均为有限值的记录；全 null 或其他非有限值不会转为 0。"
-          : model.status === "no-positive" ? "没有同时满足有限且严格大于 0 的记录；log 的 0 与负数已分别计数并排除。"
-            : model.status === "single" ? "仅 1 个可绘制点；显示域留白不代表新增数据。"
-              : axisConstants ? `${axisConstants}；仅为可见性扩展该轴显示域，原始值不变。` : "每个点均保留稳定 row.id；悬停或聚焦后使用方向键查看原值。";
+        : model.status === "all-missing" ? "没有横轴与纵轴均为有效数值的记录；暂无数据不会转为 0。"
+          : model.status === "no-positive" ? "没有同时满足有效且大于 0 的记录；对数刻度已排除 0 与负数。"
+            : model.status === "single" ? "仅 1 个可绘制点；显示域留白用于突出该点。"
+              : axisConstants ? `${axisConstants}；仅为可见性扩展该轴显示域，原始值不变。` : "每个点对应一条城市记录；悬停或聚焦后使用方向键查看原始数值。";
     let legendHost = $("[data-explorer-chart-legends]");
     if (!model.sizeField && !model.colourField) legendHost?.remove();
     else {

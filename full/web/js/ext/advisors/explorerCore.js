@@ -7,9 +7,9 @@ export const NUMERIC_OPERATORS = [">", ">=", "<", "<=", "=", "!="];
 export const TEXT_OPERATORS = ["=", "!=", "contains"];
 
 export const CHINA_SOCIO = {
-  wikipedia_gdp: { label: "Wikipedia GDP 2024(r)", unit: "百万 CNY", path: "gdp", lens: "gdp", year: "2024(r)", source: "指定 Wikipedia 修订缓存表" },
+  wikipedia_gdp: { label: "Wikipedia GDP 2024(r)", unit: "百万 CNY", path: "gdp", lens: "gdp", year: "2024(r)", source: "Wikipedia 2024 修订数据" },
   nbs_gdp: { label: "NBS 年鉴 GDP 2024", unit: "百万 CNY", path: "nbs_yearbook_2024", lens: "nbs_gdp_2024", year: "2024", source: "NBS《中国统计年鉴2025》" },
-  population_2020: { label: "普查人口 2020", unit: "人", path: "population", lens: "population", year: "2020", source: "指定历史缓存表（普查口径）" },
+  population_2020: { label: "普查人口 2020", unit: "人", path: "population", lens: "population", year: "2020", source: "2020 人口普查数据" },
   year_end_population: { label: "年末人口 2024", unit: "人", path: "year_end_population_2024", lens: "year_end_population_2024", year: "2024", source: "NBS《中国统计年鉴2025》" },
   employment_total: { label: "就业人员 2024 年底", unit: "人", path: "employment_2024.counts.employment_total", year: "2024", source: "NBS《中国统计年鉴2025》C04-03" },
   primary_share: { label: "第一产业就业构成", unit: "比例", path: "employment_2024.shares.employment_primary", pct: true, year: "2024", source: "NBS《中国统计年鉴2025》C04-03" },
@@ -34,7 +34,7 @@ const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
 function field(key, label, type, options = {}) {
   return {
     key, label, type, path: options.path || key, unit: options.unit || "", year: options.year || "不适用",
-    source: options.source || "生产记录", scope: options.scope || "仅当前记录", pct: Boolean(options.pct),
+    source: options.source || "数据记录", scope: options.scope || "仅当前记录", pct: Boolean(options.pct),
   };
 }
 
@@ -42,21 +42,21 @@ function textField(key, label, source, year = "不适用", path = key, scope = "
   return field(key, label, "text", { path, source, year, scope });
 }
 
-function numberField(key, label, unit, source, year, path = key, scope = "仅当前记录；缺失保持 null") {
+function numberField(key, label, unit, source, year, path = key, scope = "仅当前记录；暂无数据不等于 0") {
   return field(key, label, "number", { path, unit, source, year, scope });
 }
 
 function stateFields() {
   const scope = "34 个省级记录各自口径；不向其他城市或县级复制";
   const identity = [
-    textField("name", "中文名称", "DataV / 生产 states.json", "2023", "name", scope),
-    textField("name_en", "英文名称", "生产 states.json", "记录版本", "name_en", scope),
-    textField("abbr", "省级缩写", "生产 states.json", "记录版本", "abbr", scope),
+    textField("name", "中文名称", "DataV 省级区域数据", "2023", "name", scope),
+    textField("name_en", "英文名称", "省级区域数据", "记录版本", "name_en", scope),
+    textField("abbr", "省级缩写", "省级区域数据", "记录版本", "abbr", scope),
     textField("adcode", "省级行政区划代码", "DataV / MCA", "2023", "adcode", scope),
   ];
   const metrics = [
-    numberField("population", "普查人口 2020", "人", "指定历史缓存表（普查口径）", "2020", "population", scope),
-    numberField("gdp", "Wikipedia GDP 2024(r)", "百万 CNY", "指定 Wikipedia 修订缓存表", "2024(r)", "gdp", scope),
+    numberField("population", "普查人口 2020", "人", "2020 人口普查数据", "2020", "population", scope),
+    numberField("gdp", "Wikipedia GDP 2024(r)", "百万 CNY", "Wikipedia 2024 修订数据", "2024(r)", "gdp", scope),
     ...Object.entries(CHINA_SOCIO).filter(([key]) => !["population_2020", "wikipedia_gdp"].includes(key)).map(([key, metric]) => ({
       ...field(key, metric.label, "number", { ...metric, scope }), path: metric.path,
     })),
@@ -70,15 +70,15 @@ function cityFields() {
   return [
     textField("name", "中文名称", "Natural Earth 城市点", "v5.1.2"),
     textField("name_en", "英文名称", "Natural Earth 城市点", "v5.1.2"),
-    textField("id", "Natural Earth 稳定 ID", "Natural Earth 城市点", "v5.1.2"),
-    textField("full", "记录全称", "生产 cities.json", "记录版本"),
-    textField("province_id", "省级 adcode", "审核城市连接", "记录版本"),
+    textField("id", "Natural Earth 记录编号", "Natural Earth 城市点", "v5.1.2"),
+    textField("full", "记录全称", "城市记录", "记录版本"),
+    textField("province_id", "省级行政区代码", "审核城市连接", "记录版本"),
     textField("place_type", "地点类型", "Natural Earth 城市点", "v5.1.2"),
-    numberField("population", "Natural Earth 人口估计", "人", "Natural Earth pop_max", "不同年份", "population", pointScope),
-    numberField("population_min", "Natural Earth 最小人口估计", "人", "Natural Earth pop_min", "不同年份", "population_min", pointScope),
-    numberField("scalerank", "Natural Earth 显示等级", "等级", "Natural Earth scalerank", "v5.1.2", "scalerank", pointScope),
+    numberField("population", "Natural Earth 人口估计", "人", "Natural Earth 人口估计上限", "不同年份", "population", pointScope),
+    numberField("population_min", "Natural Earth 最小人口估计", "人", "Natural Earth 人口估计下限", "不同年份", "population_min", pointScope),
+    numberField("scalerank", "Natural Earth 显示等级", "等级", "Natural Earth 显示等级", "v5.1.2", "scalerank", pointScope),
     textField("official_name", "审核行政区名称", "NBS《中国统计年鉴2025》C25-02", "2024", "official_city.name", officialScope),
-    textField("official_adcode", "审核行政区 adcode", "NBS《中国统计年鉴2025》C25-02", "2024", "official_city.adcode", officialScope),
+    textField("official_adcode", "审核行政区代码", "NBS《中国统计年鉴2025》C25-02", "2024", "official_city.adcode", officialScope),
     numberField("official_gdp", "行政区 GDP 2024", "百万 CNY", "NBS《中国统计年鉴2025》C25-02", "2024", "official_city.gdp_million_cny", officialScope),
     numberField("official_students", "行政区本专科在校生 2024", "人", "NBS《中国统计年鉴2025》C25-02", "2024", "official_city.higher_education_students", officialScope),
     numberField("official_doctors", "行政区医师 2024", "人", "NBS《中国统计年鉴2025》C25-02", "2024", "official_city.doctors", officialScope),
@@ -302,7 +302,7 @@ export function paginateExplorerRows(rows, requestedPage = 1, pageSize = EXPLORE
 }
 
 export function formatExplorerValue(value, definition) {
-  if (value == null || (definition.type === "number" && !Number.isFinite(value))) return "null / 未覆盖";
+  if (value == null || (definition.type === "number" && !Number.isFinite(value))) return "暂无数据";
   if (definition.type === "text") return String(value);
   if (definition.pct) return `${(value * 100).toFixed(2)}%`;
   return Number(value.toFixed(3)).toLocaleString("zh-CN");

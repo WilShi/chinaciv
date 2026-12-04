@@ -131,13 +131,13 @@ try {
   const pop = desktopReports.population;
   check("population report reconciles 31 provinces, 80 Natural Earth points and no growth mode", pop.title === "人口 · 2020 普查" && pop.total === "1.4B 人"
     && pop.context.some((x) => x.includes("31 个")) && pop.context.some((x) => x.includes("80 个 Natural Earth 城市点"))
-    && pop.context.some((x) => x.includes("不生成增长排名")) && pop.modes.length === 0 && pop.tabs.length === 2
+    && pop.context.some((x) => x.includes("不显示增长排名")) && pop.modes.length === 0 && pop.tabs.length === 2
     && pop.tabs.every((x) => !x.disabled) && pop.rows[0].ref === "18" && pop.rows[0].title.includes("126,012,510 人"), pop);
   check("population lens and people advisor are real related targets", JSON.stringify(pop.lenses) === JSON.stringify(["population"])
     && JSON.stringify(pop.advisors) === JSON.stringify(["people"]) && pop.relatedNotes.every((x) => /相关/.test(x) && /并非|不是同一指标/.test(x)), pop.relatedNotes);
   const gold = desktopReports.gold;
   check("GDP report is 2024(r) million CNY with a 31-province board and no per-capita/city mode", gold.title === "GDP · 2024(r)" && gold.total === "¥133.76 万亿"
-    && gold.context.some((x) => x.includes("不计算 2024 GDP ÷ 2020 人口")) && gold.context.some((x) => x.includes("134,031,280 百万 CNY"))
+    && gold.context.some((x) => x.includes("不提供人均 GDP 排名")) && gold.context.some((x) => x.includes("134,031,280 百万 CNY"))
     && gold.tabs[0].label === "省级" && !gold.tabs[0].disabled && gold.tabs[1].disabled && gold.modes.length === 0
     && gold.rows[0].ref === "18" && gold.rows[0].title.includes("14,148,890 百万 CNY") && !gold.text.includes("$"), gold);
   check("GDP has real GDP lens and economy advisor only", JSON.stringify(gold.lenses) === JSON.stringify(["gdp"])

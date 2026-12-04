@@ -88,7 +88,7 @@ test("null suppresses a partial sum while a real zero remains known and additive
   assert.equal(nullRow.knownCount, independentlySummarize(production, "coal_plant").knownCount - 1);
   assert.equal(nullRow.nullCount, 1);
   assert.equal(nullRow.mappedSum, null);
-  assert.ok(renderResourceCatalog(withNull, sources).includes("mapped-sum=null；1 条 null 使合计不可用，不填 0"));
+  assert.ok(renderResourceCatalog(withNull, sources).includes("合计暂不可用；1 条记录暂无数据"));
 
   const withZero = clone();
   withZero.items.find((item) => item.type === "coal_plant").value = 0;
@@ -127,7 +127,8 @@ test("renderer lists seven unique rows with real definitions, counts, caveats, s
   for (const row of model.rows) {
     const markup = html.match(new RegExp(`<tr class="resource-catalog-item" data-resource-row="${row.id}"[\\s\\S]*?<\\/tr>`))?.[0];
     assert.ok(markup, row.id);
-    assert.ok(markup.includes(row.name) && markup.includes(row.description));
+    assert.ok(markup.includes(row.name));
+    assert.ok(row.unit ? markup.includes(`按 ${row.unit} 查看数值`) : markup.includes("暂缺数值不代表 0"));
     assert.ok(markup.includes(`data-item-count="${row.itemCount}"`));
     assert.ok(markup.includes(`data-known-count="${row.knownCount}"`));
     assert.ok(markup.includes(`data-null-count="${row.nullCount}"`));
@@ -136,10 +137,10 @@ test("renderer lists seven unique rows with real definitions, counts, caveats, s
     assert.ok(markup.includes(row.sourceDetails.title) && markup.includes(row.sourceDetails.description));
     assert.ok(markup.includes(`data-resource-link="${row.id}"`));
   }
-  assert.ok(html.includes("不是全国总容量"));
-  assert.ok(html.includes("不是运营矿山"));
-  assert.ok(html.includes("value=null 不填 0"));
-  assert.ok(html.includes("mapped-sum=null"));
+  assert.ok(html.includes("合计只针对当前记录"));
+  assert.ok(html.includes("不代表矿山产量"));
+  assert.ok(html.includes("暂缺数值时不计算合计"));
+  assert.ok(html.includes('data-mapped-sum="null"'));
 });
 
 test("resource hrefs reuse existing advisor/filter keys and preserve complex core/extension state", () => {

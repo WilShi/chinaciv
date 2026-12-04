@@ -1,8 +1,8 @@
 export const CITY_COMPARE_COLUMNS = {
   size: [
-    { key: "population", label: "NE pop_max", unit: "人", year: null },
-    { key: "population_min", label: "NE pop_min", unit: "人", year: null },
-    { key: "population_rank", label: "NE 人口 rank", unit: "", year: null },
+    { key: "population", label: "人口估计上限", unit: "人", year: null },
+    { key: "population_min", label: "人口估计下限", unit: "人", year: null },
+    { key: "population_rank", label: "人口规模排名", unit: "", year: null },
   ],
   official: [
     { key: "gdp_million_cny", label: "行政区 GDP", unit: "百万 CNY", year: 2024 },

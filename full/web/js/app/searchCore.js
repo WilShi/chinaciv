@@ -5,11 +5,11 @@ export const normalizeSearch = (value) => String(value ?? "").normalize("NFKC").
 
 const population = (value) => Number.isFinite(value) ? value : null;
 
-function cityEntry(city, duplicateEnglish) {
+function cityEntry(city) {
   return {
     kind: "city", city, key: `city:${city.id}`, name: city.name, n: normalizeSearch(city.name),
     full: normalizeSearch([city.full, city.name_en, ...(city.aliases || [])].join(" ")),
-    pop: population(city.population), sub: `${city.full || ""}${duplicateEnglish ? ` · ${city.id}` : ""}`, label: city.name,
+    pop: population(city.population), sub: city.full || "", label: city.name,
     englishName: normalizeSearch(city.name_en),
   };
 }
@@ -34,13 +34,8 @@ export function adminEntry(area) {
 }
 
 export function buildSearchEntries({ cities = [], states = [] } = {}) {
-  const englishCounts = new Map();
-  for (const city of cities) {
-    const name = normalizeSearch(city.name_en);
-    if (name) englishCounts.set(name, (englishCounts.get(name) || 0) + 1);
-  }
   const entries = [
-    ...cities.map((city) => cityEntry(city, englishCounts.get(normalizeSearch(city.name_en)) > 1)),
+    ...cities.map((city) => cityEntry(city)),
     ...states.flatMap((state, index) => state ? [stateEntry(state, index)] : []),
   ];
   return deduplicateEntries(entries);

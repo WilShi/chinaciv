@@ -45,7 +45,7 @@ try {
         || (frame.scenario === "mobileShanghai" && decoded.width === 390 && decoded.height === 844));
     const coveragePass = frame.scenario === "desktopLogCities"
       ? state.level === "cities" && chart.x === "scalerank" && chart.y === "population" && chart.scale === "log"
-        && chart.total === 80 && chart.points === 78 && chart.exclusions.includes("X 0=2、负数=0") && chart.inViewport && state.scrollWidth <= 1440
+        && chart.total === 80 && chart.points === 78 && chart.exclusions.includes("横轴 0 共 2 条、负数 0 条") && chart.inViewport && state.scrollWidth <= 1440
       : state.level === "cities" && state.query === " ＳＨＡＮＧＨＡＩ， " && chart.x === "scalerank" && chart.y === "official_gdp"
         && chart.scale === "linear" && chart.status === "single" && chart.total === 1 && chart.points === 1
         && state.selectedCity === "ne-1159151605" && chart.inViewport && state.scrollWidth <= 390;

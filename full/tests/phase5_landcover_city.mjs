@@ -31,7 +31,7 @@ export function createCityAcceptance(config, { check, search, closeCity, jpeg })
     await page.waitForSelector(`[data-city-landcover="${spec.id}"]`, { timeout: 10000 });
     const actual = await page.locator(`[data-city-landcover="${spec.id}"]`).evaluate((el) => ({ cell: Number(el.dataset.cell), valid: Number(el.dataset.validSamples), text: el.innerText }));
     const expected = await page.evaluate((cell) => window.__app.data.land_cover.cells[String(cell)], actual.cell);
-    check(`${spec.en} City View land cover equals the current source aggregate`, actual.cell === spec.cell && actual.valid === expected.valid_samples && (style === "early" || actual.valid > 0) && actual.text.includes("CC BY 4.0") && actual.text.includes("不是行政市") && actual.text.includes(config.provinceText), { actual, expected: { valid_samples: expected.valid_samples, class_shares: expected.class_shares } });
+    check(`${spec.en} City View land cover equals the current source aggregate`, actual.cell === spec.cell && actual.valid === expected.valid_samples && (style === "early" || actual.valid > 0) && actual.text.includes("CC BY 4.0") && actual.text.includes("而非行政市") && actual.text.includes("当前已覆盖部分省级地区"), { actual, expected: { valid_samples: expected.valid_samples, class_shares: expected.class_shares } });
     if (spec.valid) check(`${spec.en} protected samples/tree share are exact`, actual.valid === spec.valid && await page.locator('[data-city-cover-class="10"]').getAttribute("data-share") === String(spec.tree), actual);
     check(`${spec.en} City View has no horizontal page overflow`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     if (captureName) await jpeg(page, captureName);

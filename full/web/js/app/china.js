@@ -1,8 +1,10 @@
-import { displayText } from "../format.js";
-
 // China-specific exact source outlines and a screen-space South China Sea inset.
 // The same production geometry drives the main map and inset. Drawing never edits source rings or statistical nulls.
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const recordText = (value) => String(value ?? "暂无数据")
+  .replace(/\bnull\b/gi, "暂无数据")
+  .replace(/(容量数据年|投运年|业主|位置来源)\s*暂无数据/g, "$1暂缺")
+  .replace(/为\s*暂无数据/g, "暂缺");
 
 export const SOUTH_CHINA_SEA_GAP_KM = 200;
 const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -281,7 +283,7 @@ export function showChinaRecord(app, title, fields, note = "") {
   panel.hidden = false;
   document.body.classList.add("panel-open");
   panel.innerHTML = `<div class="cp-head"><button class="icon-btn cp-close" aria-label="关闭记录">✕</button><div class="cp-kind">资源详情</div><h2>${escapeHtml(title)}</h2></div>
-    <div class="cp-section"><table>${fields.map(([label, value]) => `<tr><th>${escapeHtml(label)}</th><td>${escapeHtml(displayText(value ?? "暂无数据"))}</td></tr>`).join("")}</table>${note ? `<p class="muted">${escapeHtml(displayText(note))}</p>` : ""}<button type="button" data-sources>来源与方法 ›</button></div>`;
+    <div class="cp-section"><table>${fields.map(([label, value]) => `<tr><th>${escapeHtml(label)}</th><td>${escapeHtml(recordText(value))}</td></tr>`).join("")}</table>${note ? `<p class="muted">${escapeHtml(recordText(note))}</p>` : ""}<button type="button" data-sources>来源与方法 ›</button></div>`;
   panel.querySelector(".cp-close").onclick = () => app.clearSelection();
   panel.querySelector("[data-sources]").onclick = () => app.pedia.open("Sources");
 }

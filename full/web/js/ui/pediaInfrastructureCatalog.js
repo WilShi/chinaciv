@@ -4,7 +4,7 @@ const LAYERS = new Set(["roads", "rail", "hubs"]);
 const METRICS = ["passengers", "cargo_tonnes", "movements"];
 const SORTS = new Set(["name", "caac_name", "iata", "icao", "id", "elevation_ft", "rank", ...METRICS]);
 const SORT_LABELS = {
-  name: "英文名", caac_name: "CAAC 审核名", iata: "IATA", icao: "ICAO", id: "稳定 ID",
+  name: "英文名", caac_name: "CAAC 中文名", iata: "IATA", icao: "ICAO", id: "记录编号",
   elevation_ft: "海拔（英尺）", rank: "CAAC 排名", passengers: "旅客（人次）",
   cargo_tonnes: "货邮（吨）", movements: "起降（架次）",
 };
@@ -202,7 +202,7 @@ export function infrastructureLayerHref(layer, currentHash = "") {
 }
 
 function numberText(value, maximumFractionDigits = 3) {
-  return value === null ? "null" : Number(value.toFixed(maximumFractionDigits)).toLocaleString("zh-CN", { maximumFractionDigits });
+  return value === null ? "暂无数据" : Number(value.toFixed(maximumFractionDigits)).toLocaleString("zh-CN", { maximumFractionDigits });
 }
 
 function externalHref(value) {
@@ -226,14 +226,14 @@ function transportSection(model, kind, title, currentHash) {
   const transport = model[kind], source = sourceById(model, "natural_earth_transport");
   return `<section class="infrastructure-transport" data-infrastructure-transport="${kind}" data-link-count="${transport.count}">
     <div class="infrastructure-section-head"><h4>${esc(title)} · ${transport.count.toLocaleString("zh-CN")} 条相邻网格连接</h4>${layerLink(transport.layer, `在地图中显示${title}`, currentHash)}</div>
-    <p>${esc(transport.rule)}</p>
-    <ul class="infrastructure-class-list">${transport.classes.map((definition) => `<li><b>${esc(definition.name)}</b> <code>${esc(definition.id)}</code>：${definition.count.toLocaleString("zh-CN")} 条</li>`).join("")}</ul>
-    <p class="muted">${sourceLink(source, ` data-infrastructure-source="${esc(source.id)}"`)} · ${esc(model.vintage.transport)}。这里只列出概化线生成的既有网格连接，不计算路线长度、旅行时间、流量或 OD。</p>
+    <p>这里展示相邻网格之间的${esc(title)}连接，便于阅读交通分布。</p>
+    <ul class="infrastructure-class-list">${transport.classes.map((definition) => `<li><b>${esc(definition.name)}</b>：${definition.count.toLocaleString("zh-CN")} 条</li>`).join("")}</ul>
+    <p class="muted">${sourceLink(source, ` data-infrastructure-source="${esc(source.id)}"`)} · ${esc(model.vintage.transport)}。概化交通线用于地图浏览，不提供路线规划或旅行时间。</p>
   </section>`;
 }
 
 function changeText(value, previous) {
-  return value === null ? "变化=null（缺失不计算）" : `变化=${numberText(value, 1)}%（沿用 CAAC 原百分比）；上年=${numberText(previous)}`;
+  return value === null ? "同比变化暂缺" : `同比 ${numberText(value, 1)}%；上年 ${numberText(previous)}`;
 }
 
 function metricCell(row, field, label) {
@@ -242,15 +242,20 @@ function metricCell(row, field, label) {
   return `<td class="num infrastructure-metric" data-label="${esc(label)}" data-value="${row[field] === null ? "null" : row[field]}"><b>${numberText(row[field])}</b><small>${esc(changeText(change, previous))}</small></td>`;
 }
 
+const AIRPORT_TYPES = {
+  large_airport: "大型机场", medium_airport: "中型机场", small_airport: "小型机场",
+  heliport: "直升机场", seaplane_base: "水上机场", closed: "已关闭", balloonport: "热气球机场",
+};
+
 function airportRow(row) {
-  const caacName = row.caac_name ?? "null / 未连接 CAAC";
-  const codes = [`IATA=${row.iata ?? "null"}`, `ICAO=${row.icao ?? "null"}`, `ident=${row.ident ?? "null"}`].join(" · ");
+  const caacName = row.caac_name ?? "CAAC 中文名暂缺";
+  const codes = [`IATA ${row.iata ?? "暂缺"}`, `ICAO ${row.icao ?? "暂缺"}`, `机场代码 ${row.ident ?? "暂缺"}`].join(" · ");
   return `<tr data-infrastructure-airport="${esc(row.id)}" data-passengers="${row.passengers === null ? "null" : row.passengers}"
     data-cargo-tonnes="${row.cargo_tonnes === null ? "null" : row.cargo_tonnes}" data-movements="${row.movements === null ? "null" : row.movements}"
     data-statistics-source="${esc(row.statistics_source ?? "null")}">
-    <th scope="row" data-label="机场身份"><span class="infrastructure-airport-name">${esc(caacName)}</span><span class="infrastructure-airport-en">${esc(row.name)}</span>
-      <code>${esc(row.id)}</code><small>${esc(codes)}</small><small>join_method=${esc(row.join_method ?? "null")} · statistics_source=${esc(row.statistics_source ?? "null")} · year=${esc(row.year ?? "null")} · rank=${esc(row.rank ?? "null")}</small></th>
-    <td data-label="OurAirports 属性">${esc(row.type)}<br>海拔=${numberText(row.elevation_ft)} ft<br>hub=${esc(row.hub ?? "null")}</td>
+    <th scope="row" data-label="机场信息"><span class="infrastructure-airport-name">${esc(caacName)}</span><span class="infrastructure-airport-en">${esc(row.name)}</span>
+      <small>${esc(codes)}</small><small>CAAC 数据年份：${esc(row.year ?? "暂缺")} · 排名：${esc(row.rank ?? "暂缺")}</small></th>
+    <td data-label="机场属性">${esc(AIRPORT_TYPES[row.type] || "机场")}<br>海拔 ${numberText(row.elevation_ft)} ft</td>
     ${metricCell(row, "passengers", "2024 旅客（人次）")}${metricCell(row, "cargo_tonnes", "2024 货邮（吨）")}${metricCell(row, "movements", "2024 起降（架次）")}
   </tr>`;
 }
@@ -275,20 +280,20 @@ function airportSection(model, view, currentHash) {
     return `${gap}<button type="button" data-airport-page="${page}" ${page === result.page ? 'aria-current="page"' : ""} aria-label="机场目录第 ${page} 页">${page}</button>`;
   }).join("");
   return `<section class="infrastructure-airports" aria-labelledby="infrastructure-airports-title">
-    <div class="infrastructure-section-head"><h4 id="infrastructure-airports-title">OurAirports 机场目录与 CAAC 2024 审核连接</h4>${layerLink("hubs", "在地图中显示既有机场 hubs 图层", currentHash)}</div>
-    <p><b>${model.airports.length.toLocaleString("zh-CN")}</b> 个 OurAirports 机场身份全部纳入检索；<b>${caac.joinedRecords}</b> 个经审核 IATA 或唯一源中文名连接 CAAC。CAAC joined=${caac.joined} / source_rows=${caac.source_rows}；未匹配源行 ${caac.unmatched.length} 条，其余 ${caac.unjoinedRecords} 个机场统计保持 null，不填 0。</p>
-    <p class="muted">${sourceLink(ourAirports, ' data-infrastructure-source="ourairports"')} · ${esc(model.vintage.airports)}；${sourceLink(caacSource, ' data-infrastructure-source="caac_2024"')} · ${esc(model.vintage.caac)}。旅客单位为人次（不是登机人数），货邮为吨，起降为架次。变化字段保留 CAAC 原百分比定义；缺失时不推算增长。机场链接只切换既有 hubs 图层，不把网格或 CAAC 统计发明为新的归属关系。</p>
-    <p class="muted">${esc(caac.units.passengers)} · ${esc(caac.units.cargo_tonnes)} · ${esc(caac.units.movements)}。${esc(model.airports.find((row) => row.tier_note)?.tier_note || "")}</p>
+    <div class="infrastructure-section-head"><h4 id="infrastructure-airports-title">OurAirports 机场与 CAAC 2024 数据</h4>${layerLink("hubs", "在地图中显示机场点位", currentHash)}</div>
+    <p>这里收录 ${model.airports.length.toLocaleString("zh-CN")} 个 OurAirports 机场，其中 ${caac.joinedRecords} 个已连接 CAAC 2024 统计。其余 ${caac.unjoinedRecords} 个机场的旅客、货邮和起降数据暂缺，缺失不按 0 计算。</p>
+    <p class="muted">${sourceLink(ourAirports, ' data-infrastructure-source="ourairports"')} · ${esc(model.vintage.airports)}；${sourceLink(caacSource, ' data-infrastructure-source="caac_2024"')} · ${esc(model.vintage.caac)}。旅客单位为人次，货邮为吨，起降为架次；暂缺同比数据时不估算变化。</p>
+    <p class="muted">旅客、货邮和起降指标按 CAAC 公布口径展示，可与机场英文名及代码对照阅读。</p>
     <div class="infrastructure-airport-controls" role="group" aria-label="机场搜索与排序">
-      <label>搜索审核中文名 / 英文名 / IATA / ICAO / 稳定 ID<input type="search" data-airport-search value="${esc(result.query)}" maxlength="200" autocomplete="off" spellcheck="false" aria-controls="infrastructure-airport-table" placeholder="例如：上海/浦东、PVG、ZSPD"></label>
+      <label>搜索中文名、英文名、IATA、ICAO 或记录编号<input type="search" data-airport-search value="${esc(result.query)}" maxlength="200" autocomplete="off" spellcheck="false" aria-controls="infrastructure-airport-table" placeholder="例如：上海/浦东、PVG、ZSPD"></label>
       <label>排序字段<select data-airport-sort>${Object.entries(SORT_LABELS).map(([value, label]) => `<option value="${value}" ${value === result.sort ? "selected" : ""}>${esc(label)}</option>`).join("")}</select></label>
-      <button type="button" class="infrastructure-direction" data-airport-direction="${result.direction}" aria-label="切换排序方向；当前${result.direction === "desc" ? "降序" : "升序"}，null 始终最后">${result.direction === "desc" ? "降序 ↓" : "升序 ↑"}<small>null 最后</small></button>
+      <button type="button" class="infrastructure-direction" data-airport-direction="${result.direction}" aria-label="切换排序方向；当前${result.direction === "desc" ? "降序" : "升序"}，暂无数据排在后面">${result.direction === "desc" ? "降序 ↓" : "升序 ↑"}<small>暂无数据排在后面</small></button>
     </div>
     <p class="infrastructure-result-status" data-airport-result-status role="status" aria-live="polite">匹配 ${result.matched.toLocaleString("zh-CN")} / ${result.total.toLocaleString("zh-CN")} 个机场；第 ${result.page} / ${result.pageCount} 页${result.matched ? `，显示第 ${result.start + 1}–${result.end} 条` : ""}。</p>
     <table class="infrastructure-airport-table" id="infrastructure-airport-table" data-airport-page="${result.page}" data-airport-page-count="${result.pageCount}" data-airport-matched="${result.matched}">
-      <caption>生产机场记录；数值排序 null-last，真实 0 与 null 分开</caption>
-      <thead><tr>${sortHeader("name", "机场身份 / 审核连接", result)}<th scope="col">OurAirports 属性</th>${sortHeader("passengers", "2024 旅客（人次）", result)}${sortHeader("cargo_tonnes", "2024 货邮（吨）", result)}${sortHeader("movements", "2024 起降（架次）", result)}</tr></thead>
-      <tbody>${result.rows.length ? result.rows.map(airportRow).join("") : `<tr class="infrastructure-empty"><td colspan="5">没有匹配记录；请修改搜索。生产目录仍包含全部 ${result.total.toLocaleString("zh-CN")} 个机场。</td></tr>`}</tbody>
+      <caption>机场记录；缺失数值排在后面，真实 0 单独保留</caption>
+      <thead><tr>${sortHeader("name", "机场与 CAAC 数据", result)}<th scope="col">机场属性</th>${sortHeader("passengers", "2024 旅客（人次）", result)}${sortHeader("cargo_tonnes", "2024 货邮（吨）", result)}${sortHeader("movements", "2024 起降（架次）", result)}</tr></thead>
+      <tbody>${result.rows.length ? result.rows.map(airportRow).join("") : `<tr class="infrastructure-empty"><td colspan="5">没有匹配记录；请修改搜索。目录仍包含全部 ${result.total.toLocaleString("zh-CN")} 个机场。</td></tr>`}</tbody>
     </table>
     <nav class="infrastructure-pagination" aria-label="机场目录分页"><button type="button" data-airport-page="${Math.max(1, result.page - 1)}" ${result.page <= 1 ? "disabled" : ""}>上一页</button>${pageButtons}<button type="button" data-airport-page="${Math.min(result.pageCount, result.page + 1)}" ${result.page >= result.pageCount ? "disabled" : ""}>下一页</button></nav>
   </section>`;
@@ -297,25 +302,25 @@ function airportSection(model, view, currentHash) {
 function portSection(model) {
   const source = sourceById(model, "nbs_yearbook_2025"), statistics = model.portStatistics;
   return `<section class="infrastructure-ports" aria-labelledby="infrastructure-ports-title">
-    <h4 id="infrastructure-ports-title">NBS 沿海港口名称行 · ${model.ports.length} 个</h4>
-    <p>${sourceLink(source, ' data-infrastructure-source="nbs_yearbook_2025"')} · ${esc(model.vintage.ports)}。逐行保留 source_table、year、tons_10k / tons 与 location_status；万吨换算为公吨，吞吐量不是贸易额。</p>
-    <p class="muted">${esc(statistics.note)}</p>
-    <table class="infrastructure-port-table" data-infrastructure-port-list data-port-count="${model.ports.length}"><caption>NBS ${esc(statistics.source_table)} · ${esc(statistics.year)} 年港口名称行</caption>
-      <thead><tr><th scope="col">港口名称</th><th scope="col">source_table / year</th><th scope="col" class="num">tons_10k（万吨）</th><th scope="col" class="num">tons（公吨）</th><th scope="col">位置审核</th></tr></thead>
+    <h4 id="infrastructure-ports-title">NBS 沿海港口 · ${model.ports.length} 个</h4>
+    <p>${sourceLink(source, ' data-infrastructure-source="nbs_yearbook_2025"')} · ${esc(model.vintage.ports)}。按来源表和年份展示货物吞吐量，并将万吨换算为公吨。</p>
+    <p class="muted">全国总量与 23 个列出港口分别展示；港口位置信息暂缺，地图暂不显示港口点位。</p>
+    <table class="infrastructure-port-table" data-infrastructure-port-list data-port-count="${model.ports.length}"><caption>NBS ${esc(statistics.source_table)} · ${esc(statistics.year)} 年港口数据</caption>
+      <thead><tr><th scope="col">港口名称</th><th scope="col">来源表 / 年份</th><th scope="col" class="num">货物吞吐量（万吨）</th><th scope="col" class="num">货物吞吐量（公吨）</th><th scope="col">位置信息</th></tr></thead>
       <tbody>${model.ports.map((port) => `<tr data-infrastructure-port="${esc(port.id)}" data-tons-10k="${port.tons_10k}" data-tons="${port.tons}" data-location-status="${esc(port.location_status)}">
-        <th scope="row" data-label="港口名称">${esc(port.name)}<code>${esc(port.id)}</code></th><td data-label="source_table / year">${esc(port.source_table)} / ${esc(port.year)}</td>
-        <td class="num" data-label="tons_10k（万吨）">${numberText(port.tons_10k)}</td><td class="num" data-label="tons（公吨）">${numberText(port.tons)}</td>
-        <td data-label="位置审核"><code>${esc(port.location_status)}</code><br>coordinates / cell / x / y = null；不生成地图点</td></tr>`).join("")}</tbody>
+        <th scope="row" data-label="港口名称">${esc(port.name)}</th><td data-label="来源表 / 年份">${esc(port.source_table)} / ${esc(port.year)}</td>
+        <td class="num" data-label="货物吞吐量（万吨）">${numberText(port.tons_10k)}</td><td class="num" data-label="货物吞吐量（公吨）">${numberText(port.tons)}</td>
+        <td data-label="位置信息">位置信息暂缺</td></tr>`).join("")}</tbody>
     </table>
-    <div class="infrastructure-port-totals"><p><b>全国发布控制行（独立，不是逐行之和）</b><br>total_10k_tonnes=${numberText(statistics.total_10k_tonnes)} 万吨；total_tonnes=${numberText(statistics.total_tonnes)} 公吨；year=${esc(statistics.year)}；reviewed_locations=${esc(statistics.reviewed_locations)}。</p>
-      <p><b>23 行列出值之和（另行计算）</b><br>listedSum10kTonnes=${numberText(statistics.listedSum10kTonnes)} 万吨；listedSumTonnes=${numberText(statistics.listedSumTonnes)} 公吨。不得替代上方全国控制。</p></div>
+    <div class="infrastructure-port-totals"><p><b>全国港口总量</b><br>${numberText(statistics.total_10k_tonnes)} 万吨；${numberText(statistics.total_tonnes)} 公吨；统计年份 ${esc(statistics.year)}。</p>
+      <p><b>23 个列出港口合计</b><br>${numberText(statistics.listedSum10kTonnes)} 万吨；${numberText(statistics.listedSumTonnes)} 公吨。全国总量与列出港口合计分别阅读。</p></div>
   </section>`;
 }
 
 export function renderInfrastructureCatalog(file, sources, currentHash = "", view = {}) {
   const model = buildInfrastructureCatalog(file, sources);
-  return `<section class="infrastructure-catalog" data-infrastructure-catalog data-status="ready" data-road-count="${model.counts.roads}" data-rail-count="${model.counts.rail}" data-airport-count="${model.counts.airports}" data-caac-joined="${model.counts.caacJoined}" data-caac-source-rows="${model.counts.caacSourceRows}" data-port-count="${model.counts.ports}" aria-label="真实交通设施目录">
-    <h3 class="grp" id="infrastructure-catalog-title">真实交通设施目录 <span>由生产 infrastructure.json 动态派生</span></h3>
+  return `<section class="infrastructure-catalog" data-infrastructure-catalog data-status="ready" data-road-count="${model.counts.roads}" data-rail-count="${model.counts.rail}" data-airport-count="${model.counts.airports}" data-caac-joined="${model.counts.caacJoined}" data-caac-source-rows="${model.counts.caacSourceRows}" data-port-count="${model.counts.ports}" aria-label="交通设施目录">
+    <h3 class="grp" id="infrastructure-catalog-title">交通设施目录 <span>道路、铁路、机场与港口</span></h3>
     ${transportSection(model, "roads", "道路", currentHash)}${transportSection(model, "rail", "铁路", currentHash)}
     ${airportSection(model, view, currentHash)}${portSection(model)}
   </section>`;
@@ -324,9 +329,9 @@ export function renderInfrastructureCatalog(file, sources, currentHash = "", vie
 export function renderInfrastructureStatus(status, error = null) {
   const safe = ["loading", "unavailable", "failed"].includes(status) ? status : "failed";
   const copy = {
-    loading: ["正在加载真实交通设施目录", "通过既有 app.loadData 缓存加载 infrastructure.json；不会另发无缓存请求。"],
-    unavailable: ["交通设施数据不可用", "infrastructure.json 返回 null 或 404；机场、港口与道路目录保持不可用，不生成演示记录。"],
-    failed: ["交通设施数据加载失败", "共享加载器报告失败；不自动重试，也不以空值或 0 代替生产记录。"],
+    loading: ["正在加载交通设施目录", "道路、铁路、机场与港口数据正在载入。"],
+    unavailable: ["交通设施数据不可用", "交通设施目录暂不可用，请稍后查看。"],
+    failed: ["交通设施数据加载失败", "数据加载失败，请稍后重试。"],
   }[safe];
   return `<section class="infrastructure-catalog infrastructure-status" data-infrastructure-catalog data-status="${safe}" role="status" aria-live="polite"><h3 class="grp">${copy[0]}</h3><p>${copy[1]}</p>${safe === "failed" && error?.message ? `<p class="muted">${esc(error.message)}</p>` : ""}</section>`;
 }

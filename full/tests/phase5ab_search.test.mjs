@@ -60,14 +60,14 @@ test("Chinese, reviewed English aliases, abbreviations and production adcodes re
   assert.equal(ids(rankSearchEntries(entries, "Ningbo"))[0], "ne-1159149925");
 });
 
-test("Suzhou keeps both reviewed Natural Earth records and explicit province/ID disambiguation", () => {
+test("Suzhou keeps both reviewed Natural Earth records with province and population disambiguation", () => {
   const results = rankSearchEntries(productionEntries(), "suzhou").filter((entry) => entry.kind === "city" && entry.englishName === "suzhou");
   assert.deepEqual(ids(results), ["ne-1159149795", "ne-1159149145"]);
   assert.deepEqual(results.map((entry) => entry.label), ["宿州", "苏州"]);
   assert.match(results[0].sub, /安徽省/);
-  assert.match(results[0].sub, /ne-1159149795/);
   assert.match(results[1].sub, /江苏省/);
-  assert.match(results[1].sub, /ne-1159149145/);
+  assert.doesNotMatch(results[0].sub + results[1].sub, /ne-\d+/);
+  assert.notEqual(results[0].pop, results[1].pop);
   assert.notEqual(results[0].city, results[1].city);
 });
 

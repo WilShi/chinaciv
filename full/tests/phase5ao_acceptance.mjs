@@ -5,7 +5,6 @@ import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { displayText } from "../web/js/format.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.resolve(process.env.CHINACIV_OUT || path.join(ROOT, "out", "progress", "phase5ao"));
@@ -154,9 +153,11 @@ try {
     && state.rows.every((row) => row.cell === 8635 && production.get(row.id)?.index === row.index && production.get(row.id)?.item.cell === row.cell), brief(state));
   check("values, units, source/id/type/province/cell/detail and MRDS null semantics reconcile to production", state.rows.every((row) => {
     const item = production.get(row.id).item;
-    const text = row.text.replace(/\s+/g, " "), detail = displayText(item.detail).replace(/\s+/g, " ");
-    return row.value === item.value && row.type === item.type && text.includes(item.source) && text.includes(item.id)
-      && text.includes(item.type) && text.includes(item.province_id) && text.includes(`地图网格 #${item.cell}`) && text.includes(detail);
+    const text = row.text.replace(/\s+/g, " "), detail = item.detail.replace(/\bnull\b/gi, "暂无数据")
+      .replace(/(容量数据年|投运年|业主|位置来源)\s*暂无数据/g, "$1暂缺").replace(/为\s*暂无数据/g, "暂缺").replace(/\s+/g, " ");
+    const type = resources.types.find((entry) => entry.id === item.type), source = item.source === "wri_power" ? "WRI" : "USGS MRDS";
+    return row.value === item.value && row.type === item.type && text.includes(type.name) && text.includes(source)
+      && text.includes(item.province_id) && text.includes(`地图网格 #${item.cell}`) && text.includes(detail);
   }) && state.rows.slice(0, 3).every((row) => row.text.includes("MW"))
     && state.rows.slice(3).every((row) => row.value === null && row.text.includes("暂无数据"))
     && state.text.includes("MRDS 展示矿床与地点记录") && state.text.includes("不提供可合计的矿山产量"), state.rows);

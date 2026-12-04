@@ -166,16 +166,16 @@ try {
   check("desktop live catalog reconciles 851 production records while rendering a bounded page", catalog.status === "ready"
     && catalog.events === production.events.length && catalog.events === 851 && catalog.sources === 1 && catalog.rows === 25
     && catalog.loaderStatus === "ready" && catalog.productionReference === production.events[0].id
-    && catalog.text.includes("M≥4.5") && catalog.text.includes("2020-01-01 至 2025-01-01（排他结束）")
-    && catalog.text.includes("17–55°N / 72–136°E") && catalog.text.includes("现有中国省级几何")
-    && catalog.text.includes("事件发布的 scale") && catalog.text.includes("deaths / declarations / losses / fema_equivalent 均为 暂无数据"), { ...catalog, text: undefined });
+    && catalog.text.includes("M≥4.5") && catalog.text.includes("2020–2024")
+    && catalog.text.includes("中国地图范围内") && catalog.text.includes("震级与深度沿用 USGS 记录")
+    && catalog.text.includes("伤亡、损失与灾害声明信息暂缺"), { ...catalog, text: undefined });
   const first = await page.locator('[data-event-id="us70006t1x"]').evaluate((row) => ({ text: row.innerText,
     year: row.dataset.eventYear, magnitude: row.dataset.eventMagnitude, depth: row.dataset.eventDepth }));
   check("desktop first row exposes exact real USGS fields without locale conversion", first.year === String(production.events[0].year)
     && first.magnitude === String(production.events[0].magnitude) && first.depth === String(production.events[0].depth_km)
     && first.text.includes(production.events[0].time) && first.text.includes(production.events[0].updated)
-    && first.text.includes(production.events[0].place) && first.text.includes("magnitude_type=mb")
-    && first.text.includes("510000") && first.text.includes("reviewed") && first.text.includes("usgs_earthquakes"), first);
+    && first.text.includes(production.events[0].place) && first.text.includes("震级类型 mb")
+    && first.text.includes("510000") && first.text.includes("已审核") && first.text.includes("USGS"), first);
   check("map and Almanac share exactly one cached disasters request", disasterRequests.length === 1, disasterRequests);
 
   for (const query of ["us70006t1x", "Zigong", "510000"]) {
@@ -216,7 +216,7 @@ try {
   await search(page, `<img src=x onerror="window.__phase5ayXss=1">`);
   check("illegal/XSS search stays text, produces no records and clearly is not a national zero", await page.evaluate(() => document.querySelectorAll("[data-event-id]").length === 0
     && !window.__phase5ayXss && !document.querySelector('#pedia-body img[src="x"]') && document.querySelector("[data-event-search]").value.includes("<img")
-    && document.querySelector(".event-empty").innerText.includes("这不等于全国无地震")));
+    && document.querySelector(".event-empty").innerText.includes("没有符合当前筛选条件的记录")));
   await reset(page);
   await page.evaluate(() => {
     window.__phase5aySourceClicks = [];
@@ -229,7 +229,7 @@ try {
   check("real USGS source link is clickable with exact URL and safe external target", await page.evaluate((expected) => window.__phase5aySourceClicks.some((row) => row.href === expected.homepage && row.target === "_blank" && row.rel.split(/\s+/).includes("noopener")), sources.find((source) => source.id === "usgs_earthquakes")));
   check("all catalog operations reuse the one cached request", disasterRequests.length === 1, disasterRequests);
   await prepareCapture(page, "desktopEvent");
-  await captureFinal(page, jpegNames[0], "desktopEvent", ["us70006t1x", "41 km SE of Zigong, China", "2020-01-01T03:01:58.092Z", "magnitude_type=mb"]);
+  await captureFinal(page, jpegNames[0], "desktopEvent", ["us70006t1x", "41 km SE of Zigong, China", "2020-01-01T03:01:58.092Z", "震级类型 mb"]);
   await page.close();
 
   for (const definition of PEDIA_PAGES) {
@@ -322,9 +322,9 @@ try {
       touchControls: controls.every((control) => control.getBoundingClientRect().height >= 44) };
   });
   check("mobile maximum-magnitude row is readable and all controls are touch-sized", mobileRow.noOverflow && mobileRow.touchControls
-    && mobileRow.text.includes("15 km S of Hualien City, Taiwan") && mobileRow.text.includes("7.4") && mobileRow.text.includes("magnitude_type=mww"), mobileRow);
+    && mobileRow.text.includes("15 km S of Hualien City, Taiwan") && mobileRow.text.includes("7.4") && mobileRow.text.includes("震级类型 mww"), mobileRow);
   await prepareCapture(touch, "mobileEvent");
-  await captureFinal(touch, jpegNames[1], "mobileEvent", ["us7000m9g4", "15 km S of Hualien City, Taiwan", "7.4", "magnitude_type=mww"]);
+  await captureFinal(touch, jpegNames[1], "mobileEvent", ["us7000m9g4", "15 km S of Hualien City, Taiwan", "7.4", "震级类型 mww"]);
   await touch.close();
 
   const delayed = await browser.newContext({ viewport: { width: 1000, height: 800 }, reducedMotion: "reduce" });
@@ -342,7 +342,7 @@ try {
   releaseDisasters();
   await loading.waitForFunction(() => window.__app.dataStatus.disasters === "ready" && window.__app.data.disasters?.events.length === 851);
   check("page switch prevents the stale response from replacing the Sources page", await loading.evaluate(() => window.__app.pedia.page === "sources"
-    && !document.querySelector("[data-event-catalog]") && document.querySelector("#pedia-body").innerText.includes("数据来源与资料校验")));
+    && !document.querySelector("[data-event-catalog]") && document.querySelector("#pedia-body").innerText.includes("数据来源与缓存校验")));
   await loading.locator('#pedia-nav [data-slug="events"]').click();
   await loading.waitForSelector('[data-event-catalog][data-status="ready"]');
   check("returning to Events renders the cached ready response without another request", delayedRequests === 1

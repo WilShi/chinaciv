@@ -1,4 +1,4 @@
-import { esc, displayText } from "../../format.js";
+import { esc } from "../../format.js";
 import { glyph } from "../../ui/icon.js";
 import { currentCityHost, mountSectionNavigation } from "./navigation.js";
 import { optionalDataState } from "./sections.js";
@@ -9,6 +9,11 @@ import { buildCityCompare, normalizeCityCompareSet } from "./cityCompare.js";
 import { chinaDistrictsHtml } from "./districts.js";
 import { chinaCitizensHtml, mountChinaCitizens } from "./citizenCensus.js";
 
+const resourceDetailText = (value) => String(value)
+  .replace(/\bnull\b/gi, "暂无数据")
+  .replace(/(容量数据年|投运年|业主|位置来源)\s*暂无数据/g, "$1暂缺")
+  .replace(/为\s*暂无数据/g, "暂缺");
+const resourceSourceName = (source) => source === "wri_power" ? "WRI" : source === "usgs_mrds" ? "USGS MRDS" : "来源记录";
 const num = (value, unit = "") => value == null || !Number.isFinite(value) ? "暂无数据" : `${Number(value.toFixed(3)).toLocaleString("zh-CN")}${unit ? ` ${unit}` : ""}`;
 const share = (value) => value == null ? "暂无数据" : `${(value * 100).toFixed(2)}%`;
 
@@ -41,7 +46,7 @@ function compareHtml(city, peers, set) {
   const rows = model.rows.map((row) => {
     const identity = row.current
       ? `<b class="cv-cmp-n">${esc(row.name)}</b><small>当前城市 · ${esc(row.nameEn)}</small>`
-      : `<button type="button" class="cv-cmp-n" data-peer="${esc(row.id)}" title="在 City View 打开 ${esc(row.full)}" aria-label="在 City View 打开 ${esc(row.full)}">${esc(row.name)}</button><small>NE peer · ${esc(row.nameEn)}</small>`;
+      : `<button type="button" class="cv-cmp-n" data-peer="${esc(row.id)}" title="在 City View 打开 ${esc(row.full)}" aria-label="在 City View 打开 ${esc(row.full)}">${esc(row.name)}</button><small>对照城市 · ${esc(row.nameEn)}</small>`;
     const values = model.columns.map((column) => {
       const value = row.values[column.key], missing = value == null;
       const ratio = missing ? 0 : Math.min(1, Math.abs(value) / model.maxima[column.key]);
@@ -49,7 +54,7 @@ function compareHtml(city, peers, set) {
     }).join("");
     return `<div class="cv-cmp-r cv-cmp-cn-r${row.current ? " me" : ""}" role="row"${row.current ? ` data-current-city="${esc(row.id)}" aria-current="true"` : ""}><span role="cell">${identity}</span>${values}</div>`;
   }).join("");
-  return `<div class="cv-cmp cv-cmp-cn" role="table" aria-label="${esc(city.name)}与既有 NE 人口 peers" aria-describedby="cv-compare-method"><div class="cv-cmp-r cv-cmp-cn-r cv-cmp-h" role="row"><span role="columnheader">城市 / NE peer</span>${model.columns.map((column) => `<span role="columnheader" data-compare-column="${esc(column.key)}"><b>${esc(column.label)}</b><small>${column.year ? `${column.year} · ` : ""}${esc(column.unit || "排名")}</small></span>`).join("")}</div>${rows}</div>`;
+  return `<div class="cv-cmp cv-cmp-cn" role="table" aria-label="${esc(city.name)}城市人口对照" aria-describedby="cv-compare-method"><div class="cv-cmp-r cv-cmp-cn-r cv-cmp-h" role="row"><span role="columnheader">城市 / 对照城市</span>${model.columns.map((column) => `<span role="columnheader" data-compare-column="${esc(column.key)}"><b>${esc(column.label)}</b><small>${column.year ? `${column.year} · ` : ""}${esc(column.unit || "排名")}</small></span>`).join("")}</div>${rows}</div>`;
 }
 
 function compareMethod(set) {
@@ -67,7 +72,7 @@ function landcoverHtml(city, data, failed = false) {
     const code = String(row.source_class), share = cell.class_shares[code], count = cell.class_counts[code];
     return `<tr data-city-cover-class="${code}" data-share="${share}"><td>${esc(row.name)}</td><td>${count.toLocaleString("zh-CN")}</td><td>${(share * 100).toFixed(4)}%</td></tr>`;
   }).join("");
-  return `<div data-city-landcover="${esc(city.id)}" data-cell="${city.cell}" data-valid-samples="${cell.valid_samples}"><p class="cv-lead">ESA WorldCover 2021 · 城市所在 25 km 网格</p><p class="cv-note">当前已覆盖部分省级地区；10 m 源栅格按 250 m 中心抽样。有效样本 ${cell.valid_samples.toLocaleString("zh-CN")}；无数据类别不计入份额。这里展示网格近似值，而非行政市土地面积。</p><table class="cv-official-table"><thead><tr><th>土地类别</th><th>有效样本</th><th>份额</th></tr></thead><tbody>${rows}</tbody></table><p class="cv-note">牧场数据暂缺。永久水体保留源类别。${esc(displayText(data.attribution))} · CC BY 4.0。</p></div>`;
+  return `<div data-city-landcover="${esc(city.id)}" data-cell="${city.cell}" data-valid-samples="${cell.valid_samples}"><p class="cv-lead">ESA WorldCover 2021 · 城市所在 25 km 网格</p><p class="cv-note">当前已覆盖部分省级地区；10 m 源栅格按 250 m 中心抽样。有效样本 ${cell.valid_samples.toLocaleString("zh-CN")}；无数据类别不计入份额。这里展示网格近似值，而非行政市土地面积。</p><table class="cv-official-table"><thead><tr><th>土地类别</th><th>有效样本</th><th>份额</th></tr></thead><tbody>${rows}</tbody></table><p class="cv-note">牧场数据暂缺。永久水体保留源类别。${esc(data.attribution)} · CC BY 4.0。</p></div>`;
 }
 
 function resourcesHtml(m) {
@@ -82,8 +87,8 @@ function resourcesHtml(m) {
     const value = resourceValue(item, type, compact) || "暂无数据";
     return `<button type="button" class="cv-site" data-site="${index}" data-resource-id="${esc(site.id)}" data-resource-index="${site.index}" data-resource-cell="${site.cell}" data-resource-type="${esc(site.type?.id || item.type)}" data-resource-value="${item.value ?? ""}" aria-label="在地图定位并高亮 ${esc(item.name)}">
       <span class="cv-med" style="--bg:${esc(type?.color || "#3a4a5e")}">${glyph(type, 16)}</span>
-      <span class="cv-site-t"><b>${esc(item.name)}</b><small>${esc(type?.name || item.type)} · ${esc(item.source)} · 所属省份 ${esc(site.province)} · 地图网格 #${site.cell}</small><small>记录编号：${esc(item.id)} · 资源类型：${esc(item.type)}</small>
-        ${item.detail ? `<small class="cv-site-d">${esc(displayText(item.detail))}</small>` : ""}</span>
+      <span class="cv-site-t"><b>${esc(item.name)}</b><small>${esc(type?.name || "资源记录")} · ${esc(resourceSourceName(item.source))} · 所属省份 ${esc(site.province)} · 地图网格 #${site.cell}</small>
+        ${item.detail ? `<small class="cv-site-d">${esc(resourceDetailText(item.detail))}</small>` : ""}</span>
       <span class="cv-site-v">${esc(value)}<i aria-hidden="true">›</i></span>
     </button>`;
   }).join("");
@@ -101,9 +106,9 @@ export function renderChinaCity(el, m, h, generation) {
     `<section class="cv-sec" data-sec="economy"><h3>经济 · 严格分列</h3>${economyHtml(city, state)}</section>`,
     `<section class="cv-sec" data-sec="workforce"><h3>就业 · 省级同年构成</h3>${workforceHtml(state)}</section>`,
     `<section class="cv-sec cv-resources" data-sec="resources"><h3>资源 · 同一25 km网格</h3><div data-resources data-optional-state="${m.resourcesAvailable ? "ready" : "unavailable"}">${resourcesHtml(m)}</div></section>`,
-    `<section class="cv-sec" data-sec="compare"><h3>比较 · 两组指标</h3><p class="cv-lead">切换指标，对照当前城市与其他城市。</p><div class="cv-seg" role="group" aria-label="比较指标口径"><button type="button" data-compare-set="size" aria-pressed="${m.compareSet !== "official"}">NE 人口规模</button><button type="button" data-compare-set="official" aria-pressed="${m.compareSet === "official"}">NBS 2024 行政区</button></div><div data-compare data-compare-set="${m.compareSet === "official" ? "official" : "size"}"></div><p class="cv-note" id="cv-compare-method" data-compare-method></p></section>`,
+    `<section class="cv-sec" data-sec="compare"><h3>比较 · 两组指标</h3><p class="cv-lead">切换指标，对照当前城市与其他城市。</p><div class="cv-seg" role="group" aria-label="比较指标口径"><button type="button" data-compare-set="size" aria-pressed="${m.compareSet !== "official"}">人口规模</button><button type="button" data-compare-set="official" aria-pressed="${m.compareSet === "official"}">NBS 2024 行政区</button></div><div data-compare data-compare-set="${m.compareSet === "official" ? "official" : "size"}"></div><p class="cv-note" id="cv-compare-method" data-compare-method></p></section>`,
   ];
-  el.innerHTML = `<div class="sheet-grip cv-grip" aria-hidden="true"></div><header class="cv-head"><button class="icon-btn cv-close" data-close aria-label="关闭 City View">✕</button><div class="cv-kind">City View · 城市与区域背景</div><h2 class="cv-name" tabindex="-1">${city.capital ? "★ " : ""}${esc(city.name)}</h2><p>${esc(city.full)}</p><div class="chips">${m.states.map((s) => `<button class="chip" data-state="${s.index}">${esc(s.name)}</button>`).join("")}</div></header><nav class="cv-tabs">${tabs.map(([id, label]) => `<button data-tab="${id}">${label}</button>`).join("")}</nav>${sections.join("")}<div class="cv-foot">来源：Natural Earth；NBS 2025 年鉴与 2020 人口普查核验表；WRI v1.3.0 / USGS MRDS 映射记录。 <a href="#" data-pedia>来源与方法 ›</a></div>`;
+  el.innerHTML = `<div class="sheet-grip cv-grip" aria-hidden="true"></div><header class="cv-head"><button class="icon-btn cv-close" data-close aria-label="关闭 City View">✕</button><div class="cv-kind">City View · 城市与区域背景</div><h2 class="cv-name" tabindex="-1">${city.capital ? "★ " : ""}${esc(city.name)}</h2><p>${esc(city.full)}</p><div class="chips">${m.states.map((s) => `<button class="chip" data-state="${s.index}">${esc(s.name)}</button>`).join("")}</div></header><nav class="cv-tabs">${tabs.map(([id, label]) => `<button data-tab="${id}">${label}</button>`).join("")}</nav>${sections.join("")}<div class="cv-foot">来源：Natural Earth；NBS 2025 年鉴与 2020 人口普查核验表；WRI v1.3.0 / USGS MRDS 资源记录。 <a href="#" data-pedia>来源与方法 ›</a></div>`;
   el.scrollTop = 0;
   el.querySelector("[data-close]").onclick = () => h.onClose();
   el.querySelectorAll("[data-state]").forEach((button) => (button.onclick = () => h.onState(+button.dataset.state)));

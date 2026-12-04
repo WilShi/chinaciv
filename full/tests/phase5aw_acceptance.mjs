@@ -211,7 +211,7 @@ try {
     && pudong.cargo === String(production.airports[0].cargo_tonnes) && pudong.movements === String(production.airports[0].movements)
     && pudong.source === "caac_2024" && pudong.text.includes("上海/浦东") && pudong.text.includes("PVG") && pudong.text.includes("ZSPD")
     && pudong.text.includes("76,787,039") && pudong.text.includes("3,778,331.004") && pudong.text.includes("528,074")
-    && pudong.text.includes("人次") === false && pudong.text.includes("变化=41%"), pudong);
+    && pudong.text.includes("人次") === false && pudong.text.includes("同比 41%"), pudong);
   check("the shared cached loader made exactly one infrastructure request despite map and Almanac consumers", infrastructureRequests.length === 1, infrastructureRequests);
 
   for (const query of ["上海/浦东", "Shanghai Pudong International", "pvg", "zspd", "ourairports-27223"]) {
@@ -224,7 +224,7 @@ try {
   const unjoined = await page.locator('[data-infrastructure-airport="ourairports-27190"]').evaluate((row) => ({ text: row.innerText,
     passengers: row.dataset.passengers, cargo: row.dataset.cargoTonnes, movements: row.dataset.movements, source: row.dataset.statisticsSource }));
   check("real unjoined Hailar airport shows null rather than zero for every CAAC statistic", unjoined.passengers === "null" && unjoined.cargo === "null"
-    && unjoined.movements === "null" && unjoined.source === "null" && unjoined.text.includes("缺失不计算") && !unjoined.text.includes("data-passengers=\"0\""), unjoined);
+    && unjoined.movements === "null" && unjoined.source === "null" && unjoined.text.includes("同比变化暂缺") && !unjoined.text.includes("data-passengers=\"0\""), unjoined);
   await search(page, `<img src=x onerror="window.__phase5awXss=1">`);
   check("illegal/XSS search stays text, produces no record and injects no element", await page.evaluate(() => document.querySelectorAll("[data-infrastructure-airport]").length === 0
     && !window.__phase5awXss && !document.querySelector('#pedia-body img[src="x"]') && document.querySelector("[data-airport-search]").value.includes("<img")));
@@ -257,9 +257,9 @@ try {
     && ports.every((row, index) => row.id === production.ports[index].id && row.tons10k === production.ports[index].tons_10k
       && row.tons === production.ports[index].tons && row.location === production.ports[index].location_status
       && row.text.includes(production.ports[index].name) && row.text.includes(production.ports[index].source_table)
-      && row.text.includes(String(production.ports[index].year)) && row.text.includes("coordinates / cell / x / y = 暂无数据")), ports.slice(0, 3));
-  check("port UI separates listed sum from national control and offers no port map operation", await page.locator(".infrastructure-ports").evaluate((section) => section.innerText.includes("全国发布控制行（独立，不是逐行之和）")
-    && section.innerText.includes("23 行列出值之和（另行计算）") && !section.querySelector("[data-infrastructure-link]") && !document.querySelector('[data-infrastructure-link="ports"]')));
+      && row.text.includes(String(production.ports[index].year)) && row.text.includes("位置信息暂缺")), ports.slice(0, 3));
+  check("port UI separates listed sum from national control and offers no port map operation", await page.locator(".infrastructure-ports").evaluate((section) => section.innerText.includes("全国港口总量")
+    && section.innerText.includes("23 个列出港口合计") && !section.querySelector("[data-infrastructure-link]") && !document.querySelector('[data-infrastructure-link="ports"]')));
   await page.evaluate(() => {
     window.__phase5awSourceClicks = [];
     document.getElementById("pedia-body").addEventListener("click", (event) => {
@@ -354,7 +354,7 @@ try {
   releaseInfrastructure();
   await loading.waitForFunction(() => window.__app.dataStatus.infrastructure === "ready" && window.__app.data.infrastructure?.airports.length === 585);
   check("page switch prevents the stale response from replacing the Sources page", await loading.evaluate(() => window.__app.pedia.page === "sources"
-    && !document.querySelector("[data-infrastructure-catalog]") && document.querySelector("#pedia-body").innerText.includes("数据来源与资料校验")));
+    && !document.querySelector("[data-infrastructure-catalog]") && document.querySelector("#pedia-body").innerText.includes("数据来源与缓存校验")));
   await loading.locator('#pedia-nav [data-slug="resources"]').click();
   await loading.waitForSelector('[data-infrastructure-catalog][data-status="ready"]');
   check("returning to Resources renders the cached ready response without another request", delayedRequests === 1

@@ -184,7 +184,7 @@ try {
   let chart = await chartState(page);
   check("after adds one bounded canvas fed by all 34 current province results with 31 real points and 3 null exclusions", chart.canvasNodes === 1
     && chart.total === 34 && chart.points === 31 && chart.x === "population" && chart.y === "gdp" && chart.scale === "linear"
-    && chart.summary.includes("排除 3") && chart.exclusions.includes("暂无数据 3") && chart.exclusions.includes("线性刻度 保留真实 0 和负数"), chart);
+    && chart.summary.includes("排除 3") && chart.exclusions.includes("横轴暂缺或无效 3 条") && chart.exclusions.includes("线性刻度保留真实 0 和负数"), chart);
   check("X/Y selectors contain only actual numeric schema fields", await page.locator("[data-explorer-chart-x] option").evaluateAll((nodes) => nodes.map((node) => node.value))
     .then((keys) => keys.length === 18 && !keys.includes("name") && keys.includes("population") && keys.includes("age60"))
     && await page.locator("[data-explorer-chart-y] option").count() === 18);
@@ -219,7 +219,7 @@ try {
   chart = await chartState(page);
   check("search produces an explicit single-point state", chart.total === 1 && chart.points === 1 && chart.status === "single" && chart.state.includes("仅 1 个"), chart);
   await hoverSinglePoint(page);
-  check("hover shows Chinese name and original X/Y values with units", (await page.locator("[data-explorer-chart-current]").textContent()).includes("广东省（440000）")
+  check("hover shows Chinese name and original X/Y values with units", (await page.locator("[data-explorer-chart-current]").textContent()).includes("广东省 · 横轴")
     && (await page.locator("[data-explorer-chart-current]").textContent()).includes("year_end_population") === false
     && (await page.locator("[data-explorer-chart-current]").textContent()).includes("人")
     && (await page.locator("[data-explorer-chart-current]").textContent()).includes("百万 CNY"), await page.locator("[data-explorer-chart-current]").textContent());
@@ -237,7 +237,7 @@ try {
   await page.locator("[data-explorer-query]").fill(""); await clearFilter(page);
   await configureChart(page, "population", "gdp");
   chart = await chartState(page);
-  check("clearing search/filter restores all province chart exclusions without changing real nulls", chart.total === 34 && chart.points === 31 && chart.exclusions.includes("暂无数据 3"), chart);
+  check("clearing search/filter restores all province chart exclusions without changing real nulls", chart.total === 34 && chart.points === 31 && chart.exclusions.includes("横轴暂缺或无效 3 条"), chart);
 
   await page.locator("[data-explorer-level]").selectOption("counties");
   await configureChart(page, "source_polygon_count", "source_vertex_count");
@@ -274,7 +274,7 @@ try {
   await page.locator("[data-explorer-chart-scale]").selectOption("log");
   chart = await chartState(page); const cityLogPixels = await chartPixels(page);
   check("real city zero values stay in linear but log honestly excludes exactly two zeros", chart.total === 80 && chart.points === 78
-    && chart.exclusions.includes("X 0=2、负数=0") && cityLinearPixels !== cityLogPixels, { chart, cityLinearPixels, cityLogPixels });
+    && chart.exclusions.includes("横轴 0 共 2 条、负数 0 条") && cityLinearPixels !== cityLogPixels, { chart, cityLinearPixels, cityLogPixels });
 
   await configureChart(page, "scalerank", "official_gdp"); await setColumn(page, "scalerank", true); await closeColumns(page);
   await page.locator("[data-explorer-query]").fill(" ＳＨＡＮＧＨＡＩ， ");
@@ -283,9 +283,9 @@ try {
     && await page.locator('[data-explorer-row="ne-1159151605"] [data-field="scalerank"]').getAttribute("data-value") === "0"
     && await page.locator('[data-explorer-row="ne-1159151605"] [data-field="official_gdp"]').getAttribute("data-value") === "5392700", chart);
   await hoverSinglePoint(page);
-  check("Shanghai hover exposes exact original 0 and 5392700 with field units", (await page.locator("[data-explorer-chart-current]").textContent()).includes("上海（ne-1159151605）")
-    && (await page.locator("[data-explorer-chart-current]").textContent()).includes("=0 等级")
-    && (await page.locator("[data-explorer-chart-current]").textContent()).includes("=5392700 百万 CNY"), await page.locator("[data-explorer-chart-current]").textContent());
+  check("Shanghai hover exposes exact original 0 and 5392700 with field units", (await page.locator("[data-explorer-chart-current]").textContent()).includes("上海 · 横轴")
+    && (await page.locator("[data-explorer-chart-current]").textContent()).includes("：0 等级")
+    && (await page.locator("[data-explorer-chart-current]").textContent()).includes("：5392700 百万 CNY"), await page.locator("[data-explorer-chart-current]").textContent());
   const pending = page.waitForEvent("download"); await page.locator("[data-explorer-export]").click();
   const download = await pending, afterCsv = await readFile(await download.path());
   check("Phase5AU Shanghai CSV is byte-identical to the authentic before download", await download.failure() === null
@@ -316,8 +316,8 @@ try {
   const fixtureCanvas = page.locator("#phase5ax-xss-fixture canvas"); await fixtureCanvas.focus(); await fixtureCanvas.press("End"); await fixtureCanvas.press("Enter");
   check("keyboard activation audits the exact XSS-shaped stable ID as data", await page.evaluate(() => window.__phase5axActivated) === 'stable-\"><script>alert(1)</script>');
   await page.locator("#phase5ax-xss-fixture [data-explorer-chart-scale]").selectOption("log");
-  check("browser log fixture separately displays zero and negative exclusion counts", (await page.locator("#phase5ax-xss-fixture [data-explorer-chart-exclusions]").textContent()).includes("X 0=1、负数=1")
-    && (await page.locator("#phase5ax-xss-fixture [data-explorer-chart-exclusions]").textContent()).includes("Y 0=1、负数=0"));
+  check("browser log fixture separately displays zero and negative exclusion counts", (await page.locator("#phase5ax-xss-fixture [data-explorer-chart-exclusions]").textContent()).includes("横轴 0 共 1 条、负数 1 条")
+    && (await page.locator("#phase5ax-xss-fixture [data-explorer-chart-exclusions]").textContent()).includes("纵轴 0 共 1 条、负数 0 条"));
   await page.locator("#phase5ax-xss-fixture").evaluate((node) => node.remove());
 
   await page.locator("[data-explorer-query]").fill(""); await configureChart(page, "scalerank", "population", "log");
@@ -343,8 +343,8 @@ try {
     && await mobilePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await mobileCanvas.focus(); await mobileCanvas.press("ArrowRight");
   check("mobile chart retains keyboard-reachable current-point explanation", (await mobileCanvas.getAttribute("data-current-id")) === "ne-1159151605"
-    && (await mobilePage.locator("[data-explorer-chart-current]").textContent()).includes("=0 等级")
-    && (await mobilePage.locator("[data-explorer-chart-current]").textContent()).includes("=5392700 百万 CNY"));
+    && (await mobilePage.locator("[data-explorer-chart-current]").textContent()).includes("：0 等级")
+    && (await mobilePage.locator("[data-explorer-chart-current]").textContent()).includes("：5392700 百万 CNY"));
   await captureFinal(mobilePage, jpegNames[1], "mobileShanghai");
   await mobile.close();
 
