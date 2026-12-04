@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全漏洞私密报告
+    url: https://github.com/WilShi/chinaciv/security/advisories/new
+    about: 未修复漏洞、凭据或敏感信息请勿提交公开 Issue；若入口不可用，请先阅读 SECURITY.md。
+  - name: 贡献与测试指南
+    url: https://github.com/WilShi/chinaciv/blob/HEAD/CONTRIBUTING.md
+    about: 查看 fork、focused 测试、真实浏览器和 PR 审查流程。

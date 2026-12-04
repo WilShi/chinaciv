@@ -1,0 +1,82 @@
+name: 数据或来源问题
+description: 报告数值、来源、年份、单位、坐标、许可、覆盖或重建问题
+title: "[Data]: "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请提供可核验证据。公开可读不等于开放许可；null 不是 0，省级值也不能冒充城市值。
+  - type: input
+    id: dataset
+    attributes:
+      label: 数据集、字段与实体
+      description: 例如 states.json 的字段、adcode、Natural Earth 稳定 ID 或六边形 ID。
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 当前值与问题
+      description: 说明当前显示/JSON 值、预期值，以及 null、0、估计或行政口径问题。
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 原始来源与规范 URL
+      description: 给出发布者、表名/数据集和可访问来源，不只是二手转述。
+    validations:
+      required: true
+  - type: input
+    id: vintage
+    attributes:
+      label: 参考年份、出版年份与地理层级
+      placeholder: "2024 参考年；2025 年鉴；省级"
+    validations:
+      required: true
+  - type: input
+    id: units
+    attributes:
+      label: 原始单位与规范化单位
+      placeholder: "亿元 → million CNY；万吨 → metric tonnes"
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: 许可或使用条款 URL
+      description: 说明署名和再分发限制；若未确认，请明确写“未确认”。
+    validations:
+      required: true
+  - type: input
+    id: hash
+    attributes:
+      label: 固定输入字节数与 SHA-256
+      description: 报告既有输入错误时填写；新来源建议至少提供可复核的固定文件信息。
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 证据与复现/重建步骤
+      description: 提供原始表格行列、命令、输出和预期差异；不要上传无权再分发的原始图片或大型文件。
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: null_semantics
+    attributes:
+      label: null、真实 0、估计与覆盖语义
+      description: 说明未覆盖、未映射、不适用、未发布和真实零值应如何区分。
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 数据诚信确认
+      options:
+        - label: 我没有伪造来源、数值、坐标、许可、哈希或重建结果。
+          required: true
+        - label: 我没有在 Issue 中附加凭据、个人数据或无权公开的来源文件。
+          required: true
+        - label: 我理解数据合并还需要维护者审查、确定性重建和适用测试。
+          required: true

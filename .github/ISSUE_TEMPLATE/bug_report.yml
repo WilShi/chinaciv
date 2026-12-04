@@ -1,0 +1,80 @@
+name: 功能缺陷报告
+description: 报告可复现的应用、交互、构建或测试问题
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢报告问题。安全漏洞请改用 SECURITY.md 的私密渠道，不要在此公开敏感细节。
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 实际发生了什么？与预期有何不同？
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: 页面或深链 URL
+      description: 适用时提供本地路径/hash；删除令牌和个人信息。
+      placeholder: "#lens=gdp&state=320100"
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 提供从干净页面开始的最小步骤，包括点击、输入和 Reload/Back 等操作。
+      placeholder: |
+        1. 打开……
+        2. 选择……
+        3. 观察到……
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期行为
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: 提交或版本
+      description: 提供 git commit；不要只写“最新版”。
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: 浏览器
+      options:
+        - Chromium / Chrome
+        - Firefox
+        - Safari
+        - Edge
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 操作系统、浏览器版本与视口
+      placeholder: "Linux；Chromium 版本；390×844"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 日志、截图或测试输出
+      description: 粘贴相关控制台/网络/命令错误；先删除凭据、Cookie、个人信息和内部地址。
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索现有 Issues，并提供可复现的独立问题。
+          required: true
+        - label: 我已移除日志、URL 和截图中的敏感信息。
+          required: true
