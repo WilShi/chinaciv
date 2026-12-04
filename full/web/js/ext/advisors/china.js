@@ -359,7 +359,7 @@ function explorer(ctx) {
       : "当前结果 0 条，没有可下载记录；请调整搜索或筛选条件。";
     $("[data-explorer-export-status]").textContent = "";
     const activeFilter = state.filter ? getExplorerField(current, state.filter.field) : null;
-    $("[data-explorer-active-filter]").textContent = activeFilter ? `当前过滤：${activeFilter.label} ${state.filter.op} ${state.filter.value}；null 不参与该字段比较。` : "当前无字段过滤；空输入不会被当作无过滤。";
+    $("[data-explorer-active-filter]").textContent = activeFilter ? `当前过滤：${activeFilter.label} ${state.filter.op} ${state.filter.value}；暂无数据不参与该字段比较。` : "当前无字段过滤；空输入不会被当作无过滤。";
     const table = $("[data-explorer-table]");
     table.querySelector("thead").innerHTML = `<tr>${state.columns.map((key) => {
       const definition = getExplorerField(current, key), active = state.sort.field === key;

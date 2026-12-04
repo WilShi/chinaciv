@@ -166,7 +166,7 @@ try {
   await selectLevel(page, "states");
   await page.locator("[data-explorer-query]").fill("香港");
   let currentRows = await rows(page);
-  check("real null GDP is visible and never formatted as zero", currentRows.some((row) => row.id === "810000" && row.values.gdp.raw === "" && row.values.gdp.text.includes("null")), currentRows);
+  check("real null GDP is visible and never formatted as zero", currentRows.some((row) => row.id === "810000" && row.values.gdp.raw === "" && row.values.gdp.text.includes("暂无数据")), currentRows);
   await page.locator("[data-explorer-query]").fill("");
 
   await selectLevel(page, "cities");
@@ -185,6 +185,7 @@ try {
   await applyFilter(page, "population", ">=", "10000000");
   const expectedLargeCities = await page.evaluate(() => window.__app.data.cities.filter((city) => Number.isFinite(city.population) && city.population >= 10000000).length);
   check("numeric >= filter applies to real finite values", (await count(page)).matched === expectedLargeCities, { expected: expectedLargeCities, actual: await count(page) });
+  check("active numeric filter uses natural missing-data copy without changing its exact predicate", (await page.locator("[data-explorer-active-filter]").textContent()) === `当前过滤：Natural Earth 人口估计 >= 10000000；暂无数据不参与该字段比较。`);
   await clearFilter(page);
 
   await selectLevel(page, "states");
