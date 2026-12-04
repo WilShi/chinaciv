@@ -171,11 +171,12 @@ try {
       && (!row || JSON.stringify(state.values) === JSON.stringify(expectedValues(id))) && state.adcode === (row?.adcode || null)
       && (row ? state.table.headers === 3 && state.table.rows === 3 && state.table.definitions === 4
         && state.meta["行政区名称"] === row.name && state.meta["统计口径"] === "行政区（含市辖县）"
-        && row.scope === "administrative_city_including_municipal_counties" && state.text.includes("行业岗位与城区分类数据暂不可用")
+        && row.scope === "administrative_city_including_municipal_counties" && state.text.includes("该行政区暂无雇主所在地行业岗位表")
+        && state.text.includes("因此不显示行业专业化分类或城区徽章")
         && state.units.gdp_million_cny === "百万 CNY" && state.units.doctors === "人" && state.units.higher_education_students === "名学生"
         && state.text.includes("行政区包括市辖县") && state.text.includes("不是 NE 点人口或都市区指标") && state.text.includes(districts.vintage)
         && state.text.includes("就业企业：暂无数据；重点行业：暂无记录；城区记录：暂无记录") && state.empty === 0
-        : state.empty === 1 && state.table.rows === 0 && state.text.includes("没有审核连接")), brief(state));
+        : state.empty === 1 && state.table.rows === 0 && state.text.includes("暂无已审核的 NBS 25-2 行政区指标连接")), brief(state));
     check(`${key} Districts has no US industry copy, badge, specialization or map plaque`, noLegacy(state)
       && !state.sectionText.includes("就业岗位计数") && state.resources === (key === "nanjing" ? 6 : state.resources), brief(state));
     if (key === "zhengzhou") check("Zhengzhou doctors is visibly null/unavailable and never zero", state.values.doctors === null && state.nullCells === 1
@@ -252,7 +253,8 @@ try {
   await longPage.route("**/data/districts.json", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(longData) }));
   await ready(longPage, districtUrl(IDS.nanjing, "")); const longLayout = await layoutEvidence(longPage); const longState = await observe(longPage);
   check("labelled long Chinese/English fixture remains contained at 390x844 without altering production files", longLayout.contained && longLayout.scrollWidth <= 390
-    && longState.meta["行政区名称"] === longName && longState.text.includes("行业岗位与城区分类数据暂不可用") && noLegacy(longState),
+    && longState.meta["行政区名称"] === longName && longState.text.includes("该行政区暂无雇主所在地行业岗位表")
+    && longState.text.includes("长英文pending-reason-") && noLegacy(longState),
     { name: longName, layout: longLayout, productionSha256: sha(districtsText) });
   await longContext.close();
 

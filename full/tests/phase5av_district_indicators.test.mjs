@@ -79,6 +79,8 @@ test("indicator definitions use exact labels, units and GDP/doctors/students ord
   assert.match(html, /行政区（含市辖县）/);
   assert.match(html, /行政区包括市辖县；不是 NE 点人口或都市区指标/);
   assert.match(html, /NBS 2025 年鉴 25-2，2024 参考期/);
+  assert.match(html, /该行政区暂无雇主所在地行业岗位表/);
+  assert.match(html, /因此不显示行业专业化分类或城区徽章/);
 });
 
 test("China output has no US industry copy, job table, badge, specialization or plaque", () => {

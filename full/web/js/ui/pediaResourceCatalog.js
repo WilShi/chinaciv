@@ -141,8 +141,8 @@ function sumText(row) {
 }
 
 function resourceDescription(row) {
-  if (!row.unit) return "浏览矿床与地点记录，了解资源分布；暂缺数值不代表 0。";
-  return `浏览${row.name}记录，按 ${row.unit} 查看数值，并查阅对应来源。`;
+  if (!row.unit) return "USGS MRDS 中国矿床与地点记录，用于了解资源分布；不代表运营矿山或产量。";
+  return `WRI v1.3.0 中国${row.name}记录，地图展示装机容量达到 ${numberText(row.min_value)} MW 的设施。容量与发电量分别阅读；燃料与位置可能为估计，运行状态未经中国官方核验。`;
 }
 
 function resourceRow(row, currentHash) {

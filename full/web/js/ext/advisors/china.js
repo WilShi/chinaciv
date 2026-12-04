@@ -224,14 +224,15 @@ function land(ctx) {
     return `<tr data-phase5w-admin-anchor="${adcode}" data-cell="${area.cell}" data-valid-samples="${cell.valid_samples}"><td>${name}</td><td>${cell.valid_samples.toLocaleString("zh-CN")}</td><td>${(cell.class_shares["10"] * 100).toFixed(2)}%</td><td>${(cell.class_shares["50"] * 100).toFixed(2)}%</td></tr>`;
   }).join("");
   const batch = doc.phase_5w_batch;
-  const tileRows = coverage.tiles.filter((tile) => batch.added_tile_files.includes(tile.file)).map((tile) => `<tr data-added-cover-tile="${esc(tile.file)}" data-sha256="${tile.sha256}" data-cache-tier="${tile.cache_tier}"><td>${esc(tile.file)}</td><td>${tile.cache_tier}</td><td>${tile.samples.toLocaleString("zh-CN")}</td><td><code>${tile.sha256}</code></td></tr>`).join("");
+  const tileRows = coverage.tiles.filter((tile) => batch.added_tile_files.includes(tile.file)).map((tile) => `<tr data-added-cover-tile="${esc(tile.file)}" data-sha256="${tile.sha256}" data-cache-tier="${tile.cache_tier}"><td>${esc(tile.file)}</td><td>${tile.cache_tier === "extension" ? "扩展资料" : "基础资料"}</td><td>${tile.samples.toLocaleString("zh-CN")}</td><td><code>${tile.sha256}</code></td></tr>`).join("");
   const provinceNames = { "110000": "北京", "120000": "天津", "130000": "河北", "140000": "山西", "310000": "上海", "320000": "江苏", "330000": "浙江", "340000": "安徽", "350000": "福建", "360000": "江西", "370000": "山东", "410000": "河南", "420000": "湖北", "430000": "湖南", "440000": "广东", "450000": "广西", "460000": "海南", "500000": "重庆", "510000": "四川", "520000": "贵州", "530000": "云南" };
   const provinceRows = doc.province_adcodes.map((code) => `<tr data-landcover-province="${code}"><td>${provinceNames[code]}</td><td>${coverage.province_cells[code]}</td></tr>`).join("");
-  el.innerHTML = `<h3>ESA WorldCover 2021 · 土地覆盖</h3><p class="adv-callout" data-landcover-scope>${coverage.covered_cells} 个网格有抽样数据，共 ${coverage.valid_samples.toLocaleString("zh-CN")} 个有效样本。当前覆盖 21 个省级地区，更多地区数据正在持续补充。</p>
-    <p class="adv-note" data-landcover-batch data-added-tiles="${batch.added_tile_files.length}">土地覆盖抽样已按地区整理，可浏览覆盖网格、有效样本和主要土地类别。</p>
+  el.innerHTML = `<h3>ESA WorldCover 2021 · 土地覆盖</h3><p class="adv-callout" data-landcover-scope>${coverage.covered_cells} / ${coverage.grid_cells} 个网格有抽样数据，共 ${coverage.valid_samples.toLocaleString("zh-CN")} 个有效样本。当前覆盖 21 个省级地区，更多地区数据正在持续补充。</p>
+    <p class="adv-note" data-landcover-batch data-added-tiles="${batch.added_tile_files.length}">山西新增 1 份来源资料，另外 6 份相交资料沿用已有来源；重叠网格只累计对应的来源样本。</p>
     <table><thead><tr><th>已覆盖省级区域</th><th>覆盖网格数</th></tr></thead><tbody>${provinceRows}</tbody></table>
     <details><summary>查看抽样资料与来源文件</summary><table><thead><tr><th>资料文件</th><th>存储层级</th><th>匹配样本</th><th>校验值</th></tr></thead><tbody>${tileRows}</tbody></table><p class="adv-note">文件来源、取得时间和校验信息可在来源目录查阅。</p></details>
-    <p class="adv-note">10 m 源栅格按 250 m 中心网格抽样，归入 25 km 六边形。类别份额以有效样本为分母，用于观察土地构成的近似比例。${esc(doc.attribution)} · CC BY 4.0。</p>
+    <p class="adv-note">10 m 源栅格按 250 m 中心网格抽样，归入 25 km 六边形。类别份额以有效样本为分母，用于观察土地构成的近似比例。无数据样本 ${coverage.no_data_samples.toLocaleString("zh-CN")} 个；只有无数据样本的 ${coverage.no_data_only_cells} 个网格不参与类别份额。${esc(doc.attribution)} · CC BY 4.0。</p>
+    <details><summary>查看抽样方法与坐标说明</summary><p class="adv-note">抽样比例用于近似观察土地构成，不是逐像元全量统计或法定土地面积。DataV 使用 GCJ-02，ESA 使用 WGS84，两种坐标未作偏移校正；地图用于研究浏览。</p></details>
     <div class="adv-row"><button type="button" class="adv-lensbtn" data-tree-lens>显示树木覆盖透镜</button><button type="button" class="adv-lensbtn" data-relief>显示地形起伏透镜</button></div>
     <h3>城市所在网格</h3><table><thead><tr><th>城市</th><th>有效样本</th><th>树木覆盖</th><th>建成区</th></tr></thead><tbody>${cityRows}</tbody></table><p class="adv-note">这里展示城市点所在的单个 25 km 网格，用于观察城市周边土地覆盖。</p>
     <details><summary>查看行政区代表网格</summary>
@@ -243,8 +244,9 @@ function land(ctx) {
     <h3>四川行政区</h3><table><thead><tr><th>行政区</th><th>有效样本</th><th>树木覆盖</th><th>建成区</th></tr></thead><tbody>${sichuanAdminRows}</tbody></table>
     <h3>重庆行政区</h3><table><thead><tr><th>行政区</th><th>有效样本</th><th>树木覆盖</th><th>建成区</th></tr></thead><tbody>${chongqingAdminRows}</tbody></table>
     <h3>海南行政区</h3><table><thead><tr><th>行政区</th><th>有效样本</th><th>树木覆盖</th><th>建成区</th></tr></thead><tbody>${hainanAdminRows}</tbody></table>
+    <p class="adv-note">行政区代表网格只用于定位抽样，不代表行政区完整面积；没有审核连接时不推断归属。</p>
     </details>
-    <details open><summary>土地覆盖类别</summary><table><thead><tr><th>土地类别</th><th>有效样本</th><th>主要分布网格</th></tr></thead><tbody>${classRows}</tbody></table></details><p class="adv-note">牧场数据暂缺。永久水体保留源类别，ETOPO 水深与 Natural Earth 湖泊分别展示。</p>
+    <details open><summary>土地覆盖类别</summary><table><thead><tr><th>土地类别</th><th>有效样本</th><th>主要分布网格</th></tr></thead><tbody>${classRows}</tbody></table></details><p class="adv-note">类别 0 表示无数据，不计入份额；0% 是有效样本中的真实零。牧场数据暂缺。永久水体保留源类别，ETOPO 水深与 Natural Earth 湖泊分别展示。</p>
     <h3>ETOPO1 地形</h3><p class="adv-note">陆地高程范围 ${Math.min(...elevations).toLocaleString()}–${Math.max(...elevations).toLocaleString()} m；水面地形数据暂缺。</p><div>${counts.map((n, k) => bar(labels[k], n, Math.max(...counts), `${n.toLocaleString()} 个陆地网格`, String(k))).join("")}</div>
     <p class="adv-note">Natural Earth 提供 ${w.physical.lake_cells} 个湖泊网格和 ${w.physical.river_parts} 段河流线，用于辅助阅读地形。</p>`;
   el.querySelector("[data-relief]").onclick = () => ctx.setLens("relief");

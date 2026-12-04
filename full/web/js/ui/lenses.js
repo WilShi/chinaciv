@@ -57,14 +57,29 @@ export function lensValueAt(lens, t) {
 }
 
 const TERRAIN = { id: null, icon: "terrain", emoji: "🗺️", name: "地理" };
-const LENS_DESCRIPTIONS = {
-  gdp: "2024 年省级 GDP，查看各地区经济规模差异。",
-  population: "2020 年省级普查人口，观察人口分布。",
-  city_population: "Natural Earth 主要城市人口，比较城市规模。",
-  relief: "根据高程与地形起伏，浏览平缓、丘陵、山地和高山。",
-  landcover_tree_share: "ESA WorldCover 2021 树木覆盖抽样，观察城市与山水的绿色分布。",
+const PUBLIC_LENS_DESCRIPTIONS = {
+  gdp: "2024 年省级 GDP 修订数据，单位百万 CNY；查看地区经济规模差异，颜色不表示增长率。",
+  population: "2020 年省级普查人口，观察人口分布；不与 2024 年 GDP 混合计算人均值。",
+  city_population: "各省入选 Natural Earth 主要城市的人口估计合计；用于比较城市规模，不是全省人口。",
+  elevation: "ETOPO1 地表高程抽样，单位米；用于浏览区域高低变化，不代表峰顶高程。",
+  water_depth: "ETOPO1 水面高程抽样，负值表示海平面以下；用于地形示意，不作为航海测量。",
+  relief: "ETOPO1 高程与起伏分为平缓、丘陵、山地和高山，浏览地形差异。",
+  nbs_gdp_2024: "NBS《中国统计年鉴2025》2024 年地区生产总值，单位百万 CNY；与 Wikipedia 修订数据分别展示。",
+  year_end_population_2024: "NBS 2024 年末人口，与 2020 年普查人口分别展示，单位为人。",
+  disposable_income_2024: "NBS 2024 年居民人均可支配收入，单位为元/人/年；不是家庭收入中位数。",
+  employment_tertiary_share_2024: "NBS 2024 年第三产业就业人员占同年就业总数的比例。",
+  age_60_plus_share_2020: "2020 人口普查中 60 岁及以上人口占比，用于比较地区年龄结构。",
+  college_plus_share_2020: "2020 人口普查中大专及以上学历占 3 岁及以上人口的比例。",
+  migration_outside_share_2020: "2020 人口普查中户口登记地在省外的人口占比；登记地不代表出生地。",
+  rd_expenditure_2024: "NBS 2024 年规模以上工业企业 R&D 经费，单位百万 CNY。",
+  students_2024: "NBS 2024 年普通、职业本专科在校生总数，单位为人。",
+  health_technicians_2024: "NBS 2024 年每千人口卫生技术人员，观察地区健康资源差异。",
+  public_libraries_2024: "NBS 2024 年公共图书馆机构数，观察地区公共文化设施分布。",
+  freight_2024: "NBS 2024 年分地区货运总量，单位万吨；不代表贸易额或运输路线。",
+  landcover_tree_share: "ESA WorldCover 2021 树木覆盖抽样，观察地区覆盖比例；当前覆盖 21 个省级地区，抽样用于近似比较。",
+  earthquakes: "USGS 2020–2024 年 M≥4.5 地震记录数；用于浏览事件分布，不代表损失或风险等级。",
 };
-const lensDescription = (lens) => LENS_DESCRIPTIONS[lens.id] || lens.unit || "浏览地图主题与区域差异。";
+export const lensDescription = (lens) => PUBLIC_LENS_DESCRIPTIONS[lens?.id] || lens?.description || lens?.unit || "浏览地图主题与区域差异。";
 const RECENT_KEY = "chinaciv.recentLenses";
 const DEFAULT_RECENT = ["gdp", "population", "city_population"];
 const RECENT_LIMIT = 3;
@@ -303,7 +318,7 @@ export function initLensDock(opts) {
     if (!histCache.has(key)) histCache.set(key, buildCategoryCounts(l, w.raw.owner));
     return histCache.get(key);
   };
-  const noteHtml = (l) => (l.note ? `<div class="lg-note">${esc(l.note.includes("灰色") ? "灰色表示暂无数据、无样本或不适用，不代表数值为 0。" : "颜色与数值范围用于比较区域差异。")}</div>` : "");
+  const noteHtml = (l) => (l.note ? `<div class="lg-note">${esc(l.note.includes("灰色") ? "灰色表示暂无数据、无样本或不适用，不代表数值为 0。" : l.note)}</div>` : "");
 
   function renderCategoricalLegend(l) {
     const counts = catCounts(l);

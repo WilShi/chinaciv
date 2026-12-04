@@ -160,6 +160,7 @@ test("all 23 ports retain names, table/year, both units and unreviewed null loca
   assert.equal((html.match(/data-infrastructure-port=/g) || []).length, production.ports.length);
   assert.ok(html.includes("全国港口总量") && html.includes("23 个列出港口合计"));
   assert.ok(html.includes("位置信息暂缺"));
+  assert.ok(html.includes("吞吐量不代表贸易额"));
 });
 
 test("native layer hrefs preserve camera, selection, lens, advisor and extension hash without cell attribution", () => {

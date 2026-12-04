@@ -166,8 +166,8 @@ try {
   check("desktop live catalog reconciles 851 production records while rendering a bounded page", catalog.status === "ready"
     && catalog.events === production.events.length && catalog.events === 851 && catalog.sources === 1 && catalog.rows === 25
     && catalog.loaderStatus === "ready" && catalog.productionReference === production.events[0].id
-    && catalog.text.includes("M≥4.5") && catalog.text.includes("2020–2024")
-    && catalog.text.includes("中国地图范围内") && catalog.text.includes("震级与深度沿用 USGS 记录")
+    && catalog.text.includes("M≥4.5") && catalog.text.includes("2020-01-01 至 2025-01-01（不含结束日）")
+    && catalog.text.includes("17–55°N、72–136°E 中国地图范围内") && catalog.text.includes("震级与深度沿用 USGS 记录")
     && catalog.text.includes("伤亡、损失与灾害声明信息暂缺"), { ...catalog, text: undefined });
   const first = await page.locator('[data-event-id="us70006t1x"]').evaluate((row) => ({ text: row.innerText,
     year: row.dataset.eventYear, magnitude: row.dataset.eventMagnitude, depth: row.dataset.eventDepth }));
@@ -216,7 +216,8 @@ try {
   await search(page, `<img src=x onerror="window.__phase5ayXss=1">`);
   check("illegal/XSS search stays text, produces no records and clearly is not a national zero", await page.evaluate(() => document.querySelectorAll("[data-event-id]").length === 0
     && !window.__phase5ayXss && !document.querySelector('#pedia-body img[src="x"]') && document.querySelector("[data-event-search]").value.includes("<img")
-    && document.querySelector(".event-empty").innerText.includes("没有符合当前筛选条件的记录")));
+    && document.querySelector(".event-empty").innerText.includes("没有符合当前筛选条件的记录")
+    && document.querySelector(".event-empty").innerText.includes("不代表全国没有地震")));
   await reset(page);
   await page.evaluate(() => {
     window.__phase5aySourceClicks = [];

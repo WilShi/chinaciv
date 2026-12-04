@@ -259,10 +259,10 @@ function pagination(result) {
 export function renderEventCatalog(file, sources, currentHash = "", view = {}) {
   const model = buildEventCatalog(file, sources), result = queryEventCatalog(model, view);
   const query = model.query, source = model.sources[0], href = externalHref(source.homepage);
-  const years = model.years.map((year) => `${year}=${model.byYear[year]}`).join(" · ");
+  const years = model.years.map((year) => `${year} 年 ${model.byYear[year]} 条`).join(" · ");
   return `<section class="event-catalog" data-event-catalog data-status="ready" data-event-count="${model.count}" data-source-count="${model.sources.length}" aria-labelledby="event-catalog-title">
     <div class="event-catalog-head"><h3 class="grp" id="event-catalog-title">USGS 地震事件目录 <span>按时间、地点与震级浏览</span></h3><a class="event-layer-link" data-event-link="earthquakes" href="${esc(earthquakeLayerHref(currentHash))}">在地图中显示地震点位</a></div>
-    <p><b>${model.count.toLocaleString("zh-CN")} 条记录</b>，收录 2020–2024 年、震级 M≥${query.min_magnitude} 且位于中国地图范围内的事件，可按年份、地点与震级筛选。</p>
+    <p><b>${model.count.toLocaleString("zh-CN")} 条记录</b>，收录 ${query.start} 至 ${query.end_exclusive}（不含结束日）、震级 M≥${query.min_magnitude} 且位于 ${query.lat[0]}–${query.lat[1]}°N、${query.lon[0]}–${query.lon[1]}°E 中国地图范围内的事件，可按年份、地点与震级筛选。</p>
     <p class="muted">${href ? `<a href="${esc(href)}" target="_blank" rel="noopener" data-event-source="${esc(source.id)}">${esc(source.title)}</a>` : esc(source.title)} · ${esc(source.publisher)} · ${esc(model.vintage)}。震级与深度沿用 USGS 记录，时间按 UTC 显示，地点保留原文。各年份记录数：${esc(years)}。</p>
     <p class="muted">伤亡、损失与灾害声明信息暂缺；地图点位用于浏览事件分布。</p>
     <div class="event-controls" role="group" aria-label="地震事件搜索、筛选与排序">
@@ -280,7 +280,7 @@ export function renderEventCatalog(file, sources, currentHash = "", view = {}) {
     <table class="event-catalog-table" id="event-catalog-table" data-event-page="${result.page}" data-event-page-count="${result.pageCount}" data-event-matched="${result.matched}">
       <caption>USGS 事件记录；缺失数值排在后面，真实 0 单独保留</caption>
       <thead><tr>${sortHeader("id", "事件编号", result)}${sortHeader("place", "地点（USGS 原文）", result)}${sortHeader("time", "事件时间 / 年份", result)}${sortHeader("province_id", "所属省份代码 / 简称", result)}${sortHeader("magnitude", "震级 / 类型", result)}${sortHeader("depth_km", "深度（km）", result)}<th scope="col">记录状态 / 更新时间</th><th scope="col">数据来源</th></tr></thead>
-      <tbody>${result.rows.length ? result.rows.map(eventRow).join("") : `<tr class="event-empty"><td colspan="8">没有符合当前筛选条件的记录，请调整筛选条件。</td></tr>`}</tbody>
+      <tbody>${result.rows.length ? result.rows.map(eventRow).join("") : `<tr class="event-empty"><td colspan="8">没有符合当前筛选条件的记录，请调整筛选条件；这不代表全国没有地震。</td></tr>`}</tbody>
     </table>
     ${pagination(result)}
   </section>`;

@@ -128,7 +128,16 @@ test("renderer lists seven unique rows with real definitions, counts, caveats, s
     const markup = html.match(new RegExp(`<tr class="resource-catalog-item" data-resource-row="${row.id}"[\\s\\S]*?<\\/tr>`))?.[0];
     assert.ok(markup, row.id);
     assert.ok(markup.includes(row.name));
-    assert.ok(row.unit ? markup.includes(`按 ${row.unit} 查看数值`) : markup.includes("暂缺数值不代表 0"));
+    if (row.unit) {
+      assert.ok(markup.includes(`WRI v1.3.0 中国${row.name}记录`));
+      assert.ok(markup.includes(`达到 ${row.min_value} MW`));
+      assert.ok(markup.includes("容量与发电量分别阅读"));
+      assert.ok(markup.includes("燃料与位置可能为估计"));
+      assert.ok(markup.includes("运行状态未经中国官方核验"));
+    } else {
+      assert.ok(markup.includes("USGS MRDS 中国矿床与地点记录"));
+      assert.ok(markup.includes("不代表运营矿山或产量"));
+    }
     assert.ok(markup.includes(`data-item-count="${row.itemCount}"`));
     assert.ok(markup.includes(`data-known-count="${row.knownCount}"`));
     assert.ok(markup.includes(`data-null-count="${row.nullCount}"`));

@@ -2,11 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-  formatLensTick, formatLensValue, lensSourceDetails, lensValueAt,
+  formatLensTick, formatLensValue, lensDescription, lensSourceDetails, lensValueAt,
   normaliseRecentLenses, parseRecentLenses, rememberRecentLens,
 } from "../web/js/ui/lenses.js";
 import { hasIcon } from "../web/js/icons.js";
 import { lensScale, lensValuePosition } from "../web/js/world.js";
+import { scanVisibleText } from "./promo_visible_text_rules.mjs";
 
 const readJSON = (name) => JSON.parse(readFileSync(new URL(`../web/data/${name}.json`, import.meta.url), "utf8"));
 const lensFile = readJSON("lenses");
@@ -29,6 +30,23 @@ test("production registry has exactly 20 referenced lenses in 10 unique groups",
     assert.ok(hasIcon(lens.icon) || (typeof lens.emoji === "string" && lens.emoji), `${lens.id}: icon or declared emoji fallback`);
     assert.ok(typeof lens.emoji === "string" && lens.emoji, `${lens.id}: emoji fallback`);
   }
+});
+
+test("all twenty public legend descriptions retain metric meaning without internal copy", () => {
+  const byId = new Map(lensFile.lenses.map((lens) => [lens.id, lens]));
+  assert.equal(new Set(lensFile.lenses.map((lens) => lensDescription(lens))).size, 20);
+  for (const lens of lensFile.lenses) {
+    const copy = lensDescription(lens);
+    assert.ok(copy && copy !== lens.unit, `${lens.id}: meaningful public description`);
+    assert.deepEqual(scanVisibleText(copy), [], `${lens.id}: ${copy}`);
+  }
+  assert.match(lensDescription(byId.get("gdp")), /2024.*百万 CNY.*颜色不表示增长率/);
+  assert.match(lensDescription(byId.get("population")), /2020.*2024.*人均值/);
+  assert.match(lensDescription(byId.get("city_population")), /Natural Earth.*不是全省人口/);
+  assert.match(lensDescription(byId.get("nbs_gdp_2024")), /年鉴2025.*2024.*Wikipedia/);
+  assert.match(lensDescription(byId.get("landcover_tree_share")), /ESA WorldCover 2021.*21 个省级地区/);
+  assert.match(lensDescription(byId.get("earthquakes")), /USGS 2020–2024.*M≥4\.5/);
+  assert.equal(lensDescription({ id: "future", description: "自定义来源说明", unit: "单位" }), "自定义来源说明");
 });
 
 test("all production value arrays, scales, domains, ramps, higher_is and categories are legal", () => {

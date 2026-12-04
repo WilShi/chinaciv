@@ -213,7 +213,7 @@ test("renderer exposes exact query scope, accessible sort headers, bounded contr
   assert.ok(html.includes('data-status="ready"') && html.includes('data-event-count="851"'));
   assert.equal((html.match(/data-event-id=/g) || []).length, 25);
   assert.equal((html.match(/data-event-link="earthquakes"/g) || []).length, 1);
-  assert.ok(html.includes("M≥4.5") && html.includes("2020–2024") && html.includes("中国地图范围内"));
+  assert.ok(html.includes("M≥4.5") && html.includes("2020-01-01 至 2025-01-01（不含结束日）") && html.includes("17–55°N、72–136°E 中国地图范围内"));
   assert.ok(html.includes("震级与深度沿用 USGS 记录") && html.includes("地点保留原文"));
   assert.ok(html.includes("伤亡、损失与灾害声明信息暂缺"));
   assert.ok(html.includes("地图点位用于浏览事件分布"));
@@ -223,7 +223,7 @@ test("renderer exposes exact query scope, accessible sort headers, bounded contr
   assert.ok(html.includes('data-event-source="usgs_earthquakes"') && html.includes('target="_blank" rel="noopener"'));
   assert.ok((html.match(/<th scope="col"/g) || []).length === 8);
   const empty = renderEventCatalog(production, sources, "", { query: "not-an-event" });
-  assert.ok(empty.includes("没有符合当前筛选条件的记录") && !empty.includes("data-event-id="));
+  assert.ok(empty.includes("没有符合当前筛选条件的记录") && empty.includes("不代表全国没有地震") && !empty.includes("data-event-id="));
 });
 
 test("invalid query, identities, source fields, summary, UTC strings and unavailable values fail closed", () => {

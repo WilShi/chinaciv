@@ -303,7 +303,7 @@ function portSection(model) {
   const source = sourceById(model, "nbs_yearbook_2025"), statistics = model.portStatistics;
   return `<section class="infrastructure-ports" aria-labelledby="infrastructure-ports-title">
     <h4 id="infrastructure-ports-title">NBS 沿海港口 · ${model.ports.length} 个</h4>
-    <p>${sourceLink(source, ' data-infrastructure-source="nbs_yearbook_2025"')} · ${esc(model.vintage.ports)}。按来源表和年份展示货物吞吐量，并将万吨换算为公吨。</p>
+    <p>${sourceLink(source, ' data-infrastructure-source="nbs_yearbook_2025"')} · ${esc(model.vintage.ports)}。按来源表和年份展示货物吞吐量，并将万吨换算为公吨；吞吐量不代表贸易额。</p>
     <p class="muted">全国总量与 23 个列出港口分别展示；港口位置信息暂缺，地图暂不显示港口点位。</p>
     <table class="infrastructure-port-table" data-infrastructure-port-list data-port-count="${model.ports.length}"><caption>NBS ${esc(statistics.source_table)} · ${esc(statistics.year)} 年港口数据</caption>
       <thead><tr><th scope="col">港口名称</th><th scope="col">来源表 / 年份</th><th scope="col" class="num">货物吞吐量（万吨）</th><th scope="col" class="num">货物吞吐量（公吨）</th><th scope="col">位置信息</th></tr></thead>

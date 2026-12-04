@@ -210,6 +210,9 @@ const unavailable = () => "暂无数据";
 const indicatorValue = (value) => value == null ? unavailable() : value.toLocaleString("zh-CN");
 const industryValue = (value) => value == null ? "暂无数据" : String(value);
 const industryRows = (value) => Array.isArray(value) ? value.length ? `${value.length} 条记录` : "暂无记录" : unavailable();
+const publicPendingReason = (value) => String(value || unavailable())
+  .replace("没有该行政区的雇主所在地行业岗位表", "该行政区暂无雇主所在地行业岗位表")
+  .replace("不计算 LQ、专业化城区或城市类型徽章。", "因此不显示行业专业化分类或城区徽章。");
 
 export function chinaDistrictsHtml(city, data, failed = false) {
   const model = chinaDistrictModel(data, city?.id, failed);
@@ -238,7 +241,7 @@ export function chinaDistrictsHtml(city, data, failed = false) {
     </table>
     <p class="cv-note">来源：${esc(model.vintage || unavailable())}。GDP 单位为百万 CNY，医师单位为人，学生单位为名；暂缺项目显示“暂无数据”，真实 0 仍显示 0。这里展示行政区指标。</p>
     <div class="adv-empty cv-district-boundary" data-no-job-districts data-map-plaques="0">
-      <p><b>行业数据说明</b>：行业岗位与城区分类数据暂不可用。</p>
+      <p><b>行业数据说明</b>：${esc(publicPendingReason(model.pendingReason))}</p>
       <p>就业企业：${esc(industryValue(model.industry.emp))}；重点行业：${esc(industryRows(model.industry.top))}；城区记录：${esc(industryRows(model.industry.districts))}。</p>
       <p>暂无数据时，不显示行业专业化分类或城区徽章。</p>
     </div>
