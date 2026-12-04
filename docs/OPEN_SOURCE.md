@@ -18,7 +18,8 @@
 
 - Release：`https://github.com/WilShi/chinaciv/releases/tag/chinaciv-final-showcase-v1`
 - Asset：`chinaciv-final-showcase-1080p.mp4`
-- 制作与本地技术验收：[FINAL_SHOWCASE_VIDEO.md](../full/docs/FINAL_SHOWCASE_VIDEO.md)
+- 当前用户向成片与本地验收：[PROMO_V2_REPORT.md](../full/docs/PROMO_V2_REPORT.md)
+- 旧版制作记录（仅作历史，不是发布候选）：[FINAL_SHOWCASE_VIDEO.md](../full/docs/FINAL_SHOWCASE_VIDEO.md)
 - 截图与清单：[GALLERY.md](GALLERY.md) 和 [showcase manifest](media/showcase/manifest.json)
 
 这些是必须由主发布流程验证的目标，不是本文完成的上传记录。发布前需要实际确认 tag、资产名、匿名下载、Asset API 回读、字节数、SHA-256 和完整解码；不能仅凭本地 MP4 或 Release 链接写法就宣称远程交付。
@@ -46,7 +47,8 @@
 - [Phase 6B：按需数据、HTTP 与移动验收](../full/docs/PHASE6B_REPORT.md)
 - [Phase 6C：产品接缝与交付边界](../full/docs/PHASE6C_REPORT.md)
 - [最终 20 张截图独立审计](../full/docs/FINAL_SHOWCASE_SCREENSHOTS.md)
-- [最终视频制作与验收](../full/docs/FINAL_SHOWCASE_VIDEO.md)
+- [V2 用户向最终视频制作与验收](../full/docs/PROMO_V2_REPORT.md)
+- [旧 V1 视频制作记录](../full/docs/FINAL_SHOWCASE_VIDEO.md)
 - [公开文档专项验收](../full/docs/PUBLIC_DOCS_REPORT.md)
 
 ## 历史验收索引

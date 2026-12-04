@@ -182,6 +182,7 @@ class PublicReadmeTests(unittest.TestCase):
         self.assertIn("历史快照", self.open_source)
         self.assertIn("PHASE5BA_5BC_INTEGRATION.md", self.open_source)
         self.assertIn("FINAL_SHOWCASE_VIDEO.md", self.open_source)
+        self.assertIn("PROMO_V2_REPORT.md", self.open_source)
         self.assertLess(len(self.readme), 30000)
 
 

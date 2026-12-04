@@ -66,16 +66,17 @@
 
 ### 最终中文长介绍视频（158 秒）
 
-本视频是与上方最终截图同一产品 HEAD 的真实操作录屏，不是旧预告片加长或静态幻灯片。十三个章节覆盖全国的导航/搜索、透镜/band、WorldCover 有效值与 null、资源地图、City View Resources/Compare/Citizens、Explorer 过滤/散点/CSV、Almanac、Advisor/报告、分享下载、真实 390×844 移动操作、艺术/性能诊断以及数据和产品边界。
+V2 是面向使用者的功能与内容展示：十三个章节覆盖全国的导航/搜索、主题透镜、土地覆盖、资源地图、City View 比较与人口背景、Explorer 筛选/散点/CSV、Almanac、Advisor/报告、分享下载、390×844 移动探索、主题回顾与品牌收束。旧版开发画廊、性能诊断、技术边界和内部验收字幕均不再作为发布内容。
 
 - **158.000 秒 / 4,740 帧 / 30 fps / 1920×1080**
-- H.264 High/yuv420p + AAC-LC 48 kHz 立体声；中文字幕与原创章节同步合成音轨
-- 独立验收 **64/64 PASS**：完整解码、黑帧、Fast Start、帧差异性、逐章 UI/map 对账、字幕、下载内容与响度均通过
-- 4,664 个不同解码帧，最长连续相同帧仅 3 帧；−16.12 LUFS / −4.52 dBTP
-- SHA-256：`96140bfc802ae37407ddcb7de832cd23944dff0d7532314bfa0dedeeb4bc3bda`
-- [完整制作和验收报告](../full/docs/FINAL_SHOWCASE_VIDEO.md) · [manifest](media/showcase/final-video-manifest.json)
+- H.264 High/yuv420p + AAC-LC 48 kHz 立体声；43 条简体中文字幕与原创章节同步合成音轨
+- 主线独立验收 **76/76 PASS**：完整解码、黑帧、Fast Start、帧差异性、逐章 UI/map 对账、字幕、下载内容与响度均通过
+- 43 条字幕逐条审查、26 张最终 MP4 关键帧逐组终审通过；4,713 个不同解码帧，最长连续相同帧仅 3 帧
+- 响度 −16.20 LUFS / −3.00 dBTP；主文件 44,851,284 bytes
+- SHA-256：`4367bb5324273f07442ebf335f01c91435e2165a48056578690ca4cf4b609837`
+- [V2 完整制作和验收报告](../full/docs/PROMO_V2_REPORT.md) · [manifest](media/showcase/final-video-manifest.json) · [旧 V1 历史记录](../full/docs/FINAL_SHOWCASE_VIDEO.md)
 
-本地 MP4 位于 `outputs/chinaciv/final-showcase/video/chinaciv-final-showcase-1080p.mp4`，未直接提交到 Git 历史。目标私有 Release `chinaciv-final-showcase-v1` 因当前 GitHub API TLS 网络阻塞尚未创建；因此这里没有伪装成可播放的远程链接，Asset API 回读与上传后完整解码也仍待执行。
+本地主文件位于 `outputs/chinaciv/promo-v2/chinaciv-promo-v2-1080p.mp4`，未直接提交到 Git 历史。正式 Release 资产统一命名为 `chinaciv-final-showcase-1080p.mp4`，目标为公开开源仓库的 `chinaciv-final-showcase-v1`。视频须先经文博直接预览确认，再执行上传、Asset API 字节/SHA 回读与上传后完整解码；当前尚未创建 Release 或声称远程可下载。
 
 ### 完整 1080p 预告片
 

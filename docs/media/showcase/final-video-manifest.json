@@ -1,11 +1,10 @@
 {
   "product": "ChinaCiv · 中华方略图",
-  "sourceHead": "3cf113e66a8ec4422b512343e272d47b43592529",
-  "branch": "parallel/final-showcase-video",
+  "sourceHead": "054799f4b1d8580273912c8cccf5be566e9fe941",
+  "branch": "full-version",
   "file": "chinaciv-final-showcase-1080p.mp4",
-  "absolutePath": "/home/node/.openclaw/workspace/outputs/chinaciv/final-showcase/video/chinaciv-final-showcase-1080p.mp4",
-  "bytes": 39167440,
-  "sha256": "96140bfc802ae37407ddcb7de832cd23944dff0d7532314bfa0dedeeb4bc3bda",
+  "bytes": 44851284,
+  "sha256": "4367bb5324273f07442ebf335f01c91435e2165a48056578690ca4cf4b609837",
   "durationSeconds": 158.0,
   "storyboardTargetSeconds": 158.0,
   "frameCount": 4740,
@@ -18,16 +17,16 @@
     "codec_name": "h264",
     "profile": "High",
     "pix_fmt": "yuv420p",
-    "bit_rate": "1779783"
+    "bit_rate": "2067619"
   },
-  "containerBitRate": "1983161",
+  "containerBitRate": "2270951",
   "audio": {
     "codec_name": "aac",
     "profile": "LC",
     "sample_rate": "48000",
     "channels": 2,
     "channel_layout": "stereo",
-    "bit_rate": "194469",
+    "bit_rate": "194422",
     "duration": "158.000000"
   },
   "subtitles": {
@@ -38,15 +37,38 @@
       "subtitles.zh-CN.srt"
     ]
   },
+  "storyboard": "storyboard.json",
+  "contentVerification": {
+    "file": "content-verification.json",
+    "ok": true,
+    "cueCount": 43,
+    "forbiddenRuleCount": 27
+  },
+  "preview": {
+    "file": "chinaciv-promo-v2-feishu-preview-1080p.mp4",
+    "localPath": "outputs/chinaciv/promo-v2/chinaciv-promo-v2-feishu-preview-1080p.mp4",
+    "bytes": 13226036,
+    "sha256": "2721cce49cb5af31bb1f028d1755683b3c971ec3a18acba4b2ac25efffe10c7f",
+    "durationSeconds": 158.016,
+    "frameCount": 4740,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": "30/1",
+    "under30MiB": true,
+    "fullDecode": true,
+    "faststart": true
+  },
   "soundtrack": {
     "samples": 7584000,
     "bytes": 30336044,
-    "peak": 0.17832566797733307,
-    "rms": 0.03414596980221022,
+    "peak": 0.19549396634101868,
+    "rms": 0.034304657812715945,
     "chapters": 13,
     "synthesis": "original oscillators and seeded filtered noise; no samples"
   },
-  "technicalPath": "Real Chromium Page.startScreencast JPEG frames of the unmodified final application; segmented desktop 1920x1080 and genuine 390x844 touch capture; mobile composited into an explicitly labelled 1080p chapter; FFmpeg constant-30fps H.264, ASS Chinese subtitles, original Web Audio WAV and system FFmpeg AAC-LC/loudnorm/faststart.",
+  "technicalPath": "Real Chromium Page.startScreencast JPEG frames of the unmodified final application; segmented desktop 1920x1080 and genuine 390x844 touch capture; mobile composited into a promotional 1080p chapter; FFmpeg constant-30fps H.264, ASS Chinese subtitles, original Web Audio WAV and system FFmpeg AAC-LC/loudnorm/faststart; a complete 1920x1080 Feishu preview is derived from the verified master timeline.",
   "sceneEvidence": [
     {
       "id": "national-search",
@@ -61,7 +83,7 @@
     {
       "id": "worldcover-null",
       "evidence": "evidence/scenes/worldcover-null.jpg",
-      "mapSha256": "0818704d0aba3e2ffabb6dc9128904e4f212108040bb1d865cbc337066f68489"
+      "mapSha256": "b52fe1df7fe9d5c341f48f785a81bf28b869984826fe798533e87676fed288b4"
     },
     {
       "id": "resources-map",
@@ -106,12 +128,12 @@
     {
       "id": "gallery-performance",
       "evidence": "evidence/scenes/gallery-performance.jpg",
-      "mapSha256": "31b7b0fc289d0c9f1acda0f8c9f5a3ff5231a40a14677cef16be65a04f0800bb"
+      "mapSha256": "95a757c5f26b04ecca4bd8b43cac6420e40eff8fe1a559c02c949601aaaf7749"
     },
     {
       "id": "sources-boundaries",
       "evidence": "evidence/scenes/sources-boundaries.jpg",
-      "mapSha256": "6cfe8907d46096c80d8520513932687707ea284ec75ec54eb77aebb9b5f00bba"
+      "mapSha256": "e4936157c69e1f4f04524cd60c2396cd58e15cb640c85d53ba6bbb9a75464b28"
     }
   ],
   "downloads": [
@@ -146,53 +168,68 @@
     "full/web/data/world.json": "c086716204eaafdf11a26965a51e52dcfd1bbc0d4aabb774280b94a54ddfeed0"
   },
   "sourceSha256": {
-    "full/tests/render_final_showcase.mjs": "884e991ac3f124e33b05b6a1d1f0026e0d2d4ffd19039a1258447586f51e22b5",
-    "full/tests/verify_final_showcase.py": "d7c025739a90703cae48647d6d45997d7aa2388c30c6bfcd443bb91db1700326",
-    "full/web/dev/final-showcase/storyboard.json": "76a301cf59b57dc20641a2c7baa36d08cec21e9f0e65ecafdae7a2f7e121da97",
+    "full/tests/render_final_showcase.mjs": "6322b70f2d5722da554567248db45f3d843ce6edeaf1a7024b9f713716604753",
+    "full/tests/verify_final_showcase.py": "4c0c361cb08a57ef3f724b8f6f0a5b8a4527120b67378cb0c9a1f2a5d629472c",
+    "full/tests/test_promo_v2_content.mjs": "0edcc68cef8a955eef4046b49f1ad633d5704a141f876abdd9983fd4ca737590",
+    "full/web/dev/final-showcase/storyboard.json": "ee718c2fb57ce6472e318f824090dad46eafeb5d7302dafa2d4258236861ae8a",
     "full/web/dev/final-showcase/score.html": "be0768ae0f27bc155f00ceb2c74cec6ac522a061d544d81b34cd748cf053e2bd",
     "full/web/dev/final-showcase/score.js": "afa94c8eca6ef0e5e87c1b44d32b0da306c412af952146a1544a7d0ab9c9fac7",
     "full/web/dev/final-showcase/diagnostics.html": "ba945ea6fb8a12659322d5ff9fff4b6f30f111effaad4f6e24325baa67377a0c"
   },
-  "verificationReport": "main-verification.json",
+  "verificationReport": "verification.json",
   "verification": {
     "ok": true,
-    "checks": 64,
+    "checks": 76,
     "fullDecode": true,
     "blackIntervals": 0,
     "loudness": {
-      "input_i": "-16.12",
-      "input_tp": "-4.52",
-      "input_lra": "1.30",
-      "input_thresh": "-26.14",
-      "output_i": "-15.88",
-      "output_tp": "-4.20",
+      "input_i": "-16.20",
+      "input_tp": "-3.00",
+      "input_lra": "1.50",
+      "input_thresh": "-26.23",
+      "output_i": "-15.78",
+      "output_tp": "-2.76",
       "output_lra": "1.10",
-      "output_thresh": "-25.89",
+      "output_thresh": "-25.80",
       "normalization_type": "dynamic",
-      "target_offset": "-0.12"
+      "target_offset": "-0.22"
     },
     "frameUniqueness": {
-      "unique": 4664,
+      "unique": 4713,
       "total": 4740,
-      "ratio": 0.9839662447257383,
+      "ratio": 0.9943037974683544,
       "longestRun": 3
     }
   },
+  "localPath": "outputs/chinaciv/promo-v2/chinaciv-promo-v2-1080p.mp4",
+  "releaseAssetName": "chinaciv-final-showcase-1080p.mp4",
+  "contentReview": {
+    "status": "PASS",
+    "subtitleCues": 43,
+    "finalKeyframes": 26,
+    "contactSheets": 7,
+    "forbiddenHits": 0,
+    "evidence": "outputs/chinaciv/parallel/integration/promo-v2/content-visual-review.json",
+    "note": "All subtitles and final-MP4 midpoint/end keyframes passed main integrator user-facing content review."
+  },
   "release": {
     "repository": "WilShi/chinaciv",
-    "visibility": "private",
+    "visibility": "public-after-user-review-and-verification",
     "tag": "chinaciv-final-showcase-v1",
     "intendedUrl": "https://github.com/WilShi/chinaciv/releases/tag/chinaciv-final-showcase-v1",
-    "status": "blocked-network",
+    "status": "held-for-user-review",
     "created": false,
     "uploadedAssets": [],
     "assetApiReadback": false,
     "postUploadFullDecode": false,
-    "error": "curl http=000: OpenSSL SSL_connect SSL_ERROR_SYSCALL to api.github.com:443; git ls-remote also failed gnutls_handshake",
-    "lastCheckedAt": "2026-12-03T17:32:00Z"
+    "networkStatus": "GitHub TLS SSL_ERROR_SYSCALL before HTTP at last preflight; no remote mutation attempted",
+    "lastCheckedAt": "2026-12-04T17:08:23.941069+00:00"
   },
   "mainIntegration": {
-    "pipelineCommit": "2f14186",
-    "verification": "64/64 media; 267/267 JS + trailer assertions; 279/279 syntax; 129/129 HTTP; 15/15 root MVP; 16/16 contracts"
+    "publicDocsCommit": "dfbd688",
+    "pipelineCommit": "df32f25",
+    "verification": "76/76 media; 43/43 subtitles and 26/26 keyframes reviewed; 267/267 JS plus MP4; 280/280 syntax; 129/129 HTTP; 30/30 root MVP; 16/16 contracts",
+    "browser": "347/347 Chromium plus 14/14 independent media; two lanes exit 0",
+    "browserEvidence": "outputs/chinaciv/parallel/integration/final-public"
   }
 }

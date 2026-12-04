@@ -11,7 +11,9 @@
 
 ## 观看与预览
 
-**最终 1080p 中文宣传视频：** [发布目标 `chinaciv-final-showcase-v1`](https://github.com/WilShi/chinaciv/releases/tag/chinaciv-final-showcase-v1)，资产名为 `chinaciv-final-showcase-1080p.mp4`。这是主流程待上传并验证的 Release 目标，**本文不声称视频已经公开上传或可下载**；制作与本地验收记录见 [最终视频报告](full/docs/FINAL_SHOWCASE_VIDEO.md)。
+**最终 1080p 中文宣传视频：** [发布目标 `chinaciv-final-showcase-v1`](https://github.com/WilShi/chinaciv/releases/tag/chinaciv-final-showcase-v1)，资产名为 `chinaciv-final-showcase-1080p.mp4`。成片 158 秒、13 章，聚焦全国探索、主题地图、城市比较、数据图表、图纳阅读、报告、分享与手机体验；43 条用户向字幕、26 张关键帧和 76 项媒体检查已完成主线审查。制作与验收记录见 [V2 用户向宣传视频报告](full/docs/PROMO_V2_REPORT.md)。这是主流程待上传并验证的 Release 目标，上传前须经用户确认，**本文不声称视频已经公开上传或可下载**。
+
+**30 秒预告片：** [动态 GIF 预览](https://github.com/WilShi/chinaciv/releases/download/chinaciv-media-v1/chinaciv-preview.gif) · [1080p MP4](https://github.com/WilShi/chinaciv/releases/download/chinaciv-media-v1/chinaciv-trailer-1080p.mp4)。既有媒体的固定字节数、SHA-256 与恢复方式见下文“重建、媒体与上游源码”。
 
 ![ChinaCiv 全国地图与中英文城市搜索](docs/media/showcase/01-national-search.jpg)
 
