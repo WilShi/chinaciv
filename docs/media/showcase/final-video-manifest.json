@@ -204,20 +204,27 @@
   "localPath": "outputs/chinaciv/promo-v2/chinaciv-promo-v2-1080p.mp4",
   "releaseAssetName": "chinaciv-final-showcase-1080p.mp4",
   "contentReview": {
-    "status": "PASS",
+    "status": "FAIL_V2_SUPERSEDED_BY_V2_CLEAN",
     "subtitleCues": 43,
+    "subtitles": "PASS",
     "finalKeyframes": 26,
     "contactSheets": 7,
-    "forbiddenHits": 0,
-    "evidence": "outputs/chinaciv/parallel/integration/promo-v2/content-visual-review.json",
-    "note": "All subtitles and final-MP4 midpoint/end keyframes passed main integrator user-facing content review."
+    "forbiddenHits": [
+      "null / 待接入",
+      "Phase development labels",
+      "province_id",
+      "citizens.json",
+      "linear and other internal UI copy"
+    ],
+    "evidence": "outputs/chinaciv/parallel/integration/final-public/{keyframes-review,v2-visible-text-blockers.json}",
+    "note": "All 43 subtitles passed, but inspection of all 26 final-MP4 midpoint/end keyframes failed because the real product UI still exposes internal/development copy. V2 was not sent to the user and must not be uploaded. V2.1 is cleaning actual UI copy and rerendering every scene."
   },
   "release": {
     "repository": "WilShi/chinaciv",
     "visibility": "public-after-user-review-and-verification",
     "tag": "chinaciv-final-showcase-v1",
     "intendedUrl": "https://github.com/WilShi/chinaciv/releases/tag/chinaciv-final-showcase-v1",
-    "status": "held-for-user-review",
+    "status": "held-for-v2-clean-content-review-and-user-confirmation",
     "created": false,
     "uploadedAssets": [],
     "assetApiReadback": false,
@@ -228,8 +235,9 @@
   "mainIntegration": {
     "publicDocsCommit": "dfbd688",
     "pipelineCommit": "df32f25",
-    "verification": "76/76 media; 43/43 subtitles and 26/26 keyframes reviewed; 267/267 JS plus MP4; 280/280 syntax; 129/129 HTTP; 30/30 root MVP; 16/16 contracts",
+    "verification": "76/76 technical media; 43/43 subtitles PASS; 26/26 keyframes inspected but content review FAIL; 267/267 JS plus MP4; 280/280 syntax; 129/129 HTTP; 30/30 root MVP; 16/16 contracts",
     "browser": "347/347 Chromium plus 14/14 independent media; two lanes exit 0",
-    "browserEvidence": "outputs/chinaciv/parallel/integration/final-public"
+    "browserEvidence": "outputs/chinaciv/parallel/integration/final-public",
+    "contentAcceptance": "V2 rejected for internal product-UI copy; V2.1 full rerender and later screenshot refresh required before final Release."
   }
 }

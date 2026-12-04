@@ -64,19 +64,18 @@
 
 ## 视频
 
-### 最终中文长介绍视频（158 秒）
+### 中文长介绍视频 V2（内容终审未通过，V2.1 重录中）
 
-V2 是面向使用者的功能与内容展示：十三个章节覆盖全国的导航/搜索、主题透镜、土地覆盖、资源地图、City View 比较与人口背景、Explorer 筛选/散点/CSV、Almanac、Advisor/报告、分享下载、390×844 移动探索、主题回顾与品牌收束。旧版开发画廊、性能诊断、技术边界和内部验收字幕均不再作为发布内容。
+V2 的十三个章节覆盖全国的导航/搜索、主题透镜、土地覆盖、资源地图、City View 比较与人口背景、Explorer 筛选/散点/CSV、Almanac、Advisor/报告、分享下载、390×844 移动探索、主题回顾与品牌收束。43 条新字幕已改为面向使用者的功能引导，旧版开发画廊、性能诊断和技术边界章节已移除；但终审发现真实产品 UI 内仍出现 `null / 待接入`、Phase 标记、内部字段和文件名，因此**本版不作为最终宣传内容，也未发送给文博验收**。
 
 - **158.000 秒 / 4,740 帧 / 30 fps / 1920×1080**
 - H.264 High/yuv420p + AAC-LC 48 kHz 立体声；43 条简体中文字幕与原创章节同步合成音轨
-- 主线独立验收 **76/76 PASS**：完整解码、黑帧、Fast Start、帧差异性、逐章 UI/map 对账、字幕、下载内容与响度均通过
-- 43 条字幕逐条审查、26 张最终 MP4 关键帧逐组终审通过；4,713 个不同解码帧，最长连续相同帧仅 3 帧
-- 响度 −16.20 LUFS / −3.00 dBTP；主文件 44,851,284 bytes
-- SHA-256：`4367bb5324273f07442ebf335f01c91435e2165a48056578690ca4cf4b609837`
-- [V2 完整制作和验收报告](../full/docs/PROMO_V2_REPORT.md) · [manifest](media/showcase/final-video-manifest.json) · [旧 V1 历史记录](../full/docs/FINAL_SHOWCASE_VIDEO.md)
+- 技术媒体验收 **76/76 PASS**：完整解码、黑帧、Fast Start、帧差异性、逐章 UI/map 对账、字幕、下载内容与响度均通过
+- 内容审查：43 条字幕通过；26 张最终 MP4 关键帧已逐组检查，因真实 UI 内部话术而判定 **FAIL**，不能用技术 PASS 代替内容验收
+- 响度 −16.20 LUFS / −3.00 dBTP；V2 主文件 44,851,284 bytes；SHA-256 `4367bb5324273f07442ebf335f01c91435e2165a48056578690ca4cf4b609837`
+- [V2 制作与技术验收报告](../full/docs/PROMO_V2_REPORT.md) · [当前审查状态](media/showcase/final-video-manifest.json) · [旧 V1 历史记录](../full/docs/FINAL_SHOWCASE_VIDEO.md)
 
-本地主文件位于 `outputs/chinaciv/promo-v2/chinaciv-promo-v2-1080p.mp4`，未直接提交到 Git 历史。正式 Release 资产统一命名为 `chinaciv-final-showcase-1080p.mp4`，目标为公开开源仓库的 `chinaciv-final-showcase-v1`。视频须先经文博直接预览确认，再执行上传、Asset API 字节/SHA 回读与上传后完整解码；当前尚未创建 Release 或声称远程可下载。
+V2 本地文件位于 `outputs/chinaciv/promo-v2/chinaciv-promo-v2-1080p.mp4`，仅作为返工证据保留。V2.1 正在清理真实产品 UI 文案并完整重录到独立输出目录；后续截图也须随最终 UI 重新采集。正式 Release 资产计划命名为 `chinaciv-final-showcase-1080p.mp4`，目标为公开开源仓库的 `chinaciv-final-showcase-v1`。只有新片完成技术/内容终审并经文博直接预览确认后，才会上传、执行 Asset API 字节/SHA 回读与上传后完整解码；当前尚未创建 Release 或声称远程可下载。
 
 ### 完整 1080p 预告片
 
