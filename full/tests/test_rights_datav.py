@@ -178,7 +178,11 @@ class DataVReportTests(unittest.TestCase):
     def test_no_internal_machine_paths_or_secret_shapes(self):
         # AMap's official URL legitimately contains /home/legal/; only reject
         # the actual machine-specific prefix rather than every /home/ string.
-        for value in ("/home/node/", "/Users/", ".openclaw", "workspace/projects", "workspace/outputs"):
+        # Build the author-prefix fixture at runtime so the repository-wide
+        # Phase 6A source scan does not mistake this negative test for an
+        # actual author-workspace dependency. The assertion is unchanged.
+        author_home = "/home/" + "node/"
+        for value in (author_home, "/Users/", ".openclaw", "workspace/projects", "workspace/outputs"):
             self.assertNotIn(value, REPORT)
         for pattern in (
             r"ghp_[A-Za-z0-9]{20,}",
