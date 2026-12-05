@@ -15,7 +15,9 @@ PUBLIC_DOCS = (
     "docs/DATA_GOVERNANCE.md",
     "docs/GALLERY.md",
     "docs/OPEN_SOURCE.md",
+    "docs/RELEASE_MEDIA.md",
     "full/docs/PUBLIC_DOCS_REPORT.md",
+    "full/docs/PUBLIC_RELEASE_DOCS.md",
     "full/docs/PROMO_V2_FINAL_REPORT.md",
     ".github/PULL_REQUEST_TEMPLATE.md",
 )
@@ -212,6 +214,81 @@ class PublicReadmeTests(unittest.TestCase):
         self.assertIn("不是发布候选", gallery)
         self.assertIn("尚未获得文博的最终内容确认", final_report)
         self.assertIn("未上传 Release、未 push、未改变仓库可见性", final_report)
+
+
+class ReleaseMediaStatusTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.release_media = document("docs/RELEASE_MEDIA.md")
+        cls.current_status = cls.release_media.split(
+            "## Current public-release status", 1
+        )[1].split("## Historical migration evidence", 1)[0]
+
+    def test_release_media_is_checked_and_links_to_current_documents(self):
+        self.assertIn("docs/RELEASE_MEDIA.md", PUBLIC_DOCS)
+        self.assertIn("full/docs/PUBLIC_RELEASE_DOCS.md", PUBLIC_DOCS)
+        for target in (
+            "(GALLERY.md)",
+            "(OPEN_SOURCE.md)",
+            "(../full/docs/PROMO_V2_FINAL_REPORT.md)",
+            "(../full/docs/PUBLIC_RELEASE_DOCS.md)",
+        ):
+            self.assertIn(target, self.current_status)
+
+    def test_current_status_covers_v21_confirmation_and_no_remote_mutation(self):
+        for text in (
+            "V2.1 preview has been delivered to 文博",
+            "passed local technical and content review",
+            "文博 confirmation is still pending",
+            "No V2.1 push, Release creation, asset upload or repository-visibility change has occurred.",
+            "not been freshly verified",
+            "made no GitHub network request",
+            "does not claim that GitHub network connectivity works",
+        ):
+            with self.subTest(required=text):
+                self.assertIn(text, self.current_status)
+
+    def test_current_status_keeps_rights_audit_public_goal_and_map_gates(self):
+        for text in (
+            "DataV and source-cache redistribution rights remain release gates",
+            "full reaudit of the exact final HEAD",
+            "public repository with a maintainer-audited external pull-request flow is the authorized post-confirmation goal",
+            "not an accomplished fact",
+            "DataV is not an approved standard map",
+            "does not authorize public map deployment",
+        ):
+            with self.subTest(required=text):
+                self.assertIn(text, self.current_status)
+
+    def test_current_status_has_no_unqualified_private_policy(self):
+        self.assertIn("Historical checkpoint status:", self.release_media)
+        self.assertIn("private-at-the-time", self.release_media)
+        for pattern in (
+            r"(?i)\b(?:project|repository|releases?)\s+(?:is|are|remains?|stays?)\s+(?:intentionally\s+)?private\b",
+            r"(?i)\b(?:keep|keeping|remain|remaining|stay|staying)\s+private\b",
+            r"(?i)\bprivate\s+(?:by|as)\s+(?:default|policy)\b",
+        ):
+            self.assertNotRegex(self.current_status, pattern)
+        historical = self.release_media.split("## Historical migration evidence", 1)[1]
+        self.assertIn("At the historical readback", historical)
+        self.assertIn("were private", historical)
+
+    def test_historical_asset_identities_and_private_readbacks_are_preserved(self):
+        for text in (
+            "chinaciv-media-v1",
+            "usaciv-source-52b3b2c3cf18",
+            "817230118",
+            "14ce00828df32e425438b641119829adb5660138501592141e1836398699ed3c",
+            "c1510053358992536dc6380e604d5342823b04257bc82fb0907e30ce03d54db4",
+            "52b3b2c3cf189b8ceff2376c48188db7ec88634d6a0f73ae254077ed50306314",
+            "388bd29761e12e9c7287f2ff909a40e8e757f0c2",
+            "private-at-the-time Release",
+            "Release Asset API",
+            "downloaded media matched the accepted byte counts and SHA-256 hashes",
+            "all 189 files",
+        ):
+            with self.subTest(required=text):
+                self.assertIn(text, self.release_media)
 
 
 class PublicCommunityFileTests(unittest.TestCase):

@@ -1,17 +1,32 @@
-# ChinaCiv release-media and reference-tree boundary review
+# ChinaCiv historical release-media and reference-tree boundary review
 
 Measurement date: 2026-11-30 UTC
-Migration update: 2026-12-01 UTC
+Migration checkpoint: 2026-12-01 UTC
 Phase: 6C P2, review item 15
-Status: **private Releases, tracked-file removal and cold-restore verification COMPLETE; push PENDING; reference submodule migration PENDING**
+Historical checkpoint status: **private-at-the-time Releases, tracked-file removal and cold-restore verification COMPLETE; push PENDING; reference submodule migration PENDING**
 
-The private Release `chinaciv-media-v1` now exists in `WilShi/chinaciv`. The accepted MP4, derived GIF and `media-manifest.json` were uploaded; downloaded media matched the accepted byte counts and SHA-256 hashes and completed full audio/video or image decode verification. The canonical asset base is:
+## Current public-release status — 2026-12-05
+
+This section is the current status; the checkpoint below is preserved as historical evidence, not as standing publication policy.
+
+- The V2.1 preview has been delivered to 文博 and has passed local technical and content review; **文博 confirmation is still pending**. See the [current gallery status](GALLERY.md) and [V2.1 local acceptance report](../full/docs/PROMO_V2_FINAL_REPORT.md).
+- **No V2.1 push, Release creation, asset upload or repository-visibility change has occurred.** The planned final Release tag and asset remain targets, not evidence of remote delivery.
+- Current remote repository visibility, Release availability and token scopes have **not been freshly verified**. This documentation update made no GitHub network request and does not claim that GitHub network connectivity works.
+- **DataV and source-cache redistribution rights remain release gates**, as does a full reaudit of the exact final HEAD. Local media and documentation reviews do not satisfy either gate.
+- After 文博 confirmation and completion of the remaining gates, a **public repository with a maintainer-audited external pull-request flow is the authorized post-confirmation goal**, not an accomplished fact. The publication sequence and pre-release checks are recorded in [OPEN_SOURCE.md](OPEN_SOURCE.md).
+- DataV is not an approved standard map. This documentation update does not authorize public map deployment, and publishing source would not remove the separate map-compliance boundary.
+
+The bounded verification record for this documentation update is [PUBLIC_RELEASE_DOCS.md](../full/docs/PUBLIC_RELEASE_DOCS.md).
+
+## Historical migration evidence — 2026-11-30 to 2026-12-01
+
+At the 2026-12-01 checkpoint, the Release `chinaciv-media-v1` existed in `WilShi/chinaciv` and was private at that time. The accepted MP4, derived GIF and `media-manifest.json` had been uploaded; downloaded media matched the accepted byte counts and SHA-256 hashes and completed full audio/video or image decode verification. These are private-at-the-time upload and readback facts, not a claim that the Release was public or that its current visibility has been rechecked. The asset base recorded at that checkpoint was:
 
 ```text
 https://github.com/WilShi/chinaciv/releases/download/chinaciv-media-v1/
 ```
 
-The README/GALLERY links, source manifests, ignore rules and standard-library restore helpers are part of this migration batch. The tracked MP4/GIF/source-ZIP entries have been removed; real cold restores reproduced their accepted bytes, and restored copies are intentionally ignored by Git. `reference/usaciv-full` is unchanged. The source Release `usaciv-source-52b3b2c3cf18` exactly matches all 189 frozen reference files, and the upstream LICENSE hash is unchanged. No successful push, history rewrite, visibility change or public deployment has been performed, and no map-compliance claim is made.
+The README/GALLERY links, source manifests, ignore rules and standard-library restore helpers were part of that migration batch. The tracked MP4/GIF/source-ZIP entries had been removed; real cold restores reproduced their accepted bytes, and restored copies were intentionally ignored by Git. `reference/usaciv-full` was unchanged. The source Release `usaciv-source-52b3b2c3cf18` exactly matched all 189 frozen reference files, and the upstream LICENSE hash was unchanged. As of that checkpoint, no successful push, history rewrite, visibility change or public deployment had been performed, and no map-compliance claim was made.
 
 ## Reproduce the pre-migration measurements
 
@@ -50,17 +65,17 @@ The loose-object figures are actual sizes of the current `.git/objects/xx/…` f
 - Upstream archive: `reference/usaciv-source.zip`, SHA-256 `52b3b2c3cf189b8ceff2376c48188db7ec88634d6a0f73ae254077ed50306314`, Git blob `deeae45bb1781fbc9159bbf319fd79eac1c560ca`.
 - Current `reference/usaciv-full` tree: `388bd29761e12e9c7287f2ff909a40e8e757f0c2`; current `docs/media` tree: `fdddd94680fe690a34d49ec50e148f83d94cb4ca`.
 
-## Migration sequence and current status
+## Historical migration sequence and checkpoint status
 
-### 1. Upstream reference checkout → pinned private submodule — PENDING
+### 1. Upstream reference checkout → pinned private submodule — PENDING AT THE 2026-12-01 CHECKPOINT
 
-After confirming the exact upstream repository/commit and that its tree, attribution and third-party data terms match the frozen snapshot, move `reference/usaciv-full` to a **private, commit-pinned submodule** or a separately archived private source repository. Record the pinned commit, tree ID `388bd29761e12e9c7287f2ff909a40e8e757f0c2`, upstream MIT license and data exclusions in `NOTICE`. A submodule is appropriate for source that needs independent history; it is not appropriate as a substitute for data/map rights review.
+The historical review proposed that, after confirming the exact upstream repository/commit and that its tree, attribution and third-party data terms matched the frozen snapshot, `reference/usaciv-full` could move to a **private, commit-pinned submodule** or a separately archived private source repository. This was a migration option under the policy in force at that time, not a current instruction to keep the project private. The review called for recording the pinned commit, tree ID `388bd29761e12e9c7287f2ff909a40e8e757f0c2`, upstream MIT license and data exclusions in `NOTICE`. A submodule is appropriate for source that needs independent history; it is not appropriate as a substitute for data/map rights review.
 
-Verification gate: compare a fresh submodule checkout recursively with the frozen tree (including dotfiles), retain the upstream `LICENSE`, run local offline/static tests, and document that clone instructions use the authorized private source. Do not point at an unverified branch head.
+The historical verification gate was to compare a fresh submodule checkout recursively with the frozen tree (including dotfiles), retain the upstream `LICENSE`, run local offline/static tests, and document clone instructions using the source access authorized at that time. An unverified branch head was not an acceptable target.
 
-### 2. Duplicate source ZIP → checksummed Release asset — RELEASE, REMOVAL AND COLD RESTORE COMPLETE; PUSH PENDING
+### 2. Duplicate source ZIP → checksummed Release asset — HISTORICAL RELEASE, REMOVAL AND COLD RESTORE COMPLETE; PUSH PENDING AT THE CHECKPOINT
 
-The frozen archive is now in private Release `usaciv-source-52b3b2c3cf18` with `usaciv-source-manifest.json`. The archive and manifest were downloaded again through the Release Asset API; SHA-256, ZIP CRC and all 189 files against `reference/usaciv-full` passed. No upstream Git commit metadata exists in the archive, so the release is honestly versioned by content hash and records `upstreamGitCommit=null`, rather than guessing a commit.
+At the 2026-12-01 checkpoint, the frozen archive was in the private-at-the-time Release `usaciv-source-52b3b2c3cf18` with `usaciv-source-manifest.json`. The archive and manifest had been downloaded again through the Release Asset API; SHA-256, ZIP CRC and all 189 files against `reference/usaciv-full` passed. No upstream Git commit metadata existed in the archive, so the release was honestly versioned by content hash and recorded `upstreamGitCommit=null`, rather than guessing a commit.
 
 `scripts/restore_upstream_source.py` restores `reference/usaciv-source.zip` through asset ID `817230118`, with exact size/SHA checks and atomic replacement. It then repeats ZIP CRC, upstream LICENSE and frozen-tree verification. Machine-readable provenance is tracked as `docs/usaciv-source-release.json`.
 
@@ -69,13 +84,13 @@ python3 scripts/restore_upstream_source.py
 python3 -m unittest discover -s full/tests -p 'test_upstream_source_release.py' -v
 ```
 
-The tracked ZIP entry is removed in this migration batch, and a real cold restore passed archive/hash/CRC/189-file verification. Push remains pending; `reference/usaciv-full` itself has not been moved or converted.
+The tracked ZIP entry was removed in that migration batch, and a real cold restore passed archive/hash/CRC/189-file verification. Push remained pending at the checkpoint; `reference/usaciv-full` itself had not been moved or converted.
 
-### 3. MP4 + GIF → tagged media Release — RELEASE, REMOVAL AND COLD RESTORE COMPLETE; PUSH PENDING
+### 3. MP4 + GIF → tagged media Release — HISTORICAL RELEASE, REMOVAL AND COLD RESTORE COMPLETE; PUSH PENDING AT THE CHECKPOINT
 
-The immutable Release tag is `chinaciv-media-v1`; the 19 JPEG gallery files and source manifest remain in Git. MP4/GIF Release upload and round-trip integrity/full-decode verification are complete. README and GALLERY now use only the canonical tagged asset URLs, never an `untagged-*` URL. `docs/media/source-manifest.json` records the release identity and restore contract without changing the accepted media hashes or JPEG provenance facts.
+The immutable Release tag recorded at the checkpoint was `chinaciv-media-v1`; the 19 JPEG gallery files and source manifest remained in Git. MP4/GIF Release upload and round-trip integrity/full-decode verification were complete at that time. README and GALLERY used only the canonical tagged asset URLs, never an `untagged-*` URL. `docs/media/source-manifest.json` recorded the release identity and restore contract without changing the accepted media hashes or JPEG provenance facts.
 
-`scripts/restore_media.py` uses only the Python standard library. It verifies exact expected byte counts and SHA-256 hashes, downloads into a temporary file in the destination directory, and uses `os.replace` only after successful verification. Existing valid files are idempotent success without network access; mismatched files are rejected before download unless `--force` is explicit. `CHINACIV_RELEASE_TOKEN`, `GITHUB_TOKEN` or `GH_TOKEN` can authenticate the private Release. Downloads use stable Release Asset API endpoints because Bearer authentication on private web-download URLs returned 404; cross-origin redirects strip `Authorization`. Tokens are neither command-line arguments nor logged.
+`scripts/restore_media.py` uses only the Python standard library. It verifies exact expected byte counts and SHA-256 hashes, downloads into a temporary file in the destination directory, and uses `os.replace` only after successful verification. Existing valid files are idempotent success without network access; mismatched files are rejected before download unless `--force` is explicit. At the historical checkpoint, `CHINACIV_RELEASE_TOKEN`, `GITHUB_TOKEN` or `GH_TOKEN` could authenticate the private-at-the-time Release. Downloads used stable Release Asset API endpoints because Bearer authentication on private web-download URLs returned 404; cross-origin redirects stripped `Authorization`. Tokens were neither command-line arguments nor logged.
 
 From the repository root:
 
@@ -86,20 +101,20 @@ python3 -m unittest discover -s full/tests -p 'test_media_release.py' -v
 
 After a successful restore, local playback and offline verification need no Release access. Existing trailer tooling retains `CHINACIV_TRAILER_MP4` for selecting the restored MP4. The 14 historical trailer assertions are separate explicit input gates, so other production assertions still run in a clean checkout. Missing media/source inputs report `INPUT_MISSING`; no zero-byte or fake substitute is used.
 
-**Completed verification:** parent diff review; canonical tag/asset metadata checks; tracked removal; clean-input full unittest **276 tests, 0 ERROR / 0 FAIL, 118 explicit skips**; real cold restore; media tests **11/11**; source tests **3/3**; MP4 full acceptance including 900 frames, complete decode and loudness; GIF complete decode; source ZIP CRC and 189-file tree match. Evidence is under `outputs/chinaciv/progress/phase15/`, including `media-release-result.json`, `source-release-result.json`, `cold-restore-result.json`, and the missing-input/full-unittest logs.
+**Historical completed verification:** parent diff review; canonical tag/asset metadata checks; tracked removal; clean-input full unittest **276 tests, 0 ERROR / 0 FAIL, 118 explicit skips**; real cold restore; media tests **11/11**; source tests **3/3**; MP4 full acceptance including 900 frames, complete decode and loudness; GIF complete decode; source ZIP CRC and 189-file tree match. Evidence was recorded under `outputs/chinaciv/progress/phase15/`, including `media-release-result.json`, `source-release-result.json`, `cold-restore-result.json`, and the missing-input/full-unittest logs.
 
-This batch removes **19,975,464 bytes (19.05 MiB)** of MP4+GIF+source-ZIP content from the next committed HEAD while leaving **5,158,843 bytes** of gallery/manifest files in Git. The still-pending reference-tree migration would add **14,206,776 bytes** to that HEAD-only reduction. Neither figure is a Git-history size reduction.
+That batch removed **19,975,464 bytes (19.05 MiB)** of MP4+GIF+source-ZIP content from its committed HEAD while leaving **5,158,843 bytes** of gallery/manifest files in Git. The reference-tree migration that was still pending would have added **14,206,776 bytes** to that HEAD-only reduction. Neither figure is a Git-history size reduction.
 
 ### 4. History and visibility must be separate decisions
 
 `git rm`, adding a gitlink or uploading Releases **does not remove old blobs from existing history**. It reduces a future shallow/HEAD checkout and working tree, but an ordinary full clone can still retrieve the original 39.34 MB of blobs. Actual `.git` shrinkage would require separately authorized history rewriting and coordinated clones, or a new repository; neither is part of this phase. Never describe a Release upload as history cleanup.
 
-## Remaining gates and explicit non-claims
+## Historical remaining gates and explicit non-claims at the checkpoint
 
-1. Parent review, tracked removal and cold-restore checks are complete. Push needs the existing classic PAT to gain `workflow` scope because the pending commits include `.github/workflows/ci.yml`; no workflow was removed to bypass the restriction.
-2. The `reference/usaciv-full` submodule migration remains pending. The source ZIP Release, tracked removal and restoration are complete; no exact upstream commit or submodule target is claimed.
-3. `WilShi/chinaciv` and the Release remain private. No anonymous availability, public deployment or repository-visibility change is claimed.
-4. No history shrink is claimed. Existing commits and clones retain their historical blobs until a separately authorized history-rewrite/new-repository decision.
-5. Public map compliance remains unfinished: DataV geometry is technical-demo data, not approved standard-map evidence. Media migration does not change source/data rights or map-review status.
+1. Parent review, tracked removal and cold-restore checks were complete. At that time, push needed the existing classic PAT to gain `workflow` scope because the pending commits included `.github/workflows/ci.yml`; no workflow was removed to bypass the restriction. This is not a freshly verified statement about current token scopes.
+2. The `reference/usaciv-full` submodule migration remained pending. The source ZIP Release, tracked removal and restoration were complete; no exact upstream commit or submodule target was claimed.
+3. At the historical readback, `WilShi/chinaciv` and the Release were private. No anonymous availability, public deployment or repository-visibility change was claimed then; current visibility is explicitly unverified in the current-status section above.
+4. No history shrink was claimed. Existing commits and clones retained their historical blobs unless a separately authorized history-rewrite/new-repository decision was made.
+5. Public map compliance remained unfinished: DataV geometry was technical-demo data, not approved standard-map evidence. Media migration did not change source/data rights or map-review status.
 
-Therefore item 15 is **Release/local-migration complete with push and reference-submodule work pending**, not publicly deployed, history-shrunk or compliance-cleared.
+Therefore historical item 15 was **Release/local-migration complete with push and reference-submodule work pending at that checkpoint**, not publicly deployed, history-shrunk or compliance-cleared. It is not a statement that private repository status remains the project policy.
