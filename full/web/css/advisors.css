@@ -116,6 +116,7 @@
 .adv-lensbtn:hover { background: linear-gradient(180deg, #4a6584, #2b4057); }
 .adv-lensbtn[aria-pressed="true"] { background: linear-gradient(180deg, #5a4a24, #3a2f15); }
 .adv-link { background: none; border: none; padding: 0; color: var(--gold-bright); text-decoration: underline; text-decoration-color: rgba(236,208,142,.4); cursor: pointer; font-size: 12px; }
+.adv-main [data-explorer-select] { display: block; min-width: 100px; min-height: 30px; text-align: left; }
 
 .adv-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 6px; }
 .adv-chip {

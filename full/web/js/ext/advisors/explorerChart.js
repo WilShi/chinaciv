@@ -149,7 +149,7 @@ export function buildExplorerChartModel(level, state, options = {}) {
 
 function encodingDescription(label, field, value, missing) {
   if (!field) return `${label}：关闭`;
-  const raw = value == null ? "暂无数据" : String(value);
+  const raw = value == null || !Number.isFinite(value) ? "暂无数据" : String(value);
   return `${label} ${field.label}：${raw}${field.unit ? ` ${field.unit}` : ""}${missing ? "（该字段暂缺，仍保留可绘制点）" : ""}`;
 }
 
@@ -204,8 +204,8 @@ export function createExplorerChart(host, { onActivate } = {}) {
   host.innerHTML = `<section class="adv-scatter" data-explorer-chart data-status="unavailable">
     <h4>当前结果 · 数值散点图</h4>
     <p class="adv-note">图表对应当前搜索、筛选与排序的全部结果，不受表格分页限制。大小与颜色按原始数值显示，便于比较城市差异。</p>
-    <div class="adv-axes"><label class="adv-select">X 数值字段 <select data-explorer-chart-x aria-label="散点图 X 数值字段"></select></label>
-      <label class="adv-select">Y 数值字段 <select data-explorer-chart-y aria-label="散点图 Y 数值字段"></select></label>
+    <div class="adv-axes"><label class="adv-select">横轴数值字段 <select data-explorer-chart-x aria-label="散点图横轴数值字段"></select></label>
+    <label class="adv-select">纵轴数值字段 <select data-explorer-chart-y aria-label="散点图纵轴数值字段"></select></label>
       <label class="adv-select">坐标 <select data-explorer-chart-scale aria-label="散点图坐标刻度"><option value="linear">线性刻度（保留 0 和负数）</option><option value="log">对数刻度（仅大于 0）</option></select></label>
       <label class="adv-select">大小 <select data-explorer-chart-size aria-label="散点图大小编码"><option value="">不设置（统一点径）</option></select></label>
       <label class="adv-select">颜色 <select data-explorer-chart-colour aria-label="散点图颜色编码"><option value="">不设置（统一颜色）</option></select></label></div>

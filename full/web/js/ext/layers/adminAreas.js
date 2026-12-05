@@ -34,7 +34,7 @@ export function installAdminAreas(app) {
       ["源文件", area.source_file],
       ["源层级 / MCA 跨walk", `${area.source_level} → ${area.level} · ${area.crosswalk}`],
       ...(area.mca_name !== area.name ? [["MCA 原始名称", area.mca_name]] : []),
-      ["人口 / GDP / 土地覆盖", "null / 未接入，不从几何推断"],
+      ["人口 / GDP / 土地覆盖", "暂无数据，不从几何推断"],
     ], `MCA 2023 全国333个地级与2819个县级几何逐项交叉审核；23个新 adcode 保持真实缺口。DataV 仅供技术演示，不是批准标准地图；按完整几何框选，不宣称2842全国县级完整覆盖。`);
     const panel = app.panels.element;
     panel.dataset.kind = "admin-area";

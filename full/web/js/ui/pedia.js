@@ -81,7 +81,7 @@ export function initPedia(data) {
       <p>尖顶六边形的标称尺寸为中心到顶点 25 km，名义面积为 ${data.world.methodology.hex_nominal_area_km2.toLocaleString()} km²。按中心点做点在面内归属，不沿省界裁切；极小区域可分配一个未占用锚点以便选择。</p>
       <p>原始 feature、polygon、ring 和顶点均保留；投影坐标量化到 0.01 km。完全位于 18°N 以南的多边形与南海边界进入独立插图。</p>`,
     "数据透镜": () => `${h2("数据透镜")}
-      <p>GDP 与人口透镜按省份扩展到其六边形。主要城市透镜是每省入选 80 城的 Natural Earth pop_max 合计，只是筛选子集；没有入选城市时为 null，不写 0。</p>
+      <p>GDP 与人口透镜按省份展开到地图网格。主要城市透镜汇总每省入选的 80 个 Natural Earth 城市估计人口，仅用于所选城市范围；没有入选城市时显示暂无数据，不按 0 计算。</p>
       ${renderLensCatalog(data.lenses, data.sources, location.hash)}`,
     "资源与设施": () => `${h2("资源与交通设施")}
       <p>WRI 提供中国电厂记录，装机容量与历史发电量分别展示。USGS MRDS 提供矿床与地点信息，用于了解矿产资源分布。</p>

@@ -80,6 +80,9 @@ const PUBLIC_LENS_DESCRIPTIONS = {
   earthquakes: "USGS 2020–2024 年 M≥4.5 地震记录数；用于浏览事件分布，不代表损失或风险等级。",
 };
 export const lensDescription = (lens) => PUBLIC_LENS_DESCRIPTIONS[lens?.id] || lens?.description || lens?.unit || "浏览地图主题与区域差异。";
+export const publicLensNote = (lens) => lens?.note?.includes("灰色")
+  ? "灰色表示暂无数据、无样本或不适用，不代表数值为 0。"
+  : lens?.note || "";
 const RECENT_KEY = "chinaciv.recentLenses";
 const DEFAULT_RECENT = ["gdp", "population", "city_population"];
 const RECENT_LIMIT = 3;
@@ -318,7 +321,7 @@ export function initLensDock(opts) {
     if (!histCache.has(key)) histCache.set(key, buildCategoryCounts(l, w.raw.owner));
     return histCache.get(key);
   };
-  const noteHtml = (l) => (l.note ? `<div class="lg-note">${esc(l.note.includes("灰色") ? "灰色表示暂无数据、无样本或不适用，不代表数值为 0。" : l.note)}</div>` : "");
+  const noteHtml = (l) => (l.note ? `<div class="lg-note">${esc(publicLensNote(l))}</div>` : "");
 
   function renderCategoricalLegend(l) {
     const counts = catCounts(l);

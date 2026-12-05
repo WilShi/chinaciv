@@ -72,7 +72,7 @@ test("Taiwan, Hong Kong and Macau preserve explicit null semantics in model and 
     const markup = html.match(new RegExp(`<tr data-state-row="${adcode}">[\\s\\S]*?<\\/tr>`))?.[0];
     assert.ok(markup, adcode);
     assert.equal((markup.match(/data-null="true"/g) || []).length, 3);
-    assert.equal((markup.match(/null \/ 未覆盖/g) || []).length, 3);
+    assert.equal((markup.match(/暂无数据/g) || []).length, 3);
     assert.equal(markup.includes("data-value="), false);
     assert.equal(/data-value="0"/.test(markup), false);
   }
@@ -112,8 +112,8 @@ test("renderer lists every province once, both names and raw-unit values, exclud
   assert.ok(html.includes("百万 CNY · 2024(r)"));
   assert.ok(html.includes("百万 CNY · 2024"));
   assert.ok(html.includes("人数 · 2020 普查"));
-  assert.ok(html.includes("独立官方字段"));
-  assert.ok(html.includes("不计算或暗示跨年份人均 GDP"));
+  assert.ok(html.includes("独立官方指标"));
+  assert.ok(html.includes("暂不计算跨年份人均 GDP"));
 });
 
 test("real province hrefs reuse core state routing and preserve compatible core/extension keys", () => {

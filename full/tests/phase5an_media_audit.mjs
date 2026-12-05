@@ -93,11 +93,11 @@ function contentMatches(frame, state) {
     if (!common || !state.open || state.page !== "lenses") return false;
   }
   if (frame.scenario === "desktopCatalogue") return common && state.visibleRows.includes("gdp")
-    && ["20 个透镜", "经济", "省级 GDP · 2024 修订", "百万 CNY"].every((text) => state.visibleText.includes(text));
+    && ["20 个地图透镜", "经济", "省级 GDP · 2024 修订", "百万 CNY"].every((text) => state.visibleText.includes(text));
   if (frame.scenario === "desktopCategory") return common && state.visibleRows.includes("relief")
-    && ["category 类别", "平缓", "丘陵", "山地", "高山", "domain 仅用于着色刻度"].every((text) => state.visibleText.includes(text));
+    && ["分类", "平缓", "丘陵", "山地", "高山", "着色范围用于阅读地图"].every((text) => state.visibleText.includes(text));
   if (frame.scenario === "mobileCatalogue") return common && frame.width === 390 && frame.height === 844 && state.visibleRows.includes("gdp")
-    && ["20 个透镜", "经济", "应用到地图"].every((text) => state.visibleText.includes(text));
+    && ["20 个地图透镜", "经济", "应用到地图"].every((text) => state.visibleText.includes(text));
   if (frame.scenario === "appliedMap") return common && !state.open && state.lens === "gdp" && state.band === null
     && ["省级 GDP · 2024 修订", "百万 CNY", "2024 年修订值"].every((text) => state.legendText.includes(text))
     && !new URLSearchParams(state.hash.slice(1)).has("page");

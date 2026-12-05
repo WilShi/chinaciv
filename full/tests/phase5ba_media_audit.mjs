@@ -60,7 +60,7 @@ try {
       ? state.level === "cities" && chart.x === "scalerank" && chart.y === "population" && chart.scale === "log"
         && chart.size === "official_students" && chart.colour === "official_gdp" && chart.total === 80 && chart.points === 78
         && chart.sizeMissing > 0 && chart.colourMissing > 0 && chart.legends.length === 2
-        && chart.exclusions.includes("X 0=2、负数=0") && chart.inViewport && state.scrollWidth <= 1440
+        && chart.exclusions.includes("横轴 0 共 2 条、负数 0 条") && chart.inViewport && state.scrollWidth <= 1440
       : state.level === "cities" && state.query === " ＳＨＡＮＧＨＡＩ， " && chart.x === "scalerank" && chart.y === "official_gdp"
         && chart.scale === "linear" && chart.size === "scalerank" && chart.colour === "official_gdp"
         && chart.status === "single" && chart.total === 1 && chart.points === 1 && chart.legends.length === 2

@@ -14,11 +14,11 @@ export function openStatePanel(idx, ctx) {
     sections: [
       { title: "省级 GDP · 2024(r)", html: `<div class="cp-pop"><b data-gdp="${st.gdp ?? ""}">${millionCny(st.gdp)}</b></div><p class="muted">单位：百万 CNY。Wikipedia 二手修订序列；不与下方 NBS 年鉴值互相替换。</p>` },
       { title: "NBS 年鉴 GDP · 2024", html: `<div class="cp-pop"><b data-nbs-gdp="${st.nbs_yearbook_2024 ?? ""}">${millionCny(st.nbs_yearbook_2024)}</b></div><p class="muted">《中国统计年鉴2025》3-9，当年价格，亿元×100。独立官方字段。</p>` },
-      { title: "NBS 2024 社会经济", html: `<table><tr><th>年末人口</th><td>${st.year_end_population_2024 == null ? "null" : int(st.year_end_population_2024) + " 人"}</td></tr><tr><th>居民人均可支配收入</th><td>${st.disposable_income_2024 == null ? "null" : int(st.disposable_income_2024) + " CNY/人/年"}</td></tr><tr><th>规上工业 R&D 经费</th><td>${st.rd_2024?.expenditure_million_cny == null ? "null" : int(st.rd_2024.expenditure_million_cny) + " 百万 CNY"}</td></tr><tr><th>公共图书馆</th><td>${st.culture_2024?.public_libraries ?? "null"} 个</td></tr></table>` },
-      { title: "省级人口 · 2020 普查", html: `<div class="cp-pop"><b data-population="${st.population ?? ""}">${st.population == null ? "null / 未覆盖" : int(st.population) + " 人"}</b></div><p class="muted">不与 2024 GDP 混合计算人均指标。</p>` },
+      { title: "NBS 2024 社会经济", html: `<table><tr><th>年末人口</th><td>${st.year_end_population_2024 == null ? "暂无数据" : int(st.year_end_population_2024) + " 人"}</td></tr><tr><th>居民人均可支配收入</th><td>${st.disposable_income_2024 == null ? "暂无数据" : int(st.disposable_income_2024) + " CNY/人/年"}</td></tr><tr><th>规上工业 R&D 经费</th><td>${st.rd_2024?.expenditure_million_cny == null ? "暂无数据" : int(st.rd_2024.expenditure_million_cny) + " 百万 CNY"}</td></tr><tr><th>公共图书馆</th><td>${st.culture_2024?.public_libraries == null ? "暂无数据" : int(st.culture_2024.public_libraries) + " 个"}</td></tr></table>` },
+      { title: "省级人口 · 2020 普查", html: `<div class="cp-pop"><b data-population="${st.population ?? ""}">${st.population == null ? "暂无数据" : int(st.population) + " 人"}</b></div><p class="muted">不与 2024 GDP 混合计算人均指标。</p>` },
       st.fips === "710000" || geo.fips === "710000"
-        ? { title: "台湾省资料暂缺", html: `<p class="muted"><b>台湾省资料暂缺</b>：指定 GDP 与人口数据集保持 <b>null</b>，不是 0；地形绿色回退不是实测 WorldCover 覆盖。</p>` }
-        : st.mainland === false ? { title: "缺失值说明", html: `<p class="muted">香港、澳门、台湾在这两个指定经济数据集中保持 <b>null</b>，不是 0。</p>` } : null,
+        ? { title: "台湾省资料暂缺", html: `<p class="muted"><b>台湾省资料暂缺</b>：当前 GDP 与人口数据暂不显示，不代表 0；地形颜色不代表土地覆盖。</p>` }
+        : st.mainland === false ? { title: "缺失值说明", html: `<p class="muted">香港、澳门、台湾的当前经济数据暂不显示，不代表 0。</p>` } : null,
       { title: "入选主要城市", html: cityRows },
     ],
     foot: "排名与统计仅覆盖有数据的 31 个大陆省级单元。几何来自 DataV 技术演示缓存。",

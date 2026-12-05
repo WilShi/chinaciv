@@ -171,10 +171,10 @@ try {
       && actual.advisors.join(",") === (expected.advisor ? [expected.advisor.id] : []).join(","), { actual: { ...actual, text: undefined }, expected: { total: expected.total, coverage: expected.coverage, rankings: expected.rankings } });
   }
   check("population and GDP exact national samples reconcile 31 mainland records and exclude three null regions", catalog.entries[0].text.includes("1.4B 人")
-    && catalog.entries[0].text.includes("1,410,326,167 人") && catalog.entries[0].text.includes("与全国总量精确一致")
+    && catalog.entries[0].text.includes("1,410,326,167 人") && catalog.entries[0].text.includes("与全国总量一致")
     && catalog.entries[3].text.includes("¥133.76 万亿") && catalog.entries[3].text.includes("133,760,580 百万 CNY")
     && catalog.entries[3].text.includes("134,031,280 百万 CNY") && catalog.entries[3].text.includes("不含港澳台")
-    && catalog.entries[3].text.includes("不计算 2024 GDP ÷ 2020 人口"), { population: catalog.entries[0].text, gold: catalog.entries[3].text });
+    && catalog.entries[3].text.includes("不提供人均 GDP 排名"), { population: catalog.entries[0].text, gold: catalog.entries[3].text });
   check("employment cards preserve all three NBS industries, control and shares without mixed units", ["food", "production"].every((key) => {
     const text = catalog.entries.find((row) => row.key === key).text;
     return text.includes("全国三次产业就业 · 2024") && text.includes("162,980,000 人") && text.includes("212,750,000 人")
@@ -183,13 +183,13 @@ try {
   }), catalog.entries.filter((row) => ["food", "production"].includes(row.key)).map((row) => row.text));
   check("null science, culture and unemployment have no empty leaderboard, growth, LQ or city values", ["science", "culture", "unemployment"].every((key) => {
     const row = catalog.entries.find((item) => item.key === key);
-    return row.value === "null" && row.total === "null / 待接入" && row.ranks.length === 0 && row.cities.length === 0
-      && row.text.includes("待接入") && !/Highest|Lowest|Median|About 1 in|Fastest growing|Specialisation/.test(row.text);
+    return row.value === "null" && row.total === "暂无数据" && row.ranks.length === 0 && row.cities.length === 0
+      && row.text.includes("暂不可用") && !/Highest|Lowest|Median|About 1 in|Fastest growing|Specialisation/.test(row.text);
   }) && !/Fastest growing|Most workers|Specialisation|per 1,000|About 1 in/.test(catalog.text), catalog.entries.filter((row) => ["science", "culture", "unemployment"].includes(row.key)));
   check("Natural Earth population is a separate 80-point scope, never an official metro or per-capita denominator", catalog.entries[0].cities.length === 5
     && catalog.entries[0].cities[0].ref === "ne-1159151605" && catalog.entries[0].cities[0].text.includes("14,987,000 人")
-    && catalog.entries[0].text.includes("80 个 Natural Earth 城市点") && catalog.entries[0].text.includes("不是官方城市或都市区人口")
-    && catalog.entries[0].text.includes("不作为人均 GDP 分母") && !catalog.entries[0].text.includes("人口增长 ="), catalog.entries[0].cities);
+    && catalog.entries[0].text.includes("80 个 Natural Earth 城市点") && catalog.entries[0].text.includes("不代表官方城市或都市区人口")
+    && catalog.entries[0].text.includes("不显示增长排名") && !catalog.entries[0].text.includes("人口增长 ="), catalog.entries[0].cities);
   check("all visible source links match production URLs and safe external target semantics", catalog.entries.every((entry) => entry.sources.every((link) => {
     const source = production.sources.find((row) => row.id === link.id);
     return source && link.href === source.homepage && link.target === "_blank" && link.rel.split(/\s+/).includes("noopener");
@@ -351,7 +351,7 @@ try {
   await touch.locator('[data-lens-link="population"]').tap(); await settle(touch);
   check("touch population lens applies the real map lens", await touch.evaluate(() => window.__app.state.lens?.id === "population" && !window.__app.pedia.isOpen));
   await ready(touch); await prepareCapture(touch, "mobileYields");
-  await captureFinal(touch, jpegNames[1], "mobileYields", ["核心指标与缺失值", "人口 · 2020 普查", "1.4B 人", "有效大陆省级单元"]);
+  await captureFinal(touch, jpegNames[1], "mobileYields", ["核心指标与缺失值", "人口 · 2020 普查", "1.4B 人", "31 个省级地区有数据，3 个暂缺"]);
   await touch.close();
 
   const decoder = await browser.newPage(); watch(decoder, "internal-decode");

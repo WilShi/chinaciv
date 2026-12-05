@@ -167,7 +167,8 @@ async function verifyPanel(page, state) {
     && current.population === (state.population == null ? "" : String(state.population));
   return current.selectedAdcode === state.adcode && !current.open && !current.panelHidden && valuesMatch
     && current.panelText.includes(state.name) && current.panelText.includes(state.name_en)
-    && (state.mainland || (current.panelText.match(/null \/ 未覆盖|– \/ 未覆盖/g) || []).length >= 3)
+    && (state.mainland || ((current.panelText.match(/– \/ 未覆盖/g) || []).length === 2
+      && (current.panelText.match(/暂无数据/g) || []).length >= 5 && current.panelText.includes("不代表 0")))
     && (state.adcode !== "710000" || current.panelText.includes("台湾省资料暂缺"));
 }
 
@@ -213,18 +214,18 @@ try {
     values: Object.fromEntries([...row.querySelectorAll("td[data-field]")].map((cell) => [cell.dataset.field, Number(cell.dataset.value)])),
   }));
   check("summary independently matches all and only 31 covered mainland records", summary.text.includes("31 个有值大陆省级单元")
-    && summary.text.includes("不含港澳台 null") && Object.entries(expectedSummary()).every(([field, value]) => summary.values[field] === value), summary);
+    && summary.text.includes("不含港澳台暂缺项") && Object.entries(expectedSummary()).every(([field, value]) => summary.values[field] === value), summary);
   const nullAudit = await catalogue.locator('[data-state-row="710000"], [data-state-row="810000"], [data-state-row="820000"]').evaluateAll((elements) => elements.map((row) => ({
     adcode: row.dataset.stateRow, text: row.innerText, nullCount: row.querySelectorAll("td[data-null='true']").length,
     zeroCount: row.querySelectorAll("td[data-value='0']").length,
   })));
-  check("Taiwan, Hong Kong and Macau each show three explicit null / 未覆盖 cells and no zero", nullAudit.length === 3
-    && nullAudit.every((row) => row.nullCount === 3 && row.zeroCount === 0 && (row.text.match(/null \/ 未覆盖/g) || []).length === 3), nullAudit);
+  check("Taiwan, Hong Kong and Macau each show three explicit unavailable cells and no zero", nullAudit.length === 3
+    && nullAudit.every((row) => row.nullCount === 3 && row.zeroCount === 0 && (row.text.match(/暂无数据/g) || []).length === 3), nullAudit);
   const tableText = await catalogue.locator(".state-catalog-table").innerText();
   check("caption, accessible headers, independent GDP definitions and population units/vintages are explicit", tableText.includes("34 个省级命名区域")
-    && tableText.includes("百万 CNY · 2024(r)") && tableText.includes("修订二手序列")
-    && tableText.includes("百万 CNY · 2024") && tableText.includes("独立官方字段")
-    && tableText.includes("人数 · 2020 普查") && (await catalogue.locator(".state-catalog").innerText()).includes("不计算或暗示跨年份人均 GDP"));
+    && tableText.includes("百万 CNY · 2024(r)") && tableText.includes("修订汇编序列")
+    && tableText.includes("百万 CNY · 2024") && tableText.includes("独立官方指标")
+    && tableText.includes("人数 · 2020 普查") && (await catalogue.locator(".state-catalog").innerText()).includes("暂不计算跨年份人均 GDP"));
   check("table and every desktop row stay within their containers without cell overlap", await catalogue.evaluate(() => {
     const table = document.querySelector(".state-catalog-table");
     return table.scrollWidth <= table.clientWidth && [...table.querySelectorAll("[data-state-row]")].every((row) => {
@@ -252,7 +253,7 @@ try {
   await captureFinal(catalogue, jpegNames[0], "valuedCatalogue", ["江苏省", "Jiangsu", "13,669,690", "13,700,800", "84,748,016"]);
   await catalogue.locator("#pedia-body").evaluate((body) => { body.scrollTop = body.scrollHeight; });
   await catalogue.waitForTimeout(100);
-  await captureFinal(catalogue, jpegNames[1], "nullCatalogue", ["台湾省", "Taiwan", "香港特别行政区", "Hong Kong", "澳门特别行政区", "Macau", "null / 未覆盖", "台湾省资料暂缺", "31 个有值大陆省级单元合计"]);
+  await captureFinal(catalogue, jpegNames[1], "nullCatalogue", ["台湾省", "Taiwan", "香港特别行政区", "Hong Kong", "澳门特别行政区", "Macau", "暂无数据", "台湾省资料暂缺", "31 个有值大陆省级单元合计"]);
   await catalogue.close();
 
   const deep = await desktop.newPage();
@@ -349,7 +350,7 @@ try {
   check("390x844 touch catalogue has 34 rows, real vertical scrolling and no horizontal overflow", mobileInitial.width === 390 && mobileInitial.height === 844
     && mobileInitial.rows === 34 && mobileInitial.scrollWidth <= 390 && mobileInitial.bodyScrollHeight > mobileInitial.bodyClientHeight
     && mobileInitial.tableScrollWidth <= mobileInitial.tableClientWidth, mobileInitial);
-  await captureFinal(touch, jpegNames[2], "mobileCatalogue", ["34 条记录", "北京市", "Beijing", "4,967,020", "4,984,310", "21,893,095", "省级 GDP"]);
+  await captureFinal(touch, jpegNames[2], "mobileCatalogue", ["这里列出 34 个省级区域", "北京市", "Beijing", "4,967,020", "4,984,310", "21,893,095", "省级 GDP"]);
   const bodyBox = await touch.locator("#pedia-body").boundingBox();
   await touchSwipe(touch, [200, Math.min(740, bodyBox.y + bodyBox.height - 40)], [200, Math.max(260, bodyBox.y + 100)]);
   check("real touch swipe scrolls the mobile catalogue", await touch.locator("#pedia-body").evaluate((body) => body.scrollTop > 0));

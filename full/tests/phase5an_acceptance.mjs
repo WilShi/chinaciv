@@ -5,7 +5,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { formatLensTick, formatLensValue } from "../web/js/ui/lenses.js";
+import { formatLensTick, formatLensValue, lensDescription, lensSourceDetails, publicLensNote } from "../web/js/ui/lenses.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.resolve(process.env.CHINACIV_OUT || path.join(ROOT, "out"), "progress", "phase5an");
@@ -15,6 +15,7 @@ const jpegNames = [
 ];
 const productionText = await readFile(path.join(ROOT, "web/data/lenses.json"), "utf8");
 const production = JSON.parse(productionText);
+const sources = JSON.parse(await readFile(path.join(ROOT, "web/data/sources.json"), "utf8"));
 const productionSha256 = createHash("sha256").update(productionText).digest("hex");
 const results = [], captures = new Map(), finalFrames = [], consoleErrors = [], failedRequests = [], historyResults = [];
 const pixelEvidence = {}, tooltipEvidence = {};
@@ -190,6 +191,7 @@ try {
     id: row.dataset.lensRow, group: row.closest("[data-lens-group]").dataset.lensGroup,
     name: row.querySelector("h4")?.innerText, text: row.innerText,
     href: row.querySelector("[data-lens-link]")?.getAttribute("href"),
+    source: row.dataset.lensSource,
     nullCount: Number(row.dataset.nullCount), zeroCount: Number(row.dataset.zeroCount),
     domain: JSON.parse(row.querySelector("[data-lens-domain]").dataset.lensDomain),
     categories: [...row.querySelectorAll("[data-category-id]")].map((category) => category.dataset.categoryId),
@@ -201,19 +203,23 @@ try {
   check("all 10 accessible group headings and counts come from production groups", groups.length === 10
     && groups.every((group, index) => group.id === production.groups[index].id && group.heading.includes(production.groups[index].name)
       && group.count === production.lenses.filter((lens) => lens.group === group.id).length), groups);
-  check("every entry exposes real description, note, unit, source, scale, domain, vintage and core link", entries.every((row) => {
+  check("every entry preserves public descriptions plus real unit, source, scale, domain, vintage and core link", entries.every((row) => {
     const lens = production.lenses.find((entry) => entry.id === row.id);
-    return row.name.includes(lens.name) && row.group === lens.group && row.text.includes(lens.description) && row.text.includes(lens.note)
-      && row.text.includes(lens.unit) && row.text.includes(lens.source) && row.text.includes(lens.scale) && row.text.includes(lens.higher_is)
-      && JSON.stringify(row.domain) === JSON.stringify(lens.domain) && row.text.includes("domain 仅用于着色刻度")
+    const source = lensSourceDetails(lens, sources, production.vintage);
+    const direction = { good: "数值越高越有利", bad: "较高数值更需关注", neutral: "只比较差异，不作优劣排名" }[lens.higher_is];
+    return row.name.includes(lens.name) && row.group === lens.group && row.text.includes(lensDescription(lens)) && row.text.includes(publicLensNote(lens))
+      && row.text.includes(lens.unit) && row.source === lens.source && row.text.includes(source.name)
+      && row.text.includes(source.vintage.replaceAll("本阶段字段参考期", "指标参考期"))
+      && row.text.includes(lens.scale === "log" ? "对数刻度" : "线性刻度") && row.text.includes(direction)
+      && JSON.stringify(row.domain) === JSON.stringify(lens.domain) && row.text.includes("着色范围用于阅读地图")
       && row.href.includes(`lens=${lens.id}`) && !row.href.includes("page=") && !row.href.includes("band=")
       && row.nullCount === lens.values.filter((value) => value === null).length && row.zeroCount === lens.values.filter((value) => value === 0).length;
   }));
   const reliefEntry = entries.find((row) => row.id === "relief");
   check("relief alone exposes four real ordered category identities and numeric lenses do not borrow them", reliefEntry.categories.join(",") === "flat,hills,mountains,alpine"
-    && entries.filter((row) => row.categories.length).length === 1 && reliefEntry.text.includes("category 类别"));
+    && entries.filter((row) => row.categories.length).length === 1 && reliefEntry.text.includes("分类"));
   check("zero and null counts remain distinct for elevation, land cover and earthquakes", ["elevation", "landcover_tree_share", "earthquakes"].every((id) => {
-    const row = entries.find((entry) => entry.id === id); return row.zeroCount > 0 && row.nullCount > 0 && row.text.includes("真实 0 保留为 0") && row.text.includes("null / 未覆盖不填 0");
+    const row = entries.find((entry) => entry.id === id); return row.zeroCount > 0 && row.nullCount > 0 && row.text.includes("真实 0 保留为 0") && row.text.includes("暂无数据不填为 0");
   }));
   await catalogue.locator('[data-lens-link="gdp"]').focus();
   check("catalogue lens actions have visible keyboard focus", await catalogue.locator('[data-lens-link="gdp"]').evaluate((link) => {
@@ -227,9 +233,9 @@ try {
   check("source/methodology entry opens the existing Sources page with one history entry", await catalogue.evaluate(() => window.__app.pedia.page === "sources")
     && await catalogue.evaluate((count) => history.length === count + 1, beforeSource.history));
   await catalogue.goBack(); await catalogue.waitForFunction((hash) => location.hash === hash, beforeSource.hash); await settle(catalogue);
-  await captureFinal(catalogue, jpegNames[0], "desktopCatalogue", ["20 个透镜", "经济", "省级 GDP · 2024 修订", "应用到地图", "百万 CNY"]);
+  await captureFinal(catalogue, jpegNames[0], "desktopCatalogue", ["20 个地图透镜", "经济", "省级 GDP · 2024 修订", "应用到地图", "百万 CNY"]);
   await scrollLens(catalogue, "relief");
-  await captureFinal(catalogue, jpegNames[1], "desktopCategory", ["地形起伏 · ETOPO1", "category 类别", "平缓", "丘陵", "山地", "高山", "domain 仅用于着色刻度"]);
+  await captureFinal(catalogue, jpegNames[1], "desktopCategory", ["地形起伏 · ETOPO1", "分类", "平缓", "丘陵", "山地", "高山", "着色范围用于阅读地图"]);
   await catalogue.close();
 
   const deep = await desktop.newPage(); watch(deep, "direct-reload-lenses");
@@ -242,7 +248,7 @@ try {
     deepPixels[id] = mapHash;
     check(`${id} direct load restores exact lens/band, catalogue focus and visible legend semantics`, direct.open && direct.page === "lenses" && direct.lens === id
       && direct.hrefLens === id && direct.hrefBand === band && direct.focusInside && !direct.legend.hidden && direct.legend.title === lens.name
-      && direct.legend.note.includes("null") && direct.map.length > 10000, brief(direct));
+      && direct.legend.note.includes("暂无数据") && direct.map.length > 10000, brief(direct));
     if (lens.format === "category") {
       check("relief deep link shows four categories and the requested real mountain band", direct.legend.ticks.length === 0 && direct.legend.categories.length === 4
         && direct.legend.categories.map((category) => category.text).join("/") === "平缓/丘陵/山地/高山"
@@ -250,7 +256,7 @@ try {
     } else {
       const expected = [0, 0.25, 0.5, 0.75, 1].map((t, k) => formatLensTick(lens, t, k));
       check(`${id} legend ticks, units, source vintage and null copy reconcile to production`, JSON.stringify(direct.legend.ticks) === JSON.stringify(expected)
-        && direct.legend.source.includes(lens.unit) && direct.legend.text.includes("null") && direct.map.length > 10000, { actual: direct.legend.ticks, expected, source: direct.legend.source });
+        && direct.legend.source.includes(lens.unit) && direct.legend.text.includes("暂无数据") && direct.map.length > 10000, { actual: direct.legend.ticks, expected, source: direct.legend.source });
     }
     await reload(deep);
     const reloaded = await snapshot(deep);
@@ -346,7 +352,7 @@ try {
     bodyScrollHeight: document.getElementById("pedia-body").scrollHeight }));
   check("390x844 touch catalogue has all 20 rows, vertical scrolling and no unintended horizontal overflow", mobileInitial.width === 390 && mobileInitial.height === 844
     && mobileInitial.rows === 20 && mobileInitial.scrollWidth <= 390 && mobileInitial.bodyScrollHeight > mobileInitial.bodyClientHeight, mobileInitial);
-  await captureFinal(touch, jpegNames[2], "mobileCatalogue", ["20 个透镜", "经济", "省级 GDP · 2024 修订", "应用到地图"]);
+  await captureFinal(touch, jpegNames[2], "mobileCatalogue", ["20 个地图透镜", "经济", "省级 GDP · 2024 修订", "应用到地图"]);
   const bodyBox = await touch.locator("#pedia-body").boundingBox();
   await touchSwipe(touch, [200, Math.min(740, bodyBox.y + bodyBox.height - 40)], [200, Math.max(260, bodyBox.y + 100)]);
   check("real touch swipe scrolls the mobile catalogue", await touch.locator("#pedia-body").evaluate((body) => body.scrollTop > 0));

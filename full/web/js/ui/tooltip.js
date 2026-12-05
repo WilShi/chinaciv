@@ -21,7 +21,7 @@ export function showCellTooltip(mx, my, w, i, lens, showResources = true) {
       if (raw.cover[i] != null) {
         const dominant = raw.tables.cover[raw.cover[i]]?.name || "土地覆盖";
         lines.push(`<span class="muted" data-land-cover-cell="${i}">ESA 2021 · ${esc(dominant)} · 树木 ${(raw.pct.forest[i] * 100).toFixed(2)}% · 250 m源像素抽样</span>`);
-      } else lines.push(`<span class="muted" data-land-cover-cell="${i}">土地覆盖 null / 当前精确相交范围以外或未覆盖；不是 0</span>`);
+      } else lines.push(`<span class="muted" data-land-cover-cell="${i}">土地覆盖暂无数据；当前范围尚未覆盖，不代表 0</span>`);
       if (lens) lines.push(`${glyph(lens, 13)} ${esc(lens.name)}: <b>${formatLensValue(lens, lens.values[i])}</b>`);
       lines.push(`<span class="muted">点击查看${esc(raw.states[o].name)}</span>`);
     } else {
@@ -61,7 +61,7 @@ export function showCellTooltip(mx, my, w, i, lens, showResources = true) {
       const kind = it.name && it.name !== t.name ? ` <span class="muted">· ${esc(t.name)}${val}</span>` : `<span class="muted">${val}</span>`;
       lines.push(`<span style="color:${esc(t.color || "#efe4c6")}">${glyph(t, 13)}</span> ${esc(it.name || t.name)}${kind}`);
       if (it.detail) lines.push(`<span class="muted">${esc(it.detail)}</span>`);
-      if (it.source) lines.push(`<span class="muted">来源：${esc(it.source)} · 仅为映射记录</span>`);
+      if (it.source) lines.push(`<span class="muted">来源：${esc(it.source === "wri_power" ? "WRI" : it.source === "usgs_mrds" ? "USGS MRDS" : "来源记录")} · 当前记录用于位置与数值浏览</span>`);
     }
     if (res.length > 4) lines.push(`<span class="muted">+${res.length - 4} more</span>`);
   }
@@ -82,9 +82,12 @@ export function showHtmlTooltip(mx, my, content) {
 
 export function showResourceTooltip(mx, my, item, type) {
   const unit = type?.unit || "";
-  const lines = [`<b>${esc(item.name)}</b>`, `${esc(type?.name || item.type)} · <b>${item.value == null ? "null / 未覆盖" : `${int(item.value)} ${esc(unit)}`}</b>`];
-  if (item.detail) lines.push(`<span class="muted">${esc(item.detail)}</span>`);
-  lines.push(`<span class="muted">来源：${esc(item.source || "unknown")} · 仅为映射记录</span>`);
+  const source = item.source === "wri_power" ? "WRI" : item.source === "usgs_mrds" ? "USGS MRDS" : "来源记录";
+  const detail = item.detail == null ? "" : String(item.detail).replace(/\bnull\b/gi, "暂无数据")
+    .replace(/(容量数据年|投运年|业主|位置来源)\s*暂无数据/g, "$1暂缺").replace(/为\s*暂无数据/g, "暂缺");
+  const lines = [`<b>${esc(item.name)}</b>`, `${esc(type?.name || item.type)} · <b>${item.value == null ? "暂无数据" : `${int(item.value)} ${esc(unit)}`}</b>`];
+  if (detail) lines.push(`<span class="muted">${esc(detail)}</span>`);
+  lines.push(`<span class="muted">来源：${source} · 当前记录用于位置与数值浏览</span>`);
   show(mx, my, lines.join("<br>"));
 }
 

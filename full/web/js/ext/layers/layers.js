@@ -144,7 +144,7 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
         ["示意位置", `${mt.city} DataV 城市中心（非校园坐标）`],
         ["建设学科", mt.self_defined ? "由学校自主确定并自行公布" : mt.disciplines?.join("、")],
         ["名单顺序", `${w.list_order} / 147（按学校代码排序，不是排名）`],
-        ["R&D / R1 / 在校生", "null / 未接入，不据此推断"],
+        ["R&D / R1 / 在校生", "暂无数据，不据此推断"],
       ], mt.point_accuracy);
       return true;
     },

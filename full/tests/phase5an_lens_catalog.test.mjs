@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { buildLensCatalog, lensCatalogHref, renderLensCatalog } from "../web/js/ui/pediaLensCatalog.js";
-import { formatLensValue } from "../web/js/ui/lenses.js";
+import { formatLensValue, lensDescription, lensSourceDetails, publicLensNote } from "../web/js/ui/lenses.js";
 import { esc } from "../web/js/format.js";
 
 const production = JSON.parse(readFileSync(new URL("../web/data/lenses.json", import.meta.url), "utf8"));
@@ -75,16 +75,20 @@ test("renderer lists every lens and group exactly once with real metadata and ex
     assert.equal((html.match(new RegExp(`data-lens-row="${lens.id}"`, "g")) || []).length, 1);
     assert.equal((html.match(new RegExp(`data-lens-link="${lens.id}"`, "g")) || []).length, 1);
     assert.ok(html.includes(esc(lens.name)));
-    assert.ok(html.includes(esc(lens.description)));
-    assert.ok(html.includes(esc(lens.note)));
+    assert.ok(html.includes(esc(lensDescription(lens))));
+    assert.ok(html.includes(esc(publicLensNote(lens))));
     assert.ok(html.includes(esc(lens.unit)));
-    assert.ok(html.includes(lens.source));
+    const source = lensSourceDetails(lens, sources, production.vintage);
+    assert.ok(html.includes(esc(source.name)));
+    assert.ok(html.includes(esc(source.vintage.replaceAll("本阶段字段参考期", "指标参考期"))));
+    assert.ok(html.includes(`data-lens-source="${lens.source}"`));
     assert.ok(html.includes(`data-lens-domain="${JSON.stringify(lens.domain)}"`));
   }
   assert.equal((html.match(/data-category-id=/g) || []).length, 4);
-  assert.ok(html.includes("domain 仅用于着色刻度，不是统计汇总"));
-  assert.ok(html.includes("null / 未覆盖不填 0"));
-  assert.ok(html.includes("higher_is=neutral（不作排名或优劣暗示）"));
+  assert.ok(html.includes("着色范围用于阅读地图，不是统计汇总"));
+  assert.ok(html.includes("暂无数据不填为 0"));
+  assert.ok(html.includes("只比较差异，不作优劣排名"));
+  assert.ok(!html.includes("null / 未覆盖"));
   assert.ok(html.includes(production.vintage));
 });
 

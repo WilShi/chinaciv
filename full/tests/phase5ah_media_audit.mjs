@@ -60,7 +60,7 @@ try {
       : name === expected[1] ? state?.kind === "dpr2-mobile-nanjing-landcover" && state.dpr === 2
         && state.width === 390 && state.height === 844 && state.mode === "city" && state.city === "ne-1159151385"
         && state.section === "landcover" && state.landcover?.id === "ne-1159151385" && state.landcover.cell === "8635"
-        && state.landcover.valid === "35721" && state.landcover.text.includes("35,721") && state.landcover.text.includes("不是行政市/都市区土地面积")
+        && state.landcover.valid === "35721" && state.landcover.text.includes("35,721") && state.landcover.text.includes("而非行政市土地面积")
         && state.mapBacking?.width === 780 && state.mapBacking?.height === 1688 && state.scrollWidth <= 390 && dockInBounds
       : name === expected[2] ? state?.kind === "effective-720-energy" && state.dpr === 1
         && state.width === 720 && state.height === 450 && state.visualViewportScale === 1 && state.mode === "advisor"

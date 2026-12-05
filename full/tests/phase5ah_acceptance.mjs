@@ -406,7 +406,7 @@ try {
   await searchNanjing(desktop);
   matrix[dpr2.label].layouts.quick = await layoutEvidence(desktop);
   check("Chinese 南京 search opens the real quick panel with Natural Earth scope caveat", (await desktop.locator("#city-panel").innerText()).includes("南京")
-    && (await desktop.locator("#city-panel").innerText()).includes("pop_max") && (await desktop.locator("#city-panel").innerText()).includes("不是当前官方城市人口"));
+    && (await desktop.locator("#city-panel").innerText()).includes("人口估计上限") && (await desktop.locator("#city-panel").innerText()).includes("不是当前官方城市人口"));
   const quickFonts = await platformFonts(desktop, ".cp-name"); fontEvidence.quick = quickFonts;
   check("Chinese quick-panel glyphs use the real system WenQuanYi fallback at a visible size", quickFonts.dimensions.width > 30
     && quickFonts.dimensions.height > 20 && quickFonts.fonts.some((font) => font.postScriptName === "WenQuanYiZenHei" && !font.isCustomFont && font.glyphCount >= 2), quickFonts);
@@ -417,7 +417,7 @@ try {
   check("desktop Nanjing City View/Landcover preserves cell 8635, valid 35721 and visible 35,721", await desktop.locator(`[data-city-landcover="${NANJING}"]`).getAttribute("data-cell") === "8635"
     && await desktop.locator(`[data-city-landcover="${NANJING}"]`).getAttribute("data-valid-samples") === "35721" && landText.includes("35,721"));
   check("Landcover text/table equivalents preserve 11 classes, units and caveats", await desktop.locator("[data-city-cover-class]").count() === 11
-    && landText.includes("类别0=no-data") && landText.includes("250 m") && landText.includes("不是行政市/都市区土地面积") && landText.includes("pasture=null"));
+    && landText.includes("无数据类别不计入份额") && landText.includes("250 m") && landText.includes("而非行政市土地面积") && landText.includes("牧场数据暂缺"));
   await reachLastSource(desktop, "city");
   const cityFonts = await platformFonts(desktop, "[data-city-landcover] .cv-lead"); fontEvidence.landcover = cityFonts;
   check("Chinese City View/Landcover has visible text and genuine system fallback", cityFonts.dimensions.width > 100

@@ -182,15 +182,15 @@ try {
   const sizePixels = await chartPixels(page);
   chart = await chartState(page);
   check("real population size changes Canvas pixels without changing 31 X/Y points", initialPixels !== sizePixels && chart.points === 31 && chart.size === "population"
-    && chart.sizeMissing === 0 && chart.legends.some((legend) => legend.kind === "size" && legend.text.includes("人") && legend.text.includes("仅 linear 原值")), chart);
+    && chart.sizeMissing === 0 && chart.legends.some((legend) => legend.kind === "size" && legend.text.includes("人") && legend.text.includes("按原始数值显示")), chart);
   await select(page, "[data-explorer-chart-colour]", "gdp"); const colourPixels = await chartPixels(page); chart = await chartState(page);
   check("real GDP colour changes pixels again and exposes a continuous five-stop legend", sizePixels !== colourPixels && chart.colour === "gdp"
     && await page.locator('[data-explorer-chart-legend="colour"] .adv-scatter-colour-legend').evaluate((node) => node.style.background.includes("linear-gradient") && (node.style.background.match(/rgb\(|#[0-9a-f]{6}/g) || []).length === 5)
     && chart.legends.some((legend) => legend.kind === "colour" && legend.text.includes("百万 CNY")), chart);
   await select(page, "[data-explorer-chart-scale]", "log"); chart = await chartState(page);
   check("coordinate log does not transform size/colour or silently drop encoding-missing points", chart.scale === "log" && chart.points === 31
-    && chart.encodingExclusions.includes("大小 普查人口 2020：有值 31")
-    && chart.encodingExclusions.includes("颜色 Wikipedia GDP 2024(r)：有值 31") && chart.legends.every((legend) => legend.text.includes("仅 linear 原值")), chart);
+    && chart.encodingExclusions.includes("大小 普查人口 2020：可显示 31 条")
+    && chart.encodingExclusions.includes("颜色 Wikipedia GDP 2024(r)：可显示 31 条") && chart.legends.every((legend) => legend.text.includes("按原始数值显示")), chart);
   await configureChart(page, "population", "gdp", "linear", "", ""); const restoredNone = await chartPixels(page);
   check("both encodings can be switched off independently of X/Y and scale", (await chartState(page)).size === "" && (await chartState(page)).colour === ""
     && (await chartState(page)).points === 31 && restoredNone === initialPixels, { initialPixels, restoredNone });
@@ -200,7 +200,7 @@ try {
   chart = await chartState(page);
   check("production city encoding-missing values keep all 80 drawable X/Y points with independent counts", chart.total === 80 && chart.points === 80
     && chart.size === "official_gdp" && chart.colour === "official_doctors" && chart.sizeMissing > 0 && chart.colourMissing > 0
-    && chart.sizeMissing !== chart.colourMissing && chart.encodingExclusions.includes("缺失不删除 X/Y 点"), chart);
+    && chart.sizeMissing !== chart.colourMissing && chart.encodingExclusions.includes("仍保留可绘制的城市点"), chart);
   const cityEncodedPixels = await chartPixels(page);
   await select(page, "[data-explorer-chart-size]", "");
   check("turning off size preserves colour and all city points while changing actual pixels", (await chartState(page)).size === ""
@@ -211,17 +211,17 @@ try {
   await canvas.press("End"); const endId = await canvas.getAttribute("data-current-id"), endText = await page.locator("[data-explorer-chart-current]").textContent();
   await canvas.press("ArrowLeft"); const previousId = await canvas.getAttribute("data-current-id");
   check("keyboard Home/End/arrows audit stable IDs and raw size/colour values with units and missing states", homeId && endId && homeId !== endId && previousId && previousId !== endId
-    && homeText.includes("大小") && homeText.includes("颜色") && (homeText.includes("百万 CNY") || homeText.includes("缺失"))
-    && (endText.includes("人") || endText.includes("缺失")), { homeId, endId, previousId, homeText, endText });
+    && homeText.includes("大小") && homeText.includes("颜色") && (homeText.includes("百万 CNY") || /暂缺|缺失/.test(homeText))
+    && (endText.includes("人") || /暂缺|缺失/.test(endText)), { homeId, endId, previousId, homeText, endText });
 
   await setColumn(page, "scalerank", true); await closeColumns(page); await page.locator("[data-explorer-query]").fill(" ＳＨＡＮＧＨＡＩ， ");
   await configureChart(page, "scalerank", "official_gdp", "linear", "scalerank", "official_gdp"); chart = await chartState(page);
   check("Shanghai single point preserves exact 0/5392700 in both encodings and explicit constant legends", chart.status === "single" && chart.points === 1
-    && chart.sizeMissing === 0 && chart.colourMissing === 0 && chart.legends.length === 2 && chart.legends.every((legend) => legend.text.includes("全同值")), chart);
+    && chart.sizeMissing === 0 && chart.colourMissing === 0 && chart.legends.length === 2 && chart.legends.every((legend) => legend.text.includes("所有有效数值相同")), chart);
   await hoverSinglePoint(page);
   const shanghaiText = await page.locator("[data-explorer-chart-current]").textContent();
-  check("Shanghai hover exposes original zero and GDP with encoding units", shanghaiText.includes("上海（ne-1159151605）")
-    && shanghaiText.includes("大小 Natural Earth 显示等级=0 等级") && shanghaiText.includes("颜色 行政区 GDP 2024=5392700 百万 CNY"), shanghaiText);
+  check("Shanghai hover exposes original zero and GDP with encoding units", shanghaiText.includes("上海 · 横轴")
+    && shanghaiText.includes("大小 Natural Earth 显示等级：0 等级") && shanghaiText.includes("颜色 行政区 GDP 2024：5392700 百万 CNY"), shanghaiText);
   const beforeMapSelection = await mapPixels(page); await canvas.focus(); await canvas.press("Enter");
   await page.waitForFunction(() => window.__app.state.selectedCity?.id === "ne-1159151605"); await settle(page);
   check("encoded point activation still reuses real Shanghai map selection", await mapPixels(page) !== beforeMapSelection
@@ -277,15 +277,16 @@ try {
   });
   const fixture = page.locator("#phase5ba-xss-fixture"); await configureChart(fixture, "x", "y", "linear", "s", "c");
   chart = await chartState(fixture);
-  check("browser fixture keeps all five X/Y points while independently counting null/NaN/Infinity", chart.points === 5 && chart.summary.includes("排除 0")
-    && chart.sizeMissing === 3 && chart.colourMissing === 3 && chart.encodingExclusions.includes("null 1") && chart.encodingExclusions.includes("NaN/±Infinity 2"), chart);
+  check("browser fixture keeps all five points while independently counting every missing or non-finite encoding", chart.points === 5 && chart.summary.includes("排除 0")
+    && chart.sizeMissing === 3 && chart.colourMissing === 3 && chart.encodingExclusions.includes("可显示 2 条")
+    && (chart.encodingExclusions.match(/暂缺或无效 3 条/g) || []).length === 2, chart);
   check("browser XSS fixture remains inert in encoding options, legends and descriptions", await page.locator("[data-phase5ba-xss]").count() === 0
     && !await page.evaluate(() => window.__phase5baXss) && await fixture.locator("img").count() === 0);
   const fixtureCanvas = fixture.locator("canvas"); await fixtureCanvas.focus(); await fixtureCanvas.press("Home"); await fixtureCanvas.press("Enter");
   check("keyboard activation audits exact XSS-shaped stable ID and negative raw encoding values", await page.evaluate(() => window.__phase5baActivated) === 'stable-\"><script>alert(1)</script>'
-    && (await fixture.locator("[data-explorer-chart-current]").textContent()).includes("=-10 单位"));
+    && (await fixture.locator("[data-explorer-chart-current]").textContent()).includes("：-10 单位"));
   await fixtureCanvas.press("End");
-  check("current-point description explicitly labels Infinity missing rather than zero", (await fixture.locator("[data-explorer-chart-current]").textContent()).includes("=Infinity 单位（缺失/非有限，仅保留 X/Y 点）"));
+  check("current-point description explicitly labels non-finite values missing rather than zero", (await fixture.locator("[data-explorer-chart-current]").textContent()).includes("暂无数据 单位（该字段暂缺，仍保留可绘制点）"));
   const missingPixels = await chartPixels(fixture); await configureChart(fixture, "x", "y", "linear", "", "");
   check("missing visual state has real Canvas pixels distinct from unencoded points", missingPixels !== await chartPixels(fixture));
 
@@ -298,7 +299,7 @@ try {
   await configureChart(fixture, "x", "y", "linear", "s", "c");
   chart = await chartState(fixture);
   check("browser all-null encoding state preserves X/Y points and avoids a fabricated domain", chart.points === 2 && chart.sizeMissing === 2 && chart.colourMissing === 2
-    && chart.legends.every((legend) => legend.text.includes("全部为 null/非有限")), chart);
+    && chart.legends.every((legend) => legend.text.includes("均暂缺有效数值")), chart);
   await page.evaluate(() => {
     const { chart, fields, state } = window.__phase5baFixture;
     const rows = [{ id: "a", name: "甲", x: 1, y: 2, s: 7, c: 7 }, { id: "b", name: "乙", x: 2, y: 3, s: 7, c: 7 }]
@@ -306,7 +307,7 @@ try {
     chart.render({ id: "constant", fields, rows }, state);
   });
   chart = await chartState(fixture);
-  check("browser constant encodings expose midpoint state and remain drawable", chart.points === 2 && chart.legends.every((legend) => legend.text.includes("中点大小/颜色")), chart);
+  check("browser constant encodings expose midpoint state and remain drawable", chart.points === 2 && chart.legends.every((legend) => legend.text.includes("一致的中点大小或颜色")), chart);
   await page.evaluate(() => {
     const { chart, fields, state } = window.__phase5baFixture;
     const row = { id: "single", name: "单点", x: 0, y: -2, s: 0, c: -7, sourceIndex: 0, search: "单点" }; row.v = { ...row };
@@ -349,8 +350,8 @@ try {
     && await mobilePage.evaluate(() => window.__app.state.selectedCity?.name === "上海") && await mobilePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await mobileCanvas.focus(); await mobileCanvas.press("ArrowRight");
   check("mobile keyboard explanation retains exact size/colour raw values", (await mobileCanvas.getAttribute("data-current-id")) === "ne-1159151605"
-    && (await mobilePage.locator("[data-explorer-chart-current]").textContent()).includes("=0 等级")
-    && (await mobilePage.locator("[data-explorer-chart-current]").textContent()).includes("=5392700 百万 CNY"));
+    && (await mobilePage.locator("[data-explorer-chart-current]").textContent()).includes("：0 等级")
+    && (await mobilePage.locator("[data-explorer-chart-current]").textContent()).includes("：5392700 百万 CNY"));
   await captureFinal(mobilePage, jpegNames[1], "mobileShanghaiEncoding"); await mobile.close();
 
   check("desktop and mobile have zero console/page errors", consoleErrors.length === 0, consoleErrors);

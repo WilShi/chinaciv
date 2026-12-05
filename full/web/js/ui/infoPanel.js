@@ -96,7 +96,7 @@ export function growthSpan(o, n = null) {
 }
 
 export const popLine = (o, extra = "") =>
-  `<div class="cp-pop">${icon("pop", "👥", { size: 16 })} <b>${o.population == null ? "null / 未覆盖" : int(o.population)}</b> 人${o.employed == null ? "" : ` · ${int(o.employed)} 就业`}${extra}</div>`;
+  `<div class="cp-pop">${icon("pop", "👥", { size: 16 })} <b>${o.population == null ? "暂无数据" : int(o.population)}</b> 人${o.employed == null ? "" : ` · ${int(o.employed)} 就业`}${extra}</div>`;
 
 /**
  * Fill and show the panel.

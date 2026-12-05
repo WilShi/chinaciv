@@ -78,7 +78,7 @@ async function replay(page, frame) {
 function contentMatches(frame, state) {
   const common = state.requiredTextPresent && state.documentScrollWidth <= frame.width && state.url === frame.state.url
     && state.open && state.page === "resources" && state.bodyScrollTop === 0 && state.visibleRows.includes("coal_plant");
-  if (frame.scenario === "desktopCatalogue") return common && ["资源与交通设施", "燃煤电厂", "670", "894,670 MW", "Energy Advisor"].every((text) => state.visibleText.includes(text));
+  if (frame.scenario === "desktopCatalogue") return common && ["资源与交通设施", "燃煤电厂", "670", "894,670 MW", "能源顾问"].every((text) => state.visibleText.includes(text));
   if (frame.scenario === "mobileCatalogue") return common && frame.width === 390 && frame.height === 844
     && ["资源与交通设施", "燃煤电厂", "670"].every((text) => state.visibleText.includes(text));
   return false;

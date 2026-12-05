@@ -116,9 +116,9 @@ function contentMatches(frame, state) {
   if (frame.scenario === "valuedCatalogue") return common && state.visibleRows.some((row) => row.id === "320000"
     && ["江苏省", "Jiangsu", "13,669,690", "13,700,800", "84,748,016"].every((text) => row.text.includes(text)));
   if (frame.scenario === "nullCatalogue") return common && ["710000", "810000", "820000", "summary"].every((id) => state.visibleRows.some((row) => row.id === id))
-    && state.visibleText.includes("台湾省资料暂缺") && state.visibleText.includes("不含港澳台 null");
+    && state.visibleText.includes("台湾省资料暂缺") && state.visibleText.includes("不含港澳台暂缺项");
   if (frame.scenario === "mobileCatalogue") return common && frame.width === 390 && frame.height === 844
-    && state.visibleRows.some((row) => row.id === "110000" && row.text.includes("Beijing")) && state.visibleText.includes("34 条记录");
+    && state.visibleRows.some((row) => row.id === "110000" && row.text.includes("Beijing")) && state.visibleText.includes("这里列出 34 个省级区域");
   if (frame.scenario === "jiangsuDetail") return common && !state.open && state.selectedAdcode === "320000" && !state.panelHidden
     && ["江苏省", "Jiangsu", "省级 GDP", "NBS 年鉴 GDP", "84,748,016 人"].every((text) => state.panelText.includes(text))
     && !new URLSearchParams(state.hash.slice(1)).has("page");

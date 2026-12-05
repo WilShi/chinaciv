@@ -201,13 +201,16 @@ try {
     const row = model.rows.find((item) => item.id === entry.id);
     return entry.category === row.category && entry.itemCount === row.itemCount && entry.knownCount === row.knownCount
       && entry.nullCount === row.nullCount && entry.zeroCount === row.zeroCount && entry.mappedSum === String(row.mappedSum)
-      && entry.text.includes(row.name) && entry.text.includes(row.description) && entry.text.includes(row.unit ?? "无可加数值单位")
+      && entry.text.includes(row.name) && entry.text.includes(row.unit ?? "不适用")
+      && (row.unit ? entry.text.includes(`WRI v1.3.0 中国${row.name}记录`) && entry.text.includes("容量与发电量分别阅读") && entry.text.includes("运行状态未经中国官方核验")
+        : entry.text.includes("USGS MRDS 中国矿床与地点记录") && entry.text.includes("不代表运营矿山或产量"))
       && entry.text.includes(row.sourceDetails.title) && entry.sourceHref === row.sourceDetails.homepage
       && entry.sourceTarget === "_blank" && entry.sourceRel.split(/\s+/).includes("noopener")
       && entry.href === resourceCatalogHref(row, "#page=resources");
   }), entries);
-  check("MRDS is explicitly a null-valued deposit/location catalog, never an operating-mine or production total", entries.find((row) => row.id === "mineral_deposit").text.includes("不是运营矿山")
-    && entries.find((row) => row.id === "mineral_deposit").text.includes("mapped-sum=null")
+  check("MRDS is explicitly a null-valued deposit/location catalog, never an operating-mine or production total", entries.find((row) => row.id === "mineral_deposit").text.includes("不代表运营矿山或产量")
+    && entries.find((row) => row.id === "mineral_deposit").text.includes("暂无可加总的数值单位")
+    && entries.find((row) => row.id === "mineral_deposit").mappedSum === "null"
     && entries.find((row) => row.id === "mineral_deposit").nullCount === entries.find((row) => row.id === "mineral_deposit").itemCount);
   await catalogue.locator('[data-resource-link="coal_plant"]').focus();
   check("resource actions have visible keyboard focus", await catalogue.locator('[data-resource-link="coal_plant"]').evaluate((link) => {
@@ -223,7 +226,7 @@ try {
   await catalogue.locator('[data-resource-source="wri_power"]').first().click();
   check("a real WRI source link is keyboard/mouse clickable with its exact production URL", await catalogue.evaluate((url) => window.__phase5apSourceClicks.includes(url), model.rows[0].sourceDetails.homepage));
   await catalogue.locator("#pedia-body").evaluate((body) => { body.scrollTop = 0; });
-  await captureFinal(catalogue, jpegNames[0], "desktopCatalogue", ["资源与交通设施", "燃煤电厂", "670", "894,670 MW", "Energy Advisor"]);
+  await captureFinal(catalogue, jpegNames[0], "desktopCatalogue", ["资源与交通设施", "燃煤电厂", "670", "894,670 MW", "能源顾问"]);
   await catalogue.keyboard.press("Escape"); await settle(catalogue);
   check("closing direct Almanac restores the top-bar invoking fallback and removes only page", await catalogue.evaluate(() => !window.__app.pedia.isOpen
     && document.activeElement === document.getElementById("btn-pedia") && !location.hash.includes("page=")));

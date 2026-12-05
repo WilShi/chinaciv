@@ -163,7 +163,7 @@ try {
     await page.locator("#btn-lenses").click();
     await page.locator(`#lens-picker [data-id="${id}"]`).click(); await page.waitForTimeout(400);
     check(`physical lens ${id} switches through grouped picker`, await page.evaluate((id) => window.__app.state.lens?.id === id, id));
-    check(`physical lens ${id} documents null coverage`, (await page.locator("#legend").innerText()).includes("null"));
+    check(`physical lens ${id} documents unavailable coverage`, (await page.locator("#legend").innerText()).includes("暂无数据"));
   }
   await page.locator('#lens-quick [data-id=""]').click();
 
@@ -255,7 +255,7 @@ try {
   check("Chinese province exact census population", await page.locator('[data-population="126012510"]').count() === 1);
   await page.keyboard.press("Escape");
   await search("香港");
-  check("Hong Kong missing values shown as null", (await page.locator("#city-panel").innerText()).includes("null / 未覆盖"));
+  check("Hong Kong missing values remain explicitly unavailable", (await page.locator("#city-panel").innerText()).includes("暂无数据"));
   check("Hong Kong null is not zero", await page.locator('[data-gdp="0"], [data-population="0"]').count() === 0);
   await page.keyboard.press("Escape");
   await search("Shenzhen");
@@ -280,9 +280,9 @@ try {
   check("sources dialog closes", !(await page.locator("#pedia").isVisible()));
   await page.locator("#btn-pedia").click();
   await page.locator('#pedia-nav [data-page="资源与设施"]').click();
-  check("Almanac documents WRI/MRDS/transport/airport semantics", (await page.locator("#pedia-body").innerText()).includes("500 MW") && (await page.locator("#pedia-body").innerText()).includes("不是运营矿山"));
+  check("Almanac documents WRI/MRDS/transport/airport semantics", (await page.locator("#pedia-body").innerText()).includes("500 MW") && (await page.locator("#pedia-body").innerText()).includes("不代表运营矿山或产量"));
   await page.locator('#pedia-nav [data-page="物理事件"]').click();
-  check("Almanac distinguishes earthquakes from declarations", (await page.locator("#pedia-body").innerText()).includes("不是灾害声明"));
+  check("Almanac distinguishes earthquakes from declarations", (await page.locator("#pedia-body").innerText()).includes("伤亡、损失与灾害声明信息暂缺"));
   await page.keyboard.press("Escape");
   await page.locator("#btn-share").click();
   check("share dialog preserved", await page.locator("#share-pop").isVisible());
@@ -406,12 +406,12 @@ try {
   await page.locator("[data-query]").fill("PVG");
   const commerceText = await page.locator(".adv-main").innerText();
   check("Commerce CAAC metric/search shows exact PVG cargo tonnes", commerceText.includes("3,778,331.004") && commerceText.includes("吨"), commerceText.slice(0, 500));
-  check("Commerce retains honest port/freight gaps", commerceText.includes("港口") && commerceText.includes("货运 OD"));
+  check("Commerce retains honest port/freight gaps", commerceText.includes("港口位置信息暂缺") && commerceText.includes("货运路径数据暂不可用"));
   check("Commerce lists 23 NBS coastal ports and national control", await page.locator("[data-port-row]").count() === 23 && commerceText.includes("1,121,779 万吨") && commerceText.includes("不是 23 个列出港口求和"), commerceText.slice(0, 1000));
   await page.locator("[data-port-query]").fill("上海");
   const shanghaiPort = await page.locator('[data-port-row="nbs16-25-shanghai"]');
-  check("Commerce port search shows exact Shanghai tonnes and null location", await page.locator("[data-port-row]").count() === 1 && (await shanghaiPort.innerText()).includes("78,959 万吨") && (await shanghaiPort.innerText()).includes("789,590,000 吨") && (await shanghaiPort.innerText()).includes("null / 未审核"), await shanghaiPort.innerText());
-  check("Commerce ports do not imply observed freight routes", (await page.locator("[data-ports]").innerText()).includes("不是贸易额") && (await page.locator(".adv-main").innerText()).includes("货运 OD 保持不可用"));
+  check("Commerce port search shows exact Shanghai tonnes and unavailable location", await page.locator("[data-port-row]").count() === 1 && (await shanghaiPort.innerText()).includes("78,959 万吨") && (await shanghaiPort.innerText()).includes("789,590,000 吨") && (await shanghaiPort.innerText()).includes("位置信息暂缺"), await shanghaiPort.innerText());
+  check("Commerce ports do not imply observed freight routes", (await page.locator("[data-ports]").innerText()).includes("不是贸易额") && (await page.locator(".adv-main").innerText()).includes("货运路径数据暂不可用"));
   await page.screenshot({ path: path.join(SCREENSHOTS, "phase4b-ports.png") });
   await page.screenshot({ path: path.join(SCREENSHOTS, "phase3-commerce.png") });
   await page.locator('.adv-tabs [data-adv="culture"]').click(); await page.waitForTimeout(400);
@@ -428,8 +428,11 @@ try {
   await page.screenshot({ path: path.join(SCREENSHOTS, "phase3-culture.png") });
   await page.locator('.adv-tabs [data-adv="explorer"]').click(); await page.waitForTimeout(300);
   await page.locator("[data-explorer-level]").selectOption("power");
-  check("Explorer power level has real capacity table/chart", await page.locator("[data-explorer-table] tbody tr[data-explorer-row]").count() > 0
-    && await page.locator("[data-explorer-chart]").count() === 1 && (await page.locator(".adv-main").innerText()).includes("装机容量"));
+  await page.locator("[data-explorer-sort]").selectOption("capacity_mw");
+  check("Explorer power level has real capacity table/chart", await page.locator("[data-explorer-table] tbody tr").count() === 100
+    && await page.locator("[data-explorer-chart-canvas]").count() === 1
+    && (await page.locator("[data-explorer-count]").innerText()).includes("852 / 852")
+    && (await page.locator("[data-explorer-table]").innerText()).includes("装机容量"));
   await page.locator("[data-explorer-level]").selectOption("earthquakes");
   await page.locator("[data-explorer-filter-field]").selectOption("magnitude");
   await page.locator("[data-explorer-op]").selectOption(">=");
@@ -443,7 +446,7 @@ try {
   await page.locator("[data-explorer-query]").fill("广东");
   check("Explorer preserves exact province data", (await page.locator(".adv-main").innerText()).includes("126,012,510"));
   await page.locator('.adv-tabs [data-adv="land"]').click(); await page.waitForTimeout(300);
-  check("Land advisor exposes exact Phase 5W tile/cell/class and additive evidence", (await page.locator("[data-landcover-scope]").innerText()).includes(`${landContract.covered} / 14640`) && (await page.locator("[data-landcover-scope]").innerText()).includes(landContract.valid.toLocaleString("zh-CN")) && await page.locator("[data-cover-class]").count() === 11 && await page.locator("[data-added-cover-tile]").count() === 1 && await page.locator("[data-landcover-province]").count() === 21 && (await page.locator(".adv-main").innerText()).includes("Phase 5V 合并后的63个tile、2,188个网格/68,262,884个有效样本"), await page.locator(".adv-main").innerText());
+  check("Land advisor exposes exact tile/cell/class and additive evidence", (await page.locator("[data-landcover-scope]").innerText()).includes(`${landContract.covered} / 14640`) && (await page.locator("[data-landcover-scope]").innerText()).includes(landContract.valid.toLocaleString("zh-CN")) && await page.locator("[data-cover-class]").count() === 11 && await page.locator("[data-added-cover-tile]").count() === 1 && await page.locator("[data-landcover-province]").count() === 21 && (await page.locator(".adv-main").innerText()).includes("山西新增 1 份来源资料") && (await page.locator(".adv-main").innerText()).includes("另外 6 份相交资料"), await page.locator(".adv-main").innerText());
   check("Land advisor shows exact Nanjing/Ningbo cell samples", await page.locator('[data-city-landcover="ne-1159151385"]').getAttribute("data-valid-samples") === "35721" && await page.locator('[data-city-landcover="ne-1159149925"]').getAttribute("data-valid-samples") === "34859");
   check("Land advisor shows exact Taiyuan/Datong Phase 5W cell samples", await page.locator('[data-city-landcover="ne-1159151365"]').getAttribute("data-cell") === "6668" && await page.locator('[data-city-landcover="ne-1159151365"]').getAttribute("data-valid-samples") === "38394" && await page.locator('[data-city-landcover="ne-1159146991"]').getAttribute("data-cell") === "5937" && await page.locator('[data-city-landcover="ne-1159146991"]').getAttribute("data-valid-samples") === "39466");
   await page.locator("[data-tree-lens]").click(); await page.waitForTimeout(500);
@@ -479,6 +482,7 @@ try {
   await page.screenshot({ path: path.join(SCREENSHOTS, "phase4a-official-advisor.png") });
   await page.locator('.adv-tabs [data-adv="explorer"]').click(); await page.waitForTimeout(250);
   await page.locator("[data-explorer-level]").selectOption("states");
+  await page.locator("[data-explorer-sort]").selectOption("nbs_gdp");
   await page.locator("[data-explorer-query]").fill("广东");
   check("Explorer exposes official NBS yearbook GDP", await page.locator('[data-explorer-header="nbs_gdp"]').count() === 1
     && (await page.locator(".adv-main").innerText()).includes("14,163,380"));
@@ -487,6 +491,7 @@ try {
   await search("Guangzhou");
   await page.locator(".cv-open").click();
   await page.waitForSelector("[data-citizen-province]", { timeout: 10000 });
+  await page.waitForSelector('[data-official-city="440100"] [data-district-indicator="gdp_million_cny"]', { timeout: 10000 });
   check("Guangzhou City View has Guangdong census context", await page.locator("[data-citizen-province]").getAttribute("data-citizen-province") === "440000");
   check("Guangzhou City View has official administrative indicators", await page.locator('[data-official-city="440100"]').count() === 1
     && await page.locator('[data-official-city="440100"] [data-district-indicator="gdp_million_cny"]').getAttribute("data-value") === "3103300"
@@ -596,7 +601,7 @@ try {
     await page.locator('[data-tab="landcover"]').click();
     await page.waitForSelector(`[data-city-landcover="${spec.id}"]`, { timeout: 10000 });
     const lc = await page.locator(`[data-city-landcover="${spec.id}"]`);
-    check(`${spec.key} City View shows sourced land-cover cell and sample counts`, await lc.getAttribute("data-cell") === String(spec.key === "Nanjing" ? 8635 : 9373) && await lc.getAttribute("data-valid-samples") === (spec.key === "Nanjing" ? "35721" : "34859") && (await lc.innerText()).includes("CC BY 4.0") && (await lc.innerText()).includes("不是行政市"));
+    check(`${spec.key} City View shows sourced land-cover cell and sample counts`, await lc.getAttribute("data-cell") === String(spec.key === "Nanjing" ? 8635 : 9373) && await lc.getAttribute("data-valid-samples") === (spec.key === "Nanjing" ? "35721" : "34859") && (await lc.innerText()).includes("CC BY 4.0") && (await lc.innerText()).includes("而非行政市土地面积"));
     check(`${spec.key} City View tree share equals source-pixel aggregate`, await page.locator('[data-city-cover-class="10"]').getAttribute("data-share") === (spec.key === "Nanjing" ? "0.36692702" : "0.56349865"));
     await page.screenshot({ path: path.join(SCREENSHOTS, `phase5m-${spec.key.toLowerCase()}-landcover.png`) });
     if (spec.key === "Nanjing") await captureFinal(page, "phase5ac-desktop-cityview.jpg");
@@ -647,7 +652,7 @@ try {
   check("county search selects exact adcode and source record", await page.evaluate(() => window.__app.state.selectedAdminArea?.adcode === "130123" && document.getElementById("city-panel").dataset.adcode === "130123"));
   await page.waitForFunction(() => document.getElementById("map").dataset.adminSelection === "130123");
   check("county selection draws and frames real geometry", await page.evaluate(() => window.__app.adminAreas.selected?.geometry_bbox?.length === 4 && window.__app.adminAreas.pathCount === 3152));
-  check("county record preserves vertices and null statistics", (await page.locator("#city-panel").innerText()).includes("259") && (await page.locator("#city-panel").innerText()).includes("null / 未接入"));
+  check("county record preserves vertices and unavailable statistics", (await page.locator("#city-panel").innerText()).includes("259") && (await page.locator("#city-panel").innerText()).includes("暂无数据"));
   await page.screenshot({ path: path.join(SCREENSHOTS, "phase5a-county-selection.png") });
   await page.keyboard.press("Escape");
   await search("130100");
@@ -731,6 +736,7 @@ try {
     && await page.locator(".adv-main [data-id]").count() === 100
     && await page.locator('[data-explorer-table] [data-field="population"][data-value=""]').count() === 100
     && await page.locator('[data-explorer-table] [data-field="gdp"][data-value=""]').count() === 100
+    && (await page.locator("[data-explorer-export-summary]").innerText()).includes("导出全部 2,819 条")
     && (await page.locator("[data-explorer-level]").innerText()).includes("全国县级几何 · 2819/2842 · 缺口23"));
   await page.screenshot({ path: path.join(SCREENSHOTS, "phase5e-explorer-counties.png") });
   await page.locator("[data-explorer-query]").fill("正定");
@@ -760,6 +766,7 @@ try {
     && await page.locator(".adv-main [data-id]").count() === 100
     && await page.locator('[data-explorer-table] [data-field="population"][data-value=""]').count() === 100
     && await page.locator('[data-explorer-table] [data-field="gdp"][data-value=""]').count() === 100
+    && (await page.locator("[data-explorer-export-summary]").innerText()).includes("导出全部 333 条")
     && (await page.locator("[data-explorer-level]").innerText()).includes("全国地级几何 · 333/333"));
   await page.screenshot({ path: path.join(SCREENSHOTS, "phase5d-explorer-nationwide.png") });
   await page.locator("[data-explorer-query]").fill("浙江省");

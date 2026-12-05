@@ -1,5 +1,5 @@
 import { esc } from "../format.js";
-import { formatLensTick, formatLensValue, lensSourceDetails } from "./lenses.js";
+import { formatLensTick, formatLensValue, lensDescription, lensSourceDetails, publicLensNote } from "./lenses.js";
 
 const REQUIRED_FIELDS = [
   "id", "name", "group", "description", "note", "unit", "source", "scale", "domain",
@@ -96,27 +96,33 @@ function domainText(lens) {
     : `${formatLensTick(lens, 0, 0)} – ${formatLensTick(lens, 1, 4)}`;
 }
 
+const SCOPE_LABELS = { land: "陆地网格", water: "水面网格", coverage: "有覆盖的记录" };
+const DIRECTION_LABELS = {
+  good: "数值越高越有利", bad: "较高数值更需关注", neutral: "只比较差异，不作优劣排名",
+};
+const publicVintage = (value) => String(value).replaceAll("本阶段字段参考期", "指标参考期");
+
 export function renderLensCatalog(lensFile, sources, currentHash = "") {
   const model = buildLensCatalog(lensFile, sources);
   const byId = new Map(lensFile.lenses.map((lens) => [lens.id, lens]));
   const item = (row) => {
     const lens = byId.get(row.id);
-    return `<article class="lens-catalog-item ${row.format === "category" ? "is-category" : "is-numeric"}" data-lens-row="${esc(row.id)}" data-null-count="${row.nullCount}" data-zero-count="${row.zeroCount}">
-      <div class="lens-catalog-head"><h4>${esc(row.name)} <code>${esc(row.id)}</code></h4><a class="lens-catalog-apply" data-lens-link="${esc(row.id)}" href="${esc(lensCatalogHref(row.id, currentHash))}" aria-label="应用${esc(row.name)}到真实地图">应用到地图</a></div>
-      <p>${esc(row.description)}</p><p class="muted">${esc(row.note)} 真实 0 保留为 0；null / 未覆盖不填 0。</p>
+    return `<article class="lens-catalog-item ${row.format === "category" ? "is-category" : "is-numeric"}" data-lens-row="${esc(row.id)}" data-lens-source="${esc(row.source)}" data-null-count="${row.nullCount}" data-zero-count="${row.zeroCount}">
+      <div class="lens-catalog-head"><h4>${esc(row.name)}</h4><a class="lens-catalog-apply" data-lens-link="${esc(row.id)}" href="${esc(lensCatalogHref(row.id, currentHash))}" aria-label="应用${esc(row.name)}到真实地图">应用到地图</a></div>
+      <p>${esc(lensDescription(lens))}</p><p class="muted">${esc(publicLensNote(lens))} 真实 0 保留为 0；暂无数据不填为 0。</p>
       <dl class="lens-catalog-meta">
-        <div><dt>单位 / 类型</dt><dd>${esc(row.unit)} · ${row.format === "category" ? "category 类别" : `数值 ${esc(row.format)}`}</dd></div>
-        <div><dt>来源 / vintage</dt><dd>${esc(row.sourceName)}<br><code>${esc(row.source)}</code><br>${esc(row.vintage)}</dd></div>
-        <div><dt>尺度 / 着色 domain</dt><dd>${esc(row.scale)} · <span data-lens-domain="${esc(JSON.stringify(row.domain))}">${esc(domainText(lens))}</span><br><span class="muted">domain 仅用于着色刻度，不是统计汇总。</span></dd></div>
-        <div><dt>范围 / 数值方向</dt><dd>scope=${esc(row.scope)} · higher_is=${esc(row.higher_is)}${row.higher_is === "neutral" ? "（不作排名或优劣暗示）" : ""}<br>null 示例：${esc(formatLensValue(lens, null))}；0 示例：${esc(formatLensValue(lens, 0))}</dd></div>
+        <div><dt>单位与形式</dt><dd>${esc(row.unit)} · ${row.format === "category" ? "分类" : "数值"}</dd></div>
+        <div><dt>来源与版本</dt><dd>${esc(row.sourceName)}<br>${esc(publicVintage(row.vintage))}</dd></div>
+        <div><dt>刻度与着色范围</dt><dd>${row.scale === "log" ? "对数刻度" : "线性刻度"} · <span data-lens-domain="${esc(JSON.stringify(row.domain))}">${esc(domainText(lens))}</span><br><span class="muted">着色范围用于阅读地图，不是统计汇总。</span></dd></div>
+        <div><dt>适用范围与数值方向</dt><dd>${esc(SCOPE_LABELS[row.scope])} · ${esc(DIRECTION_LABELS[row.higher_is])}<br>暂无数据示例：${esc(formatLensValue(lens, null))}；0 示例：${esc(formatLensValue(lens, 0))}</dd></div>
       </dl>
-      ${row.categories ? `<ol class="lens-catalog-categories" aria-label="${esc(row.name)}类别">${row.categories.map((category, index) => `<li data-category-id="${esc(category.id)}"><i style="background:${esc(category.color)}" aria-hidden="true"></i><span>${index} · ${esc(category.name)}</span> <code>${esc(category.id)}</code></li>`).join("")}</ol>` : ""}
+      ${row.categories ? `<ol class="lens-catalog-categories" aria-label="${esc(row.name)}类别">${row.categories.map((category, index) => `<li data-category-id="${esc(category.id)}"><i style="background:${esc(category.color)}" aria-hidden="true"></i><span>${index} · ${esc(category.name)}</span></li>`).join("")}</ol>` : ""}
     </article>`;
   };
   return `<section class="lens-catalog" data-lens-catalog data-catalog-count="${model.rows.length}" data-group-count="${model.groups.length}" aria-label="数据透镜目录">
-    <p>以下 ${model.rows.length} 个透镜按生产 <code>lenses.json</code> 的 ${model.groups.length} 个 group 顺序分组，组内保留原始顺序，每条恰好一次。选择“应用到地图”复用核心 <code>lens=&lt;id&gt;</code> 路由，关闭典籍并显示真实图例与地图。</p>
-    <p class="muted">注册表口径：${esc(model.vintage)}</p>
-    <p class="lens-catalog-source"><a href="#page=sources" data-pedia-sources>查看完整来源、缓存校验与口径 ›</a></p>
+    <p>这里按 ${model.groups.length} 个主题整理 ${model.rows.length} 个地图透镜。选择“应用到地图”，即可查看对应图例与地区差异。</p>
+    <p class="muted">数据版本：${esc(model.vintage)}</p>
+    <p class="lens-catalog-source"><a href="#page=sources" data-pedia-sources>查看完整来源与统计方法 ›</a></p>
     ${model.groups.map((group) => `<section class="lens-catalog-group" data-lens-group="${esc(group.id)}" aria-labelledby="lens-group-${esc(group.id)}"><h3 class="grp" id="lens-group-${esc(group.id)}">${esc(group.name)} <span>${group.lenses.length}</span></h3><div class="lens-catalog-list">${group.lenses.map(item).join("")}</div></section>`).join("")}
   </section>`;
 }

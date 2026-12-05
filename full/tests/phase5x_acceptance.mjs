@@ -353,8 +353,9 @@ try {
   await page.locator('.lg-cat[data-k="1"]').click(); await settle(page);
   const inTip = await tooltipFor(page, "category", 1), outTip = await tooltipFor(page, "category", 2), nullTip = await tooltipFor(page, "null");
   check("selected-category map tooltip reports the real selected Chinese class", Boolean(inTip) && inTip.text.includes("地形") && inTip.text.includes("丘陵"), inTip);
-  check("out-of-band map tooltip still reports its real different class", Boolean(outTip) && outTip.text.includes("地形") && outTip.text.includes("山地") && !outTip.text.includes("null / 未覆盖"), outTip);
-  check("null map tooltip remains explicit no-data rather than zero or a category", Boolean(nullTip) && nullTip.text.includes("地形") && nullTip.text.includes("null / 未覆盖"), nullTip);
+  check("out-of-band map tooltip still reports its real different class", Boolean(outTip) && outTip.text.includes("地形") && outTip.text.includes("山地")
+    && outTip.text.includes("地形起伏 · ETOPO1: 山地") && !outTip.text.includes("地形起伏 · ETOPO1: 暂无数据"), outTip);
+  check("null map tooltip remains explicit no-data rather than zero or a category", Boolean(nullTip) && nullTip.text.includes("地形") && nullTip.text.includes("暂无数据"), nullTip);
   await page.locator('.lg-cat[data-k="1"]').click();
 
   await page.locator("#btn-advisors").click(); await page.locator('.adv-tabs [data-adv="economy"]').click();
