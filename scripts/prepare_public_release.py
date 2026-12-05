@@ -55,6 +55,18 @@ PORTABLE_SOURCE_SHA256 = {
     "full/tests/test_promo_v2_content.mjs": "4ddd6372099ad1b7cbbad88a3760a1395df0baad7eb37d2c3bc86991daf0f6bd",
     "full/tests/promo_v2_visible_copy.mjs": "1cb5335fd5979edc05ba8e8ecc23cb1f20adc70d3b1bd083d6423355ad218c67",
 }
+EXPECTED_SOURCE_PATHS = (
+    "full/tests/promo_v2_visible_copy.mjs",
+    "full/tests/promo_v2_visible_copy.test.mjs",
+    "full/tests/promo_visible_text_rules.mjs",
+    "full/tests/render_final_showcase.mjs",
+    "full/tests/test_promo_v2_content.mjs",
+    "full/tests/verify_final_showcase.py",
+    "full/web/dev/final-showcase/diagnostics.html",
+    "full/web/dev/final-showcase/score.html",
+    "full/web/dev/final-showcase/score.js",
+    "full/web/dev/final-showcase/storyboard.json",
+)
 SOURCE_SUPPORT_PATHS = (
     "LICENSE",
     "NOTICE",
@@ -62,6 +74,7 @@ SOURCE_SUPPORT_PATHS = (
     "full/package.json",
     "full/package-lock.json",
 )
+EXPECTED_SOURCE_MEMBER_PATHS = frozenset(EXPECTED_SOURCE_PATHS + SOURCE_SUPPORT_PATHS)
 ZIP_TIMESTAMP = (1980, 1, 1, 0, 0, 0)
 CHUNK_SIZE = 1024 * 1024
 FORBIDDEN_BYTES = (
@@ -75,6 +88,7 @@ FORBIDDEN_BYTES = (
     b"ready-for-network-retry",
     b"FAIL_V2_SUPERSEDED",
 )
+WINDOWS_AUTHOR_PATH = re.compile(rb"(?i)[a-z]:\\(?:users|documents and settings)\\")
 SECRET_PATTERNS = tuple(
     re.compile(pattern, re.IGNORECASE)
     for pattern in (
@@ -265,6 +279,10 @@ def scan_public_bytes(payload: bytes, label: str) -> None:
     lowered = payload.lower()
     for forbidden in FORBIDDEN_BYTES:
         require(forbidden.lower() not in lowered, f"public content contains forbidden internal/old-release text: {label}")
+    require(
+        WINDOWS_AUTHOR_PATH.search(payload) is None,
+        f"public content contains forbidden internal/old-release text: {label}",
+    )
     for pattern in SECRET_PATTERNS:
         require(pattern.search(payload) is None, f"public content contains a credential-like value: {label}")
 
@@ -280,8 +298,14 @@ def build_source_archive(
 ) -> list[dict]:
     records = []
     members = {}
-    for member in sorted(set(source_paths) | set(SOURCE_SUPPORT_PATHS)):
+    requested_members = set(source_paths) | set(SOURCE_SUPPORT_PATHS)
+    for member in sorted(requested_members):
         safe_archive_member(member)
+    require(
+        requested_members == EXPECTED_SOURCE_MEMBER_PATHS and set(expected_hashes) == set(EXPECTED_SOURCE_PATHS),
+        "source archive inventory differs from the reviewed ten source files and five support files",
+    )
+    for member in sorted(requested_members):
         original = blob_loader(repository, source_head, member)
         require(isinstance(original, bytes), f"source member is not bytes: {member}")
         original_sha256 = hashlib.sha256(original).hexdigest()

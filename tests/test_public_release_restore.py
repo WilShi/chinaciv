@@ -22,6 +22,24 @@ MANIFEST_NAME = "chinaciv-final-showcase-manifest.json"
 VERIFICATION_NAME = "chinaciv-final-showcase-verification.json"
 SOURCE_HEAD = "fc6a39de3373a0aa0b95e0336412b755198f5fae"
 FINAL_RELEASE = "https://github.com/WilShi/chinaciv/releases/tag/chinaciv-final-showcase-v1"
+USER_APPROVAL = {
+    "approvedAt": "2026-12-05T06:55:00Z",
+    "scope": "Exact V2.1 content and visual approval only; third-party rights and remote gates remain separate",
+    "masterSha256": "c449f81c0d23630b0e6b0cb1eae7b348e6b777ea372048550d6a72580acfbd05",
+    "previewSha256": "902e8dce829cc5584a2ebfbdd36d97be710211ca9f3f2cc3a9422884d8fd0d4d",
+}
+PENDING_OPERATION_IDS = (
+    "datav-rights-clearance",
+    "source-cache-rights-clearance",
+    "final-head-reaudit",
+    "remote-and-ci-verification",
+    "post-upload-full-decode",
+    "anonymous-verification",
+)
+
+
+def pending_operations():
+    return [{"id": identifier, "status": "PENDING", "operation": "fixture"} for identifier in PENDING_OPERATION_IDS]
 
 
 def sha256(payload):
@@ -139,7 +157,7 @@ def make_bundle(root, payloads=None):
     (assets / ASSET_NAMES[0]).write_bytes(master_payload)
     (assets / ASSET_NAMES[1]).write_bytes(b"1\n00:00:00,000 --> 00:00:01,000\nfixture\n")
     (assets / ASSET_NAMES[2]).write_bytes(b"[Events]\nDialogue: fixture\n")
-    pending = [{"id": "remote-and-ci-verification", "status": "PENDING", "operation": "fixture"}]
+    pending = pending_operations()
     release = {
         "repository": "WilShi/chinaciv",
         "tag": "chinaciv-final-showcase-v1",
@@ -154,7 +172,20 @@ def make_bundle(root, payloads=None):
         "scope": "minimal-public-summary-of-local-preflight",
         "status": "held-for-rights-clearance-and-final-head-reaudit",
         "userApproved": True,
-        "currentPreflight": {"sourceArchiveMembers": len(source_members)},
+        "userApproval": dict(USER_APPROVAL),
+        "currentPreflight": {
+            "masterIdentity": "PASS",
+            "ffprobe": "PASS",
+            "fullDecode": {
+                "status": "PASS",
+                "scope": "complete-local-master-audio-and-video-decode",
+                "stderrBytes": 0,
+            },
+            "subtitles": {"status": "PASS"},
+            "sourceArchiveCrcAndReadback": "PASS",
+            "sourceArchiveMembers": len(source_members),
+            "publicPathAndCredentialScan": "PASS",
+        },
         "observedMaster": {"durationSeconds": 1.0},
         "limitations": ["Release Asset API readback remains pending."],
         "pendingOperations": pending,
@@ -169,6 +200,7 @@ def make_bundle(root, payloads=None):
         "scope": "local-dry-run-not-a-release",
         "status": "held-for-rights-clearance-and-final-head-reaudit",
         "userApproved": True,
+        "userApproval": dict(USER_APPROVAL),
         "sourceHead": SOURCE_HEAD,
         "master": master,
         "assets": list(descriptors.values()),
@@ -183,6 +215,7 @@ def make_bundle(root, payloads=None):
         "scope": "local-dry-run-not-a-release",
         "status": "held-for-rights-clearance-and-final-head-reaudit",
         "userApproved": True,
+        "userApproval": dict(USER_APPROVAL),
         "sourceHead": SOURCE_HEAD,
         "localInputs": {
             "repository": "/nonexistent/author/repository",
@@ -204,6 +237,28 @@ def make_bundle(root, payloads=None):
     }
     write_json(root / "local-release-plan.json", plan)
     return root
+
+
+def refresh_bundle_identity(root):
+    assets = root / "assets"
+    manifest_path = assets / MANIFEST_NAME
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    for row in manifest["assets"]:
+        row.update(descriptor(row["name"], (assets / row["name"]).read_bytes()))
+    write_json(manifest_path, manifest)
+
+    plan_path = root / "local-release-plan.json"
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    measured = {
+        name: descriptor(name, (assets / name).read_bytes())
+        for name in ASSET_NAMES
+    }
+    for row in plan["assets"]:
+        row.update(measured[row["name"]])
+    for row in plan["assetApiReadbackChecklist"]:
+        row["expectedBytes"] = measured[row["asset"]]["bytes"]
+        row["expectedSha256"] = measured[row["asset"]]["sha256"]
+    write_json(plan_path, plan)
 
 
 class RestoreIntegrationTests(unittest.TestCase):
@@ -271,6 +326,48 @@ class RestoreIntegrationTests(unittest.TestCase):
         with self.assertRaisesRegex(restore.RestoreVerificationError, "public manifest asset mismatch"):
             restore.verify_public_release_restore(self.bundle, self.root / "restored")
 
+    def test_rejects_unapproved_source_member_even_with_consistent_manifests(self):
+        payloads = source_payloads()
+        payloads["full/tests/unapproved_source.py"] = b"PUBLIC = True\n"
+        bundle = make_bundle(self.root / "unapproved-source", payloads)
+        with self.assertRaisesRegex(restore.RestoreVerificationError, "source archive inventory"):
+            restore.verify_public_release_restore(bundle, self.root / "unapproved-restored")
+
+    def test_rejects_missing_required_rights_holds(self):
+        paths = (
+            self.bundle / "local-release-plan.json",
+            self.bundle / "assets" / MANIFEST_NAME,
+            self.bundle / "assets" / VERIFICATION_NAME,
+        )
+        for path in paths:
+            value = json.loads(path.read_text(encoding="utf-8"))
+            value["pendingOperations"] = [
+                row for row in value["pendingOperations"]
+                if row["id"] != "datav-rights-clearance"
+            ]
+            write_json(path, value)
+        refresh_bundle_identity(self.bundle)
+        with self.assertRaisesRegex(restore.RestoreVerificationError, "pending operations"):
+            restore.verify_public_release_restore(self.bundle, self.root / "rights-restored")
+
+    def test_rejects_wrong_user_approval_identity(self):
+        manifest_path = self.bundle / "assets" / MANIFEST_NAME
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["userApproval"]["masterSha256"] = "0" * 64
+        write_json(manifest_path, manifest)
+        refresh_bundle_identity(self.bundle)
+        with self.assertRaisesRegex(restore.RestoreVerificationError, "user approval"):
+            restore.verify_public_release_restore(self.bundle, self.root / "approval-restored")
+
+    def test_rejects_failed_local_full_decode_summary(self):
+        verification_path = self.bundle / "assets" / VERIFICATION_NAME
+        verification = json.loads(verification_path.read_text(encoding="utf-8"))
+        verification["currentPreflight"]["fullDecode"]["status"] = "FAIL"
+        write_json(verification_path, verification)
+        refresh_bundle_identity(self.bundle)
+        with self.assertRaisesRegex(restore.RestoreVerificationError, "full decode"):
+            restore.verify_public_release_restore(self.bundle, self.root / "decode-restored")
+
 
 class SourceArchiveSafetyTests(unittest.TestCase):
     def setUp(self):
@@ -294,6 +391,17 @@ class SourceArchiveSafetyTests(unittest.TestCase):
         with self.assertRaisesRegex(restore.RestoreVerificationError, "regular file"):
             restore.restore_source_archive(archive_path, self.root / "out", records)
         self.assertFalse((self.root / "out" / "link").exists())
+
+    def test_rejects_duplicate_archive_members(self):
+        archive_path = self.root / "source.zip"
+        with zipfile.ZipFile(archive_path, "w") as archive:
+            archive.writestr("full/file.txt", b"first")
+            with self.assertWarns(UserWarning):
+                archive.writestr("full/file.txt", b"second")
+        records = [{"path": "full/file.txt", "bytes": 5, "sha256": sha256(b"first")}]
+        with self.assertRaisesRegex(restore.RestoreVerificationError, "duplicate source ZIP"):
+            restore.restore_source_archive(archive_path, self.root / "out", records)
+        self.assertFalse((self.root / "out").exists())
 
     def test_rejects_crc_corruption(self):
         archive_path = self.root / "source.zip"
@@ -340,6 +448,14 @@ class RestoredTreeStaticTests(unittest.TestCase):
         report = restore.verify_static_links(self.root)
         self.assertEqual(["/"], report["applicationRoutes"])
 
+    def test_protocol_relative_url_is_not_an_application_route(self):
+        page = self.root / "full/web/page.html"
+        page.parent.mkdir(parents=True)
+        page.write_text('<script src="//cdn.example.invalid/source.js"></script>\n', encoding="utf-8")
+        report = restore.verify_static_links(self.root)
+        self.assertEqual([], report["applicationRoutes"])
+        self.assertEqual(0, report["localLinkCount"])
+
     def test_author_absolute_paths_are_rejected_after_restore(self):
         source = self.root / "full/tests/source.py"
         source.parent.mkdir(parents=True)
@@ -380,6 +496,25 @@ class DocumentationLinkTests(unittest.TestCase):
             encoding="utf-8",
         )
         with self.assertRaisesRegex(restore.RestoreVerificationError, "unstable Release URL"):
+            restore.verify_documentation_links(self.root)
+
+    def test_author_filesystem_paths_are_rejected_in_public_documents(self):
+        gallery = self.root / "docs/GALLERY.md"
+        gallery.write_text(
+            gallery.read_text(encoding="utf-8") + "/home/author/private/screenshot.jpg\n",
+            encoding="utf-8",
+        )
+        with self.assertRaisesRegex(restore.RestoreVerificationError, "author absolute path"):
+            restore.verify_documentation_links(self.root)
+
+    def test_final_release_download_must_use_a_whitelisted_asset_name(self):
+        readme = self.root / "README.md"
+        readme.write_text(
+            readme.read_text(encoding="utf-8")
+            + "https://github.com/WilShi/chinaciv/releases/download/chinaciv-final-showcase-v1/unapproved.mp4\n",
+            encoding="utf-8",
+        )
+        with self.assertRaisesRegex(restore.RestoreVerificationError, "asset name"):
             restore.verify_documentation_links(self.root)
 
     def test_final_release_target_requires_explicit_pending_language(self):

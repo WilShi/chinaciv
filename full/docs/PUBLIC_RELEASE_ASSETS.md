@@ -44,20 +44,37 @@ The public manifest lists the other five assets; the local plan additionally rec
 
 The dry-run ZIP has 15 sorted, safe relative members: the ten capture, verification, visible-copy and storyboard/score sources identified by the accepted media manifest, plus root `LICENSE`/`NOTICE`, `full/LICENSE`, and the full package manifest/lockfile. It contains no production caches, arbitrary raw data, preview/intermediate media or operational logs.
 
-Members are read from the explicit Git commit rather than the mutable working tree. ZIP timestamps are fixed at 1980-01-01, file modes and compression settings are stable, and every member is read back with CRC verification. Original and archived SHA-256 values are both recorded. Four source files contain an internal default media output path at this baseline; only the exact supplied media-directory string is replaced with `out/promo-v2-final`, and those changed member hashes are explicit. Any other internal path, credential-like value or signed URL fails the build. `CHINACIV_OUT` remains available for selecting a capture output directory.
+Members are read from the explicit Git commit rather than the mutable working tree. The builder requires exactly the reviewed ten showcase sources and five support files; adding, removing or substituting a path fails even when the supplied manifest hashes are internally consistent. ZIP timestamps are fixed at 1980-01-01, file modes and compression settings are stable, and every member is read back with CRC verification. Original and archived SHA-256 values are both recorded. Four source files contain an internal default media output path at this baseline; only the exact supplied media-directory string is replaced with `out/promo-v2-final`, and those changed member hashes are explicit. Any other matched POSIX or Windows author path, credential-like value or signed URL fails the build. `CHINACIV_OUT` remains available for selecting a capture output directory.
 
 The subsequent [portability repair](PUBLIC_MEDIA_PORTABILITY.md) replaces those four author-workspace defaults with repository-local defaults. For a post-repair source HEAD, the preflight accepts each of those four members only at its exact reviewed portable blob SHA-256 from `d661bb796e6a7fccdefeecc031b7556feaf25904`; every other source member must still match the accepted media manifest, and arbitrary mismatches fail. Records explicitly distinguish the accepted-media hash, current Git hash and reviewed portable revision. Legacy accepted-media blobs retain only the exact media-directory substitution. Rebuild the source archive from the actual final HEAD and record its real source/member hashes; do not reuse this fixed dry run's substitutions or hashes as final evidence.
 
+## Independent local restore
+
+Run the standard-library restore verifier against a held bundle and a new or empty output directory:
+
+```bash
+python3 scripts/verify_public_release_restore.py \
+  --bundle "<bundle-dir>" \
+  --output-dir "<restore-dir>" \
+  --documentation-root . \
+  --expected-source-head "<source-head>"
+```
+
+The verifier never reads the author input paths in the local plan and performs no network, build, browser or media-decoding operation. It copies and measures all six assets, checks the public and local descriptor inventories, requires the exact V2.1 approval identity and all six pending operations, and rejects any created/uploaded/readback/visibility claim. It also requires the earlier local master identity, probe, subtitle, public-content and complete audio/video decode summaries to be PASS with empty decode error output; this is evidence validation, not a second decode.
+
+The source ZIP inventory must be exactly the reviewed 15 members. Traversal and noncanonical paths, duplicate names, directories, links and other non-regular files, encryption, nonfixed timestamps, CRC failures, and byte or SHA-256 mismatches are rejected before any member is written. Restored files are measured again. Static checks cover literal module, HTML and fetch targets, package/lock identity, JSON parsing and author-machine paths. Protocol-relative URLs are external targets, not application-root routes. Public documentation checks reject author-machine paths and unstable Release URLs; downloads under the final showcase tag must name one of the six allowlisted assets. These checks establish local consistency only, not remote existence or anonymous availability.
+
 ## Verification and remaining operations
 
-The real fixed-baseline run passed exact identity, probe, complete local decode, subtitles, source CRC/readback and public path/credential scans. The minimal public summary preserves the existing 78 media checks, 43 subtitle cues, 39 visible-text snapshots and 26/26 keyframes without publishing raw evidence. Verification completed with 18 focused tests, 17 public-document tests and 50 root-discovery tests passing; `git diff --check`, the three-file scope check, public credential/path scan and nonempty-output refusal also passed.
+The real fixed-baseline run passed exact identity, probe, complete local decode, subtitles, source CRC/readback and public path/credential scans. The minimal public summary preserves the existing 78 media checks, 43 subtitle cues, 39 visible-text snapshots and 26/26 keyframes without publishing raw evidence. Current tooling verification requires separate asset-preparation and restore discovery, root test discovery, Python compilation, a real six-asset local restore and `git diff --check`; record the actual counts and HEAD in the accompanying audit report rather than treating earlier counts as final-integrated evidence.
 
 Run the focused and root checks with:
 
 ```bash
-python3 -m unittest tests.test_public_release_assets -v
-python3 -m unittest tests.test_public_docs -v
-python3 -m unittest discover -s tests -p 'test*.py' -v
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_public_release_assets.py' -v
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_public_release_restore.py' -v
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test*.py' -v
+python3 -m py_compile scripts/prepare_public_release.py scripts/verify_public_release_restore.py
 git diff --check
 ```
 

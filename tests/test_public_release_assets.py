@@ -174,6 +174,15 @@ class PublicContentTests(unittest.TestCase):
                 with self.assertRaisesRegex(release.PreflightError, "public content"):
                     release.scan_public_bytes(payload, "fixture")
 
+    def test_rejects_windows_author_paths(self):
+        for payload in (
+            rb"C:\Users\author\private\output.json",
+            rb"D:\Documents and Settings\author\private\output.json",
+        ):
+            with self.subTest(payload=payload):
+                with self.assertRaisesRegex(release.PreflightError, "internal/old-release"):
+                    release.scan_public_bytes(payload, "fixture")
+
     def test_accepts_bounded_public_metadata(self):
         release.scan_public_bytes(
             b'{"status":"held","userApproved":false,"sourceHead":"38cfd184"}',
@@ -188,7 +197,15 @@ class SourceArchiveTests(unittest.TestCase):
         self.media_dir = Path("/home/node/.openclaw/workspace/outputs/chinaciv/promo-v2-final")
         self.head = "38cfd1845eb67cf492777e11f3e16d30ed302f72"
         self.blobs = {
-            "full/tests/render.mjs": f'const OUT = "{self.media_dir}";\n'.encode(),
+            "full/tests/promo_v2_visible_copy.mjs": b"export const visibleCopy = true;\n",
+            "full/tests/promo_v2_visible_copy.test.mjs": b"import './promo_v2_visible_copy.mjs';\n",
+            "full/tests/promo_visible_text_rules.mjs": b"export const RULES = [];\n",
+            "full/tests/render_final_showcase.mjs": f'const OUT = "{self.media_dir}";\n'.encode(),
+            "full/tests/test_promo_v2_content.mjs": b"import './promo_visible_text_rules.mjs';\n",
+            "full/tests/verify_final_showcase.py": b"OUT = 'out/promo-v2-final'\n",
+            "full/web/dev/final-showcase/diagnostics.html": b"<html></html>\n",
+            "full/web/dev/final-showcase/score.html": b"<script src='./score.js'></script>\n",
+            "full/web/dev/final-showcase/score.js": b"fetch('./storyboard.json');\n",
             "full/web/dev/final-showcase/storyboard.json": b'{"id":"showcase"}\n',
         }
         for member in release.SOURCE_SUPPORT_PATHS:
@@ -229,12 +246,12 @@ class SourceArchiveTests(unittest.TestCase):
             self.assertIsNone(archive.testzip())
             self.assertEqual(sorted(self.blobs), archive.namelist())
             self.assertTrue(all(info.date_time == release.ZIP_TIMESTAMP for info in archive.infolist()))
-            render = archive.read("full/tests/render.mjs")
+            render = archive.read("full/tests/render_final_showcase.mjs")
             self.assertIn(b'const OUT = "out/promo-v2-final";', render)
             self.assertNotIn(str(self.media_dir).encode(), render)
-        render_record = next(row for row in first_records if row["path"] == "full/tests/render.mjs")
+        render_record = next(row for row in first_records if row["path"] == "full/tests/render_final_showcase.mjs")
         self.assertTrue(render_record["internalMediaDefaultRedacted"])
-        self.assertEqual(self.expected["full/tests/render.mjs"], render_record["originalSha256"])
+        self.assertEqual(self.expected["full/tests/render_final_showcase.mjs"], render_record["originalSha256"])
         self.assertNotEqual(render_record["originalSha256"], render_record["sha256"])
 
     def test_accepts_only_the_exact_reviewed_portable_revision(self):
@@ -261,17 +278,32 @@ class SourceArchiveTests(unittest.TestCase):
                     self.build(self.root / "unsafe.zip", [member])
 
     def test_rejects_secret_and_unlisted_internal_path(self):
-        self.blobs["full/tests/render.mjs"] = b"password = 'fixture-secret'\n"
-        self.expected["full/tests/render.mjs"] = hashlib.sha256(self.blobs["full/tests/render.mjs"]).hexdigest()
+        self.blobs["full/tests/render_final_showcase.mjs"] = b"password = 'fixture-secret'\n"
+        self.expected["full/tests/render_final_showcase.mjs"] = hashlib.sha256(self.blobs["full/tests/render_final_showcase.mjs"]).hexdigest()
         with self.assertRaisesRegex(release.PreflightError, "credential-like"):
             self.build(self.root / "secret.zip")
-        self.blobs["full/tests/render.mjs"] = b"/home/other/private/path\n"
-        self.expected["full/tests/render.mjs"] = hashlib.sha256(self.blobs["full/tests/render.mjs"]).hexdigest()
+        self.blobs["full/tests/render_final_showcase.mjs"] = b"/home/other/private/path\n"
+        self.expected["full/tests/render_final_showcase.mjs"] = hashlib.sha256(self.blobs["full/tests/render_final_showcase.mjs"]).hexdigest()
         with self.assertRaisesRegex(release.PreflightError, "internal/old-release"):
             self.build(self.root / "path.zip")
 
+    def test_rejects_unapproved_or_incomplete_source_inventory(self):
+        extra = "full/tests/unapproved_source.py"
+        self.blobs[extra] = b"PUBLIC = True\n"
+        self.expected[extra] = hashlib.sha256(self.blobs[extra]).hexdigest()
+        with self.assertRaisesRegex(release.PreflightError, "source archive inventory"):
+            self.build(self.root / "extra.zip")
+
+        del self.blobs[extra]
+        del self.expected[extra]
+        removed = "full/tests/promo_visible_text_rules.mjs"
+        del self.blobs[removed]
+        del self.expected[removed]
+        with self.assertRaisesRegex(release.PreflightError, "source archive inventory"):
+            self.build(self.root / "missing.zip")
+
     def test_rejects_source_hash_mismatch(self):
-        self.expected["full/tests/render.mjs"] = "0" * 64
+        self.expected["full/tests/render_final_showcase.mjs"] = "0" * 64
         with self.assertRaisesRegex(release.PreflightError, "accepted manifest"):
             self.build(self.root / "mismatch.zip")
 

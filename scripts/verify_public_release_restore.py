@@ -39,6 +39,37 @@ EXPECTED_ASSET_NAMES = (
     SOURCE_ASSET_NAME,
 )
 PUBLIC_LISTED_ASSET_NAMES = tuple(name for name in EXPECTED_ASSET_NAMES if name != MANIFEST_ASSET_NAME)
+EXPECTED_SOURCE_MEMBER_PATHS = frozenset({
+    "LICENSE",
+    "NOTICE",
+    "full/LICENSE",
+    "full/package.json",
+    "full/package-lock.json",
+    "full/tests/promo_v2_visible_copy.mjs",
+    "full/tests/promo_v2_visible_copy.test.mjs",
+    "full/tests/promo_visible_text_rules.mjs",
+    "full/tests/render_final_showcase.mjs",
+    "full/tests/test_promo_v2_content.mjs",
+    "full/tests/verify_final_showcase.py",
+    "full/web/dev/final-showcase/diagnostics.html",
+    "full/web/dev/final-showcase/score.html",
+    "full/web/dev/final-showcase/score.js",
+    "full/web/dev/final-showcase/storyboard.json",
+})
+USER_APPROVAL = {
+    "approvedAt": "2026-12-05T06:55:00Z",
+    "scope": "Exact V2.1 content and visual approval only; third-party rights and remote gates remain separate",
+    "masterSha256": "c449f81c0d23630b0e6b0cb1eae7b348e6b777ea372048550d6a72580acfbd05",
+    "previewSha256": "902e8dce829cc5584a2ebfbdd36d97be710211ca9f3f2cc3a9422884d8fd0d4d",
+}
+REQUIRED_PENDING_OPERATION_IDS = frozenset({
+    "datav-rights-clearance",
+    "source-cache-rights-clearance",
+    "final-head-reaudit",
+    "remote-and-ci-verification",
+    "post-upload-full-decode",
+    "anonymous-verification",
+})
 RELEASE_REPOSITORY = "WilShi/chinaciv"
 RELEASE_TAG = "chinaciv-final-showcase-v1"
 FINAL_RELEASE_URL = f"https://github.com/{RELEASE_REPOSITORY}/releases/tag/{RELEASE_TAG}"
@@ -227,7 +258,7 @@ def restore_source_archive(archive_path: Path, output_dir: Path, member_records:
 
 def _check_local_target(root: Path, source: Path, target: str, kind: str, checked: list[dict], routes: set[str]) -> None:
     target = target.strip()
-    if not target or target.startswith(("#", "data:", "http://", "https://", "mailto:")):
+    if not target or target.startswith(("#", "//", "data:", "http://", "https://", "mailto:")):
         return
     target = unquote(target.split("#", 1)[0].split("?", 1)[0])
     if not target:
@@ -342,6 +373,8 @@ def _validate_release_url(url: str) -> None:
         tag = parts[4]
         if len(parts) == 6:
             require(parts[5] not in {"", ".", ".."}, f"unstable Release URL: {url}")
+        if tag == RELEASE_TAG:
+            require(len(parts) == 6 and parts[5] in EXPECTED_ASSET_NAMES, f"unexpected final Release asset name: {url}")
     require(tag in ALLOWED_RELEASE_TAGS and not tag.startswith("untagged-"), f"unstable Release URL: {url}")
 
 
@@ -352,6 +385,13 @@ def verify_documentation_links(documentation_root: Path) -> dict:
     stable_urls = set()
     for relative, markers in DOCUMENTATION_PENDING_MARKERS.items():
         text = (documentation_root / relative).read_text(encoding="utf-8")
+        payload = text.encode("utf-8")
+        lowered = payload.lower()
+        forbidden = next((value for value in AUTHOR_PATH_BYTES if value.lower() in lowered), None)
+        require(
+            forbidden is None and WINDOWS_AUTHOR_PATH.search(payload) is None,
+            f"{relative}: author absolute path in public documentation",
+        )
         documents[relative] = text
         for marker in markers:
             require(marker in text, f"{relative}: final Release is not explicitly pending/local: missing {marker}")
@@ -383,6 +423,45 @@ def _validate_release_state(release: dict) -> None:
     require(release.get("visibilityChanged") is False, "dry-run manifest claims visibility changed")
 
 
+def _validate_user_approval(metadata: dict, label: str) -> None:
+    require(metadata.get("userApproved") is True, f"{label} does not record exact-V2.1 user approval")
+    require(metadata.get("userApproval") == USER_APPROVAL, f"{label} user approval identity or scope mismatch")
+
+
+def _validate_pending_operations(rows: object) -> None:
+    require(isinstance(rows, list), "pending operations must be a list")
+    operations = {}
+    for row in rows:
+        require(isinstance(row, dict), "malformed pending operations row")
+        identifier = row.get("id")
+        require(isinstance(identifier, str) and identifier not in operations, "duplicate or missing pending operations id")
+        require(row.get("status") == "PENDING", f"pending operation is not pending: {identifier}")
+        require(isinstance(row.get("operation"), str) and row["operation"], f"pending operation has no action: {identifier}")
+        operations[identifier] = row
+    require(set(operations) == REQUIRED_PENDING_OPERATION_IDS, "required pending operations inventory mismatch")
+
+
+def _validate_local_preflight_summary(verification: dict, member_count: int) -> None:
+    preflight = verification.get("currentPreflight", {})
+    require(isinstance(preflight, dict), "current preflight summary must be an object")
+    for key in ("masterIdentity", "ffprobe", "sourceArchiveCrcAndReadback", "publicPathAndCredentialScan"):
+        require(preflight.get(key) == "PASS", f"local preflight check is not PASS: {key}")
+    subtitles = preflight.get("subtitles")
+    require(isinstance(subtitles, dict) and subtitles.get("status") == "PASS", "local subtitle validation is not PASS")
+    decode = preflight.get("fullDecode", {})
+    require(isinstance(decode, dict) and decode.get("status") == "PASS", "local full decode is not PASS")
+    require(
+        decode.get("scope") == "complete-local-master-audio-and-video-decode",
+        "local full decode scope mismatch",
+    )
+    require(
+        isinstance(decode.get("stderrBytes"), int) and not isinstance(decode["stderrBytes"], bool)
+        and decode["stderrBytes"] == 0,
+        "local full decode error output is not empty",
+    )
+    require(preflight.get("sourceArchiveMembers") == member_count, "verification source member count mismatch")
+
+
 def verify_public_release_restore(
     bundle_dir: Path,
     output_dir: Path,
@@ -404,6 +483,8 @@ def verify_public_release_restore(
         for metadata in (plan,):
             require(metadata.get("scope") == "local-dry-run-not-a-release", "local plan is not a dry run")
             require(metadata.get("status") == HOLD_STATUS, "local plan is not in the held state")
+        _validate_user_approval(plan, "local plan")
+        _validate_pending_operations(plan.get("pendingOperations"))
         local_inputs = plan.get("localInputs", {})
         require(isinstance(local_inputs, dict), "localInputs must be an object when present")
         ignored_input_keys = sorted(local_inputs)
@@ -430,6 +511,7 @@ def verify_public_release_restore(
         require(public_manifest.get("sourceHead") == expected_source_head, "public manifest source HEAD mismatch")
         require(public_manifest.get("scope") == "local-dry-run-not-a-release", "public manifest is not a dry run")
         require(public_manifest.get("status") == HOLD_STATUS, "public manifest is not held")
+        _validate_user_approval(public_manifest, "public manifest")
         listed = descriptor_map(public_manifest.get("assets"))
         require(set(listed) == set(PUBLIC_LISTED_ASSET_NAMES), "public manifest asset inventory mismatch")
         for name in PUBLIC_LISTED_ASSET_NAMES:
@@ -447,7 +529,15 @@ def verify_public_release_restore(
                 "source archive must remain a dry run requiring final-HEAD rebuild")
         require(source_archive.get("deterministicTimestamp") == "1980-01-01T00:00:00Z",
                 "unexpected source archive timestamp metadata")
-        require(source_archive.get("memberCount") == len(source_archive.get("members", [])),
+        source_members = source_archive.get("members")
+        require(isinstance(source_members, list), "source archive members must be a list")
+        require(all(isinstance(row, dict) for row in source_members), "malformed source member record")
+        require(
+            len(source_members) == len(EXPECTED_SOURCE_MEMBER_PATHS)
+            and {row.get("path") for row in source_members} == EXPECTED_SOURCE_MEMBER_PATHS,
+            "source archive inventory differs from the reviewed fifteen members",
+        )
+        require(source_archive.get("memberCount") == len(source_members),
                 "source archive member count mismatch")
         release = public_manifest.get("release", {})
         _validate_release_state(release)
@@ -469,10 +559,10 @@ def verify_public_release_restore(
         verification = load_json(restored_assets / VERIFICATION_ASSET_NAME)
         require(verification.get("scope") == "minimal-public-summary-of-local-preflight", "unexpected verification scope")
         require(verification.get("status") == HOLD_STATUS, "verification summary is not held")
+        _validate_user_approval(verification, "verification summary")
         require(verification.get("pendingOperations") == public_manifest.get("pendingOperations") == plan.get("pendingOperations"),
                 "pending operation manifests differ")
-        require(verification.get("currentPreflight", {}).get("sourceArchiveMembers") == source_archive["memberCount"],
-                "verification source member count mismatch")
+        _validate_local_preflight_summary(verification, source_archive["memberCount"])
         observed_master = verification.get("observedMaster", {})
         require(isinstance(observed_master, dict), "observed master metadata must be an object")
         require(all(master.get(key) == value for key, value in observed_master.items()),
@@ -481,7 +571,7 @@ def verify_public_release_restore(
         archive_report = restore_source_archive(
             restored_assets / SOURCE_ASSET_NAME,
             staging / "source",
-            source_archive["members"],
+            source_members,
         )
         archive_report.update({
             "name": SOURCE_ASSET_NAME,
