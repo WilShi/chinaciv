@@ -15,7 +15,7 @@ python3 scripts/prepare_public_release.py \
   --repository . \
   --media-dir "<media-dir>" \
   --output-dir "<output-dir>" \
-  --source-head d4a6b4cf06c551130d5de05d30dfefa70d47d9c4
+  --source-head fc6a39de3373a0aa0b95e0336412b755198f5fae
 ```
 
 - `<media-dir>` contains the accepted V2.1 master, `manifest.json`, `verification.json`, SRT and ASS.
@@ -34,9 +34,9 @@ The tool validates the 44,213,062-byte master and SHA-256 `c449f81c0d23630b0e6b0
 | `chinaciv-final-showcase-1080p.mp4` | 44,213,062 | `c449f81c0d23630b0e6b0cb1eae7b348e6b777ea372048550d6a72580acfbd05` |
 | `chinaciv-final-showcase.zh-CN.srt` | 3,526 | `c989d56a9e8436547ee6569ad293fefee0b2f8d030ec4c4e1fba614808fd94e8` |
 | `chinaciv-final-showcase.zh-CN.ass` | 4,803 | `ab4e8798c8f7e355947cb3fafee31c5d80bb842f25af9e226b0ad85b58bce594` |
-| `chinaciv-final-showcase-verification.json` | 3,214 | `2da76d5dad081e8ea1544ffa30b9f0fd7a21f96461c98145b62fbf465d1052c6` |
-| `chinaciv-final-showcase-manifest.json` | 8,322 | `edf914886e2c32942d857a106fa309dea4b77f9697f5e085ba9ab1f2db3a2911` |
-| `chinaciv-final-showcase-source.zip` | 43,784 | `b6ceb5fdc3a28ce83444c25840c3b1177a1f17dab6b17cf54d578efe4d9ddd02` |
+| `chinaciv-final-showcase-verification.json` | 3,429 | `d50bfd7a9dcfa55aa66363c2d3873b9da29e847dd5d78f6c164742b4bd72254a` |
+| `chinaciv-final-showcase-manifest.json` | 11,149 | `6ea4ff66c896b5c0edbbddf1acc63c85f316b8e9229269dda92917fdfa51d633` |
+| `chinaciv-final-showcase-source.zip` | 43,824 | `3dc7fb63b9a61c1af622fe729d2a2616b8fcf4fff1da520d66edce1ed2eafdad` |
 
 The public manifest lists the other five assets; the local plan additionally records the public manifest's own exact size and hash, avoiding an impossible self-referential hash.
 
