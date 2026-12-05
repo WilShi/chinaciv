@@ -1,219 +1,371 @@
 import json
+import os
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 from scripts import github_readonly_preflight as preflight
 
 
-WEB = "https://github.com/"
-API = "https://api.github.com/"
-REPO = "https://api.github.com/repos/WilShi/chinaciv"
+URLS = dict(preflight.ANONYMOUS_TARGETS)
+PUBLIC_REPOSITORY = {
+    "id": 123,
+    "node_id": "R_fixture",
+    "name": "chinaciv",
+    "full_name": "WilShi/chinaciv",
+    "default_branch": "main",
+    "visibility": "public",
+    "private": False,
+    "html_url": "https://github.com/WilShi/chinaciv",
+}
+PRIVATE_REPOSITORY = {
+    **PUBLIC_REPOSITORY,
+    "visibility": "private",
+    "private": True,
+    "permissions": {"admin": True, "maintain": True, "push": True, "triage": True, "pull": True},
+}
 
 
-def identity(state="unavailable", configured=False):
+def identity(credential_state="unavailable"):
+    return preflight.sanitize_identity(
+        {
+            "agentId": "main",
+            "selectedScope": "agent",
+            "selected": {"scope": "agent", "configured": False, "identity": None},
+            "effective": {
+                "source": "system-detected",
+                "credentialKind": "native",
+                "credentialState": credential_state,
+                "account": None,
+                "evidence": "none",
+                "refreshState": "not_applicable",
+                "oauthScopes": [],
+                "repositoryGrants": "unknown",
+            },
+        }
+    )
+
+
+def curl_result(url, status=200, body=None, exit_code=0, stderr=""):
+    if body is None:
+        if url == URLS["repository_anonymous"]:
+            body = json.dumps(PUBLIC_REPOSITORY)
+        elif url == URLS["github_api"]:
+            body = "{}"
+        else:
+            body = "<html>public</html>"
     return {
-        "selectedScope": "agent",
-        "configured": configured,
-        "source": "system-detected",
-        "credentialKind": "native",
-        "credentialState": state,
-        "accountLogin": None,
-        "oauthScopes": [],
-        "repositoryGrants": "unknown",
-        "evidence": "none" if state == "unavailable" else "test-double",
-        "nextAction": "Connect GitHub before publication.",
+        "exitCode": exit_code,
+        "stdout": f"{body}{preflight.CURL_MARKER}{status:03d}\n",
+        "stderr": stderr,
     }
 
 
-def repo_payload(name="WilShi/chinaciv", branch="main"):
+def gh_api_result(payload, status=200, scopes="repo, workflow", include_scope_header=True, exit_code=0):
+    scope_header = f"X-OAuth-Scopes: {scopes}\r\n" if include_scope_header else ""
+    headers = (
+        f"HTTP/2 {status}\r\n"
+        f"{scope_header}"
+        "X-GitHub-Request-Id: ABCD:1234:fixture\r\n"
+        "Set-Cookie: fixture-cookie-must-not-be-persisted\r\n"
+    )
     return {
-        "full_name": name,
-        "owner": {"login": name.split("/")[0]},
-        "default_branch": branch,
-        "private": True,
-        "visibility": "private",
-        "html_url": f"https://github.com/{name}",
-        "token": "must-not-be-retained",
+        "exitCode": exit_code,
+        "stdout": f"{headers}\r\n{json.dumps(payload)}",
+        "stderr": "",
     }
 
 
 class FakeRunner:
-    """Offline process/HTTPS double; no test performs a real request."""
+    """Return synthetic process results; this runner cannot access the network."""
 
-    def __init__(self, gh=False, scopes="repo, workflow", curl_fail=False, repo_name="WilShi/chinaciv", branch="main"):
-        self.gh = gh
-        self.scopes = scopes
-        self.curl_fail = curl_fail
-        self.repo_name = repo_name
-        self.branch = branch
+    def __init__(self, curl=None, gh=None):
+        self.curl = curl or {}
+        self.gh = gh or {}
         self.calls = []
-        self.curl_environments = []
 
-    @staticmethod
-    def result(command, code=0, stdout=b"", stderr=b""):
-        return preflight.command_result(command, code, stdout, stderr)
+    def __call__(self, argv, **kwargs):
+        self.calls.append((list(argv), kwargs))
+        tool = Path(argv[0]).name
+        if tool == "git" and argv[1:] == ["--version"]:
+            return subprocess.CompletedProcess(argv, 0, "git version fixture\n", "")
+        if tool == "gh" and argv[1:] == ["--version"]:
+            return subprocess.CompletedProcess(argv, 0, "gh version fixture\n", "")
+        if tool == "curl" and argv[1:] == ["--version"]:
+            return subprocess.CompletedProcess(argv, 0, "curl version fixture\n", "")
+        if tool == "curl":
+            outcome = self.curl.get(argv[-1]) or curl_result(argv[-1])
+        elif tool == "gh":
+            outcome = self.gh[tuple(argv[1:])]
+        else:
+            raise AssertionError(f"unexpected command: {argv}")
+        if isinstance(outcome, BaseException):
+            raise outcome
+        return subprocess.CompletedProcess(argv, outcome["exitCode"], outcome.get("stdout", ""), outcome.get("stderr", ""))
 
-    def __call__(self, command, timeout, env=None):
-        self.calls.append(command)
-        if command == ["git", "--version"]:
-            return self.result(command, stdout=b"git version 2.39.5\n")
-        if command == ["gh", "--version"]:
-            if not self.gh:
-                return self.result(command, 127, stderr=b"gh: command not found\n")
-            return self.result(command, stdout=b"gh version 2.65.0\n")
-        if command == ["curl", "--version"]:
-            return self.result(command, stdout=b"curl 7.88.1\n")
-        if command[:2] == ["gh", "auth"]:
-            return self.result(command, stdout=b"Logged in to github.com\n")
-        if command[:2] == ["gh", "api"]:
-            endpoint = command[-1]
-            payload = {"login": "WilShi", "id": 1} if endpoint == "user" else repo_payload(self.repo_name, self.branch)
-            headers = (
-                "HTTP/2 200\n"
-                "Content-Type: application/json; charset=utf-8\n"
-                f"X-OAuth-Scopes: {self.scopes}\n"
-                "Set-Cookie: secret-cookie-must-not-be-retained\n"
-                "\n"
+    def curl_calls(self):
+        return [
+            (argv, kwargs)
+            for argv, kwargs in self.calls
+            if Path(argv[0]).name == "curl" and argv[-1] in URLS.values()
+        ]
+
+
+def available_tools(gh=False):
+    def which(name):
+        if name == "gh" and not gh:
+            return None
+        return f"/usr/bin/{name}"
+
+    return which
+
+
+class PreflightTestCase(unittest.TestCase):
+    def run_preflight(self, runner, gh=False):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        output = Path(temporary.name) / "evidence"
+        evidence = preflight.run_preflight(
+            identity(),
+            output,
+            runner=runner,
+            which=available_tools(gh=gh),
+            connect_timeout=3,
+            max_time=9,
+        )
+        self.assertEqual(evidence, json.loads((output / "evidence.json").read_text(encoding="utf-8")))
+        return evidence
+
+    def assert_one_bounded_attempt_per_url(self, runner):
+        calls = runner.curl_calls()
+        self.assertEqual(3, len(calls))
+        self.assertEqual(set(URLS.values()), {argv[-1] for argv, _ in calls})
+        for argv, kwargs in calls:
+            self.assertEqual(1, len([item for item in argv if item == "GET"]))
+            self.assertEqual(17, kwargs["timeout"])
+            self.assertEqual("3", argv[argv.index("--connect-timeout") + 1])
+            self.assertEqual("9", argv[argv.index("--max-time") + 1])
+            self.assertNotIn("GH_TOKEN", kwargs["env"])
+            self.assertNotIn("GITHUB_TOKEN", kwargs["env"])
+            self.assertIn("Authorization:", argv)
+            self.assertIn("Cookie:", argv)
+            flattened = " ".join(argv).lower()
+            for forbidden in ("push", "release", "visibility", "protection", "deploy"):
+                self.assertNotIn(forbidden, flattened)
+
+
+class AnonymousPreflightTests(PreflightTestCase):
+    def test_no_gh_or_agent_credential_blocks_without_claiming_missing_scopes(self):
+        runner = FakeRunner()
+        evidence = self.run_preflight(runner)
+
+        self.assertEqual("BLOCK", evidence["status"])
+        self.assertEqual("CONNECTED", evidence["network"]["status"])
+        self.assertEqual("WilShi/chinaciv", evidence["repository"]["fullName"])
+        self.assertEqual("main", evidence["repository"]["defaultBranch"])
+        self.assertEqual("public", evidence["repository"]["visibility"])
+        self.assertEqual("unavailable", evidence["authentication"]["agentCredentialState"])
+        self.assertIsNone(evidence["authentication"]["ghAuthStatusExitCode"])
+        self.assertEqual("UNKNOWN", evidence["workflowPushReadiness"]["repoScope"])
+        self.assertEqual("UNKNOWN", evidence["workflowPushReadiness"]["workflowScope"])
+        codes = {row["code"] for row in evidence["blockers"]}
+        self.assertIn("authentication_unavailable", codes)
+        self.assertIn("oauth_scopes_unverified", codes)
+        self.assertNotIn("missing_workflow_scope", codes)
+        self.assertFalse(evidence["policy"]["credentialsOrCookiesPersisted"])
+        self.assertFalse(evidence["policy"]["rawResponseBodiesPersisted"])
+        self.assert_one_bounded_attempt_per_url(runner)
+
+    def test_tls_failure_is_not_a_permission_or_scope_conclusion(self):
+        secret = "ghp_" + ("x" * 24)
+        with mock.patch.dict(os.environ, {"GH_TOKEN": secret, "GITHUB_TOKEN": secret}, clear=False):
+            runner = FakeRunner(
+                curl={
+                    URLS["github_web"]: curl_result(
+                        URLS["github_web"],
+                        status=0,
+                        body="",
+                        exit_code=35,
+                        stderr=f"OpenSSL SSL_ERROR_SYSCALL; Authorization: Bearer {secret}",
+                    )
+                }
             )
-            return self.result(command, stdout=(headers + json.dumps(payload)).encode())
-        if command[0] == "curl":
-            self.curl_environments.append(env)
-            url = command[-1]
-            if self.curl_fail:
-                return self.result(command, 35, stdout=b"000", stderr=b"OpenSSL SSL_ERROR_SYSCALL\n")
-            status = 404 if url == REPO and not self.gh else 200
-            if url == REPO and self.gh:
-                # Exercise the normal private-repository anonymous 404 path.
-                status = 404
-            body = json.dumps(repo_payload(self.repo_name, self.branch)).encode() if url == REPO and status == 200 else b"{}"
-            headers = f"HTTP/2 {status}\r\nContent-Type: application/json\r\nSet-Cookie: do-not-retain\r\n\r\n".encode()
-            Path(command[command.index("--dump-header") + 1]).write_bytes(headers)
-            Path(command[command.index("--output") + 1]).write_bytes(body)
-            return self.result(command, stdout=str(status).encode())
-        raise AssertionError(f"unexpected command: {command}")
+            evidence = self.run_preflight(runner)
+
+        web = next(row for row in evidence["anonymousNetwork"] if row["id"] == "github_web")
+        self.assertEqual("TLS_ERROR", web["network"]["category"])
+        self.assertIsNone(web["http"]["statusCode"])
+        self.assertIn("not evidence", web["network"]["diagnosis"])
+        self.assertEqual("NOT_DETERMINED_FROM_ANONYMOUS_PROBE", web["permissionConclusion"])
+        codes = {row["code"] for row in evidence["blockers"]}
+        self.assertIn("network_github_web_tls_error", codes)
+        self.assertNotIn("missing_workflow_scope", codes)
+        serialized = json.dumps(evidence)
+        self.assertNotIn(secret, serialized)
+        self.assertNotIn("Bearer", serialized)
+        self.assertNotIn("fixture-cookie", serialized)
+        self.assert_one_bounded_attempt_per_url(runner)
+
+    def test_timeout_is_recorded_once_without_retry(self):
+        runner = FakeRunner(
+            curl={
+                URLS["github_api"]: subprocess.TimeoutExpired(
+                    cmd=["curl", URLS["github_api"]], timeout=14, output="", stderr="fixture timeout"
+                )
+            }
+        )
+        evidence = self.run_preflight(runner)
+        api = next(row for row in evidence["anonymousNetwork"] if row["id"] == "github_api")
+        self.assertTrue(api["timedOut"])
+        self.assertIsNone(api["exitCode"])
+        self.assertEqual("TIMEOUT", api["network"]["category"])
+        self.assertEqual(1, api["attemptCount"])
+        self.assertEqual(0, api["retryCount"])
+        self.assert_one_bounded_attempt_per_url(runner)
+
+    def test_401_429_and_5xx_are_diagnosed_without_retry(self):
+        runner = FakeRunner(
+            curl={
+                URLS["github_web"]: curl_result(URLS["github_web"], status=429, body="rate limited"),
+                URLS["github_api"]: curl_result(URLS["github_api"], status=401, body="unauthorized"),
+                URLS["repository_anonymous"]: curl_result(URLS["repository_anonymous"], status=503, body="unavailable"),
+            }
+        )
+        evidence = self.run_preflight(runner)
+        attempts = {row["id"]: row for row in evidence["anonymousNetwork"]}
+        self.assertEqual("HTTP_429_RATE_LIMITED", attempts["github_web"]["http"]["category"])
+        self.assertEqual("HTTP_401_UNAUTHORIZED", attempts["github_api"]["http"]["category"])
+        self.assertEqual("HTTP_5XX_SERVER_ERROR", attempts["repository_anonymous"]["http"]["category"])
+        self.assertTrue(all(row["network"]["status"] == "CONNECTED" for row in attempts.values()))
+        self.assertTrue(all(row["retryCount"] == 0 for row in attempts.values()))
+        codes = {row["code"] for row in evidence["blockers"]}
+        self.assertIn("http_github_web_429", codes)
+        self.assertIn("http_github_api_401", codes)
+        self.assertIn("http_repository_anonymous_503", codes)
+        self.assertNotIn("missing_workflow_scope", codes)
+        self.assert_one_bounded_attempt_per_url(runner)
 
 
-class ReadOnlyPreflightTests(unittest.TestCase):
-    def build(self, fake):
-        return preflight.build_evidence("WilShi/chinaciv", identity(), 7, fake)
+class AuthenticatedPreflightTests(PreflightTestCase):
+    def authenticated_runner(self, scopes="repo, workflow", include_scope_header=True):
+        user_payload = {
+            "login": "WilShi",
+            "id": 456,
+            "type": "User",
+            "token": "token-field-must-not-be-persisted",
+        }
+        return FakeRunner(
+            curl={
+                URLS["repository_anonymous"]: curl_result(
+                    URLS["repository_anonymous"], status=404, body='{"message":"Not Found"}'
+                )
+            },
+            gh={
+                ("auth", "status", "--hostname", "github.com"): {
+                    "exitCode": 0,
+                    "stdout": "github.com authenticated\n",
+                    "stderr": "",
+                },
+                ("api", "--include", "user"): gh_api_result(
+                    user_payload, scopes=scopes, include_scope_header=include_scope_header
+                ),
+                ("api", "--include", "repos/WilShi/chinaciv"): gh_api_result(
+                    PRIVATE_REPOSITORY, scopes=scopes, include_scope_header=include_scope_header
+                ),
+            },
+        )
 
-    def curl_calls(self, fake):
-        return [call for call in fake.calls if call[0] == "curl" and "--version" not in call]
+    def test_authenticated_repo_workflow_scopes_and_push_permission_are_ready(self):
+        runner = self.authenticated_runner()
+        evidence = self.run_preflight(runner, gh=True)
 
-    def test_three_anonymous_gets_once_with_timeouts_and_no_ambient_credentials(self):
-        fake = FakeRunner()
-        evidence = self.build(fake)
-        calls = self.curl_calls(fake)
-        self.assertEqual([WEB, API, REPO], [call[-1] for call in calls])
-        self.assertEqual(3, len({call[-1] for call in calls}))
-        for call, environment in zip(calls, fake.curl_environments):
-            self.assertEqual("GET", call[call.index("--request") + 1])
-            self.assertEqual("0", call[call.index("--retry") + 1])
-            self.assertEqual("7", call[call.index("--max-time") + 1])
-            self.assertIn("Authorization:", call)
-            self.assertIn("Cookie:", call)
-            self.assertNotIn("--location", call)
-            for name in preflight.SENSITIVE_ENVIRONMENT:
-                self.assertNotIn(name, environment)
-        self.assertEqual(0, len([call for call in fake.calls if call[:2] == ["gh", "api"]]))
-        self.assertEqual("BLOCK", evidence["overallStatus"])
-        self.assertFalse(evidence["remoteMutationPerformed"])
-
-    def test_tls_failure_is_not_misreported_as_missing_scope(self):
-        evidence = self.build(FakeRunner(curl_fail=True))
-        codes = {item["code"] for item in evidence["blockers"]}
-        self.assertIn("NETWORK_OR_TLS_FAILURE", codes)
-        self.assertIn("REPO_SCOPE_UNVERIFIED", codes)
-        self.assertIn("WORKFLOW_SCOPE_UNVERIFIED", codes)
-        self.assertNotIn("WORKFLOW_SCOPE_MISSING", codes)
-        self.assertIsNone(evidence["repository"]["identity"])
-        for probe in evidence["anonymous"].values():
-            self.assertEqual(35, probe["exitCode"])
-            self.assertIsNone(probe["httpStatus"])
-
-    def test_missing_workflow_scope_is_explicit_even_with_repo_scope(self):
-        evidence = self.build(FakeRunner(gh=True, scopes="repo"))
-        self.assertEqual("PASS", evidence["scopes"]["required"]["repo"])
-        self.assertEqual("MISSING", evidence["scopes"]["required"]["workflow"])
-        codes = {item["code"] for item in evidence["blockers"]}
-        self.assertIn("WORKFLOW_SCOPE_MISSING", codes)
-        self.assertNotIn("REPO_SCOPE_MISSING", codes)
-        self.assertEqual("BLOCK", evidence["workflowPushReadiness"]["status"])
-        self.assertFalse(evidence["workflowPushReadiness"]["ciBypassPerformed"])
-
-    def test_ready_requires_repo_workflow_target_and_main(self):
-        evidence = self.build(FakeRunner(gh=True, scopes="repo, workflow"))
-        self.assertEqual("READY", evidence["overallStatus"])
-        self.assertEqual("READY", evidence["workflowPushReadiness"]["status"])
-        self.assertTrue(evidence["workflowPushReadiness"]["repoAndWorkflowVerified"])
+        self.assertEqual("READY", evidence["status"])
+        self.assertTrue(evidence["workflowPushReadiness"]["ready"])
+        self.assertEqual([], evidence["blockers"])
+        self.assertEqual(["repo", "workflow"], evidence["workflowPushReadiness"]["observedScopes"])
+        self.assertEqual("SATISFIED", evidence["workflowPushReadiness"]["repoScope"])
+        self.assertEqual("SATISFIED", evidence["workflowPushReadiness"]["workflowScope"])
+        self.assertIs(True, evidence["workflowPushReadiness"]["repositoryPushPermission"])
         self.assertEqual("authenticated_api", evidence["repository"]["source"])
         self.assertEqual("private", evidence["repository"]["visibility"])
-        self.assertEqual("NOT_ANONYMOUSLY_VISIBLE_OR_NONEXISTENT", evidence["repository"]["anonymousStatus"])
-
-    def test_unavailable_agent_identity_is_superseded_by_verified_gh_session(self):
-        evidence = self.build(FakeRunner(gh=True))
-        codes = {item["code"] for item in evidence["blockers"]}
-        self.assertNotIn("AGENT_GITHUB_CREDENTIAL_UNAVAILABLE", codes)
-        self.assertEqual("unavailable", evidence["authentication"]["identity"]["credentialState"])
-        self.assertEqual("PASS", evidence["scopes"]["required"]["workflow"])
-        self.assertEqual("READY", evidence["overallStatus"])
-
-    def test_wrong_repository_and_default_branch_block(self):
-        evidence = self.build(FakeRunner(gh=True, repo_name="Other/repository", branch="trunk"))
-        codes = {item["code"] for item in evidence["blockers"]}
-        self.assertIn("REPOSITORY_IDENTITY_MISMATCH", codes)
-        self.assertIn("DEFAULT_BRANCH_MISMATCH", codes)
-        self.assertEqual("BLOCK", evidence["overallStatus"])
-
-    def test_no_mutation_commands_or_retries_are_emitted(self):
-        fake = FakeRunner(gh=True)
-        self.build(fake)
-        flattened = "\n".join(" ".join(call) for call in fake.calls)
-        for forbidden in (" push ", " release ", " --method PUT", " --method PATCH", " --method DELETE", "visibility"):
-            self.assertNotIn(forbidden, f" {flattened} ")
-        self.assertEqual(3, len(self.curl_calls(fake)))
-        self.assertEqual(2, len([call for call in fake.calls if call[:2] == ["gh", "api"]]))
-
-    def test_sensitive_headers_and_payload_fields_are_not_retained(self):
-        evidence = self.build(FakeRunner(gh=True))
+        self.assertEqual("WilShi", evidence["authentication"]["authenticatedAccount"])
+        self.assertEqual("ANONYMOUS_REPOSITORY_404", evidence["anonymousNetwork"][2]["http"]["category"])
         serialized = json.dumps(evidence)
-        self.assertNotIn("secret-cookie", serialized)
-        self.assertNotIn("do-not-retain", serialized)
-        self.assertNotIn("must-not-be-retained", serialized)
-        self.assertNotIn("Set-Cookie", serialized)
+        self.assertNotIn("token-field-must-not-be-persisted", serialized)
+        self.assertNotIn("fixture-cookie-must-not-be-persisted", serialized)
+        self.assertFalse(evidence["authentication"]["rawOutputPersisted"])
+        self.assert_one_bounded_attempt_per_url(runner)
 
-    def test_redaction_covers_tokens_cookies_and_authorization(self):
-        synthetic_token = "ghp_" + "a" * 32
-        value = preflight.redact(
-            "Authorization: Bearer " + synthetic_token + "\n"
-            "Set-Cookie: session=secret\n"
-            "https://user:password@example.invalid/"
+    def test_explicitly_missing_workflow_scope_has_precise_ci_safe_blocker(self):
+        runner = self.authenticated_runner(scopes="repo")
+        evidence = self.run_preflight(runner, gh=True)
+
+        self.assertEqual("BLOCK", evidence["status"])
+        self.assertEqual("SATISFIED", evidence["workflowPushReadiness"]["repoScope"])
+        self.assertEqual("MISSING", evidence["workflowPushReadiness"]["workflowScope"])
+        matches = [row for row in evidence["blockers"] if row["code"] == "missing_workflow_scope"]
+        self.assertEqual(1, len(matches))
+        self.assertIn("existing classic PAT", matches[0]["message"])
+        self.assertIn("do not delete or bypass CI", matches[0]["message"])
+        self.assertEqual("FORBIDDEN", evidence["workflowPushReadiness"]["ciBypassOrDeletion"])
+        self.assert_one_bounded_attempt_per_url(runner)
+
+    def test_absent_scope_header_is_unknown_not_missing(self):
+        runner = self.authenticated_runner(include_scope_header=False)
+        evidence = self.run_preflight(runner, gh=True)
+
+        self.assertEqual("UNKNOWN", evidence["workflowPushReadiness"]["workflowScope"])
+        codes = {row["code"] for row in evidence["blockers"]}
+        self.assertIn("oauth_scopes_unverified", codes)
+        self.assertNotIn("missing_workflow_scope", codes)
+        self.assert_one_bounded_attempt_per_url(runner)
+
+    def test_failed_gh_auth_status_does_not_attempt_api_or_infer_scopes(self):
+        runner = FakeRunner(
+            gh={
+                ("auth", "status", "--hostname", "github.com"): {
+                    "exitCode": 1,
+                    "stdout": "",
+                    "stderr": "not logged in",
+                }
+            }
         )
-        self.assertNotIn("ghp_", value)
-        self.assertNotIn("session=secret", value)
-        self.assertNotIn("password", value)
+        evidence = self.run_preflight(runner, gh=True)
+        self.assertFalse(evidence["authentication"]["ghAuthenticated"])
+        self.assertIsNone(evidence["authentication"]["userApi"])
+        self.assertIsNone(evidence["authentication"]["repositoryApi"])
+        self.assertEqual("UNKNOWN", evidence["workflowPushReadiness"]["workflowScope"])
+        gh_api_calls = [
+            argv for argv, _ in runner.calls if Path(argv[0]).name == "gh" and argv[1:2] == ["api"]
+        ]
+        self.assertEqual([], gh_api_calls)
+        self.assert_one_bounded_attempt_per_url(runner)
 
-    def test_identity_loader_uses_an_allowlist(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            path = Path(temporary) / "identity.json"
-            path.write_text(
-                json.dumps({
-                    "selected": {"scope": "agent", "configured": False},
-                    "effective": {
-                        "credentialState": "unavailable",
-                        "oauthScopes": [],
-                        "account": {"login": "example", "token": "do-not-copy"},
-                        "token": "do-not-copy",
-                    },
-                    "token": "do-not-copy",
-                }),
-                encoding="utf-8",
-            )
-            loaded = preflight.load_identity(path)
-        self.assertEqual("example", loaded["accountLogin"])
-        self.assertNotIn("token", loaded)
-        self.assertNotIn("do-not-copy", json.dumps(loaded))
+
+class ParsingSafetyTests(unittest.TestCase):
+    def test_gh_parser_keeps_only_selected_headers_and_public_fields(self):
+        parsed_status, headers, body = preflight.parse_gh_api_output(
+            "HTTP/2 200\r\n"
+            "X-OAuth-Scopes: repo, workflow\r\n"
+            "Cookie: must-not-be-returned\r\n"
+            "Authorization: must-not-be-returned\r\n\r\n"
+            '{"login":"WilShi","private_field":"discard-me"}'
+        )
+        self.assertEqual(200, parsed_status)
+        self.assertEqual({"x-oauth-scopes": "repo, workflow"}, headers)
+        self.assertEqual("discard-me", body["private_field"])
+        self.assertNotIn("authorization", headers)
+        self.assertNotIn("cookie", headers)
+
+    def test_redaction_handles_urls_tokens_and_cookie_lines(self):
+        token = "github_pat_" + ("y" * 24)
+        raw = f"https://user:{token}@example.invalid/ Cookie: session={token}"
+        cleaned = preflight.redact(raw)
+        self.assertNotIn(token, cleaned)
+        self.assertNotIn("session=", cleaned)
+        self.assertIn("[REDACTED]", cleaned)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Run a finite, secret-free, read-only GitHub publication preflight."""
+"""Run one bounded, secret-safe, read-only GitHub publication preflight.
+
+The live check deliberately uses three anonymous curl GETs and, only when an
+existing gh CLI is authenticated, two read-only gh api GETs.  It never invokes
+push, Release, repository-settings, branch-protection, or deployment commands.
+Raw response bodies and credential-bearing configuration are never persisted.
+"""
 
 from __future__ import annotations
 
@@ -9,525 +15,722 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
-import tempfile
-from typing import Callable
+import time
+from typing import Any, Callable
 
 
-DEFAULT_REPOSITORY = "WilShi/chinaciv"
-REQUIRED_SCOPES = ("repo", "workflow")
+TARGET_REPOSITORY = "WilShi/chinaciv"
 EXPECTED_DEFAULT_BRANCH = "main"
-SENSITIVE_ENVIRONMENT = (
+DEFAULT_CONNECT_TIMEOUT = 5
+DEFAULT_MAX_TIME = 15
+CURL_MARKER = "\n__CHINACIV_READONLY_PREFLIGHT__\n"
+USER_AGENT = "chinaciv-readonly-preflight/1"
+ANONYMOUS_TARGETS = (
+    ("github_web", "https://github.com/"),
+    ("github_api", "https://api.github.com/"),
+    ("repository_anonymous", f"https://api.github.com/repos/{TARGET_REPOSITORY}"),
+)
+SECRET_ENV_NAMES = {
     "GH_TOKEN",
     "GITHUB_TOKEN",
     "GH_ENTERPRISE_TOKEN",
     "GITHUB_ENTERPRISE_TOKEN",
-)
-SAFE_RESPONSE_HEADERS = {
-    "content-type": "contentType",
-    "x-oauth-scopes": "oauthScopesHeader",
-    "x-accepted-oauth-scopes": "acceptedOauthScopesHeader",
+    "GH_ACCESS_TOKEN",
+    "GITHUB_ACCESS_TOKEN",
+    "GH_COOKIE",
+    "GITHUB_COOKIE",
 }
-SECRET_PATTERNS = (
-    re.compile(r"(?i)\b(?:gh[pousr]|github_pat)_[A-Za-z0-9_]+"),
-    re.compile(r"(?i)\b(?:bearer|basic)\s+[A-Za-z0-9._~+/=-]+"),
-    re.compile(r"(?i)((?:authorization|proxy-authorization|cookie|set-cookie)\s*:\s*)[^\r\n]+"),
-    re.compile(r"(?i)(https?://)[^/\s:@]+:[^@/\s]+@"),
+TOKEN_PATTERNS = tuple(
+    re.compile(pattern, re.IGNORECASE)
+    for pattern in (
+        r"github_pat_[A-Za-z0-9_]+",
+        r"gh[pousr]_[A-Za-z0-9_]+",
+        r"\bBearer\s+[A-Za-z0-9._~+/=-]+",
+        r"(?i:\b(?:token|password|secret)\b\s*[:=]\s*)[^\s,;]+",
+        r"(?i:\b(?:authorization|proxy-authorization|cookie|set-cookie)\b\s*[:=]\s*)[^\r\n]+",
+    )
 )
 
 
 class PreflightError(RuntimeError):
-    """The preflight could not produce trustworthy evidence."""
+    """A local input or output error, never a remote permission conclusion."""
 
 
-def redact(text: str, limit: int = 2000) -> str:
-    """Redact common credential forms and bound diagnostic output."""
-    redacted = text
-    for pattern in SECRET_PATTERNS:
-        redacted = pattern.sub(lambda match: (match.group(1) if match.groups() else "") + "[REDACTED]", redacted)
-    return redacted[:limit]
+def utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
-def command_result(command: list[str], exit_code: int, stdout: bytes = b"", stderr: bytes = b"") -> dict:
-    return {"command": command, "exitCode": exit_code, "stdout": stdout, "stderr": stderr}
+def redact(text: Any, limit: int = 2000) -> str:
+    """Redact common credential forms and bound diagnostic text."""
+    value = str(text or "")
+    value = re.sub(r"(https?://)[^\s/:@]+:[^\s/@]+@", r"\1[REDACTED]@", value)
+    for pattern in TOKEN_PATTERNS:
+        value = pattern.sub("[REDACTED]", value)
+    return value[-limit:]
 
 
-def run_command(command: list[str], timeout: float, env: dict | None = None) -> dict:
-    """Execute once, without a shell, and never retry."""
-    try:
-        completed = subprocess.run(
-            command,
-            stdin=subprocess.DEVNULL,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            timeout=timeout,
-            check=False,
-            env=env,
-        )
-        return command_result(command, completed.returncode, completed.stdout, completed.stderr)
-    except FileNotFoundError:
-        return command_result(command, 127, stderr=f"{command[0]}: command not found\n".encode())
-    except subprocess.TimeoutExpired as error:
-        stdout = error.stdout if isinstance(error.stdout, bytes) else b""
-        stderr = error.stderr if isinstance(error.stderr, bytes) else b""
-        return command_result(command, 124, stdout, stderr + f"command timed out after {timeout}s\n".encode())
+def safe_string(value: Any, limit: int = 200) -> str | None:
+    if not isinstance(value, str):
+        return None
+    return value[:limit]
 
 
-def decode(data: bytes) -> str:
-    return data.decode("utf-8", errors="replace")
+def safe_scopes(value: Any) -> list[str]:
+    if not isinstance(value, list):
+        return []
+    return sorted(
+        {
+            item
+            for entry in value
+            if isinstance(entry, str)
+            for item in [entry.strip()]
+            if item and len(item) <= 100 and re.fullmatch(r"[A-Za-z0-9_.:-]+", item)
+        }
+    )
 
 
-def public_command_result(result: dict, include_output: bool = False) -> dict:
-    evidence = {"command": result["command"], "exitCode": result["exitCode"]}
-    if include_output:
-        output = (decode(result["stdout"]) + decode(result["stderr"])).strip()
-        if output:
-            evidence["output"] = redact(output)
-    return evidence
-
-
-def check_tool(name: str, runner: Callable, timeout: float) -> dict:
-    result = runner([name, "--version"], timeout)
-    first_line = decode(result["stdout"] or result["stderr"]).splitlines()
+def sanitize_identity(raw: dict[str, Any]) -> dict[str, Any]:
+    """Copy only secret-free identity fields returned by github_identity_status."""
+    source = raw.get("result") if isinstance(raw.get("result"), dict) else raw
+    selected = source.get("selected") if isinstance(source.get("selected"), dict) else {}
+    effective = source.get("effective") if isinstance(source.get("effective"), dict) else {}
+    account = effective.get("account")
+    if isinstance(account, dict):
+        account = safe_string(account.get("login") or account.get("name"), 100)
+    else:
+        account = safe_string(account, 100)
     return {
-        "available": result["exitCode"] == 0,
-        "version": redact(first_line[0], 300) if first_line else None,
-        **public_command_result(result),
+        "sourceTool": "github_identity_status",
+        "agentId": safe_string(source.get("agentId"), 100),
+        "selectedScope": safe_string(source.get("selectedScope"), 100),
+        "selected": {
+            "scope": safe_string(selected.get("scope"), 100),
+            "configured": selected.get("configured") if isinstance(selected.get("configured"), bool) else None,
+            "identityPresent": selected.get("identity") is not None,
+        },
+        "effective": {
+            "source": safe_string(effective.get("source"), 100),
+            "credentialKind": safe_string(effective.get("credentialKind"), 100),
+            "credentialState": safe_string(effective.get("credentialState"), 100),
+            "account": account,
+            "evidence": safe_string(effective.get("evidence"), 100),
+            "accessExpiresAtMs": effective.get("accessExpiresAtMs")
+            if isinstance(effective.get("accessExpiresAtMs"), int)
+            else None,
+            "refreshState": safe_string(effective.get("refreshState"), 100),
+            "oauthScopes": safe_scopes(effective.get("oauthScopes")),
+            "repositoryGrants": safe_string(effective.get("repositoryGrants"), 100),
+        },
     }
 
 
-def parse_headers(raw: bytes) -> dict:
-    """Retain only non-sensitive response headers from the last header block."""
-    lines = raw.decode("iso-8859-1", errors="replace").splitlines()
-    status = None
-    headers: dict[str, str] = {}
-    for line in lines:
-        if line.startswith("HTTP/"):
-            parts = line.split(None, 2)
-            if len(parts) >= 2 and parts[1].isdigit():
-                status = int(parts[1])
-            headers = {}
-        elif ":" in line:
-            name, value = line.split(":", 1)
-            if name.lower() in SAFE_RESPONSE_HEADERS:
-                headers[name.lower()] = value.strip()
-    parsed = {"httpStatus": status}
-    for source, destination in SAFE_RESPONSE_HEADERS.items():
-        if source in headers:
-            parsed[destination] = redact(headers[source], 500)
-    return parsed
+def load_identity(path: Path) -> dict[str, Any]:
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as error:
+        raise PreflightError(f"cannot read sanitized identity JSON: {redact(error)}") from error
+    if not isinstance(raw, dict):
+        raise PreflightError("identity JSON must contain an object")
+    identity = sanitize_identity(raw)
+    identity["observedAt"] = safe_string(raw.get("observedAt"), 100)
+    return identity
 
 
-def scopes_from_header(value: str | None) -> list[str] | None:
-    if value is None:
+def anonymous_environment() -> dict[str, str]:
+    """Keep proxy/network configuration but remove common GitHub credentials."""
+    return {key: value for key, value in os.environ.items() if key.upper() not in SECRET_ENV_NAMES}
+
+
+def invoke(
+    argv: list[str],
+    runner: Callable[..., Any],
+    *,
+    timeout: int,
+    env: dict[str, str] | None = None,
+    persist_stderr: bool = False,
+) -> dict[str, Any]:
+    """Run a command once and retain only its safe command metadata."""
+    started = time.monotonic()
+    record: dict[str, Any] = {
+        "argv": list(argv),
+        "timeoutSeconds": timeout,
+        "exitCode": None,
+        "timedOut": False,
+    }
+    try:
+        completed = runner(
+            argv,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            capture_output=True,
+            timeout=timeout,
+            env=env,
+        )
+        record["exitCode"] = completed.returncode
+        stdout = completed.stdout or ""
+        stderr = completed.stderr or ""
+    except subprocess.TimeoutExpired as error:
+        record["timedOut"] = True
+        record["errorKind"] = "process_timeout"
+        stdout = error.stdout or ""
+        stderr = error.stderr or ""
+        if isinstance(stdout, bytes):
+            stdout = stdout.decode("utf-8", errors="replace")
+        if isinstance(stderr, bytes):
+            stderr = stderr.decode("utf-8", errors="replace")
+    except OSError as error:
+        record["errorKind"] = type(error).__name__
+        stdout = ""
+        stderr = redact(error)
+    record["durationMs"] = round((time.monotonic() - started) * 1000)
+    if persist_stderr:
+        record["stderr"] = redact(stderr)
+    return {"record": record, "stdout": stdout, "stderr": stderr}
+
+
+def tool_status(name: str, which: Callable[[str], str | None], runner: Callable[..., Any]) -> tuple[dict[str, Any], dict[str, Any] | None]:
+    path = which(name)
+    status: dict[str, Any] = {"available": path is not None, "path": path}
+    if path is None:
+        return status, None
+    outcome = invoke([path, "--version"], runner, timeout=10)
+    status["versionExitCode"] = outcome["record"]["exitCode"]
+    status["version"] = redact((outcome["stdout"] or "").splitlines()[0] if outcome["stdout"] else "", 200)
+    return status, outcome["record"]
+
+
+def split_curl_output(stdout: str) -> tuple[str, int | None, bool]:
+    body, separator, metadata = stdout.rpartition(CURL_MARKER)
+    if not separator:
+        return stdout, None, False
+    match = re.search(r"\b(\d{3})\b", metadata)
+    return body, int(match.group(1)) if match else None, True
+
+
+def classify_curl(outcome: dict[str, Any], http_status: int | None) -> tuple[str, str]:
+    record = outcome["record"]
+    exit_code = record["exitCode"]
+    if record["timedOut"] or exit_code == 28:
+        return "BLOCK", "TIMEOUT"
+    if exit_code == 35:
+        return "BLOCK", "TLS_ERROR"
+    if exit_code == 6:
+        return "BLOCK", "DNS_ERROR"
+    if exit_code in (5, 7):
+        return "BLOCK", "CONNECTION_ERROR"
+    if exit_code != 0:
+        return "BLOCK", "CURL_ERROR"
+    if not http_status:
+        return "BLOCK", "NO_HTTP_STATUS"
+    return "CONNECTED", "HTTP_RESPONSE"
+
+
+def diagnose_http(status: int | None, target_id: str) -> dict[str, Any]:
+    if status is None:
+        return {
+            "status": "NOT_REACHED",
+            "category": "NO_HTTP_RESPONSE",
+            "diagnosis": "No HTTP response was received; repository permissions and PAT scopes cannot be inferred.",
+        }
+    if 200 <= status < 400:
+        return {"status": "RESPONSE", "category": "HTTP_SUCCESS_OR_REDIRECT", "diagnosis": "An HTTP response was received."}
+    if status == 404 and target_id == "repository_anonymous":
+        return {
+            "status": "ANONYMOUS_NOT_VISIBLE",
+            "category": "ANONYMOUS_REPOSITORY_404",
+            "diagnosis": "An anonymous 404 can mean a private or nonexistent repository; visibility and permissions remain unconfirmed.",
+        }
+    if status == 401:
+        category = "HTTP_401_UNAUTHORIZED"
+        diagnosis = "HTTP 401: authentication is required or was rejected. No retry was attempted; scopes cannot be inferred."
+    elif status == 429:
+        category = "HTTP_429_RATE_LIMITED"
+        diagnosis = "HTTP 429: rate limited. No retry or restart loop was attempted."
+    elif 500 <= status < 600:
+        category = "HTTP_5XX_SERVER_ERROR"
+        diagnosis = f"HTTP {status}: GitHub/server-side failure. No retry or restart loop was attempted."
+    else:
+        category = f"HTTP_{status}"
+        diagnosis = f"HTTP {status} was received once; no retry was attempted and no permission inference is made."
+    return {"status": "BLOCK", "category": category, "diagnosis": diagnosis}
+
+
+def public_repository_fields(payload: Any) -> dict[str, Any] | None:
+    if not isinstance(payload, dict):
         return None
-    return sorted({item.strip() for item in value.split(",") if item.strip()})
+    permissions = payload.get("permissions") if isinstance(payload.get("permissions"), dict) else {}
+    return {
+        "id": payload.get("id") if isinstance(payload.get("id"), int) else None,
+        "nodeId": safe_string(payload.get("node_id"), 200),
+        "name": safe_string(payload.get("name"), 200),
+        "fullName": safe_string(payload.get("full_name"), 200),
+        "defaultBranch": safe_string(payload.get("default_branch"), 200),
+        "visibility": safe_string(payload.get("visibility"), 50),
+        "private": payload.get("private") if isinstance(payload.get("private"), bool) else None,
+        "htmlUrl": safe_string(payload.get("html_url"), 500),
+        "permissions": {
+            key: permissions.get(key)
+            for key in ("admin", "maintain", "push", "triage", "pull")
+            if isinstance(permissions.get(key), bool)
+        },
+    }
 
 
-def anonymous_environment() -> dict:
-    environment = os.environ.copy()
-    for name in SENSITIVE_ENVIRONMENT:
-        environment.pop(name, None)
-    return environment
-
-
-def anonymous_probe(name: str, url: str, runner: Callable, timeout: float, temporary: Path) -> dict:
-    headers_path = temporary / f"{name}.headers"
-    body_path = temporary / f"{name}.body"
-    command = [
-        "curl",
-        "--disable",
-        "--silent",
-        "--show-error",
-        "--retry",
-        "0",
-        "--connect-timeout",
-        str(min(10, timeout)),
-        "--max-time",
-        str(timeout),
+def run_anonymous_get(
+    target_id: str,
+    url: str,
+    curl_path: str,
+    connect_timeout: int,
+    max_time: int,
+    runner: Callable[..., Any],
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    argv = [
+        curl_path,
+        "-q",
         "--request",
         "GET",
+        "--silent",
+        "--show-error",
+        "--connect-timeout",
+        str(connect_timeout),
+        "--max-time",
+        str(max_time),
         "--header",
-        "Accept: application/vnd.github+json, text/html;q=0.9",
+        f"User-Agent: {USER_AGENT}",
         "--header",
-        "User-Agent: chinaciv-readonly-preflight",
+        "Accept: application/vnd.github+json, text/html;q=0.9, */*;q=0.1",
         "--header",
         "Authorization:",
         "--header",
         "Cookie:",
-        "--dump-header",
-        str(headers_path),
-        "--output",
-        str(body_path),
         "--write-out",
-        "%{http_code}",
+        f"{CURL_MARKER}%{{http_code}}\n",
         url,
     ]
-    result = runner(command, timeout + 5, anonymous_environment())
-    headers = parse_headers(headers_path.read_bytes()) if headers_path.is_file() else {"httpStatus": None}
-    written_status = decode(result["stdout"]).strip()
-    http_status = headers["httpStatus"]
-    if http_status is None and written_status.isdigit() and written_status != "000":
-        http_status = int(written_status)
-    evidence = {
-        "name": name,
-        "url": url,
-        "method": "GET",
-        "authentication": "none",
-        **public_command_result(result),
-        "httpStatus": http_status,
-        "responseBytes": body_path.stat().st_size if body_path.is_file() else 0,
-    }
-    for key in ("contentType", "oauthScopesHeader", "acceptedOauthScopesHeader"):
-        if key in headers:
-            evidence[key] = headers[key]
-    if result["exitCode"] == 0 and http_status is not None:
-        evidence["outcome"] = "HTTP_RESPONSE"
-    else:
-        evidence["outcome"] = "NETWORK_OR_TLS_FAILURE"
-        evidence["error"] = redact(decode(result["stderr"])) or "No HTTP response was received."
-    return evidence
-
-
-def selected_repo_fields(payload: dict) -> dict:
-    owner = payload.get("owner") if isinstance(payload.get("owner"), dict) else {}
-    return {
-        "fullName": payload.get("full_name"),
-        "ownerLogin": owner.get("login"),
-        "defaultBranch": payload.get("default_branch"),
-        "private": payload.get("private"),
-        "visibility": payload.get("visibility"),
-        "htmlUrl": payload.get("html_url"),
-    }
-
-
-def add_anonymous_repo_metadata(probe: dict, body_path: Path) -> dict | None:
-    if probe["httpStatus"] != 200 or not body_path.is_file():
-        return None
-    try:
-        if body_path.stat().st_size > 2_000_000:
-            raise PreflightError("anonymous repository response exceeded 2 MB")
-        payload = json.loads(body_path.read_text(encoding="utf-8"))
-        if not isinstance(payload, dict):
-            raise PreflightError("anonymous repository response was not a JSON object")
-        metadata = selected_repo_fields(payload)
-        probe["repository"] = metadata
-        return metadata
-    except (OSError, UnicodeError, json.JSONDecodeError, PreflightError) as error:
-        probe["repositoryParseError"] = redact(str(error), 500)
-        return None
-
-
-def gh_api_probe(arguments: list[str], runner: Callable, timeout: float) -> dict:
-    command = ["gh", "api", "-i", *arguments]
-    result = runner(command, timeout)
-    stdout = decode(result["stdout"])
-    header_text, separator, body_text = stdout.partition("\n\n")
-    if not separator:
-        header_text, separator, body_text = stdout.partition("\r\n\r\n")
-    headers = parse_headers(header_text.encode("utf-8"))
-    evidence = {
-        **public_command_result(result),
-        "method": "GET",
-        "httpStatus": headers["httpStatus"],
-    }
-    for key in ("contentType", "oauthScopesHeader", "acceptedOauthScopesHeader"):
-        if key in headers:
-            evidence[key] = headers[key]
-    evidence["oauthScopes"] = scopes_from_header(headers.get("oauthScopesHeader"))
-    if result["exitCode"] != 0:
-        evidence["error"] = redact(decode(result["stderr"]))
-        return evidence
-    try:
-        payload = json.loads(body_text)
-        if not isinstance(payload, dict):
-            raise PreflightError("gh api response was not a JSON object")
-        if arguments == ["user"]:
-            evidence["account"] = {"login": payload.get("login"), "id": payload.get("id")}
-        else:
-            evidence["repository"] = selected_repo_fields(payload)
-    except (json.JSONDecodeError, PreflightError) as error:
-        evidence["parseError"] = redact(str(error), 500)
-    return evidence
-
-
-def load_identity(path: Path | None) -> dict:
-    if path is None:
-        return {"credentialState": "not_provided", "configured": None, "oauthScopes": []}
-    try:
-        source = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeError, json.JSONDecodeError) as error:
-        raise PreflightError(f"cannot read secret-free identity evidence: {error}") from error
-    selected = source.get("selected") if isinstance(source.get("selected"), dict) else {}
-    effective = source.get("effective") if isinstance(source.get("effective"), dict) else {}
-    account = effective.get("account") if isinstance(effective.get("account"), dict) else {}
-    return {
-        "selectedScope": selected.get("scope"),
-        "configured": selected.get("configured"),
-        "source": effective.get("source"),
-        "credentialKind": effective.get("credentialKind"),
-        "credentialState": effective.get("credentialState", "unknown"),
-        "accountLogin": account.get("login"),
-        "oauthScopes": sorted(
-            scope for scope in effective.get("oauthScopes", []) if isinstance(scope, str)
-        ),
-        "repositoryGrants": effective.get("repositoryGrants"),
-        "evidence": effective.get("evidence"),
-        "nextAction": redact(str(source.get("nextAction", "")), 500) or None,
-    }
-
-
-def blocker(code: str, summary: str, detail: str) -> dict:
-    return {"code": code, "summary": summary, "detail": redact(detail, 1200)}
-
-
-def build_evidence(repository: str, identity: dict, timeout: float, runner: Callable = run_command) -> dict:
-    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
-        raise PreflightError("repository must be an owner/name pair")
-    blockers: list[dict] = []
-    tools = {name: check_tool(name, runner, timeout) for name in ("git", "gh", "curl")}
-    endpoints = {
-        "githubWeb": "https://github.com/",
-        "githubApi": "https://api.github.com/",
-        "repositoryAnonymous": f"https://api.github.com/repos/{repository}",
-    }
-    anonymous: dict[str, dict] = {}
-    anonymous_repo = None
-    with tempfile.TemporaryDirectory(prefix="chinaciv-github-preflight-") as temporary_name:
-        temporary = Path(temporary_name)
-        if tools["curl"]["available"]:
-            for name, url in endpoints.items():
-                anonymous[name] = anonymous_probe(name, url, runner, timeout, temporary)
-            anonymous_repo = add_anonymous_repo_metadata(
-                anonymous["repositoryAnonymous"], temporary / "repositoryAnonymous.body"
-            )
-        else:
-            for name, url in endpoints.items():
-                anonymous[name] = {
-                    "name": name,
-                    "url": url,
-                    "method": "GET",
-                    "authentication": "none",
-                    "outcome": "TOOL_UNAVAILABLE",
-                    "httpStatus": None,
-                    "error": "curl is unavailable; no request was attempted.",
-                }
-
-    for name, probe in anonymous.items():
-        if probe["outcome"] != "HTTP_RESPONSE":
-            blockers.append(
-                blocker(
-                    "NETWORK_OR_TLS_FAILURE",
-                    f"{name} did not reach an HTTP response",
-                    f"curl exit {probe.get('exitCode')}: {probe.get('error', 'HTTPS client unavailable')}",
-                )
-            )
-        elif name != "repositoryAnonymous" and not 200 <= probe["httpStatus"] < 400:
-            blockers.append(
-                blocker(
-                    "GITHUB_HTTP_FAILURE",
-                    f"{name} returned HTTP {probe['httpStatus']}",
-                    "Transport succeeded, but the GitHub endpoint did not return a successful read response.",
-                )
-            )
-    anonymous_repo_status = anonymous["repositoryAnonymous"]["httpStatus"]
-    if anonymous_repo_status not in (200, 404, None):
-        blockers.append(
-            blocker(
-                "ANONYMOUS_REPOSITORY_HTTP_FAILURE",
-                f"Anonymous repository read returned HTTP {anonymous_repo_status}",
-                "This is not a scope conclusion; inspect rate limits or API policy before publication.",
-            )
-        )
-    if anonymous["repositoryAnonymous"].get("repositoryParseError"):
-        blockers.append(
-            blocker(
-                "REPOSITORY_RESPONSE_INVALID",
-                "Anonymous repository metadata could not be parsed",
-                anonymous["repositoryAnonymous"]["repositoryParseError"],
-            )
-        )
-
-    authentication: dict = {
-        "identity": identity,
-        "ghAuthStatus": None,
-        "userProbe": None,
-        "repositoryProbe": None,
-    }
-    user_probe = None
-    authenticated_repo = None
-    if tools["gh"]["available"]:
-        auth_result = runner(["gh", "auth", "status"], timeout)
-        authentication["ghAuthStatus"] = {
-            **public_command_result(auth_result, include_output=True),
-            "authenticated": auth_result["exitCode"] == 0,
-        }
-        if auth_result["exitCode"] == 0:
-            user_probe = gh_api_probe(["user"], runner, timeout)
-            repo_probe = gh_api_probe([f"repos/{repository}"], runner, timeout)
-            authentication["userProbe"] = user_probe
-            authentication["repositoryProbe"] = repo_probe
-            authenticated_repo = repo_probe.get("repository") if repo_probe["httpStatus"] == 200 else None
-        else:
-            blockers.append(
-                blocker(
-                    "GH_AUTH_UNAVAILABLE",
-                    "gh is installed but has no usable authenticated session",
-                    "gh auth status failed; no authenticated API or scope claim can be made.",
-                )
-            )
-    else:
-        blockers.append(
-            blocker(
-                "GH_CLI_UNAVAILABLE",
-                "gh CLI is unavailable",
-                "The required authenticated gh api reads and scope verification could not be performed.",
-            )
-        )
-
-    if (
-        (identity.get("credentialState") == "unavailable" or identity.get("configured") is False)
-        and (user_probe is None or user_probe["httpStatus"] != 200)
-    ):
-        blockers.append(
-            blocker(
-                "AGENT_GITHUB_CREDENTIAL_UNAVAILABLE",
-                "OpenClaw reports no available agent GitHub credential",
-                str(identity.get("nextAction") or "Connect GitHub before publication."),
-            )
-        )
-
-    if user_probe is not None and user_probe["httpStatus"] != 200:
-        blockers.append(
-            blocker(
-                "AUTHENTICATED_USER_PROBE_FAILED",
-                "Authenticated /user read did not return HTTP 200",
-                f"exit={user_probe['exitCode']}, HTTP={user_probe['httpStatus']}; scopes remain unverified.",
-            )
-        )
-
-    observed_scopes = user_probe.get("oauthScopes") if user_probe else None
-    scope_status = {}
-    for scope in REQUIRED_SCOPES:
-        if observed_scopes is None:
-            status = "UNVERIFIED"
-        elif scope in observed_scopes:
-            status = "PASS"
-        else:
-            status = "MISSING"
-        scope_status[scope] = status
-        if status != "PASS":
-            blockers.append(
-                blocker(
-                    f"{scope.upper()}_SCOPE_{status}",
-                    f"Required {scope} scope is {status.lower()}",
-                    (
-                        f"Observed X-OAuth-Scopes: {observed_scopes}."
-                        if observed_scopes is not None
-                        else "No authenticated X-OAuth-Scopes header was obtained; this is not a missing-scope conclusion."
-                    ),
-                )
-            )
-
-    repository_identity = authenticated_repo or anonymous_repo
-    repository_source = "authenticated_api" if authenticated_repo else ("anonymous_api" if anonymous_repo else None)
-    target_match = (
-        repository_identity.get("fullName") == repository if repository_identity is not None else None
+    outcome = invoke(
+        argv,
+        runner,
+        timeout=max_time + connect_timeout + 5,
+        env=anonymous_environment(),
+        persist_stderr=True,
     )
-    default_branch = repository_identity.get("defaultBranch") if repository_identity else None
-    visibility = repository_identity.get("visibility") if repository_identity else None
-    if repository_identity is None:
+    body, http_status, metadata_found = split_curl_output(outcome["stdout"])
+    if http_status == 0:
+        http_status = None
+    network_status, network_category = classify_curl(outcome, http_status)
+    record = outcome["record"]
+    attempt: dict[str, Any] = {
+        "id": target_id,
+        "method": "GET",
+        "url": url,
+        "authentication": "anonymous",
+        "attemptCount": 1,
+        "retryCount": 0,
+        "exitCode": record["exitCode"],
+        "timedOut": record["timedOut"],
+        "network": {"status": network_status, "category": network_category},
+        "http": {"statusCode": http_status, **diagnose_http(http_status, target_id)},
+        "responseBodyCharacters": len(body),
+        "stderr": record.get("stderr", ""),
+        "permissionConclusion": "NOT_DETERMINED_FROM_ANONYMOUS_PROBE",
+    }
+    if not metadata_found and record["exitCode"] == 0 and not record["timedOut"]:
+        attempt["network"] = {"status": "BLOCK", "category": "MISSING_CURL_METADATA"}
+        attempt["http"] = {"statusCode": None, **diagnose_http(None, target_id)}
+    if network_category == "TLS_ERROR":
+        attempt["network"]["diagnosis"] = (
+            "TLS transport failed before HTTP. This is not evidence of missing repository permission, visibility, or PAT scopes."
+        )
+    if target_id == "repository_anonymous" and http_status and 200 <= http_status < 300:
+        try:
+            payload = json.loads(body)
+        except json.JSONDecodeError:
+            attempt["repository"] = None
+            attempt["responseParsing"] = "NON_JSON_BODY_DISCARDED"
+        else:
+            attempt["repository"] = public_repository_fields(payload)
+            attempt["responseParsing"] = "SELECTED_PUBLIC_FIELDS_ONLY"
+    return attempt, record
+
+
+def parse_gh_api_output(stdout: str) -> tuple[int | None, dict[str, str], Any]:
+    """Parse gh api -i output in memory; return only status, safe headers, JSON."""
+    parts = re.split(r"\r?\n\r?\n", stdout)
+    body_text = parts[-1] if parts else ""
+    header_text = parts[-2] if len(parts) >= 2 else ""
+    status_match = re.search(r"(?m)^HTTP/\S+\s+(\d{3})\b", header_text)
+    status = int(status_match.group(1)) if status_match else None
+    wanted = {"x-oauth-scopes", "retry-after", "x-ratelimit-remaining", "x-github-request-id"}
+    headers: dict[str, str] = {}
+    for line in header_text.splitlines():
+        if ":" not in line:
+            continue
+        name, value = line.split(":", 1)
+        normalized = name.strip().lower()
+        if normalized in wanted:
+            headers[normalized] = redact(value.strip(), 500)
+    try:
+        body = json.loads(body_text)
+    except json.JSONDecodeError:
+        body = None
+    return status, headers, body
+
+
+def scopes_from_header(headers: dict[str, str]) -> tuple[bool, list[str]]:
+    if "x-oauth-scopes" not in headers:
+        return False, []
+    return True, sorted({scope.strip() for scope in headers["x-oauth-scopes"].split(",") if scope.strip()})
+
+
+def run_authenticated_checks(gh_path: str, runner: Callable[..., Any]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    commands: list[dict[str, Any]] = []
+    status_outcome = invoke(
+        [gh_path, "auth", "status", "--hostname", "github.com"],
+        runner,
+        timeout=20,
+    )
+    commands.append(status_outcome["record"])
+    result: dict[str, Any] = {
+        "ghAuthStatusExitCode": status_outcome["record"]["exitCode"],
+        "ghAuthenticated": False,
+        "authenticatedAccount": None,
+        "userApi": None,
+        "repositoryApi": None,
+        "scopeHeaderPresent": False,
+        "scopeSource": None,
+        "scopes": [],
+        "rawOutputPersisted": False,
+    }
+    if status_outcome["record"]["exitCode"] != 0:
+        result["diagnosis"] = "gh is installed but reports no usable github.com authentication; no token was read or printed."
+        return result, commands
+
+    for key, endpoint in (("userApi", "user"), ("repositoryApi", f"repos/{TARGET_REPOSITORY}")):
+        outcome = invoke([gh_path, "api", "--include", endpoint], runner, timeout=30)
+        commands.append(outcome["record"])
+        http_status, headers, body = parse_gh_api_output(outcome["stdout"])
+        header_present, scopes = scopes_from_header(headers)
+        api_result: dict[str, Any] = {
+            "endpoint": endpoint,
+            "method": "GET",
+            "attemptCount": 1,
+            "retryCount": 0,
+            "exitCode": outcome["record"]["exitCode"],
+            "httpStatus": http_status,
+            "http": diagnose_http(http_status, key),
+            "scopeHeaderPresent": header_present,
+            "scopes": scopes,
+            "selectedHeaders": headers,
+        }
+        if outcome["record"]["exitCode"] == 0 and http_status and 200 <= http_status < 300:
+            if key == "userApi" and isinstance(body, dict):
+                result["ghAuthenticated"] = True
+                result["authenticatedAccount"] = safe_string(body.get("login"), 100)
+                api_result["user"] = {
+                    "login": safe_string(body.get("login"), 100),
+                    "id": body.get("id") if isinstance(body.get("id"), int) else None,
+                    "type": safe_string(body.get("type"), 100),
+                }
+            elif key == "repositoryApi":
+                api_result["repository"] = public_repository_fields(body)
+        result[key] = api_result
+
+    user_api = result["userApi"] or {}
+    repository_api = result["repositoryApi"] or {}
+    if repository_api.get("scopeHeaderPresent"):
+        result["scopeHeaderPresent"] = True
+        result["scopeSource"] = "authenticated repository API X-OAuth-Scopes"
+        result["scopes"] = repository_api["scopes"]
+    elif user_api.get("scopeHeaderPresent"):
+        result["scopeHeaderPresent"] = True
+        result["scopeSource"] = "authenticated user API X-OAuth-Scopes"
+        result["scopes"] = user_api["scopes"]
+    if (
+        user_api.get("scopeHeaderPresent")
+        and repository_api.get("scopeHeaderPresent")
+        and user_api.get("scopes") != repository_api.get("scopes")
+    ):
+        result["scopeHeaderConflict"] = True
+    return result, commands
+
+
+def blocker(code: str, message: str) -> dict[str, str]:
+    return {"code": code, "message": message}
+
+
+def assess(
+    identity: dict[str, Any],
+    tools: dict[str, Any],
+    attempts: list[dict[str, Any]],
+    authentication: dict[str, Any],
+) -> dict[str, Any]:
+    blockers: list[dict[str, str]] = []
+    by_id = {attempt["id"]: attempt for attempt in attempts}
+    transport_ok = all(attempt["network"]["status"] == "CONNECTED" for attempt in attempts)
+    for attempt in attempts:
+        if attempt["network"]["status"] != "CONNECTED":
+            blockers.append(
+                blocker(
+                    f"network_{attempt['id']}_{attempt['network']['category'].lower()}",
+                    f"{attempt['id']}: {attempt['network']['category']}; no HTTP or permission conclusion is available.",
+                )
+            )
+        http_status = attempt["http"]["statusCode"]
+        anonymous_repo_404 = attempt["id"] == "repository_anonymous" and http_status == 404
+        if attempt["network"]["status"] == "CONNECTED" and attempt["http"]["status"] == "BLOCK" and not anonymous_repo_404:
+            blockers.append(blocker(f"http_{attempt['id']}_{http_status}", attempt["http"]["diagnosis"]))
+
+    if not tools["git"]["available"]:
+        blockers.append(blocker("git_unavailable", "git is unavailable; local publication commands cannot be validated."))
+
+    authenticated_repo = ((authentication.get("repositoryApi") or {}).get("repository"))
+    anonymous_repo = by_id.get("repository_anonymous", {}).get("repository")
+    selected_repo = authenticated_repo or anonymous_repo
+    repo_source = "authenticated_api" if authenticated_repo else "anonymous_api" if anonymous_repo else None
+    repository = selected_repo or {
+        "fullName": None,
+        "defaultBranch": None,
+        "visibility": None,
+        "private": None,
+        "permissions": {},
+    }
+    repository = {
+        **repository,
+        "target": TARGET_REPOSITORY,
+        "source": repo_source,
+        "identityMatches": selected_repo.get("fullName") == TARGET_REPOSITORY if selected_repo else None,
+        "defaultBranchMatches": selected_repo.get("defaultBranch") == EXPECTED_DEFAULT_BRANCH if selected_repo else None,
+    }
+
+    gh_authenticated = authentication.get("ghAuthenticated") is True
+    if not gh_authenticated:
         blockers.append(
             blocker(
-                "REPOSITORY_IDENTITY_UNVERIFIED",
-                "Repository identity, default branch, and visibility remain unverified",
-                "No successful authenticated or anonymous repository metadata read was available.",
+                "authentication_unavailable",
+                "No authenticated gh API identity was verified. Agent credential state is "
+                f"{identity['effective'].get('credentialState')!r}; PAT scopes and repository grants remain unverified.",
+            )
+        )
+    for key, code in (("userApi", "authenticated_user_check_failed"), ("repositoryApi", "authenticated_repository_check_failed")):
+        api = authentication.get(key)
+        if api is not None:
+            http_status = api.get("httpStatus")
+            if api.get("exitCode") != 0 or not http_status or not 200 <= http_status < 300:
+                blockers.append(blocker(code, f"Authenticated {api['endpoint']} GET failed; no retry was attempted."))
+
+    if selected_repo is None:
+        blockers.append(blocker("repository_unverified", "Repository identity, default branch, and visibility could not be read."))
+    else:
+        if repository["identityMatches"] is not True:
+            blockers.append(blocker("repository_identity_mismatch", f"Expected {TARGET_REPOSITORY}, observed {repository.get('fullName')!r}."))
+        if repository["defaultBranchMatches"] is not True:
+            blockers.append(
+                blocker("default_branch_mismatch", f"Expected default branch {EXPECTED_DEFAULT_BRANCH}, observed {repository.get('defaultBranch')!r}.")
+            )
+        if not repository.get("visibility"):
+            blockers.append(blocker("repository_visibility_unverified", "Repository visibility was not present in the successful API response."))
+
+    scope_header_present = authentication.get("scopeHeaderPresent") is True
+    scopes = authentication.get("scopes") or []
+    if not gh_authenticated or not scope_header_present:
+        repo_scope = "UNKNOWN"
+        workflow_scope = "UNKNOWN"
+        blockers.append(
+            blocker(
+                "oauth_scopes_unverified",
+                "No authenticated X-OAuth-Scopes header was verified. Unknown scopes are not reported as missing scopes.",
             )
         )
     else:
-        if not target_match:
+        repo_scope = "SATISFIED" if "repo" in scopes else "MISSING"
+        workflow_scope = "SATISFIED" if "workflow" in scopes else "MISSING"
+        if repo_scope == "MISSING":
+            blockers.append(blocker("missing_repo_scope", "The authenticated X-OAuth-Scopes header does not contain repo."))
+        if workflow_scope == "MISSING":
             blockers.append(
                 blocker(
-                    "REPOSITORY_IDENTITY_MISMATCH",
-                    "Repository identity does not match the requested target",
-                    f"expected={repository}, observed={repository_identity.get('fullName')}",
+                    "missing_workflow_scope",
+                    "The authenticated X-OAuth-Scopes header lacks workflow. Add workflow to the existing classic PAT; do not delete or bypass CI.",
                 )
             )
-        if default_branch != EXPECTED_DEFAULT_BRANCH:
-            blockers.append(
-                blocker(
-                    "DEFAULT_BRANCH_MISMATCH",
-                    "Repository default branch is not main",
-                    f"observed={default_branch!r}",
-                )
-            )
+    if authentication.get("scopeHeaderConflict"):
+        blockers.append(blocker("scope_header_conflict", "Authenticated user and repository responses reported different scopes."))
 
-    # Keep blocker order deterministic while retaining distinct per-endpoint findings.
-    unique_blockers = list({(item["code"], item["summary"]): item for item in blockers}.values())
-    workflow_ready = not unique_blockers
+    push_permission = repository.get("permissions", {}).get("push") if repo_source == "authenticated_api" else None
+    if push_permission is not True:
+        code = "repository_push_permission_denied" if push_permission is False else "repository_push_permission_unverified"
+        blockers.append(blocker(code, "Authenticated repository push permission was not affirmatively observed."))
+
+    http_ok = all(
+        attempt["http"]["status"] != "BLOCK"
+        or (attempt["id"] == "repository_anonymous" and attempt["http"]["statusCode"] == 404)
+        for attempt in attempts
+    )
+    ready = not blockers
     return {
-        "schemaVersion": 1,
-        "generatedAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
-        "mode": "read-only",
-        "remoteMutationPerformed": False,
-        "target": {
-            "repository": repository,
-            "expectedDefaultBranch": EXPECTED_DEFAULT_BRANCH,
-            "requiredClassicPatScopes": list(REQUIRED_SCOPES),
-        },
-        "overallStatus": "READY" if workflow_ready else "BLOCK",
-        "tools": tools,
-        "anonymous": anonymous,
-        "authentication": authentication,
-        "repository": {
-            "source": repository_source,
-            "identity": repository_identity,
-            "targetMatch": target_match,
-            "defaultBranch": default_branch,
-            "visibility": visibility,
-            "anonymousStatus": (
-                "AVAILABLE" if anonymous_repo_status == 200 else
-                "NOT_ANONYMOUSLY_VISIBLE_OR_NONEXISTENT" if anonymous_repo_status == 404 else
-                "UNKNOWN"
-            ),
-        },
-        "scopes": {"observed": observed_scopes, "required": scope_status},
+        "status": "READY" if ready else "BLOCK",
+        "network": {"status": "CONNECTED" if transport_ok else "BLOCK", "anonymousAttemptCount": len(attempts)},
+        "http": {"status": "RESPONSES_CLASSIFIED" if http_ok and transport_ok else "BLOCK"},
+        "repository": repository,
         "workflowPushReadiness": {
-            "status": "READY" if workflow_ready else "BLOCK",
-            "repoAndWorkflowVerified": all(scope_status[scope] == "PASS" for scope in REQUIRED_SCOPES),
-            "ciBypassPerformed": False,
+            "status": "READY" if ready else "BLOCK",
+            "ready": ready,
+            "expectedRepository": TARGET_REPOSITORY,
+            "expectedDefaultBranch": EXPECTED_DEFAULT_BRANCH,
+            "requiredScopes": ["repo", "workflow"],
+            "observedScopes": scopes,
+            "scopeSource": authentication.get("scopeSource"),
+            "repoScope": repo_scope,
+            "workflowScope": workflow_scope,
+            "repositoryPushPermission": push_permission,
+            "ciBypassOrDeletion": "FORBIDDEN",
         },
-        "blockers": unique_blockers,
+        "blockers": blockers,
     }
 
 
-def write_json(path: Path, evidence: dict) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
+def write_json_atomic(path: Path, value: dict[str, Any]) -> None:
     temporary = path.with_name(path.name + ".tmp")
-    temporary.write_text(json.dumps(evidence, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     temporary.replace(path)
 
 
-def main(argv: list[str] | None = None) -> int:
+def run_preflight(
+    identity: dict[str, Any],
+    output_dir: Path,
+    *,
+    runner: Callable[..., Any] = subprocess.run,
+    which: Callable[[str], str | None] = shutil.which,
+    connect_timeout: int = DEFAULT_CONNECT_TIMEOUT,
+    max_time: int = DEFAULT_MAX_TIME,
+) -> dict[str, Any]:
+    if not 0 < connect_timeout <= max_time <= 60:
+        raise PreflightError("timeouts must satisfy 0 < connect-timeout <= max-time <= 60")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    if output_dir.is_symlink() or not output_dir.is_dir():
+        raise PreflightError("output directory must be a real directory, not a symlink")
+    started_at = utc_now()
+    commands: list[dict[str, Any]] = []
+    tools: dict[str, Any] = {}
+    for name in ("git", "gh", "curl"):
+        status, record = tool_status(name, which, runner)
+        tools[name] = status
+        if record is not None:
+            commands.append(record)
+
+    attempts: list[dict[str, Any]] = []
+    if tools["curl"]["available"]:
+        for target_id, url in ANONYMOUS_TARGETS:
+            attempt, record = run_anonymous_get(target_id, url, tools["curl"]["path"], connect_timeout, max_time, runner)
+            attempts.append(attempt)
+            commands.append(record)
+    else:
+        for target_id, url in ANONYMOUS_TARGETS:
+            attempts.append(
+                {
+                    "id": target_id,
+                    "method": "GET",
+                    "url": url,
+                    "authentication": "anonymous",
+                    "attemptCount": 0,
+                    "retryCount": 0,
+                    "exitCode": None,
+                    "timedOut": False,
+                    "network": {"status": "BLOCK", "category": "CURL_UNAVAILABLE"},
+                    "http": {"statusCode": None, **diagnose_http(None, target_id)},
+                    "permissionConclusion": "NOT_DETERMINED",
+                    "stderr": "",
+                }
+            )
+
+    if tools["gh"]["available"]:
+        authentication, auth_commands = run_authenticated_checks(tools["gh"]["path"], runner)
+        commands.extend(auth_commands)
+    else:
+        authentication = {
+            "ghAuthStatusExitCode": None,
+            "ghAuthenticated": False,
+            "authenticatedAccount": None,
+            "userApi": None,
+            "repositoryApi": None,
+            "scopeHeaderPresent": False,
+            "scopeSource": None,
+            "scopes": [],
+            "rawOutputPersisted": False,
+            "diagnosis": "gh is not installed; no authenticated API request or PAT scope claim was made.",
+        }
+    authentication["agentCredentialState"] = identity["effective"].get("credentialState")
+    authentication["agentOauthScopesInformational"] = identity["effective"].get("oauthScopes", [])
+    assessment = assess(identity, tools, attempts, authentication)
+    evidence = {
+        "schemaVersion": 1,
+        "scope": "github-readonly-publication-preflight",
+        "startedAt": started_at,
+        "completedAt": utc_now(),
+        "status": assessment["status"],
+        "targetRepository": TARGET_REPOSITORY,
+        "policy": {
+            "readOnly": True,
+            "anonymousAttemptsPerEndpoint": 1,
+            "retries": 0,
+            "connectTimeoutSeconds": connect_timeout,
+            "maxTimeSeconds": max_time,
+            "credentialsOrCookiesPersisted": False,
+            "rawResponseBodiesPersisted": False,
+            "externalMutationsPerformed": [],
+            "forbiddenOperations": [
+                "push",
+                "Release creation or upload",
+                "visibility changes",
+                "branch-protection changes",
+                "deployment",
+                "CI deletion or bypass",
+            ],
+        },
+        "identity": identity,
+        "tools": tools,
+        "anonymousNetwork": attempts,
+        "network": assessment["network"],
+        "http": assessment["http"],
+        "authentication": authentication,
+        "repository": assessment["repository"],
+        "workflowPushReadiness": assessment["workflowPushReadiness"],
+        "blockers": assessment["blockers"],
+        "commands": commands,
+    }
+    write_json_atomic(output_dir / "evidence.json", evidence)
+    return evidence
+
+
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--repository", default=DEFAULT_REPOSITORY, help="target owner/name")
-    parser.add_argument("--identity-json", type=Path, help="secret-free github_identity_status JSON")
-    parser.add_argument("--output", type=Path, required=True, help="evidence JSON outside the repository")
-    parser.add_argument("--timeout", type=float, default=15.0, help="per-operation timeout in seconds")
-    arguments = parser.parse_args(argv)
-    if not 1 <= arguments.timeout <= 60:
-        parser.error("--timeout must be between 1 and 60 seconds")
+    parser.add_argument("--identity-file", type=Path, required=True, help="sanitized github_identity_status JSON")
+    parser.add_argument("--output-dir", type=Path, required=True, help="designated live-evidence directory")
+    parser.add_argument("--connect-timeout", type=int, default=DEFAULT_CONNECT_TIMEOUT)
+    parser.add_argument("--max-time", type=int, default=DEFAULT_MAX_TIME)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
     try:
-        identity = load_identity(arguments.identity_json)
-        evidence = build_evidence(arguments.repository, identity, arguments.timeout)
-        write_json(arguments.output, evidence)
+        identity = load_identity(args.identity_file)
+        evidence = run_preflight(
+            identity,
+            args.output_dir,
+            connect_timeout=args.connect_timeout,
+            max_time=args.max_time,
+        )
     except PreflightError as error:
-        parser.error(redact(str(error), 500))
-    print(f"overallStatus={evidence['overallStatus']}")
-    print(f"workflowPushReadiness={evidence['workflowPushReadiness']['status']}")
-    print(f"blockers={','.join(item['code'] for item in evidence['blockers'])}")
-    print(f"evidence={arguments.output}")
-    return 0 if evidence["overallStatus"] == "READY" else 1
+        print(f"GitHub read-only preflight input error: {redact(error)}")
+        return 1
+    print(f"GitHub read-only preflight: {evidence['status']}")
+    print(f"Evidence: {args.output_dir / 'evidence.json'}")
+    print("Blockers: " + ", ".join(item["code"] for item in evidence["blockers"]))
+    return 0 if evidence["status"] == "READY" else 2
 
 
 if __name__ == "__main__":
