@@ -14,7 +14,7 @@ from PIL import Image, ImageChops, ImageStat
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
-OUT = Path(os.environ.get("CHINACIV_OUT", "/home/node/.openclaw/workspace/outputs/chinaciv/promo-v2-final")).expanduser().resolve()
+OUT = Path(os.environ.get("CHINACIV_OUT", REPO / "out" / "promo-v2-final")).expanduser().resolve()
 MP4 = Path(os.environ.get("CHINACIV_FINAL_SHOWCASE_MP4", OUT / "chinaciv-promo-v2-final-1080p.mp4")).resolve()
 PREVIEW = Path(os.environ.get("CHINACIV_FINAL_SHOWCASE_PREVIEW_MP4", OUT / "chinaciv-promo-v2-final-preview-1080p.mp4")).resolve()
 REPORT = Path(os.environ.get("CHINACIV_FINAL_SHOWCASE_VERIFY_REPORT", OUT / "verification.json")).resolve()

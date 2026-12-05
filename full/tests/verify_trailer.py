@@ -8,7 +8,6 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from PIL import Image, ImageStat
 OUT = Path(os.environ.get("CHINACIV_OUT", Path.cwd() / "out")).expanduser().resolve()
 DEFAULT_MP4 = OUT / "trailer" / "trailer.mp4"
 MP4 = Path(os.environ.get("CHINACIV_TRAILER_MP4", DEFAULT_MP4))
@@ -31,6 +30,8 @@ def main() -> None:
             "recovery": "python3 scripts/restore_media.py",
         }, ensure_ascii=False))
         raise SystemExit("INPUT_MISSING: restored trailer is required; run python3 scripts/restore_media.py")
+
+    from PIL import Image, ImageStat
 
     checks: dict[str, object] = {}
 

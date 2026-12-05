@@ -242,6 +242,33 @@ class RestoreMediaTest(unittest.TestCase):
         self.assertEqual(same_origin.get_header("Authorization"), "Bearer fixture-private-token")
 
 
+    def test_standalone_trailer_verifier_missing_input_precedes_pillow_import(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            missing = Path(temporary) / "missing.mp4"
+            env = dict(os.environ)
+            env["CHINACIV_TRAILER_MP4"] = str(missing)
+            env["CHINACIV_TRAILER_VERIFY_REPORT"] = str(Path(temporary) / "verification.json")
+            completed = subprocess.run(
+                [sys.executable, "-S", str(REPOSITORY_ROOT / "full" / "tests" / "verify_trailer.py")],
+                cwd=REPOSITORY_ROOT / "full",
+                env=env,
+                text=True,
+                capture_output=True,
+                timeout=30,
+            )
+        output = completed.stdout + completed.stderr
+        self.assertNotEqual(completed.returncode, 0, output)
+        self.assertEqual(json.loads(completed.stdout), {
+            "ok": False,
+            "status": "INPUT_MISSING",
+            "file": str(missing),
+            "recovery": "python3 scripts/restore_media.py",
+        })
+        self.assertIn("INPUT_MISSING: restored trailer is required", completed.stderr)
+        self.assertIn("scripts/restore_media.py", completed.stderr)
+        self.assertNotIn("Traceback", output)
+        self.assertNotIn("ModuleNotFoundError", output)
+
     def test_standalone_trailer_verifier_reports_missing_input_and_recovery(self):
         with tempfile.TemporaryDirectory() as temporary:
             missing = Path(temporary) / "missing.mp4"

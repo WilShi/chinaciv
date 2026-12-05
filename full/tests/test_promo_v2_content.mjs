@@ -7,8 +7,9 @@ import { fileURLToPath } from "node:url";
 import { scanVisibleText, VISIBLE_TEXT_RULES } from "./promo_visible_text_rules.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const REPO = path.resolve(ROOT, "..");
 const DEV = path.join(ROOT, "web/dev/final-showcase");
-const OUT = path.resolve(process.env.CHINACIV_OUT || "/home/node/.openclaw/workspace/outputs/chinaciv/promo-v2-final");
+const OUT = path.resolve(process.env.CHINACIV_OUT || path.join(REPO, "out", "promo-v2-final"));
 const expectedFeatures = {
   "national-search": "全国浏览与地名搜索",
   "lenses-bands": "主题透镜与范围筛选",

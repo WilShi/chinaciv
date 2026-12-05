@@ -12,7 +12,7 @@ import { scanVisibleText, VISIBLE_TEXT_RULES } from "./promo_visible_text_rules.
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = path.resolve(ROOT, "..");
 const DEV = path.join(ROOT, "web/dev/final-showcase");
-const OUT = path.resolve(process.env.CHINACIV_OUT || "/home/node/.openclaw/workspace/outputs/chinaciv/promo-v2-final");
+const OUT = path.resolve(process.env.CHINACIV_OUT || path.join(REPO, "out", "promo-v2-final"));
 const PRODUCT_BASELINE = "38cfd1845eb67cf492777e11f3e16d30ed302f72";
 const MP4_NAME = "chinaciv-promo-v2-final-1080p.mp4";
 const PREVIEW_NAME = "chinaciv-promo-v2-final-preview-1080p.mp4";
