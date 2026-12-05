@@ -19,6 +19,7 @@
 - Release：`https://github.com/WilShi/chinaciv/releases/tag/chinaciv-final-showcase-v1`
 - Asset：`chinaciv-final-showcase-1080p.mp4`
 - 当前用户向成片与本地验收：[PROMO_V2_FINAL_REPORT.md](../full/docs/PROMO_V2_FINAL_REPORT.md)（本地技术、文案和视觉审查通过，等待文博最终确认）
+- 六资产发布候选预检：[V2.1 六资产本地 dry-run/preflight 指南](../full/docs/PUBLIC_RELEASE_ASSETS.md)。本地检查通过不代表已创建 Release、已批准上传或获得公开发布许可；仍等待文博确认、权利清理和最终 HEAD 重审。
 - 旧版制作记录（仅作历史，不是发布候选）：[FINAL_SHOWCASE_VIDEO.md](../full/docs/FINAL_SHOWCASE_VIDEO.md)
 - 截图与清单：[GALLERY.md](GALLERY.md) 和 [showcase manifest](media/showcase/manifest.json)
 

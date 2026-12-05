@@ -10,6 +10,7 @@ Historical checkpoint status: **private-at-the-time Releases, tracked-file remov
 This section is the current status; the checkpoint below is preserved as historical evidence, not as standing publication policy.
 
 - The V2.1 preview has been delivered to 文博 and has passed local technical and content review; **文博 confirmation is still pending**. See the [current gallery status](GALLERY.md) and [V2.1 local acceptance report](../full/docs/PROMO_V2_FINAL_REPORT.md).
+- The [V2.1 local six-asset dry-run/preflight guide](../full/docs/PUBLIC_RELEASE_ASSETS.md) records local candidate validation only. It is neither a created Release nor approval to upload or publish, and it does not clear the confirmation, rights-clearance or final-HEAD-reaudit holds.
 - **No V2.1 push, Release creation, asset upload or repository-visibility change has occurred.** The planned final Release tag and asset remain targets, not evidence of remote delivery.
 - Current remote repository visibility, Release availability and token scopes have **not been freshly verified**. This documentation update made no GitHub network request and does not claim that GitHub network connectivity works.
 - **DataV and source-cache redistribution rights remain release gates**, as does a full reaudit of the exact final HEAD. Local media and documentation reviews do not satisfy either gate.

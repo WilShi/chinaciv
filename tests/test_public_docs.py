@@ -18,6 +18,8 @@ PUBLIC_DOCS = (
     "docs/RELEASE_MEDIA.md",
     "full/docs/PUBLIC_DOCS_REPORT.md",
     "full/docs/PUBLIC_RELEASE_DOCS.md",
+    "full/docs/PUBLIC_RELEASE_ASSETS.md",
+    "full/docs/PUBLIC_RELEASE_LINKS.md",
     "full/docs/PROMO_V2_FINAL_REPORT.md",
     ".github/PULL_REQUEST_TEMPLATE.md",
 )
@@ -289,6 +291,54 @@ class ReleaseMediaStatusTests(unittest.TestCase):
         ):
             with self.subTest(required=text):
                 self.assertIn(text, self.release_media)
+
+
+class PublicReleaseAssetGuideTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.open_source = document("docs/OPEN_SOURCE.md")
+        cls.release_media = document("docs/RELEASE_MEDIA.md")
+        cls.current_status = cls.release_media.split(
+            "## Current public-release status", 1
+        )[1].split("## Historical migration evidence", 1)[0]
+        cls.asset_guide = document("full/docs/PUBLIC_RELEASE_ASSETS.md")
+
+    def test_current_documents_link_the_local_six_asset_preflight(self):
+        target = "(../full/docs/PUBLIC_RELEASE_ASSETS.md)"
+        for corpus in (self.open_source, self.current_status):
+            self.assertIn(target, corpus)
+        self.assertIn("V2.1 六资产本地 dry-run/preflight 指南", self.open_source)
+        self.assertIn(
+            "本地检查通过不代表已创建 Release、已批准上传或获得公开发布许可",
+            self.open_source,
+        )
+        self.assertIn("V2.1 local six-asset dry-run/preflight guide", self.current_status)
+        self.assertIn(
+            "neither a created Release nor approval to upload or publish",
+            self.current_status,
+        )
+
+    def test_asset_guide_and_link_report_are_in_public_document_checks(self):
+        for relative in (
+            "docs/OPEN_SOURCE.md",
+            "docs/RELEASE_MEDIA.md",
+            "full/docs/PUBLIC_RELEASE_ASSETS.md",
+            "full/docs/PUBLIC_RELEASE_LINKS.md",
+        ):
+            with self.subTest(document=relative):
+                self.assertIn(relative, PUBLIC_DOCS)
+
+    def test_local_preflight_does_not_clear_approval_or_publication_gates(self):
+        for text in (
+            "**local dry run**",
+            "not a Release and not publication approval",
+            "`userApproved=false`",
+            "No network, push, Release, repository-visibility or deployment operation is implemented or performed.",
+            "The following remain **PENDING**, not PASS:",
+            "No successful local step clears these holds or authorizes an external mutation.",
+        ):
+            with self.subTest(required=text):
+                self.assertIn(text, self.asset_guide)
 
 
 class PublicCommunityFileTests(unittest.TestCase):
