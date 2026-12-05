@@ -1,5 +1,6 @@
 """Two independent offline builds are byte-identical and never modify raw inputs."""
 
+import ast
 import hashlib
 import json
 import os
@@ -14,15 +15,16 @@ from _support import requires_full_local_build
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT.parent / "data" / "raw"
+OFFLINE_BUILD_TIMEOUT_SECONDS = 7200
 
 
 class IntegrationTest(unittest.TestCase):
     def build(self, root, cities=80):
         env = os.environ.copy()
         env.update(CHINACIV_RAW=str(RAW), CHINACIV_CACHE=str(ROOT / "data" / "cache"), CHINACIV_INTERIM=str(root / "interim"), CHINACIV_WEB_DATA=str(root / "web"))
-        # Three real offline builds include source-pixel processing; 600 s truncated a healthy build on the
-        # development host. The generous limit is a hang guard, not a skip or a reduction in build coverage.
-        result = subprocess.run([sys.executable, "-m", "pipeline", "all", "--offline", "--cities", str(cities)], cwd=ROOT, env=env, text=True, capture_output=True, timeout=3600)
+        # Three real offline builds include source-pixel processing; a measured healthy audit took 4,696 s.
+        # The 7,200 s bound leaves headroom while remaining a hang guard, not a skip or reduced coverage.
+        result = subprocess.run([sys.executable, "-m", "pipeline", "all", "--offline", "--cities", str(cities)], cwd=ROOT, env=env, text=True, capture_output=True, timeout=OFFLINE_BUILD_TIMEOUT_SECONDS)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         return {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob("*.json")}
 
@@ -52,6 +54,28 @@ class IntegrationTest(unittest.TestCase):
             ids = {city["id"] for city in cities}
             self.assertIn("ne-1159151385", ids)
             self.assertIn("ne-1159149925", ids)
+
+    def test_offline_build_hang_guard_covers_measured_healthy_runtime(self):
+        tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
+        assignments = [
+            node for node in tree.body
+            if isinstance(node, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == "OFFLINE_BUILD_TIMEOUT_SECONDS" for target in node.targets)
+        ]
+        self.assertEqual(len(assignments), 1)
+        self.assertEqual(ast.literal_eval(assignments[0].value), 7200)
+        integration_class = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "IntegrationTest")
+        build = next(node for node in integration_class.body if isinstance(node, ast.FunctionDef) and node.name == "build")
+        run_calls = [
+            node for node in ast.walk(build)
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+            and isinstance(node.func.value, ast.Name) and node.func.value.id == "subprocess" and node.func.attr == "run"
+        ]
+        self.assertEqual(len(run_calls), 1)
+        timeouts = [keyword.value for keyword in run_calls[0].keywords if keyword.arg == "timeout"]
+        self.assertEqual(len(timeouts), 1)
+        self.assertIsInstance(timeouts[0], ast.Name)
+        self.assertEqual(timeouts[0].id, "OFFLINE_BUILD_TIMEOUT_SECONDS")
 
     def test_pipeline_inventory_and_optional_contract_discovery(self):
         result = subprocess.run([sys.executable, "-m", "pipeline", "list"], cwd=ROOT, text=True, capture_output=True, check=True)
