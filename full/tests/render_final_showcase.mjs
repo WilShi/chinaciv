@@ -12,10 +12,10 @@ import { scanVisibleText, VISIBLE_TEXT_RULES } from "./promo_visible_text_rules.
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = path.resolve(ROOT, "..");
 const DEV = path.join(ROOT, "web/dev/final-showcase");
-const OUT = path.resolve(process.env.CHINACIV_OUT || "/home/node/.openclaw/workspace/outputs/chinaciv/promo-v2-clean");
-const PRODUCT_BASELINE = "b0289437f4a7852a2c8e66378db7041c813ab6de";
-const MP4_NAME = "chinaciv-promo-v2-clean-1080p.mp4";
-const PREVIEW_NAME = "chinaciv-promo-v2-clean-preview-1080p.mp4";
+const OUT = path.resolve(process.env.CHINACIV_OUT || "/home/node/.openclaw/workspace/outputs/chinaciv/promo-v2-final");
+const PRODUCT_BASELINE = "a444d2674fb0a6260e6cf94cb33e34ef17fe701e";
+const MP4_NAME = "chinaciv-promo-v2-final-1080p.mp4";
+const PREVIEW_NAME = "chinaciv-promo-v2-final-preview-1080p.mp4";
 const storyboard = JSON.parse(await readFile(path.join(DEV, "storyboard.json"), "utf8"));
 const startedAt = new Date().toISOString();
 const RUN = startedAt.replaceAll(":", "-").replaceAll(".", "-");
@@ -28,8 +28,8 @@ const branch = execFileSync("git", ["rev-parse", "--abbrev-ref", "HEAD"], { cwd:
 if (spawnSync("git", ["merge-base", "--is-ancestor", PRODUCT_BASELINE, sourceHead], { cwd: REPO }).status !== 0) {
   throw new Error(`source HEAD ${sourceHead} is not the required product baseline ${PRODUCT_BASELINE} or its descendant`);
 }
-if (branch !== "parallel/promo-v2") throw new Error(`unexpected branch ${branch}`);
-if (storyboard.id !== "chinaciv-promo-v2-clean") throw new Error("clean promo V2 storyboard is required");
+if (!new Set(["parallel/promo-v2", "full-version"]).has(branch)) throw new Error(`unexpected branch ${branch}`);
+if (storyboard.id !== "chinaciv-promo-v2-final") throw new Error("clean promo V2 storyboard is required");
 if (storyboard.targetDuration !== storyboard.scenes.reduce((sum, scene) => sum + scene.duration, 0)) throw new Error("storyboard duration mismatch");
 if (storyboard.targetDuration < 140 || storyboard.targetDuration > 170) throw new Error("storyboard duration outside acceptance range");
 await mkdir(WORK, { recursive: true });
@@ -80,9 +80,11 @@ function check(scene, name, ok, evidence = null) {
 }
 async function recordVisibleTextSnapshot(page, scene, phase) {
   const visibleText = await page.evaluate(() => document.body.innerText);
-  const matches = scanVisibleText(visibleText);
+  const canvasText = await page.evaluate(() => [...(window.__promoCanvasText || [])]);
+  const canvasMatches = scanVisibleText(canvasText.join("\n"));
+  const matches = [...scanVisibleText(visibleText), ...canvasMatches.map((row) => ({ ...row, source: "canvas" }))];
   const file = path.join(EVIDENCE, "visible-text", `${scene.id}-${phase}.json`);
-  const row = { scene: scene.id, phase, at: new Date().toISOString(), pass: matches.length === 0, visibleText, matches,
+  const row = { scene: scene.id, phase, at: new Date().toISOString(), pass: matches.length === 0, visibleText, canvasText, canvasMatches, matches,
     file: path.relative(OUT, file) };
   visibleTextSnapshots.push(row);
   await mkdir(path.dirname(file), { recursive: true });
@@ -92,7 +94,7 @@ async function recordVisibleTextSnapshot(page, scene, phase) {
     snapshotCount: visibleTextSnapshots.length, snapshots: visibleTextSnapshots,
   }, null, 2) + "\n");
   check(scene.id, `visible product text ${phase} is clean`, matches.length === 0,
-    { rules: VISIBLE_TEXT_RULES.length, characters: visibleText.length, matches, file: row.file });
+    { rules: VISIBLE_TEXT_RULES.length, characters: visibleText.length, canvasStrings: canvasText.length, matches, file: row.file });
   return row;
 }
 function ffmpeg(args, timeout = 900000) {
@@ -261,7 +263,7 @@ async function visibleResource(page) {
       if (cx < 20 || cx > innerWidth - 20 || cy < 80 || cy > innerHeight - 100) continue;
       for (let dy = -40; dy <= 40; dy += 8) for (let dx = -40; dx <= 40; dx += 8) {
         const x = Math.round(cx + dx), y = Math.round(cy + dy), hit = app.hitResource(x, y);
-        if (hit?.id === item.id && document.elementFromPoint(x, y)?.id === "map") return { id: item.id, x, y };
+        if (hit?.id === item.id && document.elementFromPoint(x, y)?.id === "map") return { id: item.id, name: item.name, source: item.source, x, y };
       }
     }
     return null;
@@ -316,6 +318,7 @@ const handlers = {
     check(scene.id, "tree lens is active", await page.evaluate(() => window.__app.state.lens?.id === "landcover_tree_share"));
   },
   "resources-map": async ({ page, at, scene }) => {
+    let selectedResource = null;
     await at(0.8, async () => {
       if (!await page.evaluate(() => window.__app.state.showResources)) await page.locator("#btn-res").click();
       await page.locator("#btn-advisors").click(); await page.locator('.adv-tabs [data-adv="energy"]').click();
@@ -324,14 +327,18 @@ const handlers = {
     await at(5.8, async () => { await page.locator(".adv-close").click(); await settle(page); });
     await at(8.0, async () => {
       const target = await visibleResource(page);
+      selectedResource = target;
       check(scene.id, "visible resource hit uses production record", Boolean(target), target);
       await page.mouse.move(target.x, target.y); await page.waitForTimeout(150);
       check(scene.id, "resource remains hittable at click time", await page.evaluate(({ x, y, id }) => window.__app.hitResource(x, y)?.id === id, target), target);
       await page.mouse.click(target.x, target.y); await page.waitForTimeout(500); await settle(page);
     });
     await page.waitForSelector('#city-panel[data-kind="record"]:not([hidden])', { timeout: 30000 });
-    check(scene.id, "map resource opens its real source record", (await page.locator("#city-panel").innerText()).includes("资源详情")
-      && (await page.locator("#city-panel").innerText()).includes("wri_power"));
+    const recordText = await page.locator("#city-panel").innerText();
+    check(scene.id, "map resource opens its real source record", Boolean(selectedResource)
+      && recordText.includes("资源详情") && recordText.includes(selectedResource.name)
+      && recordText.includes(selectedResource.source === "wri_power" ? "WRI" : selectedResource.source === "usgs_mrds" ? "USGS MRDS" : "来源记录"),
+      { selectedResource, recordText });
   },
   "city-resources-compare": async ({ page, at, scene }) => {
     await page.waitForSelector('[data-resource-id="wri-WRI1070758"]', { timeout: 60000 });
@@ -481,7 +488,7 @@ const expectedText = {
   "national-search": ["深圳", "3,680,200"],
   "lenses-bands": ["地形", "丘陵"],
   "worldcover-null": ["树木覆盖"],
-  "resources-map": ["资源详情", "wri_power"],
+  "resources-map": ["资源详情", "WRI"],
   "city-resources-compare": ["2024", "南京"],
   "citizens-census": ["登记地在省外", "全国同表"],
   explorer: ["上海", "5392700", "CSV"],
@@ -539,7 +546,7 @@ async function composeVideo(sceneArtifacts) {
   }
   const concatFile = path.join(WORK, "scenes.concat");
   await writeFile(concatFile, inputs.map(({ file }) => `file '${file}'`).join("\n") + "\n");
-  const videoOnly = path.join(OUT, "chinaciv-promo-v2-clean-video-only.mp4");
+  const videoOnly = path.join(OUT, "chinaciv-promo-v2-final-video-only.mp4");
   ffmpeg(["-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", concatFile, "-c", "copy", "-movflags", "+faststart", videoOnly]);
   await writeSubtitles();
   const finalMp4 = path.join(OUT, MP4_NAME);
@@ -608,6 +615,15 @@ try {
     const context = await browser.newContext({
       viewport: mobile ? { width: 390, height: 844 } : { width: 1920, height: 1080 },
       deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile, reducedMotion: "no-preference", acceptDownloads: true,
+    });
+    await context.addInitScript(() => {
+      const original = CanvasRenderingContext2D.prototype.fillText;
+      window.__promoCanvasText = [];
+      CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
+        const value = String(text);
+        if (!window.__promoCanvasText.includes(value)) window.__promoCanvasText.push(value);
+        return original.call(this, text, ...args);
+      };
     });
     if (scene.id === "share-download") await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: base });
     const page = await context.newPage();

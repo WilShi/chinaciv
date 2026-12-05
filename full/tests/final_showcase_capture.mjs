@@ -175,8 +175,8 @@ export const SCENARIOS = [
   },
   {
     id: "worldcover-null", file: "04-worldcover-null.jpg", path: "/#state=710000",
-    description: "台湾省真实 WorldCover 未覆盖网格的原生 tooltip，null 不变成零。",
-    requiredText: ["台湾省", "树木覆盖", "null / 未覆盖", "ESA 2021"],
+    description: "台湾省 WorldCover 尚未覆盖网格的原生提示，暂无数据不变成零。",
+    requiredText: ["台湾省", "树木覆盖", "暂无数据", "ESA 2021"],
     async prepare(page) {
       await page.evaluate(async () => {
         await window.__app.loadData("land_cover");
@@ -206,7 +206,7 @@ export const SCENARIOS = [
         await page.mouse.move(point.x + dx, point.y + dy);
         await page.waitForTimeout(140);
         const text = await page.locator("#tooltip").innerText().catch(() => "");
-        if (await page.locator("#tooltip").isVisible() && text.includes("null / 未覆盖")) { found = true; break; }
+        if (await page.locator("#tooltip").isVisible() && text.includes("暂无数据")) { found = true; break; }
       }
       ensure(found, "Taiwan null tooltip was not reachable", { cell, point });
       return { cell };
@@ -215,7 +215,7 @@ export const SCENARIOS = [
       const state = await page.evaluate(() => ({ hover: window.__app.state.hoverCell, text: document.getElementById("tooltip").innerText,
         visible: !document.getElementById("tooltip").hidden, value: window.__app.state.lens.values[window.__app.state.hoverCell] }));
       ensure(state.visible && state.hover === local.cell && state.value == null && state.text.includes("台湾省")
-        && state.text.includes("null / 未覆盖") && state.text.includes("ESA 2021"), "Taiwan null state mismatch", state);
+        && state.text.includes("暂无数据") && state.text.includes("ESA 2021"), "Taiwan null state mismatch", state);
       return { ...local, ...state };
     },
   },
@@ -271,8 +271,8 @@ export const SCENARIOS = [
   },
   {
     id: "city-compare", file: "07-city-compare.jpg", path: cityUrl(NANJING, "compare", "&compare=official&at=4094,2633,2"),
-    description: "南京与同类城市的官方 2024 GDP、医师和在校生 Compare 表，保留真实 null。",
-    requiredText: ["南京", "比较", "2024", "百万 CNY", "NE PEER"],
+    description: "南京与对照城市的官方 2024 GDP、医师和在校生比较表，保留暂缺项目。",
+    requiredText: ["南京", "比较", "2024", "百万 CNY", "对照城市"],
     async prepare(page) { await readyCity(page, NANJING, "compare"); },
     async verify(page) {
       const state = await page.locator("[data-compare]").evaluate((host) => ({
@@ -286,7 +286,7 @@ export const SCENARIOS = [
       }));
       ensure(state.set === "official" && state.rows.length === 6 && state.rows[0].id === NANJING
         && state.headers.some((row) => row.includes("2024") && row.includes("百万 CNY"))
-        && state.text.includes("绝不与 NE pop_max/pop_min 组成人均值"), "Nanjing official Compare mismatch", state);
+        && state.text.includes("不与估计人口组成人均值"), "Nanjing official Compare mismatch", state);
       return state;
     },
   },
@@ -312,8 +312,8 @@ export const SCENARIOS = [
   },
   {
     id: "city-citizens-null", file: "09-city-citizens-null.jpg", path: cityUrl(SHANGHAI, "citizens"),
-    description: "上海真实年龄表 null 与其他已核验普查组并存，不用零或全国值填补。",
-    requiredText: ["上海市 · 2020 普查省级背景", "该省此表为 null / 不可用", "不画成 0", "受教育程度"],
+    description: "上海年龄表暂缺与其他已核验普查组并存，不以零或全国值替代。",
+    requiredText: ["上海市 · 2020 普查省级背景", "该省此项人口普查数据暂不可用", "年龄", "受教育程度"],
     async prepare(page) {
       await readyCity(page, SHANGHAI, "citizens");
       await scrollCenter(page.locator("[data-official-null]"));
@@ -360,8 +360,8 @@ export const SCENARIOS = [
   },
   {
     id: "explorer-scatter", file: "11-explorer-scatter.jpg", path: "/#advisor=explorer",
-    description: "80 个真实城市点的 X/Y 散点，GDP 决定大小、医师决定颜色，编码缺失独立披露。",
-    requiredText: ["Natural Earth 人口估计", "行政区 GDP 2024", "行政区医师 2024", "缺失不删除 X/Y 点"],
+    description: "80 个真实城市点的双轴散点，GDP 决定大小、医师决定颜色，并说明暂缺数值。",
+    requiredText: ["Natural Earth 人口估计", "行政区 GDP 2024", "行政区医师 2024", "仍保留可绘制的城市点"],
     canvasSelectors: ["[data-explorer-chart-canvas]"],
     async prepare(page) {
       await readyExplorer(page);
@@ -379,7 +379,7 @@ export const SCENARIOS = [
       ensure(state.status === "ready" && state.total === 80 && state.points === 80 && state.x === "population"
         && state.y === "population_min" && state.scale === "linear" && state.size === "official_gdp"
         && state.colour === "official_doctors" && state.sizeMissing > 0 && state.colourMissing > 0
-        && state.encodingExclusions.includes("缺失不删除 X/Y 点") && state.legends.length === 2,
+        && state.encodingExclusions.includes("仍保留可绘制的城市点") && state.legends.length === 2,
       "Explorer scatter encodings mismatch", state);
       return state;
     },
@@ -387,7 +387,7 @@ export const SCENARIOS = [
   {
     id: "explorer-counties-csv", file: "12-explorer-counties-csv.jpg", path: "/#advisor=explorer",
     description: "2,819 个县级真实几何的有界分页与全结果 UTF-8 CSV 下载，而非仅导出当前页。",
-    requiredText: ["2,819", "CSV", "全部 2,819 条", "null 为空"],
+    requiredText: ["2,819", "CSV", "全部 2,819 条", "暂无数据留空"],
     canvasSelectors: ["[data-explorer-chart-canvas]"],
     async prepare(page) {
       await readyExplorer(page);
@@ -414,15 +414,15 @@ export const SCENARIOS = [
         exportSummary: document.querySelector("[data-explorer-export-summary]").textContent,
       }));
       ensure(state.level === "counties" && state.count.startsWith("2,819 / 2,819") && state.page.includes("2 / 29")
-        && state.rows === 100 && state.exportSummary.includes("全部 2,819 条") && state.exportSummary.includes("null 为空")
+        && state.rows === 100 && state.exportSummary.includes("全部 2,819 条") && state.exportSummary.includes("暂无数据留空")
         && local.csv.records === 2819, "Explorer county/CSV mismatch", { ...local, ...state });
       return { ...local, ...state };
     },
   },
   {
     id: "almanac-yields", file: "13-almanac-yields.jpg", path: "/#page=yields",
-    description: "Almanac 核心指标目录中的真实 GDP 2024(r) 合计、覆盖、null 边界和排行榜。",
-    requiredText: ["GDP · 2024(r)", "¥133.76 万亿", "百万 CNY", "不计算 2024 GDP ÷ 2020 人口"],
+    description: "Almanac 核心指标目录中的 GDP 2024(r) 合计、覆盖范围、暂缺语义和排行榜。",
+    requiredText: ["GDP · 2024(r)", "¥133.76 万亿", "百万 CNY", "不提供人均 GDP 排名"],
     async prepare(page) {
       await page.waitForSelector("[data-yield-catalog]", { timeout: 60000 });
       await page.locator('[data-yield-stat="gold"]').evaluate((element) => element.scrollIntoView({ block: "start", inline: "nearest", behavior: "instant" }));
@@ -436,14 +436,14 @@ export const SCENARIOS = [
       }));
       ensure(state.value === "133760580" && state.coverage === 31 && state.nulls === 3 && state.zeros === 0
         && state.text.includes("¥133.76 万亿") && state.text.includes("134,031,280 百万 CNY")
-        && state.text.includes("不计算 2024 GDP ÷ 2020 人口"), "Almanac GDP catalog mismatch", state);
+        && state.text.includes("不提供人均 GDP 排名"), "Almanac GDP catalog mismatch", state);
       return state;
     },
   },
   {
     id: "almanac-events", file: "14-almanac-events.jpg", path: "/#page=events",
-    description: "Almanac 事件目录定位真实 USGS 自贡地震，展示时间、地点、震级和来源字段。",
-    requiredText: ["us70006t1x", "41 km SE of Zigong, China", "2020-01-01T03:01:58.092Z", "magnitude_type=mb"],
+    description: "Almanac 事件目录定位真实 USGS 自贡地震，展示时间、地点、震级和来源信息。",
+    requiredText: ["us70006t1x", "41 km SE of Zigong, China", "2020-01-01T03:01:58.092Z", "震级类型 mb"],
     async prepare(page) {
       await page.waitForSelector('[data-event-catalog][data-status="ready"]', { timeout: 60000 });
       await page.locator("[data-event-search]").fill("us70006t1x");
@@ -454,7 +454,7 @@ export const SCENARIOS = [
     async verify(page) {
       const state = await page.locator('[data-event-id="us70006t1x"]').evaluate((node) => ({ id: node.dataset.eventId, text: node.innerText }));
       ensure(state.text.includes("41 km SE of Zigong, China") && state.text.includes("2020-01-01T03:01:58.092Z")
-        && state.text.includes("magnitude_type=mb"), "Almanac event mismatch", state);
+        && state.text.includes("震级类型 mb"), "Almanac event mismatch", state);
       return state;
     },
   },

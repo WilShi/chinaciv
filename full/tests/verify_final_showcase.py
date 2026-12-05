@@ -14,12 +14,12 @@ from PIL import Image, ImageChops, ImageStat
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
-OUT = Path(os.environ.get("CHINACIV_OUT", "/home/node/.openclaw/workspace/outputs/chinaciv/promo-v2-clean")).expanduser().resolve()
-MP4 = Path(os.environ.get("CHINACIV_FINAL_SHOWCASE_MP4", OUT / "chinaciv-promo-v2-clean-1080p.mp4")).resolve()
-PREVIEW = Path(os.environ.get("CHINACIV_FINAL_SHOWCASE_PREVIEW_MP4", OUT / "chinaciv-promo-v2-clean-preview-1080p.mp4")).resolve()
+OUT = Path(os.environ.get("CHINACIV_OUT", "/home/node/.openclaw/workspace/outputs/chinaciv/promo-v2-final")).expanduser().resolve()
+MP4 = Path(os.environ.get("CHINACIV_FINAL_SHOWCASE_MP4", OUT / "chinaciv-promo-v2-final-1080p.mp4")).resolve()
+PREVIEW = Path(os.environ.get("CHINACIV_FINAL_SHOWCASE_PREVIEW_MP4", OUT / "chinaciv-promo-v2-final-preview-1080p.mp4")).resolve()
 REPORT = Path(os.environ.get("CHINACIV_FINAL_SHOWCASE_VERIFY_REPORT", OUT / "verification.json")).resolve()
 MANIFEST = OUT / "manifest.json"
-PRODUCT_BASELINE = "b0289437f4a7852a2c8e66378db7041c813ab6de"
+PRODUCT_BASELINE = "a444d2674fb0a6260e6cf94cb33e34ef17fe701e"
 
 
 def sha256(path: Path) -> str:
@@ -99,10 +99,10 @@ def main() -> None:
         source_head = render.get("sourceHead", "")
         ancestry = subprocess.run(["git", "merge-base", "--is-ancestor", PRODUCT_BASELINE, source_head], cwd=REPO, capture_output=True)
         check("source_is_baseline_or_descendant", ancestry.returncode == 0, source_head)
-        check("promo_v2_storyboard_identity", render.get("storyboard", {}).get("id") == "chinaciv-promo-v2-clean", render.get("storyboard", {}).get("id"))
+        check("promo_v2_storyboard_identity", render.get("storyboard", {}).get("id") == "chinaciv-promo-v2-final", render.get("storyboard", {}).get("id"))
         content_report = json.loads((OUT / "content-verification.json").read_text("utf-8"))
         check("promotional_content_acceptance", content_report.get("ok") is True
-              and content_report.get("storyboard") == "chinaciv-promo-v2-clean" and content_report.get("cueCount") == 43
+              and content_report.get("storyboard") == "chinaciv-promo-v2-final" and content_report.get("cueCount") == 43
               and content_report.get("subtitles", {}).get("synchronized") is True
               and content_report.get("subtitles", {}).get("overlaps") == 0,
               {"ok": content_report.get("ok"), "storyboard": content_report.get("storyboard"),
@@ -114,6 +114,11 @@ def main() -> None:
               and content_report.get("visibleProductText", {}).get("snapshots") == 39,
               {"snapshots": len(render.get("visibleTextSnapshots", [])),
                "phases": [f"{row.get('scene')}:{row.get('phase')}" for row in render.get("visibleTextSnapshots", [])]})
+        check("thirty_nine_clean_canvas_text_snapshots", len(render.get("visibleTextSnapshots", [])) == 39
+              and all(isinstance(row.get("canvasText"), list) and row.get("canvasText") and not row.get("canvasMatches")
+                      for row in render.get("visibleTextSnapshots", [])),
+              {"snapshots": len(render.get("visibleTextSnapshots", [])),
+               "canvasStrings": sum(len(row.get("canvasText", [])) for row in render.get("visibleTextSnapshots", []))})
         storyboard = render["storyboard"]
         scenes = storyboard["scenes"]
         target_duration = sum(float(scene["duration"]) for scene in scenes)

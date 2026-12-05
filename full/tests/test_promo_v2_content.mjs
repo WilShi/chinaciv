@@ -8,7 +8,7 @@ import { scanVisibleText, VISIBLE_TEXT_RULES } from "./promo_visible_text_rules.
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DEV = path.join(ROOT, "web/dev/final-showcase");
-const OUT = path.resolve(process.env.CHINACIV_OUT || "/home/node/.openclaw/workspace/outputs/chinaciv/promo-v2-clean");
+const OUT = path.resolve(process.env.CHINACIV_OUT || "/home/node/.openclaw/workspace/outputs/chinaciv/promo-v2-final");
 const expectedFeatures = {
   "national-search": "全国浏览与地名搜索",
   "lenses-bands": "主题透镜与范围筛选",
@@ -60,7 +60,7 @@ function sha256(body) {
 test("promo V2 visible content, timing, storyboard, ASS and SRT stay in sync", async () => {
   const storyboardBody = await readFile(path.join(DEV, "storyboard.json"), "utf8");
   const storyboard = JSON.parse(storyboardBody);
-  assert.equal(storyboard.id, "chinaciv-promo-v2-clean");
+  assert.equal(storyboard.id, "chinaciv-promo-v2-final");
   assert.equal(storyboard.language, "zh-CN");
   assert.equal(storyboard.width, 1920);
   assert.equal(storyboard.height, 1080);
@@ -127,6 +127,9 @@ test("promo V2 visible content, timing, storyboard, ASS and SRT stay in sync", a
     assert.deepEqual(matches, [], `${row.scene} ${row.phase}: ${JSON.stringify(matches.slice(0, 5))}`);
     const stored = JSON.parse(await readFile(path.join(OUT, row.file), "utf8"));
     assert.equal(stored.visibleText, row.visibleText, `${row.scene} ${row.phase} evidence file differs`);
+    assert.deepEqual(stored.canvasText, row.canvasText, `${row.scene} ${row.phase} canvas evidence differs`);
+    assert.deepEqual(stored.canvasMatches, [], `${row.scene} ${row.phase} stored forbidden canvas matches`);
+    assert.deepEqual(scanVisibleText((row.canvasText || []).join("\n")), [], `${row.scene} ${row.phase}: canvas text contains forbidden copy`);
     assert.equal(stored.pass, true);
   }
   for (const scene of render.scenes) {

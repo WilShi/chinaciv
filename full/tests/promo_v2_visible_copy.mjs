@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { VISIBLE_TEXT_RULES } from "./promo_visible_text_rules.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = path.resolve(process.env.CHINACIV_OUT || "/home/node/.openclaw/workspace/outputs/chinaciv/promo-v2-clean");
+const OUT = path.resolve(process.env.CHINACIV_OUT || "/home/node/.openclaw/workspace/outputs/chinaciv/promo-v2-final");
 const rules = VISIBLE_TEXT_RULES;
 const snapshots = [], errors = [], failedRequests = [];
 const freePort = () => new Promise((resolve, reject) => {
