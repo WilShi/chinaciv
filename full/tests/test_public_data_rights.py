@@ -81,7 +81,7 @@ class PublicReportTests(unittest.TestCase):
     def test_fixed_baseline_status_and_required_sections(self):
         self.assertIn(BASELINE, REPORT)
         self.assertIn("Overall public redistribution status: **BLOCK**", REPORT)
-        self.assertIn("User video confirmation: **PENDING**", REPORT)
+        self.assertIn("User video confirmation: **APPROVED for the exact V2.1 identities at 2026-12-05T06:55:00Z**", REPORT)
         self.assertIn("Final-integrated-HEAD reaudit: **PENDING**", REPORT)
         for section in (
             "## Three separate decisions",
@@ -122,7 +122,7 @@ class PublicReportTests(unittest.TestCase):
         self.assertNotIn("rights have been cleared", REPORT)
 
     def test_user_confirmation_is_separate_from_third_party_rights(self):
-        self.assertIn("No current media approval by 文博 is claimed.", REPORT)
+        self.assertIn("V2.1 content/visual approval by 文博 is recorded; it does not cover older media.", REPORT)
         self.assertIn("User confirmation does not clear third-party rights", REPORT)
         self.assertIn("user video confirmation does not grant third-party redistribution permission", REPORT)
         self.assertNotIn("approved by 文博.", REPORT)
@@ -199,7 +199,7 @@ class ExternalInventoryTests(unittest.TestCase):
         self.assertEqual("BLOCK", self.inventory["overallStatus"])
         self.assertFalse(self.inventory["legalClearanceClaimed"])
         self.assertFalse(self.inventory["networkAccessPerformed"])
-        self.assertEqual("PENDING", self.inventory["userVideoConfirmation"])
+        self.assertEqual("APPROVED", self.inventory["userVideoConfirmation"])
         self.assertEqual("PENDING", self.inventory["finalIntegratedHeadReaudit"])
         self.assertEqual({"BLOCK", "REVIEW", "ALLOW_BY_EXPLICIT_EVIDENCE"}, set(self.inventory["aggregateCounts"]))
         self.assertEqual(dict(collections.Counter(item["classification"] for item in self.categories)), self.inventory["aggregateCounts"])
@@ -261,7 +261,7 @@ class ExternalInventoryTests(unittest.TestCase):
         self.assertEqual(20, manifest["count"])
         self.assertEqual(expected, ["docs/media/showcase/" + scene["file"] for scene in manifest["scenes"]])
 
-    def test_exact_external_master_preview_and_pending_status(self):
+    def test_exact_external_master_preview_and_approval_status(self):
         item = self.by_id["final-master-and-preview-video"]
         self.assertEqual("BLOCK", item["classification"])
         assets = {asset["role"]: asset for asset in item["externalAssets"]}
@@ -277,7 +277,7 @@ class ExternalInventoryTests(unittest.TestCase):
                 self.assertEqual(digest, assets[role]["sha256"])
                 self.assertEqual("PASS", assets[role]["localTechnicalStatus"])
                 self.assertEqual("BLOCK", assets[role]["redistributionClassification"])
-                self.assertEqual("PENDING", assets[role]["userConfirmation"])
+                self.assertEqual("APPROVED", assets[role]["userConfirmation"])
 
 
 if __name__ == "__main__":

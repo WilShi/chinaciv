@@ -15,7 +15,7 @@ import tempfile
 import zipfile
 
 
-HOLD_STATUS = "held-for-user-confirmation-rights-clearance-and-final-head-reaudit"
+HOLD_STATUS = "held-for-rights-clearance-and-final-head-reaudit"
 MASTER_INPUT_NAME = "chinaciv-promo-v2-final-1080p.mp4"
 MASTER_ASSET_NAME = "chinaciv-final-showcase-1080p.mp4"
 SRT_ASSET_NAME = "chinaciv-final-showcase.zh-CN.srt"
@@ -41,6 +41,19 @@ EXPECTED_MASTER = {
     "frameCount": 4740,
     "videoCodec": "h264",
     "audioCodec": "aac",
+}
+USER_APPROVAL = {
+    "approvedAt": "2026-12-05T06:55:00Z",
+    "scope": "Exact V2.1 content and visual approval only; third-party rights and remote gates remain separate",
+    "masterSha256": EXPECTED_MASTER["sha256"],
+    "previewSha256": "902e8dce829cc5584a2ebfbdd36d97be710211ca9f3f2cc3a9422884d8fd0d4d",
+}
+PORTABILITY_SOURCE_HEAD = "d661bb796e6a7fccdefeecc031b7556feaf25904"
+PORTABLE_SOURCE_SHA256 = {
+    "full/tests/render_final_showcase.mjs": "d0b54cae49dd9dd3985dd9727b3d62abc240b762e961675894b9e2f6ce1a71ba",
+    "full/tests/verify_final_showcase.py": "acd43f95d6592f6a8dd68c52a045e91267218c707f7046708487a6365d4bc043",
+    "full/tests/test_promo_v2_content.mjs": "4ddd6372099ad1b7cbbad88a3760a1395df0baad7eb37d2c3bc86991daf0f6bd",
+    "full/tests/promo_v2_visible_copy.mjs": "1cb5335fd5979edc05ba8e8ecc23cb1f20adc70d3b1bd083d6423355ad218c67",
 }
 SOURCE_SUPPORT_PATHS = (
     "LICENSE",
@@ -172,10 +185,15 @@ def validate_current_status(final_manifest: dict, final_report: str, product_che
     require(final_manifest.get("releaseAssetName") == MASTER_ASSET_NAME, "unexpected final release asset name")
     require(
         final_manifest.get("contentReview", {}).get("status")
-        == "PASS_TECHNICAL_AND_VISUAL_PENDING_USER_CONFIRMATION",
-        "V2.1 is not in the required pending-user-confirmation state",
+        == "PASS_TECHNICAL_AND_VISUAL_USER_APPROVED",
+        "V2.1 is not in the required exact-version user-approved state",
+    )
+    require(
+        final_manifest.get("contentReview", {}).get("userApproval") == USER_APPROVAL,
+        "V2.1 user approval identity or scope mismatch",
     )
     release = final_manifest.get("release", {})
+    require(release.get("status") == HOLD_STATUS, "unexpected current release hold status")
     require(release.get("created") is False, "refusing to claim a preflight for an already-created Release")
     require(release.get("uploadedAssets") == [], "unexpected uploaded asset status")
     require(release.get("assetApiReadback") is False, "unexpected asset API readback status")
@@ -186,7 +204,7 @@ def validate_current_status(final_manifest: dict, final_report: str, product_che
         "158.000 秒",
         "1920×1080",
         "4,740 帧",
-        "尚未获得文博的最终内容确认",
+        "已获得文博对当前 V2.1 版本的最终内容与视觉确认",
         product_checkpoint,
     ):
         require(text in final_report, f"final report/status is missing required identity text: {text}")
@@ -267,10 +285,12 @@ def build_source_archive(
         original = blob_loader(repository, source_head, member)
         require(isinstance(original, bytes), f"source member is not bytes: {member}")
         original_sha256 = hashlib.sha256(original).hexdigest()
-        if member in expected_hashes:
+        accepted_portable_revision = False
+        if member in expected_hashes and original_sha256 != expected_hashes[member]:
+            accepted_portable_revision = PORTABLE_SOURCE_SHA256.get(member) == original_sha256
             require(
-                original_sha256 == expected_hashes[member],
-                f"source member differs from the accepted manifest: {member}",
+                accepted_portable_revision,
+                f"source member differs from the accepted manifest and reviewed portable revision: {member}",
             )
         payload = original.replace(str(media_dir).encode("utf-8"), b"out/promo-v2-final")
         redacted = payload != original
@@ -282,6 +302,9 @@ def build_source_archive(
                 "bytes": len(payload),
                 "sha256": hashlib.sha256(payload).hexdigest(),
                 "originalSha256": original_sha256,
+                "acceptedMediaSha256": expected_hashes.get(member),
+                "acceptedPortableSourceRevision": accepted_portable_revision,
+                "portabilitySourceHead": PORTABILITY_SOURCE_HEAD if accepted_portable_revision else None,
                 "internalMediaDefaultRedacted": redacted,
             }
         )
@@ -399,7 +422,6 @@ def run_full_decode(master: Path, evidence_dir: Path, runner=subprocess.run) -> 
 
 def pending_operations() -> list[dict]:
     return [
-        {"id": "user-confirmation", "status": "PENDING", "operation": "文博 must confirm the exact V2.1 content before publication."},
         {"id": "datav-rights-clearance", "status": "PENDING", "operation": "Clear public redistribution rights for DataV original and derived geometry."},
         {"id": "source-cache-rights-clearance", "status": "PENDING", "operation": "Clear official and secondary source-cache and derived-data redistribution boundaries."},
         {"id": "final-head-reaudit", "status": "PENDING", "operation": "Rebuild the source archive and rerun full-history/current-tree/asset audits at the integrated final HEAD."},
@@ -423,7 +445,8 @@ def build_public_manifest(
         "showcaseVersion": "V2.1",
         "scope": "local-dry-run-not-a-release",
         "status": HOLD_STATUS,
-        "userApproved": False,
+        "userApproved": True,
+        "userApproval": dict(USER_APPROVAL),
         "sourceHead": source_head,
         "productCheckpoint": product_checkpoint,
         "master": {**EXPECTED_MASTER, **probe_metadata},
@@ -470,7 +493,8 @@ def build_public_verification(
         "schemaVersion": 1,
         "scope": "minimal-public-summary-of-local-preflight",
         "status": HOLD_STATUS,
-        "userApproved": False,
+        "userApproved": True,
+        "userApproval": dict(USER_APPROVAL),
         "currentPreflight": {
             "masterIdentity": "PASS",
             "ffprobe": "PASS",
@@ -493,7 +517,7 @@ def build_public_verification(
             "uniqueFrames": raw_manifest.get("verification", {}).get("frameUniqueness", {}).get("unique"),
         },
         "limitations": [
-            "This is a local dry run, not user content approval or Release publication.",
+            "User approval applies only to the exact V2.1 media and does not clear third-party rights or create a Release.",
             "DataV geometry and official/secondary source-cache redistribution rights remain unresolved.",
             "The final integrated HEAD, full-history/current-tree audit, remote state and CI still require revalidation.",
             "Release Asset API readback, post-upload full decode and anonymous download verification remain pending.",
@@ -626,7 +650,8 @@ def prepare_preflight(
             "schemaVersion": 1,
             "scope": "local-dry-run-not-a-release",
             "status": HOLD_STATUS,
-            "userApproved": False,
+            "userApproved": True,
+            "userApproval": dict(USER_APPROVAL),
             "sourceHead": source_head,
             "productCheckpoint": product_checkpoint,
             "localInputs": {

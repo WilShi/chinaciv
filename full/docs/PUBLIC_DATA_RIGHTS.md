@@ -1,7 +1,7 @@
 # ChinaCiv public data and media rights inventory
 
 - Fixed baseline: `96df2815828b26f44b8d8c5721b3a2c052b61187`.
-- Overall public redistribution status: **BLOCK**. User video confirmation: **PENDING**. Final-integrated-HEAD reaudit: **PENDING**.
+- Overall public redistribution status: **BLOCK**. User video confirmation: **APPROVED for the exact V2.1 identities at 2026-12-05T06:55:00Z**. Final-integrated-HEAD reaudit: **PENDING**.
 - This is an evidence inventory, not legal advice or a claim that rights are cleared. Public readability, a source hash, local technical acceptance, or a user video confirmation does not grant third-party redistribution permission.
 - The committed [MIT license](../../LICENSE) and [NOTICE](../../NOTICE) govern their stated scope only. The requested `docs/DATA_SOURCES.md` does not exist at this baseline; the existing [full source documentation](../../docs/DATA_SOURCES_FULL.md) and [data governance](../../docs/DATA_GOVERNANCE.md) were inspected without modifying protected source documentation.
 
@@ -78,8 +78,8 @@
 ### `final-master-and-preview-video` — BLOCK
 
 - **Material/source:** the exact external master and preview below; project capture/editing code and original synthesized audio, with inherited maps, data, source imagery, and system-font rendering.
-- **Evidence / code MIT-USACIV:** The [final video manifest](../../docs/media/showcase/final-video-manifest.json) records local technical PASS, oscillator/seeded-noise audio without samples, and pending user confirmation; NOTICE excludes video and third-party content. **No blanket MIT/USACIV coverage.**
-- **Action / exclusion:** Clear every inherited category, retain attribution, reaudit exact Release assets/final HEAD, and separately obtain 文博's content confirmation. **No current media approval by 文博 is claimed.** User confirmation does not clear third-party rights. **Yes:** external MP4 redistribution still carries blocked content even though MP4s are not tracked.
+- **Evidence / code MIT-USACIV:** The [final video manifest](../../docs/media/showcase/final-video-manifest.json) records local technical PASS, oscillator/seeded-noise audio without samples, and 文博's approval of the exact V2.1 master/preview identities; NOTICE excludes video and third-party content. **No blanket MIT/USACIV coverage.**
+- **Action / exclusion:** Clear every inherited category, retain attribution, reaudit exact Release assets/final HEAD, and preserve the recorded exact-version user approval. **V2.1 content/visual approval by 文博 is recorded; it does not cover older media.** User confirmation does not clear third-party rights. **Yes:** external MP4 redistribution still carries blocked content even though MP4s are not tracked.
 
 ### `other-chinaciv-images-and-historical-screenshots` — BLOCK
 
@@ -127,4 +127,4 @@ Their code, synthesis, and local technical PASS do not remove embedded source ob
 
 The external `inventory.json` uses stable category IDs, exact/representative paths, evidence paths, actions, external asset identities, and aggregate counts. Every repository file/glob is resolved against the fixed Git tree. Unexpected zero matches fail validation; an intentional zero must be declared and means only absence from this fixed tracked tree, not clearance for history, external media, or a later HEAD.
 
-Before publication, the owner/integrator must resolve every BLOCK/REVIEW item, obtain the separate user video confirmation, audit the actual source/Release package, and repeat the full history/current-tree/asset/map review at the final integrated HEAD. No network, push, Release, deployment, visibility change, or legal clearance is performed or implied by this inventory.
+Before publication, the owner/integrator must resolve every BLOCK/REVIEW item, preserve the separate exact-V2.1 user confirmation, audit the actual source/Release package, and repeat the full history/current-tree/asset/map review at the final integrated HEAD. No network, push, Release, deployment, visibility change, or legal clearance is performed or implied by this inventory.

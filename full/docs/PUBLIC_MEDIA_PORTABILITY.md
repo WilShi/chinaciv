@@ -27,6 +27,6 @@ The complete post-repair clean-clone suite, npm/browser lanes and combined final
 
 ## Remaining release gates
 
-This report is not publication approval. Explicit user confirmation of the exact V2.1 content, DataV geometry and source-media redistribution rights clearance, and a full re-audit at the actual integrated final HEAD remain required. The authorized integrator must still complete final browser/CI verification and remote repository, ref and credential-scope checks.
+This report is not publication approval. Exact-V2.1 user confirmation has since been recorded; it does not clear third-party rights. DataV geometry and source-media redistribution rights clearance and a full re-audit at the actual integrated final HEAD remain required. The authorized integrator must still complete final browser/CI verification and remote repository, ref and credential-scope checks.
 
 After an authorized upload, every Release asset still requires API readback with exact byte and SHA-256 comparison, a second complete decode of the master, and anonymous Release/download verification after publication. No network access, push, Release, deployment, visibility change or external message was performed for this repair.

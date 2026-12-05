@@ -218,7 +218,7 @@
   "localPath": "outputs/chinaciv/promo-v2-final/chinaciv-promo-v2-final-1080p.mp4",
   "releaseAssetName": "chinaciv-final-showcase-1080p.mp4",
   "contentReview": {
-    "status": "PASS_TECHNICAL_AND_VISUAL_PENDING_USER_CONFIRMATION",
+    "status": "PASS_TECHNICAL_AND_VISUAL_USER_APPROVED",
     "subtitleCues": 43,
     "subtitles": "PASS",
     "finalKeyframes": 26,
@@ -226,14 +226,20 @@
     "failedKeyframes": 0,
     "forbiddenHits": [],
     "evidence": "outputs/chinaciv/parallel/integration/final-public/v2-final-media-38cfd18/visual-review.json",
-    "note": "All 43 subtitles and all 26 final-MP4 midpoint/end keyframes passed. Resource advisor stage/field copy was fixed and the resource province is shown as 湖北省. Awaiting 文博 confirmation; do not upload yet."
+    "userApproval": {
+      "approvedAt": "2026-12-05T06:55:00Z",
+      "scope": "Exact V2.1 content and visual approval only; third-party rights and remote gates remain separate",
+      "masterSha256": "c449f81c0d23630b0e6b0cb1eae7b348e6b777ea372048550d6a72580acfbd05",
+      "previewSha256": "902e8dce829cc5584a2ebfbdd36d97be710211ca9f3f2cc3a9422884d8fd0d4d"
+    },
+    "note": "All 43 subtitles and all 26 final-MP4 midpoint/end keyframes passed. 文博 approved this exact V2.1 version at 2026-12-05T06:55:00Z. Upload and publication remain held for third-party rights and the other final gates."
   },
   "release": {
     "repository": "WilShi/chinaciv",
-    "visibility": "public-after-user-review-and-verification",
+    "visibility": "public-after-rights-clearance-and-verification",
     "tag": "chinaciv-final-showcase-v1",
     "intendedUrl": "https://github.com/WilShi/chinaciv/releases/tag/chinaciv-final-showcase-v1",
-    "status": "held-for-user-confirmation",
+    "status": "held-for-rights-clearance-and-final-head-reaudit",
     "created": false,
     "uploadedAssets": [],
     "assetApiReadback": false,
@@ -246,6 +252,6 @@
     "verification": "78/78 media; 43/43 subtitles; 39/39 DOM+Canvas snapshots; 26/26 keyframes; 270/270 JS plus MP4; 283/283 syntax; 129/129 HTTP; 31/31 root tests; 16/16 contracts; 16-state direct public-copy Chromium audit",
     "screenshots": "20 quality-90 JPEG / 5,689,247 bytes; independent Chromium audit 211/211",
     "report": "full/docs/PROMO_V2_FINAL_REPORT.md",
-    "contentAcceptance": "Local technical and visual acceptance PASS; user confirmation still required before Release or public visibility changes."
+    "contentAcceptance": "Local technical/visual acceptance and exact-V2.1 user approval PASS; third-party rights and the remaining publication gates still apply."
   }
 }

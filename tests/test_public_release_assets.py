@@ -1,11 +1,37 @@
+import copy
 import hashlib
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 import zipfile
 
 from scripts import prepare_public_release as release
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class CurrentStatusTests(unittest.TestCase):
+    def setUp(self):
+        self.manifest = json.loads(
+            (ROOT / "docs/media/showcase/final-video-manifest.json").read_text(encoding="utf-8")
+        )
+        self.report = (ROOT / "full/docs/PROMO_V2_FINAL_REPORT.md").read_text(encoding="utf-8")
+
+    def test_exact_v21_user_approval_is_accepted(self):
+        release.validate_current_status(self.manifest, self.report, self.manifest["sourceHead"])
+
+    def test_pending_or_other_media_approval_is_rejected(self):
+        pending = copy.deepcopy(self.manifest)
+        pending["contentReview"]["status"] = "PASS_TECHNICAL_AND_VISUAL_PENDING_USER_CONFIRMATION"
+        with self.assertRaisesRegex(release.PreflightError, "user-approved"):
+            release.validate_current_status(pending, self.report, self.manifest["sourceHead"])
+        other_preview = copy.deepcopy(self.manifest)
+        other_preview["contentReview"]["userApproval"]["previewSha256"] = "0" * 64
+        with self.assertRaisesRegex(release.PreflightError, "approval identity or scope"):
+            release.validate_current_status(other_preview, self.report, self.manifest["sourceHead"])
 
 
 class MasterIdentityTests(unittest.TestCase):
@@ -211,6 +237,22 @@ class SourceArchiveTests(unittest.TestCase):
         self.assertEqual(self.expected["full/tests/render.mjs"], render_record["originalSha256"])
         self.assertNotEqual(render_record["originalSha256"], render_record["sha256"])
 
+    def test_accepts_only_the_exact_reviewed_portable_revision(self):
+        member = "full/tests/promo_v2_visible_copy.mjs"
+        portable = b'const OUT = "out/promo-v2-final";\n'
+        self.blobs[member] = portable
+        self.expected[member] = "0" * 64
+        portable_hash = hashlib.sha256(portable).hexdigest()
+        with mock.patch.dict(release.PORTABLE_SOURCE_SHA256, {member: portable_hash}, clear=True):
+            records = self.build(self.root / "portable.zip")
+            record = next(row for row in records if row["path"] == member)
+            self.assertTrue(record["acceptedPortableSourceRevision"])
+            self.assertEqual(release.PORTABILITY_SOURCE_HEAD, record["portabilitySourceHead"])
+            self.assertFalse(record["internalMediaDefaultRedacted"])
+            self.blobs[member] = b"unreviewed source change\n"
+            with self.assertRaisesRegex(release.PreflightError, "reviewed portable revision"):
+                self.build(self.root / "unreviewed.zip")
+
     def test_rejects_unsafe_member_names(self):
         for member in ("../secret", "/absolute", "folder/../secret", "C:/secret"):
             with self.subTest(member=member):
@@ -326,7 +368,9 @@ class HeldPlanTests(unittest.TestCase):
         self.assertEqual(release.HOLD_STATUS, manifest["status"])
         self.assertEqual("b" * 40, manifest["sourceHead"])
         self.assertEqual("a" * 40, manifest["productCheckpoint"])
-        self.assertFalse(manifest["userApproved"])
+        self.assertTrue(manifest["userApproved"])
+        self.assertEqual(manifest["userApproval"], release.USER_APPROVAL)
+        self.assertNotIn("user-confirmation", {row["id"] for row in manifest["pendingOperations"]})
         self.assertFalse(manifest["release"]["created"])
         self.assertFalse(manifest["release"]["assetApiReadback"])
         self.assertFalse(manifest["release"]["postUploadFullDecode"])
@@ -368,7 +412,8 @@ class HeldPlanTests(unittest.TestCase):
         self.assertEqual(26, summary["existingMediaAcceptance"]["passedKeyframes"])
         self.assertEqual(0, summary["existingMediaAcceptance"]["failedKeyframes"])
         self.assertEqual(release.HOLD_STATUS, summary["status"])
-        self.assertFalse(summary["userApproved"])
+        self.assertTrue(summary["userApproved"])
+        self.assertEqual(summary["userApproval"], release.USER_APPROVAL)
         self.assertTrue(all(row["status"] == "PENDING" for row in summary["pendingOperations"]))
         self.assertIn("pending", summary["limitations"][3])
         json.dumps(summary, ensure_ascii=False)

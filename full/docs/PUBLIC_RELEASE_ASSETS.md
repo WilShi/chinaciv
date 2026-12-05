@@ -2,7 +2,7 @@
 
 ## Status and boundary
 
-This is a reproducible **local dry run**, not a Release and not publication approval. Its status is `held-for-user-confirmation-rights-clearance-and-final-head-reaudit`, with `userApproved=false`. No network, push, Release, repository-visibility or deployment operation is implemented or performed.
+This is a reproducible **local dry run**, not a Release and not publication approval. Its current status is `held-for-rights-clearance-and-final-head-reaudit`, with `userApproved=true` only for the exact V2.1 master/preview identities approved by 文博 at 2026-12-05T06:55:00Z. That approval does not cover old media or third-party rights. No network, push, Release, repository-visibility or deployment operation is implemented or performed.
 
 The preview MP4, video-only intermediate, original WAV and raw operational evidence are deliberately excluded from the final asset set. A successful local decode does not replace the required post-upload Release Asset API readback and full decode.
 
@@ -21,7 +21,7 @@ python3 scripts/prepare_public_release.py \
 - `<media-dir>` contains the accepted V2.1 master, `manifest.json`, `verification.json`, SRT and ASS.
 - `<output-dir>` must be new or empty. A nonempty directory, file or symlink is refused. Output is built in a sibling temporary directory and moved into place only after all checks pass; there is no overwrite mode.
 - `--source-head` is the explicit commit used for source archive Git blob reads. It is distinct from the media's product checkpoint, `38cfd1845eb67cf492777e11f3e16d30ed302f72`.
-- The integrator must rebuild the archive and rerun all audits at the actual integrated final HEAD after accepted tooling commits. The hash below belongs only to this fixed-baseline dry run.
+- The integrator must rebuild the archive and rerun all audits at the actual integrated final HEAD after accepted tooling commits. The hashes below belong only to the fixed-baseline dry run, which predates the user-approval status update; do not reuse its status-bearing manifest or verification JSON as final assets.
 
 The tool validates the 44,213,062-byte master and SHA-256 `c449f81c0d23630b0e6b0cb1eae7b348e6b777ea372048550d6a72580acfbd05`, then uses `ffprobe -count_frames` to require 158.000 seconds, 1920×1080, 30 fps, 4,740 frames, H.264 High/yuv420p and AAC-LC 48 kHz stereo. FFmpeg must decode the complete audio and video streams with `-xerror` and empty error output. Both subtitle formats must contain the accepted 43 cues.
 
@@ -46,7 +46,7 @@ The dry-run ZIP has 15 sorted, safe relative members: the ten capture, verificat
 
 Members are read from the explicit Git commit rather than the mutable working tree. ZIP timestamps are fixed at 1980-01-01, file modes and compression settings are stable, and every member is read back with CRC verification. Original and archived SHA-256 values are both recorded. Four source files contain an internal default media output path at this baseline; only the exact supplied media-directory string is replaced with `out/promo-v2-final`, and those changed member hashes are explicit. Any other internal path, credential-like value or signed URL fails the build. `CHINACIV_OUT` remains available for selecting a capture output directory.
 
-The subsequent [portability repair](PUBLIC_MEDIA_PORTABILITY.md) replaces those four author-workspace defaults with repository-local defaults. Rebuild the source archive from the actual final HEAD and record its real source/member hashes; do not reuse this fixed dry run's substitutions or hashes as final evidence.
+The subsequent [portability repair](PUBLIC_MEDIA_PORTABILITY.md) replaces those four author-workspace defaults with repository-local defaults. For a post-repair source HEAD, the preflight accepts each of those four members only at its exact reviewed portable blob SHA-256 from `d661bb796e6a7fccdefeecc031b7556feaf25904`; every other source member must still match the accepted media manifest, and arbitrary mismatches fail. Records explicitly distinguish the accepted-media hash, current Git hash and reviewed portable revision. Legacy accepted-media blobs retain only the exact media-directory substitution. Rebuild the source archive from the actual final HEAD and record its real source/member hashes; do not reuse this fixed dry run's substitutions or hashes as final evidence.
 
 ## Verification and remaining operations
 
@@ -61,13 +61,12 @@ python3 -m unittest discover -s tests -p 'test*.py' -v
 git diff --check
 ```
 
-The following remain **PENDING**, not PASS:
+Exact-V2.1 user confirmation is **PASS**. The following remain **PENDING**, not PASS:
 
-1. 文博's confirmation of the exact V2.1 content.
-2. DataV original/derived geometry and official/secondary source-cache redistribution clearance, including inherited video/screenshot obligations. The category-level evidence, derivative impact and required actions are in [PUBLIC_DATA_RIGHTS.md](PUBLIC_DATA_RIGHTS.md); its overall **BLOCK** is not legal clearance.
-3. Source archive rebuild and full-history/current-tree/asset re-audit at the actual final integrated HEAD.
-4. Remote repository/ref/scope and final CI verification by the authorized integrator.
-5. For every uploaded asset, Release Asset API download and exact byte/SHA-256 comparison; for the master, a second complete decode of that readback.
-6. After authorized publication, anonymous Release and download verification.
+1. DataV original/derived geometry and official/secondary source-cache redistribution clearance, including inherited video/screenshot obligations. The category-level evidence, derivative impact and required actions are in [PUBLIC_DATA_RIGHTS.md](PUBLIC_DATA_RIGHTS.md); its overall **BLOCK** is not legal clearance.
+2. Source archive rebuild and full-history/current-tree/asset re-audit at the actual final integrated HEAD.
+3. Remote repository/ref/scope and final CI verification by the authorized integrator.
+4. For every uploaded asset, Release Asset API download and exact byte/SHA-256 comparison; for the master, a second complete decode of that readback.
+5. After authorized publication, anonymous Release and download verification.
 
 No successful local step clears these holds or authorizes an external mutation.

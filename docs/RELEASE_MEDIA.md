@@ -9,12 +9,12 @@ Historical checkpoint status: **private-at-the-time Releases, tracked-file remov
 
 This section is the current status; the checkpoint below is preserved as historical evidence, not as standing publication policy.
 
-- The V2.1 preview has been delivered to 文博 and has passed local technical and content review; **文博 confirmation is still pending**. See the [current gallery status](GALLERY.md) and [V2.1 local acceptance report](../full/docs/PROMO_V2_FINAL_REPORT.md).
-- The [V2.1 local six-asset dry-run/preflight guide](../full/docs/PUBLIC_RELEASE_ASSETS.md) records local candidate validation only. It is neither a created Release nor approval to upload or publish, and it does not clear the confirmation, rights-clearance or final-HEAD-reaudit holds.
+- The V2.1 preview has been delivered to 文博 and has passed local technical and content review; **文博 approved the exact V2.1 content and visual presentation at 2026-12-05T06:55:00Z**. This approval does not cover older media or clear third-party rights. See the [current gallery status](GALLERY.md) and [V2.1 local acceptance report](../full/docs/PROMO_V2_FINAL_REPORT.md).
+- The [V2.1 local six-asset dry-run/preflight guide](../full/docs/PUBLIC_RELEASE_ASSETS.md) records local candidate validation only. It is neither a created Release nor approval to upload or publish, and it does not clear the rights-clearance or final-HEAD-reaudit holds.
 - **No V2.1 push, Release creation, asset upload or repository-visibility change has occurred.** The planned final Release tag and asset remain targets, not evidence of remote delivery.
 - Current remote repository visibility, Release availability and token scopes have **not been freshly verified**. This documentation update made no GitHub network request and does not claim that GitHub network connectivity works.
 - **DataV and source-cache redistribution rights remain release gates**, as does a full reaudit of the exact final HEAD. Local media and documentation reviews do not satisfy either gate.
-- After 文博 confirmation and completion of the remaining gates, a **public repository with a maintainer-audited external pull-request flow is the authorized post-confirmation goal**, not an accomplished fact. The publication sequence and pre-release checks are recorded in [OPEN_SOURCE.md](OPEN_SOURCE.md).
+- With exact-V2.1 confirmation recorded, a **public repository with a maintainer-audited external pull-request flow remains the authorized goal after the other gates pass**, not an accomplished fact. The publication sequence and pre-release checks are recorded in [OPEN_SOURCE.md](OPEN_SOURCE.md).
 - DataV is not an approved standard map. This documentation update does not authorize public map deployment, and publishing source would not remove the separate map-compliance boundary.
 
 The bounded verification record for this documentation update is [PUBLIC_RELEASE_DOCS.md](../full/docs/PUBLIC_RELEASE_DOCS.md).

@@ -206,17 +206,19 @@ class PublicReadmeTests(unittest.TestCase):
         final_report = document("full/docs/PROMO_V2_FINAL_REPORT.md")
         for text in (
             "PROMO_V2_FINAL_REPORT.md",
-            "已送文博验收",
-            "仍等待最终内容确认",
+            "已获文博内容与视觉确认",
+            "文博已于 2026-12-05 确认当前 V2.1 版本的内容与视觉呈现",
+            "不替代第三方权利",
             "不声称视频已经公开上传或可下载",
         ):
             self.assertIn(text, self.readme)
         self.assertNotIn("V2.1 正在清理", self.readme)
         self.assertNotIn("内容返工中", self.readme)
-        self.assertIn("本地验收通过，等待文博确认", gallery)
+        self.assertIn("本地验收与文博内容确认均通过", gallery)
         self.assertIn("早期 V2", gallery)
         self.assertIn("不是发布候选", gallery)
-        self.assertIn("尚未获得文博的最终内容确认", final_report)
+        self.assertIn("已获得文博对当前 V2.1 版本的最终内容与视觉确认", final_report)
+        self.assertIn("不替代第三方权利或其他发布门槛", final_report)
         self.assertIn("未上传 Release、未 push、未改变仓库可见性", final_report)
 
 
@@ -243,7 +245,8 @@ class ReleaseMediaStatusTests(unittest.TestCase):
         for text in (
             "V2.1 preview has been delivered to 文博",
             "passed local technical and content review",
-            "文博 confirmation is still pending",
+            "文博 approved the exact V2.1 content and visual presentation at 2026-12-05T06:55:00Z",
+            "does not cover older media or clear third-party rights",
             "No V2.1 push, Release creation, asset upload or repository-visibility change has occurred.",
             "not been freshly verified",
             "made no GitHub network request",
@@ -256,7 +259,7 @@ class ReleaseMediaStatusTests(unittest.TestCase):
         for text in (
             "DataV and source-cache redistribution rights remain release gates",
             "full reaudit of the exact final HEAD",
-            "public repository with a maintainer-audited external pull-request flow is the authorized post-confirmation goal",
+            "public repository with a maintainer-audited external pull-request flow remains the authorized goal after the other gates pass",
             "not an accomplished fact",
             "DataV is not an approved standard map",
             "does not authorize public map deployment",
@@ -351,7 +354,8 @@ class PublicReleaseAssetGuideTests(unittest.TestCase):
         for text in (
             "**local dry run**",
             "not a Release and not publication approval",
-            "`userApproved=false`",
+            "`userApproved=true`",
+            "That approval does not cover old media or third-party rights",
             "No network, push, Release, repository-visibility or deployment operation is implemented or performed.",
             "The following remain **PENDING**, not PASS:",
             "No successful local step clears these holds or authorizes an external mutation.",
