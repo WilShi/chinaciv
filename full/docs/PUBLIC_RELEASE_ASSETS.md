@@ -46,6 +46,8 @@ The dry-run ZIP has 15 sorted, safe relative members: the ten capture, verificat
 
 Members are read from the explicit Git commit rather than the mutable working tree. ZIP timestamps are fixed at 1980-01-01, file modes and compression settings are stable, and every member is read back with CRC verification. Original and archived SHA-256 values are both recorded. Four source files contain an internal default media output path at this baseline; only the exact supplied media-directory string is replaced with `out/promo-v2-final`, and those changed member hashes are explicit. Any other internal path, credential-like value or signed URL fails the build. `CHINACIV_OUT` remains available for selecting a capture output directory.
 
+The subsequent [portability repair](PUBLIC_MEDIA_PORTABILITY.md) replaces those four author-workspace defaults with repository-local defaults. Rebuild the source archive from the actual final HEAD and record its real source/member hashes; do not reuse this fixed dry run's substitutions or hashes as final evidence.
+
 ## Verification and remaining operations
 
 The real fixed-baseline run passed exact identity, probe, complete local decode, subtitles, source CRC/readback and public path/credential scans. The minimal public summary preserves the existing 78 media checks, 43 subtitle cues, 39 visible-text snapshots and 26/26 keyframes without publishing raw evidence. Verification completed with 18 focused tests, 17 public-document tests and 50 root-discovery tests passing; `git diff --check`, the three-file scope check, public credential/path scan and nonempty-output refusal also passed.
@@ -62,7 +64,7 @@ git diff --check
 The following remain **PENDING**, not PASS:
 
 1. 文博's confirmation of the exact V2.1 content.
-2. DataV original/derived geometry and official/secondary source-cache redistribution clearance, including inherited video/screenshot obligations.
+2. DataV original/derived geometry and official/secondary source-cache redistribution clearance, including inherited video/screenshot obligations. The category-level evidence, derivative impact and required actions are in [PUBLIC_DATA_RIGHTS.md](PUBLIC_DATA_RIGHTS.md); its overall **BLOCK** is not legal clearance.
 3. Source archive rebuild and full-history/current-tree/asset re-audit at the actual final integrated HEAD.
 4. Remote repository/ref/scope and final CI verification by the authorized integrator.
 5. For every uploaded asset, Release Asset API download and exact byte/SHA-256 comparison; for the master, a second complete decode of that readback.

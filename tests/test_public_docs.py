@@ -20,6 +20,8 @@ PUBLIC_DOCS = (
     "full/docs/PUBLIC_RELEASE_DOCS.md",
     "full/docs/PUBLIC_RELEASE_ASSETS.md",
     "full/docs/PUBLIC_RELEASE_LINKS.md",
+    "full/docs/PUBLIC_DATA_RIGHTS.md",
+    "full/docs/PUBLIC_MEDIA_PORTABILITY.md",
     "full/docs/PROMO_V2_FINAL_REPORT.md",
     ".github/PULL_REQUEST_TEMPLATE.md",
 )
@@ -327,6 +329,23 @@ class PublicReleaseAssetGuideTests(unittest.TestCase):
         ):
             with self.subTest(document=relative):
                 self.assertIn(relative, PUBLIC_DOCS)
+
+    def test_rights_and_portability_reports_are_linked_without_clearance_claims(self):
+        rights_target = "(../full/docs/PUBLIC_DATA_RIGHTS.md)"
+        portability_target = "(../full/docs/PUBLIC_MEDIA_PORTABILITY.md)"
+        readme = document("README.md")
+        self.assertIn("(full/docs/PUBLIC_DATA_RIGHTS.md)", readme)
+        self.assertIn("当前整体仍为 **BLOCK**", readme)
+        self.assertIn(rights_target, self.open_source)
+        self.assertIn(portability_target, self.open_source)
+        self.assertIn("(PUBLIC_DATA_RIGHTS.md)", self.asset_guide)
+        self.assertIn("(PUBLIC_MEDIA_PORTABILITY.md)", self.asset_guide)
+        self.assertIn("its overall **BLOCK** is not legal clearance", self.asset_guide)
+        for relative in (
+            "full/docs/PUBLIC_DATA_RIGHTS.md",
+            "full/docs/PUBLIC_MEDIA_PORTABILITY.md",
+        ):
+            self.assertIn(relative, PUBLIC_DOCS)
 
     def test_local_preflight_does_not_clear_approval_or_publication_gates(self):
         for text in (

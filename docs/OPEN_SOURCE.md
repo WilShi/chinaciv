@@ -49,6 +49,8 @@
 - [Phase 6C：产品接缝与交付边界](../full/docs/PHASE6C_REPORT.md)
 - [最终 20 张截图独立审计](../full/docs/FINAL_SHOWCASE_SCREENSHOTS.md)
 - [V2.1 用户向最终视频制作与本地验收](../full/docs/PROMO_V2_FINAL_REPORT.md)
+- [公开数据与媒体权利清单](../full/docs/PUBLIC_DATA_RIGHTS.md)：逐项记录已有证据、派生影响、BLOCK/REVIEW 状态和所需行动；不代表权利已清理。
+- [干净检出媒体工具可移植性修复](../full/docs/PUBLIC_MEDIA_PORTABILITY.md)：仓库相对输出默认值、缺失输入恢复顺序及尚未完成的干净环境验收。
 - [旧 V1 视频制作记录](../full/docs/FINAL_SHOWCASE_VIDEO.md)
 - [公开文档专项验收](../full/docs/PUBLIC_DOCS_REPORT.md)
 
