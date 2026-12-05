@@ -110,7 +110,17 @@ python3 -m pipeline all --offline
 python3 -m pipeline check
 ```
 
-根 MVP 的 unittest 会连续构建两次并比较字节。完整数据 PR 还应保存重建前后相关输出的 SHA-256、解释有意差异，并证明原始缓存和审核输入没有被意外修改。具体来源和元数据要求见 [数据治理](DATA_GOVERNANCE.md)。
+确定性测试分为两层，不能混写：
+
+- 根快速套件中的 `tests.test_pipeline.DeterminismTests.test_two_complete_builds_are_byte_identical` 在 `tests/` 下的临时目录中，使用已跟踪的根 `data/raw/` 输入直接调用根 `build_all` 两次，比较 4 个 MVP JSON 和 `province_economy.csv` 的字节。它不运行 `full` 的 `python3 -m pipeline all --offline`，也不需要完整来源缓存。可单独复现：
+
+  ```bash
+  python3 -m unittest tests.test_pipeline.DeterminismTests.test_two_complete_builds_are_byte_identical -v
+  ```
+
+- `full/tests/test_integration.py` 的 `test_deterministic_build_and_raw_immutability` 才是在两个独立临时输出目录中进行完整离线重建，并比较 40 个 JSON 的 SHA-256 及 raw/cache 前后哈希。它由 `requires_full_local_build` 门控；干净检出缺少所需输入时以 `INPUT_MISSING` SKIP，不属于根快速套件。上面“已有完整固定缓存时”列出的完整离线命令是手动重建步骤，不是根 discovery 的隐式步骤。
+
+完整数据 PR 还应保存重建前后相关输出的 SHA-256、解释有意差异，并证明原始缓存和审核输入没有被意外修改。具体来源和元数据要求见 [数据治理](DATA_GOVERNANCE.md)。
 
 打包完整性 focused 检查：
 

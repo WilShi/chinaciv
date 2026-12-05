@@ -221,6 +221,20 @@ class PublicReadmeTests(unittest.TestCase):
         self.assertIn("不替代第三方权利或其他发布门槛", final_report)
         self.assertIn("未上传 Release、未 push、未改变仓库可见性", final_report)
 
+    def test_testing_guide_separates_fast_mvp_and_full_offline_determinism(self):
+        for text in (
+            "tests.test_pipeline.DeterminismTests.test_two_complete_builds_are_byte_identical",
+            "python3 -m unittest tests.test_pipeline.DeterminismTests.test_two_complete_builds_are_byte_identical -v",
+            "它不运行 `full` 的 `python3 -m pipeline all --offline`",
+            "full/tests/test_integration.py",
+            "test_deterministic_build_and_raw_immutability",
+            "requires_full_local_build",
+            "不属于根快速套件",
+            "不是根 discovery 的隐式步骤",
+        ):
+            with self.subTest(required=text):
+                self.assertIn(text, self.testing)
+
 
 class ReleaseMediaStatusTests(unittest.TestCase):
     @classmethod
