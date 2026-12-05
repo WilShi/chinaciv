@@ -286,10 +286,10 @@ export function install(app) {
 
   function councilHtml() {
     return `<div class="adv-title council"><div class="adv-titles"><div class="adv-kind">ChinaCiv</div><h2>顾问团</h2>
-      <p>九位顾问与 Explorer 全部保留。Phase 3 显示真实核心、资源、交通与物理事件数据或明确的待接入状态。</p></div></div>
+      <p>选择顾问，浏览核心指标、资源、交通与物理事件；暂缺内容会明确标注。</p></div></div>
       ${COUNCIL.map((g) => `<h4 class="adv-council-h">${esc(g.label)}</h4><div class="adv-council">${g.ids.map((id) => byId.get(id)).filter(Boolean).map((a) => `<button type="button" class="adv-card" data-adv="${a.id}" style="--adv:${a.color}">
         ${emblem(a, 48)}<span class="t"><span class="r">${esc(a.role)}</span><b>${esc(a.name)}</b><span class="d">${esc(a.blurb)}</span></span></button>`).join("")}</div>`).join("")}
-      <p class="adv-note pad">当前来源包括 DataV、Natural Earth、NOAA、WRI、USGS、OurAirports、CAAC 与指定历史二手表。端口、货运、军事等未接入维度明确留空，不沿用美国指标。</p>`;
+      <p class="adv-note pad">当前来源包括 DataV、Natural Earth、NOAA、WRI、USGS、OurAirports、CAAC 与指定历史二手表。尚未提供的维度会明确留空，不沿用美国指标。</p>`;
   }
 
   // --- map → dashboard --------------------------------------------------------------------------------------------

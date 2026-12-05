@@ -21,7 +21,7 @@ export function openStatePanel(idx, ctx) {
         : st.mainland === false ? { title: "缺失值说明", html: `<p class="muted">香港、澳门、台湾的当前经济数据暂不显示，不代表 0。</p>` } : null,
       { title: "入选主要城市", html: cityRows },
     ],
-    foot: "排名与统计仅覆盖有数据的 31 个大陆省级单元。几何来自 DataV 技术演示缓存。",
+    foot: "排名与统计仅覆盖有数据的 31 个大陆省级单元。几何来自 DataV 演示数据。",
     onClose: ctx.onClose, onPedia: () => ctx.onPedia?.("Sources"),
     wire(panel) {
       panel.querySelectorAll("[data-city]").forEach((b) => {

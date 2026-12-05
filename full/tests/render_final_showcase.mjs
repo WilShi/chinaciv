@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = path.resolve(ROOT, "..");
 const DEV = path.join(ROOT, "web/dev/final-showcase");
 const OUT = path.resolve(process.env.CHINACIV_OUT || "/home/node/.openclaw/workspace/outputs/chinaciv/promo-v2-final");
-const PRODUCT_BASELINE = "a444d2674fb0a6260e6cf94cb33e34ef17fe701e";
+const PRODUCT_BASELINE = "0011a9bd6f597e2b807f2dd560c04b96334cfa4e";
 const MP4_NAME = "chinaciv-promo-v2-final-1080p.mp4";
 const PREVIEW_NAME = "chinaciv-promo-v2-final-preview-1080p.mp4";
 const storyboard = JSON.parse(await readFile(path.join(DEV, "storyboard.json"), "utf8"));
@@ -339,6 +339,9 @@ const handlers = {
       && recordText.includes("资源详情") && recordText.includes(selectedResource.name)
       && recordText.includes(selectedResource.source === "wri_power" ? "WRI" : selectedResource.source === "usgs_mrds" ? "USGS MRDS" : "来源记录"),
       { selectedResource, recordText });
+    const expectedState = await page.evaluate((abbr) => window.__app.data.states.find((row) => row.abbr === abbr)?.name || abbr, selectedResource.state);
+    check(scene.id, "resource record shows a natural province name", recordText.includes(`省份\t${expectedState}`) || recordText.includes(`省份\n${expectedState}`),
+      { state: selectedResource.state, expectedState, recordText });
   },
   "city-resources-compare": async ({ page, at, scene }) => {
     await page.waitForSelector('[data-resource-id="wri-WRI1070758"]', { timeout: 60000 });
@@ -644,12 +647,12 @@ try {
     const at = async (offset, action) => {
       const wait = begin + offset * 1000 - Date.now();
       if (wait > 0) await page.waitForTimeout(wait);
-      await action();
-      log(scene.id, `operation@${offset}`, { actualOffset: +((Date.now() - begin) / 1000).toFixed(3) });
       if (!midCaptured && offset >= scene.duration / 2 && offset < scene.duration - 0.65) {
         await recordVisibleTextSnapshot(page, scene, "mid");
         midCaptured = true;
       }
+      await action();
+      log(scene.id, `operation@${offset}`, { actualOffset: +((Date.now() - begin) / 1000).toFixed(3) });
     };
     let evidence;
     try {

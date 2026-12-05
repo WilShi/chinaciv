@@ -21,7 +21,7 @@ import { formatLensBand, parseLensBand } from "./app/urlstate.js";
 import { initShare } from "./app/share.js";
 import { shareFileName, snapshotLayers } from "./app/shareCore.js";
 import { initHelp } from "./app/help.js";
-import { installChina, showChinaRecord } from "./app/china.js";
+import { chinaStateLabel, installChina, showChinaRecord } from "./app/china.js";
 import { COMPACT_LANDSCAPE_QUERY, compactDockWidth } from "./app/layout.js";
 import { createDataLoader } from "./app/dataLoader.js";
 import { staticCacheKey, staticCacheSignature, timingDistribution } from "./render/performance.js";
@@ -1140,7 +1140,7 @@ async function main() {
       if (events.emit("mapclick", ev)) return;
       if (modes.mode && layerClick()) return;
       if (resource) {
-        showChinaRecord(app, resource.name, [["类型", w.resources?.typeById.get(resource.type)?.name || "资源记录"], ["数值", resource.value == null ? "暂无数据" : `${resource.value} ${w.resources?.typeById.get(resource.type)?.unit || ""}`], ["来源", resource.source === "wri_power" ? "WRI" : resource.source === "usgs_mrds" ? "USGS MRDS" : "来源记录"], ["省份", resource.state], ["详情", resource.detail]], "这里展示当前资源记录；暂缺的字段会标为“暂无数据”。");
+        showChinaRecord(app, resource.name, [["类型", w.resources?.typeById.get(resource.type)?.name || "资源记录"], ["数值", resource.value == null ? "暂无数据" : `${resource.value} ${w.resources?.typeById.get(resource.type)?.unit || ""}`], ["来源", resource.source === "wri_power" ? "WRI" : resource.source === "usgs_mrds" ? "USGS MRDS" : "来源记录"], ["省份", chinaStateLabel(app.data.states, resource.state)], ["详情", resource.detail]], "这里展示当前资源记录；暂缺的字段会标为“暂无数据”。");
         return;
       }
       if (city) selectCity(city);

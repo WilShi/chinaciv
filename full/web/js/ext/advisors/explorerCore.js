@@ -112,7 +112,7 @@ function adminFields() {
 function powerFields() {
   const scope = "WRI 电厂记录；不是省级或全国总量";
   return [
-    textField("name", "电厂名称", "WRI", "记录版本"), textField("id", "记录 ID", "生产 resources.json"),
+    textField("name", "电厂名称", "WRI", "记录版本"), textField("id", "记录 ID", "WRI 资源记录"),
     textField("state", "省级代码", "WRI / 生产连接"), textField("primary_fuel", "主要燃料", "WRI", "记录版本", "primary_fuel", scope),
     textField("owner", "所有者", "WRI", "记录版本", "owner", scope),
     numberField("capacity_mw", "装机容量", "MW", "WRI", "记录年份", "capacity_mw", scope),
@@ -126,7 +126,7 @@ function powerFields() {
 function depositFields() {
   const scope = "MRDS 矿床/地点记录；不是运营矿山或可加产量";
   return [
-    textField("name", "矿床记录名称", "USGS MRDS", "记录版本", "name", scope), textField("id", "记录 ID", "生产 resources.json"),
+    textField("name", "矿床记录名称", "USGS MRDS", "记录版本", "name", scope), textField("id", "记录 ID", "USGS MRDS 资源记录"),
     textField("mrds_id", "MRDS ID", "USGS MRDS", "记录版本", "mrds_id", scope), textField("state", "省级代码", "USGS MRDS / 生产连接"),
     textField("development_status", "开发状态", "USGS MRDS", "记录版本", "development_status", scope),
     textField("operation_type", "地点类型", "USGS MRDS", "记录版本", "operation_type", scope),

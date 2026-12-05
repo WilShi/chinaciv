@@ -6,6 +6,7 @@ import { millionCny, yieldValue } from "../web/js/format.js";
 import { prepareWorld, applyLens, stateIndex } from "../web/js/world.js";
 import { resourcePredicate, resourceFilterSig } from "../web/js/render/map.js";
 import { tips } from "../web/js/ext/layers/tips.js";
+import { chinaStateLabel, recordText } from "../web/js/app/china.js";
 
 const fixture = JSON.parse(readFileSync(new URL("fixtures/hex_cases.json", import.meta.url), "utf8"));
 
@@ -40,6 +41,13 @@ test("resource filters exclude null MRDS values and have deterministic cache key
   assert.equal(resourceFilterSig({ types: new Set(["wind", "coal_plant"]), minValue: 500 }), "coal_plant,wind|500");
   assert.equal(resourceFilterSig({ types: new Set(["coal_plant", "wind"]), minValue: 500 }), "coal_plant,wind|500");
   assert.equal(resourceFilterSig(null), "");
+});
+
+test("public resource records use natural province names and missing-value copy", () => {
+  assert.equal(chinaStateLabel([{ abbr: "HB", name: "湖北省" }], "HB"), "湖北省");
+  assert.equal(chinaStateLabel([], "HB"), "HB");
+  assert.equal(chinaStateLabel([], null), "暂无数据");
+  assert.equal(recordText("业主 null；报告发电量为 null"), "业主暂缺；报告发电量暂缺");
 });
 
 test("Double First-Class tooltip is designation-based, not an R&D ranking or campus point", () => {

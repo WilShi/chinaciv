@@ -1,10 +1,15 @@
 // China-specific exact source outlines and a screen-space South China Sea inset.
 // The same production geometry drives the main map and inset. Drawing never edits source rings or statistical nulls.
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const recordText = (value) => String(value ?? "暂无数据")
+export const recordText = (value) => String(value ?? "暂无数据")
   .replace(/\bnull\b/gi, "暂无数据")
   .replace(/(容量数据年|投运年|业主|位置来源)\s*暂无数据/g, "$1暂缺")
   .replace(/为\s*暂无数据/g, "暂缺");
+
+export const chinaStateLabel = (states, abbr) => {
+  const state = (states || []).find((row) => row.abbr === abbr);
+  return state?.name || abbr || "暂无数据";
+};
 
 export const SOUTH_CHINA_SEA_GAP_KM = 200;
 const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);

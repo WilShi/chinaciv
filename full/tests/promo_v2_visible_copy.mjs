@@ -26,6 +26,26 @@ async function ready(page, target) {
   if (target.includes("view=city")) await page.waitForSelector('[data-citizens][data-optional-state="ready"]', { timeout: 60000 });
   await page.waitForTimeout(150);
 }
+async function settle(page) {
+  await page.waitForFunction(() => window.__app && !window.__app.cam.moving, null, { timeout: 30000 });
+  await page.evaluate(() => window.__app.hash.flush());
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  await page.waitForTimeout(100);
+}
+async function visibleResource(page) {
+  return page.evaluate(() => {
+    const app = window.__app;
+    for (const item of app.data.resources.items) {
+      const [cx, cy] = app.cam.toScreen(app.w.grid.cx(item.cell), app.w.grid.cy(item.cell));
+      if (cx < 20 || cx > innerWidth - 20 || cy < 80 || cy > innerHeight - 100) continue;
+      for (let dy = -40; dy <= 40; dy += 8) for (let dx = -40; dx <= 40; dx += 8) {
+        const x = Math.round(cx + dx), y = Math.round(cy + dy), hit = app.hitResource(x, y);
+        if (hit?.id === item.id && document.elementFromPoint(x, y)?.id === "map") return { id: item.id, state: item.state, x, y };
+      }
+    }
+    return null;
+  });
+}
 async function snapshot(page, name) {
   await page.waitForTimeout(80);
   const visibleText = await page.evaluate(() => document.body.innerText);
@@ -53,6 +73,19 @@ try {
   await page.locator("#btn-lenses").click(); await page.locator('.lp-tile[data-id="relief"]').click(); await page.waitForTimeout(200); await snapshot(page, "relief-lens");
   await ready(page, `${base}/#advisor=land`); await snapshot(page, "land-advisor");
   await page.locator("[data-tree-lens]").click(); await page.waitForTimeout(200); await snapshot(page, "land-advisor-tree");
+  await ready(page, `${base}/#advisor=energy`); await snapshot(page, "energy-advisor");
+  await page.locator(".adv-close").click(); await settle(page);
+  const resource = await visibleResource(page);
+  if (!resource) errors.push("no clickable resource in public-copy browser audit");
+  else {
+    await page.mouse.move(resource.x, resource.y); await page.waitForTimeout(150);
+    await page.mouse.click(resource.x, resource.y); await settle(page);
+    await page.waitForSelector('#city-panel[data-kind="record"]:not([hidden])', { timeout: 30000 });
+    const expectedState = await page.evaluate((abbr) => window.__app.data.states.find((row) => row.abbr === abbr)?.name || abbr, resource.state);
+    const text = await page.locator("#city-panel").innerText();
+    if (!(text.includes(`省份\t${expectedState}`) || text.includes(`省份\n${expectedState}`))) errors.push(`resource province copy is not natural: ${JSON.stringify({ state: resource.state, expectedState, text })}`);
+    await snapshot(page, "resource-record");
+  }
   await ready(page, `${base}/#city=ne-1159151385&view=city&section=resources&at=4094,2633,2`); await snapshot(page, "city-resources");
   await page.locator('.cv-tabs [data-tab="compare"]').click(); await page.locator('button[data-compare-set="official"]').click(); await page.waitForTimeout(150); await snapshot(page, "city-compare");
   await page.locator('.cv-tabs [data-tab="citizens"]').click(); await page.locator('[data-census-group="education"] > summary').click(); await snapshot(page, "city-citizens");

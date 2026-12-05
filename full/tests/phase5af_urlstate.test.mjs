@@ -3,7 +3,15 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHashState } from "../web/js/app/api.js";
 import { formatHash, formatLensBand, parseCamera, parseHash, parseLensBand } from "../web/js/app/urlstate.js";
-import { formatEnergyFilter, parseEnergyFilter } from "../web/js/ext/advisors/views/energy.js";
+import { energySummaryNote, formatEnergyFilter, parseEnergyFilter } from "../web/js/ext/advisors/views/energy.js";
+
+test("China energy summary uses public product copy without internal stage or field markers", () => {
+  const note = energySummaryNote("CN", "只汇总 Phase 3；MRDS value 永远 null。");
+  assert.match(note, /WRI ≥500 MW/);
+  assert.match(note, /MRDS 不提供可合计产量/);
+  assert.doesNotMatch(note, /Phase\s*\d+|value\s*=|\bnull\b/i);
+  assert.equal(energySummaryNote("US", "Mapped sites only."), "Mapped sites only.");
+});
 import { validCameraParameter } from "../web/js/ext/cityView/state.js";
 
 const NANJING = "ne-1159151385", NINGBO = "ne-1159149925";

@@ -6,6 +6,8 @@ import { createTable } from "../core/table.js";
 import { section, tiles, chips, sourcesHtml } from "../core/view.js";
 import { frameBox, focusPoint } from "../core/frame.js";
 import { glyph } from "../../../ui/icon.js";
+import { recordText } from "../../../app/china.js";
+import { resourceDescription } from "../../../ui/pediaResourceCatalog.js";
 
 const GROUPS = [
   { id: "thermal", label: "Power plants", types: ["nuclear", "coal_plant", "gas_plant", "geothermal"] },
@@ -43,11 +45,16 @@ export function formatEnergyFilter(state, validIds) {
   return `${types}${min ? `@${min}` : ""}`;
 }
 
+export function energySummaryNote(country, fallback = "") {
+  if (country === "CN") return "汇总当前地图收录的 WRI ≥500 MW 设施与 MRDS 矿床记录；不代表全国或省级总装机、总产量。WRI 展示历史发电量，MRDS 不提供可合计产量。";
+  return fallback || "Totals of the mapped sites only.";
+}
+
 export function mount(ctx) {
   const { app, data, el, link } = ctx;
   const res = app.data.resources;
   if (!res) {
-    el.innerHTML = `<p class="adv-empty pad">resources.json is not built, so there is nothing to show here.</p>`;
+    el.innerHTML = `<p class="adv-empty pad">资源数据暂不可用。</p>`;
     return {};
   }
   const types = res.types;
@@ -75,7 +82,7 @@ export function mount(ctx) {
     { label: "Mapped power", value: mw(totalMW), sub: `${int(sites)} sites` },
     { label: "Mines", value: int(groups.find((g) => g.id === "mines")?.types.reduce((a, t) => a + (nat[t]?.count || 0), 0) || 0), sub: "above size thresholds" },
     { label: "Shale plays", value: int((nat.oil?.count || 0) + (nat.gas?.count || 0)), sub: "oil & gas hexes" },
-  ]) + `<p class="adv-callout">${esc(res.summary?.note || "Totals of the mapped sites only.")}</p>`;
+  ]) + `<p class="adv-callout">${esc(energySummaryNote(app.data.nation.country, res.summary?.note))}</p>`;
 
   // --- national mix ---------------------------------------------------------------------------------------------
   const mixBody = section(el, { title: "The national power mix", kicker: "Mapped sites above thresholds", note: "Capacity of the power sites on the map, by type. Small plants are not mapped, so this is <b>not</b> the country's total generating capacity: it shows where the large sites are and what they run on." });
@@ -203,14 +210,14 @@ export function mount(ctx) {
     const src = data.source(ty.source);
     const total = fin(s.value) ? (ty.unit === "MW" ? mw(s.value) : `${count3(s.value)} ${ty.unit}`) : ty.unit === "km² play area" ? "areas not additive" : "";
     return `<div class="adv-explain" style="--cc:${esc(ty.color)}"><span class="ic">${glyph(ty, 22)}</span><div>
-      <b>${esc(ty.name)}</b> <span class="sub">${int(s.count || 0)} mapped${total ? ` · ${esc(total)}` : ""} · measured in ${esc(ty.unit)}</span>
-      <p>${esc(ty.description)}</p><span class="src">Source: ${esc(src ? `${src.title} (${src.vintage || src.publisher})` : ty.source)}</span></div></div>`;
+      <b>${esc(ty.name)}</b> <span class="sub">${int(s.count || 0)} 条记录${total ? ` · ${esc(total)}` : ""} · 单位 ${esc(ty.unit ?? "不适用")}</span>
+      <p>${esc(resourceDescription(ty))}</p><span class="src">Source: ${esc(src ? `${src.title} (${src.vintage || src.publisher})` : ty.source)}</span></div></div>`;
   }).join("")}`).join("");
 
   el.insertAdjacentHTML("beforeend", app.data.nation.country === "CN" ? sourcesHtml(data, ["wri_power", "usgs_mrds"], [
     "WRI 仅展示容量 ≥500 MW 的中国设施；汇总不是省级或全国总装机。容量 MW 与历史 GWh 不混用。",
-    "WRI 的 2013–2017 估计发电量与 2013–2019 报告发电量分列；缺失为 null，位置/燃料可能为估计。",
-    "MRDS 是矿床/地点记录，不是运营矿山或生产；value=null，记录数不是产量。",
+    "WRI 的 2013–2017 估计发电量与 2013–2019 报告发电量分列；暂缺项目显示“暂无数据”，位置/燃料可能为估计。",
+    "MRDS 展示矿床与地点记录，不提供产量数值；记录数不能当作产量。",
     "页岩、油气管线和军事点位保持不可用，不用装饰图标补空。",
   ]) : sourcesHtml(data, ["eia_860m", "eia_coal", "msha_mines", "eia_shale_plays"], [
     "Only sites above each type's threshold are mapped (e.g. gas plants of 1,500 MW or more, wind clustered per hex at 500 MW or more), so totals are <b>not</b> state or national capacity.",
@@ -224,7 +231,7 @@ export function mount(ctx) {
     rMax: 24,
     tip: (b) => {
       const it = b.it, t = typeById.get(it.type);
-      return `<b>${esc(it.name)}</b><br>${esc(t.name)} · <b>${esc(mw(it.value))}</b>${it.state ? ` · ${esc(it.state)}` : ""}${it.detail ? `<br><span class="sub">${esc(it.detail)}</span>` : ""}`;
+      return `<b>${esc(it.name)}</b><br>${esc(t.name)} · <b>${esc(mw(it.value))}</b>${it.state ? ` · ${esc(it.state)}` : ""}${it.detail ? `<br><span class="sub">${esc(recordText(it.detail))}</span>` : ""}`;
     },
     onHover: (b) => table.setHot(b ? b.key : null),
     onClick: (b) => { table.setHot(b.key); flyTo(b.it); },
@@ -259,7 +266,7 @@ export function mount(ctx) {
       ? `<span class="adv-fchip">State: <b>${esc(states[sIdx]?.name || st.state)}</b> · ${int(vis.length)} sites<button type="button" data-clear-state aria-label="Clear the state filter">✕</button></span>`
       : "";
     const r = (v) => 24 * Math.sqrt(v / vMax);
-    legendBox.innerHTML = sizeLegend([250, 1000, 4000].filter((v) => v <= vMax * 1.2), r, (v) => `${int(v)} MW`, "Circle area = capacity");
+    legendBox.innerHTML = sizeLegend([250, 1000, 4000].filter((v) => v <= vMax * 1.2), r, (v) => `${int(v)} MW`, "圆面积表示装机容量");
     mixBars.setSelected(st.on.size === 1 ? [...st.on][0] : null);
     if (syncHash) app.hash.update();
   }
