@@ -19,7 +19,7 @@ MP4 = Path(os.environ.get("CHINACIV_FINAL_SHOWCASE_MP4", OUT / "chinaciv-promo-v
 PREVIEW = Path(os.environ.get("CHINACIV_FINAL_SHOWCASE_PREVIEW_MP4", OUT / "chinaciv-promo-v2-final-preview-1080p.mp4")).resolve()
 REPORT = Path(os.environ.get("CHINACIV_FINAL_SHOWCASE_VERIFY_REPORT", OUT / "verification.json")).resolve()
 MANIFEST = OUT / "manifest.json"
-PRODUCT_BASELINE = "a444d2674fb0a6260e6cf94cb33e34ef17fe701e"
+PRODUCT_BASELINE = "38cfd1845eb67cf492777e11f3e16d30ed302f72"
 
 
 def sha256(path: Path) -> str:

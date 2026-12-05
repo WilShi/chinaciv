@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = path.resolve(ROOT, "..");
 const DEV = path.join(ROOT, "web/dev/final-showcase");
 const OUT = path.resolve(process.env.CHINACIV_OUT || "/home/node/.openclaw/workspace/outputs/chinaciv/promo-v2-final");
-const PRODUCT_BASELINE = "0011a9bd6f597e2b807f2dd560c04b96334cfa4e";
+const PRODUCT_BASELINE = "38cfd1845eb67cf492777e11f3e16d30ed302f72";
 const MP4_NAME = "chinaciv-promo-v2-final-1080p.mp4";
 const PREVIEW_NAME = "chinaciv-promo-v2-final-preview-1080p.mp4";
 const storyboard = JSON.parse(await readFile(path.join(DEV, "storyboard.json"), "utf8"));
@@ -263,7 +263,7 @@ async function visibleResource(page) {
       if (cx < 20 || cx > innerWidth - 20 || cy < 80 || cy > innerHeight - 100) continue;
       for (let dy = -40; dy <= 40; dy += 8) for (let dx = -40; dx <= 40; dx += 8) {
         const x = Math.round(cx + dx), y = Math.round(cy + dy), hit = app.hitResource(x, y);
-        if (hit?.id === item.id && document.elementFromPoint(x, y)?.id === "map") return { id: item.id, name: item.name, source: item.source, x, y };
+        if (hit?.id === item.id && document.elementFromPoint(x, y)?.id === "map") return { id: item.id, name: item.name, source: item.source, state: item.state, x, y };
       }
     }
     return null;

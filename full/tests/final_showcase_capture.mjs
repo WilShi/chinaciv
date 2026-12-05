@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const SOURCE_HEAD = "3cf113e66a8ec4422b512343e272d47b43592529";
+export const SOURCE_HEAD = "38cfd1845eb67cf492777e11f3e16d30ed302f72";
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const NANJING = "ne-1159151385";
 const SHANGHAI = "ne-1159151605";
@@ -222,7 +222,7 @@ export const SCENARIOS = [
   {
     id: "resources-map", file: "05-resources-map.jpg", path: "/#at=1436,2129,-0.02&advisor=energy&filter=coal_plant%40500",
     description: "Energy Advisor 的燃煤电厂 ≥500 MW 过滤、真实记录表与全国资源地图联动。",
-    requiredText: ["燃煤电厂", "≥ 500 MW", "WRI", "Circle area = capacity"],
+    requiredText: ["燃煤电厂", "≥ 500 MW", "WRI", "圆面积表示装机容量"],
     async prepare(page) {
       await page.waitForFunction(() => window.__app.advisors?.current === "energy" && document.querySelectorAll(".adv-explain").length === 7);
       await page.locator(".adv-chip[data-key=coal_plant]").scrollIntoViewIfNeeded();
