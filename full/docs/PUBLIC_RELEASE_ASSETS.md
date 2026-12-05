@@ -1,0 +1,71 @@
+# ChinaCiv V2.1 public Release asset preflight
+
+## Status and boundary
+
+This is a reproducible **local dry run**, not a Release and not publication approval. Its status is `held-for-user-confirmation-rights-clearance-and-final-head-reaudit`, with `userApproved=false`. No network, push, Release, repository-visibility or deployment operation is implemented or performed.
+
+The preview MP4, video-only intermediate, original WAV and raw operational evidence are deliberately excluded from the final asset set. A successful local decode does not replace the required post-upload Release Asset API readback and full decode.
+
+## Run locally
+
+Requirements are Python 3, Git, real `ffprobe` and real `ffmpeg`. The Python implementation uses the standard library. Substitute the angle-bracket placeholders before running:
+
+```bash
+python3 scripts/prepare_public_release.py \
+  --repository . \
+  --media-dir "<media-dir>" \
+  --output-dir "<output-dir>" \
+  --source-head d4a6b4cf06c551130d5de05d30dfefa70d47d9c4
+```
+
+- `<media-dir>` contains the accepted V2.1 master, `manifest.json`, `verification.json`, SRT and ASS.
+- `<output-dir>` must be new or empty. A nonempty directory, file or symlink is refused. Output is built in a sibling temporary directory and moved into place only after all checks pass; there is no overwrite mode.
+- `--source-head` is the explicit commit used for source archive Git blob reads. It is distinct from the media's product checkpoint, `38cfd1845eb67cf492777e11f3e16d30ed302f72`.
+- The integrator must rebuild the archive and rerun all audits at the actual integrated final HEAD after accepted tooling commits. The hash below belongs only to this fixed-baseline dry run.
+
+The tool validates the 44,213,062-byte master and SHA-256 `c449f81c0d23630b0e6b0cb1eae7b348e6b777ea372048550d6a72580acfbd05`, then uses `ffprobe -count_frames` to require 158.000 seconds, 1920×1080, 30 fps, 4,740 frames, H.264 High/yuv420p and AAC-LC 48 kHz stereo. FFmpeg must decode the complete audio and video streams with `-xerror` and empty error output. Both subtitle formats must contain the accepted 43 cues.
+
+## Generated layout
+
+`<output-dir>/assets/` is the bounded public/uploadable candidate set. `<output-dir>/local-release-plan.json` is local-only and contains absolute input paths, all six exact asset hashes and the pending readback checklist. `<output-dir>/evidence/` and `<output-dir>/logs/` retain local probe, decode, archive and command evidence. Raw `manifest.json`, `verification.json`, `operations.jsonl` and other source evidence are read-only inputs and are never copied into the public set.
+
+| Final asset name | Bytes | SHA-256 |
+|---|---:|---|
+| `chinaciv-final-showcase-1080p.mp4` | 44,213,062 | `c449f81c0d23630b0e6b0cb1eae7b348e6b777ea372048550d6a72580acfbd05` |
+| `chinaciv-final-showcase.zh-CN.srt` | 3,526 | `c989d56a9e8436547ee6569ad293fefee0b2f8d030ec4c4e1fba614808fd94e8` |
+| `chinaciv-final-showcase.zh-CN.ass` | 4,803 | `ab4e8798c8f7e355947cb3fafee31c5d80bb842f25af9e226b0ad85b58bce594` |
+| `chinaciv-final-showcase-verification.json` | 3,214 | `2da76d5dad081e8ea1544ffa30b9f0fd7a21f96461c98145b62fbf465d1052c6` |
+| `chinaciv-final-showcase-manifest.json` | 8,322 | `edf914886e2c32942d857a106fa309dea4b77f9697f5e085ba9ab1f2db3a2911` |
+| `chinaciv-final-showcase-source.zip` | 43,784 | `b6ceb5fdc3a28ce83444c25840c3b1177a1f17dab6b17cf54d578efe4d9ddd02` |
+
+The public manifest lists the other five assets; the local plan additionally records the public manifest's own exact size and hash, avoiding an impossible self-referential hash.
+
+## Source archive contract
+
+The dry-run ZIP has 15 sorted, safe relative members: the ten capture, verification, visible-copy and storyboard/score sources identified by the accepted media manifest, plus root `LICENSE`/`NOTICE`, `full/LICENSE`, and the full package manifest/lockfile. It contains no production caches, arbitrary raw data, preview/intermediate media or operational logs.
+
+Members are read from the explicit Git commit rather than the mutable working tree. ZIP timestamps are fixed at 1980-01-01, file modes and compression settings are stable, and every member is read back with CRC verification. Original and archived SHA-256 values are both recorded. Four source files contain an internal default media output path at this baseline; only the exact supplied media-directory string is replaced with `out/promo-v2-final`, and those changed member hashes are explicit. Any other internal path, credential-like value or signed URL fails the build. `CHINACIV_OUT` remains available for selecting a capture output directory.
+
+## Verification and remaining operations
+
+The real fixed-baseline run passed exact identity, probe, complete local decode, subtitles, source CRC/readback and public path/credential scans. The minimal public summary preserves the existing 78 media checks, 43 subtitle cues, 39 visible-text snapshots and 26/26 keyframes without publishing raw evidence. Verification completed with 18 focused tests, 17 public-document tests and 50 root-discovery tests passing; `git diff --check`, the three-file scope check, public credential/path scan and nonempty-output refusal also passed.
+
+Run the focused and root checks with:
+
+```bash
+python3 -m unittest tests.test_public_release_assets -v
+python3 -m unittest tests.test_public_docs -v
+python3 -m unittest discover -s tests -p 'test*.py' -v
+git diff --check
+```
+
+The following remain **PENDING**, not PASS:
+
+1. 文博's confirmation of the exact V2.1 content.
+2. DataV original/derived geometry and official/secondary source-cache redistribution clearance, including inherited video/screenshot obligations.
+3. Source archive rebuild and full-history/current-tree/asset re-audit at the actual final integrated HEAD.
+4. Remote repository/ref/scope and final CI verification by the authorized integrator.
+5. For every uploaded asset, Release Asset API download and exact byte/SHA-256 comparison; for the master, a second complete decode of that readback.
+6. After authorized publication, anonymous Release and download verification.
+
+No successful local step clears these holds or authorizes an external mutation.
