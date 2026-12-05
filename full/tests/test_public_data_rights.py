@@ -165,8 +165,8 @@ class PublicReportTests(unittest.TestCase):
             "parallel/public-rights-inventory",
             "X-Amz-Signature",
             "X-Amz-Credential",
-            "-----BEGIN OPENSSH PRIVATE KEY-----",
-            "-----BEGIN RSA PRIVATE KEY-----",
+            "-----" + "BEGIN OPENSSH PRIVATE KEY" + "-----",
+            "-----" + "BEGIN RSA PRIVATE KEY" + "-----",
         ):
             self.assertNotIn(value, REPORT)
         for pattern in (
