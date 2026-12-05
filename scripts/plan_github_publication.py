@@ -54,6 +54,7 @@ STEP_IDS = (
 PASS = "PASS"
 BLOCK = "BLOCK"
 PENDING = "PENDING"
+READY = "READY"
 
 
 class PlanError(RuntimeError):
@@ -225,13 +226,15 @@ def load_assets(asset_plan: dict[str, Any]) -> tuple[list[dict[str, Any]], str]:
     require(post_decode.get("status") == PENDING, "post-upload master decode must remain pending")
 
     approval = asset_plan.get("userApproval", {})
+    approval_scope = approval.get("scope", "")
     approval_passes = (
         asset_plan.get("userApproved") is True
         and bool(approval.get("approvedAt"))
         and approval.get("masterSha256") == assets[0]["sha256"]
         and _valid_sha(approval.get("previewSha256"))
         and approval.get("previewSha256") != approval.get("masterSha256")
-        and "third-party rights" in approval.get("scope", "")
+        and "V2.1" in approval_scope
+        and "third-party rights" in approval_scope
     )
     return assets, PASS if approval_passes else PENDING
 
@@ -268,19 +271,31 @@ def build_gates(
     workflow = preflight.get("workflowPushReadiness", {})
     observed_scopes = workflow.get("observedScopes", [])
     preflight_passes = (
-        preflight.get("status") == PASS
-        and preflight.get("targetRepository", REPOSITORY) == REPOSITORY
+        preflight.get("status") == READY
+        and preflight.get("targetRepository") == REPOSITORY
+        and preflight.get("network", {}).get("status") == "CONNECTED"
+        and preflight.get("http", {}).get("status") == "RESPONSES_CLASSIFIED"
+        and preflight.get("authentication", {}).get("ghAuthenticated") is True
         and repository.get("fullName") == REPOSITORY
         and repository.get("defaultBranch") == BRANCH
         and repository.get("private") is True
+        and repository.get("source") == "authenticated_api"
+        and repository.get("identityMatches") is True
+        and repository.get("defaultBranchMatches") is True
+        and repository.get("permissions", {}).get("push") is True
+        and workflow.get("repositoryPushPermission") is True
     )
     scopes_pass = (
-        workflow.get("ready") is True
+        workflow.get("status") == READY
+        and workflow.get("ready") is True
         and all(scope in observed_scopes for scope in ("repo", "workflow"))
-        and workflow.get("ciBypassOrDeletion", "FORBIDDEN") == "FORBIDDEN"
+        and workflow.get("repoScope") == "SATISFIED"
+        and workflow.get("workflowScope") == "SATISFIED"
+        and bool(workflow.get("scopeSource"))
+        and workflow.get("ciBypassOrDeletion") == "FORBIDDEN"
     )
-    preflight_status = PASS if preflight_passes else _status(preflight.get("status"))
-    scope_status = PASS if scopes_pass else _status(workflow.get("status"))
+    preflight_status = PASS if preflight_passes else (BLOCK if preflight.get("status") == BLOCK else PENDING)
+    scope_status = PASS if scopes_pass else (BLOCK if workflow.get("status") == BLOCK else PENDING)
 
     gates = [
         _gate("exact-v21-user-approval", video_status, "Exact V2.1 master/preview approval only; inherited third-party rights remain separate.", str(asset_path)),

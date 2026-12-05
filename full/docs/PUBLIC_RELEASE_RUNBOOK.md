@@ -23,13 +23,14 @@
 
 ## 离线生成与 focused tests
 
-在分配的 worktree 根目录运行。`WORKSPACE` 是该 worktree 上两级的工作区；所有输入均只读，`generated-plan.json` 必须不存在，符号链接和覆盖写入会被拒绝。
+在分配的 worktree 根目录运行。`WORKSPACE` 是该 worktree 上两级的工作区；所有输入均只读，`generated-plan.json` 必须不存在，符号链接和覆盖写入会被拒绝。每次执行都要选择一个新的独立输出目录，不得覆盖 fanout 或既有审计证据；执行前替换下面的 `<new-publication-plan-audit>` 占位。
 
 ```bash
 REPO="$(git rev-parse --show-toplevel)"
 cd "$REPO"
 WORKSPACE="$(cd "$REPO/../.." && pwd)"
-OUT="$WORKSPACE/outputs/chinaciv/publication/fanout/public-release-plan"
+OUT="$WORKSPACE/outputs/chinaciv/publication/final-audits/<new-publication-plan-audit>"
+test ! -e "$OUT"
 
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/plan_github_publication.py \
   --workflow .github/workflows/ci.yml \
@@ -59,9 +60,11 @@ git diff --check
 
 ## 不可绕过的顺序与 gate 规则
 
-`steps` 是严格线性 DAG：除第一步外，每步 `dependsOn` 必须恰好是上一驱步骤；每步还必须包含三个全局 gate：`exact-v21-user-approval`、`public-redistribution-rights`、`final-integrated-head-reaudit`。每步记录 `mutationCategory`、`externalMutation`、`requiredGates`、`unsatisfiedGates` 和 `producesGates`，且 `performed=false`。
+`steps` 是严格线性 DAG：除第一步外，每步 `dependsOn` 必须恰好是上一步骤；每步还必须包含三个全局 gate：`exact-v21-user-approval`、`public-redistribution-rights`、`final-integrated-head-reaudit`。每步记录 `mutationCategory`、`externalMutation`、`requiredGates`、`unsatisfiedGates` 和 `producesGates`，且 `performed=false`。
 
 只有上一依赖已经产生对应证据且全部 `requiredGates=PASS`，该步骤才可由后续获授权执行者考虑执行。任一权利 `BLOCK`/非 PASS、依赖缺失或证据不符都使计划不可 ready。生成器和 focused tests 会拒绝删除全局 gate、跳过前序证据、调换顺序或伪造 ready/status。
+
+只读预检生产器的真实成功状态是 `READY`，不是 `PASS`。生成器只在网络/HTTP、认证身份、精确私有仓库、`main`、authenticated API push grant，以及实测 `repo`/`workflow` scope 字段全部为肯定证据时，才把两个远程输入 gate 映射为内部 `PASS`；`READY` 与任一字段矛盾时保持 `PENDING`，显式 `BLOCK` 仍为 `BLOCK`。精确 V2.1 批准还必须同时在 scope 中声明 `V2.1` 和第三方权利边界，其他版本或泛化批准不能通过。
 
 | 顺序 | Step ID / mutationCategory | 必须留下的结果 |
 |---:|---|---|

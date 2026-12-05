@@ -120,10 +120,22 @@ class PublicationPlanTests(unittest.TestCase):
     @staticmethod
     def preflight_fixture():
         return {
+            "schemaVersion": 1,
+            "scope": "github-readonly-publication-preflight",
             "status": "BLOCK",
             "targetRepository": planner.REPOSITORY,
             "network": {"status": "BLOCK"},
-            "repository": {"fullName": None, "defaultBranch": None, "private": None},
+            "http": {"status": "BLOCK"},
+            "authentication": {"ghAuthenticated": False, "authenticatedAccount": None},
+            "repository": {
+                "fullName": None,
+                "defaultBranch": None,
+                "private": None,
+                "source": None,
+                "identityMatches": None,
+                "defaultBranchMatches": None,
+                "permissions": {},
+            },
             "workflowPushReadiness": {
                 "status": "BLOCK",
                 "ready": False,
@@ -131,9 +143,38 @@ class PublicationPlanTests(unittest.TestCase):
                 "requiredScopes": ["repo", "workflow"],
                 "repoScope": "UNKNOWN",
                 "workflowScope": "UNKNOWN",
+                "scopeSource": None,
+                "repositoryPushPermission": None,
                 "ciBypassOrDeletion": "FORBIDDEN",
             },
         }
+
+    def make_preflight_ready(self):
+        self.preflight.update({
+            "status": "READY",
+            "network": {"status": "CONNECTED"},
+            "http": {"status": "RESPONSES_CLASSIFIED"},
+            "authentication": {"ghAuthenticated": True, "authenticatedAccount": "WilShi"},
+            "repository": {
+                "fullName": planner.REPOSITORY,
+                "defaultBranch": planner.BRANCH,
+                "private": True,
+                "source": "authenticated_api",
+                "identityMatches": True,
+                "defaultBranchMatches": True,
+                "permissions": {"push": True},
+            },
+        })
+        self.preflight["workflowPushReadiness"].update({
+            "status": "READY",
+            "ready": True,
+            "observedScopes": ["repo", "workflow"],
+            "repoScope": "SATISFIED",
+            "workflowScope": "SATISFIED",
+            "scopeSource": "authenticated repository API X-OAuth-Scopes",
+            "repositoryPushPermission": True,
+        })
+        self.write_fixtures()
 
     def write_fixtures(self):
         self.asset_path.write_text(json.dumps(self.asset_plan), encoding="utf-8")
@@ -170,6 +211,44 @@ class PublicationPlanTests(unittest.TestCase):
         self.workflow.write_text(self.ci_text().replace("on: [push, pull_request]", "on: [push]"), encoding="utf-8")
         with self.assertRaisesRegex(planner.PlanError, "both push and pull_request"):
             self.build()
+
+    def test_real_ready_preflight_schema_passes_both_remote_input_gates(self):
+        self.make_preflight_ready()
+        plan = self.build()
+        statuses = {gate["id"]: gate["status"] for gate in plan["gates"]}
+        self.assertEqual("PASS", statuses["github-readonly-preflight"])
+        self.assertEqual("PASS", statuses["repo-and-workflow-scopes"])
+        self.assertFalse(plan["ready"])
+        self.assertEqual("BLOCKED", plan["status"])
+
+    def test_preflight_contradictions_and_missing_push_evidence_fail_closed(self):
+        mutations = (
+            ("legacy overall PASS", "github-readonly-preflight", lambda evidence: evidence.update(status="PASS")),
+            ("unauthenticated", "github-readonly-preflight", lambda evidence: evidence["authentication"].update(ghAuthenticated=False)),
+            ("anonymous repository", "github-readonly-preflight", lambda evidence: evidence["repository"].update(source="anonymous_api")),
+            ("repository push denied", "github-readonly-preflight", lambda evidence: evidence["repository"]["permissions"].update(push=False)),
+            ("workflow push denied", "github-readonly-preflight", lambda evidence: evidence["workflowPushReadiness"].update(repositoryPushPermission=False)),
+            ("legacy workflow PASS", "repo-and-workflow-scopes", lambda evidence: evidence["workflowPushReadiness"].update(status="PASS")),
+            ("workflow scope missing", "repo-and-workflow-scopes", lambda evidence: evidence["workflowPushReadiness"].update(workflowScope="MISSING")),
+            ("CI bypass marker absent", "repo-and-workflow-scopes", lambda evidence: evidence["workflowPushReadiness"].pop("ciBypassOrDeletion")),
+        )
+        for name, gate_id, mutate in mutations:
+            with self.subTest(name):
+                self.make_preflight_ready()
+                mutate(self.preflight)
+                self.write_fixtures()
+                plan = self.build()
+                statuses = {gate["id"]: gate["status"] for gate in plan["gates"]}
+                self.assertNotEqual("PASS", statuses[gate_id])
+                self.assertFalse(plan["ready"])
+
+    def test_exact_v21_approval_rejects_other_version_scope(self):
+        self.asset_plan["userApproval"]["scope"] = "Exact V2.0 content and visual approval only; third-party rights remain separate"
+        self.write_fixtures()
+        plan = self.build()
+        approval = next(gate for gate in plan["gates"] if gate["id"] == "exact-v21-user-approval")
+        self.assertEqual("PENDING", approval["status"])
+        self.assertFalse(plan["ready"])
 
     def test_rights_block_cannot_become_ready_even_if_every_other_gate_passes(self):
         plan = self.build()
