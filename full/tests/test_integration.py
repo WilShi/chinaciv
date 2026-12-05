@@ -10,12 +10,75 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pipeline.build.cities import validate_required_cities
+from pipeline.build.cities import select_cities, validate_required_cities
 from _support import requires_full_local_build
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT.parent / "data" / "raw"
 OFFLINE_BUILD_TIMEOUT_SECONDS = 7200
+
+
+class CitySelectionTest(unittest.TestCase):
+    @staticmethod
+    def place(ne_id, population=100, scalerank=1):
+        return {"properties": {"ne_id": ne_id, "pop_max": population, "scalerank": scalerank}}
+
+    @staticmethod
+    def ids(places):
+        return [f'ne-{place["properties"]["ne_id"]}' for place in places]
+
+    def test_required_below_cutoff_displaces_lowest_non_required(self):
+        ordered = [
+            self.place("1", 100),
+            self.place("2", 90),
+            self.place("1159149797", 80),
+            self.place("3", 70),
+            self.place("1159146879", 60),
+        ]
+        selected = select_cities(ordered, 4)
+        self.assertEqual(self.ids(selected), ["ne-1", "ne-2", "ne-1159149797", "ne-1159146879"])
+        self.assertNotIn("ne-3", self.ids(selected))
+
+    def test_exact_requested_count_and_no_duplicates(self):
+        ordered = [self.place(str(rank), 100 - rank) for rank in range(1, 7)]
+        ordered[4] = self.place("1159149797", 96)
+        ordered[5] = self.place("1159146879", 95)
+        selected = select_cities(ordered, 5)
+        ids = self.ids(selected)
+        self.assertEqual(len(selected), 5)
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(ids, ["ne-1", "ne-2", "ne-3", "ne-1159149797", "ne-1159146879"])
+
+    def test_ties_retain_scalerank_and_ne_id_order(self):
+        places = [
+            self.place("20", 100, 2),
+            self.place("1159149797", 100, 2),
+            self.place("3", 100, 1),
+            self.place("1159146879", 100, 2),
+            self.place("9", 100, 0),
+        ]
+        ordered = sorted(places, key=lambda place: (
+            -place["properties"]["pop_max"],
+            place["properties"]["scalerank"] if place["properties"]["scalerank"] is not None else 99,
+            str(place["properties"]["ne_id"]),
+        ))
+        selected = select_cities(ordered, 3)
+        self.assertEqual(self.ids(selected), ["ne-9", "ne-1159146879", "ne-1159149797"])
+
+    def test_already_included_required_places_preserve_original_top_n(self):
+        ordered = [
+            self.place("1159149797", 100),
+            self.place("1", 90),
+            self.place("1159146879", 80),
+            self.place("2", 70),
+            self.place("3", 60),
+        ]
+        self.assertEqual(select_cities(ordered, 4), ordered[:4])
+
+    def test_limit_below_available_required_places_fails_explicitly(self):
+        ordered = [self.place("1"), self.place("1159149797"), self.place("1159146879")]
+        with self.assertRaisesRegex(ValueError, "city limit 1 is below the 2 available required cities"):
+            select_cities(ordered, 1)
 
 
 class IntegrationTest(unittest.TestCase):

@@ -31,6 +31,27 @@ REQUIRED_CITIES = {
 RANK_KEYS = ["population", "gdp", "gdp_per_capita", "growth", *YIELD_KEYS]
 
 
+def select_cities(ordered, limit):
+    if len(ordered) < limit:
+        raise ValueError("fewer unique China places than the required city limit")
+    required = [place for place in ordered if f'ne-{place["properties"]["ne_id"]}' in REQUIRED_CITIES]
+    if len(required) > limit:
+        raise ValueError(f"city limit {limit} is below the {len(required)} available required cities")
+    selected = []
+    non_required_count = 0
+    non_required_limit = limit - len(required)
+    for place in ordered:
+        is_required = f'ne-{place["properties"]["ne_id"]}' in REQUIRED_CITIES
+        if is_required:
+            selected.append(place)
+        elif non_required_count < non_required_limit:
+            selected.append(place)
+            non_required_count += 1
+        if len(selected) == limit:
+            break
+    return selected
+
+
 def validate_required_cities(cities):
     for city_id, required in REQUIRED_CITIES.items():
         rows = [city for city in cities if city["id"] == city_id]
@@ -84,11 +105,10 @@ def build():
         -place["properties"]["pop_max"], place["properties"].get("scalerank") if place["properties"].get("scalerank") is not None else 99,
         str(place["properties"]["ne_id"]),
     ))
-    if len(ordered) < CITY_LIMIT:
-        raise ValueError("fewer unique China places than the required city limit")
+    selected = select_cities(ordered, CITY_LIMIT)
     cities = []
     taken = set()
-    for place in ordered[:CITY_LIMIT]:
+    for place in selected:
         p = place["properties"]
         ne_id = str(p["ne_id"])
         lon, lat = place["coordinates"]
