@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import tomllib
 import unittest
 import urllib.request
 from pathlib import Path
@@ -127,6 +128,12 @@ class Phase6ATest(unittest.TestCase):
             except subprocess.TimeoutExpired:
                 process.kill()
                 process.communicate(timeout=5)
+
+    def test_pillow_is_declared_for_media_verifiers(self):
+        with (ROOT / "pyproject.toml").open("rb") as source:
+            project = tomllib.load(source)
+        dev_dependencies = project["project"]["optional-dependencies"]["dev"]
+        self.assertIn("Pillow>=12,<13", dev_dependencies)
 
     def test_runtime_scripts_have_no_author_workspace_paths(self):
         offenders = []
