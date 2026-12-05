@@ -18,7 +18,7 @@
 
 - Release：`https://github.com/WilShi/chinaciv/releases/tag/chinaciv-final-showcase-v1`
 - Asset：`chinaciv-final-showcase-1080p.mp4`
-- 当前用户向成片与本地验收：[PROMO_V2_REPORT.md](../full/docs/PROMO_V2_REPORT.md)
+- 当前用户向成片与本地验收：[PROMO_V2_FINAL_REPORT.md](../full/docs/PROMO_V2_FINAL_REPORT.md)（本地技术、文案和视觉审查通过，等待文博最终确认）
 - 旧版制作记录（仅作历史，不是发布候选）：[FINAL_SHOWCASE_VIDEO.md](../full/docs/FINAL_SHOWCASE_VIDEO.md)
 - 截图与清单：[GALLERY.md](GALLERY.md) 和 [showcase manifest](media/showcase/manifest.json)
 
@@ -47,7 +47,7 @@
 - [Phase 6B：按需数据、HTTP 与移动验收](../full/docs/PHASE6B_REPORT.md)
 - [Phase 6C：产品接缝与交付边界](../full/docs/PHASE6C_REPORT.md)
 - [最终 20 张截图独立审计](../full/docs/FINAL_SHOWCASE_SCREENSHOTS.md)
-- [V2 用户向最终视频制作与验收](../full/docs/PROMO_V2_REPORT.md)
+- [V2.1 用户向最终视频制作与本地验收](../full/docs/PROMO_V2_FINAL_REPORT.md)
 - [旧 V1 视频制作记录](../full/docs/FINAL_SHOWCASE_VIDEO.md)
 - [公开文档专项验收](../full/docs/PUBLIC_DOCS_REPORT.md)
 
@@ -76,5 +76,7 @@
 ### 早期阶段与媒体
 
 [Phase 1](../full/docs/PHASE1_REPORT.md) · [Phase 2](../full/docs/PHASE2_REPORT.md) · [Phase 3](../full/docs/PHASE3_REPORT.md) · [Phase 4A](../full/docs/PHASE4A_REPORT.md) · [Phase 4B](../full/docs/PHASE4B_REPORT.md) · [4B Defence](../full/docs/PHASE4B_DEFENCE_REPORT.md) · [4B Ports](../full/docs/PHASE4B_PORTS_REPORT.md) · [预告片发布与媒体验收](../full/docs/TRAILER_RELEASE_REPORT.md)。
+
+早期宣传视频记录：[内容终审未通过的 V2](../full/docs/PROMO_V2_REPORT.md) · [V1](../full/docs/FINAL_SHOWCASE_VIDEO.md)。它们只保留当时证据，不是当前发布候选或公开操作说明。
 
 完整历史文件也可浏览 [full/docs](../full/docs/)。验收报告中的本地通过结果不等于远程 CI，阶段完成不等于全国数据、完整游戏、公开地图合规或公开部署完成。

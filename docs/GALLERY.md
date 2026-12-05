@@ -64,18 +64,20 @@
 
 ## 视频
 
-### 中文长介绍视频 V2（内容终审未通过，V2.1 重录中）
+### 中文长介绍视频 V2.1（本地验收通过，等待文博确认）
 
-V2 的十三个章节覆盖全国的导航/搜索、主题透镜、土地覆盖、资源地图、City View 比较与人口背景、Explorer 筛选/散点/CSV、Almanac、Advisor/报告、分享下载、390×844 移动探索、主题回顾与品牌收束。43 条新字幕已改为面向使用者的功能引导，旧版开发画廊、性能诊断和技术边界章节已移除；但终审发现真实产品 UI 内仍出现 `null / 待接入`、Phase 标记、内部字段和文件名，因此**本版不作为最终宣传内容，也未发送给文博验收**。
+V2.1 的十三个章节覆盖全国导航/搜索、主题透镜、土地覆盖、资源地图、City View 比较与人口背景、Explorer 筛选/散点/CSV、Almanac、Advisor/报告、分享下载、390×844 移动探索、主题回顾与品牌收束。实际产品 UI 的内部话术已清理，视频与 20 张展示 JPEG 均从同一产品检查点重新采集。
 
 - **158.000 秒 / 4,740 帧 / 30 fps / 1920×1080**
 - H.264 High/yuv420p + AAC-LC 48 kHz 立体声；43 条简体中文字幕与原创章节同步合成音轨
-- 技术媒体验收 **76/76 PASS**：完整解码、黑帧、Fast Start、帧差异性、逐章 UI/map 对账、字幕、下载内容与响度均通过
-- 内容审查：43 条字幕通过；26 张最终 MP4 关键帧已逐组检查，因真实 UI 内部话术而判定 **FAIL**，不能用技术 PASS 代替内容验收
-- 响度 −16.20 LUFS / −3.00 dBTP；V2 主文件 44,851,284 bytes；SHA-256 `4367bb5324273f07442ebf335f01c91435e2165a48056578690ca4cf4b609837`
-- [V2 制作与技术验收报告](../full/docs/PROMO_V2_REPORT.md) · [当前审查状态](media/showcase/final-video-manifest.json) · [旧 V1 历史记录](../full/docs/FINAL_SHOWCASE_VIDEO.md)
+- 独立媒体验收 **78/78 PASS**：主文件与预览完整解码、黑帧、Fast Start、帧差异性、逐章 UI/map 对账、字幕、下载内容与响度均通过
+- 内容审查：43/43 条字幕、39/39 组 DOM/Canvas 文案快照及 26/26 张最终 MP4 关键帧通过
+- 输出响度 −15.78 LUFS / −2.76 dBTP；主文件 44,213,062 bytes；SHA-256 `c449f81c0d23630b0e6b0cb1eae7b348e6b777ea372048550d6a72580acfbd05`
+- [V2.1 最终本地验收报告](../full/docs/PROMO_V2_FINAL_REPORT.md) · [当前媒体与审查清单](media/showcase/final-video-manifest.json) · [旧 V1 历史记录](../full/docs/FINAL_SHOWCASE_VIDEO.md)
 
-V2 本地文件位于 `outputs/chinaciv/promo-v2/chinaciv-promo-v2-1080p.mp4`，仅作为返工证据保留。V2.1 正在清理真实产品 UI 文案并完整重录到独立输出目录；后续截图也须随最终 UI 重新采集。正式 Release 资产计划命名为 `chinaciv-final-showcase-1080p.mp4`，目标为公开开源仓库的 `chinaciv-final-showcase-v1`。只有新片完成技术/内容终审并经文博直接预览确认后，才会上传、执行 Asset API 字节/SHA 回读与上传后完整解码；当前尚未创建 Release 或声称远程可下载。
+V2.1 本地主文件位于 `outputs/chinaciv/promo-v2-final/chinaciv-promo-v2-final-1080p.mp4`，未直接提交到 Git 历史。预览 MP4 和四张关键帧已直接发送给文博，**当前尚未获得最终内容确认**。正式 Release 资产计划命名为 `chinaciv-final-showcase-1080p.mp4`，目标为公开开源仓库的 `chinaciv-final-showcase-v1`；只有文博确认后才会上传，并执行 Asset API 字节/SHA 回读、上传后完整解码与匿名访问核验。当前尚未创建 Release 或声称远程可下载。
+
+早期 V2 因真实 UI 仍含内部开发话术而未通过内容终审，仅作为返工历史保留，不是发布候选；参见 [V2 历史制作报告](../full/docs/PROMO_V2_REPORT.md)。
 
 ### 完整 1080p 预告片
 

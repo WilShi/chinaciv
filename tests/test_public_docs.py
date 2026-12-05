@@ -16,6 +16,7 @@ PUBLIC_DOCS = (
     "docs/GALLERY.md",
     "docs/OPEN_SOURCE.md",
     "full/docs/PUBLIC_DOCS_REPORT.md",
+    "full/docs/PROMO_V2_FINAL_REPORT.md",
     ".github/PULL_REQUEST_TEMPLATE.md",
 )
 ISSUE_TEMPLATES = (
@@ -191,7 +192,26 @@ class PublicReadmeTests(unittest.TestCase):
         self.assertIn("PHASE5BA_5BC_INTEGRATION.md", self.open_source)
         self.assertIn("FINAL_SHOWCASE_VIDEO.md", self.open_source)
         self.assertIn("PROMO_V2_REPORT.md", self.open_source)
+        self.assertIn("PROMO_V2_FINAL_REPORT.md", self.open_source)
         self.assertLess(len(self.readme), 30000)
+
+    def test_current_promo_report_and_user_review_status(self):
+        gallery = document("docs/GALLERY.md")
+        final_report = document("full/docs/PROMO_V2_FINAL_REPORT.md")
+        for text in (
+            "PROMO_V2_FINAL_REPORT.md",
+            "已送文博验收",
+            "仍等待最终内容确认",
+            "不声称视频已经公开上传或可下载",
+        ):
+            self.assertIn(text, self.readme)
+        self.assertNotIn("V2.1 正在清理", self.readme)
+        self.assertNotIn("内容返工中", self.readme)
+        self.assertIn("本地验收通过，等待文博确认", gallery)
+        self.assertIn("早期 V2", gallery)
+        self.assertIn("不是发布候选", gallery)
+        self.assertIn("尚未获得文博的最终内容确认", final_report)
+        self.assertIn("未上传 Release、未 push、未改变仓库可见性", final_report)
 
 
 class PublicCommunityFileTests(unittest.TestCase):

@@ -11,7 +11,7 @@
 
 ## 观看与预览
 
-**1080p 中文宣传视频（内容返工中）：** [发布目标 `chinaciv-final-showcase-v1`](https://github.com/WilShi/chinaciv/releases/tag/chinaciv-final-showcase-v1)，计划资产名为 `chinaciv-final-showcase-1080p.mp4`。V2 已完成 158 秒、13 章真实操作录屏，43 条用户向字幕和 76 项媒体技术检查通过；但 26 张关键帧终审发现真实产品 UI 仍含内部开发话术，因此该版**未交付用户、未作为最终成片**。V2.1 正在清理实际 UI 文案并完整重录，制作记录见 [V2 报告](full/docs/PROMO_V2_REPORT.md)。这是主流程待上传并验证的 Release 目标，上传前须完成新片终审并经用户确认，**本文不声称视频已经公开上传或可下载**。
+**1080p 中文宣传视频 V2.1（已送文博验收）：** [发布目标 `chinaciv-final-showcase-v1`](https://github.com/WilShi/chinaciv/releases/tag/chinaciv-final-showcase-v1)，计划资产名为 `chinaciv-final-showcase-1080p.mp4`。当前本地候选成片为 158 秒、13 章真实操作录屏；43 条用户向字幕、39 组 DOM/Canvas 文案快照、26 张关键帧及 78 项媒体检查均通过主线审查，20 张展示 JPEG 也已随同一产品检查点重新采集。制作与验收记录见 [V2.1 最终本地验收报告](full/docs/PROMO_V2_FINAL_REPORT.md)。这是主流程待上传并验证的 Release 目标。预览 MP4 和关键帧已直接发送给文博，**仍等待最终内容确认**；确认前不上传或公开，确认后还须核验远程 CI、Release 资产和匿名访问，**本文不声称视频已经公开上传或可下载**。
 
 **30 秒预告片：** [动态 GIF 预览](https://github.com/WilShi/chinaciv/releases/download/chinaciv-media-v1/chinaciv-preview.gif) · [1080p MP4](https://github.com/WilShi/chinaciv/releases/download/chinaciv-media-v1/chinaciv-trailer-1080p.mp4)。既有媒体的固定字节数、SHA-256 与恢复方式见下文“重建、媒体与上游源码”。
 
