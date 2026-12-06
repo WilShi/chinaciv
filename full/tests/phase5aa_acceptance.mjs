@@ -353,7 +353,7 @@ try {
   check("a 404 optional file is visibly unavailable, distinct from a rejected request", await fault.locator("[data-districts]").getAttribute("data-optional-state") === "unavailable"
     && (await fault.locator("[data-districts]").innerText()).includes("不可用") && await fault.evaluate(() => window.__app.dataStatus.districts === "unavailable"), await fault.locator("[data-districts]").innerText());
   check("the real production 500 request is visibly failed and never converted to zero or empty data", await fault.locator("[data-citizens]").getAttribute("data-optional-state") === "failed"
-    && await fault.locator("[data-citizens] [data-optional-error]").count() === 1 && (await fault.locator("[data-citizens]").innerText()).includes("请求失败")
+    && await fault.locator("[data-citizens] [data-optional-error]").count() === 1 && (await fault.locator("[data-citizens]").innerText()).includes("人口普查数据加载失败")
     && await fault.evaluate(() => window.__app.dataStatus.citizens === "failed" && window.__app.data.citizens === null), await fault.locator("[data-citizens]").innerText());
   cacheEvidence.fault = await fault.evaluate(async () => {
     const app = window.__app, failed = app.loadData("citizens"), missing = app.loadData("districts");

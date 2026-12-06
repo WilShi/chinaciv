@@ -177,7 +177,7 @@ ChinaCiv 新增代码采用 [MIT License](LICENSE)。项目改编自 Andrej Karp
 
 **MIT 只覆盖适用代码，不自动再授权数据、几何、NBS/普查图片、截图、视频或其他第三方内容。** Natural Earth、NBS/中国统计出版社、ESA WorldCover/Copernicus、WRI、USGS、OurAirports、CAAC、DataV/阿里云及二手表整理者各自权利与条款仍然适用。WorldCover 等 CC BY 数据需要保留其要求的署名。
 
-逐项证据、派生产物影响和发布前所需行动见[公开数据与媒体权利清单](full/docs/PUBLIC_DATA_RIGHTS.md)。该清单作为历史证据保持 **BLOCK** 记录，不改写；本地技术验收或文博对视频的确认都不会自动解除第三方权利限制。2026-12-06 所有者已记录[公开发布决定](docs/OWNER_PUBLICATION_CLEARANCE.md)：源码仓库按原样公开，第三方权利风险由所有者承担并在此披露；视频 Showcase Release 暂缓。
+逐项证据、派生产物影响和发布前所需行动见[公开数据与媒体权利清单](full/docs/PUBLIC_DATA_RIGHTS.md)。该清单当前整体仍为 **BLOCK**，作为历史证据不改写；本地技术验收或文博对视频的确认都不会自动解除第三方权利限制。2026-12-06 所有者已记录[公开发布决定](docs/OWNER_PUBLICATION_CLEARANCE.md)：源码仓库按原样公开，第三方权利风险由所有者承担并在此披露；视频 Showcase Release 暂缓。
 
 **公开源码与公开地图部署是两个决定。** DataV 几何仅用于技术演示，不是获批标准地图。公开生产部署仍需使用适用的合规标准地图、完成适用的中国地图审核，并逐项满足数据与媒体条款。本项目不代表任何游戏发行商、数据发布机构或政府机关的隶属、认可或背书。
 

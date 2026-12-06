@@ -19,7 +19,7 @@
    - 整改（`193cc59`）：新增 `pipeline/core/provenance.py` 的 `redact_signed_url`，应用于 `catalog.py` 生成器；对三个冻结文件做保持字节格式的脱敏（保留 URL 结构、无害 provenance 参数、哈希与取得时间），凭据参数值替换为 `REDACTED`。
    - 历史中 34 个被取代 blob 不改写（runbook 禁止改写历史）；逐条复核并登记于 [credential-dispositions.json](../../docs/publication/credential-dispositions.json)（精确 object ID、理由、复核人）。全部为过期第三方下载凭据，非所有者凭据，不可再利用。
 2. **扫描器误报修正（`167a26a`）**：官方影像按目录级判定（不再误报文件名含 census 的展示截图）；assigned_secret 要求值含数字（排除函数名误报）；合成夹具识别窗口扩大并保留逐条上下文供复核。
-3. **测试修复（`427add8`）**：Phase 5Y GDP 图例过期断言更新为当前产品文案（保留指标年份与来源行分离的断言意图）；4 个依赖 playwright 的注册测试在纯 Python 环境改为显式 `INPUT_MISSING` SKIP，符合 TESTING.md 干净检出哲学；CI node/browser job 安装依赖后仍真实执行。
+3. **测试修复（`427add8` 及后续）**：Phase 5Y GDP 图例过期断言更新为当前产品文案（保留指标年份与来源行分离的断言意图）；Phase 5AA 500 失败文案断言更新为当前产品文案「人口普查数据加载失败」（与 Phase 5BC 约定一致，保留 failed 状态、错误元素与 null 数据断言）；4 个依赖 playwright 的注册测试在纯 Python 环境改为显式 `INPUT_MISSING` SKIP，符合 TESTING.md 干净检出哲学；CI node/browser job 安装依赖后仍真实执行。README 权利段落保留测试要求的「当前整体仍为 **BLOCK**」守卫短语，并链接所有者决定记录。
 
 ## 结果
 
