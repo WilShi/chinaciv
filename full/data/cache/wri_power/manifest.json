@@ -2,7 +2,7 @@
   "globalpowerplantdatabasev130.zip": {
     "bytes": 4178889,
     "content_type": "application/zip",
-    "final_url": "https://ckan-prod-storage.s3.amazonaws.com/afe1d718-7853-4a88-9386-cd81459f0519/ckan/resources/66bcdacc-3d0e-46ad-9271-a5a76b1853d2/globalpowerplantdatabasev130.zip?response-content-disposition=attachment%3B%20filename%3Dglobalpowerplantdatabasev130.zip&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIATSQ5O5H7YFMDVA4K%2F20261127%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261127T010532Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=b06d0894ea3bef2a7807cb8e086601799190aa3bd3b0e690d296774c50a916f7",
+    "final_url": "https://ckan-prod-storage.s3.amazonaws.com/afe1d718-7853-4a88-9386-cd81459f0519/ckan/resources/66bcdacc-3d0e-46ad-9271-a5a76b1853d2/globalpowerplantdatabasev130.zip?response-content-disposition=attachment%3B%20filename%3Dglobalpowerplantdatabasev130.zip&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=REDACTED&X-Amz-Date=20261127T010532Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=REDACTED",
     "retrieved": "2026-11-27T01:05:33+00:00",
     "sha256": "59f3e57312a85eec3c281608e5f3c8f993d8fdad5dde179430dca42f2ac6ce99",
     "url": "https://datasets.wri.org/private-admin/dataset/53623dfd-3df6-4f15-a091-67457cdb571f/resource/66bcdacc-3d0e-46ad-9271-a5a76b1853d2/download/globalpowerplantdatabasev130.zip"

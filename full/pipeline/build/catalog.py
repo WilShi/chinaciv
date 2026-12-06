@@ -3,6 +3,7 @@
 import hashlib
 
 from ..core.fetch import read_manifest
+from ..core.provenance import redact_signed_url
 from ..core.paths import CACHE, RAW
 from ..core.store import load_interim_payload, write_web
 from ..sources import SOURCES
@@ -25,7 +26,7 @@ def build():
                 resolved = resolver(name)
                 entry = resolved.entry
                 file_row = {
-                    "file": name, "url": entry["url"], "final_url": entry.get("final_url"), "retrieved": entry.get("retrieved"),
+                    "file": name, "url": redact_signed_url(entry["url"]), "final_url": redact_signed_url(entry.get("final_url")), "retrieved": entry.get("retrieved"),
                     "content_type": entry.get("content_type"),
                     "retrieval_provenance": "主缓存冻结字节并校验" if resolved.tier == "primary" else "仓库外扩展缓存冻结字节并校验",
                     "sha256": resolved.sha256, "bytes": resolved.bytes, "cache_tier": resolved.tier,
@@ -39,7 +40,7 @@ def build():
                 if sha != entry["sha256"] or len(body) != entry["bytes"]:
                     raise ValueError(f"cache/manifest mismatch: {source.id}/{name}")
                 file_row = {
-                    "file": name, "url": entry["url"], "final_url": entry.get("final_url"), "retrieved": entry.get("retrieved"),
+                    "file": name, "url": redact_signed_url(entry["url"]), "final_url": redact_signed_url(entry.get("final_url")), "retrieved": entry.get("retrieved"),
                     "content_type": entry.get("content_type"), "retrieval_provenance": "full-version cache；原始响应字节冻结并校验",
                     "sha256": sha, "bytes": len(body),
                 }
@@ -55,6 +56,9 @@ def build():
                     "retrieval_provenance": "任务提供的离线缓存；原始取得时间未记录",
                     "sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body),
                 })
-        metadata = {key: payload["data"][key] for key in METADATA_KEYS if key in payload["data"]}
+        metadata = {
+            key: redact_signed_url(payload["data"][key]) if isinstance(payload["data"][key], str) else payload["data"][key]
+            for key in METADATA_KEYS if key in payload["data"]
+        }
         out.append({**source.info.to_dict(), "vintage": payload.get("vintage"), "files": files, "metadata": metadata})
     write_web("sources.json", out)
