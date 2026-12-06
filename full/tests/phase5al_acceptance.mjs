@@ -378,7 +378,7 @@ async function runAfter() {
     && await city.locator('.cv-tabs [data-tab="citizens"]').isVisible() && await city.locator('.cv-tabs [data-tab="districts"]').isVisible());
   await captureFinal(city, jpegNames[0], {
     scenario: "cityFaults", faultRoutes: ["citizens:500", "districts:404"],
-    visibleText: ["citizens.json 请求失败", "districts.json 不可用", "没有可靠的城市行政区成员关系"],
+    visibleText: ["人口普查数据加载失败", "行政区数据暂不可用", "同一网格相交不代表城市行政归属"],
     expectedStatuses: { citizens: "failed", districts: "unavailable", land_cover: "ready" },
   });
   await openCity(city, NINGBO, "districts");
@@ -497,7 +497,7 @@ async function runAfter() {
     && Object.values(mobileRequests).every((count) => count === 1), mobileRequests);
   await captureFinal(mobile, jpegNames[2], {
     scenario: "mobileFaults", faultRoutes: ["citizens:network-abort", "districts:200-null"],
-    visibleText: ["citizens.json 请求失败", "districts.json 不可用"], expectedStatuses: { citizens: "failed", districts: "unavailable", land_cover: "ready" },
+    visibleText: ["人口普查数据加载失败", "行政区数据暂不可用"], expectedStatuses: { citizens: "failed", districts: "unavailable", land_cover: "ready" },
   });
   await mobile.locator(".cv-close").tap();
   await mobile.waitForFunction(() => window.__app.mode !== "city");
