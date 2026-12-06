@@ -6,6 +6,7 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { PEDIA_PAGES, sourceFileModel } from "../web/js/ui/pediaCore.js";
+import { lensDescription, publicLensNote } from "../web/js/ui/lenses.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.resolve(process.env.CHINACIV_OUT || path.join(ROOT, "out"), "progress", "phase5aj");
@@ -19,8 +20,8 @@ const headings = {
   lenses: "数据透镜", resources: "资源与交通设施", events: "USGS 记录地震事件", modules: "高级模块状态", sources: "数据来源与缓存校验",
 };
 const pageText = {
-  about: "这是数据可视化，不是完整回合制游戏", yields: "不冒充包含港澳台的完整全国值", states: "台湾省资料暂缺",
-  terrain: "尖顶六边形", lenses: "GDP 与人口透镜", resources: "不是运营矿山", events: "不是灾害声明",
+  about: "这是数据可视化，不是完整回合制游戏", yields: "暂无数据不等于 0", states: "台湾省资料暂缺",
+  terrain: "尖顶六边形", lenses: "GDP 与人口透镜", resources: "不代表矿山产量", events: "灾害声明信息暂缺",
   modules: "2819/2842", sources: "SHA-256",
 };
 const results = [], captures = new Map(), finalFrames = [], pages = new Set();
@@ -304,7 +305,7 @@ try {
       && (text.includes("null") || text.includes("不是") || text.includes("未")), text.slice(0, 500));
     let captured = false;
     if (capture) {
-      const required = ["核心指标与缺失值", "第一产业就业"];
+      const required = ["核心指标与缺失值", "暂无数据不等于 0"];
       await captureFinal(page, jpegNames[3], "cityview-yields-history-focus", required);
       captured = true;
       check("City View Yields final capture retains Nanjing, City View, history and visible Almanac focus", opened.city === NANJING
@@ -380,17 +381,29 @@ try {
   await sourcesPage.locator('#pedia-nav [data-slug="lenses"]').click(); await settle(sourcesPage);
   const lensText = await sourcesPage.locator("#pedia-body").innerText();
   check("Lenses dynamically renders all 20 real names, descriptions and notes", await sourcesPage.locator("#pedia-body h4").count() === 20
-    && metadata.lenses.every((lens) => lensText.includes(lens.name) && lensText.includes(lens.description) && (!lens.note || lensText.includes(lens.note))));
-  await captureFinal(sourcesPage, jpegNames[1], "desktop-lenses", ["数据透镜", metadata.lenses[0].name, metadata.lenses[0].description]);
+    && metadata.lenses.every((lens) => lensText.includes(lens.name) && lensText.includes(lensDescription(lens)) && lensText.includes(publicLensNote(lens))));
+  await captureFinal(sourcesPage, jpegNames[1], "desktop-lenses", ["数据透镜", metadata.lenses[0].name, lensDescription(metadata.lenses[0])]);
   await sourcesPage.locator('#pedia-nav [data-slug="yields"]').click();
   const yieldText = await sourcesPage.locator("#pedia-body").innerText();
-  check("Yields renders every real national yield definition", await sourcesPage.locator("#pedia-body table tr").count() === metadata.yields.length
-    && metadata.yields.every((definition) => yieldText.includes(definition.label) && yieldText.includes(definition.description)));
+  const yieldExpected = await sourcesPage.evaluate(async () => {
+    const mod = await import("/js/ui/pediaYieldCatalog.js");
+    const app = window.__app;
+    const entries = mod.buildYieldCatalog({ nation: app.data.nation, states: app.data.states, cities: app.data.cities || [...app.w.cityByCell.values()], lenses: app.data.lenses, sources: app.data.sources });
+    return entries.map((entry) => ({ key: entry.key, name: entry.def.name, description: entry.def.description }));
+  });
+  check("Yields renders every real national yield definition", await sourcesPage.locator("#pedia-body [data-yield-stat]").count() === yieldExpected.length
+    && yieldExpected.every((entry) => yieldText.includes(entry.name) && yieldText.includes(entry.description)));
   await sourcesPage.locator('#pedia-nav [data-slug="resources"]').click();
   const resourceText = await sourcesPage.locator("#pedia-body").innerText();
-  check("Resources renders every real resource definition and operational caveat", await sourcesPage.locator("#pedia-body table tr").count() === metadata.resources.length
-    && metadata.resources.every((definition) => resourceText.includes(definition.name) && resourceText.includes(definition.description))
-    && resourceText.includes("不是运营矿山"));
+  const resourceExpected = await sourcesPage.evaluate(async () => {
+    const mod = await import("/js/ui/pediaResourceCatalog.js");
+    const app = window.__app;
+    const model = mod.buildResourceCatalog(app.data.resources, app.data.sources);
+    return model.rows.map((row) => ({ name: row.name, description: mod.resourceDescription(row) }));
+  });
+  check("Resources renders every real resource definition and operational caveat", await sourcesPage.locator("#pedia-body [data-resource-row]").count() === resourceExpected.length
+    && resourceExpected.every((row) => resourceText.includes(row.name) && resourceText.includes(row.description))
+    && resourceText.includes("不代表矿山产量"));
   if (process.env.CHINACIV_PHASE5AJ_OUTER_ZIP) {
     const outerZip = path.resolve(process.env.CHINACIV_PHASE5AJ_OUTER_ZIP);
     const probe = spawnSync(process.env.PYTHON || "python3", ["-c", [
@@ -501,12 +514,12 @@ try {
     && independentScroll.body === bodyAfterTouch && independentScroll.close.top >= 0 && independentScroll.close.right <= 390
     && independentScroll.scrollWidth <= 390, independentScroll);
   await mobilePage.locator('#pedia-nav [data-slug="events"]').tap();
-  check("mobile nav opens physical events and retains its visible caveat", (await mobilePage.locator("#pedia-body").innerText()).includes("不是灾害声明")
+  check("mobile nav opens physical events and retains its visible caveat", (await mobilePage.locator("#pedia-body").innerText()).includes("灾害声明信息暂缺")
     && await mobilePage.evaluate(() => window.__app.pedia.page === "events" && document.documentElement.scrollWidth <= 390));
   await mobilePage.locator('#pedia-nav [data-slug="resources"]').tap(); await settle(mobilePage);
   await mobilePage.locator("#pedia-body").evaluate((body) => { body.scrollTop = 0; });
   await mobilePage.locator('#pedia-nav [data-slug="resources"]').evaluate((button) => button.scrollIntoView({ block: "nearest", inline: "nearest" }));
-  await captureFinal(mobilePage, jpegNames[2], "mobile-resources", ["资源与交通设施", "500 MW", "绝不作为运营矿山"]);
+  await captureFinal(mobilePage, jpegNames[2], "mobile-resources", ["资源与交通设施", "500 MW", "不代表矿山产量"]);
   await mobilePage.locator("#pedia [data-close]").tap(); await settle(mobilePage);
   check("mobile close remains tappable after nav/body/history interactions", await mobilePage.evaluate(() => !window.__app.pedia.isOpen
     && !location.hash.includes("page=") && document.documentElement.scrollWidth <= 390));

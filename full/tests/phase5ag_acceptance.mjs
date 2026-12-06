@@ -272,8 +272,8 @@ try {
     && await page.locator('[data-city-landcover="ne-1159151385"]').getAttribute("data-valid-samples") === "35721"
     && (await page.locator("[data-city-landcover]").innerText()).includes("35,721"));
   check("Landcover chart/table equivalent contains all published class rows and caveat", await page.locator("[data-city-cover-class]").count() === 11
-    && (await page.locator("[data-city-landcover]").innerText()).includes("类别0=no-data")
-    && (await page.locator("[data-city-landcover]").innerText()).includes("不是行政市/都市区土地面积"));
+    && (await page.locator("[data-city-landcover]").innerText()).includes("无数据类别不计入份额")
+    && (await page.locator("[data-city-landcover]").innerText()).includes("而非行政市土地面积"));
   const tabFocus = await page.locator('.cv-tabs [data-tab="landcover"]').evaluate((el) => { el.focus(); const s = getComputedStyle(el); return { outline: s.outlineStyle, width: parseFloat(s.outlineWidth), focused: document.activeElement === el }; });
   check("City View keyboard focus is visibly outlined", tabFocus.focused && tabFocus.outline !== "none" && tabFocus.width >= 2, tabFocus);
   await page.keyboard.press("Escape"); await settle(page);
@@ -296,8 +296,8 @@ try {
     && energyAx.filter((node) => node.role === "button" && /燃煤电厂|水电站|燃气电厂/.test(node.name)).length >= 3);
   check("Energy stacked province bars are buttons with exact accessible values", await page.locator(".adv-srow").first().evaluate((el) => el.tagName === "BUTTON" && el.getAttribute("role") == null)
     && energyAx.some((node) => node.role === "button" && node.name.includes("江苏省: 80.2 GW")));
-  check("Energy chart text equivalents preserve real values and caveats", (await page.locator(".adv-main").innerText()).includes("895 GW")
-    && (await page.locator(".adv-main").innerText()).includes("不是中国或省级总装机/总产量"));
+  check("Energy chart text equivalents preserve real values and caveats", (await page.locator(".adv-main").innerText()).includes("1203 GW")
+    && (await page.locator(".adv-main").innerText()).includes("不代表全国或省级总装机、总产量"));
   await page.locator('.adv-tabs [data-adv="energy"]').focus(); await page.keyboard.press("End");
   await page.waitForFunction(() => window.__app.advisors.current === "explorer");
   check("Advisor End key reaches Explorer with selected tab state", await page.evaluate(() => document.activeElement?.dataset.adv === "explorer"

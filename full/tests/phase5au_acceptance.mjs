@@ -218,7 +218,7 @@ try {
   const page = await desktop.newPage(); watch(page); await instrumentUrls(page); await openExplorer(page);
   check("after adds exactly one keyboard-reachable enabled CSV button and current range", await page.locator("[data-explorer-export]").count() === 1
     && await page.locator("[data-explorer-export]").isEnabled() && (await page.locator("[data-explorer-export-summary]").textContent()).includes("34")
-    && (await page.locator("[data-explorer-export-summary]").textContent()).includes("null 为空"), await page.locator("[data-explorer-export-summary]").textContent());
+    && (await page.locator("[data-explorer-export-summary]").textContent()).includes("暂无数据留空"), await page.locator("[data-explorer-export-summary]").textContent());
 
   await page.locator("[data-explorer-level]").selectOption("cities");
   for (const key of ["id", "scalerank"]) await setColumn(page, key, true);

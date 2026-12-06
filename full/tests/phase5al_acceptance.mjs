@@ -352,12 +352,14 @@ async function runAfter() {
     districts: { status: window.__app.dataStatus.districts, data: window.__app.data.districts, state: document.querySelector("[data-districts]").dataset.optionalState, text: document.querySelector("[data-districts]").textContent },
     landcover: document.querySelector("[data-landcover]").dataset.optionalState,
     emptyResources: document.querySelectorAll('[data-sec="resources"] [data-empty]').length,
+    resourcesScope: !!document.querySelector('[data-sec="resources"] [data-resource-scope]'),
+    resourceSites: document.querySelectorAll('[data-sec="resources"] .cv-site').length,
   }));
   check("after: Nanjing City View simultaneously distinguishes real 500 failed and 404 unavailable", cityState.citizens.status === "failed"
-    && cityState.citizens.data === null && cityState.citizens.state === "failed" && cityState.citizens.text.includes("请求失败")
+    && cityState.citizens.data === null && cityState.citizens.state === "failed" && cityState.citizens.text.includes("人口普查数据加载失败")
     && !cityState.citizens.text.includes("不可用") && cityState.districts.status === "unavailable" && cityState.districts.data === null
-    && cityState.districts.state === "unavailable" && cityState.districts.text.includes("不可用") && !cityState.districts.text.includes("请求失败")
-    && cityState.landcover === "ready" && cityState.emptyResources === 1, cityState);
+    && cityState.districts.state === "unavailable" && cityState.districts.text.includes("不可用") && !cityState.districts.text.includes("加载失败")
+    && cityState.landcover === "ready" && cityState.emptyResources === 0 && cityState.resourcesScope && cityState.resourceSites > 0, cityState);
   const cityPromiseEvidence = await city.evaluate(async () => {
     const app = window.__app, failed = app.loadData("citizens"), missing = app.loadData("districts");
     let rejection = null;
@@ -485,7 +487,7 @@ async function runAfter() {
   }));
   check("after: 390×844 touch shows distinct failed/unavailable states without overflow", mobileState.width === 390 && mobileState.height === 844
     && mobileState.scrollWidth <= 390 && mobileState.city === NANJING && mobileState.active === "citizens"
-    && mobileState.citizenState === "failed" && mobileState.citizens.includes("请求失败")
+    && mobileState.citizenState === "failed" && mobileState.citizens.includes("人口普查数据加载失败")
     && mobileState.districtState === "unavailable" && mobileState.districts.includes("不可用") && mobileState.closeVisible, mobileState);
   await mobile.locator('.cv-tabs [data-tab="compare"]').tap();
   await mobile.waitForFunction(() => document.querySelector(".cv-tabs .on")?.dataset.tab === "compare");

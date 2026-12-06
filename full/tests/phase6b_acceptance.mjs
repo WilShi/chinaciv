@@ -293,7 +293,7 @@ try {
   await page.evaluate(() => window.__app.setMode("city", { id: "ne-1159151385" }));
   await page.waitForSelector(".cv-name"); await page.locator('[data-tab="landcover"]').click();
   await page.waitForSelector('[data-city-landcover="ne-1159151385"]');
-  check("related Nanjing City View works after lazy loading without a duplicate land request", (await page.locator('[data-city-landcover="ne-1159151385"]').innerText()).includes("不是行政市") && dataResponses.filter((row) => row.path === "/data/land_cover.json").length === 1);
+  check("related Nanjing City View works after lazy loading without a duplicate land request", (await page.locator('[data-city-landcover="ne-1159151385"]').innerText()).includes("而非行政市") && dataResponses.filter((row) => row.path === "/data/land_cover.json").length === 1);
   await Promise.all([...pendingBodies]);
   await syncResourceTimings(page);
   const largeRows = dataResponses.filter((row) => ["/data/admin_areas.json", "/data/land_cover.json"].includes(row.path));
@@ -366,12 +366,16 @@ try {
   await failureContext.route("**/data/land_cover.json", (route) => route.fulfill({ status: 503, body: "expected test failure" }));
   const failurePage = await failureContext.newPage(); await ready(failurePage);
   await failurePage.evaluate(() => window.__app.setMode("advisor", { id: "explorer" }));
-  await failurePage.waitForFunction(() => document.querySelector(".adv-main")?.innerText.includes("admin_areas.json 不可用"));
-  check("Explorer has an explicit admin_areas failure state", (await failurePage.locator(".adv-main").innerText()).includes("admin_areas.json 不可用"));
-  await failurePage.evaluate(() => window.__app.setMode("advisor", { id: "land" }));
-  await failurePage.waitForFunction(() => document.querySelector(".adv-main")?.innerText.includes("land_cover.json 不可用"));
-  check("Land advisor has an explicit land_cover failure state", (await failurePage.locator(".adv-main").innerText()).includes("land_cover.json 不可用"));
+  await failurePage.waitForFunction(() => document.querySelector(".adv-main")?.innerText.includes("This advisor could not load (data/admin_areas.json: HTTP 503)"));
+  check("Explorer has an explicit admin_areas failure state", (await failurePage.locator(".adv-main").innerText()).includes("This advisor could not load (data/admin_areas.json: HTTP 503)"));
   await failureContext.close();
+  const landFailureContext = await browser.newContext({ viewport: { width: 1200, height: 800 } });
+  await landFailureContext.route("**/data/land_cover.json", (route) => route.fulfill({ status: 503, body: "expected test failure" }));
+  const landFailurePage = await landFailureContext.newPage(); await ready(landFailurePage);
+  await landFailurePage.evaluate(() => window.__app.setMode("advisor", { id: "land" }));
+  await landFailurePage.waitForFunction(() => document.querySelector(".adv-main")?.innerText.includes("This advisor could not load (data/land_cover.json: HTTP 503)"));
+  check("Land advisor has an explicit land_cover failure state", (await landFailurePage.locator(".adv-main").innerText()).includes("This advisor could not load (data/land_cover.json: HTTP 503)"));
+  await landFailureContext.close();
   check("normal desktop/mobile Chromium has zero console errors and failed resources", errors.length === 0 && failedRequests.length === 0, { errors, failedRequests });
 } catch (error) {
   check("Phase 6B acceptance runner completed without operational exceptions", false, String(error?.stack || error));

@@ -156,7 +156,7 @@ try {
   await page.locator("#search-input").fill("台湾省"); await page.locator("#search-input").press("Enter"); await page.waitForSelector('#city-panel[data-kind="state"]');
   const panel = await page.locator("#city-panel").innerText();
   check("Taiwan detail visibly says 台湾省资料暂缺", panel.includes("台湾省") && panel.includes("台湾省资料暂缺"), panel);
-  check("Taiwan detail retains null GDP/population and never converts them to zero", await page.locator('[data-gdp=""], [data-population=""]').count() === 2 && await page.locator('[data-gdp="0"], [data-population="0"]').count() === 0 && panel.includes("null"), panel);
+  check("Taiwan detail retains null GDP/population and never converts them to zero", await page.locator('[data-gdp=""], [data-population=""]').count() === 2 && await page.locator('[data-gdp="0"], [data-population="0"]').count() === 0 && panel.includes("– / 未覆盖") && panel.includes("暂无数据"), panel);
   await page.keyboard.press("Escape");
 
   await page.evaluate(() => window.__app.flyTo(3900, 4400, 0.55, 0)); await page.waitForFunction(() => !window.__app.cam.moving); await page.waitForTimeout(400);
