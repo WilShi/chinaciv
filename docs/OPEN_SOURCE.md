@@ -2,7 +2,7 @@
 
 本页说明公开源码协作方式、维护者发布前检查和历史验收索引。它描述目标与流程，不声称仓库可见性、远程 Release 或公开部署已经由本文改变。
 
-**当前发布决定（2026-12-06）：** 所有者已确认按原样公开源码仓库（所有者 clearance，第三方权利风险由所有者承担并披露），视频 Showcase Release 暂缓，见[所有者发布决定记录](OWNER_PUBLICATION_CLEARANCE.md)。该决定不构成第三方权利清理；公开生产地图部署仍为 BLOCK。
+**当前发布决定（2026-12-06）：** 所有者已确认按原样公开源码仓库（所有者 clearance，第三方权利风险由所有者承担并披露），视频 Showcase Release 暂缓，见[所有者发布决定记录](OWNER_PUBLICATION_CLEARANCE.md)。该决定不构成第三方权利清理；公开生产地图部署仍为 BLOCK。源码仓库已按该决定设为公开并通过匿名验收，执行证据见[源码公开发布执行报告](../full/docs/SOURCE_PUBLICATION_EXECUTION.md)；视频 Showcase Release 仍为暂缓状态。
 
 ## 社区入口
 
