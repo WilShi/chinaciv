@@ -85,6 +85,16 @@ class PublicationHeadAuditTest(unittest.TestCase):
         self.assertTrue(any("TIFF" in item for item in evidence["boundaries"]["violations"]))
         self.assertTrue(any("imagery" in item for item in evidence["boundaries"]["violations"]))
 
+    def test_function_name_assignment_is_not_a_secret(self):
+        evidence = self.run_audit({"scripts/restore.py": b"def fetch(token=resolve_github_token()):\n    return token\n"})
+        self.assertEqual(evidence["status"], "PASS")
+        self.assertEqual(evidence["credentials"]["blockingCount"], 0)
+
+    def test_showcase_census_screenshot_is_not_official_imagery(self):
+        evidence = self.run_audit({"docs/media/showcase/08-city-citizens-census.jpg": b"\xff\xd8fake-jpg"})
+        self.assertEqual(evidence["status"], "PASS")
+        self.assertEqual(evidence["boundaries"]["violations"], [])
+
     def test_output_directory_must_be_new(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "repo"

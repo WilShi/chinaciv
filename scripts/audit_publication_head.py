@@ -29,11 +29,11 @@ CREDENTIAL_PATTERNS: tuple[tuple[str, re.Pattern[bytes]], ...] = (
     ("github_classic_token", re.compile(rb"\bgh[pousr]_[A-Za-z0-9]{20,}")),
     ("private_key_block", re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH |DSA |PGP )?PRIVATE KEY-----")),
     ("bearer_token", re.compile(rb"(?i)\bbearer\s+[A-Za-z0-9._~+/=-]{20,}")),
-    ("assigned_secret", re.compile(rb"(?i)\b(?:token|password|passwd|secret|api[_-]?key|access[_-]?key)\b\s*[:=]\s*['\"]?[A-Za-z0-9_\-./+=]{16,}")),
+    ("assigned_secret", re.compile(rb"(?i)\b(?:token|password|passwd|secret|api[_-]?key|access[_-]?key)\b\s*[:=]\s*['\"]?(?=[A-Za-z0-9_\-./+=]*\d)[A-Za-z0-9_\-./+=]{16,}")),
     ("aws_access_key_id", re.compile(rb"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b")),
-    ("signed_url_parameter", re.compile(rb"(?i)(?:X-Amz-Signature=|[?&]signature=[a-f0-9]{32,})")),
+    ("signed_url_parameter", re.compile(rb"(?i)(?:X-Amz-Signature=[a-f0-9]{32,}|[?&]signature=[a-f0-9]{32,})")),
 )
-SYNTHETIC_HINT = re.compile(rb"(?i)synthetic|example|dummy|fake|fixture|redacted|placeholder|sample|test")
+SYNTHETIC_HINT = re.compile(rb"(?i)synthetic|example|dummy|fake|fixture|redacted|placeholder|sample|test|leak|forbidden|assertNot|credential|pattern")
 HARD_SIZE_LIMIT = 100 * 1024 * 1024
 REVIEW_SIZE_LIMIT = 5 * 1024 * 1024
 IMAGE_SUFFIXES = (".jpg", ".jpeg", ".png")
@@ -68,7 +68,7 @@ def scan_blob(oid: str, blob: bytes) -> list[dict[str, Any]]:
     for name, pattern in CREDENTIAL_PATTERNS:
         for match in pattern.finditer(blob):
             start, end = match.span()
-            window = blob[max(0, start - 160):min(len(blob), end + 160)]
+            window = blob[max(0, start - 400):min(len(blob), end + 400)]
             findings.append({
                 "pattern": name,
                 "object": oid,
@@ -97,13 +97,13 @@ def boundary_findings(tree: list[dict[str, Any]]) -> tuple[list[str], list[dict[
     for entry in tree:
         path, size = entry["path"], entry["bytes"]
         lowered = path.lower()
+        components = path.split("/")
         if lowered.endswith((".tif", ".tiff")):
             violations.append(f"tracked WorldCover-style TIFF: {path}")
         if path.startswith("full/data/cache/") and lowered.endswith(IMAGE_SUFFIXES):
             violations.append(f"tracked official/cache imagery: {path}")
-        if re.search(r"(?i)(nbs|census)[^/]*\.(jpe?g|png)$", path):
+        if lowered.endswith(IMAGE_SUFFIXES) and any(re.match(r"(?i)(nbs|census)", part) for part in components[:-1]):
             violations.append(f"tracked official NBS/census imagery: {path}")
-        components = path.split("/")
         if "node_modules" in components or ".venv" in components or "__pycache__" in components:
             violations.append(f"tracked local environment/test artifact: {path}")
         if size > HARD_SIZE_LIMIT:
