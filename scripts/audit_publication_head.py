@@ -134,10 +134,34 @@ def category_counts(tree: list[dict[str, Any]]) -> dict[str, int]:
     return counts
 
 
-def run_audit(repo: Path, output_dir: Path, head: str = "HEAD") -> dict[str, Any]:
+def load_dispositions(path: Path) -> dict[tuple[str, str], dict[str, Any]]:
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if raw.get("schemaVersion") != 1 or not isinstance(raw.get("entries"), list):
+        raise RuntimeError("dispositions file must have schemaVersion 1 and an entries list")
+    known = {name for name, _ in CREDENTIAL_PATTERNS}
+    mapping: dict[tuple[str, str], dict[str, Any]] = {}
+    for entry in raw["entries"]:
+        oid, pattern, disp = entry.get("object"), entry.get("pattern"), entry.get("disposition")
+        if not isinstance(oid, str) or not re.fullmatch(r"[0-9a-f]{40}", oid):
+            raise RuntimeError("disposition object must be a full lowercase blob id")
+        if pattern not in known:
+            raise RuntimeError(f"unknown disposition pattern: {pattern}")
+        if disp != "expired-third-party-signed-url":
+            raise RuntimeError(f"unsupported disposition: {disp}")
+        if not entry.get("reason"):
+            raise RuntimeError("disposition requires a reason")
+        key = (oid, pattern)
+        if key in mapping:
+            raise RuntimeError("duplicate disposition entry")
+        mapping[key] = entry
+    return mapping
+
+
+def run_audit(repo: Path, output_dir: Path, head: str = "HEAD", dispositions_path: Path | None = None) -> dict[str, Any]:
     repo = repo.resolve()
     if output_dir.exists():
         raise RuntimeError("output directory must not already exist")
+    disposition_map = load_dispositions(dispositions_path) if dispositions_path is not None else {}
     head_hash = git(repo, "rev-parse", "--verify", head).strip()
     started = utc_now()
 
@@ -199,8 +223,19 @@ def run_audit(repo: Path, output_dir: Path, head: str = "HEAD") -> dict[str, Any
     if process.returncode != 0:
         raise RuntimeError(f"git cat-file failed: {stderr[:400]}")
 
-    blocking_candidates = [item for item in candidates if not item["syntheticHint"]]
-    review_candidates = [item for item in candidates if item["syntheticHint"]]
+    blocking_candidates: list[dict[str, Any]] = []
+    review_candidates: list[dict[str, Any]] = []
+    reviewed_accepted: list[dict[str, Any]] = []
+    for item in candidates:
+        entry = disposition_map.get((item["object"], item["pattern"]))
+        if entry is not None:
+            item["disposition"] = entry["disposition"]
+            item["dispositionReason"] = entry["reason"]
+            reviewed_accepted.append(item)
+        elif item["syntheticHint"]:
+            review_candidates.append(item)
+        else:
+            blocking_candidates.append(item)
     blockers: list[str] = []
     if blocking_candidates:
         blockers.append(f"{len(blocking_candidates)} non-synthetic credential candidate(s) in objects/history")
@@ -242,6 +277,9 @@ def run_audit(repo: Path, output_dir: Path, head: str = "HEAD") -> dict[str, Any
             "candidates": candidates,
             "blockingCount": len(blocking_candidates),
             "syntheticReviewCount": len(review_candidates),
+            "reviewedAcceptedCount": len(reviewed_accepted),
+            "dispositionsApplied": len(reviewed_accepted),
+            "dispositionsUnused": len(disposition_map) - len(reviewed_accepted),
         },
         "rights": {
             "ownerClearancePresent": clearance_present,
@@ -262,8 +300,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--repository", type=Path, default=Path("."))
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--head", default="HEAD")
+    parser.add_argument("--dispositions", type=Path, default=None)
     args = parser.parse_args(argv)
-    evidence = run_audit(args.repository, args.output_dir, args.head)
+    evidence = run_audit(args.repository, args.output_dir, args.head, args.dispositions)
     print(f"Publication HEAD reaudit: {evidence['status']}")
     print(f"HEAD: {evidence['head']}")
     print(f"Tree files: {evidence['tree']['fileCount']}; history blobs scanned: {evidence['history']['blobCount']} ({evidence['history']['scannedBytes']} bytes)")

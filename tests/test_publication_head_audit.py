@@ -95,6 +95,28 @@ class PublicationHeadAuditTest(unittest.TestCase):
         self.assertEqual(evidence["status"], "PASS")
         self.assertEqual(evidence["boundaries"]["violations"], [])
 
+    def test_reviewed_disposition_accepts_exact_history_blob(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            root.mkdir()
+            secret = b"ghp_" + b"C1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8"
+            make_repo(root, {"src/config.py": b"API_TOKEN = '" + secret + b"'\n"})
+            oid = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD:src/config.py"], check=True, capture_output=True, text=True).stdout.strip()
+            dispositions = Path(tmp) / "dispositions.json"
+            dispositions.write_text(json.dumps({"schemaVersion": 1, "entries": [
+                {"object": oid, "pattern": "github_classic_token", "disposition": "expired-third-party-signed-url", "reason": "reviewed fixture"},
+            ]}), encoding="utf-8")
+            evidence = audit.run_audit(root, Path(tmp) / "evidence", "HEAD", dispositions)
+            self.assertEqual(evidence["status"], "PASS")
+            self.assertEqual(evidence["credentials"]["reviewedAcceptedCount"], 1)
+            self.assertEqual(evidence["credentials"]["blockingCount"], 0)
+            wrong = Path(tmp) / "wrong.json"
+            wrong.write_text(json.dumps({"schemaVersion": 1, "entries": [
+                {"object": "0" * 40, "pattern": "github_classic_token", "disposition": "expired-third-party-signed-url", "reason": "stale"},
+            ]}), encoding="utf-8")
+            evidence2 = audit.run_audit(root, Path(tmp) / "evidence2", "HEAD", wrong)
+            self.assertEqual(evidence2["status"], "BLOCK")
+
     def test_output_directory_must_be_new(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "repo"
