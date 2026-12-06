@@ -10,6 +10,8 @@ import subprocess
 import sys
 import unittest
 
+from _support import requires_inputs
+
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
 TESTS = ROOT / "tests"
@@ -71,6 +73,7 @@ class Phase6CSharedAuditTest(unittest.TestCase):
         self.assertIn("`phase${config.phase}-browser-report.json`", core)
         self.assertNotIn("`phase5${config.phase}-browser-report.json`", core)
 
+    @requires_inputs(ROOT / "node_modules" / "playwright" / "package.json", reason="requires locked JavaScript dependencies (npm ci --include=dev)")
     def test_shared_registry_preserves_every_stage_and_assertion_inventory(self):
         script = "node tests/phase5_landcover_acceptance.mjs --fixture --json"
         completed = subprocess.run(script.split(), cwd=ROOT, text=True, capture_output=True)

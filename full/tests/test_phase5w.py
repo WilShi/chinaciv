@@ -31,7 +31,7 @@ from test_phase5v import (
     PROTECTED_WEB_SHA256, WORLD_PROTECTED_SHA256,
     canonical_digest, combine,
 )
-from _support import OUT, requires_files, requires_interim, requires_source_cache, requires_worldcover
+from _support import OUT, requires_files, requires_inputs, requires_interim, requires_source_cache, requires_worldcover
 
 ROOT = Path(__file__).resolve().parents[1]
 PRIMARY = ROOT / "data" / "cache" / "worldcover_2021"
@@ -445,6 +445,7 @@ class Phase5WOutputTest(unittest.TestCase):
 
 
 class Phase5WRegistrationTest(unittest.TestCase):
+    @requires_inputs(ROOT / "node_modules" / "playwright" / "package.json", reason="requires locked JavaScript dependencies (npm ci --include=dev)")
     def test_shared_browser_and_offline_fixture_registration(self):
         completed = subprocess.run(["node", "tests/phase5_landcover_acceptance.mjs", "--fixture", "--json"], cwd=ROOT, check=True, text=True, capture_output=True)
         rows = json.loads(completed.stdout)

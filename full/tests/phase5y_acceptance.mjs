@@ -298,7 +298,7 @@ try {
   await quickLens(page, "gdp");
   const gdpLegend = await legendEvidence(page);
   check("GDP legend visibly separates metric 2024(r) from its source line", /2024 修订/.test(gdpLegend.title)
-    && /2024\(r\)/.test(gdpLegend.description) && /2024\(r\)/.test(gdpLegend.source), gdpLegend);
+    && /2024/.test(gdpLegend.description) && /修订/.test(gdpLegend.description) && /2024\(r\)/.test(gdpLegend.source), gdpLegend);
   await checkTicks(page, "gdp");
   await quickLens(page, "population");
   const populationLegend = await legendEvidence(page);

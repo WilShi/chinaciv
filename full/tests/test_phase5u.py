@@ -18,7 +18,7 @@ from pipeline.sources.worldcover import (
     worldcover_extension_dir,
 )
 from test_phase5b import independent_cell_recompute
-from _support import requires_interim, requires_source_cache, requires_worldcover
+from _support import requires_inputs, requires_interim, requires_source_cache, requires_worldcover
 
 ROOT = Path(__file__).resolve().parents[1]
 PRIMARY = ROOT / "data" / "cache" / "worldcover_2021"
@@ -426,6 +426,7 @@ class Phase5UOutputTest(unittest.TestCase):
 
 
 class Phase5URegistrationTest(unittest.TestCase):
+    @requires_inputs(ROOT / "node_modules" / "playwright" / "package.json", reason="requires locked JavaScript dependencies (npm ci --include=dev)")
     def test_shared_browser_and_offline_fixture_registration(self):
         completed = subprocess.run(["node", "tests/phase5_landcover_acceptance.mjs", "--fixture", "--json"], cwd=ROOT, check=True, text=True, capture_output=True)
         rows = json.loads(completed.stdout)
