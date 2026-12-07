@@ -2,7 +2,7 @@
 // One app mode ("game"); everything else in the app is untouched when the mode is off.
 import { newGame, UNIT_TYPES, TECHS, TECH_ORDER } from "../../game/world.js";
 import { apply } from "../../game/actions.js";
-import { cityYield, cityAt, unitAt, unitType, reachable, attackTargets, canFoundCity, unitBuildable, techAvailable, atWar, citiesOf, unitsOf, winnerOf } from "../../game/queries.js";
+import { cityYield, cityAt, unitAt, unitType, reachable, attackTargets, canFoundCity, unitBuildable, techAvailable, atWar, citiesOf, unitsOf, winnerOf, unitUpkeep, cityIncome } from "../../game/queries.js";
 import { TERRAIN } from "../../game/terrain.js";
 import { createGameLayer, factionColor } from "./mapLayer.js";
 import { esc } from "../../format.js";
@@ -143,6 +143,13 @@ export async function install(app) {
   function yieldRow(y) {
     return '<span class="game-y" title="食物">🌾' + y.food + '</span><span class="game-y" title="产能">⚒' + y.prod + '</span><span class="game-y" title="金币">🪙' + y.gold + '</span>';
   }
+  // Shows income vs. upkeep and warns when the treasury cannot sustain the army (units get disbanded at 0 gold).
+  function treasuryNote(st, f) {
+    const income = cityIncome(st, f), upkeep = unitUpkeep(st, f), net = income - upkeep;
+    const cls = net < 0 ? " is-deficit" : st.factions[f].gold + net < 0 ? " is-warning" : "";
+    const warn = net < 0 ? "（入不敷出：国库归零后单位将被解散，请减少单位或增加城市产出）" : st.factions[f].gold + net < 0 ? "（国库即将见底）" : "";
+    return '<div class="game-treasury' + cls + '">收入 ' + income + ' · 维护 ' + upkeep + ' · 净 ' + (net >= 0 ? "+" : "") + net + warn + '</div>';
+  }
   function renderDock() {
     const st = v.state, me = st.factions[st.player];
     const myCities = citiesOf(st, st.player);
@@ -225,6 +232,7 @@ export async function install(app) {
     v.dock.innerHTML = ''
       + '<header class="game-head"><div class="game-title"><b>' + esc(me.name) + '</b><span class="game-turn">第 ' + st.turn + ' 回合</span></div>'
       + '<div class="game-res"><span title="食物">🌾 ' + me.food + '</span><span title="金币">🪙 ' + me.gold + '</span><span title="科技点">🔮 ' + me.research + '</span><span title="城市">🏙 ' + myCities.length + '</span></div>'
+      + treasuryNote(st, st.player)
       + '<div class="game-research">' + (me.researching ? ('研究：' + TECHS[me.researching].name + ' ' + Math.round(100 * me.research / TECHS[me.researching].cost) + '%') : "未设定研究") + '</div></header>'
       + '<nav class="game-tabs" role="tablist">' + tabs.map(([id, label]) => '<button type="button" role="tab" aria-selected="' + (v.panel === id) + '" class="' + (v.panel === id ? "on" : "") + '" data-game-panel="' + id + '">' + label + '</button>').join("") + '</nav>'
       + '<div class="game-body" role="tabpanel">' + body + '</div>'

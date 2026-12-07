@@ -5,6 +5,9 @@
 .game-turn { color: #c9a45c; font-weight: 600; }
 .game-res { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; color: #f3e9cf; font-variant-numeric: tabular-nums; }
 .game-research { margin-top: 6px; color: #9fd3ff; font-size: 13px; }
+.game-treasury { margin-top: 4px; color: #a79f8c; font-size: 12px; }
+.game-treasury.is-warning { color: #ffb347; }
+.game-treasury.is-deficit { color: #ff8a75; font-weight: 600; }
 .game-tabs { display: flex; gap: 2px; padding: 6px 10px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
 .game-tabs button { flex: 1; background: transparent; border: 0; border-bottom: 2px solid transparent; color: #c8c0ad; padding: 8px 4px; font: inherit; font-size: 13px; cursor: pointer; }
 .game-tabs button.on { color: #ffe9a8; border-bottom-color: #c9a45c; }

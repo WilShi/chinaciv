@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { game, makeWorld, cityAt } from "./_fixture.mjs";
 import { newGame, UNIT_TYPES, TECHS } from "../../web/js/game/world.js";
 import { apply } from "../../web/js/game/actions.js";
-import { cityYield, reachable, canFoundCity, hexDistance, gridOf, winnerOf, attackTargets } from "../../web/js/game/queries.js";
+import { cityYield, reachable, canFoundCity, hexDistance, gridOf, winnerOf, attackTargets, unitUpkeep, cityIncome } from "../../web/js/game/queries.js";
 import { terrainAt, TERRAIN } from "../../web/js/game/terrain.js";
 import { createRng } from "../../web/js/game/rng.js";
 
@@ -281,6 +281,18 @@ test("the RNG is reproducible from its persisted state", () => {
   assert.deepEqual(seq, Array.from({ length: 5 }, () => b.next()));
   assert.equal(c.next(), a.next());
   assert.ok(seq.every((v) => v >= 0 && v < 1));
+});
+
+test("unitUpkeep and cityIncome report the per-turn gold flows behind the treasury warning", () => {
+  const g = game(makeWorld(), cityAt(44));
+  const upkeep = unitUpkeep(g, 0), income = cityIncome(g, 0);
+  // Starting army: one settler (2) + one militia (2)
+  assert.equal(upkeep, 4);
+  assert.ok(income >= 5, "income " + income);
+  // Adding a unit raises upkeep; the values are plain sums over the real state
+  g.units.push({ id: 77, type: "infantry", cell: 33, faction: 0, hp: 100, moves: 2, moved: false });
+  assert.equal(unitUpkeep(g, 0), 7);
+  assert.equal(unitUpkeep(g, 1), 0);
 });
 
 test("TERRAIN table matches the design contract", () => {

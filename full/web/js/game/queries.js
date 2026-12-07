@@ -135,3 +135,11 @@ export function aliveFactions(state) { return state.factions.filter((f) => f.ali
 export function citiesOf(state, f) { return state.cities.filter((c) => c.faction === f); }
 export function unitsOf(state, f) { return state.units.filter((u) => u.faction === f); }
 export function nextTechCost(state, f) { const f0 = state.factions[f]; return f0.researching ? TECHS[f0.researching].cost : null; }
+/** Per-turn gold upkeep of a faction's units. */
+export function unitUpkeep(state, f) {
+  return unitsOf(state, f).reduce((sum, u) => sum + (unitType(u).upkeep || 0), 0);
+}
+/** Per-turn gold income of a faction's cities (before upkeep). */
+export function cityIncome(state, f) {
+  return citiesOf(state, f).reduce((sum, c) => sum + cityYield(state, c).gold, 0);
+}

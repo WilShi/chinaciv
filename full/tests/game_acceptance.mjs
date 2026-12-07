@@ -61,6 +61,9 @@ try {
   check("real city identities survive into the game (Beijing and Shanghai are present)",
     saved.cities.some((c) => c.name === "北京") && saved.cities.some((c) => c.name === "上海"));
   check("the disclaimer is always visible in the game dock", (await page.locator(".game-disclaimer").innerText()).includes("游戏推演数值"));
+  const treasury = await page.locator(".game-treasury").innerText();
+  check("the dock shows income, upkeep and the net gold flow", /收入 \d+ · 维护 \d+ · 净 [+-]\d+/.test(treasury), treasury);
+  check("a sustainable treasury shows no deficit warning", !(await page.locator(".game-treasury.is-deficit").count()));
 
   // --- map overlay really draws the game state --------------------------------------------------------------------
   await page.waitForTimeout(500);
