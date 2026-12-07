@@ -147,7 +147,7 @@ async function settle(page) {
 }
 async function ready(page, target = base) {
   await page.goto(target, { waitUntil: "networkidle", timeout: 120000 });
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"), null, { timeout: 120000 });
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"), null, { timeout: 120000 });
   if (target.includes("page=events")) await page.waitForSelector('[data-event-catalog][data-status="ready"]', { timeout: 60000 });
   if (target.includes("page=yields")) await page.waitForSelector("[data-yield-catalog]", { timeout: 60000 });
   if (target.includes("advisor=explorer")) await page.waitForSelector("[data-explorer-chart]", { timeout: 60000 });

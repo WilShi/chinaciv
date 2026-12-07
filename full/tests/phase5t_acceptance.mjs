@@ -104,7 +104,7 @@ const ready = async (page) => {
     await page.waitForTimeout(100);
   }
   await page.goto(base, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
   await page.waitForTimeout(400);
 };
 const visibleTaiwanText = (calls) => calls.filter((call) => call.text === "台湾省" && call.fontPx >= 12 && call.globalAlpha > 0 && call.fillAlpha >= 0.75 && call.x >= 0 && call.y >= 0 && call.x <= call.canvasWidth && call.y <= call.canvasHeight);

@@ -33,7 +33,7 @@ function watch(page) {
   page.on("requestfailed", (request) => failedRequests.push(`${request.failure()?.errorText || "failed"} ${request.url()}`));
 }
 async function ready(page) {
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"), null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"), null, { timeout: 60000 });
   await page.waitForSelector("[data-explorer]", { timeout: 60000 });
   await page.waitForFunction(() => !window.__app.cam.moving);
 }

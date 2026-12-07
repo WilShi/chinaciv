@@ -85,7 +85,7 @@ export async function install(app) {
 
   // --- dock panels ------------------------------------------------------------------------------------------------
   function yieldRow(y) {
-    return '<span class="g-y" title="食物">🌾' + y.food + '</span><span class="g-y" title="产能">⚒' + y.prod + '</span><span class="g-y" title="金币">🪙' + y.gold + '</span>';
+    return '<span class="game-y" title="食物">🌾' + y.food + '</span><span class="game-y" title="产能">⚒' + y.prod + '</span><span class="game-y" title="金币">🪙' + y.gold + '</span>';
   }
   function renderDock() {
     const st = v.state, me = st.factions[st.player];
@@ -94,53 +94,53 @@ export async function install(app) {
     let body = "";
     if (v.panel === "city") {
       const c = v.selectedCity && v.selectedCity.faction === st.player ? v.selectedCity : (v.selectedCity || myCities[0]);
-      if (!c) body = "<p class='g-empty'>你还没有城市。</p>";
+      if (!c) body = "<p class='game-empty'>你还没有城市。</p>";
       else {
         const y = cityYield(st, c);
         const mine = c.faction === st.player;
         const items = Object.values(UNIT_TYPES).filter((t) => unitBuildable(st, c.faction, t.id));
         const pct = c.producing ? Math.min(100, Math.round(100 * c.prodStore / UNIT_TYPES[c.producing].cost)) : 0;
         body = ''
-          + '<div class="g-city-head"><h3>' + esc(c.name) + (c.isCapital ? " ★" : "") + '</h3><span class="g-tag">' + esc(st.factions[c.faction].name) + '</span></div>'
-          + '<div class="g-row g-yields">' + yieldRow(y) + '</div>'
-          + '<dl class="g-kv">'
+          + '<div class="game-city-head"><h3>' + esc(c.name) + (c.isCapital ? " ★" : "") + '</h3><span class="game-tag">' + esc(st.factions[c.faction].name) + '</span></div>'
+          + '<div class="game-row game-yields">' + yieldRow(y) + '</div>'
+          + '<dl class="game-kv">'
           + '<div><dt>人口规模</dt><dd>' + c.size + '</dd></div>'
           + '<div><dt>真实人口参考</dt><dd>' + (c.popReal ? c.popReal.toLocaleString("zh-CN") : "—") + '<small>' + esc(c.popRealNote) + '</small></dd></div>'
           + '<div><dt>粮食储备</dt><dd>' + c.foodStore + ' / ' + (20 + 6 * c.size) + '</dd></div>'
           + '<div><dt>城墙</dt><dd>' + c.hp + ' / 200</dd></div>'
           + '</dl>';
         if (mine) {
-          body += '<label class="g-label" for="g-prod">生产项目</label>'
-            + '<select id="g-prod" class="g-select">' + items.map((t) => '<option value="' + t.id + '"' + (c.producing === t.id ? " selected" : "") + '>' + t.name + ' · ' + t.cost + ' 产能 · 维护 ' + t.upkeep + '</option>').join("") + '</select>'
-            + '<div class="g-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div>'
-            + '<p class="g-muted">产能储备 ' + c.prodStore + (c.producing ? ' / ' + UNIT_TYPES[c.producing].cost : "") + '</p>';
+          body += '<label class="game-label" for="game-prod">生产项目</label>'
+            + '<select id="game-prod" class="game-select">' + items.map((t) => '<option value="' + t.id + '"' + (c.producing === t.id ? " selected" : "") + '>' + t.name + ' · ' + t.cost + ' 产能 · 维护 ' + t.upkeep + '</option>').join("") + '</select>'
+            + '<div class="game-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div>'
+            + '<p class="game-muted">产能储备 ' + c.prodStore + (c.producing ? ' / ' + UNIT_TYPES[c.producing].cost : "") + '</p>';
         } else {
-          body += '<p class="g-muted">敌方城市。' + (atWar(st, st.player, c.faction) ? "处于战争状态，可攻击。" : "处于和平状态。") + '</p>';
+          body += '<p class="game-muted">敌方城市。' + (atWar(st, st.player, c.faction) ? "处于战争状态，可攻击。" : "处于和平状态。") + '</p>';
         }
-        if (c.faction !== st.player && atWar(st, st.player, c.faction)) body += "<p class='g-warn'>占领后周围领土一并归属你。</p>";
+        if (c.faction !== st.player && atWar(st, st.player, c.faction)) body += "<p class='game-warn'>占领后周围领土一并归属你。</p>";
       }
     } else if (v.panel === "unit") {
       const u = v.selectedUnit;
       if (!u) {
         const mine = unitsOf(st, st.player);
-        body = '<p class="g-muted">你有 ' + mine.length + ' 个单位。点击地图上的单位查看。</p><ul class="g-list">'
-          + mine.map((x) => '<li><button type="button" data-g-unit="' + x.id + '"' + (x.moved ? ' class="is-moved"' : "") + '>' + UNIT_TYPES[x.type].name + ' · HP ' + x.hp + (x.moved ? " · 已行动" : "") + '</button></li>').join("") + '</ul>';
+        body = '<p class="game-muted">你有 ' + mine.length + ' 个单位。点击地图上的单位查看。</p><ul class="game-list">'
+          + mine.map((x) => '<li><button type="button" data-game-unit="' + x.id + '"' + (x.moved ? ' class="is-moved"' : "") + '>' + UNIT_TYPES[x.type].name + ' · HP ' + x.hp + (x.moved ? " · 已行动" : "") + '</button></li>').join("") + '</ul>';
       } else {
         const t = unitType(u), mine = u.faction === st.player;
-        body = '<div class="g-city-head"><h3>' + t.name + '</h3><span class="g-tag">' + esc(st.factions[u.faction].name) + '</span></div>'
-          + '<dl class="g-kv">'
+        body = '<div class="game-city-head"><h3>' + t.name + '</h3><span class="game-tag">' + esc(st.factions[u.faction].name) + '</span></div>'
+          + '<dl class="game-kv">'
           + '<div><dt>生命</dt><dd>' + u.hp + ' / ' + t.hp + '</dd></div>'
           + '<div><dt>战斗力</dt><dd>' + (t.strength || "—") + '</dd></div>'
           + '<div><dt>移动力</dt><dd>' + (u.moved ? 0 : u.moves) + ' / ' + t.moves + '</dd></div>'
           + '<div><dt>维护</dt><dd>' + t.upkeep + ' 金币/回合</dd></div>'
           + '</dl>'
-          + '<p class="g-muted">所在格：' + TERRAIN[st.terrain[u.cell]].name + (st.tiles[u.cell].developed ? "（已开发）" : "") + '</p>';
+          + '<p class="game-muted">所在格：' + TERRAIN[st.terrain[u.cell]].name + (st.tiles[u.cell].developed ? "（已开发）" : "") + '</p>';
         if (mine) {
-          if (u.type === "settler") body += '<button type="button" class="g-btn" data-g-act="found"' + (u.moved || !canFoundCity(st, u.cell, st.player) ? " disabled" : "") + '>在此建立城市</button>';
-          if (u.type === "worker") body += '<button type="button" class="g-btn" data-g-act="develop"' + (u.moved || st.tiles[u.cell].developed || st.owner[u.cell] !== st.player || st.tiles[u.cell].city ? " disabled" : "") + '>开发所在六边形</button>';
-          body += '<p class="g-muted">点击高亮格移动；点击红色目标攻击。' + (v.reach ? '可达 ' + v.reach.size + ' 格。' : "") + '</p>'
-            + '<button type="button" class="g-btn g-btn-ghost" data-g-act="deselect">取消选择</button>';
-        } else body += "<p class='g-muted'>敌方单位。</p>";
+          if (u.type === "settler") body += '<button type="button" class="game-btn" data-game-act="found"' + (u.moved || !canFoundCity(st, u.cell, st.player) ? " disabled" : "") + '>在此建立城市</button>';
+          if (u.type === "worker") body += '<button type="button" class="game-btn" data-game-act="develop"' + (u.moved || st.tiles[u.cell].developed || st.owner[u.cell] !== st.player || st.tiles[u.cell].city ? " disabled" : "") + '>开发所在六边形</button>';
+          body += '<p class="game-muted">点击高亮格移动；点击红色目标攻击。' + (v.reach ? '可达 ' + v.reach.size + ' 格。' : "") + '</p>'
+            + '<button type="button" class="game-btn game-btn-ghost" data-game-act="deselect">取消选择</button>';
+        } else body += "<p class='game-muted'>敌方单位。</p>";
       }
     } else if (v.panel === "tech") {
       const rows = TECH_ORDER.map((id) => {
@@ -150,43 +150,43 @@ export async function install(app) {
         if (done) status = "已研究";
         else if (avail) status = me.researching === id ? ("研究中 " + pct + "%") : ("可研究 · " + t.cost + " 点");
         else status = "前置：" + t.requires.map((r) => TECHS[r].name).join("、");
-        const btn = (!done && avail && me.researching !== id) ? '<button type="button" class="g-btn g-btn-sm" data-g-research="' + id + '">研究</button>' : "";
-        return '<li class="g-tech ' + (done ? "is-done" : avail ? "is-avail" : "is-locked") + '"><b>' + t.name + '</b><span class="g-muted">' + status + '</span>' + btn + '</li>';
+        const btn = (!done && avail && me.researching !== id) ? '<button type="button" class="game-btn game-btn-sm" data-game-research="' + id + '">研究</button>' : "";
+        return '<li class="game-tech ' + (done ? "is-done" : avail ? "is-avail" : "is-locked") + '"><b>' + t.name + '</b><span class="game-muted">' + status + '</span>' + btn + '</li>';
       });
-      body = '<p class="g-muted">科技点 ' + me.research + (me.researching ? ' · 正在研究「' + TECHS[me.researching].name + '」' : "") + '。每回合获得产能的 25%。</p><ul class="g-list">' + rows.join("") + '</ul>';
+      body = '<p class="game-muted">科技点 ' + me.research + (me.researching ? ' · 正在研究「' + TECHS[me.researching].name + '」' : "") + '。每回合获得产能的 25%。</p><ul class="game-list">' + rows.join("") + '</ul>';
     } else if (v.panel === "diplo") {
       const others = st.factions.filter((f) => f.alive && f.id !== st.player);
-      body = '<ul class="g-list">' + others.map((f) => {
+      body = '<ul class="game-list">' + others.map((f) => {
         const w = atWar(st, st.player, f.id);
         const btn = w
-          ? '<button type="button" class="g-btn g-btn-sm" data-g-diplo="peace" data-g-target="' + f.id + '">议和</button>'
-          : '<button type="button" class="g-btn g-btn-sm g-btn-danger" data-g-diplo="war" data-g-target="' + f.id + '">宣战</button>';
-        return '<li class="g-diplo"><b>' + esc(f.name) + '</b><span class="g-tag">' + citiesOf(st, f.id).length + ' 城</span><span class="g-rel' + (w ? " is-war" : "") + '">' + (w ? "战争" : "和平") + '</span>' + btn + '</li>';
-      }).join("") + '</ul><p class="g-muted">议和需战争持续 10 回合以上，且对方损失更重时才会接受。</p>';
+          ? '<button type="button" class="game-btn game-btn-sm" data-game-diplo="peace" data-game-target="' + f.id + '">议和</button>'
+          : '<button type="button" class="game-btn game-btn-sm game-btn-danger" data-game-diplo="war" data-game-target="' + f.id + '">宣战</button>';
+        return '<li class="game-diplo"><b>' + esc(f.name) + '</b><span class="game-tag">' + citiesOf(st, f.id).length + ' 城</span><span class="game-rel' + (w ? " is-war" : "") + '">' + (w ? "战争" : "和平") + '</span>' + btn + '</li>';
+      }).join("") + '</ul><p class="game-muted">议和需战争持续 10 回合以上，且对方损失更重时才会接受。</p>';
     } else {
-      body = '<ol class="g-log">' + (v.log.map((l) => "<li>" + esc(l) + "</li>").join("") || "<li>暂无事件</li>") + '</ol>';
+      body = '<ol class="game-log">' + (v.log.map((l) => "<li>" + esc(l) + "</li>").join("") || "<li>暂无事件</li>") + '</ol>';
     }
     v.dock.innerHTML = ''
-      + '<header class="g-head"><div class="g-title"><b>' + esc(me.name) + '</b><span class="g-turn">第 ' + st.turn + ' 回合</span></div>'
-      + '<div class="g-res"><span title="食物">🌾 ' + me.food + '</span><span title="金币">🪙 ' + me.gold + '</span><span title="科技点">🔮 ' + me.research + '</span><span title="城市">🏙 ' + myCities.length + '</span></div>'
-      + '<div class="g-research">' + (me.researching ? ('研究：' + TECHS[me.researching].name + ' ' + Math.round(100 * me.research / TECHS[me.researching].cost) + '%') : "未设定研究") + '</div></header>'
-      + '<nav class="g-tabs" role="tablist">' + tabs.map(([id, label]) => '<button type="button" role="tab" aria-selected="' + (v.panel === id) + '" class="' + (v.panel === id ? "on" : "") + '" data-g-panel="' + id + '">' + label + '</button>').join("") + '</nav>'
-      + '<div class="g-body" role="tabpanel">' + body + '</div>'
-      + '<footer class="g-foot"><p class="g-disclaimer">' + DISCLAIMER + '</p><div class="g-actions">'
-      + '<button type="button" class="g-btn" data-g-act="save">保存</button>'
-      + '<button type="button" class="g-btn g-btn-ghost" data-g-act="new">新游戏</button>'
-      + '<button type="button" class="g-btn g-btn-primary" data-g-act="end"' + (st.phase === "over" ? " disabled" : "") + '>结束回合</button>'
+      + '<header class="game-head"><div class="game-title"><b>' + esc(me.name) + '</b><span class="game-turn">第 ' + st.turn + ' 回合</span></div>'
+      + '<div class="game-res"><span title="食物">🌾 ' + me.food + '</span><span title="金币">🪙 ' + me.gold + '</span><span title="科技点">🔮 ' + me.research + '</span><span title="城市">🏙 ' + myCities.length + '</span></div>'
+      + '<div class="game-research">' + (me.researching ? ('研究：' + TECHS[me.researching].name + ' ' + Math.round(100 * me.research / TECHS[me.researching].cost) + '%') : "未设定研究") + '</div></header>'
+      + '<nav class="game-tabs" role="tablist">' + tabs.map(([id, label]) => '<button type="button" role="tab" aria-selected="' + (v.panel === id) + '" class="' + (v.panel === id ? "on" : "") + '" data-game-panel="' + id + '">' + label + '</button>').join("") + '</nav>'
+      + '<div class="game-body" role="tabpanel">' + body + '</div>'
+      + '<footer class="game-foot"><p class="game-disclaimer">' + DISCLAIMER + '</p><div class="game-actions">'
+      + '<button type="button" class="game-btn" data-game-act="save">保存</button>'
+      + '<button type="button" class="game-btn game-btn-ghost" data-game-act="new">新游戏</button>'
+      + '<button type="button" class="game-btn game-btn-primary" data-game-act="end"' + (st.phase === "over" ? " disabled" : "") + '>结束回合</button>'
       + '</div></footer>';
     v.dock.onclick = onDockClick;
   }
   function onDockClick(e) {
     const b = e.target.closest("button");
     if (!b) return;
-    if (b.dataset.gPanel) { v.panel = b.dataset.gPanel; renderDock(); return; }
-    if (b.dataset.gUnit) { v.selectedUnit = v.state.units.find((u) => u.id === +b.dataset.gUnit); v.selectedCity = null; refreshSelection(); renderAll(); return; }
-    if (b.dataset.gResearch) { commit(apply(v.state, { type: "setResearch", tech: b.dataset.gResearch })); return; }
-    if (b.dataset.gDiplo) { commit(apply(v.state, { type: "diplomacy", target: +b.dataset.gTarget, to: b.dataset.gDiplo })); return; }
-    switch (b.dataset.gAct) {
+    if (b.dataset.gamePanel) { v.panel = b.dataset.gamePanel; renderDock(); return; }
+    if (b.dataset.gameUnit) { v.selectedUnit = v.state.units.find((u) => u.id === +b.dataset.gameUnit); v.selectedCity = null; refreshSelection(); renderAll(); return; }
+    if (b.dataset.gameResearch) { commit(apply(v.state, { type: "setResearch", tech: b.dataset.gameResearch })); return; }
+    if (b.dataset.gameDiplo) { commit(apply(v.state, { type: "diplomacy", target: +b.dataset.gameTarget, to: b.dataset.gameDiplo })); return; }
+    switch (b.dataset.gameAct) {
       case "found": { const r = apply(v.state, { type: "foundCity", unitId: v.selectedUnit.id }); if (commit(r)) { v.panel = "city"; v.selectedCity = v.state.cities.at(-1); v.selectedUnit = null; refreshSelection(); renderAll(); } break; }
       case "develop": commit(apply(v.state, { type: "developTile", unitId: v.selectedUnit.id })); break;
       case "deselect": v.selectedUnit = null; refreshSelection(); renderAll(); break;
@@ -196,7 +196,7 @@ export async function install(app) {
     }
   }
   function onDockChange(e) {
-    if (e.target.id === "g-prod" && v.selectedCity) commit(apply(v.state, { type: "setProduction", cityId: v.selectedCity.id, item: e.target.value }));
+    if (e.target.id === "game-prod" && v.selectedCity) commit(apply(v.state, { type: "setProduction", cityId: v.selectedCity.id, item: e.target.value }));
   }
 
   // --- map interaction -------------------------------------------------------------------------------------------
@@ -237,25 +237,30 @@ export async function install(app) {
   }
   function pickFaction() {
     const st = newGame(app.data.world, app.data.cities, [], { playerState: 0 });
-    const list = st.factions.map((f) => '<button type="button" class="g-btn g-faction" data-g-faction="' + f.stateIdx + '"><i style="background:' + factionColor(f.id) + '"></i>' + esc(f.name) + '</button>').join("");
+    const list = st.factions.map((f) => '<button type="button" class="game-btn game-faction" data-game-faction="' + f.stateIdx + '"><i style="background:' + factionColor(f.id) + '"></i>' + esc(f.name) + '</button>').join("");
     const saved = load();
     const el = app.ui.dock("right", { width: app.isMobile() ? 0 : 380, label: "选择势力" });
     v.dock = el;
     el.innerHTML = ''
-      + '<header class="g-head"><div class="g-title"><b>中华方略图</b><span class="g-turn">回合制游戏</span></div></header>'
-      + '<div class="g-body"><p>你将以 31 个大陆省级势力之一的身份，在真实中国地理上建立城市、发展科技、经营外交并争夺胜利。</p>'
-      + '<p class="g-muted">地图、城市、地形与资源来自真实数据；生产力、战斗力等为游戏推演数值，非统计数据。</p>'
-      + '<h4>选择你的势力</h4><div class="g-factions">' + list + '</div>'
-      + (saved ? '<button type="button" class="g-btn" data-g-act="continue">继续上次游戏</button>' : "") + '</div>';
+      + '<header class="game-head"><div class="game-title"><b>中华方略图</b><span class="game-turn">回合制游戏</span></div></header>'
+      + '<div class="game-body"><p>你将以 31 个大陆省级势力之一的身份，在真实中国地理上建立城市、发展科技、经营外交并争夺胜利。</p>'
+      + '<p class="game-muted">地图、城市、地形与资源来自真实数据；生产力、战斗力等为游戏推演数值，非统计数据。</p>'
+      + '<h4>选择你的势力</h4><div class="game-factions">' + list + '</div>'
+      + (saved ? '<button type="button" class="game-btn" data-game-act="continue">继续上次游戏</button>' : "") + '</div>';
     el.onclick = (e) => {
       const b = e.target.closest("button");
       if (!b) return;
-      if (b.dataset.gFaction != null) { pendingFaction = +b.dataset.gFaction; startNew(pendingFaction); }
-      else if (b.dataset.gAct === "continue") { v.state = saved; v.log = []; v.panel = "city"; refreshSelection(); openDock(); renderAll(); }
+      if (b.dataset.gameFaction != null) { pendingFaction = +b.dataset.gameFaction; startNew(pendingFaction); }
+      else if (b.dataset.gameAct === "continue") { v.state = saved; v.log = []; v.panel = "city"; refreshSelection(); openDock(); renderAll(); }
     };
   }
   app.registerMode(MODE, {
-    enter() { pickFaction(); app.requestDraw(); },
+    enter() {
+      // Re-entering resumes the current game; a fresh visit (or a finished game) offers the faction picker.
+      if (v.state && v.state.phase !== "over") { openDock(); renderAll(); }
+      else pickFaction();
+      app.requestDraw();
+    },
     exit() { if (v.dock) { app.ui.undock("right"); v.dock = null; } app.requestDraw(); },
     onEscape() { return false; },
   });

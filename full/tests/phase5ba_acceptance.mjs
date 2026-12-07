@@ -59,7 +59,7 @@ async function settle(page) {
 }
 async function openExplorer(page) {
   await page.goto(`${base}/#advisor=explorer`, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"), null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"), null, { timeout: 60000 });
   await page.waitForSelector("[data-explorer-chart]", { timeout: 60000 }); await settle(page);
 }
 async function select(scope, selector, value) {

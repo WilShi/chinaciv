@@ -57,12 +57,12 @@ async function settle(page) {
 }
 async function ready(page, url = base) {
   await page.goto(url, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
   await settle(page);
 }
 async function reload(page) {
   await page.reload({ waitUntil: "networkidle" });
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
   await settle(page);
 }
 async function mapFrame(page) {
@@ -446,7 +446,7 @@ try {
   const flightNavigation = flightPage.waitForNavigation({ waitUntil: "networkidle" });
   await flightPage.locator("#search-input").press("Enter");
   await flightNavigation;
-  await flightPage.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+  await flightPage.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
   await settle(flightPage);
   const flightEvidence = await flightPage.evaluate(() => JSON.parse(sessionStorage.getItem("__phase5afFlight")));
   const flightTarget = flightEvidence.target;

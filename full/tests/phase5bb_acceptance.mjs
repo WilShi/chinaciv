@@ -49,14 +49,14 @@ async function settle(page) {
 }
 async function ready(page, url = `${base}/#page=yields`) {
   await page.goto(url, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
   if (new URL(url).hash.includes("page=yields")) await page.waitForSelector("[data-yield-catalog]");
   if (new URL(url).hash.includes("page=events")) await page.waitForSelector('[data-event-catalog][data-status="ready"]');
   await settle(page);
 }
 async function reload(page) {
   await page.reload({ waitUntil: "networkidle" });
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
   if (await page.locator("[data-yield-catalog]").count() === 0 && await page.evaluate(() => window.__app.pedia.page === "yields")) await page.waitForSelector("[data-yield-catalog]");
   if (await page.locator('[data-event-catalog][data-status="loading"]').count()) await page.waitForSelector('[data-event-catalog][data-status="ready"]');
   await settle(page);

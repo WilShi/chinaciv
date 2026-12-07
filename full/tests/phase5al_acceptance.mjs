@@ -60,7 +60,7 @@ function watch(page, label, expected = () => false) {
 }
 async function ready(page, url = base) {
   await page.goto(url, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
   await settle(page);
 }
 async function settle(page) {

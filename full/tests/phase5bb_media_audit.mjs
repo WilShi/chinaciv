@@ -51,7 +51,7 @@ async function frameState(page, scenario, requiredText) {
 }
 async function replay(page, frame) {
   await page.goto(`${base}/#page=yields`, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
   await page.waitForSelector("[data-yield-catalog]");
   if (frame.scenario === "desktopGdp") await page.locator('[data-yield-stat="gold"]').evaluate((element) => element.scrollIntoView({ block: "start", inline: "nearest" }));
   else if (frame.scenario === "mobileYields") await page.evaluate(() => { document.getElementById("pedia-body").scrollTop = 0; });

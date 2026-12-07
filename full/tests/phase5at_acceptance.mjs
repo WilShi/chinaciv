@@ -141,7 +141,7 @@ async function settle(page, ms = 140) {
 }
 async function ready(page, url = base) {
   await page.goto(url, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"), null, { polling: 50, timeout: 20000 });
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"), null, { polling: 50, timeout: 20000 });
   await settle(page, 500);
 }
 async function mark(page) {

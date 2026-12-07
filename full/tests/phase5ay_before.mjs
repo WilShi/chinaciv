@@ -40,7 +40,7 @@ async function settle(page) {
 }
 async function ready(page, url) {
   await page.goto(url, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
   await settle(page);
 }
 async function snapshot(page) {
@@ -104,7 +104,7 @@ try {
       && direct.selectedState === "710000" && direct.focusInside && new URLSearchParams(direct.hash.slice(1)).get("page") === definition.slug, direct);
     const history = direct.history;
     await page.reload({ waitUntil: "networkidle" });
-    await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+    await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
     await settle(page);
     const reloaded = await snapshot(page);
     check(`before ${definition.slug} Reload preserves page and focus`, reloaded.hash === direct.hash && reloaded.page === direct.page

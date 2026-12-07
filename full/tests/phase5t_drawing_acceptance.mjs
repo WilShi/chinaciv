@@ -79,7 +79,7 @@ async function ready(page) {
     await page.waitForTimeout(100);
   }
   await page.goto(base, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
   await page.waitForTimeout(450);
 }
 const capture = async (page, name, clip = null) => captures.set(name, await page.screenshot({ type: "jpeg", quality: 90, animations: "disabled", ...(clip ? { clip } : {}) }));

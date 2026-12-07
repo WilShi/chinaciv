@@ -45,7 +45,7 @@ async function settle(page) {
   await page.waitForTimeout(180);
 }
 async function readyApp(page) {
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"), null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"), null, { timeout: 60000 });
   await settle(page);
 }
 async function readyGallery(page) {
