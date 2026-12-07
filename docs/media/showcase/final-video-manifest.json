@@ -231,20 +231,29 @@
   },
   "release": {
     "repository": "WilShi/chinaciv",
-    "visibility": "public-after-rights-clearance-and-verification",
     "tag": "chinaciv-final-showcase-v1",
-    "intendedUrl": "https://github.com/WilShi/chinaciv/releases/tag/chinaciv-final-showcase-v1",
-    "status": "held-for-rights-clearance-and-final-head-reaudit",
-    "created": false,
-    "uploadedAssets": [],
-    "assetApiReadback": false,
-    "postUploadFullDecode": false,
-    "networkStatus": "GitHub TLS SSL_ERROR_SYSCALL before HTTP at last preflight; no remote mutation attempted",
-    "lastCheckedAt": "2026-12-04T17:08:23.941069+00:00"
+    "visibility": "public",
+    "createdAt": "2026-12-07",
+    "assetCount": 6,
+    "assetApiReadback": true,
+    "assetApiReadbackSha256Match": true,
+    "postUploadFullDecode": true,
+    "postUploadDecodedFrames": 4740,
+    "anonymousDownloadVerified": true,
+    "masterSha256": "78b6b13382728c7cf299554950b73b57b1990fdb46b3cee1ebb9771301c24628",
+    "note": "Created and verified on 2026-12-07: every asset was downloaded again through the Release Asset API and matched byte-for-byte and by SHA-256; the readback master decoded fully; anonymous downloads of all six assets returned HTTP 200 with matching hashes."
   },
   "mainIntegration": {
     "productCheckpoint": "f926b8abee0174bcfa03854a89109f45754188c4",
     "verifiedAt": "2026-12-07",
     "note": "Re-rendered from the main branch after the turn-based game mode and render-pipeline fixes were merged."
-  }
+  },
+  "uploadedAssets": [
+    "chinaciv-final-showcase-1080p.mp4",
+    "chinaciv-final-showcase.zh-CN.srt",
+    "chinaciv-final-showcase.zh-CN.ass",
+    "chinaciv-final-showcase-verification.json",
+    "chinaciv-final-showcase-manifest.json",
+    "chinaciv-final-showcase-source.zip"
+  ]
 }
