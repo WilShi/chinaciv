@@ -32,8 +32,8 @@ FINAL_ASSET_NAMES = (
     SOURCE_ASSET_NAME,
 )
 EXPECTED_MASTER = {
-    "bytes": 44_213_062,
-    "sha256": "c449f81c0d23630b0e6b0cb1eae7b348e6b777ea372048550d6a72580acfbd05",
+    "bytes": 43_177_323,
+    "sha256": "78b6b13382728c7cf299554950b73b57b1990fdb46b3cee1ebb9771301c24628",
     "durationSeconds": 158.0,
     "width": 1920,
     "height": 1080,
@@ -43,10 +43,10 @@ EXPECTED_MASTER = {
     "audioCodec": "aac",
 }
 USER_APPROVAL = {
-    "approvedAt": "2026-12-05T06:55:00Z",
-    "scope": "Exact V2.1 content and visual approval only; third-party rights and remote gates remain separate",
+    "approvedAt": "2026-12-07T10:58:00Z",
+    "scope": "Owner approval of the re-rendered V2.1 master with burned-in narration subtitles; third-party rights and remote gates remain separate",
     "masterSha256": EXPECTED_MASTER["sha256"],
-    "previewSha256": "902e8dce829cc5584a2ebfbdd36d97be710211ca9f3f2cc3a9422884d8fd0d4d",
+    "previewSha256": "73e0d089501ac0a21c919f6497837aded97a43dcaeea596790968883fb03dcc9",
 }
 PORTABILITY_SOURCE_HEAD = "d661bb796e6a7fccdefeecc031b7556feaf25904"
 PORTABLE_SOURCE_SHA256 = {

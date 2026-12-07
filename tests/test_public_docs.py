@@ -61,7 +61,7 @@ class PublicReadmeTests(unittest.TestCase):
             "img.shields.io/github/issues-pr/WilShi/chinaciv",
             FINAL_RELEASE,
             FINAL_ASSET,
-            "不声称视频已经公开上传或可下载",
+            "https://github.com/WilShi/chinaciv/releases/download/chinaciv-final-showcase-v1/chinaciv-final-showcase-1080p.mp4",
         ):
             with self.subTest(required=text):
                 self.assertIn(text, first_screen)
@@ -161,15 +161,18 @@ class PublicReadmeTests(unittest.TestCase):
             self.assertIn(text, self.governance)
         self.assertIn("数据 PR 必须提供来源、参考年份、单位、许可/使用条款、输入哈希、`null` 语义和确定性重建方法", self.readme)
 
-    def test_final_release_is_explicitly_a_pending_mainline_target(self):
+    def test_final_release_is_published_and_verifiably_linked(self):
+        """The showcase Release exists (created 2026-12-07). Docs must link the real tag and asset and
+        must not carry the older 'not yet uploaded' claims, which would now be false. The rights and
+        map-compliance boundaries are guarded separately and must stay."""
         for corpus in (self.readme, self.open_source):
             self.assertIn(FINAL_RELEASE, corpus)
             self.assertIn(FINAL_ASSET, corpus)
-        self.assertIn("主流程待上传并验证", self.readme)
-        self.assertIn("不是本文完成的上传记录", self.open_source)
-        for phrase in ("视频已公开上传", "Release 已创建", "匿名下载已验证"):
+        self.assertIn("https://github.com/WilShi/chinaciv/releases/download/chinaciv-final-showcase-v1/chinaciv-final-showcase-1080p.mp4", self.readme)
+        self.assertIn("匿名下载核验", self.readme)
+        for phrase in ("主流程待上传并验证", "不声称视频已经公开上传或可下载", "本文不声称视频已经公开上传"):
             self.assertNotIn(phrase, self.readme)
-            self.assertNotIn(phrase, self.open_source)
+        self.assertIn("该 Release 已于 2026-12-07 创建并发布", self.open_source)
 
     def test_showcase_images_are_real_subset(self):
         images = set(re.findall(r"docs/media/showcase/([a-z0-9-]+\.jpg)", self.readme))
@@ -188,7 +191,7 @@ class PublicReadmeTests(unittest.TestCase):
     def test_gallery_does_not_present_early_release_as_currently_private(self):
         gallery = document("docs/GALLERY.md")
         self.assertIn("早期预告片 Release", gallery)
-        self.assertIn("当前远程可见性尚未重新核验", gallery)
+        self.assertIn("已完成独立媒体验收", gallery)
         self.assertNotIn("指向私有 Release", gallery)
         self.assertNotIn("需要仓库授权。需要本地或离线验收", gallery)
 
@@ -206,20 +209,22 @@ class PublicReadmeTests(unittest.TestCase):
         final_report = document("full/docs/PROMO_V2_FINAL_REPORT.md")
         for text in (
             "PROMO_V2_FINAL_REPORT.md",
-            "已获文博内容与视觉确认",
-            "文博已于 2026-12-05 确认当前 V2.1 版本的内容与视觉呈现",
-            "不替代第三方权利",
-            "不声称视频已经公开上传或可下载",
+            "已发布，含烧录字幕",
+            "Release `chinaciv-final-showcase-v1`",
+            "releases/download/chinaciv-final-showcase-v1/chinaciv-final-showcase-1080p.mp4",
+            "不替代第三方权利与地图合规边界",
         ):
             self.assertIn(text, self.readme)
         self.assertNotIn("V2.1 正在清理", self.readme)
         self.assertNotIn("内容返工中", self.readme)
-        self.assertIn("本地验收与文博内容确认均通过", gallery)
+        self.assertIn("本地验收与所有者确认均通过", gallery)
+        self.assertIn(FINAL_RELEASE, gallery)
         self.assertIn("早期 V2", gallery)
         self.assertIn("不是发布候选", gallery)
         self.assertIn("已获得文博对当前 V2.1 版本的最终内容与视觉确认", final_report)
         self.assertIn("不替代第三方权利或其他发布门槛", final_report)
-        self.assertIn("未上传 Release、未 push、未改变仓库可见性", final_report)
+        self.assertIn("已创建公开 Release", final_report)
+        self.assertIn("不替代第三方权利与地图合规边界", final_report)
 
     def test_testing_guide_separates_fast_mvp_and_full_offline_determinism(self):
         for text in (
@@ -255,16 +260,19 @@ class ReleaseMediaStatusTests(unittest.TestCase):
         ):
             self.assertIn(target, self.current_status)
 
-    def test_current_status_covers_v21_confirmation_and_no_remote_mutation(self):
+    def test_current_status_covers_v21_confirmation_release_and_rights_boundary(self):
         for text in (
-            "V2.1 preview has been delivered to 文博",
+            "re-rendered on 2026-12-07",
+            "narration subtitles burned into the picture",
             "passed local technical and content review",
-            "文博 approved the exact V2.1 content and visual presentation at 2026-12-05T06:55:00Z",
+            "文博 approved this re-rendered version's content and visual presentation at 2026-12-07T10:58:00Z",
             "does not cover older media or clear third-party rights",
-            "No V2.1 push, Release creation, asset upload or repository-visibility change has occurred.",
-            "not been freshly verified",
-            "made no GitHub network request",
-            "does not claim that GitHub network connectivity works",
+            "Release `chinaciv-final-showcase-v1` has been created and published",
+            "downloaded again through the Release Asset API",
+            "decoded fully (4,740 frames)",
+            "anonymous downloads of all six assets returned HTTP 200",
+            "third-party licences were not cleared",
+            "does not authorize public map deployment",
         ):
             with self.subTest(required=text):
                 self.assertIn(text, self.current_status)
@@ -273,8 +281,8 @@ class ReleaseMediaStatusTests(unittest.TestCase):
         for text in (
             "DataV and source-cache redistribution rights remain release gates",
             "full reaudit of the exact final HEAD",
-            "public repository with a maintainer-audited external pull-request flow remains the authorized goal after the other gates pass",
-            "not an accomplished fact",
+            "public repository with a maintainer-audited external pull-request flow** is now an accomplished fact",
+            "remains pending a second account",
             "DataV is not an approved standard map",
             "does not authorize public map deployment",
         ):
@@ -331,7 +339,7 @@ class PublicReleaseAssetGuideTests(unittest.TestCase):
             "本地检查通过不代表已创建 Release、已批准上传或获得公开发布许可",
             self.open_source,
         )
-        self.assertIn("V2.1 local six-asset dry-run/preflight guide", self.current_status)
+        self.assertIn("V2.1 six-asset preflight guide", self.current_status)
         self.assertIn(
             "neither a created Release nor approval to upload or publish",
             self.current_status,

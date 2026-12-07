@@ -16,16 +16,16 @@
 
 维护者审查通过且所需 CI 通过后才会合并。外部贡献不等于自动合入，也不免除数据、地图或第三方权利审查。
 
-## 最终视频发布目标
+## 最终视频发布（已完成）
 
 - Release：`https://github.com/WilShi/chinaciv/releases/tag/chinaciv-final-showcase-v1`
 - Asset：`chinaciv-final-showcase-1080p.mp4`
-- 当前用户向成片与本地验收：[PROMO_V2_FINAL_REPORT.md](../full/docs/PROMO_V2_FINAL_REPORT.md)（本地技术、文案和视觉审查通过，等待文博最终确认）
+- 当前成片与验收：[PROMO_V2_FINAL_REPORT.md](../full/docs/PROMO_V2_FINAL_REPORT.md)（2026-12-07 重新渲染、字幕烧录；本地技术与内容审查通过，文博已确认）
 - 六资产发布候选预检：[V2.1 六资产本地 dry-run/preflight 指南](../full/docs/PUBLIC_RELEASE_ASSETS.md)。本地检查通过不代表已创建 Release、已批准上传或获得公开发布许可；仍等待文博确认、权利清理和最终 HEAD 重审。
 - 旧版制作记录（仅作历史，不是发布候选）：[FINAL_SHOWCASE_VIDEO.md](../full/docs/FINAL_SHOWCASE_VIDEO.md)
 - 截图与清单：[GALLERY.md](GALLERY.md) 和 [showcase manifest](media/showcase/manifest.json)
 
-这些是必须由主发布流程验证的目标，不是本文完成的上传记录。发布前需要实际确认 tag、资产名、匿名下载、Asset API 回读、字节数、SHA-256 和完整解码；不能仅凭本地 MP4 或 Release 链接写法就宣称远程交付。
+**该 Release 已于 2026-12-07 创建并发布**，六个资产已上传。发布后已完成：Release Asset API 逐资产字节/SHA-256 回读（6/6 一致）、回读成片完整解码（4,740 帧）、六资产匿名下载核验（HTTP 200，哈希一致）。成片 SHA-256：`78b6b13382728c7cf299554950b73b57b1990fdb46b3cee1ebb9771301c24628`。该发布不替代第三方权利与地图合规边界。
 
 ## 维护者发布前检查
 

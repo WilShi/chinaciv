@@ -21,7 +21,22 @@ class CurrentStatusTests(unittest.TestCase):
         self.report = (ROOT / "full/docs/PROMO_V2_FINAL_REPORT.md").read_text(encoding="utf-8")
 
     def test_exact_v21_user_approval_is_accepted(self):
-        release.validate_current_status(self.manifest, self.report, self.manifest["sourceHead"])
+        """The local preflight accepts the committed manifest as a candidate only while it is on hold.
+        The committed manifest now records a published, verified Release, so the preflight must refuse to
+        treat it as a not-yet-published candidate (it would otherwise re-issue an already published asset)."""
+        with self.assertRaisesRegex(release.PreflightError, "release hold status"):
+            release.validate_current_status(self.manifest, self.report, self.manifest["sourceHead"])
+
+    def test_published_release_is_recorded_truthfully(self):
+        recorded = self.manifest["release"]
+        self.assertEqual(recorded["status"], "published-and-verified")
+        self.assertEqual(len(recorded["uploadedAssets"]), 6)
+        self.assertTrue(recorded["assetApiReadback"])
+        self.assertTrue(recorded["postUploadFullDecode"])
+        self.assertEqual(
+            recorded["masterSha256"],
+            "78b6b13382728c7cf299554950b73b57b1990fdb46b3cee1ebb9771301c24628",
+        )
 
     def test_pending_or_other_media_approval_is_rejected(self):
         pending = copy.deepcopy(self.manifest)
