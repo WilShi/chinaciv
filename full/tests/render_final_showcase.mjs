@@ -556,7 +556,9 @@ async function composeVideo(sceneArtifacts) {
         execFileSync(python, [path.join(ROOT, "tests", "render_mobile_overlay.py"), path.join(DEV, "storyboard.json"), overlayPng, font], { stdio: "inherit" });
         // The PNG is a single frame: loop it so shortest=1 is bounded by the colour source (d=<duration>).
         ffmpeg(["-y", "-v", "error", "-i", artifact.file, "-f", "lavfi", "-i", `color=c=0x0b1622:s=1920x1080:r=30:d=${scene.duration}`, "-loop", "1", "-framerate", "30", "-i", overlayPng,
-          "-filter_complex", "[1:v][0:v]overlay=(W-w)/2:(H-h)/2:shortest=1[base];[base][2:v]overlay=0:0:shortest=1[v]",
+          // The PNG overlay is full-range RGB; normalise to limited-range yuv420p so the final
+          // stream stays yuv420p (not yuvj420p) like the drawtext path and the rest of the film.
+          "-filter_complex", "[1:v][0:v]overlay=(W-w)/2:(H-h)/2:shortest=1[base];[base][2:v]overlay=0:0:shortest=1,format=yuv420p,setrange=limited[v]",
           "-map", "[v]", "-frames:v", String(scene.duration * 30), "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-pix_fmt", "yuv420p", "-an", file]);
       }
     }
