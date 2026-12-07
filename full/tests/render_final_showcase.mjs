@@ -43,6 +43,9 @@ for (const tool of ["ffmpeg", "ffprobe"]) {
   const found = spawnSync("which", [tool], { encoding: "utf8" });
   if (found.status !== 0) throw new Error(`${tool} is required`);
 }
+// drawtext needs libfreetype, which some ffmpeg builds (e.g. Homebrew's default) omit. When it is
+// unavailable the mobile title card is rendered as a transparent PNG with Pillow and overlaid instead.
+const HAS_DRAWTEXT = spawnSync("ffmpeg", ["-hide_banner", "-filters"], { encoding: "utf8" }).stdout.includes("drawtext");
 
 const sha = (value) => createHash("sha256").update(value).digest("hex");
 const operations = [];
@@ -540,9 +543,18 @@ async function composeVideo(sceneArtifacts) {
       file = path.join(WORK, "mobile-1080p.mp4");
       const font = "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc";
       const overlay = storyboard.mobileOverlay;
-      ffmpeg(["-y", "-v", "error", "-i", artifact.file, "-f", "lavfi", "-i", `color=c=0x0b1622:s=1920x1080:r=30:d=${scene.duration}`,
-        "-filter_complex", `[1:v][0:v]overlay=(W-w)/2:(H-h)/2:shortest=1,drawbox=x=725:y=78:w=470:h=924:color=0xc9a45c@0.85:t=2,drawtext=fontfile=${font}:text='${overlay.leftTitle}':fontcolor=0xecd08e:fontsize=58:x=150:y=330,drawtext=fontfile=${font}:text='${overlay.leftSubtitle}':fontcolor=white:fontsize=40:x=150:y=420,drawtext=fontfile=${font}:text='${overlay.rightTitle}':fontcolor=0xc5d1dc:fontsize=36:x=1250:y=350,drawtext=fontfile=${font}:text='${overlay.rightSubtitle}':fontcolor=0xc5d1dc:fontsize=32:x=1250:y=420[v]`,
-        "-map", "[v]", "-frames:v", String(scene.duration * 30), "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-pix_fmt", "yuv420p", "-an", file]);
+      if (HAS_DRAWTEXT) {
+        ffmpeg(["-y", "-v", "error", "-i", artifact.file, "-f", "lavfi", "-i", `color=c=0x0b1622:s=1920x1080:r=30:d=${scene.duration}`,
+          "-filter_complex", `[1:v][0:v]overlay=(W-w)/2:(H-h)/2:shortest=1,drawbox=x=725:y=78:w=470:h=924:color=0xc9a45c@0.85:t=2,drawtext=fontfile=${font}:text='${overlay.leftTitle}':fontcolor=0xecd08e:fontsize=58:x=150:y=330,drawtext=fontfile=${font}:text='${overlay.leftSubtitle}':fontcolor=white:fontsize=40:x=150:y=420,drawtext=fontfile=${font}:text='${overlay.rightTitle}':fontcolor=0xc5d1dc:fontsize=36:x=1250:y=350,drawtext=fontfile=${font}:text='${overlay.rightSubtitle}':fontcolor=0xc5d1dc:fontsize=32:x=1250:y=420[v]`,
+          "-map", "[v]", "-frames:v", String(scene.duration * 30), "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-pix_fmt", "yuv420p", "-an", file]);
+      } else {
+        const overlayPng = path.join(WORK, "mobile-overlay.png");
+        const python = process.env.PYTHON || "python3";
+        execFileSync(python, [path.join(ROOT, "tests", "render_mobile_overlay.py"), path.join(DEV, "storyboard.json"), overlayPng, font], { stdio: "inherit" });
+        ffmpeg(["-y", "-v", "error", "-i", artifact.file, "-f", "lavfi", "-i", `color=c=0x0b1622:s=1920x1080:r=30:d=${scene.duration}`, "-i", overlayPng,
+          "-filter_complex", "[1:v][0:v]overlay=(W-w)/2:(H-h)/2:shortest=1[base];[base][2:v]overlay=0:0:shortest=1[v]",
+          "-map", "[v]", "-frames:v", String(scene.duration * 30), "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-pix_fmt", "yuv420p", "-an", file]);
+      }
     }
     inputs.push({ scene: scene.id, file, start: offset, end: offset + scene.duration });
     offset += scene.duration;
