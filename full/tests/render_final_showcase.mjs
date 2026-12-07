@@ -582,6 +582,8 @@ async function composeVideo(sceneArtifacts) {
     // No libass: keep the accepted video stream untouched and add the accepted .srt as a soft subtitle
     // track. Players render it; the .srt/.ass sidecars remain part of the release either way.
     ffmpeg(["-y", "-v", "error", "-i", videoOnly, "-i", path.join(OUT, "original-score.wav"), "-i", path.join(OUT, "subtitles.zh-CN.srt"),
+      // Screencast JPEG frames are full-range (yuvj420p); convert to limited-range yuv420p for delivery.
+      "-vf", "scale=in_range=full:out_range=limited,format=yuv420p,setrange=limited",
       "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
       "-r", "30", "-c:a", "aac", "-profile:a", "aac_low", "-b:a", "192k", "-ar", "48000", "-ac", "2",
       "-c:s", "mov_text", "-metadata:s:s:0", "language=chi", "-movflags", "+faststart", "-shortest", finalMp4], 1800000);
