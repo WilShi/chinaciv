@@ -45,7 +45,10 @@ for (const tool of ["ffmpeg", "ffprobe"]) {
 }
 // drawtext needs libfreetype, which some ffmpeg builds (e.g. Homebrew's default) omit. When it is
 // unavailable the mobile title card is rendered as a transparent PNG with Pillow and overlaid instead.
-const HAS_DRAWTEXT = spawnSync("ffmpeg", ["-hide_banner", "-filters"], { encoding: "utf8" }).stdout.includes("drawtext");
+const ffmpegFilters = spawnSync("ffmpeg", ["-hide_banner", "-filters"], { encoding: "utf8" }).stdout;
+const HAS_DRAWTEXT = ffmpegFilters.includes("drawtext");
+// Burned-in subtitles need libass. Without it the accepted .srt is muxed as a mov_text track instead.
+const HAS_SUBTITLES = /\bsubtitles\b/.test(ffmpegFilters);
 
 const sha = (value) => createHash("sha256").update(value).digest("hex");
 const operations = [];
@@ -551,7 +554,8 @@ async function composeVideo(sceneArtifacts) {
         const overlayPng = path.join(WORK, "mobile-overlay.png");
         const python = process.env.PYTHON || "python3";
         execFileSync(python, [path.join(ROOT, "tests", "render_mobile_overlay.py"), path.join(DEV, "storyboard.json"), overlayPng, font], { stdio: "inherit" });
-        ffmpeg(["-y", "-v", "error", "-i", artifact.file, "-f", "lavfi", "-i", `color=c=0x0b1622:s=1920x1080:r=30:d=${scene.duration}`, "-i", overlayPng,
+        // The PNG is a single frame: loop it so shortest=1 is bounded by the colour source (d=<duration>).
+        ffmpeg(["-y", "-v", "error", "-i", artifact.file, "-f", "lavfi", "-i", `color=c=0x0b1622:s=1920x1080:r=30:d=${scene.duration}`, "-loop", "1", "-framerate", "30", "-i", overlayPng,
           "-filter_complex", "[1:v][0:v]overlay=(W-w)/2:(H-h)/2:shortest=1[base];[base][2:v]overlay=0:0:shortest=1[v]",
           "-map", "[v]", "-frames:v", String(scene.duration * 30), "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-pix_fmt", "yuv420p", "-an", file]);
       }
@@ -565,11 +569,21 @@ async function composeVideo(sceneArtifacts) {
   ffmpeg(["-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", concatFile, "-c", "copy", "-movflags", "+faststart", videoOnly]);
   await writeSubtitles();
   const finalMp4 = path.join(OUT, MP4_NAME);
-  ffmpeg(["-y", "-v", "error", "-i", videoOnly, "-i", path.join(OUT, "original-score.wav"),
-    "-vf", `subtitles=${path.join(OUT, "subtitles.ass")}:fontsdir=/usr/share/fonts/truetype/wqy`,
-    "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
-    "-r", "30", "-c:a", "aac", "-profile:a", "aac_low", "-b:a", "192k", "-ar", "48000", "-ac", "2",
-    "-movflags", "+faststart", "-shortest", finalMp4], 1800000);
+  const subtitleMode = HAS_SUBTITLES ? "burned" : "soft";
+  if (HAS_SUBTITLES) {
+    ffmpeg(["-y", "-v", "error", "-i", videoOnly, "-i", path.join(OUT, "original-score.wav"),
+      "-vf", `subtitles=${path.join(OUT, "subtitles.ass")}:fontsdir=/usr/share/fonts/truetype/wqy`,
+      "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+      "-r", "30", "-c:a", "aac", "-profile:a", "aac_low", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+      "-movflags", "+faststart", "-shortest", finalMp4], 1800000);
+  } else {
+    // No libass: keep the accepted video stream untouched and add the accepted .srt as a soft subtitle
+    // track. Players render it; the .srt/.ass sidecars remain part of the release either way.
+    ffmpeg(["-y", "-v", "error", "-i", videoOnly, "-i", path.join(OUT, "original-score.wav"), "-i", path.join(OUT, "subtitles.zh-CN.srt"),
+      "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+      "-r", "30", "-c:a", "aac", "-profile:a", "aac_low", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+      "-c:s", "mov_text", "-metadata:s:s:0", "language=chi", "-movflags", "+faststart", "-shortest", finalMp4], 1800000);
+  }
   const previewMp4 = path.join(OUT, PREVIEW_NAME);
   ffmpeg(["-y", "-v", "error", "-i", finalMp4, "-vf", "scale=1920:1080", "-c:v", "libx264", "-preset", "medium",
     "-crf", "30", "-maxrate", "1000k", "-bufsize", "2000k", "-pix_fmt", "yuv420p", "-r", "30",
