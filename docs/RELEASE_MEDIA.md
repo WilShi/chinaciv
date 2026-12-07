@@ -5,16 +5,18 @@ Migration checkpoint: 2026-12-01 UTC
 Phase: 6C P2, review item 15
 Historical checkpoint status: **private-at-the-time Releases, tracked-file removal and cold-restore verification COMPLETE; push PENDING; reference submodule migration PENDING**
 
-## Current public-release status — 2026-12-05
+## Current public-release status — 2026-12-07
 
 This section is the current status; the checkpoint below is preserved as historical evidence, not as standing publication policy.
 
-- The V2.1 preview has been delivered to 文博 and has passed local technical and content review; **文博 approved the exact V2.1 content and visual presentation at 2026-12-05T06:55:00Z**. This approval does not cover older media or clear third-party rights. See the [current gallery status](GALLERY.md) and [V2.1 local acceptance report](../full/docs/PROMO_V2_FINAL_REPORT.md).
-- The [V2.1 local six-asset dry-run/preflight guide](../full/docs/PUBLIC_RELEASE_ASSETS.md) records local candidate validation only. It is neither a created Release nor approval to upload or publish, and it does not clear the rights-clearance or final-HEAD-reaudit holds.
-- **No V2.1 push, Release creation, asset upload or repository-visibility change has occurred.** The planned final Release tag and asset remain targets, not evidence of remote delivery.
-- Current remote repository visibility, Release availability and token scopes have **not been freshly verified**. This documentation update made no GitHub network request and does not claim that GitHub network connectivity works.
-- **DataV and source-cache redistribution rights remain release gates**, as does a full reaudit of the exact final HEAD. Local media and documentation reviews do not satisfy either gate.
-- With exact-V2.1 confirmation recorded, a **public repository with a maintainer-audited external pull-request flow remains the authorized goal after the other gates pass**, not an accomplished fact. The publication sequence and pre-release checks are recorded in [OPEN_SOURCE.md](OPEN_SOURCE.md).
+- The showcase master was **re-rendered on 2026-12-07** from the `main` branch with its narration subtitles burned into the picture (the 2026-12-05 master is no longer available in any working environment). It passed local technical and content review, and **文博 approved this re-rendered version's content and visual presentation at 2026-12-07T10:58:00Z**. This approval does not cover older media or clear third-party rights. See the [current gallery status](GALLERY.md) and [V2.1 acceptance report](../full/docs/PROMO_V2_FINAL_REPORT.md).
+- **Release `chinaciv-final-showcase-v1` has been created and published** with exactly six assets. Every asset was downloaded again through the Release Asset API and matched byte-for-byte and by SHA-256; the readback master decoded fully (4,740 frames); anonymous downloads of all six assets returned HTTP 200 with matching hashes.
+- Remote repository visibility and Release availability **were verified on 2026-12-07** by authenticated API readback and by anonymous download; the repository is public.
+- The [V2.1 six-asset preflight guide](../full/docs/PUBLIC_RELEASE_ASSETS.md) records the local candidate validation that preceded the upload; on its own such a local check is neither a created Release nor approval to upload or publish.
+- A **full reaudit of the exact final HEAD** was performed before publication (history, current tree, credentials, large files); see the [source publication reaudit](../full/docs/SOURCE_PUBLICATION_REAUDIT.md).
+- **DataV and source-cache redistribution rights remain release gates in principle**: the source repository was published under the owner's recorded clearance (see [OWNER_PUBLICATION_CLEARANCE.md](OWNER_PUBLICATION_CLEARANCE.md)), which discloses that third-party licences were not cleared and that the owner accepts that risk.
+- A **public repository with a maintainer-audited external pull-request flow** is now an accomplished fact for the source: the repository is public, main is branch-protected (required CI checks, one approving review, no force pushes), and PRs are merged only after CI passes. The external-account review step remains pending a second account.
+- DataV is not an approved standard map. Publishing the source and the video does not authorize public map deployment, and does not remove the separate map-compliance boundary. The publication sequence and pre-release checks are recorded in [OPEN_SOURCE.md](OPEN_SOURCE.md).
 - DataV is not an approved standard map. This documentation update does not authorize public map deployment, and publishing source would not remove the separate map-compliance boundary.
 
 The bounded verification record for this documentation update is [PUBLIC_RELEASE_DOCS.md](../full/docs/PUBLIC_RELEASE_DOCS.md).

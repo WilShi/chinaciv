@@ -241,7 +241,16 @@
     "postUploadDecodedFrames": 4740,
     "anonymousDownloadVerified": true,
     "masterSha256": "78b6b13382728c7cf299554950b73b57b1990fdb46b3cee1ebb9771301c24628",
-    "note": "Created and verified on 2026-12-07: every asset was downloaded again through the Release Asset API and matched byte-for-byte and by SHA-256; the readback master decoded fully; anonymous downloads of all six assets returned HTTP 200 with matching hashes."
+    "note": "Created and verified on 2026-12-07: every asset was downloaded again through the Release Asset API and matched byte-for-byte and by SHA-256; the readback master decoded fully; anonymous downloads of all six assets returned HTTP 200 with matching hashes.",
+    "status": "published-and-verified",
+    "uploadedAssets": [
+      "chinaciv-final-showcase-1080p.mp4",
+      "chinaciv-final-showcase.zh-CN.srt",
+      "chinaciv-final-showcase.zh-CN.ass",
+      "chinaciv-final-showcase-verification.json",
+      "chinaciv-final-showcase-manifest.json",
+      "chinaciv-final-showcase-source.zip"
+    ]
   },
   "mainIntegration": {
     "productCheckpoint": "f926b8abee0174bcfa03854a89109f45754188c4",

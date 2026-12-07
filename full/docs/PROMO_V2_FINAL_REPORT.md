@@ -6,6 +6,7 @@
 - 主视频由这一产品检查点重新采集；原 2026-12-05 的 V2.1 母版（`c449f81c…`，44,213,062 bytes）已不在任何可用环境中，本版为**重新渲染**的替代成片。
 - 43 条中文字幕已**烧录进画面**（此前为可开关字幕轨），并逐条与画面对应审查通过；26 张中间／结尾关键帧审查通过。
 - **已获得文博对当前 V2.1 版本的最终内容与视觉确认（2026-12-07T10:58:00Z，针对本重新渲染且字幕烧录的版本）。该确认不适用于旧版，也不替代第三方权利或其他发布门槛。**
+- **发布状态（2026-12-07）：已创建公开 Release [`chinaciv-final-showcase-v1`](https://github.com/WilShi/chinaciv/releases/tag/chinaciv-final-showcase-v1) 并上传六个资产；已完成 Release Asset API 字节/SHA-256 回读、回读成片完整解码与匿名下载核验。该发布不替代第三方权利与地图合规边界。**
 - 用户确认记录：本会话中所有者审阅成片后确认「就这个吧」（2026-12-07）；结构化记录见 `docs/media/showcase/final-video-manifest.json` 的 `contentReview.userApproval`。
 
 ## 本轮实际修复
