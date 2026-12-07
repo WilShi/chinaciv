@@ -579,14 +579,36 @@ async function composeVideo(sceneArtifacts) {
       "-r", "30", "-c:a", "aac", "-profile:a", "aac_low", "-b:a", "192k", "-ar", "48000", "-ac", "2",
       "-movflags", "+faststart", "-shortest", finalMp4], 1800000);
   } else {
-    // No libass: keep the accepted video stream untouched and add the accepted .srt as a soft subtitle
-    // track. Players render it; the .srt/.ass sidecars remain part of the release either way.
-    ffmpeg(["-y", "-v", "error", "-i", videoOnly, "-i", path.join(OUT, "original-score.wav"), "-i", path.join(OUT, "subtitles.zh-CN.srt"),
-      // Screencast JPEG frames are full-range (yuvj420p); convert to limited-range yuv420p for delivery.
-      "-vf", "scale=in_range=full:out_range=limited,format=yuv420p,setrange=limited",
+    // No libass: burn the cues in from Pillow-rendered PNG overlays, each enabled for its own time
+    // range, so viewers see the narration without needing a subtitle track. The .srt/.ass sidecars
+    // remain part of the release either way.
+    const cueDir = path.join(WORK, "subtitle-cues");
+    const python2 = process.env.PYTHON || "python3";
+    execFileSync(python2, [path.join(ROOT, "tests", "render_subtitle_overlays.py"), path.join(OUT, "subtitles.zh-CN.srt"), cueDir, "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"], { stdio: "inherit" });
+    const cueManifest = JSON.parse(await readFile(path.join(cueDir, "manifest.json"), "utf8"));
+    // Pre-composite the cues into ONE alpha track (a transparent frame fills each gap), then overlay it
+    // in a single pass. Overlaying 43 looped PNG inputs per frame is orders of magnitude slower.
+    const blank = path.join(cueDir, "blank.png");
+    const concatLines = [];
+    let prevEnd = 0;
+    for (const cue of cueManifest) {
+      if (cue.start - prevEnd > 0.001) { concatLines.push(`file '${blank}'`, `duration ${(cue.start - prevEnd).toFixed(3)}`); }
+      concatLines.push(`file '${path.join(cueDir, cue.file)}'`, `duration ${(cue.end - cue.start).toFixed(3)}`);
+      prevEnd = cue.end;
+    }
+    const tailSeconds = Math.max(0.5, storyboard.targetDuration - prevEnd + 0.5);
+    concatLines.push(`file '${blank}'`, `duration ${tailSeconds.toFixed(3)}`, `file '${blank}'`);
+    const concatPath = path.join(cueDir, "cues.concat");
+    await writeFile(concatPath, concatLines.join("\n") + "\n");
+    execFileSync(python2, ["-c", "from PIL import Image; Image.new('RGBA', (1920, 1080), (0, 0, 0, 0)).save(" + JSON.stringify(blank) + ")"], { stdio: "inherit" });
+    const cueTrack = path.join(cueDir, "cue-track.mov");
+    ffmpeg(["-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", concatPath, "-vf", "fps=30,format=rgba", "-c:v", "qtrle", "-t", String(storyboard.targetDuration), cueTrack]);
+    ffmpeg(["-y", "-v", "error", "-i", videoOnly, "-i", path.join(OUT, "original-score.wav"), "-i", cueTrack,
+      "-filter_complex", "[0:v][2:v]overlay=0:0:format=auto,scale=in_range=full:out_range=limited,format=yuv420p,setrange=limited[v]",
+      "-map", "[v]", "-map", "1:a",
       "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
       "-r", "30", "-c:a", "aac", "-profile:a", "aac_low", "-b:a", "192k", "-ar", "48000", "-ac", "2",
-      "-c:s", "mov_text", "-metadata:s:s:0", "language=chi", "-movflags", "+faststart", "-frames:v", String(storyboard.targetDuration * storyboard.fps), finalMp4], 1800000);
+      "-movflags", "+faststart", "-frames:v", String(storyboard.targetDuration * storyboard.fps), finalMp4], 1800000);
   }
   const previewMp4 = path.join(OUT, PREVIEW_NAME);
   ffmpeg(["-y", "-v", "error", "-i", finalMp4, "-vf", "scale=1920:1080", "-c:v", "libx264", "-preset", "medium",
