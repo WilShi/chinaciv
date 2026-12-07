@@ -52,4 +52,13 @@
 .game-disclaimer { margin: 0 0 8px; font-size: 11px; color: #8f8878; text-align: center; }
 .game-actions { display: flex; gap: 8px; justify-content: flex-end; }
 .game-actions .game-btn-primary { flex: 1; }
+.game-over, .game-help { padding: 18px 16px; }
+.game-over h2, .game-help h2 { margin: 0 0 6px; font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; font-size: 30px; color: #f8f0d8; }
+.game-over.is-win h2 { color: #ffe9a8; text-shadow: 0 0 18px rgba(255,233,168,.5); }
+.game-over-kind { color: #d8cfb8; margin: 0 0 14px; }
+.game-over .game-kv, .game-help + .game-kv { margin: 12px 0 16px; }
+.game-help h3 { margin: 14px 0 6px; color: #ffe9a8; font-size: 15px; }
+.game-help ol, .game-help ul { padding-left: 20px; color: #e8dfc8; font-size: 13px; line-height: 1.6; }
+.game-help li { margin: 4px 0; }
+.game-over .game-actions, .game-help .game-actions { margin-top: 14px; }
 @media (max-width: 720px) { .game-factions { grid-template-columns: 1fr; } .game-kv { grid-template-columns: 1fr; } }

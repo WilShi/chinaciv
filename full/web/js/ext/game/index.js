@@ -50,7 +50,63 @@ export async function install(app) {
     refreshSelection();
     save();
     renderAll();
+    // Battle feedback: the most recent combat event is announced so the player sees what the attack did.
+    const combat = result.events.find((e) => e.type === "unitDamaged" || e.type === "cityDamaged" || e.type === "unitKilled" || e.type === "cityCaptured");
+    if (combat) {
+      const st = v.state;
+      const who = combat.attacker ? "我方单位" : (combat.type === "cityCaptured" ? "" : "敌方");
+      if (combat.type === "cityCaptured") app.ui.toast("占领城市成功！");
+      else if (combat.type === "unitKilled") app.ui.toast((combat.attacker ? "我方单位被消灭" : "敌方单位被消灭"));
+      else app.ui.toast(who + ("受损 -" + combat.damage + " HP") + (combat.repelled ? "（被城墙击退）" : ""));
+    }
+    if (v.state.phase === "over") showGameOver();
     return true;
+  }
+  // A short how-to-play sheet; the real-data basis and the game-value disclaimer stay on it.
+  function showHelp() {
+    if (!v.dock) return;
+    const prev = v.dock.innerHTML, prevHandler = v.dock.onclick;
+    v.dock.innerHTML = ''
+      + '<div class="game-help"><h2>怎么玩</h2>'
+      + '<ol>'
+      + '<li><b>选择势力</b>后，你执掌一个省级势力。地图上的圆圈是城市，★是首都，盾牌是单位。</li>'
+      + '<li><b>点击单位</b>查看可达范围（高亮格）和攻击目标（红色格），再点击目标格即可移动或攻击。</li>'
+      + '<li><b>开拓者</b>可以在距离其他城市 3 格以外的己方领地建立城市；<b>工人</b>可以开发六边形提高产出。</li>'
+      + '<li>在<b>城市</b>面板设置生产项目；在<b>科技</b>面板选择研究，解锁更强的单位。</li>'
+      + '<li>在<b>外交</b>面板宣战或议和。战争持续 10 回合以上且对方损失更重时才会接受议和。</li>'
+      + '<li>点击<b>结束回合</b>：所有势力结算收入、人口、生产、科技与维护，然后进入下一回合。</li>'
+      + '</ol>'
+      + '<h3>胜利条件</h3><ul>'
+      + '<li>征服：控制 20 座城市</li><li>科技：研究完全部 8 项科技</li><li>经济：连续 10 回合国库 ≥ 3000 金币</li><li>回合：150 回合后城市最多者获胜</li>'
+      + '</ul><p class="game-muted">地图、城市、地形与资源来自真实数据；生产力、战斗力、科技点等均为游戏推演数值，非统计数据。</p>'
+      + '<div class="game-actions"><button type="button" class="game-btn" data-game-act="closeHelp">明白了</button></div></div>';
+    v.dock.onclick = (e) => { if (e.target.closest("[data-game-act='closeHelp']")) { v.dock.innerHTML = prev; v.dock.onclick = prevHandler; renderDock(); } };
+  }
+  // A finished game gets an explicit result screen rather than only a toast.
+  function showGameOver() {
+    const st = v.state, w = winnerOf(st);
+    if (!w || !v.dock) return;
+    const won = w.faction === st.player;
+    const kind = { conquest: "征服胜利", science: "科技胜利", economy: "经济胜利", turns: "回合结算" }[w.kind];
+    const myCities = citiesOf(st, st.player).length;
+    v.dock.innerHTML = ''
+      + '<div class="game-over' + (won ? " is-win" : "") + '">'
+      + '<h2>' + (won ? "胜利" : "游戏结束") + '</h2>'
+      + '<p class="game-over-kind">' + (won ? "你以" + kind + "结束了这局游戏。" : esc(st.factions[w.faction].name) + "以" + kind + "结束了这局游戏。") + '</p>'
+      + '<dl class="game-kv">'
+      + '<div><dt>结束回合</dt><dd>' + st.turn + '</dd></div>'
+      + '<div><dt>你的城市</dt><dd>' + myCities + '</dd></div>'
+      + '<div><dt>你的科技</dt><dd>' + st.factions[st.player].techs.length + ' / 8</dd></div>'
+      + '<div><dt>建立城市</dt><dd>' + st.stats.citiesFounded + '</dd></div>'
+      + '</dl>'
+      + '<div class="game-actions"><button type="button" class="game-btn" data-game-act="new">再来一局</button><button type="button" class="game-btn game-btn-ghost" data-game-act="leave">返回地图</button></div>'
+      + '<p class="game-disclaimer">' + DISCLAIMER + '</p></div>';
+    v.dock.onclick = (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.gameAct === "new") pickFaction();
+      else if (b.dataset.gameAct === "leave") app.setMode(null);
+    };
   }
   function describe(e) {
     const st = v.state, f = (id) => st.factions[id]?.name || ("势力" + id);
@@ -174,6 +230,7 @@ export async function install(app) {
       + '<div class="game-body" role="tabpanel">' + body + '</div>'
       + '<footer class="game-foot"><p class="game-disclaimer">' + DISCLAIMER + '</p><div class="game-actions">'
       + '<button type="button" class="game-btn" data-game-act="save">保存</button>'
+      + '<button type="button" class="game-btn game-btn-ghost" data-game-act="help">帮助</button>'
       + '<button type="button" class="game-btn game-btn-ghost" data-game-act="new">新游戏</button>'
       + '<button type="button" class="game-btn game-btn-primary" data-game-act="end"' + (st.phase === "over" ? " disabled" : "") + '>结束回合</button>'
       + '</div></footer>';
@@ -191,7 +248,9 @@ export async function install(app) {
       case "develop": commit(apply(v.state, { type: "developTile", unitId: v.selectedUnit.id })); break;
       case "deselect": v.selectedUnit = null; refreshSelection(); renderAll(); break;
       case "save": save(); app.ui.toast("游戏已保存"); break;
+      case "help": showHelp(); break;
       case "new": if (confirm("放弃当前进度并开始新游戏？")) pickFaction(); break;
+      case "leave": app.setMode(null); break;
       case "end": commit(apply(v.state, { type: "endTurn" })); break;
     }
   }

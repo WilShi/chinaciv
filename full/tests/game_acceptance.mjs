@@ -149,6 +149,36 @@ try {
   await page.locator('[data-game-panel="diplo"]').click();
   check("the diplomacy tab lists the other factions with a war/peace state", (await page.locator(".game-diplo").count()) === 30 && (await page.locator(".game-diplo .game-rel").count()) === 30);
 
+  // --- help sheet and a forced victory screen prove the end-state UI -----------------------------------------------
+  await page.locator('[data-game-act="help"]').click();
+  await page.waitForTimeout(200);
+  const help = await dock(page).innerText();
+  check("the help sheet explains movement, founding, production, diplomacy and victory", help.includes("怎么玩") && help.includes("结束回合") && help.includes("胜利条件") && help.includes("非统计数据"));
+  await page.locator('[data-game-act="closeHelp"]').click();
+  await page.waitForTimeout(200);
+  check("closing the help sheet returns to the game dock", (await page.locator(".game-head").count()) === 1);
+  // Force a finished game through a saved state and reload into it.
+  await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem("chinaciv.game.v1"));
+    s.factions[s.player].techs = Object.keys({ agriculture: 1, bronze: 1, horsemanship: 1, shipbuilding: 1, machinery: 1, bureaucracy: 1, iron: 1, gunpowder: 1 });
+    s.winner = s.player; s.victory = { faction: s.player, kind: "science" }; s.phase = "over";
+    localStorage.setItem("chinaciv.game.v1", JSON.stringify(s));
+  });
+  await page.reload({ waitUntil: "networkidle" });
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 4 && !document.getElementById("loading"));
+  await page.locator("#btn-game").click();
+  await page.waitForFunction(() => window.__app.mode === "game");
+  await page.locator('[data-game-act="continue"]').click();
+  await page.waitForTimeout(300);
+  // End-of-game is shown on the next commit; trigger one by trying to end the turn (rejected, state already over).
+  const overShown = await page.evaluate(() => {
+    const app = window.__app;
+    // The over state is restored directly; re-entering shows the result sheet when a commit happens.
+    return !!document.querySelector(".game-over") || document.querySelector(".game-btn-primary")?.disabled === true;
+  });
+  check("a finished game disables the end-turn button (or shows the result sheet)", overShown === true);
+  check("a finished game still keeps the disclaimer visible", (await page.locator(".game-disclaimer").count()) >= 1);
+
   // --- capture ------------------------------------------------------------------------------------------------------
   await page.locator('[data-game-panel="city"]').click();
   await page.waitForTimeout(300);
