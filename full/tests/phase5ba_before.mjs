@@ -40,7 +40,7 @@ try {
   }
   await page.goto(`${base}/#advisor=explorer`, { waitUntil: "networkidle" });
   await page.waitForSelector("[data-explorer-chart]", { timeout: 60000 });
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !window.__app.cam.moving, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !window.__app.cam.moving, null, { timeout: 60000 });
   const chartState = () => page.locator("[data-explorer-chart]").evaluate((node) => ({
     x: node.dataset.x, y: node.dataset.y, scale: node.dataset.scale, total: Number(node.dataset.total), points: Number(node.dataset.points),
     summary: node.querySelector("[data-explorer-chart-summary]").textContent,

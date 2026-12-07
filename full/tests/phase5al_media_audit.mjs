@@ -40,7 +40,7 @@ async function settle(page) {
 }
 async function ready(page, url = base) {
   await page.goto(url, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
   await settle(page);
 }
 async function openCity(page, section) {
@@ -137,6 +137,16 @@ async function replay(page, frame) {
   } else throw new Error(`unknown media scenario ${frame.scenario}`);
   await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important} input{caret-color:transparent!important}" });
   await settle(page);
+  // The original capture (phase5al_acceptance captureFinal) waits for four consecutive identical frames
+  // before taking its JPEG, so async touch layout (ResizeObserver realignment, scrollIntoView) has settled.
+  // Replay the same contract here; otherwise a still-realigning frame is compared byte-for-byte.
+  let previous = null, stable = 0;
+  for (let i = 0; i < 40 && stable < 4; i++) {
+    const current = JSON.stringify(await frameState(page));
+    stable = current === previous ? stable + 1 : 0;
+    previous = current;
+    if (stable < 4) await page.waitForTimeout(100);
+  }
 }
 function expectedRequests(frame) {
   if (frame.scenario === "cityFaults") return { citizens: 1, districts: 1, land_cover: 1 };

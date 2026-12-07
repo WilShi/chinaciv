@@ -55,7 +55,7 @@ export async function runLandcoverAcceptance(config, stageRun) {
       await new Promise((r) => setTimeout(r, 100));
     }
     await page.goto(base, { waitUntil: "networkidle" });
-    await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+    await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
     // Phase 6B made these requests lazy. Restore the historical eager-data test boundary without changing
     // production loading, then run every original stage assertion against the same shared promises.
     await page.evaluate(async () => { await Promise.all([window.__app.loadData("admin_areas"), window.__app.loadData("land_cover")]); });

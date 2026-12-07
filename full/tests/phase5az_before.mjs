@@ -32,7 +32,7 @@ const watch = (page, label) => {
 };
 async function ready(page) {
   await page.goto(base, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
   await page.waitForFunction(() => window.__app && !window.__app.cam.moving);
 }
 async function snapshot(page) {

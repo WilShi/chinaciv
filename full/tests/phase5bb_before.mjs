@@ -43,7 +43,7 @@ async function settle(page) {
 }
 async function ready(page, url) {
   await page.goto(url, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
   await settle(page);
 }
 async function snapshot(page) {
@@ -116,7 +116,7 @@ try {
     check(`before canonical ${definition.slug} deep link restores page, Taiwan and focus`, direct.open && direct.page === definition.slug
       && direct.state === "710000" && direct.focusInside, direct);
     const history = direct.history; await page.reload({ waitUntil: "networkidle" });
-    await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading")); await settle(page);
+    await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading")); await settle(page);
     const reloaded = await snapshot(page);
     check(`before ${definition.slug} Reload preserves URL and focus without a history write`, reloaded.hash === direct.hash
       && reloaded.page === definition.slug && reloaded.focusInside && reloaded.history === history, reloaded);

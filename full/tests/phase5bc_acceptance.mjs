@@ -58,7 +58,7 @@ async function settle(page) {
 }
 async function ready(page, target) {
   await page.goto(target, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
   await page.waitForFunction(() => window.__app?.cityView?.city && document.querySelector('[data-citizens][data-optional-state]:not([data-optional-state="loading"])'));
   await settle(page);
 }
@@ -304,7 +304,7 @@ try {
   const restoreContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
   const restore = await restoreContext.newPage(); watch(restore, "restore");
   await restore.goto(base, { waitUntil: "networkidle" });
-  await restore.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+  await restore.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
   await restore.evaluate((id) => window.__app.selectCity(id, { fly: false }), IDS.nanjing); await settle(restore);
   const beforeOpen = await restore.evaluate(() => document.getElementById("map").toDataURL("image/png"));
   await restore.locator(".cv-open").click();

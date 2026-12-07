@@ -36,7 +36,7 @@ async function settle(page) {
 }
 async function ready(page) {
   await page.goto(`${base}/#page=events`, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
   await page.waitForSelector('[data-event-catalog][data-status="ready"]');
   await settle(page);
 }

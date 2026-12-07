@@ -40,7 +40,7 @@ async function settle(page) {
 }
 async function ready(page, url) {
   await page.goto(url, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
   await settle(page);
 }
 async function snapshot(page) {
@@ -101,7 +101,7 @@ try {
     check(`before canonical deep link ${definition.slug}`, directPass, { ...direct, map: `${direct.map.length} bytes` });
     const history = direct.history;
     await page.reload({ waitUntil: "networkidle" });
-    await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+    await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
     await settle(page);
     const reloaded = await snapshot(page);
     const pass = directPass && reloaded.hash === direct.hash && reloaded.page === direct.page && reloaded.open && reloaded.focusInside && reloaded.history === history;

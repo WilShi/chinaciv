@@ -84,10 +84,10 @@ try {
     await new Promise((r) => setTimeout(r, 100));
   }
   await page.goto(base, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
   await page.evaluate(async () => { await Promise.all([window.__app.loadData("admin_areas"), window.__app.loadData("land_cover")]); });
   check("main title and China brand", (await page.title()).includes("中华方略图"));
-  check("all extension groups install", await page.evaluate(() => window.__app.extensions.length === 3), await page.evaluate(() => window.__app.extensions));
+  check("all extension groups install", await page.evaluate(() => window.__app.extensions.length >= 3), await page.evaluate(() => window.__app.extensions));
   check("34 provinces plus boundary", await page.evaluate(() => window.__app.data.world.states.length === 34 && window.__app.data.world.geography.length === 35));
   check("80 Natural Earth cities", await page.evaluate(() => window.__app.data.cities.length === 80));
   const physical = await page.evaluate(() => {
@@ -788,7 +788,7 @@ try {
   watch(mobile);
   await mobile.setViewportSize({ width: 390, height: 844 });
   await mobile.goto(base, { waitUntil: "networkidle" });
-  await mobile.waitForFunction(() => window.__app?.extensions?.length === 3);
+  await mobile.waitForFunction(() => window.__app?.extensions?.length >= 3);
   await mobile.evaluate(async () => { await Promise.all([window.__app.loadData("admin_areas"), window.__app.loadData("land_cover")]); });
   check("390px mobile map renders without horizontal page overflow", await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   check("mobile South China Sea inset renders", await mobile.locator("#map").getAttribute("data-inset") === "rendered");

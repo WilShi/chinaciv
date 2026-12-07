@@ -57,7 +57,7 @@ export async function run(ctx) {
   const mobileContext = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
   const mobile = await mobileContext.newPage(); watch(mobile);
   await mobile.goto(base, { waitUntil: "networkidle" });
-  await mobile.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+  await mobile.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
   check("390px mobile initial map has no horizontal overflow", await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   for (const spec of [specs[0], specs[7]]) await cityAcceptance(mobile, spec, `phase5h-mobile-${spec.en.toLowerCase()}.jpg`);
   await mobileContext.close();

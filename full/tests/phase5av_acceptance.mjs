@@ -59,13 +59,13 @@ async function settle(page) {
 }
 async function ready(page, url) {
   await page.goto(url, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
   await page.waitForFunction(() => window.__app.cityView.city && document.querySelector('[data-districts][data-optional-state]:not([data-optional-state="loading"])'));
   await settle(page);
 }
 async function reload(page) {
   await page.reload({ waitUntil: "networkidle" });
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && window.__app.cityView.city
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && window.__app.cityView.city
     && document.querySelector('[data-districts][data-optional-state]:not([data-optional-state="loading"])'));
   await settle(page);
 }

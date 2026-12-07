@@ -37,7 +37,7 @@ async function frames(page) {
 }
 async function ready(page, delayed = false) {
   await page.goto(`${base}/#city=${NANJING}&view=city&section=landcover`, { waitUntil: delayed ? "domcontentloaded" : "networkidle" });
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
   await page.waitForFunction((delayed) => ["citizens", "districts"].every((name) => document.querySelector(`[data-${name}]`)?.dataset.optionalState === "ready")
     && (!delayed || document.querySelector("[data-landcover]")?.dataset.optionalState === "loading"), delayed);
   if (!delayed) await page.waitForFunction(() => document.querySelector("[data-landcover]")?.dataset.optionalState === "ready");

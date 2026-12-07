@@ -41,7 +41,7 @@ try {
   }
   check("before local production server is ready", ready, base);
   await page.goto(`${base}/#advisor=explorer`, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
   await page.waitForSelector("[data-explorer]");
   const beforeDefault = await page.evaluate(() => ({
     tableCount: document.querySelectorAll("[data-explorer-table]").length,

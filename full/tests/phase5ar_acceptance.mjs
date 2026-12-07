@@ -42,7 +42,7 @@ async function settle(page) {
   await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 }
 async function ready(page) {
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"), null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"), null, { timeout: 60000 });
   await page.waitForSelector("[data-explorer]", { timeout: 60000 });
   await settle(page);
 }

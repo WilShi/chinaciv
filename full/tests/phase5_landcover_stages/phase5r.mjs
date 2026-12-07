@@ -151,7 +151,7 @@ async function lensContrast(page, label) {
   const mobileContext = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
   const mobile = await mobileContext.newPage(); watch(mobile);
   await mobile.goto(base, { waitUntil: "networkidle" });
-  await mobile.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"));
+  await mobile.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"));
   check("390px mobile initial map has no horizontal overflow", await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   await mobile.locator("#btn-advisors").click(); await mobile.waitForTimeout(250);
   await mobile.locator('.adv-tabs [data-adv="land"]').click(); await mobile.waitForTimeout(300);

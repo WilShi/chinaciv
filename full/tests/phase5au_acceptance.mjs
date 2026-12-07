@@ -114,7 +114,7 @@ const mobileCityHeader = ["稳定行 ID（row.id）", "中文名称（name）", 
   "行政区本专科在校生 2024 · 人（official_students）", "行政区医师 2024 · 人（official_doctors）"];
 
 async function ready(page) {
-  await page.waitForFunction(() => window.__app?.extensions?.length === 3 && !document.getElementById("loading"), null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 3 && !document.getElementById("loading"), null, { timeout: 60000 });
   await page.waitForSelector("[data-explorer]", { timeout: 60000 });
   await page.waitForFunction(() => !window.__app.cam.moving);
   await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
