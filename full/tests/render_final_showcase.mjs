@@ -586,7 +586,7 @@ async function composeVideo(sceneArtifacts) {
       "-vf", "scale=in_range=full:out_range=limited,format=yuv420p,setrange=limited",
       "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
       "-r", "30", "-c:a", "aac", "-profile:a", "aac_low", "-b:a", "192k", "-ar", "48000", "-ac", "2",
-      "-c:s", "mov_text", "-metadata:s:s:0", "language=chi", "-movflags", "+faststart", "-shortest", finalMp4], 1800000);
+      "-c:s", "mov_text", "-metadata:s:s:0", "language=chi", "-movflags", "+faststart", "-frames:v", String(storyboard.targetDuration * storyboard.fps), finalMp4], 1800000);
   }
   const previewMp4 = path.join(OUT, PREVIEW_NAME);
   ffmpeg(["-y", "-v", "error", "-i", finalMp4, "-vf", "scale=1920:1080", "-c:v", "libx264", "-preset", "medium",
