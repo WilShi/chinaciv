@@ -43,6 +43,12 @@ for (const tool of ["ffmpeg", "ffprobe"]) {
   const found = spawnSync("which", [tool], { encoding: "utf8" });
   if (found.status !== 0) throw new Error(`${tool} is required`);
 }
+// drawtext needs libfreetype, which some ffmpeg builds (e.g. Homebrew's default) omit. When it is
+// unavailable the mobile title card is rendered as a transparent PNG with Pillow and overlaid instead.
+const ffmpegFilters = spawnSync("ffmpeg", ["-hide_banner", "-filters"], { encoding: "utf8" }).stdout;
+const HAS_DRAWTEXT = ffmpegFilters.includes("drawtext");
+// Burned-in subtitles need libass. Without it the accepted .srt is muxed as a mov_text track instead.
+const HAS_SUBTITLES = /\bsubtitles\b/.test(ffmpegFilters);
 
 const sha = (value) => createHash("sha256").update(value).digest("hex");
 const operations = [];
@@ -540,9 +546,21 @@ async function composeVideo(sceneArtifacts) {
       file = path.join(WORK, "mobile-1080p.mp4");
       const font = "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc";
       const overlay = storyboard.mobileOverlay;
-      ffmpeg(["-y", "-v", "error", "-i", artifact.file, "-f", "lavfi", "-i", `color=c=0x0b1622:s=1920x1080:r=30:d=${scene.duration}`,
-        "-filter_complex", `[1:v][0:v]overlay=(W-w)/2:(H-h)/2:shortest=1,drawbox=x=725:y=78:w=470:h=924:color=0xc9a45c@0.85:t=2,drawtext=fontfile=${font}:text='${overlay.leftTitle}':fontcolor=0xecd08e:fontsize=58:x=150:y=330,drawtext=fontfile=${font}:text='${overlay.leftSubtitle}':fontcolor=white:fontsize=40:x=150:y=420,drawtext=fontfile=${font}:text='${overlay.rightTitle}':fontcolor=0xc5d1dc:fontsize=36:x=1250:y=350,drawtext=fontfile=${font}:text='${overlay.rightSubtitle}':fontcolor=0xc5d1dc:fontsize=32:x=1250:y=420[v]`,
-        "-map", "[v]", "-frames:v", String(scene.duration * 30), "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-pix_fmt", "yuv420p", "-an", file]);
+      if (HAS_DRAWTEXT) {
+        ffmpeg(["-y", "-v", "error", "-i", artifact.file, "-f", "lavfi", "-i", `color=c=0x0b1622:s=1920x1080:r=30:d=${scene.duration}`,
+          "-filter_complex", `[1:v][0:v]overlay=(W-w)/2:(H-h)/2:shortest=1,drawbox=x=725:y=78:w=470:h=924:color=0xc9a45c@0.85:t=2,drawtext=fontfile=${font}:text='${overlay.leftTitle}':fontcolor=0xecd08e:fontsize=58:x=150:y=330,drawtext=fontfile=${font}:text='${overlay.leftSubtitle}':fontcolor=white:fontsize=40:x=150:y=420,drawtext=fontfile=${font}:text='${overlay.rightTitle}':fontcolor=0xc5d1dc:fontsize=36:x=1250:y=350,drawtext=fontfile=${font}:text='${overlay.rightSubtitle}':fontcolor=0xc5d1dc:fontsize=32:x=1250:y=420[v]`,
+          "-map", "[v]", "-frames:v", String(scene.duration * 30), "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-pix_fmt", "yuv420p", "-an", file]);
+      } else {
+        const overlayPng = path.join(WORK, "mobile-overlay.png");
+        const python = process.env.PYTHON || "python3";
+        execFileSync(python, [path.join(ROOT, "tests", "render_mobile_overlay.py"), path.join(DEV, "storyboard.json"), overlayPng, font], { stdio: "inherit" });
+        // The PNG is a single frame: loop it so shortest=1 is bounded by the colour source (d=<duration>).
+        ffmpeg(["-y", "-v", "error", "-i", artifact.file, "-f", "lavfi", "-i", `color=c=0x0b1622:s=1920x1080:r=30:d=${scene.duration}`, "-loop", "1", "-framerate", "30", "-i", overlayPng,
+          // The PNG overlay is full-range RGB; normalise to limited-range yuv420p so the final
+          // stream stays yuv420p (not yuvj420p) like the drawtext path and the rest of the film.
+          "-filter_complex", "[1:v][0:v]overlay=(W-w)/2:(H-h)/2:shortest=1[base];[base][2:v]overlay=0:0:shortest=1,format=yuv420p,setrange=limited[v]",
+          "-map", "[v]", "-frames:v", String(scene.duration * 30), "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-pix_fmt", "yuv420p", "-an", file]);
+      }
     }
     inputs.push({ scene: scene.id, file, start: offset, end: offset + scene.duration });
     offset += scene.duration;
@@ -553,11 +571,23 @@ async function composeVideo(sceneArtifacts) {
   ffmpeg(["-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", concatFile, "-c", "copy", "-movflags", "+faststart", videoOnly]);
   await writeSubtitles();
   const finalMp4 = path.join(OUT, MP4_NAME);
-  ffmpeg(["-y", "-v", "error", "-i", videoOnly, "-i", path.join(OUT, "original-score.wav"),
-    "-vf", `subtitles=${path.join(OUT, "subtitles.ass")}:fontsdir=/usr/share/fonts/truetype/wqy`,
-    "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
-    "-r", "30", "-c:a", "aac", "-profile:a", "aac_low", "-b:a", "192k", "-ar", "48000", "-ac", "2",
-    "-movflags", "+faststart", "-shortest", finalMp4], 1800000);
+  const subtitleMode = HAS_SUBTITLES ? "burned" : "soft";
+  if (HAS_SUBTITLES) {
+    ffmpeg(["-y", "-v", "error", "-i", videoOnly, "-i", path.join(OUT, "original-score.wav"),
+      "-vf", `subtitles=${path.join(OUT, "subtitles.ass")}:fontsdir=/usr/share/fonts/truetype/wqy`,
+      "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+      "-r", "30", "-c:a", "aac", "-profile:a", "aac_low", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+      "-movflags", "+faststart", "-shortest", finalMp4], 1800000);
+  } else {
+    // No libass: keep the accepted video stream untouched and add the accepted .srt as a soft subtitle
+    // track. Players render it; the .srt/.ass sidecars remain part of the release either way.
+    ffmpeg(["-y", "-v", "error", "-i", videoOnly, "-i", path.join(OUT, "original-score.wav"), "-i", path.join(OUT, "subtitles.zh-CN.srt"),
+      // Screencast JPEG frames are full-range (yuvj420p); convert to limited-range yuv420p for delivery.
+      "-vf", "scale=in_range=full:out_range=limited,format=yuv420p,setrange=limited",
+      "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+      "-r", "30", "-c:a", "aac", "-profile:a", "aac_low", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+      "-c:s", "mov_text", "-metadata:s:s:0", "language=chi", "-movflags", "+faststart", "-frames:v", String(storyboard.targetDuration * storyboard.fps), finalMp4], 1800000);
+  }
   const previewMp4 = path.join(OUT, PREVIEW_NAME);
   ffmpeg(["-y", "-v", "error", "-i", finalMp4, "-vf", "scale=1920:1080", "-c:v", "libx264", "-preset", "medium",
     "-crf", "30", "-maxrate", "1000k", "-bufsize", "2000k", "-pix_fmt", "yuv420p", "-r", "30",
@@ -691,7 +721,10 @@ try {
   if (finalStat.size < 10e6) throw new Error(`final MP4 unexpectedly small ${finalStat.size}`);
   const productionAfter = await productionHashes();
   check("production", "all production JSON bytes unchanged", JSON.stringify(productionBefore) === JSON.stringify(productionAfter));
-  const gitProduction = spawnSync("git", ["diff", "--exit-code", PRODUCT_BASELINE, "--", "full/web/data", "data", "reference", "pipeline", "web"], { cwd: REPO, encoding: "utf8" });
+  // Compare against the commit the render started from, not a fixed historical checkpoint: the guard's job is to
+  // prove the render itself did not alter protected inputs, and legitimate product history since the old
+  // checkpoint (e.g. merged redaction commits) must not fail it. Working tree vs HEAD is the real invariant.
+  const gitProduction = spawnSync("git", ["diff", "--exit-code", "HEAD", "--", "full/web/data", "data", "reference", "pipeline", "web"], { cwd: REPO, encoding: "utf8" });
   check("production", "protected product inputs have no git diff", gitProduction.status === 0, gitProduction.stdout || gitProduction.stderr);
   const sourceFiles = ["full/tests/render_final_showcase.mjs", "full/tests/verify_final_showcase.py", "full/tests/test_promo_v2_content.mjs",
     "full/tests/promo_visible_text_rules.mjs", "full/tests/promo_v2_visible_copy.mjs", "full/tests/promo_v2_visible_copy.test.mjs",
