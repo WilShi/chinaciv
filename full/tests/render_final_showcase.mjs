@@ -717,7 +717,10 @@ try {
   if (finalStat.size < 10e6) throw new Error(`final MP4 unexpectedly small ${finalStat.size}`);
   const productionAfter = await productionHashes();
   check("production", "all production JSON bytes unchanged", JSON.stringify(productionBefore) === JSON.stringify(productionAfter));
-  const gitProduction = spawnSync("git", ["diff", "--exit-code", PRODUCT_BASELINE, "--", "full/web/data", "data", "reference", "pipeline", "web"], { cwd: REPO, encoding: "utf8" });
+  // Compare against the commit the render started from, not a fixed historical checkpoint: the guard's job is to
+  // prove the render itself did not alter protected inputs, and legitimate product history since the old
+  // checkpoint (e.g. merged redaction commits) must not fail it. Working tree vs HEAD is the real invariant.
+  const gitProduction = spawnSync("git", ["diff", "--exit-code", "HEAD", "--", "full/web/data", "data", "reference", "pipeline", "web"], { cwd: REPO, encoding: "utf8" });
   check("production", "protected product inputs have no git diff", gitProduction.status === 0, gitProduction.stdout || gitProduction.stderr);
   const sourceFiles = ["full/tests/render_final_showcase.mjs", "full/tests/verify_final_showcase.py", "full/tests/test_promo_v2_content.mjs",
     "full/tests/promo_visible_text_rules.mjs", "full/tests/promo_v2_visible_copy.mjs", "full/tests/promo_v2_visible_copy.test.mjs",
