@@ -13,7 +13,9 @@
 
 **1080p 中文展示视频 V2.1（已发布，含烧录字幕）：** [Release `chinaciv-final-showcase-v1`](https://github.com/WilShi/chinaciv/releases/tag/chinaciv-final-showcase-v1) · [直接观看 / 下载 `chinaciv-final-showcase-1080p.mp4`](https://github.com/WilShi/chinaciv/releases/download/chinaciv-final-showcase-v1/chinaciv-final-showcase-1080p.mp4)。158 秒、13 章真实操作录屏；43 条解说字幕直接显示在画面上。成片为 2026-12-07 在 `main` 分支重新渲染的版本（原 2026-12-05 母版已不在可用环境中），通过 78 项独立媒体检查、Asset API 字节/SHA-256 回读与匿名下载核验。制作与验收记录见 [V2.1 最终验收报告](full/docs/PROMO_V2_FINAL_REPORT.md)。视频中的游戏数值为推演值；该发布不替代第三方权利与地图合规边界。
 
-**30 秒预告片：** [动态 GIF 预览](https://github.com/WilShi/chinaciv/releases/download/chinaciv-media-v1/chinaciv-preview.gif) · [1080p MP4](https://github.com/WilShi/chinaciv/releases/download/chinaciv-media-v1/chinaciv-trailer-1080p.mp4)。既有媒体的固定字节数、SHA-256 与恢复方式见下文“重建、媒体与上游源码”。
+**30 秒预告片：** [1080p MP4](https://github.com/WilShi/chinaciv/releases/download/chinaciv-media-v1/chinaciv-trailer-1080p.mp4)。既有媒体的固定字节数、SHA-256 与恢复方式见下文“重建、媒体与上游源码”。
+
+![ChinaCiv 30 秒预告片动态预览](https://github.com/WilShi/chinaciv/releases/download/chinaciv-media-v1/chinaciv-preview.gif)
 
 ![ChinaCiv 全国地图与中英文城市搜索](docs/media/showcase/01-national-search.jpg)
 
@@ -73,6 +75,8 @@ python3 -m pipeline serve --port 8765
 
 常用快捷键：`/` 搜索，`+` / `-` 缩放，`0` 重置，`?` 查看来源与方法，`Esc` 关闭详情或对话框。触屏支持拖动和双指缩放。
 
+想直接上手玩：点击顶栏的 **「游戏」** 按钮，选择一个省级势力即可开始一局回合制策略对局；不进入游戏模式时，所有数据可视化功能照常使用。
+
 ### 安装开发依赖并测试
 
 完整数据处理与浏览器开发需要 Python 开发依赖、Node.js 24 和 npm；Node Playwright 版本由 `full/package-lock.json` 锁定。
@@ -113,7 +117,7 @@ python3 scripts/restore_media.py
 python3 scripts/restore_upstream_source.py
 ```
 
-脚本验证固定字节数、SHA-256、ZIP CRC 和冻结文件树；若资产仍需授权，可通过环境变量提供令牌，切勿把令牌写入命令行、Issue 或文档。最终宣传视频的公开 Release 链接和资产仍须主流程在发布前验证。
+脚本验证固定字节数、SHA-256、ZIP CRC 和冻结文件树；若资产仍需授权，可通过环境变量提供令牌，切勿把令牌写入命令行、Issue 或文档。最终展示视频已发布在 Release `chinaciv-final-showcase-v1`，可匿名下载。
 
 **大型原始 WorldCover GeoTIFF、官方 NBS/普查来源 JPG、OCR 工具和本地构建产物不随 Git 分发。** 入库的是可运行生产 JSON、审核转录、来源元数据、清单与哈希；这些内容也不因代码采用 MIT 就自动获得 MIT 或 CC0 授权。缓存层级、环境变量、在线首次获取与离线重建见 [开发文档](docs/DEVELOPMENT.md)。
 
@@ -140,6 +144,8 @@ python3 scripts/restore_upstream_source.py
 - [开源协作、发布检查与历史验收索引](docs/OPEN_SOURCE.md)
 - [完整技术说明](full/README.md)
 - [完整截图与视频画廊](docs/GALLERY.md)
+- [回合制游戏模式设计](docs/GAME_DESIGN.md)
+- [公开发布决定与执行记录](docs/OPEN_SOURCE.md)
 - [公开文档专项验收](full/docs/PUBLIC_DOCS_REPORT.md)
 
 `PHASE*_REPORT.md` 是各阶段的历史快照，记录当时的范围、测试与限制，不应继续堆叠为首页“当前状态”。跨阶段当前说明以本 README 和最新报告为准；本地验收不冒充远程 CI、公开上传或公开部署。
@@ -178,7 +184,7 @@ ChinaCiv 新增代码采用 [MIT License](LICENSE)。项目改编自 Andrej Karp
 
 **MIT 只覆盖适用代码，不自动再授权数据、几何、NBS/普查图片、截图、视频或其他第三方内容。** Natural Earth、NBS/中国统计出版社、ESA WorldCover/Copernicus、WRI、USGS、OurAirports、CAAC、DataV/阿里云及二手表整理者各自权利与条款仍然适用。WorldCover 等 CC BY 数据需要保留其要求的署名。
 
-逐项证据、派生产物影响和发布前所需行动见[公开数据与媒体权利清单](full/docs/PUBLIC_DATA_RIGHTS.md)。该清单当前整体仍为 **BLOCK**，作为历史证据不改写；本地技术验收或文博对视频的确认都不会自动解除第三方权利限制。2026-12-06 所有者已记录[公开发布决定](docs/OWNER_PUBLICATION_CLEARANCE.md)：源码仓库按原样公开，第三方权利风险由所有者承担并在此披露；视频 Showcase Release 暂缓。
+逐项证据、派生产物影响和发布前所需行动见[公开数据与媒体权利清单](full/docs/PUBLIC_DATA_RIGHTS.md)。该清单当前整体仍为 **BLOCK**，作为历史证据不改写；本地技术验收或文博对视频的确认都不会自动解除第三方权利限制。2026-12-06 所有者已记录[公开发布决定](docs/OWNER_PUBLICATION_CLEARANCE.md)：源码仓库按原样公开，第三方权利风险由所有者承担并在此披露；展示视频已发布于 Release `chinaciv-final-showcase-v1`。
 
 **公开源码与公开地图部署是两个决定。** DataV 几何仅用于技术演示，不是获批标准地图。公开生产部署仍需使用适用的合规标准地图、完成适用的中国地图审核，并逐项满足数据与媒体条款。本项目不代表任何游戏发行商、数据发布机构或政府机关的隶属、认可或背书。
 
