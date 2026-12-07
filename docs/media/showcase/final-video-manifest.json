@@ -1,10 +1,10 @@
 {
   "product": "ChinaCiv · 中华方略图",
-  "sourceHead": "38cfd1845eb67cf492777e11f3e16d30ed302f72",
+  "sourceHead": "f926b8abee0174bcfa03854a89109f45754188c4",
   "branch": "full-version",
   "file": "chinaciv-promo-v2-final-1080p.mp4",
-  "bytes": 44213062,
-  "sha256": "c449f81c0d23630b0e6b0cb1eae7b348e6b777ea372048550d6a72580acfbd05",
+  "bytes": 43177323,
+  "sha256": "78b6b13382728c7cf299554950b73b57b1990fdb46b3cee1ebb9771301c24628",
   "durationSeconds": 158.0,
   "storyboardTargetSeconds": 158.0,
   "frameCount": 4740,
@@ -17,16 +17,16 @@
     "codec_name": "h264",
     "profile": "High",
     "pix_fmt": "yuv420p",
-    "bit_rate": "2035316"
+    "bit_rate": "1984277"
   },
-  "containerBitRate": "2238636",
+  "containerBitRate": "2186193",
   "audio": {
     "codec_name": "aac",
     "profile": "LC",
     "sample_rate": "48000",
     "channels": 2,
     "channel_layout": "stereo",
-    "bit_rate": "194409",
+    "bit_rate": "193007",
     "duration": "158.000000"
   },
   "subtitles": {
@@ -58,9 +58,10 @@
   },
   "preview": {
     "file": "chinaciv-promo-v2-final-preview-1080p.mp4",
-    "bytes": 11979423,
-    "sha256": "902e8dce829cc5584a2ebfbdd36d97be710211ca9f3f2cc3a9422884d8fd0d4d",
-    "durationSeconds": 158.016,
+    "absolutePath": "",
+    "bytes": 12355561,
+    "sha256": "73e0d089501ac0a21c919f6497837aded97a43dcaeea596790968883fb03dcc9",
+    "durationSeconds": 158.0,
     "frameCount": 4740,
     "resolution": [
       1920,
@@ -68,14 +69,13 @@
     ],
     "fps": "30/1",
     "under30MiB": true,
-    "fullDecode": true,
-    "localPath": "outputs/chinaciv/promo-v2-final/chinaciv-promo-v2-final-preview-1080p.mp4"
+    "fullDecode": true
   },
   "soundtrack": {
     "samples": 7584000,
     "bytes": 30336044,
     "peak": 0.19549396634101868,
-    "rms": 0.034304657810678214,
+    "rms": 0.034304658264519214,
     "chapters": 13,
     "synthesis": "original oscillators and seeded filtered noise; no samples"
   },
@@ -84,67 +84,67 @@
     {
       "id": "national-search",
       "evidence": "evidence/scenes/national-search.jpg",
-      "mapSha256": "cdbe9b616fa2f716570ad42d70c0aee882ce3b487156b4e9d9a839243cd1a837"
+      "mapSha256": "432a8d27a4e946893b003979be1435f0f6e1a4da738703579d2b37cb7ee548e5"
     },
     {
       "id": "lenses-bands",
       "evidence": "evidence/scenes/lenses-bands.jpg",
-      "mapSha256": "2056e8a3c9564b2d1062a0d5aa3c09e26b72190b991dcaa5125234e13e1a3c75"
+      "mapSha256": "2b1a89ab0d27255d832499d5591abf31286426ae7b3346d1b7d3f5badd7e53f2"
     },
     {
       "id": "worldcover-null",
       "evidence": "evidence/scenes/worldcover-null.jpg",
-      "mapSha256": "b52fe1df7fe9d5c341f48f785a81bf28b869984826fe798533e87676fed288b4"
+      "mapSha256": "e011d97e5586c0fc1d1e7d0bebfd42feb416c6803f8042fd0d3e76cf23324aad"
     },
     {
       "id": "resources-map",
       "evidence": "evidence/scenes/resources-map.jpg",
-      "mapSha256": "17a0f71da5ce8bef24a209d23d7facc5393383ecf49ef3ca8c7d6a02508ec050"
+      "mapSha256": "dd5aaeeb70a26e139488a74adc440bcc3a45aef39ad92b1f00679ff77fc6273c"
     },
     {
       "id": "city-resources-compare",
       "evidence": "evidence/scenes/city-resources-compare.jpg",
-      "mapSha256": "df112f7546ece3edd27161818c6d2f31362f53baec31551323ec74d2ab6724b5"
+      "mapSha256": "9437171104617e5c92a4acd8c6f49012aaf1f36aabefcfc60d4b4e3d4558cea2"
     },
     {
       "id": "citizens-census",
       "evidence": "evidence/scenes/citizens-census.jpg",
-      "mapSha256": "2cc158de0108fc5f87f1c47e9ea6ef0ec8136507d7b62bb4e2b4b12266ce4d84"
+      "mapSha256": "ee3d45051a2dc2a67e63f0d4120edd8479ac4540ae227438f1141b89552b8d9f"
     },
     {
       "id": "explorer",
       "evidence": "evidence/scenes/explorer.jpg",
-      "mapSha256": "77b9cfb8302197278379aea04a1f463fa9d3d3f3bd93dfb3d4ab1edee6ec0c69"
+      "mapSha256": "326098c94e396256d20a2451b84960b310bc9563ddc9ef32c4d419aae0cbcd5c"
     },
     {
       "id": "almanac",
       "evidence": "evidence/scenes/almanac.jpg",
-      "mapSha256": "6cfe8907d46096c80d8520513932687707ea284ec75ec54eb77aebb9b5f00bba"
+      "mapSha256": "fa277d1274f01d934d31dd4e7b83633de83c1e1d92e8cbbec7abe0a0ad234410"
     },
     {
       "id": "advisor-report",
       "evidence": "evidence/scenes/advisor-report.jpg",
-      "mapSha256": "f4862458bcdd0b2303452f7828a214fe249c3b8f8ae635e986d6a3eb4417edc1"
+      "mapSha256": "78f156ea5aa359268ac01fc49824fda3d75343017d4689eb8ca6314c9bf14f84"
     },
     {
       "id": "share-download",
       "evidence": "evidence/scenes/share-download.jpg",
-      "mapSha256": "67d82c2571877ddb1747152f4203ccc5682f2c2f27354fa0f1219e78b7d632aa"
+      "mapSha256": "486b55f26a25ff96fafc985df2cc296a88c21623aeddeae5042590d52d92d67a"
     },
     {
       "id": "mobile",
       "evidence": "evidence/scenes/mobile.jpg",
-      "mapSha256": "e4696b281c4668364740c44dcbdbf9f9a06386a05bb2b2336521322626e7a259"
+      "mapSha256": "532e4af034c2dfe4bb8668b99505e3446cf8a3939f0a9ba1bf444dfe4ce1ad6e"
     },
     {
       "id": "gallery-performance",
       "evidence": "evidence/scenes/gallery-performance.jpg",
-      "mapSha256": "95a757c5f26b04ecca4bd8b43cac6420e40eff8fe1a559c02c949601aaaf7749"
+      "mapSha256": "9fe32ff825a5b375b706715348fd02f03f3f7ebe2ba13f0c038c0a2333ce9aa3"
     },
     {
       "id": "sources-boundaries",
       "evidence": "evidence/scenes/sources-boundaries.jpg",
-      "mapSha256": "e4936157c69e1f4f04524cd60c2396cd58e15cb640c85d53ba6bbb9a75464b28"
+      "mapSha256": "f048c7142f164b00b8ac3f6357deb81bde389e064c239f5be8025b79477f121e"
     }
   ],
   "downloads": [
@@ -155,8 +155,8 @@
     },
     {
       "file": "evidence/downloads/chinaciv-landcover-tree-share-nanjing.png",
-      "bytes": 1755867,
-      "sha256": "1c3203efedf393f03514c7b17b9431ada59d5f55a0a701bfc58424fb1f6ff939"
+      "bytes": 1762268,
+      "sha256": "e920342763b47a1523761a5a64ac20dad15f92d9093d3c421bb034d42fc5c172"
     }
   ],
   "productionSha256": {
@@ -172,18 +172,18 @@
     "full/web/data/military.json": "08680ab0f2143611ded155bf48915e746f68fda9247e5f3e982d753e8d8465b5",
     "full/web/data/nation.json": "e635ff7862f3ee12cfecd21dd0e62121a76c13a04fd9e82bde407d87c1d5db8b",
     "full/web/data/resources.json": "70991fdb7a6ee03b025a0b7e9c77b78d788d9a26bb3a996b3c93878408f4880f",
-    "full/web/data/sources.json": "ca696f4cbb150d097acccfc912f2f2aab436ea66247ffa4384c69236291247f8",
+    "full/web/data/sources.json": "d054cdf2266ac38ca87f4a7a9113989c61dda15994dd476c866fee888d4ff251",
     "full/web/data/states.json": "e0633f7e926242049c727e5f26c723f34e2c954980875a3ca7aaab75073a613f",
     "full/web/data/trade.json": "b9a7998c19ec93607eacc85a2d6df80a0708f125e9e8b61431b37802734f1189",
     "full/web/data/wonders.json": "a37bd201778625cedf64678c95be3ec27c645413262de7f3233734df88e10977",
     "full/web/data/world.json": "c086716204eaafdf11a26965a51e52dcfd1bbc0d4aabb774280b94a54ddfeed0"
   },
   "sourceSha256": {
-    "full/tests/render_final_showcase.mjs": "00f0f41d0ecd24da4ac6884fbf88bcaa48fc9302cdda698757ffe406fa16299f",
-    "full/tests/verify_final_showcase.py": "54c556a3ffca18ceefd6016a20eaf221eb4fef1da5161b54beb7009e5c8e0e6b",
-    "full/tests/test_promo_v2_content.mjs": "5aebe8f96630c3f71694ff258f4410c54997948b287397a89cc68b3bb6e956c6",
+    "full/tests/render_final_showcase.mjs": "a6e7b28fcdf48ba6d1c363a2de448f38b0980f3a921aef74acae225487263077",
+    "full/tests/verify_final_showcase.py": "acd43f95d6592f6a8dd68c52a045e91267218c707f7046708487a6365d4bc043",
+    "full/tests/test_promo_v2_content.mjs": "4ddd6372099ad1b7cbbad88a3760a1395df0baad7eb37d2c3bc86991daf0f6bd",
     "full/tests/promo_visible_text_rules.mjs": "d9f4ed293eae06a89da2778236b8d28b288533ba79e384e989d1cb07f135a508",
-    "full/tests/promo_v2_visible_copy.mjs": "95e179e7f8d6976a8af294020031e8f34d972782e578e640745907bec177163b",
+    "full/tests/promo_v2_visible_copy.mjs": "8ab7f872c088632d5b33d20f53a1d75815eb122ce70cf54be1ffed1561034e8c",
     "full/tests/promo_v2_visible_copy.test.mjs": "0b8429a6094dcd1f4c052191cd9381ef6888a547bb908b29ab9c147c43d0ae1d",
     "full/web/dev/final-showcase/storyboard.json": "aad239fb63f9792177502a8e120115bfa52c32678ff6d29249671e3c1b53ee4c",
     "full/web/dev/final-showcase/score.html": "be0768ae0f27bc155f00ceb2c74cec6ac522a061d544d81b34cd748cf053e2bd",
@@ -209,9 +209,9 @@
       "target_offset": "-0.22"
     },
     "frameUniqueness": {
-      "unique": 4710,
+      "unique": 4719,
       "total": 4740,
-      "ratio": 0.9936708860759493,
+      "ratio": 0.9955696202531645,
       "longestRun": 3
     }
   },
@@ -220,19 +220,14 @@
   "contentReview": {
     "status": "PASS_TECHNICAL_AND_VISUAL_USER_APPROVED",
     "subtitleCues": 43,
-    "subtitles": "PASS",
-    "finalKeyframes": 26,
-    "passedKeyframes": 26,
-    "failedKeyframes": 0,
-    "forbiddenHits": [],
-    "evidence": "outputs/chinaciv/parallel/integration/final-public/v2-final-media-38cfd18/visual-review.json",
+    "visibleTextSnapshots": 39,
+    "keyframes": 26,
     "userApproval": {
-      "approvedAt": "2026-12-05T06:55:00Z",
-      "scope": "Exact V2.1 content and visual approval only; third-party rights and remote gates remain separate",
-      "masterSha256": "c449f81c0d23630b0e6b0cb1eae7b348e6b777ea372048550d6a72580acfbd05",
-      "previewSha256": "902e8dce829cc5584a2ebfbdd36d97be710211ca9f3f2cc3a9422884d8fd0d4d"
-    },
-    "note": "All 43 subtitles and all 26 final-MP4 midpoint/end keyframes passed. 文博 approved this exact V2.1 version at 2026-12-05T06:55:00Z. Upload and publication remain held for third-party rights and the other final gates."
+      "approvedAt": "2026-12-07T10:58:00Z",
+      "scope": "Owner approval of the re-rendered V2.1 master with burned-in narration subtitles; third-party rights and remote gates remain separate",
+      "masterSha256": "78b6b13382728c7cf299554950b73b57b1990fdb46b3cee1ebb9771301c24628",
+      "previewSha256": "73e0d089501ac0a21c919f6497837aded97a43dcaeea596790968883fb03dcc9"
+    }
   },
   "release": {
     "repository": "WilShi/chinaciv",
@@ -248,10 +243,8 @@
     "lastCheckedAt": "2026-12-04T17:08:23.941069+00:00"
   },
   "mainIntegration": {
-    "productCheckpoint": "38cfd1845eb67cf492777e11f3e16d30ed302f72",
-    "verification": "78/78 media; 43/43 subtitles; 39/39 DOM+Canvas snapshots; 26/26 keyframes; 270/270 JS plus MP4; 283/283 syntax; 129/129 HTTP; 31/31 root tests; 16/16 contracts; 16-state direct public-copy Chromium audit",
-    "screenshots": "20 quality-90 JPEG / 5,689,247 bytes; independent Chromium audit 211/211",
-    "report": "full/docs/PROMO_V2_FINAL_REPORT.md",
-    "contentAcceptance": "Local technical/visual acceptance and exact-V2.1 user approval PASS; third-party rights and the remaining publication gates still apply."
+    "productCheckpoint": "f926b8abee0174bcfa03854a89109f45754188c4",
+    "verifiedAt": "2026-12-07",
+    "note": "Re-rendered from the main branch after the turn-based game mode and render-pipeline fixes were merged."
   }
 }

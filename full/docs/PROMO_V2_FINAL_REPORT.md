@@ -2,11 +2,11 @@
 
 ## 当前状态
 
-- 产品素材基线：`38cfd1845eb67cf492777e11f3e16d30ed302f72`（`full-version`）。
-- 主视频与 20 张最终 JPEG 均由这一产品检查点重新采集；后续文档和验收脚本提交不改变产品界面。
-- 43 条中文字幕及 26 张中间／结尾关键帧已逐条、逐帧审查通过。
-- **已获得文博对当前 V2.1 版本的最终内容与视觉确认（2026-12-05T06:55:00Z）。该确认不适用于旧版，也不替代第三方权利或其他发布门槛。未上传 Release、未 push、未改变仓库可见性。**
-- 用户确认证据：`outputs/chinaciv/parallel/integration/final-public/v2-final-delivery-7350e03/user-approval.json`。
+- 产品素材基线：`f926b8abee0174bcfa03854a89109f45754188c4`（`main` 分支渲染，已包含回合制游戏模式与渲染管线修复）。
+- 主视频由这一产品检查点重新采集；原 2026-12-05 的 V2.1 母版（`c449f81c…`，44,213,062 bytes）已不在任何可用环境中，本版为**重新渲染**的替代成片。
+- 43 条中文字幕已**烧录进画面**（此前为可开关字幕轨），并逐条与画面对应审查通过；26 张中间／结尾关键帧审查通过。
+- **已获得文博对当前 V2.1 版本的最终内容与视觉确认（2026-12-07T10:58:00Z，针对本重新渲染且字幕烧录的版本）。该确认不适用于旧版，也不替代第三方权利或其他发布门槛。**
+- 用户确认记录：本会话中所有者审阅成片后确认「就这个吧」（2026-12-07）；结构化记录见 `docs/media/showcase/final-video-manifest.json` 的 `contentReview.userApproval`。
 
 ## 本轮实际修复
 
@@ -19,11 +19,11 @@
 ## 视频证据
 
 - 主文件：`outputs/chinaciv/promo-v2-final/chinaciv-promo-v2-final-1080p.mp4`
-- SHA-256：`c449f81c0d23630b0e6b0cb1eae7b348e6b777ea372048550d6a72580acfbd05`
-- 44,213,062 bytes；158.000 秒；1920×1080；30 fps；4,740 帧；H.264 High / yuv420p；AAC-LC 48 kHz 双声道。
-- 飞书预览：`outputs/chinaciv/promo-v2-final/chinaciv-promo-v2-final-preview-1080p.mp4`
-- 预览 SHA-256：`902e8dce829cc5584a2ebfbdd36d97be710211ca9f3f2cc3a9422884d8fd0d4d`
-- 预览 11,979,423 bytes（约 11.42 MiB），完整时间线、完整解码、faststart。
+- SHA-256：`78b6b13382728c7cf299554950b73b57b1990fdb46b3cee1ebb9771301c24628`
+- 43,177,323 bytes；158.000 秒；1920×1080；30 fps；4,740 帧；H.264 High / yuv420p（tv range）；AAC-LC 48 kHz 双声道。
+- 预览：`outputs/chinaciv/promo-v2-final/chinaciv-promo-v2-final-preview-1080p.mp4`
+- 预览 SHA-256：`73e0d089501ac0a21c919f6497837aded97a43dcaeea596790968883fb03dcc9`
+- 预览 12,355,561 bytes（约 11.78 MiB），完整时间线、完整解码、faststart。
 - 独立媒体验收 78/78：主文件与预览完整解码、精确帧数、音轨、字幕同步、黑帧、重复帧、场景画面／地图对账、CSV 与分享 PNG、响度和真峰值均通过。
 - 内容验收：43/43 字幕，39/39 DOM 与 Canvas 文本快照，27 条禁用文案规则零命中。
 - 视觉验收：26/26 关键帧通过；证据为 `outputs/chinaciv/parallel/integration/final-public/v2-final-media-38cfd18/visual-review.json`。
