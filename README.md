@@ -13,7 +13,7 @@
 
 ## 观看与预览
 
-<!-- INLINE_VIDEO_PLACEHOLDER -->
+<video src="https://github.com/user-attachments/assets/c6006c7d-d2ce-4f59-8a4a-70ca2bfd8c40" controls width="100%" aria-label="ChinaCiv 158 秒中文展示视频"></video>
 
 **158 秒中文展示视频 V2.1（已发布，含烧录字幕）：** 上方可直接播放，43 条解说字幕显示在画面上。13 章真实操作录屏，带你看遍全国地图、数据透镜、土地覆盖、资源地图、City View、Explorer 图表、数据典籍、顾问报告、分享与移动端。
 
