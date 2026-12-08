@@ -11,7 +11,15 @@
 
 ## 观看与预览
 
-**1080p 中文展示视频 V2.1（已发布，含烧录字幕）：** [Release `chinaciv-final-showcase-v1`](https://github.com/WilShi/chinaciv/releases/tag/chinaciv-final-showcase-v1) · [直接观看 / 下载 `chinaciv-final-showcase-1080p.mp4`](https://github.com/WilShi/chinaciv/releases/download/chinaciv-final-showcase-v1/chinaciv-final-showcase-1080p.mp4)。158 秒、13 章真实操作录屏；43 条解说字幕直接显示在画面上。成片为 2026-12-07 在 `main` 分支重新渲染的版本（原 2026-12-05 母版已不在可用环境中），通过 78 项独立媒体检查、Asset API 字节/SHA-256 回读与匿名下载核验。制作与验收记录见 [V2.1 最终验收报告](full/docs/PROMO_V2_FINAL_REPORT.md)。视频中的游戏数值为推演值；该发布不替代第三方权利与地图合规边界。
+## 观看与预览
+
+<!-- INLINE_VIDEO_PLACEHOLDER -->
+
+**158 秒中文展示视频 V2.1（已发布，含烧录字幕）：** 上方可直接播放，43 条解说字幕显示在画面上。13 章真实操作录屏，带你看遍全国地图、数据透镜、土地覆盖、资源地图、City View、Explorer 图表、数据典籍、顾问报告、分享与移动端。
+
+- [下载 1080p 成片 `chinaciv-final-showcase-1080p.mp4`](https://github.com/WilShi/chinaciv/releases/download/chinaciv-final-showcase-v1/chinaciv-final-showcase-1080p.mp4) · [Release `chinaciv-final-showcase-v1`](https://github.com/WilShi/chinaciv/releases/tag/chinaciv-final-showcase-v1)
+- 成片通过 78 项独立媒体检查、Asset API 字节/SHA-256 回读与匿名下载核验；制作与验收记录见 [V2.1 最终验收报告](full/docs/PROMO_V2_FINAL_REPORT.md)。
+- 视频中的游戏数值为推演值；该发布不替代第三方权利与地图合规边界。
 
 **30 秒预告片：** [1080p MP4](https://github.com/WilShi/chinaciv/releases/download/chinaciv-media-v1/chinaciv-trailer-1080p.mp4)。既有媒体的固定字节数、SHA-256 与恢复方式见下文“重建、媒体与上游源码”。
 
