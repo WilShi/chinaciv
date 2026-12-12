@@ -39,10 +39,12 @@
 .game-diplo b { flex: 1; }
 .game-rel { font-size: 12px; padding: 1px 8px; border-radius: 10px; background: rgba(127,179,107,.25); color: #b9f0a8; }
 .game-rel.is-war { background: rgba(211,108,95,.3); color: #ffc3ba; }
+.game-diplo .game-war-detail { flex: 0 0 100%; color: #a79f8c; font-size: 11px; }
 .game-log { margin: 0; padding-left: 18px; color: #d8cfb8; font-size: 12px; }
 .game-log li { margin: 3px 0; }
 .game-btn { background: #2a2519; color: #f8f0d8; border: 1px solid rgba(201,164,92,.55); border-radius: 8px; padding: 8px 12px; font: inherit; cursor: pointer; }
 .game-btn:hover:not(:disabled) { background: #3a3222; }
+.game-btn:focus-visible, .game-tabs button:focus-visible, .game-select:focus-visible { outline: 2px solid #ffe9a8; outline-offset: 2px; }
 .game-btn:disabled { opacity: .45; cursor: not-allowed; }
 .game-btn-primary { background: linear-gradient(180deg, #c9a45c, #9f7d35); color: #1a1408; border-color: #ffe9a8; font-weight: 600; }
 .game-btn-ghost { background: transparent; }
@@ -53,7 +55,7 @@
 .game-factions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 14px; }
 .game-foot { padding: 10px 16px 14px; border-top: 1px solid rgba(255,255,255,.08); }
 .game-disclaimer { margin: 0 0 8px; font-size: 11px; color: #8f8878; text-align: center; }
-.game-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.game-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
 .game-actions .game-btn-primary { flex: 1; }
 .game-over, .game-help { padding: 18px 16px; }
 .game-over h2, .game-help h2 { margin: 0 0 6px; font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; font-size: 30px; color: #f8f0d8; }

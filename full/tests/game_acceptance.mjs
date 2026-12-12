@@ -4,7 +4,7 @@
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -25,6 +25,8 @@ const server = spawn(process.env.PYTHON || "python3", ["-m", "pipeline", "serve"
 const base = "http://127.0.0.1:" + port;
 let browser;
 const dock = (page) => page.locator(".app-dock-right");
+const exportPath = path.join(OUT, "game-turn5.json");
+let exportedState = null;
 
 try {
   browser = await chromium.launch();
@@ -138,6 +140,12 @@ try {
   await page.locator('[data-game-panel="city"]').click();
   const cityPanel = await page.locator(".game-body").innerText();
   check("the city panel shows yields, real population reference and production", cityPanel.includes("生产项目") && cityPanel.includes("真实人口参考") && /产出|🌾/.test(cityPanel));
+  await page.locator("#game-prod").selectOption("militia");
+  await page.waitForTimeout(150);
+  check("a city production choice is applied through the engine", (await page.evaluate(() => JSON.parse(localStorage.getItem("chinaciv.game.v1")).cities.find((c) => c.faction === 0 && c.isCapital).producing)) === "militia");
+  await page.locator("#game-prod").selectOption("");
+  await page.waitForTimeout(150);
+  check("production can be paused without losing the city", (await page.evaluate(() => JSON.parse(localStorage.getItem("chinaciv.game.v1")).cities.find((c) => c.faction === 0 && c.isCapital).producing)) === null);
   const turnsBefore = await page.evaluate(() => JSON.parse(localStorage.getItem("chinaciv.game.v1")).turn);
   await page.locator('[data-game-act="end"]').click();
   await page.waitForTimeout(500);
@@ -149,8 +157,32 @@ try {
   check("the player's research progressed over the turns", state5.factions[state5.player].research > 0 || state5.factions[state5.player].techs.length > 0);
   await page.locator('[data-game-panel="log"]').click();
   check("the log tab records the turn's events", (await page.locator(".game-log li").count()) > 0);
+  const logBeforeReload = await page.locator(".game-log").innerText();
   await page.locator('[data-game-panel="diplo"]').click();
   check("the diplomacy tab lists the other factions with a war/peace state", (await page.locator(".game-diplo").count()) === 30 && (await page.locator(".game-diplo .game-rel").count()) === 30);
+
+  // --- real JSON export, clean import, and malformed-file rejection ----------------------------------------------
+  await mkdir(OUT, { recursive: true });
+  const downloadEvent = page.waitForEvent("download");
+  await page.locator('[data-game-act="export"]').click();
+  const download = await downloadEvent;
+  await download.saveAs(exportPath);
+  exportedState = JSON.parse(await readFile(exportPath, "utf8"));
+  check("export downloads the real current game as JSON", exportedState.turn === state5.turn && exportedState.player === 0 && exportedState.cities.length >= 80, { turn: exportedState.turn });
+  await page.evaluate(() => localStorage.removeItem("chinaciv.game.v1"));
+  await page.reload({ waitUntil: "networkidle" });
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 4 && !document.getElementById("loading"));
+  await page.locator("#btn-game").click();
+  await page.waitForFunction(() => window.__app.mode === "game");
+  check("the faction picker offers JSON import even without a local save", (await page.locator('[data-game-act="import"]').count()) === 1);
+  await page.locator("[data-game-import-input]").setInputFiles(exportPath);
+  await page.waitForFunction(() => document.querySelector(".game-head")?.innerText.includes("回合"));
+  check("import restores the exported turn and faction", (await page.locator(".game-head").innerText()).includes("第 " + exportedState.turn + " 回合") && (await page.locator(".game-head").innerText()).includes("北京市"));
+  await page.locator('[data-game-panel="log"]').click();
+  check("the event log survives export and import", (await page.locator(".game-log").innerText()) === logBeforeReload);
+  await page.locator("[data-game-import-input]").setInputFiles({ name: "broken.json", mimeType: "application/json", buffer: Buffer.from("{}") });
+  await page.waitForTimeout(250);
+  check("a malformed save is rejected without replacing the current game", (await page.locator(".game-head").innerText()).includes("第 " + exportedState.turn + " 回合") && (await page.getByText(/导入失败/).count()) > 0);
 
   // --- help sheet and a forced victory screen prove the end-state UI -----------------------------------------------
   await page.locator('[data-game-act="help"]').click();
@@ -172,15 +204,16 @@ try {
   await page.locator("#btn-game").click();
   await page.waitForFunction(() => window.__app.mode === "game");
   await page.locator('[data-game-act="continue"]').click();
-  await page.waitForTimeout(300);
-  // End-of-game is shown on the next commit; trigger one by trying to end the turn (rejected, state already over).
-  const overShown = await page.evaluate(() => {
-    const app = window.__app;
-    // The over state is restored directly; re-entering shows the result sheet when a commit happens.
-    return !!document.querySelector(".game-over") || document.querySelector(".game-btn-primary")?.disabled === true;
-  });
-  check("a finished game disables the end-turn button (or shows the result sheet)", overShown === true);
+  await page.waitForSelector(".game-over");
+  check("a finished game restores its result sheet immediately after reload", (await page.locator(".game-over").count()) === 1 && (await page.locator(".game-over-kind").innerText()).includes("科技胜利"));
   check("a finished game still keeps the disclaimer visible", (await page.locator(".game-disclaimer").count()) >= 1);
+  // Restore the real in-progress export for the remaining interaction checks.
+  await page.evaluate((s) => localStorage.setItem("chinaciv.game.v1", JSON.stringify(s)), exportedState);
+  await page.reload({ waitUntil: "networkidle" });
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 4 && !document.getElementById("loading"));
+  await page.locator("#btn-game").click();
+  await page.locator('[data-game-act="continue"]').click();
+  await page.waitForFunction(() => document.querySelector(".game-head")?.innerText.includes("回合"));
 
   // --- capture ------------------------------------------------------------------------------------------------------
   await page.locator('[data-game-panel="city"]').click();
@@ -202,11 +235,41 @@ try {
   check("continuing restores the exact saved turn", (await page.locator(".game-head").innerText()).includes("第 " + savedTurn + " 回合"), { savedTurn });
   const resumed = await page.evaluate(() => JSON.parse(localStorage.getItem("chinaciv.game.v1")));
   check("the resumed game keeps the player's faction, cities and units", resumed.player === 0 && resumed.cities.length >= 80 && resumed.units.length > 0);
+  await page.evaluate(() => document.activeElement?.blur());
+  await page.keyboard.press("n");
+  await page.waitForTimeout(250);
+  check("N selects an unmoved unit from the keyboard", (await page.locator(".game-body").innerText()).includes("生命") && (await page.locator('[data-game-panel="unit"]').getAttribute("aria-selected")) === "true");
+  const beforeKeyboardTurn = await page.evaluate(() => JSON.parse(localStorage.getItem("chinaciv.game.v1")).turn);
+  await page.keyboard.press("e");
+  await page.waitForTimeout(400);
+  check("E ends the turn from the keyboard", (await page.evaluate(() => JSON.parse(localStorage.getItem("chinaciv.game.v1")).turn)) === beforeKeyboardTurn + 1);
   await page.locator("#btn-game").click();
   await page.waitForTimeout(400);
   check("leaving the game mode closes the dock and restores the visualisation mode", (await page.evaluate(() => window.__app.mode)) === null && (await page.evaluate(() => document.querySelector(".app-dock-right")?.hidden)) === true);
   const stillWorks = await page.evaluate(() => !!window.__app.data.world && window.__app.extensions.length >= 4);
   check("the visualisation app is intact after leaving the game", stillWorks === true);
+
+  // --- 390×844 touch layout -------------------------------------------------------------------------------------
+  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
+  mobile.on("pageerror", (e) => errors.push(String(e)));
+  mobile.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+  mobile.on("response", (r) => { if (r.status() >= 400) failedRequests.push(r.status() + " " + r.url()); });
+  await mobile.goto(base, { waitUntil: "networkidle" });
+  await mobile.waitForFunction(() => window.__app?.extensions?.length >= 4 && !document.getElementById("loading"));
+  await mobile.locator("#btn-game").click();
+  await mobile.locator('[data-game-faction="0"]').click();
+  await mobile.waitForFunction(() => document.querySelector(".game-head")?.innerText.includes("回合"));
+  check("the game opens a usable dock at 390×844", (await dock(mobile).isVisible()) && (await mobile.locator('[data-game-act="end"]').isVisible()));
+  const overflow = await mobile.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
+  check("the mobile game has no horizontal document overflow", overflow.document <= overflow.viewport, overflow);
+  await mobile.locator('[data-game-act="export"]').click();
+  check("save export remains reachable in the mobile footer", (await mobile.locator(".game-disclaimer").innerText()).includes("游戏推演数值"));
+  await mobile.locator('[data-game-act="end"]').click();
+  await mobile.waitForTimeout(400);
+  check("ending a turn works in the touch layout", (await mobile.locator(".game-turn").innerText()).includes("第 2 回合"));
+  const mobileJpeg = await mobile.screenshot({ type: "jpeg", quality: 90, animations: "disabled" });
+  await writeFile(path.join(OUT, "game-mobile-390.jpg"), mobileJpeg);
+  await mobile.close();
   check("the game session produced no console errors or failed resources", errors.length === 0 && failedRequests.length === 0, { errors, failedRequests });
 } catch (error) {
   failure = String(error?.stack || error); console.error(failure); process.exitCode = 1;
