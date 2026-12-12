@@ -152,7 +152,7 @@ python3 scripts/restore_upstream_source.py
 - [开源协作、发布检查与历史验收索引](docs/OPEN_SOURCE.md)
 - [完整技术说明](full/README.md)
 - [完整截图与视频画廊](docs/GALLERY.md)
-- [回合制游戏模式设计](docs/GAME_DESIGN.md)
+- [回合制游戏模式设计](docs/GAME_DESIGN.md) · [可玩性审查与优化记录](docs/GAME_REVIEW.md)
 - [公开发布决定与执行记录](docs/OPEN_SOURCE.md)
 - [公开文档专项验收](full/docs/PUBLIC_DOCS_REPORT.md)
 
