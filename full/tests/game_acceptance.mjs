@@ -26,6 +26,7 @@ const server = spawn(process.env.PYTHON || "python3", ["-m", "pipeline", "serve"
 const base = "http://127.0.0.1:" + port;
 let browser;
 const dock = (page) => page.locator(".app-dock-right");
+const waitForGameDock = (page) => page.waitForFunction(() => !!document.querySelector(".game-head .game-res"));
 const exportPath = path.join(OUT, "game-turn5.json");
 let exportedState = null;
 
@@ -54,7 +55,7 @@ try {
 
   // --- start a game as Beijing (state index 0) -----------------------------------------------------------------
   await page.locator('[data-game-faction="0"]').click();
-  await page.waitForFunction(() => document.querySelector(".game-head")?.innerText.includes("回合"));
+  await waitForGameDock(page);
   const head = await page.locator(".game-head").innerText();
   check("a new game shows the faction, turn 1 and starting resources", head.includes("北京市") && head.includes("第 1 回合") && head.includes("50"));
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("chinaciv.game.v1") || "null"));
@@ -177,7 +178,7 @@ try {
   await page.waitForFunction(() => window.__app.mode === "game");
   check("the faction picker offers JSON import even without a local save", (await page.locator('[data-game-act="import"]').count()) === 1);
   await page.locator("[data-game-import-input]").setInputFiles(exportPath);
-  await page.waitForFunction(() => document.querySelector(".game-head")?.innerText.includes("回合"));
+  await waitForGameDock(page);
   check("import restores the exported turn and faction", (await page.locator(".game-head").innerText()).includes("第 " + exportedState.turn + " 回合") && (await page.locator(".game-head").innerText()).includes("北京市"));
   await page.locator('[data-game-panel="log"]').click();
   check("the event log survives export and import", (await page.locator(".game-log").innerText()) === logBeforeReload);
@@ -214,7 +215,7 @@ try {
   await page.waitForFunction(() => window.__app?.extensions?.length >= 4 && !document.getElementById("loading"));
   await page.locator("#btn-game").click();
   await page.locator('[data-game-act="continue"]').click();
-  await page.waitForFunction(() => document.querySelector(".game-head")?.innerText.includes("回合"));
+  await waitForGameDock(page);
 
   // --- capture ------------------------------------------------------------------------------------------------------
   await page.locator('[data-game-panel="city"]').click();
@@ -232,7 +233,7 @@ try {
   check("after a reload the picker offers to continue the saved game", (await dock(page).innerText()).includes("继续上次游戏"));
   const savedTurn = await page.evaluate(() => JSON.parse(localStorage.getItem("chinaciv.game.v1")).turn);
   await page.locator('[data-game-act="continue"]').click();
-  await page.waitForFunction(() => document.querySelector(".game-head")?.innerText.includes("回合"));
+  await waitForGameDock(page);
   check("continuing restores the exact saved turn", (await page.locator(".game-head").innerText()).includes("第 " + savedTurn + " 回合"), { savedTurn });
   const resumed = await page.evaluate(() => JSON.parse(localStorage.getItem("chinaciv.game.v1")));
   check("the resumed game keeps the player's faction, cities and units", resumed.player === 0 && resumed.cities.length >= 80 && resumed.units.length > 0);
@@ -260,7 +261,7 @@ try {
   await v2.waitForFunction(() => window.__app?.extensions?.length >= 4 && !document.getElementById("loading"));
   await v2.locator("#btn-game").click();
   await v2.locator('[data-game-faction="0"]').click();
-  await v2.waitForFunction(() => document.querySelector(".game-head")?.innerText.includes("回合"));
+  await waitForGameDock(v2);
   const fogStart = await v2.evaluate(() => JSON.parse(localStorage.getItem("chinaciv.game.v1")));
   check("fog initializes persistent exploration for every faction", fogStart.explored.length === 31 && fogStart.explored.every((x) => x.length === fogStart.terrain.length));
   check("a new game has both explored and unexplored cells", fogStart.explored[0].some((x) => x === 1) && fogStart.explored[0].some((x) => x === 0));
@@ -395,7 +396,7 @@ try {
   await mobile.waitForFunction(() => window.__app?.extensions?.length >= 4 && !document.getElementById("loading"));
   await mobile.locator("#btn-game").click();
   await mobile.locator('[data-game-faction="0"]').click();
-  await mobile.waitForFunction(() => document.querySelector(".game-head")?.innerText.includes("回合"));
+  await waitForGameDock(mobile);
   check("the game opens a usable dock at 390×844", (await dock(mobile).isVisible()) && (await mobile.locator('[data-game-act="end"]').isVisible()));
   const overflow = await mobile.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
   check("the mobile game has no horizontal document overflow", overflow.document <= overflow.viewport, overflow);
@@ -439,7 +440,7 @@ try {
   await hidpi.waitForFunction(() => window.__app?.extensions?.length >= 4 && !document.getElementById("loading"));
   await hidpi.locator("#btn-game").click();
   await hidpi.locator('[data-game-faction="0"]').click();
-  await hidpi.waitForFunction(() => document.querySelector(".game-head")?.innerText.includes("回合"));
+  await waitForGameDock(hidpi);
   const dpr = await hidpi.evaluate(() => {
     const c = document.getElementById("map");
     return { ratio: devicePixelRatio, backing: c.width, css: c.clientWidth, overflow: document.documentElement.scrollWidth <= innerWidth };
