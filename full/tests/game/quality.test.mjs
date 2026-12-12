@@ -116,4 +116,3 @@ test("combat strength scales with current HP", () => {
   u.hp = 1;
   assert.ok(Math.abs(effectiveUnitStrength(g, u) - full / 100) < 1e-9);
 });
-

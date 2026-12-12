@@ -155,4 +155,3 @@ test("isolated one-cell and two-cell factions never start with stacked units", (
   assert.equal(two.units.length, 2);
   assert.equal(new Set(two.units.map((u) => u.cell)).size, 2);
 });
-
