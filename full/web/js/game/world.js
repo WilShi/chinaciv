@@ -3,6 +3,7 @@
 import { terrainAt, TERRAIN } from "./terrain.js";
 import { hashSeed } from "./rng.js";
 import { makeGrid } from "../hex.js";
+import { initVisibility } from "./visibility.js";
 
 export const GAME_VERSION = 1;
 export const MAX_TURNS = 150;
@@ -148,14 +149,16 @@ export function newGame(world, cities, states, { playerState = 0, seed = 2026120
     if (!units.some((u) => u.faction === f.id && u.type === "militia") && !units.some((u) => u.cell === f.capitalCell)) pushUnit("militia", f.capitalCell, f.id);
   }
 
-  return {
+  const state = {
     version: GAME_VERSION, seed: seed >>> 0, turn: 1, phase: "player",
     player: factions.find((f) => f.isPlayer)?.id ?? 0, nextCityId: nextId, nextUnitId: uid,
     grid: { cols: grid.cols, rows: grid.rows }, terrain, tiles, owner: Array.from(owner),
     factions, cities: gameCities, units, relations: factions.map((f) => ({ ...f.relations })),
-    warSince: {}, warLosses: {},
+    warSince: {}, warLosses: {}, cooperation: { trades: [], truces: [] },
     log: ["游戏开始：第 1 回合"], winner: null, victory: null, rng: null, stats: { battles: 0, citiesFounded: 0 },
   };
+  initVisibility(state);
+  return state;
 }
 
 export function gridDist(grid, cell, x, y) {

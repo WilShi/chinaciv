@@ -1,6 +1,7 @@
 // Game mode map layer. Faction tints in world space; units, cities, reachability and targets in screen space.
 import { UNIT_TYPES } from "../../game/world.js";
 import { unitAt, reachable, attackTargets, canFoundCity, atWar } from "../../game/queries.js";
+import { effectProgress } from "./feedback.js";
 
 const SANS = "-apple-system, 'Segoe UI', system-ui, sans-serif";
 // Golden-angle hues keep neighbouring factions visually distinct without a hard-coded palette.
@@ -63,8 +64,27 @@ export function createGameLayer(app, getView) {
       }
     },
   };
+  const fog = {
+    id: "game-fog", z: 110, space: "screen", snapshot: false,
+    draw(ctx, cam) {
+      const v = getView();
+      if (!v || !v.state) return;
+      const g = app.w.grid, hexR = Math.max(4, g.R * cam.scale * 1.03);
+      const [x0, y0] = cam.toWorld(0, 0), [x1, y1] = cam.toWorld(cam.w, cam.h);
+      const { r0, r1, c0, c1 } = g.range(x0, y0, x1, y1);
+      for (let row = r0; row <= r1; row++) for (let col = c0; col <= c1; col++) {
+        const i = row * g.cols + col, explored = v.explored.has(i), visible = v.visible.has(i);
+        if (explored && visible) continue;
+        const [sx, sy] = cam.toScreen(g.cx(i), g.cy(i));
+        if (sx < -hexR * 2 || sy < -hexR * 2 || sx > cam.w + hexR * 2 || sy > cam.h + hexR * 2) continue;
+        hexPath(ctx, sx, sy, hexR);
+        ctx.fillStyle = explored ? "rgba(7,10,16,0.46)" : "rgba(5,8,14,0.96)";
+        ctx.fill();
+      }
+    },
+  };
   const marks = {
-    id: "game-marks", z: 60, space: "screen",
+    id: "game-marks", z: 120, space: "screen",
     draw(ctx, cam) {
       const v = getView();
       if (!v || !v.state) return;
@@ -78,6 +98,15 @@ export function createGameLayer(app, getView) {
           const [sx, sy] = cam.toScreen(g.cx(cell), g.cy(cell));
           hexPath(ctx, sx, sy, hexR); ctx.fill(); ctx.stroke();
         }
+      }
+      if (v.preview?.path?.length > 1) {
+        ctx.strokeStyle = "rgba(255,233,168,0.95)"; ctx.lineWidth = 3; ctx.setLineDash([7, 4]);
+        ctx.beginPath();
+        v.preview.path.forEach((cell, index) => {
+          const [sx, sy] = cam.toScreen(g.cx(cell), g.cy(cell));
+          if (index) ctx.lineTo(sx, sy); else ctx.moveTo(sx, sy);
+        });
+        ctx.stroke(); ctx.setLineDash([]);
       }
       if (v.targets && v.targets.length) {
         ctx.fillStyle = "rgba(255,70,50,0.38)";
@@ -101,6 +130,7 @@ export function createGameLayer(app, getView) {
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       for (const c of st.cities) {
+        if (c.faction !== st.player && !v.explored.has(c.cell)) continue;
         const [sx, sy] = cam.toScreen(g.cx(c.cell), g.cy(c.cell));
         if (sx < -40 || sy < -40 || sx > cam.w + 40 || sy > cam.h + 40) continue;
         const r = Math.max(7, 7.5 * Math.min(1.6, s + 0.4) + c.size * 0.7);
@@ -127,6 +157,7 @@ export function createGameLayer(app, getView) {
         }
       }
       for (const u of st.units) {
+        if (u.faction !== st.player && !v.visible.has(u.cell)) continue;
         const [sx, sy] = cam.toScreen(g.cx(u.cell), g.cy(u.cell));
         if (sx < -30 || sy < -30 || sx > cam.w + 30 || sy > cam.h + 30) continue;
         const r = Math.max(6.5, 6.5 * Math.min(1.5, s + 0.35));
@@ -151,7 +182,20 @@ export function createGameLayer(app, getView) {
         ctx.strokeStyle = "#ffe9a8"; ctx.lineWidth = 2.5;
         hexPath(ctx, sx, sy, hexR + 1); ctx.stroke();
       }
+      if (v.effect && v.effect.cell != null) {
+        const progress = effectProgress(v.effect.start, v.effect.duration, performance.now());
+        const [sx, sy] = cam.toScreen(g.cx(v.effect.cell), g.cy(v.effect.cell));
+        const combat = ["unitDamaged", "cityDamaged", "cityCaptured"].includes(v.effect.type);
+        ctx.globalAlpha = 1 - progress;
+        ctx.strokeStyle = combat ? "#ff8a75" : "#ffe9a8";
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(sx, sy, hexR * (0.6 + progress * 1.4), 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = combat ? "#ffc3ba" : "#ffe9a8";
+        ctx.font = "bold " + Math.max(13, fontPx + 2) + "px " + SANS;
+        ctx.fillText(v.effect.type === "victory" ? "胜利" : combat ? "战斗" : v.effect.type === "move" ? "移动" : "建成", sx, sy - hexR - 14 - progress * 22);
+        ctx.globalAlpha = 1;
+      }
     },
   };
-  return { territory, marks, offs: [app.registerOverlay(territory), app.registerOverlay(marks)] };
+  return { territory, fog, marks, offs: [app.registerOverlay(territory), app.registerOverlay(fog), app.registerOverlay(marks)] };
 }
