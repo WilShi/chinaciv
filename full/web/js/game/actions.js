@@ -5,8 +5,9 @@ import { UNIT_TYPES, TECHS } from "./world.js";
 import { TERRAIN } from "./terrain.js";
 import { createRng } from "./rng.js";
 import {
-  gridOf, cityAt, unitAt, unitType, atWar, hasTech, techAvailable, unitStrength, unitBuildable,
-  hexDistance, ringCells, cityYield, canFoundCity, reachable, attackTargets, winnerOf, citiesOf, unitsOf,
+  gridOf, cityAt, unitAt, unitType, atWar, hasTech, techAvailable, effectiveUnitStrength, unitBuildable,
+  hexDistance, ringCells, cityYields, canFoundCity, reachable, attackTargets, winnerOf, citiesOf, unitsOf,
+  cityCanProduce, peaceStatus, unitSpawnCell,
 } from "./queries.js";
 
 const clone = (s) => structuredClone(s);
@@ -15,6 +16,21 @@ const CITY_HP = 200;
 function fail(s, error) { return { state: s, events: [], error }; }
 function begin(state) {
   const s = clone(state);
+  // Migrate v1 saves created before war accounting existed. An existing war starts its clock on
+  // the first resolved turn rather than making peace permanently impossible.
+  if (!s.warSince) s.warSince = {};
+  if (!s.warLosses) s.warLosses = {};
+  for (const a of Object.keys(s.relations || {})) for (const b of Object.keys(s.relations[a])) {
+    if (s.relations[a][b] !== "war") continue;
+    if (!s.warSince[a]) s.warSince[a] = {};
+    if (!s.warSince[b]) s.warSince[b] = {};
+    if (!s.warLosses[a]) s.warLosses[a] = {};
+    if (!s.warLosses[b]) s.warLosses[b] = {};
+    const since = s.warSince[a][b] ?? s.warSince[b][a] ?? s.turn;
+    s.warSince[a][b] = since; s.warSince[b][a] = since;
+    if (s.warLosses[a][b] == null) s.warLosses[a][b] = 0;
+    if (s.warLosses[b][a] == null) s.warLosses[b][a] = 0;
+  }
   const rng = createRng(s.seed);
   if (s.rng) rng.state = s.rng;
   return { s, rng, events: [] };
@@ -25,25 +41,46 @@ function finish(s, rng, events) {
   if (w) { s.winner = w.faction; s.victory = w; s.phase = "over"; events.push({ type: "victory", ...w }); }
   return { state: s, events };
 }
+function setWar(s, a, b, events) {
+  s.relations[a][b] = "war"; s.relations[b][a] = "war";
+  if (!s.warSince) s.warSince = {};
+  if (!s.warLosses) s.warLosses = {};
+  if (!s.warSince[a]) s.warSince[a] = {};
+  if (!s.warSince[b]) s.warSince[b] = {};
+  if (!s.warLosses[a]) s.warLosses[a] = {};
+  if (!s.warLosses[b]) s.warLosses[b] = {};
+  s.warSince[a][b] = s.turn; s.warSince[b][a] = s.turn;
+  s.warLosses[a][b] = 0; s.warLosses[b][a] = 0;
+  events.push({ type: "war", a, b });
+}
+function recordLoss(s, loser, victor, amount) {
+  if (amount <= 0 || loser === victor) return;
+  if (!s.warLosses) s.warLosses = {};
+  if (!s.warLosses[loser]) s.warLosses[loser] = {};
+  s.warLosses[loser][victor] = (s.warLosses[loser][victor] || 0) + amount;
+}
 
 // ---- combat --------------------------------------------------------------------------------------------------------
 function resolveCombat(s, rng, events, attacker, defender, { city = null } = {}) {
   const g = gridOf(s);
   const defTerrain = TERRAIN[s.terrain[defender.cell]];
-  let atk = unitStrength(s, attacker);
-  if (city && unitType(attacker).vsCity) atk = unitType(attacker).vsCity;
+  const hpRatio = Math.max(0, attacker.hp) / unitType(attacker).hp;
+  let atk = effectiveUnitStrength(s, attacker);
+  if (city && unitType(attacker).vsCity) atk = unitType(attacker).vsCity * hpRatio;
   // An ungarrisoned city defends with its walls only; a garrisoned one (defender is a unit) uses the unit.
-  const def = city ? Math.max(2, city.hp / 40) : unitStrength(s, defender) * (1 + (defTerrain.defense || 0));
+  const def = city ? Math.max(2, city.hp / 40) : effectiveUnitStrength(s, defender) * (1 + (defTerrain.defense || 0));
   const roll = () => 0.8 + 0.4 * rng.next();
   const aRoll = atk * roll(), dRoll = def * roll();
   s.stats.battles++;
   if (aRoll >= dRoll) {
     const dmg = Math.round(20 + 20 * rng.next());
     if (city) {
+      recordLoss(s, city.faction, attacker.faction, Math.min(dmg, Math.max(0, city.hp)));
       city.hp -= dmg;
       events.push({ type: "cityDamaged", cell: city.cell, damage: dmg, hp: city.hp });
       if (city.hp <= 0) captureCity(s, events, city, attacker.faction);
     } else {
+      recordLoss(s, defender.faction, attacker.faction, Math.min(dmg, Math.max(0, defender.hp)));
       defender.hp -= dmg;
       events.push({ type: "unitDamaged", unitId: defender.id, damage: dmg, hp: defender.hp });
       if (defender.hp <= 0) { s.units = s.units.filter((u) => u.id !== defender.id); events.push({ type: "unitKilled", unitId: defender.id }); }
@@ -51,11 +88,13 @@ function resolveCombat(s, rng, events, attacker, defender, { city = null } = {})
   } else if (city) {
     // Repelled by the walls: the attacker is not hurt by a garrison (there is none) but chips the walls a little.
     const chip = Math.round(5 + 5 * rng.next());
+    recordLoss(s, city.faction, attacker.faction, Math.min(chip, Math.max(0, city.hp)));
     city.hp -= chip;
     events.push({ type: "cityDamaged", cell: city.cell, damage: chip, hp: city.hp, repelled: true });
     if (city.hp <= 0) captureCity(s, events, city, attacker.faction);
   } else {
     const dmg = Math.round(15 + 15 * rng.next());
+    recordLoss(s, attacker.faction, defender.faction, Math.min(dmg, Math.max(0, attacker.hp)));
     attacker.hp -= dmg;
     events.push({ type: "unitDamaged", unitId: attacker.id, damage: dmg, hp: attacker.hp, attacker: true });
     if (attacker.hp <= 0) { s.units = s.units.filter((u) => u.id !== attacker.id); events.push({ type: "unitKilled", unitId: attacker.id, attacker: true }); }
@@ -65,6 +104,7 @@ function resolveCombat(s, rng, events, attacker, defender, { city = null } = {})
 }
 function captureCity(s, events, city, faction) {
   const prev = city.faction;
+  recordLoss(s, prev, faction, 100);
   city.faction = faction; city.hp = CITY_HP; city.producing = null;
   // The city's 1-ring follows the city when the previous owner has no adjacent city holding it.
   for (const c of ringCells(s, city.cell, 1)) if (s.owner[c] === prev) s.owner[c] = faction;
@@ -147,7 +187,13 @@ export function apply(state, action) {
       const c = city(action.cityId);
       if (!c) return fail(state, "unknown city");
       if (c.faction !== player) return fail(state, "not your city");
+      if (action.item == null || action.item === "") {
+        c.producing = null;
+        events.push({ type: "production", cityId: c.id, item: null });
+        return finish(s, rng, events);
+      }
       if (!unitBuildable(s, player, action.item)) return fail(state, "item not buildable");
+      if (!cityCanProduce(s, c, action.item)) return fail(state, "ship requires a coastal city");
       c.producing = action.item;
       events.push({ type: "production", cityId: c.id, item: action.item });
       return finish(s, rng, events);
@@ -160,13 +206,14 @@ export function apply(state, action) {
     }
     case "diplomacy": {
       const { target, to } = action;
-      if (target === player || !owner(target)) return fail(state, "invalid target");
-      if (to === "war") { s.relations[player][target] = "war"; s.relations[target][player] = "war"; events.push({ type: "war", a: player, b: target }); }
-      else if (to === "peace") {
-        // AI accepts peace when the war has lasted 10+ turns and it has lost more than it gained.
-        const turnsAtWar = s.turn - (s.warSince?.[player]?.[target] ?? s.turn);
-        const balance = (s.warLosses?.[target]?.[player] ?? 0) - (s.warLosses?.[player]?.[target] ?? 0);
-        if (turnsAtWar < 10 && balance <= 0) return fail(state, "对方拒绝议和");
+      if (target === player || !owner(target) || !owner(target).alive) return fail(state, "invalid target");
+      if (to === "war") {
+        if (atWar(s, player, target)) return fail(state, "已经处于战争状态");
+        setWar(s, player, target, events);
+      } else if (to === "peace") {
+        if (!atWar(s, player, target)) return fail(state, "当前并未交战");
+        const terms = peaceStatus(s, player, target);
+        if (!terms.acceptable) return fail(state, "对方拒绝议和：需战争满 10 回合且对方损失更重");
         s.relations[player][target] = "peace"; s.relations[target][player] = "peace";
         events.push({ type: "peace", a: player, b: target });
       } else return fail(state, "unknown relation");
@@ -185,23 +232,29 @@ export function endTurn(s, rng, events) {
   const push = (t) => { log.push(t); events.push({ type: "log", text: t }); };
   // AI factions act before the player's turn resolves, using the same primitives.
   for (const f of s.factions) if (f.alive && !f.isPlayer) runAi(s, rng, events, f);
-  // 1. Income & growth & production for every city.
+  // 1. Income & growth & production for every city. Worked tiles are allocated once across all cities.
+  const yields = cityYields(s);
   for (const c of s.cities) {
     const f = owner(s, c.faction);
-    const y = cityYield(s, c);
+    const y = yields.get(c.id);
     f.gold += y.gold;
     c.foodStore += y.food - c.size;
     if (c.foodStore >= 20 + 6 * c.size) { c.foodStore = 0; c.size++; events.push({ type: "cityGrew", cityId: c.id, size: c.size }); }
     else if (c.foodStore < 0) { c.foodStore = 0; if (c.size > 1) { c.size--; events.push({ type: "cityStarved", cityId: c.id, size: c.size }); } }
-    // production overflow accumulates in a faction-wide pool for simplicity
+    // Production overflow remains in this city and is never spent when the spawn is blocked.
     c.prodStore += y.prod;
     if (c.producing) {
       const cost = UNIT_TYPES[c.producing].cost;
       if (c.prodStore >= cost) {
-        c.prodStore -= cost;
-        const id = s.nextUnitId++;
-        s.units.push({ id, type: c.producing, cell: c.cell, faction: c.faction, hp: UNIT_TYPES[c.producing].hp, moves: UNIT_TYPES[c.producing].moves, moved: false });
-        events.push({ type: "unitBuilt", unitId: id, unitType: c.producing, cityId: c.id });
+        const spawn = unitSpawnCell(s, c, c.producing);
+        if (spawn == null) {
+          events.push({ type: "productionBlocked", cityId: c.id, item: c.producing });
+        } else {
+          c.prodStore -= cost;
+          const id = s.nextUnitId++;
+          s.units.push({ id, type: c.producing, cell: spawn, faction: c.faction, hp: UNIT_TYPES[c.producing].hp, moves: UNIT_TYPES[c.producing].moves, moved: false });
+          events.push({ type: "unitBuilt", unitId: id, unitType: c.producing, cityId: c.id, cell: spawn });
+        }
       }
     }
     // research points come from a share of production
@@ -212,6 +265,8 @@ export function endTurn(s, rng, events) {
       f.researching = null;
     }
   }
+  // The faction food figure mirrors the actual reserves in its cities, not a static starting value.
+  for (const f of s.factions) f.food = citiesOf(s, f.id).reduce((sum, c) => sum + c.foodStore, 0);
   // 2. Upkeep: units cost gold; an empty treasury disbands one unit.
   for (const f of s.factions) {
     if (!f.alive) continue;
@@ -261,6 +316,20 @@ export function runAi(s, rng, events, f) {
   for (const u of mine) {
     const targets = attackTargets(s, u);
     if (targets.length) { const enemy = unitAt(s, targets[0].cell); const tc = enemy ? null : cityAt(s, targets[0].cell); resolveCombat(s, rng, events, u, enemy || tc, { city: tc }); continue; }
+    if (u.type === "worker") {
+      const develop = (cell) => {
+        if (s.owner[cell] !== f.id || s.tiles[cell].city || s.tiles[cell].developed) return false;
+        const terrain = TERRAIN[s.terrain[cell]];
+        if (terrain.food === 0 && terrain.prod === 0) return false;
+        s.tiles[cell].developed = true; u.moved = true; u.moves = 0;
+        events.push({ type: "developed", cell, faction: f.id });
+        return true;
+      };
+      if (develop(u.cell)) continue;
+      const spot = [...reachable(s, u).keys()].find((cell) => s.owner[cell] === f.id && !s.tiles[cell].city && !s.tiles[cell].developed && (TERRAIN[s.terrain[cell]].food > 0 || TERRAIN[s.terrain[cell]].prod > 0));
+      if (spot != null) { u.cell = spot; u.moved = true; u.moves = 0; }
+      continue;
+    }
     if (u.type === "settler") {
       const here = canFoundCity(s, u.cell, f.id);
       if (here) { const id = s.nextCityId++; s.cities.push({ id, name: f.name + " 新城", nameEn: null, cell: u.cell, faction: f.id, size: 1, popReal: null, popRealNote: "AI 新建城市", foodStore: 0, prodStore: 0, producing: null, buildings: [], hp: CITY_HP, isCapital: false, founded: true });
@@ -285,11 +354,11 @@ export function runAi(s, rng, events, f) {
       }
     }
   }
-  // War declarations: 10% against a visibly weaker neighbour.
+  // War declarations: 5% against a visibly weaker neighbour from turn 15.
   if (s.turn >= 15 && rng.next() < 0.05) {
     const myN = myCities.length;
     const victim = s.factions.find((g) => g.alive && g.id !== f.id && !atWar(s, f.id, g.id) && citiesOf(s, g.id).length <= myN - 2 && bordersFaction(s, f.id, g.id));
-    if (victim) { s.relations[f.id][victim.id] = "war"; s.relations[victim.id][f.id] = "war"; events.push({ type: "war", a: f.id, b: victim.id }); }
+    if (victim) setWar(s, f.id, victim.id, events);
   }
 }
 function bordersFaction(s, a, b) {

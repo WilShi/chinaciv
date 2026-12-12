@@ -3,8 +3,15 @@ import { UNIT_TYPES } from "../../game/world.js";
 import { unitAt, reachable, attackTargets, canFoundCity, atWar } from "../../game/queries.js";
 
 const SANS = "-apple-system, 'Segoe UI', system-ui, sans-serif";
-const FACTION_COLORS = ["#c9a45c", "#5fa8d3", "#d36c5f", "#7fb36b", "#b48ad6", "#d9a066", "#66c2b8", "#c86ba7"];
-export const factionColor = (id) => FACTION_COLORS[id % FACTION_COLORS.length];
+// Golden-angle hues keep neighbouring factions visually distinct without a hard-coded palette.
+function hslHex(h, s, l) {
+  s /= 100; l /= 100;
+  const k = (n) => (n + h / 30) % 12;
+  const a = s * Math.min(l, 1 - l);
+  const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
+  return "#" + [f(0), f(8), f(4)].map((x) => Math.round(255 * x).toString(16).padStart(2, "0")).join("");
+}
+export const factionColor = (id) => hslHex((id * 137.508) % 360, 52 + (id % 3) * 6, 46 + (id % 4) * 4);
 
 function hexPath(ctx, sx, sy, r) {
   ctx.beginPath();
