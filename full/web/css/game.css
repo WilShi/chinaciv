@@ -66,4 +66,11 @@
 .game-help ol, .game-help ul { padding-left: 20px; color: #e8dfc8; font-size: 13px; line-height: 1.6; }
 .game-help li { margin: 4px 0; }
 .game-over .game-actions, .game-help .game-actions { margin-top: 14px; }
+.game-diplo-actions { display: flex; flex: 0 0 100%; gap: 5px; flex-wrap: wrap; }
+.game-preview { display: grid; gap: 4px; margin: 10px 0; padding: 10px; border: 1px solid rgba(201,164,92,.45); border-radius: 8px; background: rgba(201,164,92,.08); }
+.game-preview span { color: #f3e9cf; font-size: 13px; }
+.game-preview small { color: #b9b09e; line-height: 1.45; }
+.game-buildings { color: #c8c0ad; font-size: 12px; line-height: 1.5; }
+.game-targets { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+.game-targets b { flex: 0 0 100%; font-size: 12px; color: #c9a45c; }
 @media (max-width: 720px) { .game-factions { grid-template-columns: 1fr; } .game-kv { grid-template-columns: 1fr; } }

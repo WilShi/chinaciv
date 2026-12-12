@@ -7,6 +7,7 @@ import { createServer } from "node:net";
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { makeGrid } from "../web/js/hex.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.resolve(process.env.CHINACIV_OUT || path.join(process.cwd(), "out"), "progress", "game");
@@ -249,8 +250,144 @@ try {
   const stillWorks = await page.evaluate(() => !!window.__app.data.world && window.__app.extensions.length >= 4);
   check("the visualisation app is intact after leaving the game", stillWorks === true);
 
+
+  // --- v2 systems: fog, buildings, cooperation, previews, sound and ARIA --------------------------------------------
+  const v2 = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
+  v2.on("pageerror", (e) => errors.push(String(e)));
+  v2.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+  v2.on("response", (r) => { if (r.status() >= 400) failedRequests.push(r.status() + " " + r.url()); });
+  await v2.goto(base, { waitUntil: "networkidle" });
+  await v2.waitForFunction(() => window.__app?.extensions?.length >= 4 && !document.getElementById("loading"));
+  await v2.locator("#btn-game").click();
+  await v2.locator('[data-game-faction="0"]').click();
+  await v2.waitForFunction(() => document.querySelector(".game-head")?.innerText.includes("回合"));
+  const fogStart = await v2.evaluate(() => JSON.parse(localStorage.getItem("chinaciv.game.v1")));
+  check("fog initializes persistent exploration for every faction", fogStart.explored.length === 31 && fogStart.explored.every((x) => x.length === fogStart.terrain.length));
+  check("a new game has both explored and unexplored cells", fogStart.explored[0].some((x) => x === 1) && fogStart.explored[0].some((x) => x === 0));
+  check("sound is opt-in by default", (await v2.locator('[data-game-act="sound"]').getAttribute("aria-pressed")) === "false");
+  await v2.locator('[data-game-act="sound"]').click();
+  check("sound can be enabled explicitly and persists", (await v2.locator('[data-game-act="sound"]').getAttribute("aria-pressed")) === "true" && (await v2.evaluate(() => localStorage.getItem("chinaciv.game.sound"))) === "1");
+  await v2.locator('[data-game-panel="unit"]').click();
+  await v2.locator("[data-game-unit]").first().click();
+  const route = await v2.evaluate(async () => {
+    const app = window.__app, s = JSON.parse(localStorage.getItem("chinaciv.game.v1")), mod = await import("/js/game/queries.js");
+    const u = s.units.find((x) => x.faction === s.player && !x.moved);
+    const cells = [...mod.reachable(s, u).keys()], grid = mod.gridOf(s), capital = s.cities.find((c) => c.faction === s.player && c.isCapital).cell;
+    const target = cells.filter((c) => !s.cities.some((city) => city.cell === c)).sort((a, b) => mod.hexDistance(grid, b, capital) - mod.hexDistance(grid, a, capital))[0];
+    const [sx, sy] = app.cam.toScreen(app.w.grid.cx(target), app.w.grid.cy(target));
+    return { unitId: u.id, target, sx, sy, explored: s.explored[s.player].reduce((a, b) => a + b, 0) };
+  });
+  await v2.mouse.move(route.sx, route.sy);
+  await v2.waitForTimeout(250);
+  check("hover shows a real movement path and its cost", (await v2.locator(".game-preview").innerText()).includes("移动预览") && (await v2.locator(".game-preview").innerText()).includes("成本"));
+  await v2.mouse.click(route.sx, route.sy);
+  await v2.waitForTimeout(350);
+  const fogMoved = await v2.evaluate(() => JSON.parse(localStorage.getItem("chinaciv.game.v1")));
+  check("the previewed move executes and keeps the destination explored", fogMoved.units.find((u) => u.id === route.unitId).cell === route.target && fogMoved.explored[0][route.target] === 1);
+  const outward = await v2.evaluate(async (unitId) => {
+    const app = window.__app, s = JSON.parse(localStorage.getItem("chinaciv.game.v1")), mod = await import("/js/game/queries.js");
+    const u = s.units.find((x) => x.id === unitId);
+    for (let cell = 0; cell < s.terrain.length; cell++) {
+      if (s.owner[cell] !== s.player || s.cities.some((city) => city.cell === cell) || s.units.some((x) => x.id !== unitId && x.cell === cell)) continue;
+      if (["ocean", "impassable"].includes(s.terrain[cell])) continue;
+      u.cell = cell; u.moved = false; u.moves = 2;
+      const target = [...mod.reachable(s, u).keys()].find((c) => !s.explored[s.player][c] && !s.cities.some((city) => city.cell === c));
+      if (target == null) continue;
+      localStorage.setItem("chinaciv.game.v1", JSON.stringify(s));
+      const [sx, sy] = app.cam.toScreen(app.w.grid.cx(target), app.w.grid.cy(target));
+      return { target, sx, sy, before: s.explored[s.player].reduce((a, b) => a + b, 0) };
+    }
+    return null;
+  }, route.unitId);
+  check("a controlled edge-of-vision position offers an unexplored destination", outward !== null);
+  await v2.reload({ waitUntil: "networkidle" });
+  await v2.waitForFunction(() => window.__app?.extensions?.length >= 4 && !document.getElementById("loading"));
+  await v2.locator("#btn-game").click();
+  await v2.locator('[data-game-act="continue"]').click();
+  await v2.locator('[data-game-panel="unit"]').click();
+  await v2.locator('[data-game-unit="' + route.unitId + '"]').click();
+  await v2.evaluate((cell) => {
+    const app = window.__app;
+    app.flyTo(app.w.grid.cx(cell), app.w.grid.cy(cell), Math.max(0.9, app.cam.scale), 0);
+  }, outward.target);
+  await v2.waitForTimeout(250);
+  const outwardPoint = await v2.evaluate((cell) => {
+    const app = window.__app, [sx, sy] = app.cam.toScreen(app.w.grid.cx(cell), app.w.grid.cy(cell)); return { sx, sy };
+  }, outward.target);
+  await v2.mouse.click(outwardPoint.sx, outwardPoint.sy); await v2.waitForTimeout(300);
+  const revealed = await v2.evaluate(() => JSON.parse(localStorage.getItem("chinaciv.game.v1")));
+  check("moving beyond the old vision reveals new cells", revealed.explored[0][outward.target] === 1 && revealed.explored[0].reduce((a, b) => a + b, 0) > outward.before, { target: outward.target, point: outwardPoint, before: outward.before, after: revealed.explored[0].reduce((a, b) => a + b, 0), unit: revealed.units.find((u) => u.id === route.unitId), selectedText: await v2.locator(".game-body").innerText() });
+  await v2.locator('[data-game-panel="city"]').click();
+  await v2.locator("#game-prod").selectOption("market");
+  let marketBuilt = false;
+  for (let i = 0; i < 20 && !marketBuilt; i++) {
+    await v2.locator('[data-game-act="end"]').click();
+    await v2.waitForTimeout(280);
+    marketBuilt = await v2.evaluate(() => JSON.parse(localStorage.getItem("chinaciv.game.v1")).cities.some((c) => c.faction === 0 && c.isCapital && c.buildings.includes("market")));
+  }
+  check("a market is built through the real city queue", marketBuilt === true);
+  await v2.locator('[data-game-panel="diplo"]').click();
+  const tradeButton = v2.locator('[data-game-diplo="trade"]:not([disabled])').first();
+  check("at least one faction accepts a trade agreement", (await tradeButton.count()) === 1);
+  const partner = await tradeButton.getAttribute("data-game-target");
+  await tradeButton.click();
+  await v2.waitForTimeout(250);
+  check("trade is persisted in cooperation state", (await v2.evaluate(() => JSON.parse(localStorage.getItem("chinaciv.game.v1")).cooperation.trades.length)) > 0);
+  for (let i = 0; i < 10; i++) {
+    const gold = await v2.evaluate(() => JSON.parse(localStorage.getItem("chinaciv.game.v1")).factions[0].gold);
+    if (gold >= 50) break;
+    await v2.locator('[data-game-act="end"]').click(); await v2.waitForTimeout(250);
+  }
+  const allianceButton = v2.locator('[data-game-diplo="alliance"][data-game-target="' + partner + '"]');
+  check("an active trade partner can form an alliance", (await allianceButton.isEnabled()) === true);
+  await allianceButton.click();
+  await v2.waitForTimeout(250);
+  check("alliance changes the relation and exposes the break action", (await v2.evaluate((id) => JSON.parse(localStorage.getItem("chinaciv.game.v1")).relations[0][id], partner)) === "alliance" && (await v2.locator('[data-game-diplo="breakAlliance"][data-game-target="' + partner + '"]').count()) === 1);
+  await v2.locator('[data-game-diplo="breakAlliance"][data-game-target="' + partner + '"]').click();
+  await v2.locator('[data-game-diplo="war"][data-game-target="' + partner + '"]').click();
+  for (let i = 0; i < 3; i++) { await v2.locator('[data-game-act="end"]').click(); await v2.waitForTimeout(280); }
+  const truceButton = v2.locator('[data-game-diplo="truce"][data-game-target="' + partner + '"]');
+  check("three war turns unlock a timed truce", (await truceButton.isEnabled()) === true);
+  await truceButton.click();
+  await v2.waitForTimeout(250);
+  check("the truce relation and five-turn countdown are real", (await v2.evaluate((id) => JSON.parse(localStorage.getItem("chinaciv.game.v1")).relations[0][id], partner)) === "truce" && (await v2.evaluate((id) => JSON.parse(localStorage.getItem("chinaciv.game.v1")).cooperation.truces.find((t) => t.a === 0 && t.b === +id || t.b === 0 && t.a === +id)?.remainingTurns, partner)) === 5);
+  const v2Download = v2.waitForEvent("download");
+  await v2.locator('[data-game-act="export"]').click();
+  await (await v2Download).saveAs(path.join(OUT, "game-v2-systems.json"));
+  const combat = JSON.parse(await readFile(path.join(OUT, "game-v2-systems.json"), "utf8"));
+  const attacker = combat.units.find((u) => u.faction === combat.player && u.type === "militia");
+  attacker.moved = false; attacker.moves = 2;
+  const grid = makeGrid({ ...combat.grid, radius: 25 });
+  let combatCell = -1;
+  for (let d = 0; d < 6 && combatCell < 0; d++) {
+    const cell = grid.neighbour(attacker.cell, d);
+    if (cell >= 0 && combat.terrain[cell] !== "ocean" && combat.terrain[cell] !== "impassable" && !combat.units.some((u) => u.cell === cell) && !combat.cities.some((c) => c.cell === cell)) combatCell = cell;
+  }
+  const enemyFaction = combat.player + 1;
+  combat.units.push({ id: 999999, type: "militia", cell: combatCell, faction: enemyFaction, hp: 100, moves: 2, moved: false });
+  combat.relations[combat.player][enemyFaction] = "war"; combat.relations[enemyFaction][combat.player] = "war";
+  combat.warSince[combat.player][enemyFaction] = combat.turn - 5; combat.warSince[enemyFaction][combat.player] = combat.turn - 5;
+  await writeFile(path.join(OUT, "game-combat-preview.json"), JSON.stringify(combat));
+  await v2.locator("[data-game-import-input]").setInputFiles(path.join(OUT, "game-combat-preview.json"));
+  await v2.waitForTimeout(300);
+  await v2.locator('[data-game-panel="unit"]').click();
+  await v2.locator('[data-game-unit="' + attacker.id + '"]').click();
+  await v2.locator('[data-game-preview="' + combatCell + '"]').click();
+  check("the attack panel shows a computed combat preview and win chance", (await v2.locator(".game-preview").innerText()).includes("战斗预览") && (await v2.locator(".game-preview").innerText()).includes("胜率"));
+  await v2.locator("#game-tab-city").focus();
+  await v2.keyboard.press("ArrowRight");
+  check("arrow keys move between ARIA tabs", (await v2.locator("#game-tab-unit").getAttribute("aria-selected")) === "true" && (await v2.locator("#game-panel").getAttribute("aria-labelledby")) === "game-tab-unit");
+  await v2.locator("#game-tab-city").click();
+  const aria = await v2.evaluate(() => {
+    const ids = [...document.querySelectorAll("[id]")].map((x) => x.id);
+    return { duplicateIds: ids.length - new Set(ids).size, unnamedButtons: [...document.querySelectorAll("button")].filter((b) => !(b.textContent.trim() || b.getAttribute("aria-label"))).length, progressLabel: document.querySelector(".game-bar")?.getAttribute("aria-label") || "" };
+  });
+  check("game controls have unique ids, accessible names and a labelled progressbar", aria.duplicateIds === 0 && aria.unnamedButtons === 0 && aria.progressLabel.length > 0, aria);
+  await writeFile(path.join(OUT, "game-v2-systems.jpg"), await v2.screenshot({ type: "jpeg", quality: 90, animations: "disabled" }));
+  await v2.close();
+
   // --- 390×844 touch layout -------------------------------------------------------------------------------------
-  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
+  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
   mobile.on("pageerror", (e) => errors.push(String(e)));
   mobile.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   mobile.on("response", (r) => { if (r.status() >= 400) failedRequests.push(r.status() + " " + r.url()); });
@@ -262,6 +399,30 @@ try {
   check("the game opens a usable dock at 390×844", (await dock(mobile).isVisible()) && (await mobile.locator('[data-game-act="end"]').isVisible()));
   const overflow = await mobile.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
   check("the mobile game has no horizontal document overflow", overflow.document <= overflow.viewport, overflow);
+  await mobile.locator('[data-game-panel="unit"]').click();
+  await mobile.locator("[data-game-unit]").first().click();
+  const touchTarget = await mobile.evaluate(async () => {
+    const app = window.__app, s = JSON.parse(localStorage.getItem("chinaciv.game.v1")), mod = await import("/js/game/queries.js");
+    const u = s.units.find((x) => x.faction === s.player && !x.moved), target = [...mod.reachable(s, u).keys()][0];
+    const [sx, sy] = app.cam.toScreen(app.w.grid.cx(target), app.w.grid.cy(target));
+    return { id: u.id, target, sx, sy };
+  });
+  await mobile.evaluate(() => {
+    window.__touchDebug = [];
+    document.getElementById("map").addEventListener("pointerup", (e) => {
+      const app = window.__app;
+      window.__touchDebug.push({ type: e.pointerType, cell: app.w.grid.cellAt(...app.cam.toWorld(e.clientX, e.clientY)), x: e.clientX, y: e.clientY });
+    }, true);
+  });
+  await mobile.touchscreen.tap(touchTarget.sx, touchTarget.sy);
+  await mobile.waitForTimeout(400);
+  check("the first touch previews rather than moving", (await mobile.evaluate((id) => JSON.parse(localStorage.getItem("chinaciv.game.v1")).units.find((u) => u.id === id).moved, touchTarget.id)) === false && (await mobile.locator(".game-preview").count()) === 1);
+  const touchConfirm = await mobile.evaluate((cell) => {
+    const app = window.__app, [sx, sy] = app.cam.toScreen(app.w.grid.cx(cell), app.w.grid.cy(cell)); return { sx, sy };
+  }, touchTarget.target);
+  await mobile.touchscreen.tap(touchConfirm.sx, touchConfirm.sy);
+  await mobile.waitForTimeout(600);
+  check("the second touch confirms the previewed move", (await mobile.evaluate((id) => JSON.parse(localStorage.getItem("chinaciv.game.v1")).units.find((u) => u.id === id).moved, touchTarget.id)) === true, await mobile.evaluate(() => ({ touches: window.__touchDebug, preview: document.querySelector(".game-preview")?.textContent || null })));
   await mobile.locator('[data-game-act="export"]').click();
   check("save export remains reachable in the mobile footer", (await mobile.locator(".game-disclaimer").innerText()).includes("游戏推演数值"));
   await mobile.locator('[data-game-act="end"]').click();
@@ -270,6 +431,22 @@ try {
   const mobileJpeg = await mobile.screenshot({ type: "jpeg", quality: 90, animations: "disabled" });
   await writeFile(path.join(OUT, "game-mobile-390.jpg"), mobileJpeg);
   await mobile.close();
+
+  const hidpi = await browser.newPage({ viewport: { width: 768, height: 1024 }, deviceScaleFactor: 2, reducedMotion: "reduce" });
+  hidpi.on("pageerror", (e) => errors.push(String(e)));
+  hidpi.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+  await hidpi.goto(base, { waitUntil: "networkidle" });
+  await hidpi.waitForFunction(() => window.__app?.extensions?.length >= 4 && !document.getElementById("loading"));
+  await hidpi.locator("#btn-game").click();
+  await hidpi.locator('[data-game-faction="0"]').click();
+  await hidpi.waitForFunction(() => document.querySelector(".game-head")?.innerText.includes("回合"));
+  const dpr = await hidpi.evaluate(() => {
+    const c = document.getElementById("map");
+    return { ratio: devicePixelRatio, backing: c.width, css: c.clientWidth, overflow: document.documentElement.scrollWidth <= innerWidth };
+  });
+  check("the compact DPR2 layout keeps a sharp canvas and no overflow", dpr.ratio === 2 && dpr.backing >= dpr.css * 1.5 && dpr.overflow, dpr);
+  await writeFile(path.join(OUT, "game-compact-dpr2.jpg"), await hidpi.screenshot({ type: "jpeg", quality: 90, animations: "disabled" }));
+  await hidpi.close();
   check("the game session produced no console errors or failed resources", errors.length === 0 && failedRequests.length === 0, { errors, failedRequests });
 } catch (error) {
   failure = String(error?.stack || error); console.error(failure); process.exitCode = 1;

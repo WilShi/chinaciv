@@ -313,7 +313,7 @@ async function main() {
     // Plates of cities beside an open dock stay clear of it (desktop docks only; phones use a bottom sheet).
     const d = isMobile() ? null : dockState();
     state.bannerBounds = d && d.open ? { x0: d.l, x1: cam.w - d.r } : null;
-    hits = drawBanners(ctx, cam, w, state, nation.yields, nation);
+    hits = modes.mode === "game" ? [] : drawBanners(ctx, cam, w, state, nation.yields, nation);
     if (overlays.length) drawOverlays(ctx, cam, overlays, app, { dpr, zMin: 100 });
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     minimap.draw();
@@ -1024,6 +1024,11 @@ async function main() {
   function hover(mx, my) {
     const city = hitCity(mx, my);
     const cell = cellAt(mx, my);
+    if (modes.mode === "game") {
+      hideTooltip();
+      if (events.has("hover")) emitHover(cell, null, null, mx, my, null);
+      return;
+    }
     if (cell !== state.hoverCell) {
       state.hoverCell = cell;
       requestDraw();
@@ -1101,8 +1106,8 @@ async function main() {
     if (!wasTap) return;
     const mx = e.clientX, my = e.clientY;
     const now = performance.now();
-    if (lastTap && now - lastTap.t < DOUBLE_MS && Math.hypot(mx - lastTap.x, my - lastTap.y) < 12) {
-      // Double click / double tap: zoom in, never select.
+    if (!(modes.mode === "game" && e.pointerType === "touch") && lastTap && now - lastTap.t < DOUBLE_MS && Math.hypot(mx - lastTap.x, my - lastTap.y) < 12) {
+      // Double click / double tap: zoom in, never select. In the game, a second touch confirms a preview instead.
       clearTimeout(pendingTap);
       lastTap = null;
       cam.zoomBy(mx, my, 2);
