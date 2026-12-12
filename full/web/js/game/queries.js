@@ -2,6 +2,7 @@
 import { UNIT_TYPES, TECHS, MAX_TURNS } from "./world.js";
 import { TERRAIN } from "./terrain.js";
 import { makeGrid } from "../hex.js";
+import { buildingDef, buildingYield, canBuildBuilding, veteranStrength } from "./buildings.js";
 
 export const gridOf = (s) => makeGrid({ ...s.grid, radius: s.grid.radius ?? 25 });
 export function cityAt(state, cell) { return state.cities.find((c) => c.cell === cell) || null; }
@@ -18,7 +19,7 @@ export function unitStrength(state, unit) {
   let v = unitType(unit).strength;
   if (hasTech(state, unit.faction, "iron")) v += 2;
   if (hasTech(state, unit.faction, "gunpowder")) v += 4;
-  return v;
+  return veteranStrength(v, unit);
 }
 export function effectiveUnitStrength(state, unit) {
   return unitStrength(state, unit) * Math.max(0, unit.hp) / unitType(unit).hp;
@@ -29,8 +30,13 @@ export function unitBuildable(state, f, type) {
   return !t.tech || hasTech(state, f, t.tech);
 }
 /** Naval units can only be built in a city with an adjacent ocean cell. */
+export function productionDef(type) {
+  return Object.prototype.hasOwnProperty.call(UNIT_TYPES, type) ? UNIT_TYPES[type] : buildingDef(type);
+}
 export function cityCanProduce(state, city, type) {
-  if (!city || !unitBuildable(state, city.faction, type)) return false;
+  if (!city) return false;
+  if (buildingDef(type)) return canBuildBuilding(state, city, type);
+  if (!unitBuildable(state, city.faction, type)) return false;
   if (UNIT_TYPES[type].domain !== "water") return true;
   const g = gridOf(state);
   for (let d = 0; d < 6; d++) {
@@ -95,7 +101,9 @@ export function cityYield(state, city, worked = null) {
     worked?.add(tiles[k].c);
   }
   if (hasTech(state, f, "bureaucracy")) gold += 2;
-  return { food, prod, gold, workedTiles };
+  const bonus = buildingYield(state, city);
+  food += bonus.food; prod += bonus.prod; gold += bonus.gold;
+  return { food, prod, gold, research: bonus.research, workedTiles };
 }
 /** Allocate each worked tile to at most one city, deterministically (larger cities choose first). */
 export function cityYields(state) {

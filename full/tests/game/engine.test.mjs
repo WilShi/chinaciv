@@ -237,7 +237,7 @@ test("diplomacy declares war and the AI refuses peace until the war has run long
   assert.equal(s.relations[0][1], "war");
   assert.equal(s.relations[1][0], "war");
   assert.match(apply(s, { type: "diplomacy", target: 1, to: "peace" }).error, /对方拒绝议和/);
-  assert.equal(apply(s, { type: "diplomacy", target: 1, to: "truce" }).error, "unknown relation");
+  assert.equal(apply(s, { type: "diplomacy", target: 1, to: "truce-invalid" }).error, "unknown relation");
   assert.equal(apply(s, { type: "diplomacy", target: 0, to: "war" }).error, "invalid target");
 });
 
