@@ -1,7 +1,7 @@
 // Deterministic RNG (mulberry32). The engine never calls Math.random: every draw goes through
 // this counter-based generator so a save + action sequence replays identically.
 export function createRng(seed) {
-  let s = (seed >>> 0) || 1;
+  let s = seed >>> 0;
   let count = 0;
   const next = () => {
     count++;
@@ -11,7 +11,7 @@ export function createRng(seed) {
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
-  return { next, get state() { return { seed: s, count }; }, set state(v) { s = (v.seed >>> 0) || 1; count = v.count | 0; } };
+  return { next, get state() { return { seed: s, count }; }, set state(v) { s = v.seed >>> 0; count = v.count | 0; } };
 }
 export const hashSeed = (str) => {
   let h = 2166136261;

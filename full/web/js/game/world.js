@@ -30,6 +30,19 @@ export const TECHS = {
 };
 export const TECH_ORDER = ["agriculture", "bronze", "horsemanship", "shipbuilding", "machinery", "bureaucracy", "iron", "gunpowder"];
 
+// Natural Earth is not a provincial-capital gazetteer. Prefer the real provincial capital when
+// that city exists in the production city set; less populated places must not become capitals by proximity.
+export const PROVINCIAL_CAPITALS = {
+  "北京市": "北京", "天津市": "天津", "河北省": "石家庄", "山西省": "太原",
+  "内蒙古自治区": "呼和浩特", "辽宁省": "沈阳", "吉林省": "长春", "黑龙江省": "哈尔滨",
+  "上海市": "上海", "江苏省": "南京", "浙江省": "杭州", "安徽省": "合肥",
+  "福建省": "福州", "江西省": "南昌", "山东省": "济南", "河南省": "郑州",
+  "湖北省": "武汉", "湖南省": "长沙", "广东省": "广州", "广西壮族自治区": "南宁",
+  "海南省": "海口", "重庆市": "重庆", "四川省": "成都", "贵州省": "贵阳",
+  "云南省": "昆明", "西藏自治区": "拉萨", "陕西省": "西安", "甘肃省": "兰州",
+  "青海省": "西宁", "宁夏回族自治区": "银川", "新疆维吾尔自治区": "乌鲁木齐",
+};
+
 function isSettlement(cell, cities) {
   return cities.some((c) => c.cell === cell);
 }
@@ -55,7 +68,7 @@ export function newGame(world, cities, states, { playerState = 0, seed = 2026120
   // Faction per playable province; owner of each land cell.
   const factions = playable.map((idx, k) => ({
     id: k, stateIdx: idx, name: stateNames[idx].name, nameEn: stateNames[idx].nameEn, abbr: stateNames[idx].abbr,
-    gold: 50, food: 20, research: 0, researching: null, techs: [], alive: true,
+    gold: 50, food: 0, research: 0, researching: null, techs: [], alive: true,
     relations: {}, isPlayer: idx === playerState, capitalCell: null, richStreak: 0,
   }));
   const factionByState = new Map(factions.map((f) => [f.stateIdx, f.id]));
@@ -90,12 +103,13 @@ export function newGame(world, cities, states, { playerState = 0, seed = 2026120
     terrain[cell] = "developed";
   }
 
-  // Capital: the faction's city nearest the state's label hint, else its largest, else first land cell.
+  // Capital: explicit provincial capital first, then the state's label hint, largest city, or first land.
   for (const f of factions) {
     const mine = gameCities.filter((c) => c.faction === f.id);
     const hint = world.states[f.stateIdx]?.label_hint || null;
-    let capital = null;
-    if (hint) {
+    const preferred = (typeof capitalOf === "function" ? capitalOf(f) : capitalOf?.[f.name]) || PROVINCIAL_CAPITALS[f.name];
+    let capital = preferred ? mine.find((c) => c.name === preferred) || null : null;
+    if (!capital && hint) {
       const hx = hint[0], hy = hint[1];
       capital = mine.slice().sort((a, b) => gridDist(grid, a.cell, hx, hy) - gridDist(grid, b.cell, hx, hy))[0] || null;
     }
@@ -126,10 +140,12 @@ export function newGame(world, cities, states, { playerState = 0, seed = 2026120
       if (s2 >= 0) pushUnit("militia", s2, f.id);
     }
   }
-  // Place units even on the capital when no free neighbour exists (rare tiny provinces).
+  // Use the capital only when it is free. A one-cell faction starts with a settler only rather than
+  // violating the one-unit-per-cell rule used by movement and production.
   for (const f of factions) {
-    if (!units.some((u) => u.faction === f.id && u.type === "settler") && f.capitalCell >= 0) pushUnit("settler", f.capitalCell, f.id);
-    if (!units.some((u) => u.faction === f.id && u.type === "militia") && f.capitalCell >= 0) pushUnit("militia", f.capitalCell, f.id);
+    if (f.capitalCell == null || f.capitalCell < 0) continue;
+    if (!units.some((u) => u.faction === f.id && u.type === "settler")) pushUnit("settler", f.capitalCell, f.id);
+    if (!units.some((u) => u.faction === f.id && u.type === "militia") && !units.some((u) => u.cell === f.capitalCell)) pushUnit("militia", f.capitalCell, f.id);
   }
 
   return {
@@ -137,6 +153,7 @@ export function newGame(world, cities, states, { playerState = 0, seed = 2026120
     player: factions.find((f) => f.isPlayer)?.id ?? 0, nextCityId: nextId, nextUnitId: uid,
     grid: { cols: grid.cols, rows: grid.rows }, terrain, tiles, owner: Array.from(owner),
     factions, cities: gameCities, units, relations: factions.map((f) => ({ ...f.relations })),
+    warSince: {}, warLosses: {},
     log: ["游戏开始：第 1 回合"], winner: null, victory: null, rng: null, stats: { battles: 0, citiesFounded: 0 },
   };
 }

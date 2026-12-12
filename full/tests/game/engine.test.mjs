@@ -232,11 +232,11 @@ test("setProduction rejects locked units and foreign cities", () => {
 test("diplomacy declares war and the AI refuses peace until the war has run long enough", () => {
   const owners = new Array(100).fill(0); for (let i = 50; i < 100; i++) owners[i] = 1;
   const g = game(makeWorld({ owners }), [{ cell: 44, name: "A" }, { cell: 55, name: "B" }]);
-  assert.equal(apply(g, { type: "diplomacy", target: 1, to: "peace" }).error, "对方拒绝议和");
+  assert.equal(apply(g, { type: "diplomacy", target: 1, to: "peace" }).error, "当前并未交战");
   let s = apply(g, { type: "diplomacy", target: 1, to: "war" }).state;
   assert.equal(s.relations[0][1], "war");
   assert.equal(s.relations[1][0], "war");
-  assert.equal(apply(s, { type: "diplomacy", target: 1, to: "peace" }).error, "对方拒绝议和");
+  assert.match(apply(s, { type: "diplomacy", target: 1, to: "peace" }).error, /对方拒绝议和/);
   assert.equal(apply(s, { type: "diplomacy", target: 1, to: "truce" }).error, "unknown relation");
   assert.equal(apply(s, { type: "diplomacy", target: 0, to: "war" }).error, "invalid target");
 });
