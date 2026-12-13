@@ -268,3 +268,10 @@ jobs:
         env:
           CHINACIV_OUT: ${{ github.workspace }}/out
         run: npm run test:browser:game
+      - name: Game user-perspective acceptance (all systems, media, WCAG and browser matrix)
+        working-directory: full
+        env:
+          CHINACIV_OUT: ${{ github.workspace }}/out
+        run: |
+          npx playwright install --with-deps firefox webkit
+          npm run test:browser:game:v2
