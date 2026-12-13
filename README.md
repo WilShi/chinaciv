@@ -24,6 +24,18 @@ ChinaCiv 既是真实数据可视化与探索工具，也是一个可选的轻�
 
 <!-- GAME_V2_VIDEO -->
 
+<details>
+<summary><b>查看 Game Mode v2 实机截图</b>（迷雾、建筑、战斗、移动端）</summary>
+
+| 战争迷雾与探索 | 城市建筑与生产 |
+|---|---|
+| ![Game Mode v2 战争迷雾与可见城市](docs/media/game/v2-fog.jpg) | ![Game Mode v2 城市建筑与生产](docs/media/game/v2-building.jpg) |
+| **真实战斗与占领反馈** | **390×844 触屏操作** |
+| ![Game Mode v2 战斗与占领](docs/media/game/v2-combat.jpg) | ![Game Mode v2 移动端](docs/media/game/v2-mobile.jpg) |
+
+[进入完整游戏画廊与多浏览器验收拼图](docs/GALLERY.md#game-mode-v2--真实玩法与验收)
+</details>
+
 ### 全项目展示 · 158 秒中文解说
 
 <video src="https://github.com/user-attachments/assets/c6006c7d-d2ce-4f59-8a4a-70ca2bfd8c40" controls width="100%" aria-label="ChinaCiv 158 秒中文展示视频"></video>
@@ -265,7 +277,7 @@ python3 scripts/restore_upstream_source.py
 - [开源协作、发布检查与历史验收索引](docs/OPEN_SOURCE.md)
 - [完整技术说明](full/README.md)
 - [完整截图与视频画廊](docs/GALLERY.md)
-- [回合制游戏模式设计](docs/GAME_DESIGN.md) · [v1 审查](docs/GAME_REVIEW.md) · [v2 全部功能交付与验证](docs/GAME_V2_REVIEW.md)
+- [回合制游戏模式设计](docs/GAME_DESIGN.md) · [v1 审查](docs/GAME_REVIEW.md) · [v2 全部功能交付与验证](docs/GAME_V2_REVIEW.md) · [用户视角验收记录](docs/GAME_USER_ACCEPTANCE.md)
 - [公开发布决定与执行记录](docs/OPEN_SOURCE.md)
 - [公开文档专项验收](full/docs/PUBLIC_DOCS_REPORT.md)
 
