@@ -85,6 +85,16 @@
 
 ## 视频
 
+### Game Mode v2 真实玩法演示（122 秒）
+
+<video src="https://github.com/user-attachments/assets/af770964-e3c7-4abf-ac67-ba2deb307cfc" controls width="100%" aria-label="Game Mode v2 真实玩法视频"></video>
+
+- 1440×810、30 fps、28 条烧录中文字幕，无旁白；展示选势力、迷雾探索、路径/成本、建筑科技、贸易同盟、战斗、存档和移动端触屏。
+- 城市与科技段为真实操作加速播放；外交国库与战斗站位使用明确标注的构造存档，不预设战斗胜负。
+- 52/52 媒体与操作断言、完整解码通过；高清原片 16,082,135 bytes，SHA-256 `0e9ad6a1af2239c669299d9a2dc6e8eecbce7f7820146d87fb3ead4f3a03cc98`。
+- [高清 MP4 下载](https://github.com/WilShi/chinaciv/releases/download/chinaciv-game-v2-demo-v1/game-v2-demo.mp4) · [Release `chinaciv-game-v2-demo-v1`](https://github.com/WilShi/chinaciv/releases/tag/chinaciv-game-v2-demo-v1) · [分镜与制作验证](GAME_DEMO.md)
+- Release Asset API 回读为 4 个资产且非 draft；匿名下载高清原片字节数与 SHA-256 完全一致，内联附件以 `video/mp4` 提供。
+
 ### 中文长介绍视频 V2.1（已发布，本地验收与所有者确认均通过）
 
 V2.1 的十三个章节覆盖全国导航/搜索、主题透镜、土地覆盖、资源地图、City View 比较与人口背景、Explorer 筛选/散点/CSV、Almanac、Advisor/报告、分享下载、390×844 移动探索、主题回顾与品牌收束。实际产品 UI 的内部话术已清理，视频与 20 张展示 JPEG 均从同一产品检查点重新采集。

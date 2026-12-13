@@ -22,7 +22,12 @@ ChinaCiv 既是真实数据可视化与探索工具，也是一个可选的轻�
 
 ### Game Mode v2 · 真实玩法演示
 
-<!-- GAME_V2_VIDEO -->
+<video src="https://github.com/user-attachments/assets/af770964-e3c7-4abf-ac67-ba2deb307cfc" controls width="100%" aria-label="Game Mode v2 真实玩法视频"></video>
+
+**122 秒实机玩法演示：** 选势力、迷雾探索、路径与成本、建筑科技、贸易同盟、战斗胜率与攻击、存档导出、移动端触屏；28 条烧录中文字幕，无旁白。
+
+- [下载高清 MP4](https://github.com/WilShi/chinaciv/releases/download/chinaciv-game-v2-demo-v1/game-v2-demo.mp4) · [Release `chinaciv-game-v2-demo-v1`](https://github.com/WilShi/chinaciv/releases/tag/chinaciv-game-v2-demo-v1) · [分镜、构造边界与媒体验证](docs/GAME_DEMO.md)
+- 高清原片 16,082,135 bytes，SHA-256 `0e9ad6a1af2239c669299d9a2dc6e8eecbce7f7820146d87fb3ead4f3a03cc98`；Release 回读与匿名下载一致。
 
 <details>
 <summary><b>查看 Game Mode v2 实机截图</b>（迷雾、建筑、战斗、移动端）</summary>
