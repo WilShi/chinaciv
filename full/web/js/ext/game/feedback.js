@@ -6,6 +6,11 @@ export function effectProgress(start, duration, now) {
 export function soundEnabled(storage, key = "chinaciv.game.sound") {
   try { return storage?.getItem(key) === "1"; } catch { return false; }
 }
+export const SOUND_PATTERNS = Object.freeze({
+  move: [[240, 0, 0.06]], build: [[420, 0, 0.08], [560, 0.07, 0.1]],
+  combat: [[130, 0, 0.12], [90, 0.09, 0.15]], peace: [[440, 0, 0.1], [660, 0.1, 0.14]],
+  victory: [[392, 0, 0.16], [494, 0.14, 0.16], [587, 0.28, 0.25]],
+});
 export function createFeedback({ storage = globalThis.localStorage, media = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)") } = {}) {
   let enabled = soundEnabled(storage), context = null;
   const reduced = () => !!media?.matches;
@@ -20,12 +25,7 @@ export function createFeedback({ storage = globalThis.localStorage, media = glob
       const Ctor = globalThis.AudioContext || globalThis.webkitAudioContext;
       context ||= new Ctor();
       if (context.state === "suspended") context.resume().catch(() => {});
-      const patterns = {
-        move: [[240, 0, 0.06]], build: [[420, 0, 0.08], [560, 0.07, 0.1]],
-        combat: [[130, 0, 0.12], [90, 0.09, 0.15]], peace: [[440, 0, 0.1], [660, 0.1, 0.14]],
-        victory: [[392, 0, 0.16], [494, 0.14, 0.16], [587, 0.28, 0.25]],
-      };
-      for (const [frequency, delay, duration] of patterns[kind] || patterns.move) {
+      for (const [frequency, delay, duration] of SOUND_PATTERNS[kind] || SOUND_PATTERNS.move) {
         const osc = context.createOscillator(), gain = context.createGain(), at = context.currentTime + delay;
         osc.type = kind === "combat" ? "sawtooth" : "sine";
         osc.frequency.setValueAtTime(frequency, at);
