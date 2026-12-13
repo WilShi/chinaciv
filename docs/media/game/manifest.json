@@ -1,0 +1,68 @@
+[
+  {
+    "file": "v2-fog.jpg",
+    "title": "战争迷雾与可见城市",
+    "scene": "Game v2 systems",
+    "sourceViewport": [
+      1440,
+      900
+    ],
+    "bytes": 192484,
+    "sha256": "8f4b3867f3c75db6542848e8b77dd5cbfa64ca8ed7a92a7a6842ff1249320a4d"
+  },
+  {
+    "file": "v2-combat.jpg",
+    "title": "战斗预览、占领与成功提示",
+    "scene": "combat-real-attack-capture",
+    "sourceViewport": [
+      1440,
+      900
+    ],
+    "bytes": 191396,
+    "sha256": "b3d20b707465b9bdbc3cdf322019f42069784be975483dce4bcbb22dbfbe9983"
+  },
+  {
+    "file": "v2-building.jpg",
+    "title": "大运河建成后的城市面板",
+    "scene": "building-08-grand_canal",
+    "sourceViewport": [
+      1440,
+      900
+    ],
+    "bytes": 182966,
+    "sha256": "ff3da9f8189f9cfb730a0b297a6d9cb93410483f5b09698b438d2a8621b41ff9"
+  },
+  {
+    "file": "v2-mobile.jpg",
+    "title": "390×844 触屏与二次确认",
+    "scene": "mobile-touch",
+    "sourceViewport": [
+      390,
+      844
+    ],
+    "bytes": 180527,
+    "sha256": "5ae5dd26f7513636eb0b2bb7b5c2c29341081d5a70f69c02076d030326062804"
+  },
+  {
+    "file": "v2-animation.jpg",
+    "title": "移动动画关键帧",
+    "scene": "move-animation",
+    "sourceViewport": [
+      150,
+      150
+    ],
+    "bytes": 12506,
+    "sha256": "77a97f36fce3b7ae27d0f411159d76c5403b1964850c2e218dffe527d3d65cc8"
+  },
+  {
+    "file": "v2-acceptance-matrix.jpg",
+    "title": "全场景与多浏览器验收拼图",
+    "scene": "acceptance-matrix",
+    "sourceViewport": [
+      1440,
+      2004
+    ],
+    "bytes": 428114,
+    "sha256": "0b4595353fc9cb7302befc3bc2c9f2d83d55d9597951043ee2d4f5c66b881bad"
+  }
+]

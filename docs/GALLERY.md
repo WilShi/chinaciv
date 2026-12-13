@@ -62,7 +62,38 @@
 
 ---
 
+## Game Mode v2 · 真实玩法与验收
+
+以下画面来自实际游戏操作，不是概念图或静态幻灯片。规则与流程由对应测试脚本验证；图片的视口、来源场景、字节数和 SHA-256 见 [图片清单](media/game/manifest.json)。
+
+| 战争迷雾与探索 | 城市建筑与生产 |
+|---|---|
+| ![战争迷雾与可见城市](media/game/v2-fog.jpg) | ![大运河建成后的城市面板](media/game/v2-building.jpg) |
+| **战斗、占领与成功提示** | **移动动画关键帧** |
+| ![战斗预览、占领与成功提示](media/game/v2-combat.jpg) | ![移动动画关键帧](media/game/v2-animation.jpg) |
+
+| 390×844 触屏操作 | 全场景与多浏览器验收 |
+|---|---|
+| ![390×844 触屏与二次确认](media/game/v2-mobile.jpg) | ![全场景与多浏览器验收拼图](media/game/v2-acceptance-matrix.jpg) |
+
+- 8 种建筑/奇观均在真实 Chromium 中通过城市生产下拉框与「结束回合」建成；贸易完整执行 10 次收益并到期，停战倒计时结束自动复战。
+- Chromium、Firefox、WebKit 均通过桌面、390×844 触屏和紧凑 DPR2 场景，共 9/9 组合、180/180 断言。
+- 验收脚本：[全系统 UI 场景](../full/tests/game_v2_acceptance.mjs) · [多浏览器矩阵](../full/tests/game_browser_matrix.mjs) · [动画与音频](../full/tests/game_media_acceptance.mjs) · [WCAG 扫描](../full/tests/game_accessibility.mjs)
+- 动画使用真实帧验证；音频使用非零、低于削波阈值的渲染数据验证，不把这些技术检查冒充真人试听或实体设备验收。
+
+---
+
 ## 视频
+
+### Game Mode v2 真实玩法演示（122 秒）
+
+<video src="https://github.com/user-attachments/assets/af770964-e3c7-4abf-ac67-ba2deb307cfc" controls width="100%" aria-label="Game Mode v2 真实玩法视频"></video>
+
+- 1440×810、30 fps、28 条烧录中文字幕，无旁白；展示选势力、迷雾探索、路径/成本、建筑科技、贸易同盟、战斗、存档和移动端触屏。
+- 城市与科技段为真实操作加速播放；外交国库与战斗站位使用明确标注的构造存档，不预设战斗胜负。
+- 52/52 媒体与操作断言、完整解码通过；高清原片 16,082,135 bytes，SHA-256 `0e9ad6a1af2239c669299d9a2dc6e8eecbce7f7820146d87fb3ead4f3a03cc98`。
+- [高清 MP4 下载](https://github.com/WilShi/chinaciv/releases/download/chinaciv-game-v2-demo-v1/game-v2-demo.mp4) · [Release `chinaciv-game-v2-demo-v1`](https://github.com/WilShi/chinaciv/releases/tag/chinaciv-game-v2-demo-v1) · [分镜与制作验证](GAME_DEMO.md)
+- Release Asset API 回读为 4 个资产且非 draft；匿名下载高清原片字节数与 SHA-256 完全一致，内联附件以 `video/mp4` 提供。
 
 ### 中文长介绍视频 V2.1（已发布，本地验收与所有者确认均通过）
 

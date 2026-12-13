@@ -1,17 +1,47 @@
 # ChinaCiv · 中华方略图
 
-**用真实中国数据探索地理、行政区划、统计、资源、土地覆盖与城市细节的文明风格战略地图。**
+**一张能探索真实中国、也能亲自开局经营的文明风格战略地图。**
 
-公开源码仓库，欢迎通过 Issues 和 Pull Requests 参与。ChinaCiv 是**真实数据可视化与探索工具**，并在此之上提供一个可选的轻量回合制游戏模式（见[游戏设计](docs/GAME_DESIGN.md)）。它**不是完整的回合制游戏**：游戏模式提供城市生产、科技、单位移动与战斗、外交和胜利条件，但没有《文明》级别的深度系统。地图、城市、地形与资源来自真实数据；游戏中的生产力、战斗力、科技点等均为**游戏推演数值，非统计数据**。不进入游戏模式时，所有数据可视化功能与原来完全一致。
+ChinaCiv 既是真实数据可视化与探索工具，也是一个可选的轻量回合制策略游戏（见[游戏设计](docs/GAME_DESIGN.md)）。你可以查看真实省、市、县和统计指标，也可以在相同地图上建设城市、研究科技、经营外交、探索迷雾并争夺胜利。地图、城市、地形与资源来自真实数据；游戏中的生产力、战斗力、科技点等均为**游戏推演数值，非统计数据**。不进入游戏模式时，所有数据可视化功能与原来完全一致。它**不是完整的回合制游戏**，而是以轻量、可上手、可验证的策略体验为目标，不复刻《文明》的全部系统。
+
+公开源码、无需账号或 API Key，欢迎通过 Issues 和 Pull Requests 参与。
 
 [![CI](https://github.com/WilShi/chinaciv/actions/workflows/ci.yml/badge.svg)](https://github.com/WilShi/chinaciv/actions/workflows/ci.yml)
 [![MIT code license](https://img.shields.io/badge/code%20license-MIT-green.svg)](LICENSE)
 [![GitHub issues](https://img.shields.io/github/issues/WilShi/chinaciv)](https://github.com/WilShi/chinaciv/issues)
 [![GitHub pull requests](https://img.shields.io/github/issues-pr/WilShi/chinaciv)](https://github.com/WilShi/chinaciv/pulls)
 
-## 观看与预览
+## 为什么值得打开
+
+- **真实世界，不是背景贴图。** 34 个省级要素、333 个地级单位、2,819 个已核验县级要素，以及真实城市、地形、土地覆盖与统计指标共同构成地图。
+- **同一张地图，两种玩法。** 既能做数据探索、图表分析和来源追溯，也能直接开局，体验城市建设、科技、外交与战斗。
+- **本地就能运行。** 不需要账号、后端服务、API Key 或前端构建；存档可自动保存，也能导出为 JSON 带走。
+- **交互和规则都经得起检查。** 路径与胜率预览、确定性规则引擎、键盘和触屏支持、减少动态效果、真实浏览器与长期对局测试。
 
 ## 观看与预览
+
+### Game Mode v2 · 真实玩法演示
+
+<video src="https://github.com/user-attachments/assets/af770964-e3c7-4abf-ac67-ba2deb307cfc" controls width="100%" aria-label="Game Mode v2 真实玩法视频"></video>
+
+**122 秒实机玩法演示：** 选势力、迷雾探索、路径与成本、建筑科技、贸易同盟、战斗胜率与攻击、存档导出、移动端触屏；28 条烧录中文字幕，无旁白。
+
+- [下载高清 MP4](https://github.com/WilShi/chinaciv/releases/download/chinaciv-game-v2-demo-v1/game-v2-demo.mp4) · [Release `chinaciv-game-v2-demo-v1`](https://github.com/WilShi/chinaciv/releases/tag/chinaciv-game-v2-demo-v1) · [分镜、构造边界与媒体验证](docs/GAME_DEMO.md)
+- 高清原片 16,082,135 bytes，SHA-256 `0e9ad6a1af2239c669299d9a2dc6e8eecbce7f7820146d87fb3ead4f3a03cc98`；Release 回读与匿名下载一致。
+
+<details>
+<summary><b>查看 Game Mode v2 实机截图</b>（迷雾、建筑、战斗、移动端）</summary>
+
+| 战争迷雾与探索 | 城市建筑与生产 |
+|---|---|
+| ![Game Mode v2 战争迷雾与可见城市](docs/media/game/v2-fog.jpg) | ![Game Mode v2 城市建筑与生产](docs/media/game/v2-building.jpg) |
+| **真实战斗与占领反馈** | **390×844 触屏操作** |
+| ![Game Mode v2 战斗与占领](docs/media/game/v2-combat.jpg) | ![Game Mode v2 移动端](docs/media/game/v2-mobile.jpg) |
+
+[进入完整游戏画廊与多浏览器验收拼图](docs/GALLERY.md#game-mode-v2--真实玩法与验收)
+</details>
+
+### 全项目展示 · 158 秒中文解说
 
 <video src="https://github.com/user-attachments/assets/c6006c7d-d2ce-4f59-8a4a-70ca2bfd8c40" controls width="100%" aria-label="ChinaCiv 158 秒中文展示视频"></video>
 
@@ -85,6 +115,23 @@ python3 -m pipeline serve --port 8765
 
 想直接上手玩：点击顶栏的 **「游戏」** 按钮，选择一个省级势力即可开始一局回合制策略对局；不进入游戏模式时，所有数据可视化功能照常使用。
 
+### 玩家上手：前五回合怎么玩
+
+1. **选势力、认首都。** 31 个大陆省级势力可选，开局有首都、一名开拓者和一名民兵。星标是首都，圆圈是城市，盾牌是单位。
+2. **移动与探索。** 点击单位查看高亮格；桌面悬停会显示路径、地形和移动力成本，触屏第一次点选预览、第二次确认。黑雾之外是未探索区域，移动后会揭示新地格。
+3. **建城与经营。** 开拓者可在距离其他城市至少 3 格的己方领地建城。城市可生产单位或建筑，粮仓加食物、市场加金币、工坊加产能、藏书阁加科技点；生产可暂停，产能不会丢失。
+4. **研究与发展。** 在「科技」页选择农业等科技，在「单位」页用工人开发地格。兵力不是满血固定值，当前 HP 会影响实际战斗力。
+5. **外交与战斗。** 先签贸易再结盟可共享视野；战争满 3 回合可限时停战，满足条件可永久议和。攻击前可查看双方战力和精确胜率，结束后在「日志」查看结果。
+6. **保存与胜利。** 每次操作自动保存，「导出」下载 JSON，「导入」恢复。征服、科技、经济或回合结算均可获胜；失去全部城市会立即失败。
+
+| 操作 | 桌面 | 触屏 |
+|---|---|---|
+| 选择下一个未行动单位 | `N` 或单位列表 | 单位列表 |
+| 结束回合 | `E` 或「结束回合」 | 「结束回合」 |
+| 切换城市/单位/科技/外交/日志 | 页签或 `←` / `→` | 页签 |
+| 移动/攻击预览 | 悬停后点击 | 第一次点选预览，第二次确认 |
+| 缩放 | `+` / `-`、双击或滚轮 | 双指缩放 |
+
 ### 安装开发依赖并测试
 
 完整数据处理与浏览器开发需要 Python 开发依赖、Node.js 24 和 npm；Node Playwright 版本由 `full/package-lock.json` 锁定。
@@ -106,6 +153,89 @@ python3 -m unittest tests.test_public_docs -v
 ```
 
 浏览器测试会启动真实 Chromium，而不是只检查模块能否导入。测试矩阵、INPUT_MISSING 语义与更多 focused 命令见 [测试文档](docs/TESTING.md)。CI 徽章读取 GitHub Actions 的实际状态，本地通过记录不冒充远程结果。
+
+### 开发者上手：从修改一行代码到提交 PR
+
+项目使用**原生 ES Modules + Canvas + Python 数据处理管线**，没有前端框架和打包步骤。修改 `full/web/js` 后刷新本地页面即可验证；生产 JSON 已随仓库提供，只有处理来源数据时才需要完整缓存。
+
+#### 代码地图
+
+```text
+full/
+├── web/js/
+│   ├── game/               # 无 DOM 的规则引擎：世界、查询、行动、迷雾、建筑、外交、预览
+│   ├── ext/game/           # 游戏 mode、地图 overlay、面板、动画与音效
+│   ├── app/                # 扩展 API、URL 状态、模式管理
+│   └── main.js             # 应用入口与地图输入
+├── pipeline/               # 真实来源处理与确定性构建
+└── tests/
+    ├── game/               # 引擎、真实数据、完整战役和性能矩阵
+    └── game_acceptance.mjs # 真实浏览器用户操作
+```
+
+规则层和界面层分离：
+
+- `world.js`：真实数据初始化、省会、单位与科技定义。
+- `queries.js`：产出、移动、建造、战斗和胜负查询，保持只读。
+- `actions.js`：`apply(state, action)` 返回 `{ state, events, error }`，不修改输入状态。
+- `visibility.js` / `buildings.js` / `cooperation.js` / `preview.js`：迷雾、建筑、合作外交和预览。
+- `ext/game/index.js`：将引擎接入 dock、地图交互、键盘和存档。
+
+#### 用几行代码验证一个规则
+
+```js
+import { newGame } from "./web/js/game/world.js";
+import { apply } from "./web/js/game/actions.js";
+
+let state = newGame(world, cities, states, { playerState: 0, seed: 42 });
+const result = apply(state, { type: "endTurn" });
+if (result.error) throw new Error(result.error);
+state = result.state;
+console.log(state.turn, state.factions[state.player].gold, result.events);
+```
+
+同一个存档、操作序列和随机种子会得到相同结果，因此规则测试不需要启动浏览器。
+
+#### 添加一种建筑
+
+在 `full/web/js/game/buildings.js` 注册定义即可接入现有生产与结算管线：
+
+```js
+{
+  id: "irrigation", name: "灌溉渠", kind: "building",
+  cost: 90, tech: "agriculture", coastal: false, unique: false,
+  yields: { food: 2 },
+  description: "每回合为所在城市提供 +2 食物。",
+}
+```
+
+随后为该建筑补充：科技/重复建造/全图唯一性测试、实际产出测试，以及城市面板中的生产与建成验收。若是全图唯一奇观，设 `kind: "wonder"` 和 `unique: true`；引擎会处理同回合竞争。
+
+#### 添加单位、科技或界面能力
+
+- 单位：在 `world.js` 的 `UNIT_TYPES` 定义成本、维护、HP、移动力、地形和科技前置，并补移动、生产、战斗与生成地形测试。
+- 科技：在 `TECHS` 和 `TECH_ORDER` 注册，补充前置、完成效果和确定性测试。
+- 界面：通过 `app.registerMode`、`app.registerOverlay`、`app.ui.dock/addTopButton` 和 `app.on("mapclick"/"hover")` 扩展，不需要修改数据可视化模式的内部状态。
+
+#### 改完以后怎么验证
+
+```bash
+# 规则、真实数据与长期对局
+npm run test:unit:game
+
+# 核心用户操作、迷雾、预览、存档、触屏
+npm run test:browser:game
+
+# 全部 JS 与 HTTP 回归
+npm run test:js
+npm run test:http
+
+# 从仓库根目录运行公开契约
+cd ..
+python3 -m unittest discover -s tests -v
+```
+
+建议采用“先写一个会失败的测试 → 实现 → 跑相关测试 → 跑全套回归”的方式。PR 中说明改动范围、实际执行命令与结果；数据改动还必须给出来源、年份、单位、许可和 `null` 语义。更详细的开发环境见 [开发文档](docs/DEVELOPMENT.md)，游戏规则契约见 [GAME_DESIGN.md](docs/GAME_DESIGN.md)。
 
 ## 重建、媒体与上游源码
 
@@ -152,7 +282,7 @@ python3 scripts/restore_upstream_source.py
 - [开源协作、发布检查与历史验收索引](docs/OPEN_SOURCE.md)
 - [完整技术说明](full/README.md)
 - [完整截图与视频画廊](docs/GALLERY.md)
-- [回合制游戏模式设计](docs/GAME_DESIGN.md) · [v1 审查](docs/GAME_REVIEW.md) · [v2 全部功能交付与验证](docs/GAME_V2_REVIEW.md)
+- [回合制游戏模式设计](docs/GAME_DESIGN.md) · [v1 审查](docs/GAME_REVIEW.md) · [v2 全部功能交付与验证](docs/GAME_V2_REVIEW.md) · [用户视角验收记录](docs/GAME_USER_ACCEPTANCE.md)
 - [公开发布决定与执行记录](docs/OPEN_SOURCE.md)
 - [公开文档专项验收](full/docs/PUBLIC_DOCS_REPORT.md)
 
@@ -165,7 +295,7 @@ python3 scripts/restore_upstream_source.py
 - 扩展 WorldCover 覆盖，同时保留未覆盖区域的 `null`。
 - 只有在出现可独立核验的新方法时才继续铁路货运 OD。
 - 持续扩大真实浏览器、设备、无障碍与确定性验收范围。
-- 回合制游戏模式后续：更多单位与建筑、更丰富的 AI 与外交、战争迷雾与视野、音效与动画。
+- 回合制游戏模式后续：更多场景与地图、更多单位与建筑、更丰富的 AI 个性与模组支持；已实现的迷雾、建筑、外交、预览、动画和音效见 [Game Mode v2 交付记录](docs/GAME_V2_REVIEW.md)。
 - 公开生产部署前更换或核验合规标准地图，并完成适用的中国地图审核。
 
 ## 仓库结构

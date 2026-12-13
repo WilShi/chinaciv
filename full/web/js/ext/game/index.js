@@ -110,7 +110,9 @@ export async function install(app) {
     save();
     renderAll();
     // Battle feedback: the most recent combat event is announced so the player sees what the attack did.
-    const combat = result.events.find((e) => e.type === "unitDamaged" || e.type === "cityDamaged" || e.type === "unitKilled" || e.type === "cityCaptured");
+    const combat = result.events.find((e) => e.type === "cityCaptured")
+      || result.events.find((e) => e.type === "unitKilled")
+      || result.events.find((e) => e.type === "unitDamaged" || e.type === "cityDamaged");
     if (combat) {
       const st = v.state;
       const who = combat.attacker ? "我方单位" : (combat.type === "cityCaptured" ? "" : "敌方");

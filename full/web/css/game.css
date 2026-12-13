@@ -31,8 +31,8 @@
 .game-empty { color: #a79f8c; }
 .game-list { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 6px; }
 .game-list li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 7px 9px; border-radius: 8px; background: rgba(0,0,0,.22); }
-.game-list button { text-align: left; }
-.game-list button.is-moved { color: #8f8878; }
+.game-list button { text-align: left; background: #2a2519; color: #f8f0d8; border: 1px solid rgba(201,164,92,.4); border-radius: 6px; padding: 6px 9px; font: inherit; cursor: pointer; }
+.game-list button.is-moved { color: #b0a894; }
 .game-tech b { min-width: 48px; }
 .game-tech.is-done { opacity: .55; }
 .game-tech.is-locked { opacity: .45; }
