@@ -1,0 +1,204 @@
+{
+  "id": "prc",
+  "name": "中华人民共和国",
+  "displayYears": "1949—",
+  "start": 1949,
+  "end": 2026,
+  "summary": {
+    "child": "1949 年中华人民共和国成立。此后，中国经历了建设、改革和科技发展。钱学森、袁隆平等人的工作让我们看到，科学知识也能改变火箭、粮食和许多人的生活。",
+    "adult": "中华人民共和国成立以来，国家建设、改革开放、科技、农业和社会生活持续变化。本包以 1949 年开国大典、1978 年真理标准讨论与改革开放为入口，同时介绍钱学森和袁隆平，避免把复杂发展过程简化成单线成就清单。"
+  },
+  "map": {
+    "src": "schematic",
+    "alt": "当代历史地点示意，非逐年政治或经济控制图",
+    "caption": "主地图展示北京、上海、长沙等历史地点，不用 1952 年或其他单年地图代替从 1949 年至今的完整变化。",
+    "credit": "非精确地点示意；现代地理与行政边界不等于历史各时期的控制、建设或发展范围。",
+    "link": "https://www.britannica.com/place/China"
+  },
+  "locations": [
+    {
+      "id": "beijing",
+      "name": "北京",
+      "modernName": "今北京",
+      "coordinates": [
+        116.39,
+        39.9
+      ],
+      "approximate": true,
+      "note": "1949 年开国大典及科技、教育相关地点。"
+    },
+    {
+      "id": "shanghai",
+      "name": "上海",
+      "modernName": "今上海",
+      "coordinates": [
+        121.47,
+        31.23
+      ],
+      "approximate": true,
+      "note": "钱学森出生地与近现代科技、城市历史相关地点。"
+    },
+    {
+      "id": "changsha",
+      "name": "长沙",
+      "modernName": "今湖南长沙",
+      "coordinates": [
+        112.94,
+        28.23
+      ],
+      "approximate": true,
+      "note": "袁隆平长期工作与逝世地点，现代坐标仅作参照。"
+    }
+  ],
+  "events": [
+    {
+      "id": "prc-founded",
+      "title": "中华人民共和国成立",
+      "dateLabel": "1949 年 10 月 1 日",
+      "start": 1949,
+      "end": 1949,
+      "summary": "1949 年 10 月 1 日，开国大典在北京天安门广场举行，中华人民共和国中央人民政府宣告成立。",
+      "detail": "国家林业和草原局政府网转载党史资料，记录下午三时举行开国大典及《中华人民共和国中央人民政府公告》。1949 年政协会议、国家建设与之后的社会变革应分阶段理解，不能用一场典礼概括全部历史。",
+      "locations": [
+        "beijing"
+      ],
+      "people": [],
+      "sources": [
+        "forestry-1949",
+        "yantian-1949"
+      ]
+    },
+    {
+      "id": "reform-opening",
+      "title": "真理标准讨论与改革开放",
+      "dateLabel": "1978 年及以后",
+      "start": 1978,
+      "end": 2026,
+      "summary": "1978 年《实践是检验真理的唯一标准》发表，推动关于实践与理论关系的讨论。改革开放随后深刻影响经济、科技、教育和日常生活。",
+      "detail": "全国哲学社会科学工作办公室资料说明文章于 1978 年 5 月 11 日发表，并引发真理标准问题大讨论。改革开放在不同地区、行业和时期的进程并不完全一致，不能用一句“所有人都同时变富”概括。",
+      "locations": [
+        "beijing"
+      ],
+      "people": [],
+      "sources": [
+        "nopss-reform"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "qian-xuesen",
+      "name": "钱学森",
+      "lifespan": "1911.12.11—2009.10.31",
+      "roles": "科学家、中国航天事业奠基人之一",
+      "summary": "钱学森 1935 年赴美留学，1955 年回国，参与力学、火箭、导弹和航天事业。其贡献应与科研团队、工程条件和时代背景一起理解。",
+      "locations": [
+        "shanghai",
+        "beijing"
+      ],
+      "works": [
+        "two-bombs-one-satellite"
+      ],
+      "sources": [
+        "cas-qian"
+      ]
+    },
+    {
+      "id": "yuan-longping",
+      "name": "袁隆平",
+      "lifespan": "1930.9.7—2021.5.22",
+      "roles": "农业科学家、杂交水稻研究者",
+      "summary": "袁隆平长期研究杂交水稻，推动相关研究、应用与推广。粮食增产也依赖品种、栽培、水利、气候和许多农业工作者的共同劳动。",
+      "locations": [
+        "changsha"
+      ],
+      "works": [
+        "hybrid-rice"
+      ],
+      "sources": [
+        "people-yuan"
+      ]
+    }
+  ],
+  "works": [
+    {
+      "id": "two-bombs-one-satellite",
+      "title": "两弹一星",
+      "authorId": "qian-xuesen",
+      "kind": "achievement",
+      "summary": "原子弹、导弹和人造卫星是科研团队与工程体系的成果。钱学森等科学家的个人贡献应放在集体协作与国家科技发展中理解。",
+      "text": null,
+      "locations": [
+        "beijing"
+      ],
+      "sources": [
+        "cas-qian"
+      ]
+    },
+    {
+      "id": "hybrid-rice",
+      "title": "杂交水稻研究",
+      "authorId": "yuan-longping",
+      "kind": "achievement",
+      "summary": "杂交水稻研究涉及遗传育种、田间试验、推广和粮食生产条件，不是一句“只要一种稻子就能解决所有粮食问题”。",
+      "text": null,
+      "locations": [
+        "changsha"
+      ],
+      "sources": [
+        "people-yuan"
+      ]
+    },
+    {
+      "id": "truth-standard",
+      "title": "实践是检验真理的唯一标准",
+      "authorId": null,
+      "kind": "document",
+      "summary": "1978 年发表的评论文章，推动关于实践、理论与社会实际关系的讨论。这里只提供背景和官方链接，不复制现代评论全文。",
+      "text": null,
+      "locations": [
+        "beijing"
+      ],
+      "sources": [
+        "nopss-reform"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "forestry-1949",
+      "title": "国家林业和草原局政府网·党史百年天天读（10月1日）",
+      "url": "https://www.forestry.gov.cn/c/www/xds/54365.jhtml",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "1949 年开国大典与中央人民政府公告。"
+    },
+    {
+      "id": "yantian-1949",
+      "title": "盐田档案与史志信息网·开国大典",
+      "url": "https://www.yantian.gov.cn/ytdayszxxw/lsjt/content/post_11735057.html",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "政协会议与 1949 年开国大典资料。"
+    },
+    {
+      "id": "nopss-reform",
+      "title": "全国哲学社会科学工作办公室·改革开放无止境 解放思想无止境",
+      "url": "https://www.nopss.gov.cn/n1/2018/0514/c219468-29986396-2.html",
+      "license": "仅作事实核对与链接，不复制全文",
+      "note": "1978 年文章发表与真理标准讨论。"
+    },
+    {
+      "id": "cas-qian",
+      "title": "中国科学院·钱学森：科学最重 名利最轻",
+      "url": "https://www.cas.cn/zt/hyzt/ysdh20th/ysfc/202106/t20210623_4794502.shtml",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "钱学森生卒年、留学回国与航天贡献。"
+    },
+    {
+      "id": "people-yuan",
+      "title": "中国经济周刊·袁隆平的禾下乘凉梦",
+      "url": "https://paper.people.com.cn/zgjjzk/html/2021-05/30/content_3054906.htm",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "袁隆平生平、杂交水稻研究及共和国勋章。"
+    }
+  ]
+}

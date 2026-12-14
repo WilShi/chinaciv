@@ -1,0 +1,329 @@
+{
+  "id": "eastern-han",
+  "name": "东汉",
+  "displayYears": "25—220",
+  "start": 25,
+  "end": 220,
+  "summary": {
+    "child": "刘秀在25年称帝，后来以洛阳为都城，这一时期称为东汉。班超的西域活动、蔡伦造纸方法的奏上和张衡的候风地动仪，展示了旅行、技术与文献的不同面貌；220年后进入魏、蜀、吴并置的三国时期。",
+    "adult": "东汉（25—220）的开端不是瞬间统一：25年刘秀称帝时，更始、赤眉及其他竞争者仍存，战争持续多年。朝廷与匈奴、西域诸国及羌等人群的关系也多次变化，不能用固定色块覆盖整个时代。纸张与候风地动仪按古籍和传统归因呈现，同时区分文献记载、技术发展与后世复原；220年后的魏、蜀、吴另作并置，不写成一个政权突然覆盖所有地区。"
+  },
+  "map": {
+    "src": "assets/history/eastern-han-219.svg",
+    "alt": "建安二十四年219年东汉名义行政区划示意图",
+    "caption": "219年东汉名义州郡，不等于曹操、刘备、孙权等实际势力范围。讲割据时须区分名义行政与实际控制，不能用它证明中央在各地的有效统治。",
+    "credit": "Esiymbro / Wikimedia Commons，CC BY-SA 4.0；原图未修改。依据李晓杰《东汉政区地理》（1999）及《中国历史地图集》第三册（1996）。",
+    "link": "https://commons.wikimedia.org/wiki/File:Jian%27an_Commanderies.svg"
+  },
+  "locations": [
+    {
+      "id": "gaoyi",
+      "name": "鄗（后改高邑）",
+      "modernName": "今河北柏乡一带",
+      "coordinates": [
+        114.6,
+        37.5
+      ],
+      "approximate": true,
+      "note": "《后汉书》记刘秀在鄗南即位并改鄗为高邑；坐标只作现代区域参照，不是坛场遗址定位。"
+    },
+    {
+      "id": "luoyang",
+      "name": "洛阳",
+      "modernName": "今河南洛阳一带",
+      "coordinates": [
+        112.45,
+        34.62
+      ],
+      "approximate": true,
+      "note": "东汉重要都城及相关文献叙事地点；现代坐标仅作参照，不是宫城或官署定位。"
+    },
+    {
+      "id": "kucha",
+      "name": "龟兹",
+      "modernName": "今新疆库车一带",
+      "coordinates": [
+        82.97,
+        41.72
+      ],
+      "approximate": true,
+      "note": "《后汉书》记班超任都护后居龟兹它乾城；此处只指今库车一带，不宣称它乾城的精确位置。"
+    }
+  ],
+  "events": [
+    {
+      "id": "eastern-han-founded",
+      "title": "刘秀称帝与东汉建立",
+      "dateLabel": "25年（建武元年）",
+      "start": 25,
+      "end": 25,
+      "summary": "刘秀在鄗称帝，建元建武，后来以洛阳为都；同月赤眉另立刘盆子，更始及其他势力仍然存在。",
+      "detail": "《后汉书·光武帝纪》记六月己未即位，并紧接着记“是月，赤眉立刘盆子为天子”。Britannica指出竞争者到36年才被最终击败，因此25年是东汉政权开端，不是全国统一已经完成的日期。",
+      "locations": [
+        "gaoyi",
+        "luoyang"
+      ],
+      "people": [
+        "liu-xiu"
+      ],
+      "sources": [
+        "houhanshu-1a",
+        "britannica-han-transition"
+      ]
+    },
+    {
+      "id": "ban-chao-western-regions",
+      "title": "班超在西域的活动",
+      "dateLabel": "73—102年（主要活动期）",
+      "start": 73,
+      "end": 102,
+      "summary": "班超73年出使西域，91年任西域都护，102年返回洛阳。他的活动包含军事、外交和与地方政权的协商，不能简化成一条持续不变的征服路线。",
+      "detail": "《后汉书·班超传》记其随窦固出击、出使及后来任都护，Britannica给出73、91、102年的对应。91年的任职状态不能代表73—102年全部过程，古籍中的兵力数字也不转作现代精确统计。",
+      "locations": [
+        "luoyang",
+        "kucha"
+      ],
+      "people": [
+        "ban-chao"
+      ],
+      "sources": [
+        "houhanshu-47",
+        "britannica-banchao"
+      ]
+    },
+    {
+      "id": "cai-lun-paper-presented",
+      "title": "蔡伦奏上造纸方法",
+      "dateLabel": "105年（元兴元年）",
+      "start": 105,
+      "end": 105,
+      "summary": "《后汉书》记蔡伦把以树皮、麻头、破布、鱼网造纸的方法奏上皇帝，此后得到推广。这里强调改进、奏上与传播，不写成此前没有书写材料。",
+      "detail": "元兴元年通行对应105年，与Britannica的蔡伦条目互核。百科称其为传统上获得造纸发明归因的人物；本包保留传统归因的层次，不只凭一条传文断言此前绝无纸。",
+      "locations": [
+        "luoyang"
+      ],
+      "people": [
+        "cai-lun"
+      ],
+      "sources": [
+        "houhanshu-78",
+        "britannica-cailun"
+      ]
+    },
+    {
+      "id": "zhang-heng-seismoscope-event",
+      "title": "张衡造候风地动仪的文献记载",
+      "dateLabel": "132年（阳嘉元年）",
+      "start": 132,
+      "end": 132,
+      "summary": "《后汉书》记张衡在阳嘉元年造候风地动仪，用龙口铜丸和下方蟾蜍显示震动方向。",
+      "detail": "阳嘉元年与132年可由《后汉书》页面纪年链接及Britannica互核。传文描述外形与功能，却不是完整工程图；本包不把任何现代复原模型当成东汉原物，也不把它等同于现代地震监测仪器。",
+      "locations": [
+        "luoyang"
+      ],
+      "people": [
+        "zhang-heng"
+      ],
+      "sources": [
+        "houhanshu-59",
+        "britannica-zhangheng"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "liu-xiu",
+      "name": "刘秀（汉光武帝）",
+      "lifespan": "约前6—57",
+      "roles": "东汉建立者",
+      "summary": "25年在鄗称帝，后建都洛阳，并逐步击败竞争政权。生年采用约前6年的保守口径，不写具体月日；25年仍有其他称帝者和割据势力，不能用“光武中兴”四字抹去并立过程。",
+      "locations": [
+        "gaoyi",
+        "luoyang"
+      ],
+      "works": [],
+      "sources": [
+        "guangwudi-gov",
+        "houhanshu-1a",
+        "britannica-han-transition"
+      ]
+    },
+    {
+      "id": "ban-chao",
+      "name": "班超",
+      "lifespan": "32—102",
+      "roles": "东汉将领、西域都护",
+      "summary": "73年出使西域，91年任西域都护，长期活动于西域诸地，102年返回洛阳。理解其经历需要同时看到汉朝、匈奴和西域诸国多方行动，而不是只写个人英雄故事。",
+      "locations": [
+        "luoyang",
+        "kucha"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-banchao",
+        "houhanshu-47"
+      ]
+    },
+    {
+      "id": "cai-lun",
+      "name": "蔡伦",
+      "lifespan": "62？—121（生年不确定）",
+      "roles": "东汉宫廷官员、造纸术改进的传统人物",
+      "summary": "《后汉书》记其在尚方任职并于105年奏上造纸方法。Britannica给出的生年62年带问号，本包不改成确定年份，也不把传统发明归因扩写成无前身的技术神话。",
+      "locations": [
+        "luoyang"
+      ],
+      "works": [
+        "caihou-paper"
+      ],
+      "sources": [
+        "britannica-cailun",
+        "houhanshu-78"
+      ]
+    },
+    {
+      "id": "zhang-heng",
+      "name": "张衡",
+      "lifespan": "78—139",
+      "roles": "东汉天文学家、文学家与器械制造者",
+      "summary": "《后汉书》记其任太史令、作浑天仪与候风地动仪，另有《二京赋》等文学作品。本包只展示已核对的地动仪传文，不把后世模型图像当作原文或原物证据。",
+      "locations": [
+        "luoyang"
+      ],
+      "works": [
+        "seismoscope"
+      ],
+      "sources": [
+        "britannica-zhangheng",
+        "houhanshu-59"
+      ]
+    }
+  ],
+  "works": [
+    {
+      "id": "seismoscope",
+      "title": "候风地动仪（文献记载）",
+      "authorId": "zhang-heng",
+      "kind": "technology",
+      "summary": "《后汉书》记张衡在阳嘉元年造候风地动仪，以龙口铜丸和蟾蜍承接来提示震动方向。这里展示的是古籍所述技术成果，不是现代地震仪实物照片。",
+      "text": "阳嘉元年，复造候风地动仪。以精铜铸成，员径八尺，合盖隆起，形似酒尊。",
+      "background": "摘《后汉书》卷59，按简体转写；阳嘉元年通常对应132年，与Britannica互核。“员径”保留原文写法，不擅自改作“圆径”。",
+      "notes": [
+        "这段文字不是工程图，内部“都柱”等机构的唯一复原方式不能仅凭短文确定。",
+        "后世模型是解释性复原；本包不附模型图片，也不宣称其即东汉原物。"
+      ],
+      "questions": [
+        "古籍哪些句子描述外形，哪些句子描述功能？",
+        "为什么现代复原模型不能自动证明内部机构只有一种可能？"
+      ],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "“员”按原文读 yuán；按现代普通话朗读，不宣称恢复东汉语音。"
+        ]
+      },
+      "locations": [
+        "luoyang"
+      ],
+      "sources": [
+        "houhanshu-59",
+        "britannica-zhangheng"
+      ]
+    },
+    {
+      "id": "caihou-paper",
+      "title": "蔡侯纸（《后汉书》所载造纸方法）",
+      "authorId": "cai-lun",
+      "kind": "technology",
+      "summary": "《后汉书》保存蔡伦利用树皮、麻头、破布、鱼网造纸并于元兴元年奏上的记载，适合用来讨论原料、工艺与知识传播。",
+      "text": "伦乃造意，用树肤、麻头及敝布、鱼网以为纸。元兴元年奏上之。",
+      "background": "摘《后汉书》卷78，按简体转写。“造意”在这里指提出、设计方法；本条只负责文献所见的105年奏上节点，不把它扩张成所有纸张起源的唯一解释。",
+      "notes": [
+        "蔡伦生年62？是Britannica的推测，本包不改成确定年份。",
+        "纸张考古与传统文献的发明叙事应分层；本条不给早期纸标本断代，也不复制现代研究文章。"
+      ],
+      "questions": [
+        "原文列出的原料与今天常见纸张原料有什么异同？",
+        "为什么“奏上并推广”比“一个人凭空发明纸”更贴近这条史料？"
+      ],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "按现代普通话朗读，不宣称恢复东汉语音。"
+        ]
+      },
+      "locations": [
+        "luoyang"
+      ],
+      "sources": [
+        "houhanshu-78",
+        "britannica-cailun"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "houhanshu-1a",
+      "title": "《后汉书》卷一上·光武帝纪（维基文库点校本）",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B71%E4%B8%8A",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核并链接",
+      "note": "25年鄗南即位、改高邑及同月赤眉另立刘盆子。"
+    },
+    {
+      "id": "houhanshu-47",
+      "title": "《后汉书》卷四十七·班超传（维基文库点校本）",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B747",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核并链接",
+      "note": "班超出使、任都护及居龟兹它乾城；页面校对状态较低，故与现代资料互核。"
+    },
+    {
+      "id": "houhanshu-59",
+      "title": "《后汉书》卷五十九·张衡传（维基文库点校本）",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B759",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；短句按公有领域使用",
+      "note": "阳嘉元年、候风地动仪原文及张衡卒于永和四年。"
+    },
+    {
+      "id": "houhanshu-78",
+      "title": "《后汉书》卷七十八·蔡伦传（维基文库点校本）",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B778",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；短句按公有领域使用",
+      "note": "蔡伦造纸原料与元兴元年奏上原文。"
+    },
+    {
+      "id": "britannica-han-transition",
+      "title": "Britannica · history of China · The Han dynasty / Dong (Eastern) Han",
+      "url": "https://www.britannica.com/topic/history-of-China/The-first-historical-dynasty-the-Shang",
+      "license": "仅作事实核对、转述与原文出版方链接，不复制文章或图片",
+      "note": "25—57年光武帝、刘玄等竞争者、洛阳都城及36年前后的统一过程。"
+    },
+    {
+      "id": "britannica-banchao",
+      "title": "Britannica · Ban Chao",
+      "url": "https://www.britannica.com/biography/Ban-Chao",
+      "license": "仅作事实核对、转述与原文出版方链接，不复制文章、图片或地图",
+      "note": "班超32—102、73年出使、91年任都护与102年返回；未采用其远方路线作精确地图。"
+    },
+    {
+      "id": "britannica-cailun",
+      "title": "Britannica · Cai Lun",
+      "url": "https://www.britannica.com/biography/Cai-Lun",
+      "license": "仅作事实核对、转述与原文出版方链接，不复制文章或图片",
+      "note": "蔡伦62？—121、约105年及传统发明归因。"
+    },
+    {
+      "id": "britannica-zhangheng",
+      "title": "Britannica · Zhang Heng",
+      "url": "https://www.britannica.com/biography/Zhang-Heng",
+      "license": "仅作事实核对、转述与原文出版方链接，不复制文章或模型图片",
+      "note": "张衡78—139及约132年候风地动仪；模型图仅作网页线索，未纳入内容包。"
+    },
+    {
+      "id": "guangwudi-gov",
+      "title": "北京市东城区纪委监委网站 · 光武帝刘秀",
+      "url": "https://www.dcqjw.gov.cn/ljcq/lsbl/201702/t20170221_477834.html",
+      "license": "仅作生卒口径核对、转述与官方页面链接，不复制文章或图片",
+      "note": "页面列刘秀前6—57；本包加“约”并不写具体月日。"
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "id": "five-dynasties",
+  "name": "五代十国",
+  "displayYears": "907—979（中原五代为907—960）",
+  "start": 907,
+  "end": 979,
+  "summary": {
+    "child": "唐朝在907年结束后，中原先后出现后梁、后唐、后晋、后汉、后周，南方和北方还有多个同时存在的政权。960年宋朝建立时，它们并没有全部消失；到979年北汉降宋，本内容包所说的五代十国时期才告一段落。你也可以读《花间集》和李煜的词，看看分裂时代的文化并没有停下。",
+    "adult": "本项目依年代框架采用907—979，并另标中原“五代”为907—960。后梁、后唐、后晋、后汉、后周主要是中原政权的快速更替，“十国”则是对传统地方政权群的历史归类，不能画成同一条继承线，也不能据此排除辽等并立政权。960年宋建立并未终止所有地方政权；南唐975年降宋、北汉979年降宋显示了不同时间线。印刷、词与绘画的发展也不能被“分裂即文化停滞”概括。"
+  },
+  "map": {
+    "src": "schematic",
+    "alt": "五代十国相关城市与区域的非精确文字示意，不含历史边界或同时点政权分布",
+    "caption": "src=schematic：目前未采用可核对且许可清晰的多时点历史地图。各政权起讫不同，地点坐标只作现代地理参照，不能据此推断907—979任一年边界、面积、战线或同时并存状态。",
+    "credit": "本项目非精确示意，无外部地图素材或外部地图许可；不把现代行政区或现代城市点当作五代十国历史边界。"
+  },
+  "locations": [
+    {
+      "id": "bianjing",
+      "name": "开封／汴京",
+      "modernName": "今河南开封一带",
+      "coordinates": [
+        114.35,
+        34.79
+      ],
+      "approximate": true,
+      "note": "后梁、后周及宋初相关地点，也是李煜降宋后被带往的汴京；现代坐标不表示宫城、战线或政权边界。"
+    },
+    {
+      "id": "jinling",
+      "name": "金陵",
+      "modernName": "今江苏南京一带",
+      "coordinates": [
+        118.8,
+        32.06
+      ],
+      "approximate": true,
+      "note": "南唐都城及李煜生平相关地点；现代城市中心仅作地理参照，不表示城防范围。"
+    },
+    {
+      "id": "taiyuan",
+      "name": "太原（晋阳相关区域）",
+      "modernName": "今山西太原一带，古今城址与政区不完全重合",
+      "coordinates": [
+        112.55,
+        37.87
+      ],
+      "approximate": true,
+      "note": "《新五代史》北汉叙事的相关地点；坐标不表示979年具体受降台、晋阳古城遗址或北汉边界。"
+    }
+  ],
+  "events": [
+    {
+      "id": "later-liang-founded",
+      "title": "后梁建立，唐亡与五代开端",
+      "dateLabel": "907年",
+      "start": 907,
+      "end": 907,
+      "summary": "朱温迫使唐哀帝禅位，建立后梁，通常作为五代十国时期的起点。唐朝灭亡不等于各地在同一天接受同一套新秩序。",
+      "detail": "Britannica朱温条目记其904年控制唐廷、907年迫使哀帝退位；五代条目与Met年表均把后梁置于907—923。地点字段表示其相关权力中心，不虚构禅让仪式的具体殿址。",
+      "locations": [
+        "bianjing"
+      ],
+      "people": [
+        "zhu-wen"
+      ],
+      "sources": [
+        "britannica-zhu-wen",
+        "britannica-five",
+        "met-rulers"
+      ]
+    },
+    {
+      "id": "later-tang-replaces-liang",
+      "title": "后唐取代后梁",
+      "dateLabel": "923年",
+      "start": 923,
+      "end": 923,
+      "summary": "李存勖建立后唐并灭后梁，构成中原五代的第二次更替。“后唐”与南方政权“南唐”不是同一政权，不能因名称相近混为一条谱系。",
+      "detail": "Britannica五代编辑正文记李存勖于923年建立后唐并推翻后梁，Met年表也列后唐起于923年。地点字段以开封作为后梁灭亡的相关中心，不表示李存勖称帝的具体地点。",
+      "locations": [
+        "bianjing"
+      ],
+      "people": [],
+      "sources": [
+        "britannica-five",
+        "met-rulers"
+      ]
+    },
+    {
+      "id": "song-replaces-later-zhou",
+      "title": "宋取代后周：五代止，十国未止",
+      "dateLabel": "960年（后周为951—960）",
+      "start": 960,
+      "end": 960,
+      "summary": "赵匡胤取代后周建立宋朝，中原“五代”至此结束。南唐、吴越、北汉等仍在，不能把960年写成全国重新统一或十国全部消失。",
+      "detail": "Britannica五代条目把960年作为五代终点；其十国条目另列南唐937—975/976、吴越907—978、北汉951—979。两组年份必须并置阅读。",
+      "locations": [
+        "bianjing"
+      ],
+      "people": [],
+      "sources": [
+        "britannica-five",
+        "britannica-ten",
+        "met-rulers"
+      ]
+    },
+    {
+      "id": "southern-tang-falls",
+      "title": "南唐降宋与李煜被俘",
+      "dateLabel": "975年；政权起讫另有975/976标记",
+      "start": 975,
+      "end": 975,
+      "summary": "宋军攻下金陵，南唐后主李煜投降并被带往汴京。南唐的终结发生在宋建立之后，是理解五代与十国时间不齐的关键例子。",
+      "detail": "Britannica李煜条目记金陵于975年陷落；其十国条目将南唐列为937—975/976。本包保留这一口径差异，不虚构具体降表日期。",
+      "locations": [
+        "jinling",
+        "bianjing"
+      ],
+      "people": [
+        "li-yu"
+      ],
+      "sources": [
+        "britannica-li-yu",
+        "britannica-ten"
+      ]
+    },
+    {
+      "id": "northern-han-falls",
+      "title": "北汉降宋，传统十国并立收尾",
+      "dateLabel": "979年（太平兴国四年）",
+      "start": 979,
+      "end": 979,
+      "summary": "宋太宗时期，北汉刘继元降宋，传统“十国”诸政权的并立收尾。因此本内容包止于979年，而不是五代结束的960年。",
+      "detail": "《新五代史》卷七十记“太平兴国四年……继元乃降”，末注又说自周广顺元年至太平兴国四年共二十八年，对应951—979。该书写成于北宋，仍应把其叙述与年代记载分开核对。",
+      "locations": [
+        "taiyuan"
+      ],
+      "people": [],
+      "sources": [
+        "xinwudai-70",
+        "britannica-ten"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "zhu-wen",
+      "name": "朱温",
+      "lifespan": "852—912",
+      "roles": "后梁建立者，唐末军事领袖",
+      "summary": "曾参与黄巢起事，后归附唐朝并控制开封一带；907年迫使唐哀帝禅位，建立后梁。其经历说明唐亡到五代建立既有军事竞争，也有政权合法性的建构。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-zhu-wen",
+        "britannica-five"
+      ]
+    },
+    {
+      "id": "li-yu",
+      "name": "李煜",
+      "lifespan": "937—978（Britannica对具体卒日标有问号）",
+      "roles": "南唐后主、词人，字重光",
+      "summary": "961年继立为南唐君主，975年金陵失陷后降宋并被带往汴京。其词常由宫廷生活写到失国后的感受，但不能把每首词都当作某年政治事件的直接记录。",
+      "locations": [
+        "jinling",
+        "bianjing"
+      ],
+      "works": [
+        "yumeiren"
+      ],
+      "sources": [
+        "britannica-li-yu",
+        "wikisource-nantang"
+      ]
+    }
+  ],
+  "works": [
+    {
+      "id": "huajianji",
+      "title": "花间集",
+      "kind": "anthology",
+      "summary": "后蜀赵崇祚编，欧阳炯序署广政三年（940）。它汇集晚唐至五代词作，不能把集中所有作者都视作后蜀人，也不能把所有作品都系于940年。",
+      "text": null,
+      "background": "维基文库页面列十卷、五百首并载序文，但页面同时提示“没有校对或不知其来源是否可靠”。本包仅用其核对基本书目信息并提供原文入口，不复制现代标点或把网页当权威定本。",
+      "notes": [
+        "古代文本可复核，但具体字句仍需对照可靠影印本或点校本。",
+        "《花间集》的编选传统与李煜南唐词属于相关但不相同的文学脉络。"
+      ],
+      "questions": [
+        "为什么一部编成于后蜀的词集，可以收入唐代作家的作品？",
+        "编选者挑选作品时，会怎样影响我们今天对“词”的认识？"
+      ],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "现代普通话朗读不重建五代曲调；“词”的音乐背景不能由合成语音直接还原。"
+        ]
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-huajianji",
+        "britannica-five"
+      ]
+    },
+    {
+      "id": "yumeiren",
+      "title": "虞美人·春花秋月何时了",
+      "authorId": "li-yu",
+      "kind": "poem",
+      "summary": "词从春花秋月与故国回忆转入眼前之愁，末以江水东流作比。它常被联系李煜失国后的经历阅读，但本包不据此虚构一个可精确到年月的写作现场。",
+      "text": "春花秋月何时了，往事知多少。\n小楼昨夜又东风，故国不堪回首月明中。\n雕栏玉砌应犹在，只是朱颜改。\n问君能有几多愁，恰似一江春水向东流。",
+      "background": "以《南唐二主词》所收“又”一首为底本并转为简体；维基文库单篇页作“雕阑”，底本页面作“雕栏”，问号、句号等标点也有差别。古籍标点为后人所加，不把一种网页标点当成作者原貌。",
+      "notes": [
+        "“故国”可在南唐灭亡的历史语境中理解，但具体系年仍须另证。",
+        "“一江春水”是诗歌比喻，不是水文测量。",
+        "正文为古代公有领域作品；未复制现代译文、赏析或校注。",
+        "地点是李煜生平关联地，不是对本词创作地点或系年的断言。"
+      ],
+      "questions": [
+        "“春花秋月”通常给人什么感受？它为什么在这首词里引出另一种心情？",
+        "把“一江春水向东流”换成“很多愁”，表达效果有什么不同？",
+        "“雕栏／雕阑”的异文提醒我们，阅读网络古文时还应核对什么？"
+      ],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "按现代普通话朗读，不宣称复原南唐语音或原有曲调。",
+          "朗读采用所选底本；讨论“雕栏／雕阑”等异文时不擅自改字。"
+        ]
+      },
+      "locations": [
+        "jinling",
+        "bianjing"
+      ],
+      "sources": [
+        "wikisource-nantang",
+        "wikisource-yumeiren",
+        "britannica-li-yu"
+      ]
+    },
+    {
+      "id": "classics-printing-953",
+      "title": "953年儒家经典印刷成果",
+      "kind": "achievement",
+      "summary": "Britannica五代条目记首部完整儒家经典印刷于953年完成。这是印刷史的重要节点，不等于此前没有雕版印刷，也不等于所有经典版本从此统一。",
+      "text": null,
+      "background": "采用该条目的编辑正文，而非页面顶部标注“AI can make mistakes”的自动问答。由于本包未进一步核对各经书目与底本，不另列“九经”的具体清单。",
+      "notes": [
+        "“完整儒家经典印刷”与“最早出现印刷术”是两个不同命题。",
+        "经典印成文本后仍可能有版本差异，不能把印刷等同于绝对固定。"
+      ],
+      "questions": [
+        "为什么“953年完成完整经典印刷”不能被理解为“953年才有印刷术”？"
+      ],
+      "locations": [],
+      "sources": [
+        "britannica-five"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "britannica-five",
+      "title": "Britannica · Five Dynasties",
+      "url": "https://www.britannica.com/event/Five-Dynasties",
+      "license": "未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
+      "note": "已读编辑正文：907—960、923／960更替与953年印刷；未采用页首AI自动问答作依据。"
+    },
+    {
+      "id": "britannica-ten",
+      "title": "Britannica · Ten Kingdoms",
+      "url": "https://www.britannica.com/event/Ten-Kingdoms",
+      "license": "未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
+      "note": "已读：十国与五代并置，吴902—937、南唐937—975/976、吴越907—978、北汉951—979等差异。"
+    },
+    {
+      "id": "britannica-zhu-wen",
+      "title": "Britannica · Zhu Wen",
+      "url": "https://www.britannica.com/biography/Zhu-Wen",
+      "license": "未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
+      "note": "已读：朱温852—912、开封权力基础及907年建立后梁。"
+    },
+    {
+      "id": "britannica-li-yu",
+      "title": "Britannica · Li Yu",
+      "url": "https://www.britannica.com/biography/Li-Yu-Chinese-poet-and-ruler",
+      "license": "未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
+      "note": "已读：李煜937—978（具体卒日带问号）、961年继立、975年降宋及词作背景。"
+    },
+    {
+      "id": "met-rulers",
+      "title": "The Metropolitan Museum of Art · List of Rulers of China",
+      "url": "https://www.metmuseum.org/toah/hd/chem/hd_chem.htm",
+      "license": "现代网页未按开放许可复用；仅作年代核对与链接，不复制图片或正文",
+      "note": "已读：五代907—960及各中原政权年次，与辽907—1125并置。"
+    },
+    {
+      "id": "xinwudai-70",
+      "title": "《新五代史》卷七十·东汉世家第十",
+      "url": "https://zh.wikisource.org/wiki/%E6%96%B0%E4%BA%94%E4%BB%A3%E5%8F%B2/%E5%8D%B770",
+      "license": "北宋古籍原文公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
+      "note": "已读：刘旻即位于太原、太平兴国四年刘继元降及二十八年末注。"
+    },
+    {
+      "id": "wikisource-huajianji",
+      "title": "维基文库·花间集",
+      "url": "https://zh.wikisource.org/wiki/%E8%8A%B1%E9%96%93%E9%9B%86",
+      "license": "古代作品原文公有领域；维基文库编辑贡献按站点许可，不复制现代整理成果",
+      "note": "已读：赵崇祚编、欧阳炯序、十卷五百首及940年署年；页面标有未校对提示。"
+    },
+    {
+      "id": "wikisource-nantang",
+      "title": "维基文库·南唐二主词",
+      "url": "https://zh.wikisource.org/wiki/%E5%8D%97%E5%94%90%E4%BA%8C%E4%B8%BB%E8%A9%9E",
+      "license": "古代作品原文公有领域；维基文库编辑贡献按站点许可，不复制现代整理成果",
+      "note": "已读：李煜《虞美人》及“又”一首全文，作“雕栏”，页面明示公有领域。"
+    },
+    {
+      "id": "wikisource-yumeiren",
+      "title": "维基文库·虞美人（李煜）",
+      "url": "https://zh.wikisource.org/wiki/%E8%99%9E%E7%BE%8E%E4%BA%BA_(%E6%9D%8E%E7%85%9C)",
+      "license": "五代作品原文公有领域；维基文库编辑贡献按站点许可，不复制现代整理成果",
+      "note": "已读：与《南唐二主词》互核正文、“雕阑”异文及标点差异；页面同时有未校对提示。"
+    }
+  ]
+}

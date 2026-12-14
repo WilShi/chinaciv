@@ -777,11 +777,11 @@ async function main() {
 
   const toastEl = document.getElementById("toast");
   let toastTimer = 0;
-  const toast = (msg) => {
+  const toast = (msg, duration = 1800) => {
     toastEl.textContent = msg;
     toastEl.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => (toastEl.hidden = true), 1800);
+    toastTimer = setTimeout(() => (toastEl.hidden = true), duration);
   };
   ui = createUi(app, {
     toast,

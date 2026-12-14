@@ -83,6 +83,19 @@
 
 ---
 
+## 文明长卷 · 历史与文学
+
+「长卷」把历史地图、事件、人物、原文与来源放在同一学习界面中。儿童可读简明说明，成人可查看探究背景与争议；诗歌支持逐句朗读和行高亮。
+
+| 唐代历史地图与来源面板 | 移动端诗歌与来源 |
+|---|---|
+| ![文明长卷·唐代与来源面板](media/history/tang-scroll.jpg) | ![文明长卷·移动端诗歌与来源](media/history/mobile-scroll.jpg) |
+
+- 历史地图来源与许可：[742 年唐图署名](../full/web/assets/history/ATTRIBUTION.md)。示意图不用于精确行政归属或面积计算。
+- 史料与扩展指南：[HISTORY.md](HISTORY.md)；图片哈希见[清单](media/history/manifest.json)。
+
+---
+
 ## 视频
 
 ### Game Mode v2 真实玩法演示（122 秒）

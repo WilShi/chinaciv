@@ -1,0 +1,268 @@
+{
+  "id": "spring-autumn-warring",
+  "name": "春秋战国",
+  "displayYears": "前770—前221",
+  "start": -770,
+  "end": -221,
+  "summary": {
+    "child": "春秋战国时期，周王室的权威逐渐下降，许多诸侯国竞争、结盟和兼并。孔子重视学习和德性，墨家关心公共福祉并反对侵略。“百家争鸣”表示思想很多，不是恰好一百个学派同时开会。",
+    "adult": "本包采用春秋前770—前476、战国前475—前221的常用教学分期，同时区分《春秋》经前722—前479的记事范围。东周王室至前256年灭亡，战国则通常写到前221年秦统一，两者不是完全重合的括号。多诸侯并立与边界变化不能用单一王朝疆域图代替；诸子和学派标签经历后世整理，《论语》《墨子》也都是有编纂层次的文本传统。"
+  },
+  "map": {
+    "src": "schematic",
+    "alt": "东周、鲁国、宋国文献关联地与秦国的非精确地点示意，不画春秋战国历史边界",
+    "caption": "主地图只显示事件和人物涉及的现代地理参照点，不绘制周疆域、诸侯国界、行军路线或思想传播范围。各点不表示出生证明或精确控制区；本图为非精确示意，不用于边界判断。",
+    "credit": "本项目依据已核验地点资料生成的非精确示意，无外部地图图片或边界数据；坐标只作现代地理参照。"
+  },
+  "locations": [
+    {
+      "id": "luoyi",
+      "name": "雒邑（东周区域参照）",
+      "modernName": "今河南洛阳一带",
+      "coordinates": [
+        112.45,
+        34.62
+      ],
+      "approximate": true,
+      "note": "东周政治中心的现代区域参照，不表示城址范围或周王室实际控制区。"
+    },
+    {
+      "id": "lu-region",
+      "name": "鲁国（孔子活动区域参照）",
+      "modernName": "今山东曲阜一带作地图参照点",
+      "coordinates": [
+        116.99,
+        35.6
+      ],
+      "approximate": true,
+      "note": "只表示孔子与鲁国的活动关联，不证明其所有生平地点，更不表示鲁国精确边界。"
+    },
+    {
+      "id": "song-region",
+      "name": "宋（墨子文献关联地）",
+      "modernName": "今河南商丘一带作地图参照点",
+      "coordinates": [
+        115.65,
+        34.45
+      ],
+      "approximate": true,
+      "note": "《史记》仅称墨子为宋大夫；墨子籍贯不详，此点不是出生地或墨家活动范围证明。"
+    },
+    {
+      "id": "qin-region",
+      "name": "秦（战国竞争参照）",
+      "modernName": "今陕西咸阳一带作地图参照点",
+      "coordinates": [
+        108.71,
+        34.33
+      ],
+      "approximate": true,
+      "note": "只作战国秦的地理参照，不表示秦国或前221年后帝国的精确边界。"
+    }
+  ],
+  "events": [
+    {
+      "id": "spring-period",
+      "title": "春秋分期与诸侯竞争",
+      "dateLabel": "前770—前476；《春秋》经记事为前722—前479",
+      "start": -770,
+      "end": -476,
+      "summary": "东周前期周王室权威下降，诸侯竞争、结盟和工程建设发展。“春秋”时代分期与《春秋》经的记事起讫并不相同。",
+      "detail": "前770—前476为本包采用的教学分期，不把前722误写为春秋时代起点。此时期多政权并立，不能用一张单一王朝疆域图代替。",
+      "locations": [
+        "luoyi",
+        "lu-region"
+      ],
+      "people": [
+        "kongzi"
+      ],
+      "sources": [
+        "britannica-spring",
+        "britannica-zhou"
+      ]
+    },
+    {
+      "id": "hundred-schools",
+      "title": "百家争鸣与思想文本",
+      "dateLabel": "春秋晚期至战国；人物并非同代同场",
+      "summary": "孔子及墨家后学等从德性、礼、公共福祉和反侵略等角度回应秩序问题。“百家争鸣”表示思想众多，不是恰好一百个学派同时开会。",
+      "detail": "孔子传统生卒年前551—前479；墨子约活跃于前430年前后，具体籍贯不详。学派标签和文本经历后世整理，《论语》《墨子》都不能被当成题名者一次写成的现代专著。",
+      "locations": [
+        "lu-region",
+        "song-region"
+      ],
+      "people": [
+        "kongzi",
+        "mozi"
+      ],
+      "sources": [
+        "sep-confucius",
+        "sep-mohism"
+      ]
+    },
+    {
+      "id": "warring-unification",
+      "title": "战国竞争与前221年秦统一",
+      "dateLabel": "前475—前221（常用分期）",
+      "start": -475,
+      "end": -221,
+      "summary": "多个强国持续竞争，秦最终在前221年完成统一。战国分期也有以其他事件为界的研究口径，但本包采用前475—前221。",
+      "detail": "东周王室在前256年灭亡，而战国通常写到前221年秦统一，两者不是完全重合的时间括号；本图不画七国固定边界，因为控制范围随战争与联盟变化。",
+      "locations": [
+        "qin-region"
+      ],
+      "people": [],
+      "sources": [
+        "britannica-warring",
+        "britannica-zhou"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "kongzi",
+      "name": "孔子",
+      "lifespan": "传统前551—前479",
+      "roles": "春秋晚期教师、思想家；儒家传统核心人物",
+      "summary": "重视学习、礼与德性。早期文本对孔子的呈现并不单一，《论语》保存对话与故事，但不能把其中每句都直接视为未经编纂的亲笔记录。",
+      "locations": [
+        "lu-region"
+      ],
+      "works": [
+        "lunyu-xueer"
+      ],
+      "sources": [
+        "sep-confucius",
+        "wikisource-lunyu-xueer"
+      ]
+    },
+    {
+      "id": "mozi",
+      "name": "墨子（墨翟）",
+      "lifespan": "约活跃于前430年前后；生卒年与籍贯不详",
+      "roles": "墨家思想传统的关联人物",
+      "summary": "墨家重视兼爱或包容关怀、反对侵略、尚贤和节用。斯坦福哲学百科指出墨子来自哪一国也不确定，《史记》仅称其为宋大夫；因此宋只作文献关联地点。",
+      "locations": [
+        "song-region"
+      ],
+      "works": [
+        "mozi-jianai"
+      ],
+      "sources": [
+        "sep-mohism",
+        "wikisource-mozi-jianai"
+      ]
+    }
+  ],
+  "works": [
+    {
+      "id": "lunyu-xueer",
+      "title": "《论语·学而》首章（节录）",
+      "authorId": "kongzi",
+      "kind": "document",
+      "summary": "首章把学习、复习、朋友来访和君子的自我要求放在一起。它适合讨论学习和相处，而不是被当成孔子个人日记。",
+      "text": "子曰：“学而时习之，不亦说乎？有朋自远方来，不亦乐乎？人不知而不愠，不亦君子乎？”",
+      "background": "依维基文库《论语·学而第一》首章，转为简体。“说”在此通“悦”，表示喜悦。《论语》属于后学编纂和传承的文本传统，不称为孔子亲笔。",
+      "notes": [
+        "“时习”可理解为按时或在适当时机复习、实践，课堂可比较不同注释。",
+        "“人不知而不愠”说的是别人不了解自己时不恼怒，不是拒绝学习新知识。"
+      ],
+      "questions": [
+        "这一章怎样把个人学习与同朋友相处联系起来？",
+        "为什么引用“子曰”仍需讨论文本的编纂与传承？"
+      ],
+      "reading": {
+        "homophones": {
+          "不亦说乎": "不亦悦乎"
+        },
+        "notes": [
+          "“不亦说乎”的“说”通“悦”，合成朗读提示读 yuè；按现代普通话，不宣称古音复原。"
+        ]
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-lunyu-xueer",
+        "sep-confucius"
+      ]
+    },
+    {
+      "id": "mozi-jianai",
+      "title": "《墨子·兼爱上》（节录）",
+      "authorId": "mozi",
+      "kind": "document",
+      "summary": "《兼爱上》把社会混乱与不相爱联系起来，提出兼相爱。这里的兼爱可理解为包容关怀，不应被简化成取消一切关系和差异。",
+      "text": "若使天下兼相爱，爱人若爱其身。",
+      "background": "依维基文库《墨子·兼爱上》节录并转为简体。《墨子》是墨家文本总集，本条目表示思想传统关联，不宣称此句由墨翟亲笔写成。",
+      "notes": [
+        "墨家以公共福祉论证兼爱，也把非攻理解为谴责侵略，而不是否定一切防卫。",
+        "文本提出规范主张，不等于某个诸侯国已经照此实行。"
+      ],
+      "questions": [
+        "“爱人若爱其身”试图解决什么样的社会问题？",
+        "为什么墨家既反对侵略，又会研究防御战争？"
+      ],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "按现代普通话合成朗读，不宣称复原战国语音。"
+        ]
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-mozi-jianai",
+        "sep-mohism"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "britannica-spring",
+      "title": "Britannica · Spring and Autumn period",
+      "url": "https://www.britannica.com/event/Spring-and-Autumn-Period",
+      "license": "仅作事实核对、转述与出版方链接，不复制文章或图片",
+      "note": "前770—前476、诸侯竞争与周王室权威下降，以及《春秋》前722—前479的记事范围；只采用署名正文。"
+    },
+    {
+      "id": "britannica-warring",
+      "title": "Britannica · Warring States",
+      "url": "https://www.britannica.com/event/Warring-States",
+      "license": "仅作事实核对、转述与出版方链接，不复制文章或图片",
+      "note": "前475—前221、强国竞争、思想发展及秦统一；只采用署名正文。"
+    },
+    {
+      "id": "britannica-zhou",
+      "title": "Britannica · Zhou dynasty",
+      "url": "https://www.britannica.com/topic/Zhou-dynasty",
+      "license": "仅作事实核对、转述与出版方链接，不复制文章或图片",
+      "note": "东周与春秋战国分期、东周至前256的边界提示；只采用署名正文。"
+    },
+    {
+      "id": "sep-confucius",
+      "title": "Stanford Encyclopedia of Philosophy · Confucius",
+      "url": "https://plato.stanford.edu/entries/confucius/",
+      "license": "仅作事实核对、转述与链接，不复制全文；正文依 SEP 版权条款",
+      "note": "孔子传统生卒年、早期文本呈现的多样性及《论语》编纂讨论。"
+    },
+    {
+      "id": "sep-mohism",
+      "title": "Stanford Encyclopedia of Philosophy · Mohism",
+      "url": "https://plato.stanford.edu/entries/mohism/",
+      "license": "仅作事实核对、转述与链接，不复制全文；正文依 SEP 版权条款",
+      "note": "墨子约前430年活跃、籍贯不详、宋大夫文献线索，以及兼爱、非攻、尚贤与节用。"
+    },
+    {
+      "id": "wikisource-lunyu-xueer",
+      "title": "《论语·学而第一》（维基文库转录）",
+      "url": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E/%E5%AD%B8%E8%80%8C%E7%AC%AC%E4%B8%80",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；短章按公有领域使用",
+      "note": "首章原文与“说”字；转录便于核对，不替代正式校勘本。"
+    },
+    {
+      "id": "wikisource-mozi-jianai",
+      "title": "《墨子·兼爱上》（维基文库转录）",
+      "url": "https://zh.wikisource.org/wiki/%E5%A2%A8%E5%AD%90/%E5%85%BC%E6%84%9B%E4%B8%8A",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；短句按公有领域使用",
+      "note": "“若使天下兼相爱，爱人若爱其身”原文；用于文本核对而非证明单句作者。"
+    }
+  ]
+}

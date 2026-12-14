@@ -1,0 +1,222 @@
+{
+  "id": "western-zhou",
+  "name": "西周",
+  "displayYears": "前1046—前771",
+  "start": -1046,
+  "end": -771,
+  "summary": {
+    "child": "西周建立后，周王通过分封在各地建立诸侯国，让亲族、功臣等帮助维系政治网络。诸侯国不是今天的省。青铜器上的铭文还记录训诰、赏赐和土地转让，让我们能读到当时人选择留下的重要事情。",
+    "adult": "西周以前1046—前771为常用展示口径，但周始年历史上曾有不同推算。分封是伴随征服、再封与地方发展形成的广域政治网络，不是现代行政区划，也不能与欧洲封建制简单等同。《史记》、诸侯国遗址、铜器铭文与科学测年可以互证；铭文同时具有纪念和颂功立场，不能当作无条件中立的行政数据库。"
+  },
+  "map": {
+    "src": "schematic",
+    "alt": "镐京、曲阜、琉璃河与雒邑的非精确地点示意，不画西周历史边界",
+    "caption": "主地图只显示政治网络与考古研究涉及的现代地理参照点，不绘制西周疆域、诸侯国界、分封路线或遗址范围。地点之间没有精确连线；本图为非精确示意，不用于边界判断。",
+    "credit": "本项目依据已核验地点资料生成的非精确示意，无外部地图图片或边界数据；坐标只作现代地理参照。"
+  },
+  "locations": [
+    {
+      "id": "haojing",
+      "name": "镐京（区域参照）",
+      "modernName": "今陕西西安西部、沣河一带",
+      "coordinates": [
+        108.75,
+        34.23
+      ],
+      "approximate": true,
+      "note": "西周政治中心的现代区域参照，不是宫城、城址或前771年事件的精确定位。"
+    },
+    {
+      "id": "qufu",
+      "name": "曲阜（鲁国文献关联地）",
+      "modernName": "今山东曲阜一带",
+      "coordinates": [
+        116.99,
+        35.6
+      ],
+      "approximate": true,
+      "note": "《史记》所记周公旦受封地的现代参照；不据此证明周公长期居鲁，也不表示鲁国边界。"
+    },
+    {
+      "id": "liulihe",
+      "name": "琉璃河遗址",
+      "modernName": "今北京房山琉璃河一带",
+      "coordinates": [
+        116.03,
+        39.61
+      ],
+      "approximate": true,
+      "note": "西周燕国研究的重要遗址参照点，不表示燕城或燕国的精确范围。"
+    },
+    {
+      "id": "luoyi",
+      "name": "雒邑（区域参照）",
+      "modernName": "今河南洛阳一带",
+      "coordinates": [
+        112.45,
+        34.62
+      ],
+      "approximate": true,
+      "note": "周代东部政治中心与平王东迁叙事的现代区域参照，不表示城址精确边界。"
+    }
+  ],
+  "events": [
+    {
+      "id": "wu-enfeoffment",
+      "title": "武王克商与封邦建国",
+      "dateLabel": "西周初年；前1046为常见克商综合断代",
+      "summary": "《史记》记武王克商后封诸侯，包括齐、鲁、燕等；受封者包括亲族、功臣和前代圣王之后，并非只封同姓。分封是政治网络，不是现代省县。",
+      "detail": "前1046是常见综合断代，周始年曾有不同推算。制度并非一日完成且各地完全同式，具体封国始封者、地点与年代仍需逐项核查。",
+      "locations": [
+        "haojing",
+        "qufu",
+        "liulihe"
+      ],
+      "people": [
+        "zhou-wuwang",
+        "zhou-gong"
+      ],
+      "sources": [
+        "shiji-4",
+        "britannica-zhou"
+      ]
+    },
+    {
+      "id": "yan-liulihe",
+      "title": "燕国与琉璃河遗址的多证据互证",
+      "dateLabel": "西周早期；测年结果为概率估计",
+      "summary": "琉璃河遗址、铜器铭文与《史记》燕分封记载可互相参照，展示后世文献、遗址、当时文字和科学测年怎样组成证据链。",
+      "detail": "Cambridge论文对M1902安葬日期给出前1045—前1010的主要概率分布，并将燕国形成置于墓主死亡之前；这不是铭文直接记录的公历年，也不是精确始封日。",
+      "locations": [
+        "liulihe"
+      ],
+      "people": [],
+      "sources": [
+        "cambridge-yan-dating",
+        "shiji-4"
+      ]
+    },
+    {
+      "id": "zhou-eastward",
+      "title": "前771年变局与平王东迁",
+      "dateLabel": "前771年镐京变局；前770年平王东迁",
+      "start": -771,
+      "end": -770,
+      "summary": "前771年周幽王被杀是西周结束的通常叙事，次年平王迁往雒邑，进入东周。东周王室仍延续到前256年，不能与战国前221年的结束混为一谈。",
+      "detail": "《史记》的烽火等故事细节应与基本政治变局分开审视；本包只采用分期和东迁主线，不把每个文学化细节当作独立事实。",
+      "locations": [
+        "haojing",
+        "luoyi"
+      ],
+      "people": [],
+      "sources": [
+        "shiji-4",
+        "britannica-zhou"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "zhou-wuwang",
+      "name": "周武王",
+      "lifespan": "生卒年不详；西周初年",
+      "roles": "后世文献中的克商与西周建国君主",
+      "summary": "《史记·周本纪》记其克商、封诸侯及与周公旦等的关系。前1046是常见综合断代，牧野誓师等具体言辞仍属于后世史书叙事，不能当作现场录音。",
+      "locations": [
+        "haojing"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-4",
+        "britannica-zhou"
+      ]
+    },
+    {
+      "id": "zhou-gong",
+      "name": "周公旦",
+      "lifespan": "生卒年不详；西周初年",
+      "roles": "周廷辅政者；《史记》所记鲁之受封者",
+      "summary": "《史记》记其辅佐武王、受封于曲阜而称鲁，并记其在武王死后继续参与周廷政治。曲阜只是文献关联地点，不等于证明他长期居鲁；具体事迹仍需区分后世文献与同时代铭文。",
+      "locations": [
+        "haojing",
+        "qufu"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-4"
+      ]
+    }
+  ],
+  "works": [
+    {
+      "id": "maogong-ding",
+      "title": "毛公鼎铭文",
+      "kind": "inscribed-bronze",
+      "summary": "国立故宫博物院介绍其铭文全长五百字，前段为周宣王对毛公的训诰，后段记赏赐。它能帮助研究西周晚期政治语言，也带有纪念、颂功与传之后世的目的。",
+      "text": null,
+      "background": "本包转述馆方内容，不自行伪造古文字释文。铭文是重要同时代材料，但不是无条件中立的现场记录，具体断代与释读仍需专业校核。",
+      "notes": [
+        "训诰与赏赐呈现周王和臣属的政治关系，也服务于铸器者希望保存的叙述。",
+        "铭文内容与器物年代、出土地点和流传经历应一起考察。"
+      ],
+      "questions": [
+        "为什么训诰和赏赐会被铸在一件礼器上？",
+        "纪念与颂功的目的会怎样影响我们使用这段铭文？"
+      ],
+      "locations": [],
+      "sources": [
+        "npm-classics-1"
+      ]
+    },
+    {
+      "id": "san-shi-pan",
+      "title": "散氏盘铭文",
+      "kind": "inscribed-bronze",
+      "summary": "馆方介绍盘面350字铭文记夨国与散国之间的土地转让，详列土地范围及参与履勘官员。它展示铭文可保存土地与政治关系信息，同时也服务于铸器一方的纪念立场。",
+      "text": null,
+      "background": "国立故宫博物院用于核对铭文字数、土地范围与履勘官员等内容。本包不把铭文中的范围直接转画成精确历史地块边界。",
+      "notes": [
+        "土地转让记录仍是有立场的铸器文本，不是现代中立地籍数据库。",
+        "古地名和勘界记录需要专业释读，本包不生成未经核验的边界坐标。"
+      ],
+      "questions": [
+        "这篇铭文为什么既像土地记录，又像一件纪念文本？",
+        "要把它转成历史地图，还缺少哪些地理和考古信息？"
+      ],
+      "locations": [],
+      "sources": [
+        "npm-classics-1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "shiji-4",
+      "title": "《史记》卷四·周本纪（维基文库转录）",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7004",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅作核对与链接",
+      "note": "武王克商、齐鲁燕等分封与平王东迁叙事；属于后世史书，不冒充西周当时档案。"
+    },
+    {
+      "id": "britannica-zhou",
+      "title": "Britannica · Zhou dynasty",
+      "url": "https://www.britannica.com/topic/Zhou-dynasty",
+      "license": "仅作事实核对、转述与出版方链接，不复制文章或图片",
+      "note": "周前1046—前256、西周与东周分期、周始年曾有争议及诸侯网络变化；只采用署名正文。"
+    },
+    {
+      "id": "npm-classics-1",
+      "title": "国立故宫博物院 · 经典巡礼 I（散氏盘、毛公鼎）",
+      "url": "https://www.npm.gov.tw/Articles.aspx?sno=04012814&l=1",
+      "license": "仅作事实核对、转述与博物馆链接，不复制图像；页面素材依馆方条款",
+      "note": "散氏盘土地转让与履勘记录，毛公鼎训诰、赏赐及五百字铭文。"
+    },
+    {
+      "id": "cambridge-yan-dating",
+      "title": "Cambridge Core · A modeling radiocarbon dating for the founding of Yan Vassal State in Western Zhou Dynasty",
+      "url": "https://www.cambridge.org/core/journals/radiocarbon/article/modeling-radiocarbon-dating-for-the-founding-of-yan-vassal-state-in-western-zhou-dynasty/96830E2A91E074C57A82458A58380DEF",
+      "license": "仅作研究核对、转述与链接；文章与图表依出版方条款，不复制图表",
+      "note": "琉璃河、燕国铭文与贝叶斯测年；年代结论保留概率性质，不改写为精确始封日。"
+    }
+  ]
+}

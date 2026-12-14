@@ -116,7 +116,7 @@ export async function install(app) {
     if (combat) {
       const st = v.state;
       const who = combat.attacker ? "我方单位" : (combat.type === "cityCaptured" ? "" : "敌方");
-      if (combat.type === "cityCaptured") app.ui.toast("占领城市成功！");
+      if (combat.type === "cityCaptured") app.ui.toast("占领城市成功！", 4500);
       else if (combat.type === "unitKilled") app.ui.toast((combat.attacker ? "我方单位被消灭" : "敌方单位被消灭"));
       else app.ui.toast(who + ("受损 -" + combat.damage + " HP") + (combat.repelled ? "（被城墙击退）" : ""));
     }

@@ -1,0 +1,195 @@
+{
+  "id": "republic",
+  "name": "中华民国",
+  "displayYears": "1912—1949（大陆时期）",
+  "start": 1912,
+  "end": 1949,
+  "summary": {
+    "child": "辛亥革命后，中华民国成立。城市、学校和报刊带来了许多新思想，鲁迅也用小说提醒人们反思社会。这个时代有探索和创造，也有战争与困难，不能只记住英雄的名字。",
+    "adult": "中华民国大陆时期（1912—1949）经历了制度转型、军阀政治、思想文化运动、战争与社会变迁。本包以 1912 年建国与 1919 年五四运动为入口，同时呈现现代化探索和复杂局势，不把历史简化成单线进步叙事。"
+  },
+  "map": {
+    "src": "schematic",
+    "alt": "民国时期地点示意，非逐年政治控制图",
+    "caption": "主地图展示南京、北京、上海等历史地点，不把民国不同时期的军阀、抗战或内战控制范围画成一张固定版图。",
+    "credit": "非精确地点示意；历史政权控制范围随时间变化，需分事件说明。",
+    "link": "https://www.britannica.com/place/China"
+  },
+  "locations": [
+    {
+      "id": "nanjing",
+      "name": "南京",
+      "modernName": "今江苏南京",
+      "coordinates": [
+        118.78,
+        32.06
+      ],
+      "approximate": true,
+      "note": "民国初年重要政治地点，现代坐标仅作参照。"
+    },
+    {
+      "id": "beijing",
+      "name": "北京",
+      "modernName": "今北京",
+      "coordinates": [
+        116.39,
+        39.9
+      ],
+      "approximate": true,
+      "note": "五四运动与1949年开国大典相关地点。"
+    },
+    {
+      "id": "shanghai",
+      "name": "上海",
+      "modernName": "今上海",
+      "coordinates": [
+        121.47,
+        31.23
+      ],
+      "approximate": true,
+      "note": "鲁迅与近现代文化、出版和城市历史相关地点。"
+    }
+  ],
+  "events": [
+    {
+      "id": "xinhai-republic",
+      "title": "辛亥革命与中华民国建立",
+      "dateLabel": "1911—1912 年",
+      "start": 1911,
+      "end": 1912,
+      "summary": "1911 年革命推动清朝灭亡，1912 年中华民国成立。共和制度的建立并不意味着军阀、战争与社会问题立即消失。",
+      "detail": "Britannica 的孙中山年表把革命、临时政府与后续政治斗争分开叙述。教学中不能把“革命成功”写成此后一直和平统一，也不能把复杂政治变化只归功于一个人。",
+      "locations": [
+        "nanjing"
+      ],
+      "people": [
+        "sun-yat-sen"
+      ],
+      "sources": [
+        "sun-yat-sen",
+        "sun-revolution-1911"
+      ]
+    },
+    {
+      "id": "may-fourth",
+      "title": "五四运动",
+      "dateLabel": "1919 年 5 月 4 日及前后",
+      "start": 1919,
+      "end": 1919,
+      "summary": "北京学生举行示威，抗议巴黎和会相关决定。五四运动也促进了民族意识、社会改革和新文化传播，不能只记成一个日期。",
+      "detail": "Britannica 记载 1919 年 5 月 4 日来自 13 所学校的 3000 多名学生在北京示威。新文化运动、学生行动和后来政治社会变化互相关联，但不应把不同人物的参与程度写得完全一致。",
+      "locations": [
+        "beijing"
+      ],
+      "people": [
+        "lu-xun"
+      ],
+      "sources": [
+        "may-fourth"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "sun-yat-sen",
+      "name": "孙中山",
+      "lifespan": "1866—1925",
+      "roles": "革命家、政治人物",
+      "summary": "孙中山是辛亥革命的重要人物之一。他的革命活动、临时政府角色与后续政治斗争需要分阶段理解，不能代替所有参与者的贡献。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "sun-yat-sen",
+        "sun-revolution-1911"
+      ]
+    },
+    {
+      "id": "lu-xun",
+      "name": "鲁迅",
+      "lifespan": "1881—1936",
+      "roles": "作家、评论家，原名周树人",
+      "summary": "鲁迅以小说、杂文等反思传统与现代社会。《狂人日记》等作品可以帮助学生理解文学如何参与社会问题，而不是只背“文学家”称号。",
+      "locations": [
+        "shanghai"
+      ],
+      "works": [
+        "kuangren-riji"
+      ],
+      "sources": [
+        "britannica-luxun",
+        "kuangren-wikisource"
+      ]
+    }
+  ],
+  "works": [
+    {
+      "id": "kuangren-riji",
+      "title": "狂人日记",
+      "authorId": "lu-xun",
+      "kind": "literature",
+      "summary": "鲁迅以“狂人”的视角揭示礼教“吃人”的问题。阅读时可以讨论叙述者、象征和社会批判，不必把每个句子都当成作者本人的生活记录。",
+      "text": "某君昆仲。今隐其名，皆余昔日在中学校时良友；分隔多年，消息渐阙。",
+      "background": "以维基文库原文为核对入口。原文保留繁体字形与历史语言风格，页面展示节选，不改写成现代故事。",
+      "notes": [
+        "“某君昆仲”是作品开头，不宜被解释成真实历史人物姓名。",
+        "作品的“狂人”是文学叙述者，不是作者医学诊断。"
+      ],
+      "questions": [
+        "为什么作者选择“狂人”而不是普通旁观者来观察社会？",
+        "文学作品中的“吃人”与现实生活中的真实事件应该怎样区分？"
+      ],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "按现代普通话朗读，保留原作语言风格，不把古文改写成现代口语。"
+        ]
+      },
+      "locations": [
+        "shanghai"
+      ],
+      "sources": [
+        "kuangren-wikisource",
+        "britannica-luxun"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "sun-yat-sen",
+      "title": "Britannica · Sun Yat-sen",
+      "url": "https://www.britannica.com/biography/Sun-Yat-sen",
+      "license": "仅作事实核对与链接",
+      "note": "孙中山生平、革命活动与后续政治经历。"
+    },
+    {
+      "id": "sun-revolution-1911",
+      "title": "Britannica · Sun Yat-sen: The revolution of 1911",
+      "url": "https://www.britannica.com/biography/Sun-Yat-sen/The-revolution-of-1911#ref6989",
+      "license": "仅作事实核对与链接",
+      "note": "1911 年革命与后续政治斗争。"
+    },
+    {
+      "id": "may-fourth",
+      "title": "Britannica · May Fourth Movement",
+      "url": "https://www.britannica.com/event/May-Fourth-Movement",
+      "license": "仅作事实核对与链接",
+      "note": "1919 年 5 月 4 日学生示威及运动背景。"
+    },
+    {
+      "id": "britannica-luxun",
+      "title": "Britannica · Lu Xun",
+      "url": "https://www.britannica.com/biography/Lu-Xun",
+      "license": "仅作事实核对与链接",
+      "note": "鲁迅原名、生卒年及《狂人日记》等作品。"
+    },
+    {
+      "id": "kuangren-wikisource",
+      "title": "维基文库·狂人日记",
+      "url": "https://zh.wikisource.org/wiki/%E7%8B%82%E4%BA%BA%E6%97%A5%E8%A8%98",
+      "license": "鲁迅原著为公有领域；维基文库编辑贡献按其许可",
+      "note": "原文开头与版本核对。"
+    }
+  ]
+}

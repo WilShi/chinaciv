@@ -1,0 +1,202 @@
+{
+  "id": "western-han",
+  "name": "西汉",
+  "displayYears": "前202—公元9",
+  "start": -202,
+  "end": 9,
+  "summary": {
+    "child": "刘邦在前202年称帝，这是本内容包采用的西汉起点。长安、张骞的远行和司马迁的《史记》能帮助我们认识西汉；9年王莽建立新朝后，西汉结束。",
+    "adult": "西汉（前202—9）以刘邦称帝为起点，另有从前206年汉王国算起的概览口径，二者不能混写。汉与匈奴、南越等政权和人群并立，控制范围随战争、外交与交通而变化；张骞出使带来远方知识，但不等于一条固定的“丝绸之路”在某一年突然开通。9—23年的新朝另列，不能并入西汉。"
+  },
+  "map": {
+    "src": "assets/history/western-han-195.png",
+    "alt": "汉高祖十二年前195年郡国并行示意图",
+    "caption": "前195年郡国并行断面：10个王国与中央直辖15个郡。不是汉武帝时期或西汉极盛，不能把诸侯王国与中央直辖郡统一理解为现代直属领土。",
+    "credit": "Esiymbro / Wikimedia Commons，CC BY-SA 4.0；原图未修改。边界依据周振鹤《西汉政区地理》（1987）第11—15页。",
+    "link": "https://commons.wikimedia.org/wiki/File:Han_dynasty_Kingdoms_195_BC.png"
+  },
+  "locations": [
+    {
+      "id": "changan",
+      "name": "长安",
+      "modernName": "今陕西西安一带",
+      "coordinates": [
+        108.9,
+        34.3
+      ],
+      "approximate": true,
+      "note": "西汉重要都城；坐标是现代城市级参照，不是汉长安城宫殿或城垣定位。"
+    },
+    {
+      "id": "longxi",
+      "name": "陇西",
+      "modernName": "今甘肃东南部陇西一带（区域参照）",
+      "coordinates": [
+        104.6,
+        35.3
+      ],
+      "approximate": true,
+      "note": "《史记》称张骞等“俱出陇西”；这里只作区域示意，不标具体出发门、路线或郡界。"
+    }
+  ],
+  "events": [
+    {
+      "id": "western-han-founded",
+      "title": "刘邦称帝与西汉开端",
+      "dateLabel": "前202年",
+      "start": -202,
+      "end": -202,
+      "summary": "刘邦在前202年称帝，本包以此作为西汉起点，并以长安为这一时期的重要都城。",
+      "detail": "Britannica的汉史正文明确给出刘邦前202年称帝，同时说明汉史另有前206或前202年的起算方式。本包采用年表规定的前202年，不把汉王国建立、称帝和长安宫殿营建混成同一天，也不宣称前202年各地已经统一。",
+      "locations": [
+        "changan"
+      ],
+      "people": [],
+      "sources": [
+        "britannica-han-transition"
+      ]
+    },
+    {
+      "id": "zhangqian-first-mission",
+      "title": "张骞第一次出使西域",
+      "dateLabel": "前138年出发，约前126年归汉",
+      "start": -138,
+      "end": -126,
+      "summary": "汉武帝派张骞联络月氏。张骞被匈奴扣留后仍继续西行，多年后归汉，带回有关中亚诸地的知识。",
+      "detail": "Britannica给出前138年出发和历时13年的口径，《史记·大宛列传》也记“去十三岁”。归汉年据此标作约前126年；原文明说“竟不能得月氏要领”，所以不能把出使写成成功缔结军事同盟，更不能写成此前各地全无往来。",
+      "locations": [
+        "changan",
+        "longxi"
+      ],
+      "people": [
+        "wudi",
+        "zhang-qian"
+      ],
+      "sources": [
+        "britannica-zhangqian",
+        "shiji-123"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "wudi",
+      "name": "汉武帝（刘彻）",
+      "lifespan": "前156—前87",
+      "roles": "西汉皇帝",
+      "summary": "前141年即位，张骞出使发生在其统治时期。评价其统治既要讨论制度与对外关系，也要考察战争、财政和社会代价，不能只用“开疆拓土”概括。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-wudi",
+        "britannica-zhangqian"
+      ]
+    },
+    {
+      "id": "zhang-qian",
+      "name": "张骞",
+      "lifespan": "生年不详—前114",
+      "roles": "汉使、旅行者",
+      "summary": "奉汉武帝之命出使月氏，经历扣留和远行后归汉，其报告成为《史记》认识西域的重要材料。所核来源没有给出可确定的生年，本包不补猜。",
+      "locations": [
+        "changan",
+        "longxi"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-zhangqian",
+        "shiji-123"
+      ]
+    },
+    {
+      "id": "si-ma-qian",
+      "name": "司马迁",
+      "lifespan": "约前145—约前87（生卒均为约年）",
+      "roles": "史学家、《史记》编撰者",
+      "summary": "以《史记》保存上古至汉代的历史叙述。本包选用卷123理解张骞，同时把生卒年标作约年；采用百科署名正文的约前145、约前87口径，不强行定成精确年份。",
+      "locations": [
+        "changan"
+      ],
+      "works": [
+        "shiji-dawan"
+      ],
+      "sources": [
+        "britannica-simaqian",
+        "shiji-123"
+      ]
+    }
+  ],
+  "works": [
+    {
+      "id": "shiji-dawan",
+      "title": "史记·大宛列传",
+      "authorId": "si-ma-qian",
+      "kind": "document",
+      "summary": "《史记》卷123保存张骞出使及其报告远方诸国的叙述，是研究汉代地理知识与对外关系的重要文献。",
+      "text": "张骞，汉中人。建元中为郎。",
+      "background": "摘《史记》卷123首句，按简体转写。原文既说张骞“身所至”之地，也说“传闻”诸国，不能把全部描述当成同等可靠的亲历记录或现代测绘。",
+      "notes": [
+        "“凿空”是理解张骞的重要史学词语，但不等于此前无人往来。",
+        "原文关于远方诸国的材料含传闻，需要区分旅行经历、报告与后世编纂。"
+      ],
+      "questions": [
+        "原文怎样区分张骞亲自到过与听来的地方？",
+        "为什么一次未达成结盟目标的出使仍可能带来重要知识？"
+      ],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "按现代普通话朗读，不宣称恢复汉代语音。"
+        ]
+      },
+      "locations": [
+        "changan",
+        "longxi"
+      ],
+      "sources": [
+        "shiji-123",
+        "britannica-simaqian",
+        "britannica-zhangqian"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "britannica-han-transition",
+      "title": "Britannica · history of China · The Han dynasty / Dong (Eastern) Han",
+      "url": "https://www.britannica.com/topic/history-of-China/The-first-historical-dynasty-the-Shang",
+      "license": "仅作事实核对、转述与原文出版方链接，不复制文章或图片",
+      "note": "前202年称帝、前206／前202起算差异、新与东汉的接续及竞争政权。"
+    },
+    {
+      "id": "britannica-wudi",
+      "title": "Britannica · Wudi",
+      "url": "https://www.britannica.com/biography/Wudi-emperor-of-Han-dynasty",
+      "license": "仅作事实核对、转述与原文出版方链接，不复制文章",
+      "note": "汉武帝前156—前87、前141年即位。"
+    },
+    {
+      "id": "britannica-zhangqian",
+      "title": "Britannica · Zhang Qian",
+      "url": "https://www.britannica.com/biography/Zhang-Qian",
+      "license": "仅作事实核对、转述与原文出版方链接，不复制文章",
+      "note": "张骞卒年前114、前138年出使与13年旅程；未给确定生年。"
+    },
+    {
+      "id": "britannica-simaqian",
+      "title": "Britannica · Sima Qian",
+      "url": "https://www.britannica.com/biography/Sima-Qian",
+      "license": "仅作事实核对、转述与原文出版方链接，不复制文章或图片",
+      "note": "司马迁与《史记》；采用署名正文约前145、约前87，保留约年性质，不采用自动问答作独立证据。"
+    },
+    {
+      "id": "shiji-123",
+      "title": "《史记》卷一百二十三·大宛列传",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7123",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；短句按公有领域使用",
+      "note": "张骞首句、出陇西、13年、未达结盟目的以及亲历／传闻之别。"
+    }
+  ]
+}

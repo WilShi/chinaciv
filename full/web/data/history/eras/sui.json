@@ -1,0 +1,359 @@
+{
+  "id": "sui",
+  "name": "隋",
+  "displayYears": "581—618",
+  "start": 581,
+  "end": 618,
+  "summary": {
+    "child": "隋朝在581年建立，589年灭陈，结束南北朝的长期分立。你可以沿着长安／大兴、洛阳、建邺和江都认识它，也可以想想：把河道连接起来为什么既方便运输，又需要很多人付出劳动？",
+    "adult": "隋（581—618）的内容同时呈现统一过程、制度整合、运河体系、音韵学与速亡。581年建国不等于当年已经统一；589年灭陈也不意味着整合在一年完成。运河是不同时期修建、连接和改造的水道体系，《切韵》原书不存，战争数字与人物叙述也需区分史书记载、号称和现代解释。"
+  },
+  "map": {
+    "src": "schematic",
+    "alt": "隋代都城与运河关联地点的非精确文字示意，不含历史边界",
+    "caption": "src=schematic：目前未采用可核对且许可清晰的隋代单年疆域图。地点坐标只作现代地理参照，不能据此推断581、589或618年的疆域，也不表示运河精确路线。",
+    "credit": "本项目非精确示意，无外部地图素材或外部地图许可；不表示历史边界、面积或同一时点控制范围。"
+  },
+  "locations": [
+    {
+      "id": "changan-daxing",
+      "name": "长安／大兴",
+      "modernName": "今陕西西安一带",
+      "coordinates": [
+        108.9,
+        34.3
+      ],
+      "approximate": true,
+      "note": "581年即位与隋代都城建设的地理参照；汉长安旧址与隋大兴城不能混作同一精确城址，现代坐标不表示城界。"
+    },
+    {
+      "id": "jianye",
+      "name": "建邺（建康）",
+      "modernName": "今江苏南京一带",
+      "coordinates": [
+        118.8,
+        32.06
+      ],
+      "approximate": true,
+      "note": "589年陈朝都城相关地点；现代城市中心只作参照，不表示攻城路线或宫城位置。"
+    },
+    {
+      "id": "luoyang",
+      "name": "洛阳",
+      "modernName": "今河南洛阳一带",
+      "coordinates": [
+        112.45,
+        34.62
+      ],
+      "approximate": true,
+      "note": "隋炀帝东都相关地点；坐标不表示隋洛阳城的具体考古范围。"
+    },
+    {
+      "id": "zhuojun",
+      "name": "涿郡",
+      "modernName": "今北京一带，古今政区不重合",
+      "coordinates": [
+        116.4,
+        39.9
+      ],
+      "approximate": true,
+      "note": "运河北方区域与612年军队集结的地理参照；不表示隋涿郡边界或永济渠精确终点。"
+    },
+    {
+      "id": "jiangdu",
+      "name": "江都",
+      "modernName": "今江苏扬州一带",
+      "coordinates": [
+        119.4,
+        32.4
+      ],
+      "approximate": true,
+      "note": "隋炀帝后期活动及618年被杀的相关地点；现代坐标仅作参照。"
+    },
+    {
+      "id": "linzhang",
+      "name": "魏郡临漳",
+      "modernName": "今河北临漳一带，古今政区不重合",
+      "coordinates": [
+        114.62,
+        36.35
+      ],
+      "approximate": true,
+      "note": "《全隋文》陆法言小传所记籍贯参照，不据此推定《切韵》的成书地点或其全部活动轨迹。"
+    }
+  ],
+  "events": [
+    {
+      "id": "sui-founded",
+      "title": "隋朝建立，但南北尚未统一",
+      "dateLabel": "581年（开皇元年）",
+      "start": 581,
+      "end": 581,
+      "summary": "杨坚接受北周禅让，即皇帝位，建立隋朝并改元开皇。此时南方陈朝仍在，不能把581年写成南北已经统一。",
+      "detail": "《隋书》卷一记开皇元年二月甲子即位；Britannica另给出公历3月4日。本包以年份为主，不自行混算干支、农历和公历日期。",
+      "locations": [
+        "changan-daxing"
+      ],
+      "people": [
+        "yang-jian"
+      ],
+      "sources": [
+        "suishu-1",
+        "britannica-wendi",
+        "britannica-sui"
+      ]
+    },
+    {
+      "id": "sui-chen-reunification",
+      "title": "灭陈与南北统一",
+      "dateLabel": "589年（开皇九年）",
+      "start": 589,
+      "end": 589,
+      "summary": "隋军攻入建邺，俘陈后主，陈朝灭亡，南北朝主要政权的分立局面结束；此后南方仍有反抗与整合过程。",
+      "detail": "《隋书》卷二记韩擒虎进师入建邺、获陈主叔宝。这里的“统一”指主要南北政权归一，不表示社会、制度与文化差异在一年消失。",
+      "locations": [
+        "jianye"
+      ],
+      "people": [
+        "yang-jian",
+        "yang-guang"
+      ],
+      "sources": [
+        "suishu-2",
+        "britannica-china-sui"
+      ]
+    },
+    {
+      "id": "sui-canal-integration",
+      "title": "运河体系的分段营建与连接",
+      "dateLabel": "608年与610年等节点；并非单一工程",
+      "start": 608,
+      "end": 610,
+      "summary": "隋炀帝时期多次开凿、疏浚和连接河道。所核现代条目明确列出608、610年节点，这些工程与更早渠道共同构成水运体系。",
+      "detail": "UNESCO指出渠道从公元前5世纪起分段修建，7世纪隋代首次作为帝国统一交通体系来构想，后世又持续维护和改道。这里不写“隋炀帝一年内建成今天的大运河”，也不把608—610当作所有河段的严格起讫。",
+      "locations": [
+        "zhuojun"
+      ],
+      "people": [
+        "yang-guang"
+      ],
+      "sources": [
+        "unesco-grand-canal",
+        "britannica-yangdi",
+        "britannica-sui"
+      ]
+    },
+    {
+      "id": "sui-wars-collapse",
+      "title": "高句丽战争、叛乱与隋的崩溃",
+      "dateLabel": "612—618年（战争与崩溃过程）",
+      "start": 612,
+      "end": 618,
+      "summary": "对高句丽的多次战争、工程负担与各地叛乱相互交织。618年炀帝在江都被杀，通常作为隋亡的重要标志，不宜把崩溃归结为单一原因。",
+      "detail": "Britannica将三次远征列为612—614年。《隋书》卷四既记总兵数，又记“号二百万”，说明号称数字不应直接当精确统计；本包不据此计算伤亡或全国人口损失。",
+      "locations": [
+        "zhuojun",
+        "jiangdu"
+      ],
+      "people": [
+        "yang-guang"
+      ],
+      "sources": [
+        "suishu-4",
+        "britannica-yangdi",
+        "britannica-sui"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "yang-jian",
+      "name": "杨坚",
+      "lifespan": "541—604",
+      "roles": "隋文帝，隋朝建立者",
+      "summary": "北周重臣，581年建立隋朝，589年灭陈后完成主要统一过程，并推动行政和法律整合。关于其死亡与杨广的关系，史料和后世叙述需辨析，本包不写成无争议结论。",
+      "locations": [
+        "changan-daxing",
+        "jianye"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-wendi",
+        "britannica-china-sui",
+        "suishu-1"
+      ]
+    },
+    {
+      "id": "yang-guang",
+      "name": "杨广",
+      "lifespan": "569—618",
+      "roles": "隋炀帝",
+      "summary": "在位期间营建东都、推动运河工程并多次发动对高句丽战争。运河的长期作用与当时社会代价应同时讨论，不能只贴一个“功”或“过”的标签。",
+      "locations": [
+        "luoyang",
+        "zhuojun",
+        "jiangdu"
+      ],
+      "works": [
+        "sui-canal-network"
+      ],
+      "sources": [
+        "britannica-yangdi",
+        "britannica-sui",
+        "suishu-4"
+      ]
+    },
+    {
+      "id": "lu-fayan",
+      "name": "陆法言",
+      "lifespan": "生卒年未详；可核到开皇年间活动，序署仁寿元年（601）",
+      "roles": "音韵学家，名慈，以字行",
+      "summary": "编纂《切韵》五卷，序文记录南北读音与各家韵书差异的讨论。籍贯材料不等于全部活动轨迹，本包不补写生卒年。",
+      "locations": [
+        "linzhang"
+      ],
+      "works": [
+        "qieyun"
+      ],
+      "sources": [
+        "qieyun-preface",
+        "sicnu-qieyun",
+        "britannica-chinese-languages"
+      ]
+    }
+  ],
+  "works": [
+    {
+      "id": "sui-canal-network",
+      "title": "隋代运河体系（中国大运河的早期整合）",
+      "kind": "achievement",
+      "summary": "隋代把多条既有和新修河道连接为更大规模的运输体系，便利粮食、人员和物资流动，也伴随沉重工程负担。今天列入世界遗产的中国大运河包含后世长期改造的成果，不能视作隋代原样。",
+      "text": null,
+      "background": "UNESCO明确区分早期分段渠道、7世纪隋代体系统合与13世纪后的新阶段；本包不将现代遗产范围或现代水道图冒充隋代地图。",
+      "notes": [
+        "地点只列相关区域，不绘制未经核对的完整路线。",
+        "长期运输价值与短期社会代价可以同时成立，不构成二选一。"
+      ],
+      "questions": [
+        "为什么今天的大运河不能直接当作隋代运河的原样？",
+        "评价运河工程时，运输收益、劳役负担和后世改造分别需要哪些证据？"
+      ],
+      "locations": [
+        "zhuojun"
+      ],
+      "sources": [
+        "unesco-grand-canal",
+        "britannica-yangdi"
+      ]
+    },
+    {
+      "id": "qieyun",
+      "title": "切韵",
+      "authorId": "lu-fayan",
+      "kind": "document",
+      "summary": "陆法言于601年完成的韵书，用分类和注音帮助读者处理经典诵读中的字音。原书不存，今天主要通过残卷、传写本、后世增订本和序文研究，不能把《广韵》直接当作601年原本。",
+      "text": null,
+      "background": "《全隋文》所收《切韵序》末署“于时岁次辛酉，大隋仁寿元年”，并注明出自宋本《广韵》。这证明序文有后世传承路径，不等于《切韵》原书完整留存。",
+      "notes": [
+        "韵书提供的是分类与读书音证据，不直接等于各地日常口语的完整实录。",
+        "残卷、传写本、增订本和序文各有不同证明范围，应分别说明。",
+        "本包只提供自撰概述与可复核链接，不复制现代论文或校注。"
+      ],
+      "questions": [
+        "为什么《切韵》原书不存，仍能研究它的内容和音系？",
+        "序文讨论南北读音差异，这是否等于记录了每个人日常说话的方式？"
+      ],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "现代普通话只用于朗读题名和说明，不宣称据《切韵》复原了隋代现场发音。"
+        ]
+      },
+      "locations": [],
+      "sources": [
+        "qieyun-preface",
+        "sicnu-qieyun",
+        "britannica-chinese-languages"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "suishu-1",
+      "title": "《隋书》卷一·高祖本纪上",
+      "url": "https://zh.wikisource.org/wiki/%E9%9A%8B%E6%9B%B8/%E5%8D%B701",
+      "license": "古籍原文公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
+      "note": "已读：开皇元年二月甲子即位、改元等记载。"
+    },
+    {
+      "id": "suishu-2",
+      "title": "《隋书》卷二·高祖本纪下",
+      "url": "https://zh.wikisource.org/wiki/%E9%9A%8B%E6%9B%B8/%E5%8D%B702",
+      "license": "古籍原文公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
+      "note": "已读：开皇九年韩擒虎入建邺、获陈主叔宝等记载。"
+    },
+    {
+      "id": "suishu-4",
+      "title": "《隋书》卷四·炀帝本纪下",
+      "url": "https://zh.wikisource.org/wiki/%E9%9A%8B%E6%9B%B8/%E5%8D%B704",
+      "license": "古籍原文公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
+      "note": "已读：大业八年涿郡集结、辽东战事及兵数／号称数的差别。"
+    },
+    {
+      "id": "britannica-sui",
+      "title": "Britannica · Sui dynasty",
+      "url": "https://www.britannica.com/topic/Sui-dynasty",
+      "license": "未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
+      "note": "已读：581—618、都城、制度、营建与崩溃概览。"
+    },
+    {
+      "id": "britannica-china-sui",
+      "title": "Britannica · China: The Sui dynasty",
+      "url": "https://www.britannica.com/place/China/The-Sui-dynasty",
+      "license": "未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
+      "note": "已读：589年灭陈及后续南方反抗、制度整合。"
+    },
+    {
+      "id": "britannica-wendi",
+      "title": "Britannica · Wendi",
+      "url": "https://www.britannica.com/biography/Wendi-emperor-of-Sui-dynasty",
+      "license": "未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
+      "note": "已读：杨坚541—604、581年即位及统一过程。"
+    },
+    {
+      "id": "britannica-yangdi",
+      "title": "Britannica · Yangdi",
+      "url": "https://www.britannica.com/biography/Yangdi",
+      "license": "未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
+      "note": "已读：杨广569—618、608／610年运河节点、612—614年远征及江都之死。"
+    },
+    {
+      "id": "unesco-grand-canal",
+      "title": "UNESCO World Heritage Centre · The Grand Canal",
+      "url": "https://whc.unesco.org/en/list/1443",
+      "license": "说明文字按页面明示采用CC BY-SA IGO 3.0；图片与地图未使用，许可不当然外推",
+      "note": "已读：早期分段渠道、7世纪隋代体系统合及后世持续改造。"
+    },
+    {
+      "id": "qieyun-preface",
+      "title": "《全隋文》卷二十七所收陆法言《切韵序》",
+      "url": "https://zh.wikisource.org/zh-hant/%E5%85%A8%E9%9A%8B%E6%96%87/%E5%8D%B7%E4%BA%8C%E5%8D%81%E4%B8%83",
+      "license": "古籍原文公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
+      "note": "已读：陆法言小传、南北音韵讨论、《切韵》五卷及仁寿元年署年。"
+    },
+    {
+      "id": "sicnu-qieyun",
+      "title": "仝小琳《论〈切韵〉系韵书体制之流变》（四川师范大学官方PDF）",
+      "url": "https://liter.sicnu.edu.cn/files/636565500227127224/news/638481113181230255.pdf",
+      "license": "现代论文未按开放许可复用；仅概述核对并附官方PDF，不复制全文或图表",
+      "note": "已读：原书早已不存；现存最早材料为唐五代写本、刻本且多为残卷。"
+    },
+    {
+      "id": "britannica-chinese-languages",
+      "title": "Britannica Kids · Chinese languages（学者版）",
+      "url": "https://kids.britannica.com/scholars/article/Chinese-languages/109794?cmpscreen=",
+      "license": "未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
+      "note": "已读：陆法言601年发音词典及其在中古音研究中的作用。"
+    }
+  ]
+}

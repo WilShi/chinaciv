@@ -1,0 +1,616 @@
+{
+  "id": "tang",
+  "name": "唐",
+  "displayYears": "618—907",
+  "start": 618,
+  "end": 907,
+  "summary": {
+    "child": "唐朝建立于 618 年。你可以从长安、洛阳和丝绸之路认识这个时代，也可以读李白、杜甫的诗，看看城市、旅行、战争和人们的生活怎样互相影响。",
+    "adult": "唐（618—907）经历了制度整合、对外交流、盛世叙事与安史之乱后的结构变化。这里不把“盛唐”当作静态标签，而是同时展示统一过程、宗教与旅行、文学传统，以及战争和人口登记口径的复杂性。"
+  },
+  "map": {
+    "src": "assets/history/china-742.svg",
+    "alt": "742 年唐疆域与道级区划示意，西部混合了其他时间资料，不是精确单年边界",
+    "caption": "主体为 742 年道级区划；西部另含高宗都护府及约 750 年资料。仅作示意，不用于面积计算或精确行政归属。",
+    "credit": "Yug / Wikimedia Commons，CC BY-SA 3.0；原图未修改，来源与局限见 assets/history/ATTRIBUTION.md",
+    "link": "https://commons.wikimedia.org/wiki/File:China,_742.svg"
+  },
+  "locations": [
+    {
+      "id": "changan",
+      "name": "长安",
+      "modernName": "今陕西西安一带",
+      "coordinates": [
+        108.9,
+        34.3
+      ],
+      "approximate": true,
+      "note": "唐代重要都城，现代坐标仅作地理参照。"
+    },
+    {
+      "id": "luoyang",
+      "name": "洛阳",
+      "modernName": "今河南洛阳一带",
+      "coordinates": [
+        112.45,
+        34.62
+      ],
+      "approximate": true,
+      "note": "唐代东都，现代坐标仅作地理参照。"
+    },
+    {
+      "id": "chengdu",
+      "name": "成都",
+      "modernName": "今四川成都一带",
+      "coordinates": [
+        104.07,
+        30.57
+      ],
+      "approximate": true,
+      "note": "杜甫曾经生活的地点之一；不暗示全部作品都写于此。"
+    },
+    {
+      "id": "dunhuang",
+      "name": "敦煌",
+      "modernName": "今甘肃敦煌一带",
+      "coordinates": [
+        94.66,
+        40.14
+      ],
+      "approximate": true,
+      "note": "丝绸之路重要节点，旅行路线仅作示意。"
+    },
+    {
+      "id": "kuqa",
+      "name": "龟兹",
+      "modernName": "今新疆库车一带",
+      "coordinates": [
+        82.97,
+        41.72
+      ],
+      "approximate": true,
+      "note": "玄奘西行相关地点之一，坐标仅作地理参照。"
+    },
+    {
+      "id": "kuizhou",
+      "name": "夔州",
+      "modernName": "今重庆奉节一带",
+      "coordinates": [
+        109.55,
+        31.05
+      ],
+      "approximate": true,
+      "note": "杜甫《登高》的传统系年地点，现代坐标仅作参照。"
+    }
+  ],
+  "events": [
+    {
+      "id": "tang-founded",
+      "title": "唐朝建立",
+      "dateLabel": "618 年",
+      "start": 618,
+      "end": 618,
+      "summary": "李渊在长安即位，改元武德，唐朝建立。统一过程又持续了数年，不能把 618 年写成全国已经统一。",
+      "detail": "《旧唐书》记“高祖即皇帝位……改隋义宁二年为唐武德元年”。621、624 年等控制范围扩大属于后续统一过程。",
+      "locations": [
+        "changan"
+      ],
+      "people": [
+        "li-shimin"
+      ],
+      "sources": [
+        "old-tang-book-1",
+        "britannica-tang"
+      ]
+    },
+    {
+      "id": "zhenguan",
+      "title": "贞观时期与纳谏",
+      "dateLabel": "626 年即位，627 年改元贞观",
+      "start": 626,
+      "end": 649,
+      "summary": "李世民即位后改元贞观。政策、纳谏和制度建设常被并称，但玄武门发生于 626 年，不能写成 624 年。",
+      "detail": "《旧唐书》本纪用于区分即位与改元时间；《帝范》可用于讨论 648 年文本和纳谏思想，个别网页导言的玄武门年份错误不采用。",
+      "locations": [
+        "changan"
+      ],
+      "people": [
+        "li-shimin"
+      ],
+      "sources": [
+        "old-tang-book-2",
+        "columbia-difan",
+        "britannica-taizong"
+      ]
+    },
+    {
+      "id": "xuanzang-journey",
+      "title": "玄奘西行与《大唐西域记》",
+      "dateLabel": "629 年出发说，645 年返回",
+      "start": 629,
+      "end": 646,
+      "summary": "玄奘前往印度求法，返回后翻译佛经。《慈恩传》有“有诏不许”的记载，所以不能简单写成奉旨西行；《西游记》小说与历史旅程也必须分开。",
+      "detail": "出发年另有 627 年说。《大唐西域记》卷十二记 646 年成书、辩机撰录，并区分“亲游践”与“传闻记”。本书本身也提醒读者注意旅行见闻与传闻材料的差别。",
+      "locations": [
+        "changan",
+        "dunhuang",
+        "kuqa"
+      ],
+      "people": [
+        "xuanzang"
+      ],
+      "sources": [
+        "cbeta-xuanzang",
+        "old-tang-xiyu",
+        "britannica-xuanzang"
+      ]
+    },
+    {
+      "id": "an-lushan",
+      "title": "安史之乱与登记人口变化",
+      "dateLabel": "755—763 年",
+      "start": 755,
+      "end": 763,
+      "summary": "安禄山于 755 年范阳起兵，安禄山死后战事仍持续至 763 年。战争改变了唐朝的政治与社会结构，不能把叛乱简单写成一个人的短促事件。",
+      "detail": "《旧唐书》载 754 年户部登记 52,880,488 人、764 年 16,920,386 人。两者是不同时间、不同控制与登记条件下的户部数字，约 3600 万差额不能直接解释为死亡人口。回纥援军与降将留任也影响此后局势。",
+      "locations": [
+        "changan",
+        "luoyang"
+      ],
+      "people": [
+        "dufu"
+      ],
+      "sources": [
+        "old-tang-book-9",
+        "old-tang-book-11",
+        "britannica-anlushan"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "li-shimin",
+      "name": "李世民",
+      "lifespan": "598—649",
+      "roles": "唐太宗",
+      "summary": "唐朝第二位皇帝，626 年即位、627 年改元贞观。其起兵作用、纳谏形象和玄武门事件需要分别依据不同史料讨论。",
+      "locations": [
+        "changan"
+      ],
+      "works": [
+        "difan"
+      ],
+      "sources": [
+        "britannica-taizong",
+        "old-tang-book-2"
+      ]
+    },
+    {
+      "id": "xuanzang",
+      "name": "玄奘",
+      "lifespan": "602—664",
+      "roles": "僧人、旅行家、翻译家",
+      "summary": "前往印度求法，回国后译经并参与撰成《大唐西域记》。历史旅行、译经年代和后世纪念图像不能混为一谈。",
+      "locations": [
+        "changan",
+        "dunhuang",
+        "kuqa"
+      ],
+      "works": [
+        "xiyu-ji"
+      ],
+      "sources": [
+        "britannica-xuanzang",
+        "cbeta-xuanzang",
+        "old-tang-xiyu"
+      ]
+    },
+    {
+      "id": "libai",
+      "name": "李白",
+      "lifespan": "701—762",
+      "roles": "诗人，字太白",
+      "summary": "以丰富的想象和乐府、歌行等作品闻名。出生地有碎叶、江油等不同说法；捉月而死是传说，高力士脱靴属于两唐书轶事，不应当作无争议史实。",
+      "locations": [
+        "chengdu"
+      ],
+      "works": [
+        "jingyesi",
+        "jiangjinjiu"
+      ],
+      "sources": [
+        "britannica-libai",
+        "brill-libai",
+        "author-libai"
+      ]
+    },
+    {
+      "id": "dufu",
+      "name": "杜甫",
+      "lifespan": "712—770",
+      "roles": "诗人，字子美",
+      "summary": "作品经常联系时局、旅行和个人生活。两唐书与 Britannica 对其死亡经过的叙述存在差异，这里只写“770 年卒于湖南漂泊途中”，不把一种说法写成定论。",
+      "locations": [
+        "changan",
+        "chengdu",
+        "kuizhou"
+      ],
+      "works": [
+        "chunwang",
+        "denggao"
+      ],
+      "sources": [
+        "britannica-dufu",
+        "chengdu-dufu",
+        "author-dufu"
+      ]
+    }
+  ],
+  "works": [
+    {
+      "id": "difan",
+      "title": "帝范",
+      "authorId": "li-shimin",
+      "kind": "document",
+      "summary": "唐太宗论述治国与纳谏的文本，可用于理解贞观政治思想，而不是把后世明君叙事当作全部事实。",
+      "text": null,
+      "locations": [
+        "changan"
+      ],
+      "sources": [
+        "columbia-difan"
+      ]
+    },
+    {
+      "id": "xiyu-ji",
+      "title": "大唐西域记",
+      "authorId": "xuanzang",
+      "kind": "document",
+      "summary": "记录玄奘旅途所见及部分传闻材料的作品，原文明确区分亲历与传闻，是阅读历史地理材料的重要提醒。",
+      "text": "书行者，亲游践也；举至者，传闻记也。",
+      "locations": [
+        "changan",
+        "dunhuang",
+        "kuqa"
+      ],
+      "sources": [
+        "old-tang-xiyu"
+      ]
+    },
+    {
+      "id": "jingyesi",
+      "title": "静夜思",
+      "authorId": "libai",
+      "kind": "poem",
+      "summary": "月光引起疑似秋霜的感受，举头、低头之间转入思乡。作年、作地没有统一定论，不把“726 年扬州中秋”当成确定事实。",
+      "text": "床前明月光，疑是地上霜。\n举头望明月，低头思故乡。",
+      "background": "采用《唐诗三百首》系统通行文字。《李太白文集》《乐府诗集》等另有“看月光”“望山月”，属于版本差异，不应把通行本称作唯一原版。",
+      "notes": [
+        "“疑”是仿佛、疑似，不是发问。",
+        "“霜”是比喻性感受，不能单凭它证明实际季节或中秋。",
+        "“床”的具体家具有不同解释，诗内证据不足以定论。"
+      ],
+      "questions": [
+        "两处都作“明月”与改作“山月”后，画面和声音有什么变化？",
+        "为什么“疑是地上霜”不能证明当时真的下霜？"
+      ],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "题名通常读 jìng yè sī；si3 是粤音标注，不能直接改作普通话 sì。",
+          "现代普通话合成朗读，不宣称古音复原。"
+        ]
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-jingyesi",
+        "quanshi-165",
+        "libai-collection"
+      ]
+    },
+    {
+      "id": "jiangjinjiu",
+      "title": "将进酒",
+      "authorId": "libai",
+      "kind": "poem",
+      "summary": "诗中呈现与友人纵酒放歌的场景，并常与李白失意后的经历联系解读。具体作年与宴会地点存在不同系年，不写成现场记录。",
+      "text": "君不见，黄河之水天上来，奔流到海不复回！\n君不见，高堂明镜悲白发，朝如青丝暮成雪！\n人生得意须尽欢，莫使金樽空对月。\n天生我材必有用，千金散尽还复来。\n烹羊宰牛且为乐，会须一饮三百杯。\n岑夫子，丹丘生。将进酒，杯莫停。\n与君歌一曲，请君为我倾耳听。\n钟鼓馔玉不足贵，但愿长醉不复醒。\n古来圣贤皆寂寞，惟有饮者留其名。\n陈王昔时宴平乐，斗酒十千恣欢谑。\n主人何为言少钱？径须沽取对君酌。\n五花马，千金裘。\n呼儿将出换美酒，与尔同销万古愁。",
+      "background": "底本为《全唐诗》卷 162 主文，作“但愿长醉不复醒”。敦煌 P.2567《惜罇空》属于另一写本系统，多处文字不同；它是抄本，不是李白亲笔，不能用“年代早”直接证明每字都是定稿。",
+      "notes": [
+        "题目的“将”课堂通行读 qiāng，但也有 jiāng 的学术异议；“呼儿将出”的“将”读 jiāng。",
+        "“三百杯”“千金”“万古”是诗歌夸张，不是消费或酒量证明。",
+        "“不复醒”另有“不用醒”“不愿醒”等版本，朗读跟随所选底本。"
+      ],
+      "questions": [
+        "敦煌写本删去部分句子后，节奏与场景有什么变化？",
+        "为什么全诗以“万古愁”而不是“千杯乐”收尾？"
+      ],
+      "reading": {
+        "homophones": {
+          "将进酒": "枪进酒"
+        },
+        "notes": [
+          "课堂统一读 qiāng 时使用读音提示，只改变合成语音，不改变原文；高年级可同时了解 jiāng 的异议。",
+          "“醒”按现代自然读法 xǐng；讨论旧读 xīng 时应明确是音韵材料，不是唐代现场录音。"
+        ]
+      },
+      "locations": [],
+      "sources": [
+        "quanshi-162",
+        "wikisource-jiangjinjiu",
+        "gallica-p2567"
+      ]
+    },
+    {
+      "id": "chunwang",
+      "title": "春望",
+      "authorId": "dufu",
+      "kind": "poem",
+      "summary": "通常系于 757 年三月，杜甫身陷安史叛军占据的长安，家人安置在鄜州。这里的“国破”偏重国都残破，不等于整个唐朝已经灭亡。",
+      "text": "国破山河在，城春草木深。\n感时花溅泪，恨别鸟惊心。\n烽火连三月，家书抵万金。\n白头搔更短，浑欲不胜簪。",
+      "background": "《全唐诗》卷 224 为底本，另有“城荒草木深”的传本线索。755 年安史之乱开始；756 年七月改元至德，不能把天宝十四载直接等同于 756 年。",
+      "notes": [
+        "“感时”与“恨别”把时局和离别连接起来。",
+        "“家书抵万金”写音信难得，不是实际金价换算。",
+        "“不胜簪”今音与传统读法有差异，课堂应统一并说明。"
+      ],
+      "questions": [
+        "春天到来为什么没有减轻“国破”的感受？",
+        "把《春望》和《静夜思》并读，历史处境与收束方式有何不同？"
+      ],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "“簪”读 zān；“不胜”可按现行普通话读 bù shèng，传统材料也保留 bù shēng，需说明选择。",
+          "不必为了押韵临时把“簪”改读 zēn。"
+        ]
+      },
+      "locations": [
+        "changan"
+      ],
+      "sources": [
+        "quanshi-224",
+        "wikisource-chunwang",
+        "old-tang-book-10"
+      ]
+    },
+    {
+      "id": "denggao",
+      "title": "登高",
+      "authorId": "dufu",
+      "kind": "poem",
+      "summary": "通常系于 767 年重阳前后，杜甫客居夔州，抱病独自登高。诗中明言多病、停酒，但不能据此确诊具体病名，也不应把背景写成安史之乱刚爆发。",
+      "text": "风急天高猿啸哀，渚清沙白鸟飞回。\n无边落木萧萧下，不尽长江滚滚来。\n万里悲秋常作客，百年多病独登台。\n艰难苦恨繁霜鬓，潦倒新停浊酒杯。",
+      "background": "以《杜工部集》卷 12 与《全唐诗》卷 227 互核，均作“新停浊酒杯”。个别数字教材作“新亭”，与古籍不合，未采用。",
+      "notes": [
+        "“百年”指一生、晚年，不是恰好一百岁。",
+        "“繁霜鬓”形容鬓发之白，不是眼前正在降霜。",
+        "“新停”是刚刚停止，写出想排遣却停酒的矛盾。"
+      ],
+      "questions": [
+        "“无边落木”和“不尽长江”怎样改变空间尺度？",
+        "为什么“新停”比“且饮”多出矛盾感？"
+      ],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "“回”读 huí、“杯”读 bēi，不为了像古韵而改读 huái、bāi。",
+          "“常作客”读 cháng，与“独登台”的当前处境形成对照。"
+        ]
+      },
+      "locations": [
+        "kuizhou"
+      ],
+      "sources": [
+        "du-collection-12",
+        "quanshi-227",
+        "chinawriter-kuizhou"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "old-tang-book-1",
+      "title": "《旧唐书》卷一·高祖本纪",
+      "url": "https://zh.wikisource.org/wiki/%E8%88%8A%E5%94%90%E6%9B%B8/%E5%8D%B701",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "唐朝建立与改元。"
+    },
+    {
+      "id": "old-tang-book-2",
+      "title": "《旧唐书》卷二·太宗本纪",
+      "url": "https://zh.wikisource.org/wiki/%E8%88%8A%E5%94%90%E6%9B%B8/%E5%8D%B702",
+      "license": "公有领域",
+      "note": "李世民即位与贞观改元。"
+    },
+    {
+      "id": "britannica-tang",
+      "title": "Britannica · Tang dynasty",
+      "url": "https://www.britannica.com/topic/Tang-dynasty",
+      "license": "仅作事实核对与链接，不复制其文章",
+      "note": "唐朝历史概览旁证。"
+    },
+    {
+      "id": "britannica-taizong",
+      "title": "Britannica · Taizong",
+      "url": "https://www.britannica.com/biography/Taizong",
+      "license": "仅作事实核对与链接",
+      "note": "唐太宗生平与在位。"
+    },
+    {
+      "id": "columbia-difan",
+      "title": "Columbia University · 帝范",
+      "url": "https://www.columbia.edu/cu/lweb/digital/collections/eastasian/difan/",
+      "license": "文本与介绍按其页面条款，未复制图片",
+      "note": "《帝范》文本及纳谏内容；个别导言日期不采用。"
+    },
+    {
+      "id": "cbeta-xuanzang",
+      "title": "CBETA · 大唐大慈恩寺三藏法师传",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T2053",
+      "license": "古籍文本按其站点许可，仅作核对与链接",
+      "note": "玄奘“有诏不许”等出发背景。"
+    },
+    {
+      "id": "old-tang-xiyu",
+      "title": "《大唐西域记》卷十二",
+      "url": "https://zh.wikisource.org/wiki/%E5%A4%A7%E5%94%90%E8%A5%BF%E5%9F%9F%E8%A8%98/%E5%8D%B712",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "成书、撰录与亲历/传闻之分。"
+    },
+    {
+      "id": "britannica-xuanzang",
+      "title": "Britannica · Xuanzang",
+      "url": "https://www.britannica.com/biography/Xuanzang",
+      "license": "仅作事实核对与链接",
+      "note": "玄奘生平与旅程。"
+    },
+    {
+      "id": "old-tang-book-9",
+      "title": "《旧唐书》卷九·玄宗本纪下",
+      "url": "https://zh.wikisource.org/wiki/%E8%88%8A%E5%94%90%E6%9B%B8/%E5%8D%B709",
+      "license": "公有领域",
+      "note": "754 年户部登记与安史之乱背景。"
+    },
+    {
+      "id": "old-tang-book-10",
+      "title": "《旧唐书》卷十·肃宗本纪",
+      "url": "https://zh.wikisource.org/wiki/%E8%88%8A%E5%94%90%E6%9B%B8/%E5%8D%B710",
+      "license": "公有领域",
+      "note": "756 年潼关、即位与改元。"
+    },
+    {
+      "id": "old-tang-book-11",
+      "title": "《旧唐书》卷十一·代宗本纪",
+      "url": "https://zh.wikisource.org/wiki/%E8%88%8A%E5%94%90%E6%9B%B8/%E5%8D%B711",
+      "license": "公有领域",
+      "note": "764 年户部登记，禁止直接当死亡统计。"
+    },
+    {
+      "id": "britannica-anlushan",
+      "title": "Britannica · An Lushan Rebellion",
+      "url": "https://www.britannica.com/event/An-Lushan-Rebellion",
+      "license": "仅作事实核对与链接",
+      "note": "安史之乱时间与影响。"
+    },
+    {
+      "id": "britannica-libai",
+      "title": "Britannica · Li Bai",
+      "url": "https://www.britannica.com/biography/Li-Bai",
+      "license": "仅作事实核对与链接",
+      "note": "李白生平与出生地说法之一。"
+    },
+    {
+      "id": "brill-libai",
+      "title": "Brill · Li Bai 相关研究",
+      "url": "https://brill.com/display/title/68987",
+      "license": "仅作研究线索与链接，不复制正文",
+      "note": "出生地等学术讨论。"
+    },
+    {
+      "id": "author-libai",
+      "title": "维基文库·作者：李白",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%8E%E7%99%BD",
+      "license": "作者信息与作品索引按其站点许可",
+      "note": "李白生卒与作品索引。"
+    },
+    {
+      "id": "britannica-dufu",
+      "title": "Britannica · Du Fu",
+      "url": "https://www.britannica.com/biography/Du-Fu",
+      "license": "仅作事实核对与链接",
+      "note": "杜甫生平与死亡叙述之一。"
+    },
+    {
+      "id": "chengdu-dufu",
+      "title": "成都杜甫草堂博物馆",
+      "url": "https://www.cddfct.com/",
+      "license": "仅作资料链接与事实核对",
+      "note": "杜甫生平与纪念机构资料。"
+    },
+    {
+      "id": "author-dufu",
+      "title": "维基文库·作者：杜甫",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%9C%E7%94%AB",
+      "license": "作者信息与作品索引按其站点许可",
+      "note": "杜甫生卒与作品索引。"
+    },
+    {
+      "id": "wikisource-jingyesi",
+      "title": "维基文库·静夜思",
+      "url": "https://zh.wikisource.org/wiki/%E9%9D%9C%E5%A4%9C%E6%80%9D",
+      "license": "古诗公有领域；编辑贡献按维基文库许可",
+      "note": "通行正文及异文。"
+    },
+    {
+      "id": "quanshi-165",
+      "title": "《全唐诗》卷一百六十五",
+      "url": "https://zh.wikisource.org/wiki/%E5%85%A8%E5%94%90%E8%A9%A9/%E5%8D%B7165",
+      "license": "公有领域；编辑贡献按站点许可",
+      "note": "《静夜思》底本互核。"
+    },
+    {
+      "id": "libai-collection",
+      "title": "《李太白文集》（四库全书本）卷五",
+      "url": "https://zh.wikisource.org/wiki/%E6%9D%8E%E5%A4%AA%E7%99%BD%E6%96%87%E9%9B%86_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B705",
+      "license": "公有领域；编辑贡献按站点许可",
+      "note": "“看月光／望山月”版本证据。"
+    },
+    {
+      "id": "quanshi-162",
+      "title": "《全唐诗》卷一百六十二",
+      "url": "https://zh.wikisource.org/wiki/%E5%85%A8%E5%94%90%E8%A9%A9/%E5%8D%B7162",
+      "license": "公有领域；编辑贡献按站点许可",
+      "note": "《将进酒》底本。"
+    },
+    {
+      "id": "wikisource-jiangjinjiu",
+      "title": "维基文库·将进酒（李白）",
+      "url": "https://zh.wikisource.org/wiki/%E5%B0%87%E9%80%B2%E9%85%92_(%E6%9D%8E%E7%99%BD)",
+      "license": "古诗公有领域；编辑贡献按站点许可",
+      "note": "逐句异文核对。"
+    },
+    {
+      "id": "gallica-p2567",
+      "title": "BnF Gallica · Pelliot chinois 2567",
+      "url": "https://gallica.bnf.fr/ark:/12148/btv1b8304029j",
+      "license": "影像非商业复用须署名；商业复用需另行许可，不纳入原图",
+      "note": "《惜罇空》写本对照，仅作链接与说明。"
+    },
+    {
+      "id": "quanshi-224",
+      "title": "《全唐诗》卷二百二十四·春望",
+      "url": "https://zh.wikisource.org/wiki/%E5%85%A8%E5%94%90%E8%A9%A9/%E5%8D%B7224#%E6%98%A5%E6%9C%9B",
+      "license": "公有领域；编辑贡献按站点许可",
+      "note": "《春望》底本与“城荒”异文。"
+    },
+    {
+      "id": "wikisource-chunwang",
+      "title": "维基文库·春望",
+      "url": "https://zh.wikisource.org/wiki/%E6%98%A5%E6%9C%9B",
+      "license": "古诗公有领域；编辑贡献按站点许可",
+      "note": "单篇校记，未单独替代原卷。"
+    },
+    {
+      "id": "du-collection-12",
+      "title": "《杜工部集》卷十二·登高",
+      "url": "https://zh.wikisource.org/wiki/%E6%9D%9C%E5%B7%A5%E9%83%A8%E9%9B%86/%E5%8D%B712#%E7%99%BB%E9%AB%98",
+      "license": "公有领域；编辑贡献按站点许可",
+      "note": "《登高》底本之一。"
+    },
+    {
+      "id": "quanshi-227",
+      "title": "《全唐诗》卷二百二十七",
+      "url": "https://zh.wikisource.org/wiki/%E5%85%A8%E5%94%90%E8%A9%A9/%E5%8D%B7227",
+      "license": "公有领域；编辑贡献按站点许可",
+      "note": "与《杜工部集》互核“新停”。"
+    },
+    {
+      "id": "chinawriter-kuizhou",
+      "title": "中国作家网·杜甫在夔州的日子",
+      "url": "https://www.chinawriter.com.cn/n1/2021/1206/c404064-32300400.html",
+      "license": "仅作背景核对与链接，不复制文章",
+      "note": "《登高》767 年夔州系年旁证。"
+    }
+  ]
+}

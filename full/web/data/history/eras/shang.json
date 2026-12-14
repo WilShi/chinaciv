@@ -1,0 +1,219 @@
+{
+  "id": "shang",
+  "name": "商",
+  "displayYears": "约前1600—前1046",
+  "start": -1600,
+  "end": -1046,
+  "summary": {
+    "child": "商代留下青铜器、都城遗址和甲骨文。殷墟是晚商都城，甲骨上的文字记录王室占卜，妇好墓保存了许多精美器物。这些证据让晚商历史比较容易核验，但它们不能讲述每一位商王和所有人的完整生活。",
+    "adult": "商以约前1600—前1046为常用综合年代，殷墟阶段约前1300—前1046的证据最集中。甲骨文可与部分商王名和继承顺序互证，青铜礼器与墓葬则呈现工艺、礼仪和社会分化。必须区分早商传统叙事与晚商直接文字材料：甲骨主要是王室占卜档案，既不能逐句证明整部后世商史，也不能代表所有地区和阶层的日常记录。"
+  },
+  "map": {
+    "src": "schematic",
+    "alt": "郑州商城与安阳殷墟的非精确地点示意，不画商代历史边界",
+    "caption": "主地图只显示早商探索相关地点与晚商殷墟的现代地理参照，不绘制商疆域、迁都路线或遗址精确范围。郑州商城不直接对应某位商王；本图为非精确示意，不用于边界判断。",
+    "credit": "本项目依据已核验地点资料生成的非精确示意，无外部地图图片或边界数据；坐标只作现代地理参照。"
+  },
+  "locations": [
+    {
+      "id": "zhengzhou-shang",
+      "name": "郑州商城（早商探索参照）",
+      "modernName": "今河南郑州一带",
+      "coordinates": [
+        113.65,
+        34.75
+      ],
+      "approximate": true,
+      "note": "早商考古探索相关地点；不断言汤本人居此，也不把城址与具体王名或都城身份直接等同。"
+    },
+    {
+      "id": "yinxu",
+      "name": "殷墟",
+      "modernName": "今河南安阳殷墟遗址一带",
+      "coordinates": [
+        114.31,
+        36.12
+      ],
+      "approximate": true,
+      "note": "UNESCO所列晚商都城遗址的现代参照点，不表示宫殿、王陵或遗产区精确边界。"
+    }
+  ],
+  "events": [
+    {
+      "id": "shang-founding-tradition",
+      "title": "商的建立与早期都城探索",
+      "dateLabel": "约前1600（综合断代；汤建国细节属传统叙事）",
+      "start": -1600,
+      "end": -1600,
+      "summary": "传统文献称汤推翻夏并建立商；综合考古常以约前1600作为商起点。郑州商城等遗址帮助研究早商，但不能把某座城直接对应到汤本人。",
+      "detail": "大英百科说明商建国年历史上曾有多种推算，约前1600是较新的综合口径。开国君主的传统叙事、遗址年代和具体王名属于不同证据层次，不能互相冒名。",
+      "locations": [
+        "zhengzhou-shang"
+      ],
+      "people": [
+        "shang-tang"
+      ],
+      "sources": [
+        "britannica-xia",
+        "britannica-shang",
+        "smithsonian-shang"
+      ]
+    },
+    {
+      "id": "yinxu-late-shang",
+      "title": "殷墟与晚商都城",
+      "dateLabel": "约前1300—前1046",
+      "start": -1300,
+      "end": -1046,
+      "summary": "UNESCO将殷墟列为晚商都城遗址，宫殿宗庙、王陵、妇好墓和甲骨共同展示晚商政治、工艺、信仰与文字。",
+      "detail": "殷墟证据最集中，不等于约前1600年以来整个商朝每一段历史都有同等强度的直接材料。遗址展示也不绘制固定不变的商代疆域。",
+      "locations": [
+        "yinxu"
+      ],
+      "people": [],
+      "sources": [
+        "unesco-yinxu",
+        "britannica-shang"
+      ]
+    },
+    {
+      "id": "oracle-and-fuhao",
+      "title": "甲骨占卜与妇好墓",
+      "dateLabel": "晚商；妇好墓具体系年不写成确定公历年",
+      "summary": "殷墟甲骨记录王室占卜，妇好墓则保存丰富随葬品。两种证据让文字、信仰、工艺和贵族丧葬可以相互参照。",
+      "detail": "甲骨主要为晚商王室材料，不是全民日记，也不是每片都有完整的占问与应验记录。妇好墓的完整性是特殊保存案例，不能代表所有商人的葬礼。",
+      "locations": [
+        "yinxu"
+      ],
+      "people": [
+        "fu-hao"
+      ],
+      "sources": [
+        "unesco-yinxu",
+        "cambridge-oracle"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "shang-tang",
+      "name": "商汤（子履）",
+      "lifespan": "生卒年不详；传统文献中的商初君主",
+      "roles": "传统叙事中的商朝建立者",
+      "summary": "大英百科在夏代条中把汤领导反抗、建立商放在传统叙事中。其生卒年和具体言行不写成已由考古逐项证实，郑州商城地点也只作早商研究参照。",
+      "locations": [
+        "zhengzhou-shang"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-xia",
+        "britannica-shang"
+      ]
+    },
+    {
+      "id": "fu-hao",
+      "name": "妇好",
+      "lifespan": "生卒年不详；晚商",
+      "roles": "商王室成员；殷墟妇好墓墓主",
+      "summary": "殷墟妇好墓保存较完整，丰富随葬品可用于研究晚商工艺、礼仪与贵族丧葬。墓葬提供的是特定人物和保存语境的证据，不能直接代表所有商人生活。",
+      "locations": [
+        "yinxu"
+      ],
+      "works": [],
+      "sources": [
+        "unesco-yinxu"
+      ]
+    }
+  ],
+  "works": [
+    {
+      "id": "oracle-bones",
+      "title": "殷墟甲骨刻辞",
+      "kind": "archaeology-and-document",
+      "summary": "甲骨材料包括牛肩胛骨和龟腹甲。加热处理后的骨甲产生裂纹，贞人据以占断，部分问题被刻在表面；内容涉及祭祀、天气、战争和收成等王室事务。",
+      "text": null,
+      "background": "剑桥大学图书馆说明甲骨是现存最古老的中文文献材料之一，并能印证传统史书所记部分商王名和继承顺序。本包不把成熟文字倒推成商以前绝对没有文字。",
+      "notes": [
+        "甲骨主要是晚商王室占卜档案，不是普通人的日记或全民生活百科。",
+        "互证商王名和继承顺序，不等于逐句验证整部《史记·殷本纪》。",
+        "残片拼合、释字、释义与分期仍可能存在不同意见。"
+      ],
+      "questions": [
+        "为什么甲骨能让晚商历史比夏代叙事更容易核验？",
+        "如果材料主要来自王室，我们还需要哪些证据了解工匠、农民和其他地区的人？"
+      ],
+      "locations": [
+        "yinxu"
+      ],
+      "sources": [
+        "cambridge-oracle",
+        "unesco-yinxu"
+      ]
+    },
+    {
+      "id": "shang-bronze-ritual",
+      "title": "商代青铜礼器与块范法",
+      "kind": "archaeology-and-technology",
+      "summary": "块范法体现了模型、分范、组合和铸造的复杂工艺。青铜礼器用于盛放酒食并参与祭祀等礼仪，也能帮助研究原料、工匠、技术与身份等级。",
+      "text": null,
+      "background": "大都会博物馆亚洲艺术部用于核对块范法和礼器功能。馆方明确指出所谓饕餮及其他商代装饰主题的社会意义目前仍未知，因此本包只描述动物样面纹，不宣称唯一解释。",
+      "notes": [
+        "器形与作坊是技术证据，礼仪用途与纹饰含义需要分别论证。",
+        "随葬品保存有选择性，不能由一组精美礼器推想所有人的物质生活。"
+      ],
+      "questions": [
+        "一件礼器能同时提供哪些关于技术、礼仪和社会组织的信息？",
+        "为什么给纹饰起一个现代名称，不等于已经知道它对商代人的意义？"
+      ],
+      "locations": [],
+      "sources": [
+        "met-bronze-age",
+        "smithsonian-shang"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "britannica-xia",
+      "title": "Britannica · Xia dynasty",
+      "url": "https://www.britannica.com/topic/Xia-dynasty",
+      "license": "仅作事实核对、转述与出版方链接，不复制文章或图片",
+      "note": "汤建商只按传统叙事使用；不采用页面自动问答作独立证据。"
+    },
+    {
+      "id": "britannica-shang",
+      "title": "Britannica · Shang dynasty",
+      "url": "https://www.britannica.com/topic/Shang-dynasty",
+      "license": "仅作事实核对、转述与出版方链接，不复制文章或图片",
+      "note": "约前1600—前1046、殷为晚商中心、早年与建国年代存在不同推算；只采用署名正文。"
+    },
+    {
+      "id": "unesco-yinxu",
+      "title": "UNESCO World Heritage Centre · Yin Xu",
+      "url": "https://whc.unesco.org/en/list/1114/",
+      "license": "遗产说明正文依页面标为 CC BY-SA IGO 3.0；本包转述并署名链接，不复制图片",
+      "note": "殷墟约前1300—前1046、晚商都城、宫殿王陵、妇好墓与甲骨价值。"
+    },
+    {
+      "id": "cambridge-oracle",
+      "title": "Cambridge University Library · Chinese Oracle Bones",
+      "url": "https://cudl.lib.cam.ac.uk/view/MS-CUL-00001-00155/8",
+      "license": "仅作事实核对、转述与馆藏页链接，不复制甲骨影像；影像与文本权利按馆方条款",
+      "note": "骨甲材料、加热占卜过程、中文文献价值，以及商王名和继承顺序的互证。"
+    },
+    {
+      "id": "smithsonian-shang",
+      "title": "Smithsonian National Museum of Asian Art · Shang dynasty",
+      "url": "https://asia.si.edu/education/educator-resources/teaching-china-with-the-smithsonian/explore-by-dynasty/shang-dynasty-2",
+      "license": "仅作事实核对、教学转述与博物馆链接，不复制网页或图片",
+      "note": "商代文字与考古双重证据、都城迁徙、甲骨和青铜礼器的教学解释。"
+    },
+    {
+      "id": "met-bronze-age",
+      "title": "The Metropolitan Museum of Art · Shang and Zhou Dynasties: The Bronze Age of China",
+      "url": "https://www.metmuseum.org/essays/shang-and-zhou-dynasties-the-bronze-age-of-china",
+      "license": "仅作事实核对、转述与博物馆链接，不复制网页或图片",
+      "note": "块范法、礼器及纹饰意义未知的明确限定。"
+    }
+  ]
+}
