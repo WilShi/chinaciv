@@ -59,6 +59,7 @@ try {
   await page.locator("#history-people-category").selectOption("all");
   await page.locator('[data-person="libai"]').click();
   check("Li Bai's disputed biography is not presented as settled", (await page.locator(".history-detail").innerText()).includes("出生地有碎叶、江油等不同说法"));
+  await writeFile(path.join(OUT, "history-people.png"), await page.screenshot({ type: "png" }));
   await page.locator('[data-work="jingyesi"]').click();
   check("the poem text is the reviewed classroom version", (await page.locator("#history-lines").innerText()).includes("床前明月光") && (await page.locator("#history-lines").innerText()).includes("举头望明月"));
   check("poem background does not invent a fixed date or place", (await page.locator(".history-detail").innerText()).includes("作年、作地没有统一定论"));
