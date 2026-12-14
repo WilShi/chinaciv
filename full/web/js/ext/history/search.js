@@ -21,6 +21,7 @@ function entityFor(era, type, row, aliases) {
     refId: row.id,
     collectionId: row.collectionId || null,
     collectionTitle: row.collectionTitle || null,
+    authorName: row.authorName || null,
   };
 }
 export function createHistoryIndex(data, aliases = {}) {

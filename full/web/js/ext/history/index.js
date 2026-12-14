@@ -123,6 +123,14 @@ export async function install(app) {
     const w = currentWork();
     if (w?.locations?.length && v.era.locations.some((l) => l.id === w.locations[0])) selectLocation(w.locations[0]); else renderAll();
   }
+  const NOTE_LABELS = { edition: "底本", sourcePage: "固定底本页", variants: "异文", upstreamAnnotations: "原注", titleVariants: "题名异文", authorVariants: "署名异文", sourceRefs: "其他来源", otherSourceTemplates: "其他模板", collation: "互校", alternateText: "另本", source: "来源", similarity: "相似度", note: "说明", title: "题名", authorName: "作者", text: "原文", requestedCatalogLink: "目录链接" };
+  function noteValue(value, key = "") {
+    if (value == null || value === false || value === "") return "";
+    if (Array.isArray(value)) return value.length ? '<ul>' + value.map((v) => '<li>' + noteValue(v) + '</li>').join("") + '</ul>' : "";
+    if (typeof value === "object") return '<dl>' + Object.entries(value).map(([k, v]) => '<dt>' + esc(NOTE_LABELS[k] || k) + '</dt><dd>' + noteValue(v, k) + '</dd>').join("") + '</dl>';
+    if (key === "sourcePage" && /^https:\/\//.test(value)) return '<a href="' + esc(value) + '" target="_blank" rel="noopener">查看固定底本页</a>';
+    return esc(String(value));
+  }
   function libraryBody() {
     const collection = v.data.literature?.find((c) => c.id === v.libraryCollectionId);
     if (!collection) return '<p class="history-muted">文库正在建设中。</p>';
@@ -131,7 +139,7 @@ export async function install(app) {
       + '<div class="history-cards">' + collection.works.map((x) => '<button type="button" class="history-card' + (v.libraryWorkId === x.id ? " on" : "") + '" data-literature-work="' + x.id + '"><b>' + esc(x.title) + '</b><span>' + esc(x.authorName || x.section || x.kind) + '</span><p>' + esc(x.summary) + '</p></button>').join("") + '</div>'
       + (w ? '<section class="history-detail"><h3>' + esc(w.title) + '</h3><p>' + esc(w.summary) + '</p>' + readingMarkup(w)
         + (w.background ? '<h4>背景与版本</h4><p>' + esc(w.background) + '</p>' : "")
-        + (w.notes?.length ? '<h4>简明注释</h4><ul>' + w.notes.map((n) => '<li>' + esc(n) + '</li>').join("") + '</ul>' : "")
+        + (w.notes ? '<h4>版本与校记</h4>' + noteValue(w.notes) : "")
         + (w.questions?.length ? '<h4>想一想</h4><ol>' + w.questions.map((q) => '<li>' + esc(q) + '</li>').join("") + '</ol>' : "")
         + '<h4>原文与来源</h4>' + sourceLinks(w.sources) + '</section>' : "");
   }
@@ -143,7 +151,7 @@ export async function install(app) {
   function searchResultDetail() {
     const e = v.searchIndex.find((item) => item.id === v.searchResultId);
     if (!e) return "";
-    return '<section class="history-detail history-search-detail"><small>' + esc(e.typeLabel) + ' · ' + esc(e.eraName) + ' · ' + esc(e.dateLabel) + '</small><h3>' + esc(e.title) + '</h3><p>' + esc(e.summary) + '</p>' + (e.detail !== e.summary ? '<p>' + esc(e.detail) + '</p>' : '') + (e.sources.length ? '<h4>来源</h4>' + sourceLinks(e.sources) : '') + '</section>';
+    return '<section class="history-detail history-search-detail"><small>' + esc(e.typeLabel) + ' · ' + esc(e.eraName) + ' · ' + esc(e.dateLabel) + '</small><h3>' + esc(e.title) + '</h3>' + (e.authorName ? '<p><b>作者：</b>' + esc(e.authorName) + '</p>' : '') + (e.collectionTitle ? '<p><b>文集：</b>' + esc(e.collectionTitle) + '</p>' : '') + '<p>' + esc(e.summary) + '</p>' + (e.detail !== e.summary ? '<p>' + esc(e.detail) + '</p>' : '') + (e.sources.length ? '<h4>来源</h4>' + sourceLinks(e.sources) : '') + '</section>';
   }
   function openSearchResult(id) {
     const e = v.searchIndex.find((item) => item.id === id);
