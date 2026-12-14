@@ -1,0 +1,190 @@
+{
+  "id": "qin",
+  "name": "秦",
+  "displayYears": "前221—前207",
+  "start": -221,
+  "end": -207,
+  "summary": {
+    "child": "秦国在前221年完成对六国的征服，秦王政称始皇帝。我们可以从都城咸阳、李斯的《谏逐客书》和大泽乡起义认识这个短促时代；前207年秦亡后，各地势力仍继续竞争。",
+    "adult": "秦（前221—前207）以郡县、文字与度量衡标准化等制度建设影响后世，也以繁重役使、严刑与多地反抗告终。《史记》所说的“三十六郡”属于特定叙事节点，不应被理解为整个秦代始终不变的郡数；统一帝国也不等于现代国界已经形成。秦与匈奴等周边人群并立，秦亡后的楚、汉及其他势力不能用一条无间隙的朝代线掩盖。"
+  },
+  "map": {
+    "src": "schematic",
+    "alt": "秦代咸阳与大泽乡的非精确地点关系示意，不画历史边界",
+    "caption": "仅标示咸阳和大泽乡的现代地理参照点。大泽乡只表示今安徽宿州一带，不断言古地名或遗址的精确范围；本图不表示秦疆域、郡界或现代国界。",
+    "credit": "本项目依据内容数据生成的非精确地点示意，无外部地图素材；不含可再分发的历史边界数据。"
+  },
+  "locations": [
+    {
+      "id": "xianyang",
+      "name": "咸阳",
+      "modernName": "今陕西咸阳、西安北部一带",
+      "coordinates": [
+        108.71,
+        34.33
+      ],
+      "approximate": true,
+      "note": "秦都咸阳的现代城市级地理参照点，不是宫殿或城址的考古定位。"
+    },
+    {
+      "id": "dazexiang",
+      "name": "大泽乡",
+      "modernName": "今安徽宿州一带",
+      "coordinates": [
+        117,
+        33.65
+      ],
+      "approximate": true,
+      "note": "《史记》所记起事地点；坐标只作区域示意，不用来解决古地名对应或遗址边界问题。"
+    }
+  ],
+  "events": [
+    {
+      "id": "qin-unification",
+      "title": "秦完成六国征服与制度建设",
+      "dateLabel": "前221年（秦王政二十六年）",
+      "start": -221,
+      "end": -221,
+      "summary": "秦灭齐后完成对六国的征服，秦王政称始皇帝；郡县以及文字、度量衡和车轨标准化成为理解秦制的重要线索。",
+      "detail": "《史记·秦始皇本纪》把“秦王初并天下”置于二十六年，并记“分天下以为三十六郡”“书同文字”等。这里的郡数不表示秦代此后从未调整，统一也不等于所有地区、人群从此具有相同处境。",
+      "locations": [
+        "xianyang"
+      ],
+      "people": [
+        "qin-shihuang",
+        "li-si"
+      ],
+      "sources": [
+        "shiji-6",
+        "britannica-qin"
+      ]
+    },
+    {
+      "id": "dazexiang-uprising",
+      "title": "大泽乡起义与秦末反抗",
+      "dateLabel": "前209年（秦二世元年）",
+      "start": -209,
+      "end": -209,
+      "summary": "陈胜、吴广在大泽乡一带起兵，秦末反抗迅速扩大。秦朝到前207年灭亡，但各地势力的竞争并未在同一刻停止。",
+      "detail": "《史记·陈涉世家》以“会天大雨，道不通，度已失期”叙述直接背景。本包转述的是史书叙事，不把戍卒人数、鱼腹丹书等细节当成可独立核验的现场记录；秦亡是多地反抗与统治内部变化共同作用的结果。",
+      "locations": [
+        "dazexiang"
+      ],
+      "people": [],
+      "sources": [
+        "shiji-48",
+        "britannica-qin"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "qin-shihuang",
+      "name": "秦始皇（嬴政）",
+      "lifespan": "约前259—前210",
+      "roles": "秦始皇帝",
+      "summary": "在前221年完成对六国的征服并采用皇帝称号，其统治与中央集权的行政制度影响后世。评价时需要同时考察制度整合、工程役使和秦末反抗，而不是只沿用“千古一帝”或“暴君”的单一标签。",
+      "locations": [
+        "xianyang"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-shihuangdi",
+        "shiji-6"
+      ]
+    },
+    {
+      "id": "li-si",
+      "name": "李斯",
+      "lifespan": "前280？—前208（生年不确定）",
+      "roles": "秦廷官员、丞相",
+      "summary": "参与秦的统一和制度建设。《史记》保存其《谏逐客书》，也记其在秦二世二年被处死；生年前280年带有疑问，本包不补写确定生日。",
+      "locations": [
+        "xianyang"
+      ],
+      "works": [
+        "jianzhuke"
+      ],
+      "sources": [
+        "britannica-lisi",
+        "shiji-87"
+      ]
+    }
+  ],
+  "works": [
+    {
+      "id": "jianzhuke",
+      "title": "谏逐客书（《史记·李斯列传》所收）",
+      "authorId": "li-si",
+      "kind": "document",
+      "summary": "李斯针对逐客主张提出异议，用秦国历史上任用外来人才的事例展开论证。现存文字见于后世史书，阅读时应区分战国末政治语境与汉代史学编纂。",
+      "text": "臣闻吏议逐客，窃以为过矣。",
+      "background": "仅摘《史记》卷87首句，按简体转写，全文可由来源页复核。“客”在这里指来自其他诸侯国而入秦效力者，不是现代旅游意义的客人。",
+      "notes": [
+        "这里只展示短篇节选，不把一次劝谏成功等同于秦代此后始终开放。",
+        "《史记》成书于汉代，是研究秦的重要史料，但不是秦廷讨论的现场录音。"
+      ],
+      "questions": [
+        "李斯为什么选择秦国过去的故事来反驳逐客？",
+        "把这篇文字与秦统一后的政策对读，能提出哪些关于人才与制度的问题？"
+      ],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "按现代普通话朗读，不宣称恢复战国或秦代语音。"
+        ]
+      },
+      "locations": [
+        "xianyang"
+      ],
+      "sources": [
+        "shiji-87",
+        "britannica-lisi"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "shiji-6",
+      "title": "《史记》卷六·秦始皇本纪（维基文库点校本）",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7006",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核并链接",
+      "note": "前221年统一、皇帝称号、郡县与标准化记载。"
+    },
+    {
+      "id": "shiji-48",
+      "title": "《史记》卷四十八·陈涉世家（维基文库点校本）",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7048",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核并链接",
+      "note": "二世元年、大泽乡与起事叙事；不把文学化细节当独立证据。"
+    },
+    {
+      "id": "shiji-87",
+      "title": "《史记》卷八十七·李斯列传（维基文库点校本）",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7087",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；短句按公有领域使用",
+      "note": "《谏逐客书》首句与李斯卒年叙事。"
+    },
+    {
+      "id": "britannica-qin",
+      "title": "Britannica · Qin dynasty",
+      "url": "https://www.britannica.com/topic/Qin-dynasty",
+      "license": "仅作事实核对、转述与原文出版方链接，不复制文章或图片",
+      "note": "秦前221—前207、制度与灭亡背景；采用署名正文，不采用页面自动问答作独立证据。"
+    },
+    {
+      "id": "britannica-shihuangdi",
+      "title": "Britannica · Shihuangdi summary",
+      "url": "https://www.britannica.com/summary/Qin-Shi-Huang",
+      "license": "仅作事实核对、转述与原文出版方链接，不复制文章",
+      "note": "秦始皇约前259—前210及其与李斯的关系。"
+    },
+    {
+      "id": "britannica-lisi",
+      "title": "Britannica · Li Si",
+      "url": "https://www.britannica.com/biography/Li-Si",
+      "license": "仅作事实核对、转述与原文出版方链接，不复制文章",
+      "note": "李斯生年标作280?、卒于前208；保留生年不确定性。"
+    }
+  ]
+}

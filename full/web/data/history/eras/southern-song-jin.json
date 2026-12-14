@@ -1,0 +1,278 @@
+{
+  "id": "southern-song-jin",
+  "name": "南宋与金",
+  "displayYears": "1127—1279",
+  "start": 1127,
+  "end": 1279,
+  "summary": {
+    "child": "北宋结束后，宋室在南方重建政权，后来以临安为重要都城；北方则有金，西北的西夏也仍存在。你可以从岳飞、朱熹和《四书章句集注》认识战争、和议、学习与书籍流传的不同故事。",
+    "adult": "本切片以 1127—1279 为南宋时段，并置金（1115—1234）、西夏（1038—1227）及此后兴起的蒙古力量，不能把整个时期简化成南宋与金两国始终不变的对峙。1127 年重建政权、1141 年和议、1142 年岳飞遇害、1276 年临安陷落与 1279 年南宋最终结束是不同节点。战争与和议之外，城市、艺术、理学与书籍刊刻同样构成历史；《宋史》的后出叙事和后世英雄形象需要与事实节点分开阅读。"
+  },
+  "map": {
+    "src": "schematic",
+    "alt": "南宋、金、西夏并置及蒙古力量兴起的非精确示意，不绘历史边界",
+    "caption": "只提示政权相对位置、主要城市和 1234 年后的格局变化；不是单一年份疆域图，不用于判断边界、面积或行政归属。",
+    "credit": "本项目原创非精确示意；当前无合适可复用历史边界素材，未以现代地图或色块伪造历史边界。"
+  },
+  "locations": [
+    {
+      "id": "bianjing",
+      "name": "汴京",
+      "modernName": "今河南开封一带",
+      "coordinates": [
+        114.35,
+        34.79
+      ],
+      "approximate": true,
+      "note": "北宋故都，靖康之变相关地点；现代坐标仅作参照。"
+    },
+    {
+      "id": "linan",
+      "name": "临安",
+      "modernName": "今浙江杭州一带",
+      "coordinates": [
+        120.16,
+        30.25
+      ],
+      "approximate": true,
+      "note": "南宋重要政治中心；不表示赵构即位与定都在同一天完成。"
+    },
+    {
+      "id": "tangyin",
+      "name": "汤阴",
+      "modernName": "今河南安阳汤阴一带",
+      "coordinates": [
+        114.36,
+        35.92
+      ],
+      "approximate": true,
+      "note": "岳飞出生地，现代坐标仅作地理参照。"
+    },
+    {
+      "id": "youxi",
+      "name": "尤溪",
+      "modernName": "今福建三明尤溪一带",
+      "coordinates": [
+        118.19,
+        26.17
+      ],
+      "approximate": true,
+      "note": "朱熹出生地，不据此推断《四书章句集注》只在此写成。"
+    },
+    {
+      "id": "jin-zhongdu",
+      "name": "金中都（燕京）",
+      "modernName": "今北京一带",
+      "coordinates": [
+        116.4,
+        39.9
+      ],
+      "approximate": true,
+      "note": "金朝政治中心之一，用于提示南北政权并置，不表示城市古今边界重合。"
+    },
+    {
+      "id": "xixia-xingqing",
+      "name": "兴庆府",
+      "modernName": "今宁夏银川一带",
+      "coordinates": [
+        106.23,
+        38.49
+      ],
+      "approximate": true,
+      "note": "西夏政治中心之一；西夏至 1227 年结束，不能在本时段地图上提前消失。"
+    }
+  ],
+  "events": [
+    {
+      "id": "southern-song-reestablished",
+      "title": "靖康之变与宋室南渡",
+      "dateLabel": "1126—1127 年",
+      "start": 1126,
+      "end": 1127,
+      "summary": "金军攻陷汴京后，赵构于 1127 年重建宋政权，史称南宋。临安后来成为重要政治中心，但不能把即位、南渡和都城选址压缩成同一天完成的事。",
+      "detail": "Britannica 的靖康之变条目记汴京于 1127 年一月陷落，南宋条目以 1127—1279 为时段并说明高宗在南方重建政权。这里将汴京与临安用于前后联系，不绘制一条未经逐站核实的南渡路线。",
+      "locations": [
+        "bianjing",
+        "linan"
+      ],
+      "people": [],
+      "sources": [
+        "britannica-jingkang",
+        "britannica-gaozong"
+      ]
+    },
+    {
+      "id": "song-jin-peace-yuefei",
+      "title": "宋金和议与岳飞之死",
+      "dateLabel": "1141 年和议；岳飞于 1142 年初遇害",
+      "start": 1141,
+      "end": 1142,
+      "summary": "宋金于 1141 年达成和议。岳飞在 1141 年被囚，1142 年初遇害；和议、下狱和死亡是相互关联但不同的日期节点。",
+      "detail": "《宋史》卷三百六十五记绍兴十一年“时和议既决”及年末“即报飞死”，Britannica 记其 1141 年被囚、1142 年 1 月 27 日死亡。《宋史》为后出的官修叙事，含道德评价与轶事；本包只交叉采用和议与死亡节点，不把文学化对话当作逐字现场记录。",
+      "locations": [
+        "linan"
+      ],
+      "people": [
+        "yue-fei"
+      ],
+      "sources": [
+        "britannica-yue",
+        "britannica-gaozong",
+        "songshi-365"
+      ]
+    },
+    {
+      "id": "southern-song-end",
+      "title": "临安陷落与南宋最终结束",
+      "dateLabel": "1276—1279 年",
+      "start": 1276,
+      "end": 1279,
+      "summary": "元军于 1276 年攻占临安并俘获宋帝，南方抵抗此后仍持续，至 1279 年南宋最终结束。不能只写 1276 或 1279 而掩盖另一个节点。",
+      "detail": "Britannica 的忽必烈条目区分 1276 年伯颜俘获宋帝与此后南方抵抗延续至 1279 年；元朝条目也以 1279 年为灭南宋节点。本事件不虚构具体战况、伤亡数字或疆界线。",
+      "locations": [
+        "linan"
+      ],
+      "people": [],
+      "sources": [
+        "britannica-kublai",
+        "britannica-yuan"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "yue-fei",
+      "name": "岳飞",
+      "lifespan": "1103—1142",
+      "roles": "南宋将领",
+      "summary": "岳飞在宋金战争中统军作战，后因朝廷和议与政治斗争下狱遇害。后世纪念中的民族英雄形象、《宋史》的传记书写和可核对的政治军事节点应分层讨论，不采用未经核实的战功数字。",
+      "locations": [
+        "tangyin",
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-yue",
+        "songshi-365"
+      ]
+    },
+    {
+      "id": "zhu-xi",
+      "name": "朱熹",
+      "lifespan": "1130—1200",
+      "roles": "南宋思想家、经典注释者",
+      "summary": "朱熹重视格物、修身和经典诠释，《四书章句集注》对后来的教育与科举影响深远。后世成为标准读物并不等于南宋当时所有学校已经一致采用。",
+      "locations": [
+        "youxi"
+      ],
+      "works": [
+        "sishu-zhangju-jizhu"
+      ],
+      "sources": [
+        "britannica-zhu",
+        "wikisource-sishu",
+        "npm-sishu"
+      ]
+    }
+  ],
+  "works": [
+    {
+      "id": "sishu-zhangju-jizhu",
+      "title": "四书章句集注",
+      "authorId": "zhu-xi",
+      "kind": "document",
+      "summary": "朱熹为《大学》《中庸》作章句，为《论语》《孟子》作集注，形成四书诠释体系。书中同时可见先秦原典、程子及诸家解释和朱熹按语，不能把全部文字都视作朱熹原创。",
+      "text": null,
+      "background": "维基文库《大学章句》可复核原典与注释的层次；国立故宫博物院另列 1366 年翻刻本，说明后世刊刻流传，1366 年不是成书年，也不是朱熹手稿年代。这里不复制现代点校或译文。",
+      "questions": [
+        "原典正文、章句和集注的层次应该怎样分辨？",
+        "为什么后世科举采用一种注释，不能反证它在作者生前已经成为统一教材？"
+      ],
+      "locations": [],
+      "sources": [
+        "britannica-zhu",
+        "wikisource-sishu",
+        "npm-sishu"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "britannica-jingkang",
+      "title": "Britannica · Jingkang Incident",
+      "url": "https://www.britannica.com/event/Jingkang-Incident-1126-1127",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "1126—1127 年汴京陷落、钦宗被俘与宋室南渡。"
+    },
+    {
+      "id": "britannica-gaozong",
+      "title": "Britannica · Gaozong",
+      "url": "https://www.britannica.com/biography/Gaozong-emperor-of-Southern-Song-dynasty",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "1127 年重建政权、1141 年和议及战争政策争论。"
+    },
+    {
+      "id": "britannica-jin",
+      "title": "Britannica · Jin dynasty (1115–1234)",
+      "url": "https://www.britannica.com/topic/Jin-dynasty-China-Mongolia-1115-1234",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "金朝起讫、南北并置、燕京与 1234 年灭亡。"
+    },
+    {
+      "id": "britannica-xixia",
+      "title": "Britannica · Xi Xia",
+      "url": "https://www.britannica.com/place/Xi-Xia",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "西夏 1038—1227，防止将其从南宋与金时段中抹去。"
+    },
+    {
+      "id": "britannica-yue",
+      "title": "Britannica · Yue Fei",
+      "url": "https://www.britannica.com/biography/Yue-Fei",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "岳飞生卒年、1141 年下狱与 1142 年 1 月 27 日死亡。"
+    },
+    {
+      "id": "songshi-365",
+      "title": "《宋史》卷三百六十五·岳飞传",
+      "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7365",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可",
+      "note": "绍兴十一年和议与年末报飞死；同时注意后出传记的叙事和道德评价。"
+    },
+    {
+      "id": "britannica-zhu",
+      "title": "Britannica · Zhu Xi",
+      "url": "https://www.britannica.com/biography/Zhu-Xi",
+      "license": "仅作事实核对与链接，不复制文章或页面生成的问答",
+      "note": "朱熹生卒年、思想及四书注释的后世教育影响。"
+    },
+    {
+      "id": "wikisource-sishu",
+      "title": "维基文库 · 四书章句集注·大学章句",
+      "url": "https://zh.wikisource.org/wiki/%E5%9B%9B%E6%9B%B8%E7%AB%A0%E5%8F%A5%E9%9B%86%E8%A8%BB/%E5%A4%A7%E5%AD%B8%E7%AB%A0%E5%8F%A5",
+      "license": "古籍原文公有领域；编辑贡献按其站点许可，现代点校译文不复制",
+      "note": "朱熹章句、原典正文和注释层次的原文复核入口。"
+    },
+    {
+      "id": "npm-sishu",
+      "title": "National Palace Museum · Sishu Jizhu 版本展品",
+      "url": "https://theme.npm.edu.tw/exh112/BAVrarebooks/en/gallery104-6.html",
+      "license": "仅作版本事实核对与官方链接，不复制网页或影像",
+      "note": "朱熹撰《四书集注》及 1366 年翻刻本，避免将刊刻年误作成书年。"
+    },
+    {
+      "id": "britannica-kublai",
+      "title": "Britannica · Kublai Khan",
+      "url": "https://www.britannica.com/biography/Kublai-Khan",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "1276 年临安宋帝被俘与南方抵抗延续至 1279 年的区别。"
+    },
+    {
+      "id": "britannica-yuan",
+      "title": "Britannica · Yuan dynasty",
+      "url": "https://www.britannica.com/topic/Yuan-dynasty",
+      "license": "仅作事实核对与链接，不复制文章或页面生成的问答",
+      "note": "1279 年灭南宋及元的建立背景。"
+    }
+  ]
+}

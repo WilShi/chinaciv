@@ -12,6 +12,14 @@ const check = (name, ok, evidence = null) => { results.push({ name, pass: !!ok, 
 const freePort = () => new Promise((resolve, reject) => { const s = createServer(); s.on("error", reject); s.listen(0, "127.0.0.1", () => { const p = s.address().port; s.close(() => resolve(p)); }); });
 const port = await freePort(), server = spawn(process.env.PYTHON || "python3", ["-m", "pipeline", "serve", "--port", String(port)], { cwd: ROOT, stdio: "ignore" });
 const base = "http://127.0.0.1:" + port;
+async function selectEra(page, id) {
+  const index = await page.evaluate(async () => {
+    const { loadHistoryData } = await import("/js/ext/history/data.js"), data = await loadHistoryData();
+    return data.eras.findIndex((era) => era.id === "tang");
+  });
+  await page.locator("#history-timeline").evaluate((el, value) => { el.value = value; el.dispatchEvent(new Event("change", { bubbles: true })); }, index);
+  await page.waitForFunction(() => document.querySelector(".history-title")?.innerText.includes("唐 · 618—907"));
+}
 let browser, failure = null;
 try {
   browser = await chromium.launch();
@@ -29,6 +37,7 @@ try {
   await page.waitForFunction(() => window.__app?.extensions?.length >= 5 && !document.getElementById("loading"));
   check("the history extension is installed", (await page.locator("#btn-history").count()) === 1);
   await page.locator("#btn-history").click();
+  await selectEra(page, "tang");
   await page.waitForSelector(".history-title");
   check("the Tang era opens with the correct chronology", (await page.locator(".history-title").innerText()).includes("唐") && (await page.locator(".history-title").innerText()).includes("618—907"));
   check("the licensed 742 map is actually loaded", await page.locator(".history-map img").evaluate((img) => img.complete && img.naturalWidth > 0));
@@ -68,6 +77,7 @@ try {
   await mobile.goto(base, { waitUntil: "networkidle" });
   await mobile.waitForFunction(() => window.__app?.extensions?.length >= 5 && !document.getElementById("loading"));
   await mobile.locator("#btn-history").click();
+  await selectEra(mobile, "tang");
   await mobile.locator('[data-tab="works"]').click();
   await mobile.locator('[data-work="chunwang"]').click();
   check("mobile reading and source access work", (await mobile.locator("#history-lines").innerText()).includes("国破山河在") && (await mobile.locator('[data-act="read"]').isVisible()));

@@ -1,7 +1,20 @@
 {
   "version": 1,
   "eras": [
-    "tang"
+    "qin",
+    "western-han",
+    "xin",
+    "eastern-han",
+    "three-kingdoms",
+    "western-jin",
+    "eastern-jin-sixteen",
+    "southern-northern",
+    "sui",
+    "tang",
+    "five-dynasties",
+    "northern-song-liao",
+    "southern-song-jin",
+    "yuan"
   ],
   "requiredEras": []
 }

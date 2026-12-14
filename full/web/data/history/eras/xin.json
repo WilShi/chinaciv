@@ -1,0 +1,212 @@
+{
+  "id": "xin",
+  "name": "新",
+  "displayYears": "9—23",
+  "start": 9,
+  "end": 23,
+  "summary": {
+    "child": "王莽在9年建立新朝，并推行许多制度改革。23年长安被攻下、王莽被杀，新朝结束；23到25年间仍有更始、赤眉、刘秀等不同势力，东汉要从25年刘秀称帝另算。",
+    "adult": "新（9—23）必须独立展示。核心史料《汉书》成于东汉，王莽形象受到复汉后正统立场影响，Britannica正文也提醒相关史料有限且有偏向。本包以23年长安陷落和王莽死亡为新朝终点；部分现代概览采用9—25年的宽口径，本包把23—25年明确留给更始、赤眉、刘秀等并立势力，不把过渡期写成已经稳定统一的东汉。"
+  },
+  "map": {
+    "src": "schematic",
+    "alt": "新朝长安与昆阳的非精确地点示意，23至25年多方势力只用文字并置，不画单一疆域",
+    "caption": "长安和昆阳是现代区域参照点，不是古城或战场测绘。更始、赤眉、刘秀等23—25年的关系以文字并置，不用无来源色块伪造控制边界。",
+    "credit": "本项目依据内容数据生成的非精确地点示意，无外部地图素材；不含新朝或过渡政权的历史边界数据。"
+  },
+  "locations": [
+    {
+      "id": "changan",
+      "name": "长安",
+      "modernName": "今陕西西安一带",
+      "coordinates": [
+        108.9,
+        34.3
+      ],
+      "approximate": true,
+      "note": "新朝都城，古籍亦作常安；现代坐标仅作地理参照，不是城址或宫殿定位。"
+    },
+    {
+      "id": "kunyang",
+      "name": "昆阳",
+      "modernName": "今河南叶县一带",
+      "coordinates": [
+        113.35,
+        33.62
+      ],
+      "approximate": true,
+      "note": "《后汉书》注称昆阳故城在叶县北；这里只给现代区域级近似坐标，不标古战场边界。"
+    }
+  ],
+  "events": [
+    {
+      "id": "xin-founded",
+      "title": "王莽建立新朝",
+      "dateLabel": "9年（通行公元纪年）",
+      "start": 9,
+      "end": 9,
+      "summary": "王莽即真天子位，定国号为新，并进行正朔、服色等制度变更。",
+      "detail": "《汉书·王莽传》保存“御王冠，即真天子位，定有天下之号曰新”的诏令叙述，Britannica给出9年1月10日。本包只保留可互核的公元年，不自行把汉代朔日和干支换算成具体公历日。",
+      "locations": [
+        "changan"
+      ],
+      "people": [
+        "wang-mang"
+      ],
+      "sources": [
+        "hanshu-99a",
+        "britannica-wangmang"
+      ]
+    },
+    {
+      "id": "kunyang-battle",
+      "title": "昆阳之战",
+      "dateLabel": "23年（地皇四年／更始元年）",
+      "start": 23,
+      "end": 23,
+      "summary": "刘秀等在昆阳与新军作战，新军受挫。这是新朝崩溃过程中的重要战役，但不是解释新亡的唯一原因。",
+      "detail": "《后汉书·光武帝纪》记载参战双方、地点和同年局势，也包含很大的兵力数字与异兽叙事。本包不把“百万”等数字转作精确统计，只用这一战役说明新末多方军事竞争。",
+      "locations": [
+        "kunyang"
+      ],
+      "people": [
+        "liu-xiu"
+      ],
+      "sources": [
+        "houhanshu-1a"
+      ]
+    },
+    {
+      "id": "xin-ended",
+      "title": "新朝灭亡与23—25年并立局面",
+      "dateLabel": "23年新亡；23—25年为过渡并置",
+      "start": 23,
+      "end": 25,
+      "summary": "23年更始军相关力量进入长安，王莽被杀，新朝灭亡；此后并未立即形成统一政权。",
+      "detail": "《汉书·王莽传》记长安战事及更始后续，《后汉书·光武帝纪》记25年刘秀称帝，同月赤眉另立刘盆子。更始、赤眉、刘秀及其他势力必须并置；本事件跨出本条目显示终点两年，是为了明确交代过渡，不把23—25年偷偷并入新朝或稳定东汉。",
+      "locations": [
+        "changan"
+      ],
+      "people": [
+        "wang-mang",
+        "liu-xiu"
+      ],
+      "sources": [
+        "hanshu-99b",
+        "houhanshu-1a",
+        "britannica-han-transition"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "wang-mang",
+      "name": "王莽",
+      "lifespan": "前45—23",
+      "roles": "新朝建立者",
+      "summary": "9年称帝并推行土地、货币等改革，23年在长安被杀。既有史料带有复汉后的政治立场，现代研究也有不同评价，不宜把他简化为全无依据的改革者或只有负面形象的“篡位者”。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-wangmang",
+        "hanshu-99a",
+        "hanshu-99b"
+      ]
+    },
+    {
+      "id": "liu-xiu",
+      "name": "刘秀（后为汉光武帝）",
+      "lifespan": "约前6—57",
+      "roles": "新末起兵者，后为东汉建立者",
+      "summary": "23年参与昆阳之战，25年称帝并建元建武。生年采用已读政府资料页的公元前6年口径，并用“约”避免过度精确，不填具体月日；在新朝条目中只展示其23年前后的活动，不提前把23年写成东汉。",
+      "locations": [
+        "kunyang"
+      ],
+      "works": [],
+      "sources": [
+        "guangwudi-gov",
+        "houhanshu-1a",
+        "britannica-han-transition"
+      ]
+    }
+  ],
+  "works": [
+    {
+      "id": "hanshu-wangmang",
+      "title": "汉书·王莽传",
+      "authorId": null,
+      "kind": "document",
+      "summary": "东汉《汉书》中的王莽传记，是研究新朝的核心文献，也是带有复汉后正统立场的后世叙述，需要识别其材料价值与评价框架。",
+      "text": "御王冠，即真天子位，定有天下之号曰新。",
+      "background": "摘《汉书》卷99上，按简体转写；原文与“初始”“建国”纪年相连。本包采用9—23年作为新朝条目范围，并在灭亡事件中保留23—25年的并立过渡。",
+      "notes": [
+        "《汉书》不是新朝当代的中立档案，“篡”等价值词应识别为史学立场。",
+        "Britannica正文同时给王莽在位9—23和新朝9—25的宽口径；本包不以宽口径抹去过渡政权。"
+      ],
+      "questions": [
+        "为什么一部东汉写成的传记既能提供材料，也需要警惕立场？",
+        "把9—23与9—25两种标法并列，会改变你对接续政权的哪些理解？"
+      ],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "按现代普通话朗读，不宣称恢复汉代语音。"
+        ]
+      },
+      "locations": [
+        "changan"
+      ],
+      "sources": [
+        "hanshu-99a",
+        "hanshu-99b",
+        "britannica-wangmang"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "hanshu-99a",
+      "title": "《汉书》卷九十九上·王莽传",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7099%E4%B8%8A",
+      "license": "页面明示东汉作品公有领域；维基文库编辑贡献按其站点许可；短句按公有领域使用",
+      "note": "“即真天子位”“定有天下之号曰新”与建国改元。"
+    },
+    {
+      "id": "hanshu-99b",
+      "title": "《汉书》卷九十九下·王莽传",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7099%E4%B8%8B",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核并链接",
+      "note": "23年长安战事、王莽之死、更始与赤眉后续；页面校对状态较低，故与现代资料互核。"
+    },
+    {
+      "id": "houhanshu-1a",
+      "title": "《后汉书》卷一上·光武帝纪（维基文库点校本）",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B71%E4%B8%8A",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核并链接",
+      "note": "昆阳叙事、25年鄗南即位及同月赤眉立刘盆子；兵力数字不作统计事实。"
+    },
+    {
+      "id": "britannica-wangmang",
+      "title": "Britannica · Wang Mang",
+      "url": "https://www.britannica.com/biography/Wang-Mang",
+      "license": "仅作事实核对、转述与原文出版方链接，不复制文章或图片",
+      "note": "王莽前45—23、在位9—23、9年1月10日称帝；正文说明史料偏向，并有9—25宽口径。"
+    },
+    {
+      "id": "britannica-han-transition",
+      "title": "Britannica · history of China · The Han dynasty / Dong (Eastern) Han",
+      "url": "https://www.britannica.com/topic/history-of-China/The-first-historical-dynasty-the-Shang",
+      "license": "仅作事实核对、转述与原文出版方链接，不复制文章或图片",
+      "note": "9年新、25年刘秀重建汉、刘玄等竞争者与36年前后的统一过程。"
+    },
+    {
+      "id": "guangwudi-gov",
+      "title": "北京市东城区纪委监委网站 · 光武帝刘秀",
+      "url": "https://www.dcqjw.gov.cn/ljcq/lsbl/201702/t20170221_477834.html",
+      "license": "仅作生卒口径核对、转述与官方页面链接，不复制文章或图片",
+      "note": "页面列刘秀前6—57；本包加“约”并不写具体月日。"
+    }
+  ]
+}

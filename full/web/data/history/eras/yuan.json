@@ -1,0 +1,302 @@
+{
+  "id": "yuan",
+  "name": "元",
+  "displayYears": "1271—1368",
+  "start": 1271,
+  "end": 1368,
+  "summary": {
+    "child": "忽必烈在 1271 年采用“大元”国号，后来元军灭南宋。大都、运河和各地往来把许多人连接起来；郭守敬等人用观测改进历法，关汉卿的杂剧则让我们看到文学怎样讨论冤屈与正义。",
+    "adult": "本切片依主框架以 1271 年建国号大元为起点，不把 1206 年蒙古帝国形成、1271 年改国号、1276 年临安陷落和 1279 年灭宋混成同一年。1368 年是明军进入大都、元廷北走的常用断代点，并非蒙古高原政治史突然终止。元朝处于更大的蒙古世界之中，但其他蒙古汗国不能一律画成元朝行政疆域；交通与跨区域交流也应和征服战争、身份分类及不同群体经验一起讨论。"
+  },
+  "map": {
+    "src": "schematic",
+    "alt": "元朝大都及相关地点的非精确示意，不把其他蒙古汗国合并为元朝疆域",
+    "caption": "只标示城市、观测与文学相关地点，不绘元朝或其他蒙古汗国的历史边界，不用于面积计算、行政归属或旅行路线复原。",
+    "credit": "本项目原创非精确示意；当前无合适可复用历史边界素材，未以现代地图冒充元代疆域。"
+  },
+  "locations": [
+    {
+      "id": "dadu",
+      "name": "大都",
+      "modernName": "今北京一带",
+      "coordinates": [
+        116.4,
+        39.9
+      ],
+      "approximate": true,
+      "note": "元朝都城，现代坐标仅作参照，不表示元代城址与今城市边界相同。"
+    },
+    {
+      "id": "shangdu",
+      "name": "上都",
+      "modernName": "今内蒙古锡林郭勒盟正蓝旗一带",
+      "coordinates": [
+        116.18,
+        42.36
+      ],
+      "approximate": true,
+      "note": "元朝重要城市及 1368 年元帝北走相关地点，不据此绘制精确路线。"
+    },
+    {
+      "id": "linan",
+      "name": "临安",
+      "modernName": "今浙江杭州一带",
+      "coordinates": [
+        120.16,
+        30.25
+      ],
+      "approximate": true,
+      "note": "南宋末年的政治中心，1276 与 1279 两个结束节点不能混同。"
+    },
+    {
+      "id": "xingtai",
+      "name": "邢台",
+      "modernName": "今河北邢台一带",
+      "coordinates": [
+        114.5,
+        37.07
+      ],
+      "approximate": true,
+      "note": "郭守敬出生地，现代坐标仅作地理参照。"
+    },
+    {
+      "id": "chuzhou-drama",
+      "name": "楚州（《窦娥冤》故事地点）",
+      "modernName": "今江苏淮安一带",
+      "coordinates": [
+        119.02,
+        33.61
+      ],
+      "approximate": true,
+      "note": "杂剧的故事设定地点，不把它标记为某一起真实案件的已证实发生地。"
+    }
+  ],
+  "events": [
+    {
+      "id": "dayuan-proclaimed",
+      "title": "建国号大元",
+      "dateLabel": "1271 年（至元八年）",
+      "start": 1271,
+      "end": 1271,
+      "summary": "忽必烈于 1271 年采用“大元”国号。蒙古政权在此以前已经发展，南宋也尚未结束，因此这一年既不是蒙古历史的开端，也不是灭宋统一年。",
+      "detail": "《元史》卷七在至元八年十一月乙亥条记“建国号曰大元”；忽必烈与元朝条目均以 1271 年为大元国号节点。1206 年蒙古帝国形成与 1279 年灭南宋须另行区分。",
+      "locations": [
+        "dadu"
+      ],
+      "people": [
+        "kublai-khan"
+      ],
+      "sources": [
+        "yuanshi-007",
+        "britannica-kublai",
+        "britannica-yuan"
+      ]
+    },
+    {
+      "id": "yuan-southern-song-end",
+      "title": "元军灭南宋与统治整合",
+      "dateLabel": "1276—1279 年",
+      "start": 1276,
+      "end": 1279,
+      "summary": "元军于 1276 年攻占临安并俘获宋帝，南方抵抗持续至 1279 年。1279 年通常作为元灭南宋的节点，但不能倒写成 1271 年已经完成统一。",
+      "detail": "忽必烈条目明确区分 1276 年宋帝被俘与南方抵抗延迟至 1279 年，元朝条目也以 1279 年为征服南宋完成。这里不补写未经本次核验的具体战役数字和路线。",
+      "locations": [
+        "linan"
+      ],
+      "people": [
+        "kublai-khan"
+      ],
+      "sources": [
+        "britannica-kublai",
+        "britannica-yuan"
+      ]
+    },
+    {
+      "id": "dadu-1368",
+      "title": "明军进入大都与元廷北走",
+      "dateLabel": "1368 年",
+      "start": 1368,
+      "end": 1368,
+      "summary": "明军于 1368 年进入大都，元帝此前已向上都方向撤退。这是元朝在中原统治结束的常用节点，不表示蒙古人和蒙古高原政治史在这一天消失。",
+      "detail": "《明史》卷二记洪武元年七月丙寅克通州、元帝趋上都，八月庚午徐达入元都。《明史》属于后出的明朝官修叙事，本包只交叉采用入城与北走节点，不沿用单方面的道德评判，也不把 1368 年写成所有原元控制区同时易手。",
+      "locations": [
+        "dadu",
+        "shangdu"
+      ],
+      "people": [],
+      "sources": [
+        "mingshi-2",
+        "britannica-yuan",
+        "met-yuan"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "kublai-khan",
+      "name": "忽必烈",
+      "lifespan": "1215—1294",
+      "roles": "蒙古帝国统治者、大元皇帝",
+      "summary": "忽必烈于 1260 年取得统治地位，1271 年建国号大元，1279 年完成对南宋的征服。其统治同时涉及蒙古世界的继承纷争、汉地制度采用和军事扩张，不能用单一“汉化”或“征服者”标签概括全部政策。",
+      "locations": [
+        "dadu"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-kublai",
+        "yuanshi-007"
+      ]
+    },
+    {
+      "id": "guo-shoujing",
+      "name": "郭守敬",
+      "lifespan": "1231—1316",
+      "roles": "天文学家、水利工程师、观测仪器研制者",
+      "summary": "郭守敬参与水利、天文观测和历法改革，是《授时历》团队的代表人物之一。许衡、王恂、杨恭懿及多位日官也参与工作，不能把集体成果写成他一人独立完成。",
+      "locations": [
+        "xingtai",
+        "dadu"
+      ],
+      "works": [
+        "shoushi-li"
+      ],
+      "sources": [
+        "standrews-guo",
+        "yuanshi-164",
+        "yuanshi-052"
+      ]
+    },
+    {
+      "id": "guan-hanqing",
+      "name": "关汉卿",
+      "lifespan": "1241？—1320？（生卒年均为估计）",
+      "roles": "元代杂剧作家",
+      "summary": "《窦娥冤》等杂剧归于关汉卿名下。Britannica 对其 1241 年出生和 1320 年去世均加问号，本包保留这一不确定性，不采用网络流传的另一组精确生卒年冒充定论。",
+      "locations": [
+        "dadu"
+      ],
+      "works": [
+        "dou-e-yuan"
+      ],
+      "sources": [
+        "britannica-guan",
+        "wikisource-doue"
+      ]
+    }
+  ],
+  "works": [
+    {
+      "id": "shoushi-li",
+      "title": "授时历",
+      "authorId": "guo-shoujing",
+      "kind": "achievement",
+      "summary": "许衡、王恂、郭守敬、杨恭懿及多位日官共同研制的历法成果，以观测、仪器和计算改进历法。authorId 仅关联代表人物郭守敬，不表示他是唯一作者。",
+      "text": null,
+      "background": "《元史·历志》记至元十七年冬至历成、十八年颁行；《王恂传》则记十七年冬颁行，叙述并不完全一致。本包以 1280 年成历、1281 年开始通行作为展示口径并保留差异，不把成历、赐名、颁行和后续整理压成同一日。",
+      "questions": [
+        "为什么历法改革需要多地观测、仪器和多人分工？",
+        "《王恂传》和《历志》对颁行的写法不同，展示公元年份时应怎样说明？"
+      ],
+      "locations": [
+        "dadu"
+      ],
+      "sources": [
+        "standrews-guo",
+        "yuanshi-164",
+        "yuanshi-052"
+      ]
+    },
+    {
+      "id": "dou-e-yuan",
+      "title": "窦娥冤",
+      "authorId": "guan-hanqing",
+      "kind": "drama",
+      "summary": "关汉卿杂剧以楚州窦娥的遭遇为核心，运用舞台冲突和超自然报应讨论冤屈与正义。它可以用于文学与社会观念分析，但不能把剧情直接当作某一起真实刑案的司法档案。",
+      "text": null,
+      "background": "维基文库所收《感天动地窦娥冤》可复核楔子、折次和人物台词；本包只作概述，不复制现代整理本、改写本或译文，也不在缺乏证据时指定精确写成年份。",
+      "questions": [
+        "哪些情节属于戏剧冲突和超自然安排，为什么不能直接当作司法记录？",
+        "把楚州标为故事地点与标为真实案件地点，传递给读者的信息有何不同？"
+      ],
+      "locations": [
+        "chuzhou-drama"
+      ],
+      "sources": [
+        "britannica-guan",
+        "wikisource-doue"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "met-yuan",
+      "title": "The Metropolitan Museum of Art · Yuan Dynasty (1271–1368)",
+      "url": "https://www.metmuseum.org/essays/yuan-dynasty-1271-1368",
+      "license": "仅作事实核对与链接，不复制文章或图片",
+      "note": "元代 1271—1368、以大都为统治中心、后期危机与文化背景。"
+    },
+    {
+      "id": "britannica-yuan",
+      "title": "Britannica · Yuan dynasty",
+      "url": "https://www.britannica.com/topic/Yuan-dynasty",
+      "license": "仅作事实核对与链接，不复制文章或页面生成的问答",
+      "note": "1271 国号、1279 灭南宋、1368 结束及大都和交通背景。"
+    },
+    {
+      "id": "yuanshi-007",
+      "title": "《元史》卷七·世祖本纪四",
+      "url": "https://zh.wikisource.org/wiki/%E5%85%83%E5%8F%B2/%E5%8D%B7007",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可",
+      "note": "至元八年十一月乙亥“建国号曰大元”。"
+    },
+    {
+      "id": "mingshi-2",
+      "title": "《明史》卷二·太祖本纪二",
+      "url": "https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B72",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可",
+      "note": "洪武元年克通州、元帝趋上都及徐达入元都；注意明朝官修叙事立场。"
+    },
+    {
+      "id": "britannica-kublai",
+      "title": "Britannica · Kublai Khan",
+      "url": "https://www.britannica.com/biography/Kublai-Khan",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "忽必烈生卒年、1271 国号、1276/1279 灭宋节点及蒙古世界背景。"
+    },
+    {
+      "id": "standrews-guo",
+      "title": "Biographical Encyclopedia of Astronomers · Guo Shoujing",
+      "url": "https://mathshistory.st-andrews.ac.uk/BEA/guo_shoujing_bea.pdf",
+      "license": "© 2007 Springer；仅作事实核对与链接，不复制正文或图表",
+      "note": "郭守敬 1231—1316、太史院分工、1280 成历与 1281 后正式颁用。"
+    },
+    {
+      "id": "yuanshi-164",
+      "title": "《元史》卷一百六十四·王恂、郭守敬传",
+      "url": "https://zh.wikisource.org/wiki/%E5%85%83%E5%8F%B2/%E5%8D%B7164",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可",
+      "note": "改历团队、观测与仪器，及王恂传所述十七年冬颁行口径。"
+    },
+    {
+      "id": "yuanshi-052",
+      "title": "《元史》卷五十二·历志一",
+      "url": "https://zh.wikisource.org/wiki/%E5%85%83%E5%8F%B2/%E5%8D%B7052",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可",
+      "note": "至元十七年冬至历成、十八年颁行及参与改历人员。"
+    },
+    {
+      "id": "britannica-guan",
+      "title": "Britannica · Guan Hanqing",
+      "url": "https://www.britannica.com/biography/Guan-Hanqing-Chinese-dramatist",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "关汉卿生卒年均带问号及《窦娥冤》作者归属。"
+    },
+    {
+      "id": "wikisource-doue",
+      "title": "维基文库 · 感天动地窦娥冤",
+      "url": "https://zh.wikisource.org/wiki/%E7%AB%87%E5%A8%A5%E5%86%A4",
+      "license": "古籍原文公有领域；编辑贡献按其站点许可，现代整理与译文不复制",
+      "note": "关汉卿作者归属、楚州故事设定及杂剧文本复核。"
+    }
+  ]
+}
