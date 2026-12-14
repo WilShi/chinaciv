@@ -235,6 +235,9 @@ npm run test:unit:game
 # 核心用户操作、迷雾、预览、存档、触屏
 npm run test:browser:game
 
+# 文明长卷：史料、逐时代内容与朗读
+npm run test:browser:history
+
 # 全部 JS 与 HTTP 回归
 npm run test:js
 npm run test:http
