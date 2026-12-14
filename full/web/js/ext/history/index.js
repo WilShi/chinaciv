@@ -18,7 +18,7 @@ function injectCss() {
 export async function install(app) {
   await injectCss();
   const speech = createSpeech(), ambience = createAmbience();
-  const v = { data: null, era: null, eraIndex: 0, tab: "era", level: "child", eventId: null, personId: null, workId: null, dock: null, selectedLocationIds: new Set(), line: -1, error: null };
+  const v = { data: null, era: null, eraIndex: 0, tab: "era", level: "child", eventId: null, personId: null, workId: null, dock: null, selectedLocationIds: new Set(), line: -1, error: null, speechError: speech.supported() ? null : "当前浏览器没有可用的朗读语音。请换用支持中文语音的浏览器，或直接阅读原文。" };
   const layer = createHistoryLayer(app, () => app.mode === MODE ? v : null);
   try {
     v.data = await loadHistoryData();
@@ -54,7 +54,7 @@ export async function install(app) {
     const p = person(); if (p?.locations?.length) selectLocation(p.locations[0]); else renderAll();
   }
   function selectWork(id) {
-    speech.cancel(); v.line = -1; v.workId = id; v.tab = "works";
+    speech.cancel(); v.line = -1; v.speechError = speech.supported() ? null : "当前浏览器没有可用的朗读语音。请换用支持中文语音的浏览器，或直接阅读原文。"; v.workId = id; v.tab = "works";
     const w = work(); if (w?.locations?.length) selectLocation(w.locations[0]); else renderAll();
   }
   function setEra(index) {
@@ -90,9 +90,9 @@ export async function install(app) {
     const lines = w.text.split("\n");
     return '<div class="history-reading"><ol id="history-lines" class="history-lines">' + lines.map((line, i) => '<li data-line="' + i + '" class="' + (v.line === i ? "on" : "") + '">' + esc(line) + '</li>').join("") + '</ol>'
       + '<div class="history-audio" role="group" aria-label="朗读控制">'
-      + (speech.state === "speaking" ? '<button type="button" class="history-btn" data-act="pause">暂停朗读</button>' : speech.state === "paused" ? '<button type="button" class="history-btn" data-act="resume">继续朗读</button>' : '<button type="button" class="history-btn" data-act="read">朗读全文</button>')
+      + (!speech.supported() ? '<button type="button" class="history-btn" disabled aria-disabled="true" title="' + esc(v.speechError) + '">无可用朗读语音</button>' : speech.state === "speaking" ? '<button type="button" class="history-btn" data-act="pause">暂停朗读</button>' : speech.state === "paused" ? '<button type="button" class="history-btn" data-act="resume">继续朗读</button>' : '<button type="button" class="history-btn" data-act="read">朗读全文</button>')
       + (speech.state !== "idle" ? '<button type="button" class="history-btn history-btn-ghost" data-act="cancel">停止</button>' : "")
-      + '</div><small class="history-muted">现代普通话合成朗读，不是古音复原；不自动播放。</small></div>';
+      + '</div><small class="history-muted">' + esc(v.speechError || "现代普通话合成朗读，不是古音复原；不自动播放。") + '</small></div>';
   }
   function worksBody() {
     const w = work();
@@ -132,7 +132,7 @@ export async function install(app) {
     switch (b.dataset.act) {
       case "prev": setEra(v.eraIndex - 1); break;
       case "next": setEra(v.eraIndex + 1); break;
-      case "read": speech.speak(work(), { onLine: (index) => { v.line = index; v.dock.querySelectorAll("#history-lines li").forEach((li) => li.classList.toggle("on", +li.dataset.line === index)); } }); renderDock(); break;
+      case "read": speech.speak(work(), { onLine: (index) => { v.line = index; v.dock.querySelectorAll("#history-lines li").forEach((li) => li.classList.toggle("on", +li.dataset.line === index)); }, onError: (error) => { v.speechError = "朗读暂时失败（" + error + "）。请检查中文语音，或直接阅读原文。"; renderDock(); } }); renderDock(); break;
       case "pause": speech.pause(); renderDock(); break;
       case "resume": speech.resume(); renderDock(); break;
       case "cancel": speech.cancel(); v.line = -1; renderDock(); break;
