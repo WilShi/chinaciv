@@ -21,6 +21,9 @@
 .history-level button[aria-pressed="true"] { background: rgba(201,164,92,.25); color: #ffe9a8; }
 .history-body h3 { color: #f8f0d8; font-size: 16px; margin: 14px 0 8px; }
 .history-body h4 { color: #c9a45c; font-size: 13px; margin: 14px 0 6px; }
+.history-people-tools { display: grid; grid-template-columns: 1fr auto; gap: 7px; align-items: center; margin-bottom: 10px; }
+.history-people-tools input, .history-people-tools select { min-width: 0; background: #1d2630; color: #f8f0d8; border: 1px solid rgba(201,164,92,.35); border-radius: 6px; padding: 7px 8px; font: inherit; font-size: 12px; }
+.history-people-tools small { grid-column: 1 / -1; color: #a79f8c; }
 .history-cards { display: grid; gap: 8px; }
 .history-card { display: block; width: 100%; text-align: left; background: rgba(255,255,255,.045); color: #e8dfc8; border: 1px solid rgba(201,164,92,.22); border-radius: 8px; padding: 10px 12px; font: inherit; cursor: pointer; }
 .history-card:hover { background: rgba(201,164,92,.12); }

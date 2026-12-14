@@ -44,6 +44,18 @@ export function validateHistoryData(data) {
   }
   return errors;
 }
+export function validatePeopleCoverage(data, requiredPeople = {}) {
+  const errors = [];
+  for (const era of data.eras || []) {
+    const target = requiredPeople[era.id];
+    if (!target) continue;
+    if ((era.people || []).length < target) errors.push(era.id + " requires at least " + target + " people, found " + (era.people || []).length);
+    for (const person of era.people || []) {
+      if (!Array.isArray(person.categories) || !person.categories.length) errors.push(era.id + "/" + person.id + " needs categories for the expanded people directory");
+    }
+  }
+  return errors;
+}
 export async function loadHistoryData(url = "data/history/manifest.json") {
   const response = await fetch(url, { cache: "no-cache" });
   if (!response.ok) throw new Error("history manifest unavailable: " + response.status);
@@ -58,6 +70,7 @@ export async function loadHistoryData(url = "data/history/manifest.json") {
     const present = new Set(eras.map((era) => era.id));
     for (const id of manifest.requiredEras) if (!present.has(id)) errors.push("required era missing: " + id);
   }
+  errors.push(...validatePeopleCoverage(data, manifest.requiredPeople || {}));
   if (errors.length) throw new Error(errors.join("\n"));
   return data;
 }

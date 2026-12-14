@@ -51,6 +51,12 @@ try {
   await page.locator('[data-level="adult"]').click();
   check("adult reading has substantive different context", (await page.locator(".history-summary").innerText()).includes("结构变化"));
   await page.locator('[data-tab="people"]').click();
+  await page.locator("#history-people-search").fill("李白");
+  check("people search narrows the directory by name", (await page.locator("[data-person]").count()) === 1);
+  await page.locator("#history-people-search").fill("");
+  await page.locator("#history-people-category").selectOption({ label: "诗人" });
+  check("people category filter keeps the poets", (await page.locator("[data-person]").count()) === 2);
+  await page.locator("#history-people-category").selectOption("all");
   await page.locator('[data-person="libai"]').click();
   check("Li Bai's disputed biography is not presented as settled", (await page.locator(".history-detail").innerText()).includes("出生地有碎叶、江油等不同说法"));
   await page.locator('[data-work="jingyesi"]').click();
