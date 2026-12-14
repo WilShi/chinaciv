@@ -58,6 +58,17 @@
       ],
       "approximate": true,
       "note": "周代东部政治中心与平王东迁叙事的现代区域参照，不表示城址精确边界。"
+    },
+    {
+      "id": "qi-yingqiu",
+      "name": "营丘（齐国文献关联地）",
+      "modernName": "今山东淄博临淄一带",
+      "coordinates": [
+        118.05,
+        36.82
+      ],
+      "approximate": true,
+      "note": "《史记》所记吕尚受封地的现代宽区域参照，不表示齐都或齐国的精确范围。"
     }
   ],
   "events": [
@@ -74,7 +85,9 @@
       ],
       "people": [
         "zhou-wuwang",
-        "zhou-gong"
+        "zhou-gong",
+        "lu-shang",
+        "shao-gong"
       ],
       "sources": [
         "shiji-4",
@@ -90,7 +103,9 @@
       "locations": [
         "liulihe"
       ],
-      "people": [],
+      "people": [
+        "shao-gong"
+      ],
       "sources": [
         "cambridge-yan-dating",
         "shiji-4"
@@ -108,10 +123,67 @@
         "haojing",
         "luoyi"
       ],
-      "people": [],
+      "people": [
+        "zhou-youwang",
+        "bao-si"
+      ],
       "sources": [
         "shiji-4",
         "britannica-zhou"
+      ]
+    },
+    {
+      "id": "cheng-kang-tradition",
+      "title": "成王、康王与西周早期政治传统",
+      "dateLabel": "西周早期；不采用无共识的精确公历生卒年",
+      "summary": "《史记·周本纪》记成王继位、周公辅政及康王受顾命，并以成康之际的安宁概括早期周政。",
+      "detail": "‘刑错四十余年不用’是后世史书的政治评价，不能换算为没有犯罪或争讼的统计记录；成康年代也不据此伪造精确生卒年。",
+      "locations": [
+        "haojing",
+        "luoyi"
+      ],
+      "people": [
+        "zhou-chengwang",
+        "zhou-kangwang",
+        "zhou-gong",
+        "shao-gong"
+      ],
+      "sources": [
+        "shiji-4"
+      ]
+    },
+    {
+      "id": "mu-tianzi-tradition",
+      "title": "周穆王与《穆天子传》的跨地域叙事",
+      "dateLabel": "西周穆王传统；现存文本有后世传承与整理层次",
+      "summary": "《穆天子传》卷三叙述穆王与西王母会面、赠礼和唱和，为研究跨地域交往想象与文学叙事提供材料。",
+      "detail": "本条不据文本复原确定西行路线，也不把会面和礼赠全部当成同期实录；《周本纪》另有穆王征犬戎等叙事，两种材料分层使用。",
+      "locations": [
+        "haojing"
+      ],
+      "people": [
+        "zhou-muwang"
+      ],
+      "sources": [
+        "shiji-4",
+        "mutianzi-3"
+      ]
+    },
+    {
+      "id": "xuanwang-maogong",
+      "title": "周宣王与毛公鼎铭文",
+      "dateLabel": "西周晚期；宣王传统",
+      "summary": "国立故宫博物院以毛公鼎长篇铭文解释宣王对毛公的训诰与赏赐，使后世王统叙事可与青铜器文字互相参照。",
+      "detail": "铭文中的宣王、毛公和册命内容比抽象‘中兴’评价更接近具体政治语境；器主毛公与周宣王仍是不同人物，不能把作器者写成宣王本人。",
+      "locations": [
+        "haojing"
+      ],
+      "people": [
+        "zhou-xuanwang"
+      ],
+      "sources": [
+        "shiji-4",
+        "npm-classics-1"
       ]
     }
   ],
@@ -129,6 +201,10 @@
       "sources": [
         "shiji-4",
         "britannica-zhou"
+      ],
+      "categories": [
+        "政治",
+        "军事"
       ]
     },
     {
@@ -140,6 +216,185 @@
       "locations": [
         "haojing",
         "qufu"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-4"
+      ],
+      "categories": [
+        "政治",
+        "思想"
+      ]
+    },
+    {
+      "id": "lu-shang",
+      "name": "吕尚（太公望）",
+      "lifespan": "生卒年不详；西周初年文献人物",
+      "roles": "《史记》所记武王师、军事辅佐者与齐之受封者",
+      "summary": "《周本纪》记太公望辅佐武王、参与克商，并在封诸侯时受封于营丘而称齐。条目强调其在军事与建国叙事中的双重角色，不把后世民间神异故事混入人物事实。",
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "locations": [
+        "haojing",
+        "qi-yingqiu"
+      ],
+      "events": [
+        "wu-enfeoffment"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-4"
+      ]
+    },
+    {
+      "id": "zhou-chengwang",
+      "name": "周成王",
+      "lifespan": "生卒年不详；西周早期君主",
+      "roles": "《史记》所记武王继位者",
+      "summary": "《周本纪》记其幼年继位、周公辅政、东方军事行动与礼乐制度建设，是理解西周政权巩固和摄政传统的重要人物；各项具体年代与言辞仍按后世文献处理。",
+      "categories": [
+        "政治"
+      ],
+      "locations": [
+        "haojing",
+        "luoyi"
+      ],
+      "events": [
+        "cheng-kang-tradition"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-4"
+      ]
+    },
+    {
+      "id": "zhou-kangwang",
+      "name": "周康王",
+      "lifespan": "生卒年不详；西周早期君主",
+      "roles": "《史记》所记成王继位者",
+      "summary": "《周本纪》记召公、毕公受顾命辅佐其继位，并以成康之际的安宁评价其政治。条目保留这一传统贡献叙述，同时明确‘刑错’不是可直接统计验证的治理数据。",
+      "categories": [
+        "政治"
+      ],
+      "locations": [
+        "haojing"
+      ],
+      "events": [
+        "cheng-kang-tradition"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-4"
+      ]
+    },
+    {
+      "id": "shao-gong",
+      "name": "召公奭",
+      "lifespan": "生卒年不详；西周初年文献人物",
+      "roles": "《史记》所记周廷重臣与燕之受封者",
+      "summary": "《周本纪》记召公奭参与武王政治并受封于燕，成王末又受顾命。琉璃河铭文与测年研究提供燕国早期材料，可与文献互相参照，但人物对应和始封日仍须依证据链论证。",
+      "categories": [
+        "政治"
+      ],
+      "locations": [
+        "haojing",
+        "liulihe"
+      ],
+      "events": [
+        "wu-enfeoffment",
+        "yan-liulihe",
+        "cheng-kang-tradition"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-4",
+        "cambridge-yan-dating"
+      ]
+    },
+    {
+      "id": "zhou-muwang",
+      "name": "周穆王",
+      "lifespan": "生卒年不详；西周中期君主；具体在位年有不同年表",
+      "roles": "《史记》所记周王；《穆天子传》的跨地域叙事人物",
+      "summary": "《周本纪》保存征犬戎等政治军事叙事，《穆天子传》则写其与西王母赠答。后者对研究跨地域交往想象和文学传统很重要，但不把西行路线、会面和礼赠全部视作可证实录。",
+      "categories": [
+        "政治",
+        "军事",
+        "跨文化交流",
+        "文学"
+      ],
+      "locations": [
+        "haojing"
+      ],
+      "events": [
+        "mu-tianzi-tradition"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-4",
+        "mutianzi-3"
+      ]
+    },
+    {
+      "id": "zhou-xuanwang",
+      "name": "周宣王",
+      "lifespan": "生卒年不详；西周晚期君主",
+      "roles": "《史记》所记周王；毛公鼎铭文中的册命者",
+      "summary": "《周本纪》记其继位与政治活动，毛公鼎铭文则保存宣王训诰、赏赐毛公的具体文本。二者可对照研究西周晚期王权与册命制度，但不把铭文说成宣王亲自铸器。",
+      "categories": [
+        "政治"
+      ],
+      "locations": [
+        "haojing"
+      ],
+      "events": [
+        "xuanwang-maogong"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-4",
+        "npm-classics-1"
+      ]
+    },
+    {
+      "id": "zhou-youwang",
+      "name": "周幽王",
+      "lifespan": "生年不详；传统前771年卒",
+      "roles": "《史记》所记西周末代君主",
+      "summary": "《周本纪》记其废立后嗣、与申侯等冲突及前771年变局，是理解西周结束与平王东迁的核心人物。条目采用政治变局主线，不把烽火等戏剧化细节当作独立证明。",
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "locations": [
+        "haojing"
+      ],
+      "events": [
+        "zhou-eastward"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-4",
+        "britannica-zhou"
+      ]
+    },
+    {
+      "id": "bao-si",
+      "name": "褒姒",
+      "lifespan": "生卒年不详；西周末年文献人物",
+      "roles": "《史记》所记幽王后宫人物与废立叙事关联者",
+      "summary": "《周本纪》把褒姒置于后宫、后嗣废立和亡国叙事中。条目用于分析女性如何被后世史书纳入政治解释，不把复杂的西周灭亡简单归因于一名女性，也不采用神异出身作为史实。",
+      "categories": [
+        "女性",
+        "政治"
+      ],
+      "locations": [
+        "haojing"
+      ],
+      "events": [
+        "zhou-eastward"
       ],
       "works": [],
       "sources": [
@@ -217,6 +472,13 @@
       "url": "https://www.cambridge.org/core/journals/radiocarbon/article/modeling-radiocarbon-dating-for-the-founding-of-yan-vassal-state-in-western-zhou-dynasty/96830E2A91E074C57A82458A58380DEF",
       "license": "仅作研究核对、转述与链接；文章与图表依出版方条款，不复制图表",
       "note": "琉璃河、燕国铭文与贝叶斯测年；年代结论保留概率性质，不改写为精确始封日。"
+    },
+    {
+      "id": "mutianzi-3",
+      "title": "《穆天子传》卷三（维基文库转录）",
+      "url": "https://zh.wikisource.org/wiki/%E7%A9%86%E5%A4%A9%E5%AD%90%E5%82%B3/%E5%8D%B7%E4%B8%89",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅作核对与链接",
+      "note": "穆王与西王母的赠礼、宴饮和唱和；用于跨地域交往的文学传统，不作为确定路线或同期旅行档案。"
     }
   ]
 }
