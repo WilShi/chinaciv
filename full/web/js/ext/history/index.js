@@ -1,0 +1,168 @@
+// Civilization Scroll: sourced history, people, literature and accessible reading.
+import { loadHistoryData } from "./data.js";
+import { createSpeech } from "./speech.js";
+import { createAmbience } from "./ambience.js";
+import { createHistoryLayer } from "./mapLayer.js";
+import { project } from "./geo.js";
+import { esc } from "../../format.js";
+
+const MODE = "history", CSS_HREF = new URL("../../../css/history.css", import.meta.url).href;
+function injectCss() {
+  if (document.getElementById("history-css")) return Promise.resolve();
+  const link = document.createElement("link");
+  link.id = "history-css"; link.rel = "stylesheet"; link.href = CSS_HREF;
+  const done = new Promise((resolve) => { link.onload = link.onerror = () => resolve(); setTimeout(resolve, 1500); });
+  document.head.appendChild(link); return done;
+}
+
+export async function install(app) {
+  await injectCss();
+  const speech = createSpeech(), ambience = createAmbience();
+  const v = { data: null, era: null, eraIndex: 0, tab: "era", level: "child", eventId: null, personId: null, workId: null, dock: null, selectedLocationIds: new Set(), line: -1, error: null };
+  const layer = createHistoryLayer(app, () => v);
+  try {
+    v.data = await loadHistoryData();
+    v.era = v.data.eras[0];
+    v.selectedLocationIds = new Set(v.era.locations.map((l) => l.id));
+  } catch (error) { v.error = String(error?.message || error); }
+
+  const source = (id) => v.era.sources.find((s) => s.id === id);
+  const event = () => v.era.events.find((e) => e.id === v.eventId);
+  const person = () => v.era.people.find((p) => p.id === v.personId);
+  const work = () => v.era.works.find((w) => w.id === v.workId);
+  const author = (id) => v.era.people.find((p) => p.id === id);
+  const sourceLinks = (ids) => '<ul class="history-sources">' + ids.map((id) => {
+    const s = source(id);
+    return s ? '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + '</a><small>' + esc(s.license) + (s.note ? ' · ' + esc(s.note) : "") + '</small></li>' : "";
+  }).join("") + '</ul>';
+  const flyLocation = (id) => {
+    const location = v.era.locations.find((l) => l.id === id);
+    if (!location) return;
+    const [x, y] = project(location.coordinates[0], location.coordinates[1], app.data.world.projection);
+    app.flyTo(x, y, Math.max(1.1, app.cam.scale), app.reducedMotion ? 0 : 350);
+  };
+  function selectLocation(id) {
+    if (!id) { v.selectedLocationIds = new Set(v.era.locations.map((l) => l.id)); renderAll(); return; }
+    v.selectedLocationIds = new Set([id]); flyLocation(id); renderAll();
+  }
+  function selectEvent(id) {
+    v.eventId = id; v.tab = "era";
+    const e = event(); if (e?.locations?.length) selectLocation(e.locations[0]); else renderAll();
+  }
+  function selectPerson(id) {
+    v.personId = id; v.tab = "people";
+    const p = person(); if (p?.locations?.length) selectLocation(p.locations[0]); else renderAll();
+  }
+  function selectWork(id) {
+    speech.cancel(); v.line = -1; v.workId = id; v.tab = "works";
+    const w = work(); if (w?.locations?.length) selectLocation(w.locations[0]); else renderAll();
+  }
+  function setEra(index) {
+    speech.cancel(); v.eraIndex = Math.max(0, Math.min(v.data.eras.length - 1, index));
+    v.era = v.data.eras[v.eraIndex]; v.eventId = null; v.personId = null; v.workId = null; v.line = -1;
+    v.selectedLocationIds = new Set(v.era.locations.map((l) => l.id));
+    if (v.era.locations.length) flyLocation(v.era.locations[0].id);
+    renderAll();
+  }
+  function mapMarkup() {
+    const map = v.era.map;
+    return '<figure class="history-map">'
+      + (map.src === "schematic" ? '<div class="history-schematic">本时代暂未提供可公开核验的历史边界图，主地图只展示地点，不虚构疆域。</div>' : '<img src="' + esc(map.src) + '" alt="' + esc(map.alt) + '" loading="lazy">')
+      + '<figcaption>' + esc(map.caption) + '</figcaption><small class="history-credit">' + esc(map.credit) + '</small></figure>';
+  }
+  function eraBody() {
+    const e = event();
+    return '<p class="history-summary">' + esc(v.era.summary[v.level]) + '</p>'
+      + '<div class="history-level" role="group" aria-label="阅读深度"><button type="button" data-level="child" aria-pressed="' + (v.level === "child") + '">简明阅读</button><button type="button" data-level="adult" aria-pressed="' + (v.level === "adult") + '">探究阅读</button></div>'
+      + '<h3>关键事件</h3><div class="history-cards">' + v.era.events.map((x) => '<button type="button" class="history-card' + (v.eventId === x.id ? " on" : "") + '" data-event="' + x.id + '"><b>' + esc(x.title) + '</b><span>' + esc(x.dateLabel) + '</span><p>' + esc(x.summary) + '</p></button>').join("") + '</div>'
+      + (e ? '<section class="history-detail"><h3>' + esc(e.title) + '</h3><p>' + esc(e.summary) + '</p>' + (e.detail ? '<p>' + esc(e.detail) + '</p>' : "") + '<h4>史料与解释边界</h4>' + sourceLinks(e.sources) + '</section>' : "");
+  }
+  function peopleBody() {
+    const p = person();
+    return '<div class="history-cards">' + v.era.people.map((x) => '<button type="button" class="history-card' + (v.personId === x.id ? " on" : "") + '" data-person="' + x.id + '"><b>' + esc(x.name) + '</b><span>' + esc(x.lifespan) + ' · ' + esc(x.roles) + '</span><p>' + esc(x.summary) + '</p></button>').join("") + '</div>'
+      + (p ? '<section class="history-detail"><h3>' + esc(p.name) + '</h3><p>' + esc(p.summary) + '</p><h4>代表作品</h4><div class="history-work-links">' + (p.works || []).map((id) => {
+        const w = v.era.works.find((x) => x.id === id);
+        return w ? '<button type="button" class="history-link" data-work="' + id + '">' + esc(w.title) + '</button>' : "";
+      }).join("") + '</div><h4>人物资料</h4>' + sourceLinks(p.sources) + '</section>' : "");
+  }
+  function readingMarkup(w) {
+    if (!w.text) return '<p class="history-muted">这是一项文献/成果条目，原文与背景请通过来源继续阅读。</p>';
+    const lines = w.text.split("\n");
+    return '<div class="history-reading"><ol id="history-lines" class="history-lines">' + lines.map((line, i) => '<li data-line="' + i + '" class="' + (v.line === i ? "on" : "") + '">' + esc(line) + '</li>').join("") + '</ol>'
+      + '<div class="history-audio" role="group" aria-label="朗读控制">'
+      + (speech.state === "speaking" ? '<button type="button" class="history-btn" data-act="pause">暂停朗读</button>' : speech.state === "paused" ? '<button type="button" class="history-btn" data-act="resume">继续朗读</button>' : '<button type="button" class="history-btn" data-act="read">朗读全文</button>')
+      + (speech.state !== "idle" ? '<button type="button" class="history-btn history-btn-ghost" data-act="cancel">停止</button>' : "")
+      + '</div><small class="history-muted">现代普通话合成朗读，不是古音复原；不自动播放。</small></div>';
+  }
+  function worksBody() {
+    const w = work();
+    return '<div class="history-cards">' + v.era.works.map((x) => '<button type="button" class="history-card' + (v.workId === x.id ? " on" : "") + '" data-work="' + x.id + '"><b>' + esc(x.title) + '</b><span>' + esc(author(x.authorId)?.name || x.kind) + '</span><p>' + esc(x.summary) + '</p></button>').join("") + '</div>'
+      + (w ? '<section class="history-detail"><h3>' + esc(w.title) + '</h3><p>' + esc(w.summary) + '</p>' + readingMarkup(w)
+        + (w.background ? '<h4>背景与版本</h4><p>' + esc(w.background) + '</p>' : "")
+        + (w.notes?.length ? '<h4>简明注释</h4><ul>' + w.notes.map((n) => '<li>' + esc(n) + '</li>').join("") + '</ul>' : "")
+        + (w.questions?.length ? '<h4>想一想</h4><ol>' + w.questions.map((q) => '<li>' + esc(q) + '</li>').join("") + '</ol>' : "")
+        + (w.reading?.notes?.length ? '<h4>朗读提示</h4><ul>' + w.reading.notes.map((n) => '<li>' + esc(n) + '</li>').join("") + '</ul>' : "")
+        + '<h4>原文与来源</h4>' + sourceLinks(w.sources) + '</section>' : "");
+  }
+  function sourcesBody() {
+    return '<h3>地图与内容来源</h3><p class="history-muted">来源用于事实核对与继续阅读；网页、古籍转录、图片和现代解释分别标注许可。未通过来源与许可审查的内容不会进入产品。</p>' + sourceLinks(v.era.sources.map((s) => s.id))
+      + '<h4>历史地图署名</h4><p>' + esc(v.era.map.credit) + '</p><p><a href="' + esc(v.era.map.link) + '" target="_blank" rel="noopener">查看原图与许可</a></p>';
+  }
+  function renderDock() {
+    if (!v.dock) return;
+    if (v.error) { v.dock.innerHTML = '<div class="history-error"><h2>史料内容暂时无法加载</h2><p>' + esc(v.error) + '</p><p>为避免展示未核验内容，本模式已停止渲染。</p></div>'; return; }
+    const body = v.tab === "era" ? eraBody() : v.tab === "people" ? peopleBody() : v.tab === "works" ? worksBody() : sourcesBody();
+    const tabs = [["era", "时代"], ["people", "人物"], ["works", "作品"], ["sources", "来源"]];
+    v.dock.innerHTML = '<header class="history-head"><div class="history-title"><b>文明长卷</b><span>' + esc(v.era.name) + ' · ' + esc(v.era.displayYears) + '</span></div>'
+      + '<label class="history-timeline">时间轴<input id="history-timeline" type="range" min="0" max="' + (v.data.eras.length - 1) + '" step="1" value="' + v.eraIndex + '" aria-label="选择历史时代"' + (v.data.eras.length === 1 ? " disabled" : "") + '></label>'
+      + '<div class="history-era-nav"><button type="button" class="history-btn history-btn-ghost" data-act="prev"' + (v.eraIndex === 0 ? " disabled" : "") + '>上一时代</button><button type="button" class="history-btn history-btn-ghost" data-act="next"' + (v.eraIndex === v.data.eras.length - 1 ? " disabled" : "") + '>下一时代</button></div></header>'
+      + '<nav class="history-tabs" role="tablist" aria-label="历史内容">' + tabs.map(([id, label]) => '<button type="button" role="tab" id="history-tab-' + id + '" aria-selected="' + (v.tab === id) + '" aria-controls="history-panel" data-tab="' + id + '">' + label + '</button>').join("") + '</nav>'
+      + '<div class="history-body" id="history-panel" role="tabpanel" aria-labelledby="history-tab-' + v.tab + '">' + mapMarkup() + body + '</div>'
+      + '<footer class="history-foot"><p>史实、估计、传统叙述与许可分别标注；历史边界仅作学习示意。</p><button type="button" class="history-btn history-btn-ghost" data-act="music" aria-pressed="' + ambience.enabled + '">' + (ambience.enabled ? "配乐开" : "配乐关") + '</button></footer>';
+    v.dock.onclick = onDockClick;
+  }
+  function onDockClick(e) {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.tab) { v.tab = b.dataset.tab; speech.cancel(); renderDock(); return; }
+    if (b.dataset.event) { selectEvent(b.dataset.event); return; }
+    if (b.dataset.person) { selectPerson(b.dataset.person); return; }
+    if (b.dataset.work) { selectWork(b.dataset.work); return; }
+    if (b.dataset.level) { v.level = b.dataset.level; renderDock(); return; }
+    switch (b.dataset.act) {
+      case "prev": setEra(v.eraIndex - 1); break;
+      case "next": setEra(v.eraIndex + 1); break;
+      case "read": speech.speak(work(), { onLine: (index) => { v.line = index; v.dock.querySelectorAll("#history-lines li").forEach((li) => li.classList.toggle("on", +li.dataset.line === index)); } }); renderDock(); break;
+      case "pause": speech.pause(); renderDock(); break;
+      case "resume": speech.resume(); renderDock(); break;
+      case "cancel": speech.cancel(); v.line = -1; renderDock(); break;
+      case "music": ambience.toggle(); renderDock(); break;
+    }
+  }
+  function onDockChange(e) { if (e.target.id === "history-timeline") setEra(+e.target.value); }
+  function onMapClick(e) {
+    if (app.mode !== MODE || !v.era) return false;
+    if (e.cell == null) return true;
+    let nearest = null, best = 70;
+    for (const location of v.era.locations) {
+      const [x, y] = project(location.coordinates[0], location.coordinates[1], app.data.world.projection);
+      const [cx, cy] = app.w.grid.cx(e.cell), dist = Math.hypot(x - cx, y - cy);
+      if (dist < best) { best = dist; nearest = location; }
+    }
+    if (nearest) selectLocation(nearest.id);
+    return true;
+  }
+  function renderAll() { app.requestDraw(); renderDock(); }
+  const offClick = app.on("mapclick", onMapClick);
+  const offMode = app.on("mode", ({ name }) => { if (name !== MODE) { speech.cancel(); ambience.stop(); if (v.dock) { app.ui.undock("right"); v.dock = null; } } });
+  app.registerMode(MODE, {
+    enter() {
+      v.dock = app.ui.dock("right", { width: app.isMobile() ? 0 : 430, label: "文明长卷 · 历史与文学" });
+      v.dock.onchange = onDockChange; renderAll();
+    },
+    exit() { speech.cancel(); ambience.stop(); if (v.dock) { app.ui.undock("right"); v.dock = null; } app.requestDraw(); },
+    onEscape() { return false; },
+  });
+  app.ui.addTopButton({ id: "btn-history", icon: "📜", label: "长卷", title: "文明长卷：历史、人物与诗歌", onClick: () => app.setMode(app.mode === MODE ? null : MODE) });
+  return () => { offClick(); offMode(); speech.cancel(); ambience.stop(); layer.offs.forEach((off) => off()); };
+}

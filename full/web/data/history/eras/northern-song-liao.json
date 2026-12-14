@@ -1,0 +1,275 @@
+{
+  "id": "northern-song-liao",
+  "name": "北宋与辽、西夏",
+  "displayYears": "960—1127",
+  "start": 960,
+  "end": 1127,
+  "summary": {
+    "child": "这一时期不只有北宋：北宋以汴京为都城，辽在北方，西夏后来兴起于西北。你可以从澶州议和、沈括的观察笔记和司马光主持编写的史书，看看不同政权怎样相处，人们又怎样记录世界。",
+    "adult": "本切片依主框架以 960—1127 展示北宋，并把辽、西夏作为并置政权而非北宋内部行政区。辽的起始年有 907、916 两种常见口径；西夏通常记为 1038—1227，因而在本切片结束后仍延续。北宋建立、1004—1005 年澶州战事和和议、1126—1127 年靖康之变是不同节点，不能以“宋代中国”这一单一框架抹平政权关系、历法换算与史料差异。"
+  },
+  "map": {
+    "src": "schematic",
+    "alt": "北宋、辽、西夏并置关系与主要地点的非精确示意，不绘历史边界",
+    "caption": "仅标示政权相对位置和若干城市；不是任何单一年份的疆域图，不用于判断边界、面积或行政归属。西夏在 1127 年后仍延续。",
+    "credit": "本项目原创非精确示意；当前无合适可复用历史边界素材，未使用现代地图冒充历史疆域。"
+  },
+  "locations": [
+    {
+      "id": "bianjing",
+      "name": "汴京（东京）",
+      "modernName": "今河南开封一带",
+      "coordinates": [
+        114.35,
+        34.79
+      ],
+      "approximate": true,
+      "note": "北宋都城，现代坐标仅作地理参照，不代表古城精确范围。"
+    },
+    {
+      "id": "chanzhou",
+      "name": "澶州（澶渊）",
+      "modernName": "今河南濮阳一带",
+      "coordinates": [
+        115.03,
+        35.76
+      ],
+      "approximate": true,
+      "note": "宋辽战事和议相关地点；坐标不表示古河道或城址边界。"
+    },
+    {
+      "id": "mengxi",
+      "name": "梦溪",
+      "modernName": "今江苏镇江一带",
+      "coordinates": [
+        119.45,
+        32.2
+      ],
+      "approximate": true,
+      "note": "沈括晚年居所与《梦溪笔谈》相关地点，仅用现代地理参照。"
+    },
+    {
+      "id": "liao-shangjing",
+      "name": "辽上京",
+      "modernName": "今内蒙古赤峰市巴林左旗一带",
+      "coordinates": [
+        119.38,
+        43.98
+      ],
+      "approximate": true,
+      "note": "用于提示辽的并置政治中心，不表示辽全部疆域或遗址精确边界。"
+    },
+    {
+      "id": "xixia-xingqing",
+      "name": "兴庆府",
+      "modernName": "今宁夏银川一带",
+      "coordinates": [
+        106.23,
+        38.49
+      ],
+      "approximate": true,
+      "note": "西夏政治中心之一，用于提示并置关系；西夏并不在 1127 年同时结束。"
+    }
+  ],
+  "events": [
+    {
+      "id": "northern-song-start",
+      "title": "北宋开始与定都汴京",
+      "dateLabel": "960 年起（北宋通常记为 960—1127）",
+      "start": 960,
+      "end": 960,
+      "summary": "960 年通常作为北宋的起点，汴京是其都城。五代以来各政权的整合是逐步过程，不能把这一年写成所有地区同时完成统一。",
+      "detail": "大都会艺术博物馆以 960—1127 为北宋、以汴梁（今开封）为都城。本事件只采用这一时期与地点口径；西夏至 1038 年才建立，不能倒写成 960 年已经三方并立。",
+      "locations": [
+        "bianjing"
+      ],
+      "people": [],
+      "sources": [
+        "met-northern",
+        "britannica-xixia"
+      ]
+    },
+    {
+      "id": "chanyuan-covenant",
+      "title": "澶州战事和宋辽和议",
+      "dateLabel": "1004 年战事—1005 年初和议",
+      "start": 1004,
+      "end": 1005,
+      "summary": "辽军于 1004 年南下至澶州，宋辽随后议和，形成岁输银绢等安排。常见的“1005 年澶渊之盟”与按农历年记述的 1004 年不是两个不同事件。",
+      "detail": "《辽史》卷十四在统和二十二年十一月、十二月记请和、岁输银十万两和绢二十万匹以及解严班师。Britannica 将 settlement 标作 1004，中文条目通常标作 1005 或“十二月初（1005 年 1 月）”。本包保留纪年换算差异，不给出未经另行核定的具体公历日，也不据此绘制精确边界。",
+      "locations": [
+        "chanzhou"
+      ],
+      "people": [],
+      "sources": [
+        "liaoshi-14",
+        "britannica-liao",
+        "wikipedia-chanyuan"
+      ]
+    },
+    {
+      "id": "jingkang-transition",
+      "title": "靖康之变与北宋结束",
+      "dateLabel": "1126—1127 年",
+      "start": 1126,
+      "end": 1127,
+      "summary": "金军攻陷汴京并俘获宋钦宗，北宋由此结束，赵构随后在南方重建宋政权。此后宋金并立，不能把辽、金或南北宋混为一个无差别的政权。",
+      "detail": "Britannica 将汴京围陷置于 1126 年十二月至 1127 年一月的叙事中，并指出金于 1115 年建国、辽于 1125 年结束。此处只取政权转换节点，不采用页面中缺乏可靠数字的战争损失估计。",
+      "locations": [
+        "bianjing"
+      ],
+      "people": [],
+      "sources": [
+        "britannica-jingkang"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "shen-kuo",
+      "name": "沈括",
+      "lifespan": "1031—1095",
+      "roles": "北宋官员、天文与数学观察者、笔记作者",
+      "summary": "《梦溪笔谈》记录天文、数学、地图、化石、磁针和活字印刷等多类材料。书中观察、转述与技术史地位应分别讨论，不能把所有条目都写成沈括本人的发明或现代实验证明。",
+      "locations": [
+        "mengxi"
+      ],
+      "works": [
+        "mengxi-bitan"
+      ],
+      "sources": [
+        "britannica-shen",
+        "wikisource-mengxi"
+      ]
+    },
+    {
+      "id": "sima-guang",
+      "name": "司马光",
+      "lifespan": "1019—1086",
+      "roles": "北宋史学家、政治家",
+      "summary": "司马光主持编纂《资治通鉴》，并与助手合作完成这一大型编年史。其政治立场、反变法活动与史学成就可分别评价，不必用简单忠奸标签代替史料阅读。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [
+        "zizhi-tongjian"
+      ],
+      "sources": [
+        "britannica-sima",
+        "wikisource-zizhi"
+      ]
+    }
+  ],
+  "works": [
+    {
+      "id": "mengxi-bitan",
+      "title": "梦溪笔谈",
+      "authorId": "shen-kuo",
+      "kind": "document",
+      "summary": "沈括的笔记涉及天文、数学、气象、地图、光学、医药、磁针与活字等内容，是观察北宋知识与技术材料的一条入口，而不是一部现代分科实验报告。",
+      "text": null,
+      "background": "维基文库目录可复核二十六卷及补、续材料；序文同时提示传本、分卷和补编存在差异。这里只作概述并链接古籍，不复制现代点校本或译文。",
+      "questions": [
+        "同一条笔记中的亲眼观察、他人转述和后世解释，应该怎样分开？",
+        "为什么记录一种技术不等于宣称记录者就是该技术的发明者？"
+      ],
+      "locations": [
+        "mengxi"
+      ],
+      "sources": [
+        "britannica-shen",
+        "wikisource-mengxi"
+      ]
+    },
+    {
+      "id": "zizhi-tongjian",
+      "title": "资治通鉴",
+      "authorId": "sima-guang",
+      "kind": "document",
+      "summary": "司马光主持、与助手共同编纂的编年史，记事从公元前 403 年至 959 年。全书二百九十四卷，另与目录、考异配合；不能把主编写成毫无协作者的单独作者。",
+      "text": null,
+      "background": "所链四库全书本含《进资治通鉴表》、目录等，可用于复核规模、编纂目的和成书记录；胡三省音注与司马光原文须区分。本包不复制现代译注。",
+      "questions": [
+        "“主持编纂”和“独自写成”有什么差别？",
+        "编年体按时间组织材料，会怎样影响我们比较同一年的不同政权？"
+      ],
+      "locations": [],
+      "sources": [
+        "britannica-sima",
+        "wikisource-zizhi"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "met-northern",
+      "title": "The Metropolitan Museum of Art · Northern Song Dynasty (960–1127)",
+      "url": "https://www.metmuseum.org/essays/northern-song-dynasty-960-1127",
+      "license": "仅作事实核对与链接，不复制文章或图片",
+      "note": "北宋时间口径、汴梁与今开封的对应，以及统一是过程。"
+    },
+    {
+      "id": "britannica-liao",
+      "title": "Britannica · Liao dynasty",
+      "url": "https://www.britannica.com/topic/Liao-dynasty",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "辽的 907/916 起始口径、与宋的战争及其 1004 年 settlement 标法。"
+    },
+    {
+      "id": "britannica-xixia",
+      "title": "Britannica · Xi Xia",
+      "url": "https://www.britannica.com/place/Xi-Xia",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "西夏 1038—1227 及其与北宋、后续时期的并置关系。"
+    },
+    {
+      "id": "liaoshi-14",
+      "title": "《辽史》卷十四·圣宗本纪五",
+      "url": "https://zh.wikisource.org/wiki/%E9%81%BC%E5%8F%B2/%E5%8D%B714",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可",
+      "note": "统和二十二年澶渊请和、银绢数额、解严班师及次年岁币记录。"
+    },
+    {
+      "id": "wikipedia-chanyuan",
+      "title": "维基百科 · 澶渊之盟",
+      "url": "https://zh.wikipedia.org/wiki/%E6%BE%B6%E6%B8%8A%E4%B9%8B%E7%9B%9F",
+      "license": "条目按其站点许可；仅作纪年口径对照与链接，不复制条目",
+      "note": "仅用于常见 1005 年及“十二月初（1005 年 1 月）”标法；不采用其边界评价，事实由《辽史》互核。"
+    },
+    {
+      "id": "britannica-jingkang",
+      "title": "Britannica · Jingkang Incident",
+      "url": "https://www.britannica.com/event/Jingkang-Incident-1126-1127",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "1126—1127 年汴京陷落、钦宗被俘和宋室南渡。"
+    },
+    {
+      "id": "britannica-shen",
+      "title": "Britannica · Shen Kuo",
+      "url": "https://www.britannica.com/biography/Shen-Kuo",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "沈括生卒年、《梦溪笔谈》主题及梦溪地点。"
+    },
+    {
+      "id": "britannica-sima",
+      "title": "Britannica · Sima Guang",
+      "url": "https://www.britannica.com/biography/Sima-Guang",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "司马光生卒年、合作编纂与《资治通鉴》覆盖时段。"
+    },
+    {
+      "id": "wikisource-mengxi",
+      "title": "维基文库 · 梦溪笔谈",
+      "url": "https://zh.wikisource.org/wiki/%E5%A4%A2%E6%BA%AA%E7%AD%86%E8%AB%87",
+      "license": "古籍原文公有领域；编辑贡献按其站点许可，现代点校译文不复制",
+      "note": "作者、二十六卷目录、补续与传本分卷差异。"
+    },
+    {
+      "id": "wikisource-zizhi",
+      "title": "维基文库 · 资治通鉴（四库全书本）",
+      "url": "https://zh.wikisource.org/wiki/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%91_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
+      "license": "古籍原文公有领域；编辑贡献按其站点许可，现代译注不复制",
+      "note": "《进资治通鉴表》、二百九十四卷规模、目录考异与胡三省音注的版本区别。"
+    }
+  ]
+}
