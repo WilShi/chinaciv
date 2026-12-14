@@ -40,6 +40,7 @@ try {
   await selectEra(page, "tang");
   await page.waitForSelector(".history-title");
   check("the Tang era opens with the correct chronology", (await page.locator(".history-title").innerText()).includes("唐") && (await page.locator(".history-title").innerText()).includes("618—907"));
+  await page.waitForFunction(() => document.querySelector(".history-map img")?.naturalWidth > 0, null, { timeout: 15000 });
   check("the licensed 742 map is actually loaded", await page.locator(".history-map img").evaluate((img) => img.complete && img.naturalWidth > 0));
   check("map attribution and time limitations are visible", (await page.locator(".history-map").innerText()).includes("约 750 年") && (await page.locator(".history-map").innerText()).includes("CC BY-SA 3.0"));
   const firstEvent = page.locator("[data-event]").first();

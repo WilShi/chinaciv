@@ -39,8 +39,10 @@ try {
     check(id + ": at least two people are available", (await page.locator("[data-person]").count()) >= 2);
     await page.locator('[data-tab="works"]').click();
     check(id + ": at least one work, document or archaeological result is available", (await page.locator("[data-work]").count()) >= 1);
-    if (era.map.src !== "schematic") check(id + ": licensed map image loads", await page.locator(".history-map img").evaluate((img) => img.complete && img.naturalWidth > 0));
-    else check(id + ": schematic is explicitly non-precise", (await page.locator(".history-schematic").innerText()).includes("不虚构疆域"));
+    if (era.map.src !== "schematic") {
+      await page.waitForFunction(() => document.querySelector(".history-map img")?.naturalWidth > 0, null, { timeout: 15000 });
+      check(id + ": licensed map image loads", await page.locator(".history-map img").evaluate((img) => img.complete && img.naturalWidth > 0));
+    } else check(id + ": schematic is explicitly non-precise", (await page.locator(".history-schematic").innerText()).includes("不虚构疆域"));
     await page.locator('[data-tab="sources"]').click();
     const links = await page.locator(".history-sources a").evaluateAll((nodes) => nodes.map((a) => a.href));
     check(id + ": sources are available over HTTPS", links.length > 0 && links.every((url) => url.startsWith("https://")), { count: links.length });
