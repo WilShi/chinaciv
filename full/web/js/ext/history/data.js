@@ -57,6 +57,23 @@ export function validatePeopleCoverage(data, requiredPeople = {}) {
   return errors;
 }
 import { loadLiteratureCollections } from "./literature.js";
+export function validateEventNarratives(data, requiredEvents = {}, requiredDetailedEvents = {}) {
+  const errors = [];
+  const detailed = (e) => !!(e.background && e.causes?.length && e.process?.length && e.turningPoints?.length && e.outcomes?.length && e.longTermImpact && e.differentAccounts?.length);
+  for (const era of data.eras || []) {
+    const total = requiredEvents[era.id], detailedTarget = requiredDetailedEvents[era.id];
+    if (total && (era.events || []).length < total) errors.push(era.id + " requires at least " + total + " events, found " + (era.events || []).length);
+    if (detailedTarget && (era.events || []).filter(detailed).length < detailedTarget) errors.push(era.id + " requires at least " + detailedTarget + " detailed events, found " + (era.events || []).filter(detailed).length);
+    for (const event of era.events || []) {
+      if (!detailed(event)) continue;
+      if (!Array.isArray(event.topics) || !event.topics.length) errors.push(era.id + "/" + event.id + " detailed event needs topics");
+      for (const step of event.process) {
+        if (!step.dateLabel || !step.title || !step.detail || !Array.isArray(step.locations)) errors.push(era.id + "/" + event.id + " incomplete process step");
+      }
+    }
+  }
+  return errors;
+}
 export async function loadHistoryAliases(url = "data/history/aliases.json") {
   const response = await fetch(url, { cache: "no-cache" });
   if (!response.ok) throw new Error("history aliases unavailable: " + response.status);
@@ -77,6 +94,7 @@ export async function loadHistoryData(url = "data/history/manifest.json") {
     for (const id of manifest.requiredEras) if (!present.has(id)) errors.push("required era missing: " + id);
   }
   errors.push(...validatePeopleCoverage(data, manifest.requiredPeople || {}));
+  errors.push(...validateEventNarratives(data, manifest.requiredEvents || {}, manifest.requiredDetailedEvents || {}));
   if (errors.length) throw new Error(errors.join("\n"));
   return data;
 }

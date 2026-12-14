@@ -75,12 +75,23 @@ export async function install(app) {
       + (map.src === "schematic" ? '<div class="history-schematic">本时代暂未提供可公开核验的历史边界图，主地图只展示地点，不虚构疆域。</div>' : '<img src="' + esc(map.src) + '" alt="' + esc(map.alt) + '" loading="lazy">')
       + '<figcaption>' + esc(map.caption) + '</figcaption><small class="history-credit">' + esc(map.credit) + '</small></figure>';
   }
+  function narrativeMarkup(e) {
+    if (!e?.background && !e?.process?.length) return "";
+    return '<div class="history-narrative">'
+      + (e.background ? '<h4>背景</h4><p>' + esc(e.background) + '</p>' : "")
+      + (e.causes?.length ? '<h4>起因与长期条件</h4><ul>' + e.causes.map((x) => '<li>' + esc(x) + '</li>').join("") + '</ul>' : "")
+      + (e.process?.length ? '<h4>发展过程</h4><ol class="history-process">' + e.process.map((s) => '<li><small>' + esc(s.dateLabel) + '</small><b>' + esc(s.title) + '</b><p>' + esc(s.detail) + '</p></li>').join("") + '</ol>' : "")
+      + (e.turningPoints?.length ? '<h4>关键转折</h4><ul>' + e.turningPoints.map((x) => '<li>' + esc(x) + '</li>').join("") + '</ul>' : "")
+      + (e.outcomes?.length ? '<h4>结果</h4><ul>' + e.outcomes.map((x) => '<li>' + esc(x) + '</li>').join("") + '</ul>' : "")
+      + (e.longTermImpact ? '<h4>长期影响</h4><p>' + esc(e.longTermImpact) + '</p>' : "")
+      + (e.differentAccounts?.length ? '<h4>不同史料与解释</h4>' + e.differentAccounts.map((a) => '<p><b>' + esc(a.label || "另一种叙述") + '</b>：' + esc(a.detail) + '</p>').join("") : "") + '</div>';
+  }
   function eraBody() {
     const e = event();
     return '<p class="history-summary">' + esc(v.era.summary[v.level]) + '</p>'
       + '<div class="history-level" role="group" aria-label="阅读深度"><button type="button" data-level="child" aria-pressed="' + (v.level === "child") + '">简明阅读</button><button type="button" data-level="adult" aria-pressed="' + (v.level === "adult") + '">探究阅读</button></div>'
       + '<h3>关键事件</h3><div class="history-cards">' + v.era.events.map((x) => '<button type="button" class="history-card' + (v.eventId === x.id ? " on" : "") + '" data-event="' + x.id + '"><b>' + esc(x.title) + '</b><span>' + esc(x.dateLabel) + '</span><p>' + esc(x.summary) + '</p></button>').join("") + '</div>'
-      + (e ? '<section class="history-detail"><h3>' + esc(e.title) + '</h3><p>' + esc(e.summary) + '</p>' + (e.detail ? '<p>' + esc(e.detail) + '</p>' : "") + '<h4>史料与解释边界</h4>' + sourceLinks(e.sources) + '</section>' : "");
+      + (e ? '<section class="history-detail"><h3>' + esc(e.title) + '</h3><p>' + esc(e.summary) + '</p>' + (e.detail ? '<p>' + esc(e.detail) + '</p>' : "") + narrativeMarkup(e) + '<h4>史料与解释边界</h4>' + sourceLinks(e.sources) + '</section>' : "");
   }
   const categoriesFor = (p) => p.categories?.length ? p.categories : String(p.roles || "其他").split(/[、，,·]/).map((s) => s.trim()).filter(Boolean);
   function peopleBody() {
@@ -151,7 +162,7 @@ export async function install(app) {
   function searchResultDetail() {
     const e = v.searchIndex.find((item) => item.id === v.searchResultId);
     if (!e) return "";
-    return '<section class="history-detail history-search-detail"><small>' + esc(e.typeLabel) + ' · ' + esc(e.eraName) + ' · ' + esc(e.dateLabel) + '</small><h3>' + esc(e.title) + '</h3>' + (e.authorName ? '<p><b>作者：</b>' + esc(e.authorName) + '</p>' : '') + (e.collectionTitle ? '<p><b>文集：</b>' + esc(e.collectionTitle) + '</p>' : '') + '<p>' + esc(e.summary) + '</p>' + (e.detail !== e.summary ? '<p>' + esc(e.detail) + '</p>' : '') + (e.sources.length ? '<h4>来源</h4>' + sourceLinks(e.sources) : '') + '</section>';
+    return '<section class="history-detail history-search-detail"><small>' + esc(e.typeLabel) + ' · ' + esc(e.eraName) + ' · ' + esc(e.dateLabel) + '</small><h3>' + esc(e.title) + '</h3>' + (e.authorName ? '<p><b>作者：</b>' + esc(e.authorName) + '</p>' : '') + (e.collectionTitle ? '<p><b>文集：</b>' + esc(e.collectionTitle) + '</p>' : '') + '<p>' + esc(e.summary) + '</p>' + (e.detail !== e.summary ? '<p>' + esc(e.detail) + '</p>' : '') + (e.type === "event" ? narrativeMarkup(v.era.events.find((x) => x.id === e.refId)) : "") + (e.sources.length ? '<h4>来源</h4>' + sourceLinks(e.sources) : '') + '</section>';
   }
   function openSearchResult(id) {
     const e = v.searchIndex.find((item) => item.id === id);

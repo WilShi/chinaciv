@@ -13,7 +13,7 @@ function entityFor(era, type, row, aliases) {
     type, typeLabel: TYPE_LABELS[type], title,
     aliases: aliasesFor(row, title, aliases),
     eraIds: [era.id], eraName: era.name, dateLabel: row.dateLabel || row.lifespan || era.displayYears,
-    summary, detail: row.detail || row.background || summary,
+    summary, detail: row.detail || [row.background, ...(row.causes || []), ...(row.process || []).map((s) => s.title + " " + s.detail), ...(row.outcomes || []), row.longTermImpact, ...(row.differentAccounts || []).map((a) => a.detail)].filter(Boolean).join(" ") || row.background || summary,
     locationIds: row.locations || [], peopleIds: row.people || (row.authorId ? [row.authorId] : []),
     eventIds: row.events || [], workIds: row.works || [], topicIds: row.topics || [],
     tags: row.categories || row.tags || [], sources: row.sources || [],
