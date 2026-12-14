@@ -1,0 +1,274 @@
+{
+  "id": "qing",
+  "name": "清",
+  "displayYears": "1636—1912",
+  "start": 1636,
+  "end": 1912,
+  "summary": {
+    "child": "1636 年，皇太极把国号（政权名称）改为大清。清代的盛京、北京和许多地方生活着不同人群，《红楼梦》用小说故事写家庭与社会。1839 年，林则徐在虎门主持销毁有害毒品鸦片；1912 年清帝退位，清朝结束。地点示意不表示清代边界一直不变。",
+    "adult": "本切片依主框架以 1636 年改国号大清为起点、1912 年清帝退位为终点，不用其中一个日期代替此前政权发展或辛亥革命的完整过程。理解统一多民族国家，需要比较不同地区、制度与人群经验，不能把某一时点的控制范围画成两百多年不变的边界。虎门销烟应放在鸦片走私、清廷禁烟、英国军事扩张与国际贸易等背景中讨论，不能写成单一事件自动推出全部近代变化；《红楼梦》是文学作品，可提供文化史问题意识，但不直接充当社会统计或作者自传。"
+  },
+  "map": {
+    "src": "schematic",
+    "alt": "清代盛京、北京、虎门、福州与江宁的非精确地点示意，不绘历史疆域",
+    "caption": "src=schematic：仅标示本切片涉及的地点，坐标取现代地理参照；不表示任一年的清代边界、面积、行政归属、条约界线或同时控制状态。",
+    "credit": "本项目原创非精确地点示意；未使用来源或许可不明晰的历史边界素材，不以现代地图冒充清代疆域。"
+  },
+  "locations": [
+    {
+      "id": "shengjing",
+      "name": "盛京",
+      "modernName": "今辽宁沈阳一带",
+      "coordinates": [
+        123.43,
+        41.8
+      ],
+      "approximate": true,
+      "note": "皇太极政权都城及 1636 年改国号相关地点；现代坐标仅作参照。"
+    },
+    {
+      "id": "beijing-qing",
+      "name": "北京",
+      "modernName": "今北京一带",
+      "coordinates": [
+        116.4,
+        39.9
+      ],
+      "approximate": true,
+      "note": "清帝退位及曹雪芹晚年活动相关地点，不用一点代表整个清代政治空间。"
+    },
+    {
+      "id": "humen",
+      "name": "虎门",
+      "modernName": "今广东东莞虎门一带",
+      "coordinates": [
+        113.66,
+        22.91
+      ],
+      "approximate": true,
+      "note": "1839 年销毁鸦片相关地点，坐标不表示具体海滩作业范围。"
+    },
+    {
+      "id": "fuzhou",
+      "name": "侯官／福州",
+      "modernName": "今福建福州一带",
+      "coordinates": [
+        119.3,
+        26.08
+      ],
+      "approximate": true,
+      "note": "林则徐籍贯相关地点，采用现代近似坐标。"
+    },
+    {
+      "id": "jiangning",
+      "name": "江宁",
+      "modernName": "今江苏南京一带",
+      "coordinates": [
+        118.8,
+        32.06
+      ],
+      "approximate": true,
+      "note": "曹雪芹家族任江宁织造的历史背景地点，不把小说场景直接定位为作者生平地点。"
+    }
+  ],
+  "events": [
+    {
+      "id": "daqing-proclaimed",
+      "title": "皇太极改国号为大清",
+      "dateLabel": "1636 年（天聪十年四月，改元崇德）",
+      "start": 1636,
+      "end": 1636,
+      "summary": "皇太极即皇帝位，定国号为大清、改元崇德。本包以此为清代起点，但这一年既不是此前政权活动的开端，也不表示此后的统治范围已经固定。",
+      "detail": "《清史稿》卷三记崇德元年“定有天下之号曰大清，改元崇德”；故宫博物院皇太极词条互核 1636 年节点及其 1592—1643 年生卒年。",
+      "locations": [
+        "shengjing"
+      ],
+      "people": [
+        "huang-taiji"
+      ],
+      "sources": [
+        "qingshigao-003",
+        "dpm-huangtaiji"
+      ]
+    },
+    {
+      "id": "humen-1839",
+      "title": "虎门销烟",
+      "dateLabel": "1839 年 6 月 3 日起，持续二十多天",
+      "start": 1839,
+      "end": 1839,
+      "summary": "林则徐在广东虎门主持公开销毁收缴的鸦片。这一事件体现清廷禁烟与查缉走私，也需要放在随后的中英冲突和更大的国际贸易背景中理解。",
+      "detail": "广州市海珠区政府资料记 1839 年 6 月 3 日开始、持续二十多天；故宫博物院林则徐词条互核其生平与虎门销毁。两页对销毁重量的表述不完全相同，本包不展示一个貌似精确的总数，也不把随后战争归因于一人一事。",
+      "locations": [
+        "humen"
+      ],
+      "people": [
+        "lin-zexu"
+      ],
+      "sources": [
+        "haizhu-lin-zexu",
+        "dpm-lin-zexu"
+      ]
+    },
+    {
+      "id": "qing-abdication",
+      "title": "清帝退位",
+      "dateLabel": "1912 年 2 月 12 日（宣统三年十二月二十五日）",
+      "start": 1912,
+      "end": 1912,
+      "summary": "清帝发布退位诏书，清朝结束。退位诏书、1911 年武昌起义和民国临时政府成立是相互关联但不同的历史节点，不应合并为同一天。",
+      "detail": "诏书页面并列标注 1912 年 2 月 12 日与宣统三年十二月二十五日，并说明据《临时公报》等校对；故宫博物院资料互核这一公历日期。本包引用其日期信息，不把诏书措辞当作所有社会群体经验的完整记录。",
+      "locations": [
+        "beijing-qing"
+      ],
+      "people": [],
+      "sources": [
+        "wikisource-qing-abdication",
+        "dpm-xinhai"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "huang-taiji",
+      "name": "皇太极",
+      "lifespan": "1592—1643",
+      "roles": "后金统治者、清帝",
+      "summary": "皇太极于 1636 年即皇帝位，改国号为大清、改元崇德。这里将其放在政权名称与制度变化的节点中介绍，不把后世全部清代制度都归于他一人。",
+      "locations": [
+        "shengjing"
+      ],
+      "works": [],
+      "sources": [
+        "dpm-huangtaiji",
+        "qingshigao-003"
+      ]
+    },
+    {
+      "id": "lin-zexu",
+      "name": "林则徐",
+      "lifespan": "1785—1850",
+      "roles": "清代官员、禁烟与经世实践代表人物",
+      "summary": "林则徐为福建侯官人，1838 年受命赴广东禁烟，次年在虎门主持销毁鸦片。他也组织翻译西书西报以了解外部情况；其个人行动不能替代对战争与条约体系的结构分析。",
+      "locations": [
+        "fuzhou",
+        "humen"
+      ],
+      "works": [],
+      "sources": [
+        "dpm-lin-zexu",
+        "haizhu-lin-zexu"
+      ]
+    },
+    {
+      "id": "cao-xueqin",
+      "name": "曹雪芹",
+      "lifespan": "约1715—约1763",
+      "roles": "《红楼梦》作者",
+      "summary": "曹雪芹名霑，家族曾与江宁织造相关，晚年居北京西郊并创作《红楼梦》。生卒年均按故宫博物院词条保留约年，作品版本与后四十回问题不在本包中写成定论。",
+      "locations": [
+        "jiangning",
+        "beijing-qing"
+      ],
+      "works": [
+        "hongloumeng"
+      ],
+      "sources": [
+        "dpm-cao-xueqin",
+        "hongloumeng-001"
+      ]
+    }
+  ],
+  "works": [
+    {
+      "id": "hongloumeng",
+      "title": "红楼梦",
+      "authorId": "cao-xueqin",
+      "kind": "book",
+      "summary": "《红楼梦》又名《石头记》，以家族、人物关系与日常生活展开长篇叙事。它可以帮助读者提出清代文学与社会文化问题，但小说情节不是历史统计或直接档案。",
+      "text": "满纸荒唐言，一把辛酸泪！都云作者痴，谁解其中味？",
+      "background": "所引短句据《红楼梦》第一回核对；同回有“披阅十载，增删五次”的叙事表述。故宫博物院词条用于互核作者约年、晚年北京活动与作品题名，不以单一网页解决全部版本和后四十回问题。",
+      "notes": [
+        "“真事隐去”“假语村言”等是小说叙事设计，不宜直接当作作者生平的逐项密码。",
+        "引用只限古籍短诗，现代介绍均由本项目重新概述并附链接。",
+        "阅读作品时应区分作者、叙述者、小说人物与后世整理者。"
+      ],
+      "questions": [
+        "第一回反复使用“真”与“假”的说法，这对我们怎样把小说用作历史材料有什么提醒？",
+        "为什么了解曹雪芹的家族背景有帮助，却不能把书中贾家直接等同于曹家？"
+      ],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "所引短诗按现代普通话朗读，不宣称清代语音复原。"
+        ]
+      },
+      "locations": [
+        "beijing-qing",
+        "jiangning"
+      ],
+      "sources": [
+        "hongloumeng-001",
+        "dpm-cao-xueqin"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "qingshigao-003",
+      "title": "《清史稿》卷三·太宗本纪二",
+      "url": "https://zh.wikisource.org/wiki/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B73",
+      "license": "古籍公有领域；维基文库编辑贡献按站点许可，仅核对并引用短句",
+      "note": "1636 年定国号大清、改元崇德。"
+    },
+    {
+      "id": "dpm-huangtaiji",
+      "title": "故宫博物院·皇太极",
+      "url": "https://www.dpm.org.cn/lemmas/239616.html",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目概述，未复制文章",
+      "note": "1592—1643 年及 1636 年即皇帝位、建国号大清、改元崇德。"
+    },
+    {
+      "id": "haizhu-lin-zexu",
+      "title": "广州市海珠区政府·林则徐：壁立千仞 无欲则刚",
+      "url": "https://www.haizhu.gov.cn/gzjg/qjwjw/qlhz/qldf/content/post_6941916.html",
+      "license": "现代文字仅作事实核对与链接；未复制文章或其新闻图片",
+      "note": "1839 年 6 月 3 日起、二十多天及林则徐生卒年；重量数字不采用。"
+    },
+    {
+      "id": "dpm-lin-zexu",
+      "title": "故宫博物院·林则徐",
+      "url": "https://www.dpm.org.cn/lemmas/241847.html",
+      "license": "现代文字仅作事实核对与链接；未复制文章",
+      "note": "1785—1850 年、籍贯、赴广东禁烟、翻译西书西报及虎门销毁。"
+    },
+    {
+      "id": "wikisource-qing-abdication",
+      "title": "清帝逊位诏书（维基文库校对页）",
+      "url": "https://zh.wikisource.org/wiki/%E6%B8%85%E5%B8%9D%E9%80%80%E4%BD%8D%E8%A9%94%E6%9B%B8",
+      "license": "1912 年文本公有领域；编辑贡献按站点许可；仅核对日期与文本",
+      "note": "页面标 1912 年 2 月 12 日、宣统三年十二月二十五日，并载《临时公报》校对信息。"
+    },
+    {
+      "id": "dpm-xinhai",
+      "title": "故宫博物院·辛亥革命与故宫博物院建院学术研讨会",
+      "url": "https://www.dpm.org.cn/learing_detail/225863.html",
+      "license": "现代文字仅作事实核对与链接；未复制文章",
+      "note": "1912 年 2 月 12 日清帝退位官方旁证。"
+    },
+    {
+      "id": "dpm-cao-xueqin",
+      "title": "故宫博物院·曹雪芹",
+      "url": "https://www.dpm.org.cn/lemmas/245565.html",
+      "license": "现代文字仅作事实核对与链接；未复制文章",
+      "note": "约 1715—约 1763 年、江宁织造背景、晚年北京与《红楼梦》。"
+    },
+    {
+      "id": "hongloumeng-001",
+      "title": "《红楼梦》第一回",
+      "url": "https://zh.wikisource.org/wiki/%E7%B4%85%E6%A8%93%E5%A4%A2/%E7%AC%AC001%E5%9B%9E",
+      "license": "古籍公有领域；维基文库编辑贡献按站点许可；所引短诗已核对",
+      "note": "“满纸荒唐言”短诗及《石头记》题名、真假叙事。"
+    }
+  ]
+}

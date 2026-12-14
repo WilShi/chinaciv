@@ -1,0 +1,286 @@
+{
+  "id": "ming",
+  "name": "明",
+  "displayYears": "1368—1644",
+  "start": 1368,
+  "end": 1644,
+  "summary": {
+    "child": "1368 年，朱元璋在应天（今南京）称帝，明朝建立。郑和率领船队多次远航，宋应星把农业和手工业知识写进《天工开物》。1644 年，李自成军进入北京、崇祯帝去世，这常作为明朝结束的标记；地点示意并不表示明朝边界一直不变。",
+    "adult": "本切片依主框架以 1368—1644 为明代常用断代。1368 年建国不等于各地统一已经完成，1644 年北京明廷结束也不抹除其后的南明历史。郑和远航应同时从国家组织、使节往来、贸易、冲突与耗费观察，不能简化成单向“发现”或毫无强制的旅行；《天工开物》则提供技术知识如何被记录和分类的文本证据，而非对全部明代生产状况的统计。地图只作地点示意，不用一幅无日期轮廓代替近三百年的疆域变化。"
+  },
+  "map": {
+    "src": "schematic",
+    "alt": "明代南京、北京、刘家港、昆阳与奉新的非精确地点示意，不绘历史疆域",
+    "caption": "src=schematic：仅标示本切片涉及的地点，坐标取现代地理参照；不表示任一年的明代边界、面积、行政归属、航线或同时控制状态。",
+    "credit": "本项目原创非精确地点示意；未使用来源或许可不明晰的历史边界素材，不以现代地图冒充明代疆域。"
+  },
+  "locations": [
+    {
+      "id": "nanjing",
+      "name": "应天／南京",
+      "modernName": "今江苏南京一带",
+      "coordinates": [
+        118.8,
+        32.06
+      ],
+      "approximate": true,
+      "note": "1368 年明朝建立相关都城；现代坐标仅作参照，不表示宫城、城址或今行政边界相同。"
+    },
+    {
+      "id": "beijing",
+      "name": "北京",
+      "modernName": "今北京一带",
+      "coordinates": [
+        116.4,
+        39.9
+      ],
+      "approximate": true,
+      "note": "1644 年北京明廷结束相关地点；不据此推断同年各地政权更替。"
+    },
+    {
+      "id": "liujiagang",
+      "name": "刘家河（刘家港）",
+      "modernName": "今江苏太仓浏河一带",
+      "coordinates": [
+        121.26,
+        31.52
+      ],
+      "approximate": true,
+      "note": "《明史》所述郑和首航出海节点之一；只标地点，不复原航线。"
+    },
+    {
+      "id": "kunyang",
+      "name": "昆阳",
+      "modernName": "今云南昆明晋宁一带",
+      "coordinates": [
+        102.59,
+        24.67
+      ],
+      "approximate": true,
+      "note": "郑和籍贯相关地点，采用现代近似坐标。"
+    },
+    {
+      "id": "fengxin",
+      "name": "奉新",
+      "modernName": "今江西宜春奉新一带",
+      "coordinates": [
+        115.39,
+        28.69
+      ],
+      "approximate": true,
+      "note": "宋应星籍贯及《天工开物》自序署名相关地点，不表示全部资料都在此采集。"
+    }
+  ],
+  "events": [
+    {
+      "id": "ming-founded",
+      "title": "明朝建立",
+      "dateLabel": "1368 年（洪武元年）",
+      "start": 1368,
+      "end": 1368,
+      "summary": "朱元璋在应天称帝，定国号为明、建元洪武。明朝建立与随后数年的军事、行政整合是不同过程，不能把这一年写成全国统一已经完成。",
+      "detail": "《明史》卷二记洪武元年“即皇帝位。定有天下之号曰明，建元洪武”；故宫博物院朱元璋词条互核 1368 年与南京。这里采用建国节点，不把《明史》的后续统一叙事压缩到同一天。",
+      "locations": [
+        "nanjing"
+      ],
+      "people": [
+        "zhu-yuanzhang"
+      ],
+      "sources": [
+        "mingshi-002",
+        "dpm-zhu-yuanzhang"
+      ]
+    },
+    {
+      "id": "zheng-he-voyages",
+      "title": "郑和七次下西洋",
+      "dateLabel": "1405—1433 年",
+      "start": 1405,
+      "end": 1433,
+      "summary": "郑和等奉命率领船队七次远航，连接中国与东南亚、印度洋沿岸多地。远航包括诏令、使节与物品往来，也发生过武装冲突，不能只讲成无差别的和平旅行。",
+      "detail": "《明史》卷三百四记 1405 年首次出使及“先后七奉使”，故宫永乐皇帝年表互核首航；中国国家博物馆资料给出 1405—1433 年范围。本包不采用仍有争论的宝船尺寸作为确定数字，也不把曾到地点画成明代领土。",
+      "locations": [
+        "nanjing",
+        "liujiagang"
+      ],
+      "people": [
+        "zheng-he"
+      ],
+      "sources": [
+        "mingshi-304",
+        "dpm-yongle",
+        "chnmuseum-epic"
+      ]
+    },
+    {
+      "id": "beijing-1644",
+      "title": "北京明廷结束",
+      "dateLabel": "1644 年",
+      "start": 1644,
+      "end": 1644,
+      "summary": "李自成军进入北京，崇祯帝去世。1644 年是明代常用断代终点，但其后的南明历史仍然存在，不能理解为各地在同一天完成政权更替。",
+      "detail": "《明史》卷二十四记“丁未，昧爽，内城陷。帝崩于万岁山”；中国国家博物馆资料同时收录 1644 年北京节点与南明隆武朝等后续材料。本包以 1644 为切片终点，同时明确它不是全部明清之际历史的终点。",
+      "locations": [
+        "beijing"
+      ],
+      "people": [],
+      "sources": [
+        "mingshi-024",
+        "chnmuseum-epic"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "zhu-yuanzhang",
+      "name": "朱元璋",
+      "lifespan": "1328—1398",
+      "roles": "明太祖、明朝建立者",
+      "summary": "朱元璋于 1368 年建立明朝，定都南京、建元洪武。其生平与明初制度需要结合不同材料讨论，本包只采用已经核对的生卒年、建国与都城节点。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "dpm-zhu-yuanzhang",
+        "mingshi-002"
+      ]
+    },
+    {
+      "id": "zheng-he",
+      "name": "郑和",
+      "lifespan": "约1371—1433（出生年取约年）",
+      "roles": "明代宦官、航海与外交活动领导者",
+      "summary": "郑和来自云南昆阳，1405—1433 年间多次率领船队远航。评价其活动应兼顾组织、交流与冲突，不能把船队曾到之地等同为明朝疆域。",
+      "locations": [
+        "kunyang",
+        "nanjing",
+        "liujiagang"
+      ],
+      "works": [],
+      "sources": [
+        "chnmuseum-epic",
+        "mingshi-304",
+        "dpm-yongle"
+      ]
+    },
+    {
+      "id": "song-yingxing",
+      "name": "宋应星",
+      "lifespan": "1587—约1666",
+      "roles": "明代技术知识记录者、《天工开物》作者",
+      "summary": "宋应星为江西奉新人，《天工开物》记录农业与多种手工业技术。卒年采用中国国家博物馆资料的约年，不写成无争议的精确日期。",
+      "locations": [
+        "fengxin"
+      ],
+      "works": [
+        "tiangong-kaiwu"
+      ],
+      "sources": [
+        "chnmuseum-epic",
+        "cas-tiangong-intro",
+        "tiangong-preface"
+      ]
+    }
+  ],
+  "works": [
+    {
+      "id": "tiangong-kaiwu",
+      "title": "天工开物",
+      "authorId": "song-yingxing",
+      "kind": "document",
+      "summary": "《天工开物》初刊于 1637 年，内容涉及粮食、纺织、制盐、陶瓷、冶铸、舟车、造纸等生产技术，适合观察知识分类与图文记录方式。",
+      "text": "此书于功名进取毫不相关也。",
+      "background": "所引短句据《天工开物》自序核对，自序署“崇祯丁丑孟夏月”和“奉新宋应星”；本书索引标示初刊于 1637 年。现代机构介绍仅作内容概述与互核，不复制其文章。",
+      "notes": [
+        "自序以“贵五谷而贱金玉”解释编排次序，可据此讨论作者关注的生产与生活。",
+        "古籍记载是技术史证据，但不能自动代表所有地区、所有工匠的实际做法。",
+        "本包不复制现代整理本的校勘文字或插图。"
+      ],
+      "questions": [
+        "为什么作者要在自序中特别说明书与科举功名无关？",
+        "从“乃粒”“乃服”“冶铸”“舟车”等篇名看，作者怎样把生产技术分类？"
+      ],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "所引短句按现代普通话朗读，不宣称明代语音复原。"
+        ]
+      },
+      "locations": [
+        "fengxin"
+      ],
+      "sources": [
+        "tiangong-preface",
+        "tiangong-index",
+        "cas-tiangong-intro",
+        "chnmuseum-epic"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mingshi-002",
+      "title": "《明史》卷二·太祖本纪二",
+      "url": "https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B72",
+      "license": "古籍公有领域；维基文库编辑贡献按其站点许可，仅核对并引用短句",
+      "note": "1368 年即位、国号与建元。"
+    },
+    {
+      "id": "mingshi-024",
+      "title": "《明史》卷二十四·庄烈帝本纪二",
+      "url": "https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B724",
+      "license": "古籍公有领域；维基文库编辑贡献按其站点许可，仅核对并引用短句",
+      "note": "1644 年北京内城陷落与崇祯帝去世；《明史》为清修史书，评价性语言不直接沿用。"
+    },
+    {
+      "id": "mingshi-304",
+      "title": "《明史》卷三百四·宦官一·郑和",
+      "url": "https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B7304",
+      "license": "古籍公有领域；维基文库编辑贡献按其站点许可",
+      "note": "1405 年首航、七次出使及冲突记载；不采用争议船型数字。"
+    },
+    {
+      "id": "dpm-zhu-yuanzhang",
+      "title": "故宫博物院·朱元璋",
+      "url": "https://www.dpm.org.cn/lemmas/242999.html",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目概述，未复制文章",
+      "note": "1328—1398 年及 1368 年南京建国。"
+    },
+    {
+      "id": "dpm-yongle",
+      "title": "故宫博物院·永乐皇帝年表",
+      "url": "https://www.dpm.org.cn/court/lineage/226257.html",
+      "license": "现代文字仅作事实核对与链接；未复制文章",
+      "note": "1405 年郑和出使及七次远航旁证。"
+    },
+    {
+      "id": "chnmuseum-epic",
+      "title": "中国国家博物馆·中华史诗美术大展资料",
+      "url": "https://en.chnmuseum.cn/Portals/0/web/exhibition/exhibitions/161120Chines-Epic",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目概述，未复制展签",
+      "note": "郑和约年、1405—1433 年远航，宋应星约年与著作内容，以及南明后续材料。"
+    },
+    {
+      "id": "cas-tiangong-intro",
+      "title": "中国科学院自然科学史研究所·《天工开物：少儿彩绘版》简介",
+      "url": "https://ihns.cas.cn/yjcg/xszz/zztj/202212/t20221207_6570732.html",
+      "license": "现代文字仅作事实核对与链接；未复制文章、插图或整理内容",
+      "note": "《天工开物》的农业、纺织、冶铸、舟车等内容范围。"
+    },
+    {
+      "id": "tiangong-index",
+      "title": "维基文库·天工开物",
+      "url": "https://zh.wikisource.org/wiki/%E5%A4%A9%E5%B7%A5%E9%96%8B%E7%89%A9",
+      "license": "古籍公有领域；编辑贡献按站点许可；现代介绍不复制",
+      "note": "1637 年初刊及十八篇目录。"
+    },
+    {
+      "id": "tiangong-preface",
+      "title": "《天工开物》自序",
+      "url": "https://zh.wikisource.org/wiki/%E5%A4%A9%E5%B7%A5%E9%96%8B%E7%89%A9/%E8%87%AA%E5%BA%8F",
+      "license": "古籍公有领域；维基文库编辑贡献按站点许可；短句已核对",
+      "note": "“此书于功名进取毫不相关也”及崇祯丁丑、奉新宋应星署名。"
+    }
+  ]
+}
