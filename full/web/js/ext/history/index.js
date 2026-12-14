@@ -1,5 +1,6 @@
 // Civilization Scroll: sourced history, people, literature and accessible reading.
-import { loadHistoryData } from "./data.js";
+import { loadHistoryData, loadHistoryAliases } from "./data.js";
+import { createHistoryIndex, searchHistory, TYPE_LABELS } from "./search.js";
 import { createSpeech } from "./speech.js";
 import { createAmbience } from "./ambience.js";
 import { createHistoryLayer } from "./mapLayer.js";
@@ -18,10 +19,12 @@ function injectCss() {
 export async function install(app) {
   await injectCss();
   const speech = createSpeech(), ambience = createAmbience();
-  const v = { data: null, era: null, eraIndex: 0, tab: "era", level: "child", peopleQuery: "", peopleCategory: "all", eventId: null, personId: null, workId: null, dock: null, selectedLocationIds: new Set(), line: -1, error: null, speechError: speech.supported() ? null : "当前浏览器没有可用的朗读语音。请换用支持中文语音的浏览器，或直接阅读原文。" };
+  const v = { data: null, era: null, eraIndex: 0, tab: "era", level: "child", peopleQuery: "", peopleCategory: "all", searchIndex: [], searchQuery: "", searchType: "all", searchEra: "all", searchActiveIndex: -1, searchResultId: null, eventId: null, personId: null, workId: null, dock: null, selectedLocationIds: new Set(), line: -1, error: null, speechError: speech.supported() ? null : "当前浏览器没有可用的朗读语音。请换用支持中文语音的浏览器，或直接阅读原文。" };
   const layer = createHistoryLayer(app, () => app.mode === MODE ? v : null);
   try {
+    const aliases = await loadHistoryAliases();
     v.data = await loadHistoryData();
+    v.searchIndex = createHistoryIndex(v.data, aliases);
     v.era = v.data.eras[0];
     v.selectedLocationIds = new Set(v.era.locations.map((l) => l.id));
   } catch (error) { v.error = String(error?.message || error); }
@@ -59,7 +62,7 @@ export async function install(app) {
   }
   function setEra(index) {
     speech.cancel(); v.eraIndex = Math.max(0, Math.min(v.data.eras.length - 1, index));
-    v.era = v.data.eras[v.eraIndex]; v.eventId = null; v.personId = null; v.workId = null; v.line = -1; v.peopleQuery = ""; v.peopleCategory = "all";
+    v.era = v.data.eras[v.eraIndex]; v.eventId = null; v.personId = null; v.workId = null; v.line = -1; v.peopleQuery = ""; v.peopleCategory = "all"; v.searchQuery = ""; v.searchResultId = null;
     v.selectedLocationIds = new Set(v.era.locations.map((l) => l.id));
     if (v.era.locations.length) flyLocation(v.era.locations[0].id);
     renderAll();
@@ -113,6 +116,34 @@ export async function install(app) {
         + (w.reading?.notes?.length ? '<h4>朗读提示</h4><ul>' + w.reading.notes.map((n) => '<li>' + esc(n) + '</li>').join("") + '</ul>' : "")
         + '<h4>原文与来源</h4>' + sourceLinks(w.sources) + '</section>' : "");
   }
+  function searchBody() {
+    const results = searchHistory(v.searchIndex, v.searchQuery, { type: v.searchType, era: v.searchEra });
+    if (!results.length) return '<div class="history-no-results"><h3>当前知识库尚未收录</h3><p>未收录不代表这个人物、事件或事物不存在。这里不会自动生成未经核验的答案。</p><p>可以尝试更短的名称、别名，或切换类型与时代筛选。</p></div>';
+    return '<div class="history-search-meta">找到 ' + results.length + ' 条相关结果，点击可进入详情与地图。</div><div class="history-cards">' + results.map((e, index) => '<button type="button" class="history-card history-search-result' + (v.searchActiveIndex === index ? ' on' : '') + '" data-search-id="' + esc(e.id) + '"><b>' + esc(e.title) + '</b><span>' + esc(e.typeLabel) + ' · ' + esc(e.eraName) + ' · ' + esc(e.dateLabel) + '</span><p>' + esc(e.summary) + '</p><small>' + (e.locationIds.length ? '含相关地点 · ' : '') + e.sources.length + ' 个来源' + (e.certainty === 'approximate' ? ' · 含约年/争议/传统说明' : '') + '</small></button>').join("") + '</div>';
+  }
+  function searchResultDetail() {
+    const e = v.searchIndex.find((item) => item.id === v.searchResultId);
+    if (!e) return "";
+    return '<section class="history-detail history-search-detail"><small>' + esc(e.typeLabel) + ' · ' + esc(e.eraName) + ' · ' + esc(e.dateLabel) + '</small><h3>' + esc(e.title) + '</h3><p>' + esc(e.summary) + '</p>' + (e.detail !== e.summary ? '<p>' + esc(e.detail) + '</p>' : '') + (e.sources.length ? '<h4>来源</h4>' + sourceLinks(e.sources) : '') + '</section>';
+  }
+  function openSearchResult(id) {
+    const e = v.searchIndex.find((item) => item.id === id);
+    if (!e) return;
+    setEra(v.data.eras.findIndex((era) => era.id === e.eraIds[0]));
+    v.searchActiveIndex = -1; v.searchResultId = id;
+    if (e.type === "person") selectPerson(e.refId);
+    else if (e.type === "event") selectEvent(e.refId);
+    else if (e.type === "work") selectWork(e.refId);
+    else {
+      v.tab = "era";
+      v.selectedLocationIds = new Set(e.locationIds.length ? e.locationIds : v.era.locations.map((l) => l.id));
+      if (e.locationIds.length) flyLocation(e.locationIds[0]);
+      renderAll();
+    }
+    renderAll();
+    const detail = v.dock?.querySelector(".history-search-detail"), body = v.dock?.querySelector(".history-body");
+    if (detail && body) { body.scrollTop = 0; v.dock.scrollTop = Math.max(0, detail.offsetTop - v.dock.offsetTop - 8); }
+  }
   function sourcesBody() {
     return '<h3>地图与内容来源</h3><p class="history-muted">来源用于事实核对与继续阅读；网页、古籍转录、图片和现代解释分别标注许可。未通过来源与许可审查的内容不会进入产品。</p>' + sourceLinks(v.era.sources.map((s) => s.id))
       + '<h4>历史地图署名</h4><p>' + esc(v.era.map.credit) + '</p><p><a href="' + esc(v.era.map.link) + '" target="_blank" rel="noopener">查看原图与许可</a></p>';
@@ -120,20 +151,24 @@ export async function install(app) {
   function renderDock() {
     if (!v.dock) return;
     if (v.error) { v.dock.innerHTML = '<div class="history-error"><h2>史料内容暂时无法加载</h2><p>' + esc(v.error) + '</p><p>为避免展示未核验内容，本模式已停止渲染。</p></div>'; return; }
-    const body = v.tab === "era" ? eraBody() : v.tab === "people" ? peopleBody() : v.tab === "works" ? worksBody() : sourcesBody();
+    const body = v.searchQuery.trim() ? searchBody() : (v.tab === "era" ? eraBody() : v.tab === "people" ? peopleBody() : v.tab === "works" ? worksBody() : sourcesBody());
     const tabs = [["era", "时代"], ["people", "人物"], ["works", "作品"], ["sources", "来源"]];
     v.dock.innerHTML = '<header class="history-head"><div class="history-title"><b>文明长卷</b><span>' + esc(v.era.name) + ' · ' + esc(v.era.displayYears) + '</span></div>'
       + '<label class="history-timeline">时间轴<input id="history-timeline" type="range" min="0" max="' + (v.data.eras.length - 1) + '" step="1" value="' + v.eraIndex + '" aria-label="选择历史时代"' + (v.data.eras.length === 1 ? " disabled" : "") + '></label>'
-      + '<div class="history-era-nav"><button type="button" class="history-btn history-btn-ghost" data-act="prev"' + (v.eraIndex === 0 ? " disabled" : "") + '>上一时代</button><button type="button" class="history-btn history-btn-ghost" data-act="next"' + (v.eraIndex === v.data.eras.length - 1 ? " disabled" : "") + '>下一时代</button></div></header>'
+      + '<div class="history-era-nav"><button type="button" class="history-btn history-btn-ghost" data-act="prev"' + (v.eraIndex === 0 ? " disabled" : "") + '>上一时代</button><button type="button" class="history-btn history-btn-ghost" data-act="next"' + (v.eraIndex === v.data.eras.length - 1 ? " disabled" : "") + '>下一时代</button></div>'
+      + '<div class="history-global-search"><input id="history-search" type="search" value="' + esc(v.searchQuery) + '" placeholder="搜索人物、事件、作品、地点或专题" aria-label="搜索全部历史内容"><div class="history-search-filters"><select id="history-search-type" aria-label="搜索类型"><option value="all">全部类型</option>'
+      + Object.entries(TYPE_LABELS).filter(([type]) => type !== "era").map(([type, label]) => '<option value="' + type + '"' + (v.searchType === type ? " selected" : "") + '>' + label + '</option>').join("") + '</select><select id="history-search-era" aria-label="搜索时代"><option value="all">全部时代</option>'
+      + v.data.eras.map((era) => '<option value="' + era.id + '"' + (v.searchEra === era.id ? " selected" : "") + '>' + esc(era.name) + '</option>').join("") + '</select></div></div></header>'
       + '<nav class="history-tabs" role="tablist" aria-label="历史内容">' + tabs.map(([id, label]) => '<button type="button" role="tab" id="history-tab-' + id + '" aria-selected="' + (v.tab === id) + '" aria-controls="history-panel" data-tab="' + id + '">' + label + '</button>').join("") + '</nav>'
-      + '<div class="history-body" id="history-panel" role="tabpanel" aria-labelledby="history-tab-' + v.tab + '">' + mapMarkup() + body + '</div>'
+      + '<div class="history-body" id="history-panel" role="tabpanel" aria-labelledby="history-tab-' + v.tab + '">' + mapMarkup() + body + searchResultDetail() + '</div>'
       + '<footer class="history-foot"><p>史实、估计、传统叙述与许可分别标注；历史边界仅作学习示意。</p><button type="button" class="history-btn history-btn-ghost" data-act="music" aria-pressed="' + ambience.enabled + '">' + (ambience.enabled ? "配乐开" : "配乐关") + '</button></footer>';
     v.dock.onclick = onDockClick;
   }
   function onDockClick(e) {
     const b = e.target.closest("button");
     if (!b) return;
-    if (b.dataset.tab) { v.tab = b.dataset.tab; speech.cancel(); renderDock(); return; }
+    if (b.dataset.searchId) { openSearchResult(b.dataset.searchId); return; }
+    if (b.dataset.tab) { v.tab = b.dataset.tab; v.searchQuery = ""; speech.cancel(); renderDock(); return; }
     if (b.dataset.event) { selectEvent(b.dataset.event); return; }
     if (b.dataset.person) { selectPerson(b.dataset.person); return; }
     if (b.dataset.work) { selectWork(b.dataset.work); return; }
@@ -151,13 +186,33 @@ export async function install(app) {
   function onDockChange(e) {
     if (e.target.id === "history-timeline") setEra(+e.target.value);
     if (e.target.id === "history-people-category") { v.peopleCategory = e.target.value; renderDock(); }
+    if (e.target.id === "history-search-type") { v.searchType = e.target.value; v.searchActiveIndex = -1; renderDock(); }
+    if (e.target.id === "history-search-era") { v.searchEra = e.target.value; v.searchActiveIndex = -1; renderDock(); }
   }
   function onDockInput(e) {
-    if (e.target.id !== "history-people-search") return;
+    if (!["history-people-search", "history-search"].includes(e.target.id)) return;
     const position = e.target.selectionStart;
-    v.peopleQuery = e.target.value; renderDock();
-    const input = v.dock.querySelector("#history-people-search");
+    if (e.target.id === "history-search") { v.searchQuery = e.target.value; v.searchActiveIndex = -1; }
+    else v.peopleQuery = e.target.value;
+    renderDock();
+    const input = v.dock.querySelector(e.target.id === "history-search" ? "#history-search" : "#history-people-search");
     input?.focus(); input?.setSelectionRange(position, position);
+  }
+  function onDockKeydown(e) {
+    if (e.target.id !== "history-search") return;
+    const results = searchHistory(v.searchIndex, v.searchQuery, { type: v.searchType, era: v.searchEra });
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!results.length) return;
+      const delta = e.key === "ArrowDown" ? 1 : -1;
+      v.searchActiveIndex = Math.max(0, Math.min(results.length - 1, v.searchActiveIndex + delta));
+      renderDock();
+      const input = v.dock.querySelector("#history-search"); input?.focus(); input?.setSelectionRange(input.value.length, input.value.length);
+    } else if (e.key === "Enter" && results.length) {
+      e.preventDefault(); openSearchResult(results[Math.max(0, v.searchActiveIndex)].id);
+    } else if (e.key === "Escape") {
+      e.preventDefault(); v.searchQuery = ""; v.searchActiveIndex = -1; renderDock();
+    }
   }
   function onMapClick(e) {
     if (app.mode !== MODE || !v.era) return false;
@@ -177,10 +232,10 @@ export async function install(app) {
   app.registerMode(MODE, {
     enter() {
       v.dock = app.ui.dock("right", { width: app.isMobile() ? 0 : 430, label: "文明长卷 · 历史与文学" });
-      v.dock.onchange = onDockChange; v.dock.oninput = onDockInput; renderAll();
+      v.dock.onchange = onDockChange; v.dock.oninput = onDockInput; v.dock.onkeydown = onDockKeydown; renderAll();
     },
     exit() { speech.cancel(); ambience.stop(); if (v.dock) { app.ui.undock("right"); v.dock = null; } app.requestDraw(); },
-    onEscape() { return false; },
+    onEscape() { if (v.searchQuery) { v.searchQuery = ""; renderDock(); return true; } return false; },
   });
   app.ui.addTopButton({ id: "btn-history", icon: "📜", label: "长卷", title: "文明长卷：历史、人物与诗歌", onClick: () => app.setMode(app.mode === MODE ? null : MODE) });
   return () => { offClick(); offMode(); speech.cancel(); ambience.stop(); layer.offs.forEach((off) => off()); };

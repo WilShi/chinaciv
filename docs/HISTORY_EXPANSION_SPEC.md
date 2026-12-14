@@ -57,7 +57,7 @@
 
 ## 6. Gate G0：全局历史搜索与关联导航
 
-状态：in_progress
+状态：in_review（本地验收通过，待 PR/main CI）
 
 ### 需求目标
 
@@ -228,7 +228,7 @@
 
 | Gate | 状态 | 验收证据 |
 |---|---|---|
-| G0 全局搜索与关联导航 | in_progress | 待完成 |
+| G0 全局搜索与关联导航 | in_review | search.js、aliases.json、history_search.test.mjs、history_search_acceptance.mjs；本地浏览器验收通过，待 PR/main CI |
 | G1 诗经与唐诗底本库 | pending | 未启动 |
 | G2 宋词、古文与史书名篇 | pending | 未启动 |
 | G3 事件情节与主题扩充 | pending | 未启动 |
