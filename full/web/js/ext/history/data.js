@@ -56,6 +56,11 @@ export function validatePeopleCoverage(data, requiredPeople = {}) {
   }
   return errors;
 }
+export async function loadHistoryAliases(url = "data/history/aliases.json") {
+  const response = await fetch(url, { cache: "no-cache" });
+  if (!response.ok) throw new Error("history aliases unavailable: " + response.status);
+  return response.json();
+}
 export async function loadHistoryData(url = "data/history/manifest.json") {
   const response = await fetch(url, { cache: "no-cache" });
   if (!response.ok) throw new Error("history manifest unavailable: " + response.status);

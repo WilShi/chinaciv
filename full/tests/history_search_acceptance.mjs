@@ -1,0 +1,80 @@
+// Global history search acceptance: aliases, filters, keyboard, detail/map links and no-result honesty.
+import { chromium } from "playwright";
+import { spawn } from "node:child_process";
+import { createServer } from "node:net";
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const OUT = path.resolve(process.env.CHINACIV_OUT || path.join(process.cwd(), "out"), "progress", "history-search");
+await mkdir(OUT, { recursive: true });
+const results = [], errors = [], failedRequests = [];
+const check = (name, ok, evidence = null) => { results.push({ name, pass: !!ok, evidence }); console.log((ok ? "PASS " : "FAIL ") + name); if (!ok) throw new Error(name + ": " + JSON.stringify(evidence)); };
+const freePort = () => new Promise((resolve, reject) => { const s = createServer(); s.on("error", reject); s.listen(0, "127.0.0.1", () => { const p = s.address().port; s.close(() => resolve(p)); }); });
+const port = await freePort(), server = spawn(process.env.PYTHON || "python3", ["-m", "pipeline", "serve", "--port", String(port)], { cwd: ROOT, stdio: "ignore" });
+const base = "http://127.0.0.1:" + port;
+let browser, failure = null;
+try {
+  browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  page.on("pageerror", (e) => errors.push(String(e)));
+  page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+  page.on("response", (r) => { if (r.status() >= 400) failedRequests.push(r.status() + " " + r.url()); });
+  for (let i = 0; i < 100; i++) { try { if ((await page.request.get(base)).ok()) break; } catch {} await page.waitForTimeout(100); }
+  await page.goto(base, { waitUntil: "networkidle" });
+  await page.waitForFunction(() => window.__app?.extensions?.length >= 5 && !document.getElementById("loading"));
+  await page.locator("#btn-history").click();
+  await page.waitForSelector("#history-search");
+  await page.locator("#history-search").fill("李白");
+  check("global search finds Li Bai across the knowledge base", (await page.locator('[data-search-id="person:tang:libai"]').count()) === 1);
+  await page.locator('[data-search-id="person:tang:libai"]').click();
+  check("opening a person result opens the sourced detail", (await page.locator(".history-search-detail").innerText()).includes("李白") && (await page.locator(".history-search-detail").innerText()).includes("出生地有碎叶、江油等不同说法"));
+  await page.locator("#history-search").fill("李太白");
+  check("curated aliases resolve to the canonical person", (await page.locator('[data-search-id="person:tang:libai"]').count()) === 1);
+  await page.locator("#history-search-type").selectOption("event");
+  await page.locator("#history-search").fill("安史之乱");
+  check("type filtering finds the full An Lushan event", (await page.locator('[data-search-id^="event:tang:an-lushan"]').count()) === 1);
+  await page.locator('[data-search-id^="event:tang:an-lushan"]').click();
+  check("event results open process and source detail", (await page.locator(".history-search-detail").innerText()).includes("755—763") && (await page.locator(".history-search-detail").innerText()).includes("户部"));
+  await page.locator("#history-search-type").selectOption("all");
+  await page.locator("#history-search").fill("静夜思");
+  await page.locator('[data-search-id="work:tang:jingyesi"]').click();
+  check("work results open the reviewed poem text", (await page.locator("#history-lines").innerText()).includes("床前明月光"));
+  await page.locator("#history-search").fill("长安");
+  check("place results include ancient locations", (await page.locator('[data-search-id="place:tang:changan"]').count()) === 1);
+  await page.locator('[data-search-id="place:tang:changan"]').click();
+  check("place results open location detail", (await page.locator(".history-search-detail").innerText()).includes("长安"));
+  await page.locator("#history-search").fill("绝对不存在XYZ987");
+  check("unknown searches explicitly report not indexed without inventing answers", (await page.locator(".history-no-results").innerText()).includes("尚未收录") && (await page.locator(".history-no-results").innerText()).includes("不代表"));
+  await page.locator("#history-search").fill("李太白");
+  await page.locator("#history-search").press("ArrowDown");
+  check("keyboard navigation marks a result active", (await page.locator(".history-search-result.on").count()) === 1);
+  await page.locator("#history-search").press("Enter");
+  check("Enter opens the keyboard-selected result", (await page.locator(".history-search-detail").innerText()).includes("李白"));
+  await page.locator("#history-search").fill("杜甫");
+  await page.locator("#history-search").press("Escape");
+  check("Escape clears the global search and restores the current panel", (await page.locator("#history-search").inputValue()) === "" && (await page.locator(".history-no-results").count()) === 0);
+  await page.locator("#history-search").fill("李白");
+  await page.locator("#history-search-era").selectOption("tang");
+  check("era filtering retains Tang results", (await page.locator('[data-search-id="person:tang:libai"]').count()) === 1);
+  await writeFile(path.join(OUT, "history-search-desktop.png"), await page.screenshot({ type: "png" }));
+  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
+  mobile.on("pageerror", (e) => errors.push(String(e)));
+  mobile.on("response", (r) => { if (r.status() >= 400) failedRequests.push(r.status() + " " + r.url()); });
+  await mobile.goto(base, { waitUntil: "networkidle" });
+  await mobile.waitForFunction(() => window.__app?.extensions?.length >= 5 && !document.getElementById("loading"));
+  await mobile.locator("#btn-history").click();
+  await mobile.locator("#history-search").fill("杜甫");
+  await mobile.locator('[data-search-id="person:tang:dufu"]').click();
+  check("mobile search opens a sourced person without horizontal overflow", (await mobile.locator(".history-search-detail").innerText()).includes("杜甫")
+    && (await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth)));
+  check("mobile result detail is scrolled into the visible viewport", await mobile.locator(".history-search-detail").evaluate((el) => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; }), await mobile.locator(".history-search-detail").evaluate((el) => { const r = el.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, height: innerHeight, bodyScroll: document.querySelector(".history-body")?.scrollTop, dockScroll: document.querySelector(".app-dock-right")?.scrollTop, bodyInfo: (() => { const b = document.querySelector(".history-body"); return b ? { scrollHeight: b.scrollHeight, clientHeight: b.clientHeight, overflow: getComputedStyle(b).overflow, offsetTop: b.offsetTop } : null; })(), detailOffset: el.offsetTop, offsetParent: el.offsetParent?.className }; }));
+  await writeFile(path.join(OUT, "history-search-mobile.png"), await mobile.screenshot({ type: "png" }));
+  await mobile.close();
+  check("global search has no console errors or failed resources", errors.length === 0 && failedRequests.length === 0, { errors, failedRequests });
+} catch (error) { failure = String(error?.stack || error); console.error(failure); process.exitCode = 1; }
+finally {
+  await mkdir(OUT, { recursive: true });
+  await writeFile(path.join(OUT, failure ? "history-search-red.json" : "history-search-report.json"), JSON.stringify({ failure, assertions: results.length, passed: results.filter((r) => r.pass).length, consoleErrors: errors, failedRequests, results }, null, 2) + "\n");
+  await browser?.close(); server.kill("SIGTERM");
+}

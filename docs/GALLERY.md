@@ -96,6 +96,8 @@
 
 ![唐代20位核心人物与领域筛选](media/history/people-directory.jpg)
 
+![全局历史搜索与结果导航](media/history/global-search.jpg)
+
 ---
 
 ## 视频
