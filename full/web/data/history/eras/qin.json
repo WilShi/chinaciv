@@ -70,14 +70,168 @@
       ],
       "approximate": true,
       "note": "《史记》记秦始皇崩于沙丘及赵高、胡亥等谋议；现代坐标只作区域参照，不宣称平台遗址已经精确定位。"
+    },
+    {
+      "id": "yingchuan",
+      "name": "颍川（秦郡区域）",
+      "modernName": "今河南中部禹州、许昌一带（区域示意）",
+      "coordinates": [
+        113.8,
+        34.1
+      ],
+      "approximate": true,
+      "note": "《史记》记韩地置颍川郡；坐标不表示秦郡边界或韩王安被俘的精确地点。"
+    },
+    {
+      "id": "handan",
+      "name": "邯郸",
+      "modernName": "今河北邯郸一带",
+      "coordinates": [
+        114.48,
+        36.62
+      ],
+      "approximate": true,
+      "note": "《史记》所记秦军攻赵活动区域，现代城市级参照。"
+    },
+    {
+      "id": "daliang",
+      "name": "大梁",
+      "modernName": "今河南开封一带",
+      "coordinates": [
+        114.35,
+        34.79
+      ],
+      "approximate": true,
+      "note": "《史记》记王贲引河沟灌大梁；不据现代城市坐标复原水攻范围。"
+    },
+    {
+      "id": "huainan-region",
+      "name": "楚、淮南作战区域",
+      "modernName": "今淮河中下游及淮南一带（宽泛区域示意）",
+      "coordinates": [
+        116.8,
+        32.6
+      ],
+      "approximate": true,
+      "note": "对应《史记》王翦、蒙武攻楚叙事，不指定单一战场。"
+    },
+    {
+      "id": "liaodong",
+      "name": "辽东",
+      "modernName": "今辽宁东部及辽河下游一带（区域示意）",
+      "coordinates": [
+        123.4,
+        41.3
+      ],
+      "approximate": true,
+      "note": "《史记》记王贲攻燕辽东；不推定决战城址。"
+    },
+    {
+      "id": "linzi",
+      "name": "临淄（齐地参照）",
+      "modernName": "今山东淄博临淄一带",
+      "coordinates": [
+        118.31,
+        36.83
+      ],
+      "approximate": true,
+      "note": "齐地城市级参照；《史记》只记王贲从燕南攻齐、得齐王建，不据此补写临淄战斗。"
+    },
+    {
+      "id": "chen",
+      "name": "陈（张楚都城）",
+      "modernName": "今河南周口淮阳一带",
+      "coordinates": [
+        114.88,
+        33.73
+      ],
+      "approximate": true,
+      "note": "《史记·陈涉世家》记陈胜入据陈并称王，坐标作区域参照。"
+    },
+    {
+      "id": "xiachengfu",
+      "name": "下城父",
+      "modernName": "今安徽涡阳一带（古地对应为区域口径）",
+      "coordinates": [
+        116.2,
+        33.5
+      ],
+      "approximate": true,
+      "note": "《史记》记陈胜还至下城父、为庄贾所杀；不宣称遗址精确定位。"
+    },
+    {
+      "id": "jiuyuan",
+      "name": "九原",
+      "modernName": "今内蒙古包头以西一带（区域示意）",
+      "coordinates": [
+        109.8,
+        40.6
+      ],
+      "approximate": true,
+      "note": "直道记载中的北方端点区域，不画精确路线。"
+    },
+    {
+      "id": "yunyang",
+      "name": "云阳",
+      "modernName": "今陕西淳化、泾阳一带（区域示意）",
+      "coordinates": [
+        108.8,
+        34.8
+      ],
+      "approximate": true,
+      "note": "《史记》直道与宫殿记载的区域参照。"
+    },
+    {
+      "id": "lingnan-region",
+      "name": "桂林、象郡、南海设置区域",
+      "modernName": "今岭南及周边地区（宽泛区域示意）",
+      "coordinates": [
+        113.3,
+        24.8
+      ],
+      "approximate": true,
+      "note": "只表示《史记》所记三郡的南方大区域，不将古郡等同现代行政区或绘制固定边界。"
+    },
+    {
+      "id": "lishan",
+      "name": "骊山（秦始皇陵园区域）",
+      "modernName": "今陕西西安临潼一带",
+      "coordinates": [
+        109.3,
+        34.35
+      ],
+      "approximate": true,
+      "note": "UNESCO所述骊山北麓陵园区域；坐标不是封土或俑坑测绘点。"
+    },
+    {
+      "id": "julu",
+      "name": "巨鹿",
+      "modernName": "今河北平乡、巨鹿一带（区域示意）",
+      "coordinates": [
+        115,
+        37.35
+      ],
+      "approximate": true,
+      "note": "《史记》巨鹿战事区域参照，不指定漳水、甬道或各军垒精确位置。"
+    },
+    {
+      "id": "xinan",
+      "name": "新安",
+      "modernName": "今河南新安一带",
+      "coordinates": [
+        112.13,
+        34.73
+      ],
+      "approximate": true,
+      "note": "《史记》续记章邯降楚后新安事件；不据此精确化坑杀地点或人数。"
     }
   ],
   "events": [
     {
       "id": "qin-unification",
       "title": "秦完成六国征服与制度建设",
-      "dateLabel": "前221年（秦王政二十六年）",
-      "start": -221,
+      "dateLabel": "前230—前221年（统一战争；前221年建号与改制）",
+      "start": -230,
       "end": -221,
       "summary": "秦灭齐后完成对六国的征服，秦王政称始皇帝；郡县以及文字、度量衡和车轨标准化成为理解秦制的重要线索。",
       "detail": "《史记·秦始皇本纪》把“秦王初并天下”置于二十六年，并记“分天下以为三十六郡”“书同文字”等。这里的郡数不表示秦代此后从未调整，统一也不等于所有地区、人群从此具有相同处境。",
@@ -91,23 +245,358 @@
       "sources": [
         "shiji-6",
         "britannica-qin"
+      ],
+      "topics": [
+        "政治制度",
+        "战争外交",
+        "社会经济",
+        "科技文化"
+      ],
+      "background": "战国后期秦已持续兼并诸侯土地。《史记·秦始皇本纪》把前230年至前221年的攻灭顺序逐年排列，并在前221年集中叙述皇帝称号、郡县与标准化措施。",
+      "causes": [
+        {
+          "title": "长期兼并形成的基础",
+          "detail": "秦在秦王政即位前后已控制巴蜀、汉中、上郡、河东、太原等地；这是统一战争的历史前提，不等于前221年边界从始至终固定。",
+          "sources": [
+            "shiji-6"
+          ]
+        },
+        {
+          "title": "诸侯被各个击破",
+          "detail": "《史记》所列韩、赵、魏、楚、燕、齐被依次征服，显示战争过程具有阶段性；不能只用某个单一思想或人物解释全部胜负。",
+          "sources": [
+            "shiji-6",
+            "britannica-qin"
+          ]
+        }
+      ],
+      "process": [
+        {
+          "dateLabel": "前230年（始皇十七年）",
+          "title": "韩地入秦",
+          "detail": "内史腾攻韩，得韩王安，史传称以其地置颍川郡。",
+          "locations": [
+            "yingchuan"
+          ],
+          "sources": [
+            "shiji-6"
+          ]
+        },
+        {
+          "dateLabel": "前228年（始皇十九年）",
+          "title": "赵王被俘与代王另立",
+          "detail": "王翦等攻赵，得赵王；赵公子嘉率宗族到代地自立为代王，说明赵地政治抵抗并未在同一刻消失。",
+          "locations": [
+            "handan"
+          ],
+          "sources": [
+            "shiji-6"
+          ]
+        },
+        {
+          "dateLabel": "前225年（始皇二十二年）",
+          "title": "大梁降魏",
+          "detail": "王贲攻魏，引河沟灌大梁，城坏后魏王请降。水攻方式依《史记》转述，不推写现代工程参数。",
+          "locations": [
+            "daliang"
+          ],
+          "sources": [
+            "shiji-6"
+          ]
+        },
+        {
+          "dateLabel": "前224—前223年（始皇二十三至二十四年）",
+          "title": "楚地战事",
+          "detail": "王翦、蒙武等先后攻楚；史传记虏楚王，随后昌平君死、项燕自杀。",
+          "locations": [
+            "huainan-region"
+          ],
+          "sources": [
+            "shiji-6"
+          ]
+        },
+        {
+          "dateLabel": "前222年（始皇二十五年）",
+          "title": "燕、代残余政权被征服",
+          "detail": "王贲攻燕辽东，得燕王喜，回军攻代，虏代王嘉。",
+          "locations": [
+            "liaodong"
+          ],
+          "sources": [
+            "shiji-6"
+          ]
+        },
+        {
+          "dateLabel": "前221年（始皇二十六年）",
+          "title": "齐亡与六王征服完成",
+          "detail": "王贲从燕南攻齐，得齐王建，本纪随后称“秦王初并天下”。",
+          "locations": [
+            "linzi"
+          ],
+          "sources": [
+            "shiji-6",
+            "britannica-qin"
+          ]
+        },
+        {
+          "dateLabel": "前221年（统一后诏令）",
+          "title": "皇帝称号与制度整合",
+          "detail": "秦王政采用皇帝称号；本纪同时记郡县、法度衡石丈尺、车轨与文字等安排。三十六郡是这一叙事节点的数字，不代表整个秦代郡数不变。",
+          "locations": [
+            "xianyang"
+          ],
+          "sources": [
+            "shiji-6",
+            "britannica-qin"
+          ]
+        }
+      ],
+      "turningPoints": [
+        {
+          "dateLabel": "前221年",
+          "title": "从战国国君到始皇帝",
+          "detail": "军事征服转化为新的皇帝名号和中央行政框架，是制度层面的关键转折。",
+          "locations": [
+            "xianyang"
+          ],
+          "sources": [
+            "shiji-6"
+          ]
+        },
+        {
+          "dateLabel": "前221年",
+          "title": "标准化进入帝国治理",
+          "detail": "文字、度量衡与车轨被置于同一诏令叙事中，为跨地区行政与物资流通提供共同规范。",
+          "locations": [
+            "xianyang"
+          ],
+          "sources": [
+            "shiji-6"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "title": "六国国君政权相继覆亡",
+          "detail": "齐亡后，《史记》以“六王咸伏其辜”概括秦廷立场；这不意味着地方社会和不同人群立即可被同质化。",
+          "sources": [
+            "shiji-6"
+          ]
+        },
+        {
+          "title": "皇帝—郡县体系确立",
+          "detail": "秦采用皇帝称号，并以郡置守、尉、监；此后制度仍有调整。",
+          "sources": [
+            "shiji-6",
+            "britannica-qin"
+          ]
+        },
+        {
+          "title": "共同规范推动行政整合",
+          "detail": "统一文字、度量衡和车轨成为后世理解秦制的重要线索，但实际执行程度不能只凭一条诏令推定。",
+          "sources": [
+            "shiji-6"
+          ]
+        }
+      ],
+      "longTermImpact": "秦把征服战争转化为皇帝、郡县和标准化规范的组合，为汉代及后世帝国治理提供制度遗产；其短促统治也提示制度整合、役使负担与政治合法性必须分别评估。",
+      "differentAccounts": [
+        {
+          "title": "《秦始皇本纪》的秦廷叙事",
+          "detail": "原文以秦王的功业和群臣议帝号为中心，逐年记事较详细，但刻石颂德和“天下大定”带有明确自我宣示。",
+          "sources": [
+            "shiji-6"
+          ]
+        },
+        {
+          "title": "现代概说的压缩叙事",
+          "detail": "Britannica以前221—前207概括秦代并突出统一制度，适合核对朝代时间，却不能替代逐年的战争与地方差异。",
+          "sources": [
+            "britannica-qin"
+          ]
+        }
       ]
     },
     {
       "id": "dazexiang-uprising",
-      "title": "大泽乡起义与秦末反抗",
-      "dateLabel": "前209年（秦二世元年）",
+      "title": "大泽乡起义与张楚兴亡",
+      "dateLabel": "前209—前208年（《史记》叙事）",
       "start": -209,
-      "end": -209,
+      "end": -208,
       "summary": "陈胜、吴广在大泽乡一带起兵，秦末反抗迅速扩大。秦朝到前207年灭亡，但各地势力的竞争并未在同一刻停止。",
       "detail": "《史记·陈涉世家》以“会天大雨，道不通，度已失期”叙述直接背景。本包转述的是史书叙事，不把戍卒人数、鱼腹丹书等细节当成可独立核验的现场记录；秦亡是多地反抗与统治内部变化共同作用的结果。",
       "locations": [
         "dazexiang"
       ],
-      "people": [],
+      "people": [
+        "chen-sheng",
+        "wu-guang"
+      ],
       "sources": [
         "shiji-48",
-        "britannica-qin"
+        "britannica-qin",
+        "shiji-6",
+        "shiji-7"
+      ],
+      "topics": [
+        "战争外交",
+        "社会经济",
+        "日常生活"
+      ],
+      "background": "秦二世即位后，戍役、工程与赋税压力在史传中反复出现。《陈涉世家》以戍卒遇雨失期为直接导火线，同时把起事置于“天下苦秦久矣”的更广背景。",
+      "causes": [
+        {
+          "title": "戍卒失期的直接危机",
+          "detail": "《陈涉世家》记大雨导致道路不通、预计失期，并以“失期，法皆斩”说明陈胜、吴广所面对的恐惧；这是史传中的当事人叙事。",
+          "sources": [
+            "shiji-48"
+          ]
+        },
+        {
+          "title": "役使与赋税积累的不满",
+          "detail": "《秦始皇本纪》记大臣以戍漕、转作与赋税解释反抗不止，可与“天下苦秦”相互参照。",
+          "sources": [
+            "shiji-6",
+            "shiji-48"
+          ]
+        }
+      ],
+      "process": [
+        {
+          "dateLabel": "前209年七月（二世元年）",
+          "title": "大泽乡起事",
+          "detail": "陈胜、吴广等戍卒屯大泽乡，遇雨失期后杀将尉、盟誓起事。鱼腹丹书、篝火狐鸣等只作为《史记》的动员叙事呈现。",
+          "locations": [
+            "dazexiang"
+          ],
+          "sources": [
+            "shiji-48"
+          ]
+        },
+        {
+          "dateLabel": "前209年（起事后）",
+          "title": "入陈与建立张楚",
+          "detail": "起事者攻大泽乡、蕲等地，入据陈后，陈胜称王，号张楚。史传所列兵力与车骑数字不转作精确统计。",
+          "locations": [
+            "dazexiang",
+            "chen"
+          ],
+          "sources": [
+            "shiji-48"
+          ]
+        },
+        {
+          "dateLabel": "前209年（张楚扩张）",
+          "title": "多路出兵与各地响应",
+          "detail": "吴广等西击荥阳，武臣等徇赵地，周文西击秦；本纪另记多地杀秦吏响应，显示战事很快越出大泽乡。",
+          "locations": [
+            "chen",
+            "dazexiang"
+          ],
+          "sources": [
+            "shiji-48",
+            "shiji-6"
+          ]
+        },
+        {
+          "dateLabel": "前209年（周文军至戏以后）",
+          "title": "章邯组织反击",
+          "detail": "周文军西进至戏后，章邯请发骊山徒授兵，随后击败周文并继续攻陈胜及其他反秦势力。",
+          "locations": [
+            "xianyang"
+          ],
+          "sources": [
+            "shiji-6",
+            "shiji-48"
+          ]
+        },
+        {
+          "dateLabel": "陈胜称王六个月后（《史记》概述）",
+          "title": "陈胜被害",
+          "detail": "陈胜退至下城父，被御者庄贾杀害；《陈涉世家》随后以“陈胜王凡六月”总结其政权持续时间。",
+          "locations": [
+            "xiachengfu",
+            "chen"
+          ],
+          "sources": [
+            "shiji-48"
+          ]
+        }
+      ],
+      "turningPoints": [
+        {
+          "dateLabel": "前209年",
+          "title": "从戍卒起事到张楚政权",
+          "detail": "入陈称王使起事获得政治中心，也带来分兵、任将与内部控制的新问题。",
+          "locations": [
+            "chen"
+          ],
+          "sources": [
+            "shiji-48"
+          ]
+        },
+        {
+          "dateLabel": "前209年",
+          "title": "章邯反击改变战局",
+          "detail": "秦军利用骊山徒组织反击，周文军败后张楚承受持续军事压力。",
+          "locations": [
+            "xianyang"
+          ],
+          "sources": [
+            "shiji-6",
+            "shiji-48"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "title": "张楚政权失败",
+          "detail": "陈胜、吴广先后死亡，陈胜的张楚政权未能延续；其失败不等于各地反秦活动同时终止。",
+          "sources": [
+            "shiji-48"
+          ]
+        },
+        {
+          "title": "反抗转为多势力竞争",
+          "detail": "《陈涉世家》强调“其所置遣侯王将相竟亡秦”，本纪则记项羽、刘邦及其他势力的后续竞争。",
+          "sources": [
+            "shiji-48",
+            "shiji-6",
+            "shiji-7"
+          ]
+        },
+        {
+          "title": "秦在前207年灭亡",
+          "detail": "子婴降刘邦后，项羽等势力仍继续分封与战争，秦亡并非社会秩序立即恢复。",
+          "sources": [
+            "shiji-6",
+            "shiji-7"
+          ]
+        }
+      ],
+      "longTermImpact": "大泽乡起义成为秦末反抗的标志性起点，显示征发制度、地方治理与政治合法性之间的联系；张楚的失败也提醒读者区分“首事影响”与政权自身的军事、组织能力。",
+      "differentAccounts": [
+        {
+          "title": "《陈涉世家》",
+          "detail": "以陈胜、吴广的动员、扩张和内部关系为主线，包含大量对话与带有文学色彩的故事，不能直接视作现场逐字记录。",
+          "sources": [
+            "shiji-48"
+          ]
+        },
+        {
+          "title": "《秦始皇本纪》",
+          "detail": "从秦廷视角记录各地响应、章邯反击和秦二世的信息失灵，可与陈涉叙事互补。",
+          "sources": [
+            "shiji-6"
+          ]
+        },
+        {
+          "title": "《项羽本纪》的后续视角",
+          "detail": "把陈胜起事放在项梁、项羽等势力兴起的背景中，说明秦亡不是单一起义队伍的线性胜利。",
+          "sources": [
+            "shiji-7"
+          ]
+        }
       ]
     },
     {
@@ -128,6 +617,11 @@
       "sources": [
         "shiji-6",
         "shiji-88"
+      ],
+      "topics": [
+        "战争外交",
+        "政治制度",
+        "社会经济"
       ]
     },
     {
@@ -152,6 +646,171 @@
         "shiji-6",
         "shiji-87",
         "shiji-88"
+      ],
+      "topics": [
+        "政治制度"
+      ],
+      "background": "秦始皇最后一次出巡途中病重。《史记》三处篇章共同构出沙丘继承危机：本纪记行程与即位，李斯传详写谋议，蒙恬传详写扶苏、蒙恬接获诏书后的反应。",
+      "causes": [
+        {
+          "title": "继承安排未及时公开",
+          "detail": "本纪记始皇给扶苏的玺书已封而未授使者，始皇死后又秘不发丧，给改立留下空间。",
+          "sources": [
+            "shiji-6"
+          ]
+        },
+        {
+          "title": "赵高掌握符玺并接近胡亥",
+          "detail": "赵高任中车府令、行符玺事，又曾教胡亥书与狱律令；这些是史传解释其行动能力的重要条件。",
+          "sources": [
+            "shiji-6",
+            "shiji-87"
+          ]
+        },
+        {
+          "title": "李斯的政治处境被利用",
+          "detail": "《李斯列传》写赵高以蒙恬与李斯的比较、丞相权位等劝说李斯；动机只能按该传叙事理解。",
+          "sources": [
+            "shiji-87"
+          ]
+        }
+      ],
+      "process": [
+        {
+          "dateLabel": "前210年十月起（始皇三十七年）",
+          "title": "最后出巡",
+          "detail": "秦始皇出巡，李斯随行，胡亥请从；其后到会稽、琅邪等地，并在平原津患病。",
+          "locations": [
+            "xianyang"
+          ],
+          "sources": [
+            "shiji-6"
+          ]
+        },
+        {
+          "dateLabel": "前210年七月",
+          "title": "始皇死于沙丘",
+          "detail": "始皇在沙丘平台去世，给扶苏的书未发出，李斯等秘不发丧。",
+          "locations": [
+            "shaqiu"
+          ],
+          "sources": [
+            "shiji-6",
+            "shiji-87"
+          ]
+        },
+        {
+          "dateLabel": "前210年（始皇死后）",
+          "title": "赵高、胡亥、李斯谋改继承",
+          "detail": "《史记》记三人毁去原书，另作诏书立胡亥为太子，并书责扶苏、蒙恬。隐秘对话依史传转述，不作逐字实录。",
+          "locations": [
+            "shaqiu"
+          ],
+          "sources": [
+            "shiji-6",
+            "shiji-87"
+          ]
+        },
+        {
+          "dateLabel": "前210年（伪诏到上郡）",
+          "title": "扶苏死与蒙恬被囚",
+          "detail": "使者到上郡，扶苏自杀；蒙恬要求复请，被交付官吏并囚于阳周。《蒙恬列传》保存其质疑诏书的情节。",
+          "locations": [
+            "shangjun"
+          ],
+          "sources": [
+            "shiji-87",
+            "shiji-88"
+          ]
+        },
+        {
+          "dateLabel": "前210年（回到咸阳后）",
+          "title": "胡亥即位",
+          "detail": "车驾回咸阳后发丧，胡亥继位为二世皇帝，赵高任郎中令并近侍用事。",
+          "locations": [
+            "xianyang"
+          ],
+          "sources": [
+            "shiji-6",
+            "shiji-87"
+          ]
+        }
+      ],
+      "turningPoints": [
+        {
+          "dateLabel": "前210年",
+          "title": "未送出的玺书被替换",
+          "detail": "信息控制改变继承进程，成为沙丘政变的核心节点。",
+          "locations": [
+            "shaqiu"
+          ],
+          "sources": [
+            "shiji-6",
+            "shiji-87"
+          ]
+        },
+        {
+          "dateLabel": "前210年",
+          "title": "扶苏与蒙恬失去政治、军事制衡",
+          "detail": "扶苏死亡、蒙恬被囚，使胡亥即位的重要潜在反对力量被排除。",
+          "locations": [
+            "shangjun"
+          ],
+          "sources": [
+            "shiji-87",
+            "shiji-88"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "title": "秦二世即位",
+          "detail": "胡亥取得帝位，赵高在李斯传中被写成随后持续影响宫廷决策的人物。",
+          "sources": [
+            "shiji-6",
+            "shiji-87"
+          ]
+        },
+        {
+          "title": "统治进一步严苛",
+          "detail": "《史记》把诛大臣、严刑与继续工程置于二世统治之下，可作为理解秦末危机的一条线索，而非单一亡秦原因。",
+          "sources": [
+            "shiji-6",
+            "shiji-87"
+          ]
+        },
+        {
+          "title": "李斯、赵高也先后败亡",
+          "detail": "李斯在前208年被杀，赵高在前207年被子婴刺杀，显示宫廷权力安排并未稳定。",
+          "sources": [
+            "shiji-87",
+            "shiji-6"
+          ]
+        }
+      ],
+      "longTermImpact": "沙丘政变集中体现继承制度、文书控制与近臣权力的风险。它常被视为秦亡链条中的关键环节，但分析时仍须与役使、地方反抗和军事失败共同考察。",
+      "differentAccounts": [
+        {
+          "title": "《秦始皇本纪》",
+          "detail": "以行程、死亡、密不发丧和胡亥即位为纲要，叙述较压缩。",
+          "sources": [
+            "shiji-6"
+          ]
+        },
+        {
+          "title": "《李斯列传》",
+          "detail": "大量铺陈赵高分别劝说胡亥、李斯的过程，适合分析史传如何解释动机，不能把长段密谈当作可核验录音。",
+          "sources": [
+            "shiji-87"
+          ]
+        },
+        {
+          "title": "《蒙恬列传》",
+          "detail": "突出扶苏死后蒙恬要求复请、被囚及最终自杀，对同一事件提供不同人物的重心。",
+          "sources": [
+            "shiji-88"
+          ]
+        }
       ]
     },
     {
@@ -171,6 +830,132 @@
       ],
       "sources": [
         "shiji-129"
+      ],
+      "topics": [
+        "社会经济",
+        "日常生活"
+      ]
+    },
+    {
+      "id": "book-burning-edict",
+      "title": "焚书令与“以吏为师”",
+      "dateLabel": "前213年（始皇三十四年）",
+      "start": -213,
+      "end": -213,
+      "summary": "《史记》记李斯针对私学议政提出焚书建议，获准实施；医药、卜筮、种树之书不在所列禁毁范围，欲学法令者“以吏为师”。",
+      "detail": "事件源自咸阳宫关于封建与郡县的争论。焚书令与本纪随后一年的坑术士叙事应分节点阅读，不能合并成一句无差别的“烧毁全部书籍、坑杀全部儒生”。",
+      "locations": [
+        "xianyang"
+      ],
+      "people": [
+        "qin-shihuang",
+        "li-si"
+      ],
+      "topics": [
+        "政治制度",
+        "思想文学"
+      ],
+      "sources": [
+        "shiji-6",
+        "shiji-87"
+      ]
+    },
+    {
+      "id": "imperial-roads",
+      "title": "驰道与直道工程",
+      "dateLabel": "前220—前212年（主要记载；直道未称完工）",
+      "start": -220,
+      "end": -212,
+      "summary": "《史记》记始皇二十七年治驰道、三十五年修九原至云阳道路；《蒙恬列传》说蒙恬通道而“道未就”。",
+      "detail": "道路与巡行、军事和行政联系密切，也涉及山地工程与役使。不能把史传中的端点直接绘成精确路线，更不能写成全线已经按现代公路标准竣工。",
+      "locations": [
+        "xianyang",
+        "jiuyuan",
+        "yunyang",
+        "shangjun"
+      ],
+      "people": [
+        "qin-shihuang",
+        "meng-tian"
+      ],
+      "topics": [
+        "政治制度",
+        "社会经济",
+        "科技文化"
+      ],
+      "sources": [
+        "shiji-6",
+        "shiji-88"
+      ]
+    },
+    {
+      "id": "southern-commanderies",
+      "title": "桂林、象郡、南海三郡的史传记载",
+      "dateLabel": "前214年（始皇三十三年）",
+      "start": -214,
+      "end": -214,
+      "summary": "《秦始皇本纪》记秦发逋亡人、赘婿、贾人取陆梁地，设置桂林、象郡、南海，并以谪戍填充新设县。",
+      "detail": "这一条目只呈现史书中的设郡与迁徙叙事，不将陆梁地简单等同全部现代岭南，也不以现代省界反推秦郡边界；当地不同政权的归附与抵抗不能一语抹平。",
+      "locations": [
+        "lingnan-region"
+      ],
+      "people": [
+        "qin-shihuang"
+      ],
+      "topics": [
+        "政治制度",
+        "战争外交",
+        "对外交流",
+        "社会经济"
+      ],
+      "sources": [
+        "shiji-6"
+      ]
+    },
+    {
+      "id": "mausoleum-archaeology",
+      "title": "秦始皇陵营建与兵马俑考古证据",
+      "dateLabel": "前246年始建至前210年；1974年为考古发现节点",
+      "start": -246,
+      "end": -210,
+      "summary": "UNESCO记始皇陵始建于前246年，位于骊山北麓；《史记》记统一后继续进行陵园工程。兵马俑坑为理解秦代军事、雕塑与工艺提供实物证据。",
+      "detail": "《史记》的地下宫室、水银江河等描述与考古所见陵园、俑坑属于不同证据层。1974年是现代发现节点而非兵马俑制作年份；主陵墓室未被写成已经全面发掘。",
+      "locations": [
+        "lishan"
+      ],
+      "people": [
+        "qin-shihuang"
+      ],
+      "topics": [
+        "科技文化",
+        "社会经济",
+        "日常生活"
+      ],
+      "sources": [
+        "unesco-qin-mausoleum",
+        "shiji-6"
+      ]
+    },
+    {
+      "id": "julu-zhanghan-surrender",
+      "title": "巨鹿之战与章邯降楚",
+      "dateLabel": "前208—前207年（《史记》叙事）",
+      "start": -208,
+      "end": -207,
+      "summary": "《项羽本纪》记项羽渡河救巨鹿、击破王离军，随后章邯在政治压力与军事失利下降楚，秦军主力进一步瓦解。",
+      "detail": "破釜沉舟、九战及诸侯将“壁上观”等属于《史记》的军事叙事；数字不作现代统计。传文续记新安坑秦卒，本包不将其中人数当作精确人口记录。",
+      "locations": [
+        "julu",
+        "xinan"
+      ],
+      "people": [],
+      "topics": [
+        "战争外交",
+        "政治制度"
+      ],
+      "sources": [
+        "shiji-7",
+        "shiji-6"
       ]
     }
   ],
@@ -435,6 +1220,20 @@
       "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7129",
       "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
       "note": "巴寡妇清家族丹砂业、守业与秦皇帝礼遇；未提供生卒年或精确矿址。"
+    },
+    {
+      "id": "shiji-7",
+      "title": "《史记》卷七·项羽本纪",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7007",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "巨鹿、章邯降楚、楚汉分封与垓下叙事；兵力和隐秘对话不作现代统计或逐字现场记录。"
+    },
+    {
+      "id": "unesco-qin-mausoleum",
+      "title": "UNESCO World Heritage Centre · Mausoleum of the First Qin Emperor",
+      "url": "https://whc.unesco.org/en/list/441/",
+      "license": "页面说明文字标为CC-BY-SA IGO 3.0；本包仅转述并链接，不复制图片或地图",
+      "note": "陵园位置、前246年始建、前210年葬始皇及1974年考古发现；文献叙事与考古证据分层。"
     }
   ]
 }
