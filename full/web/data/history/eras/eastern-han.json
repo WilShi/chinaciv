@@ -48,6 +48,72 @@
       ],
       "approximate": true,
       "note": "《后汉书》记班超任都护后居龟兹它乾城；此处只指今库车一带，不宣称它乾城的精确位置。"
+    },
+    {
+      "id": "anling",
+      "name": "安陵（扶风）",
+      "modernName": "今陕西咸阳一带（区域参照）",
+      "coordinates": [
+        108.85,
+        34.4
+      ],
+      "approximate": true,
+      "note": "《后汉书·班彪列传》所见班氏籍贯；坐标仅作区域示意，不指认班氏宅第或墓址。"
+    },
+    {
+      "id": "shangyu",
+      "name": "上虞（会稽）",
+      "modernName": "今浙江绍兴上虞一带",
+      "coordinates": [
+        120.87,
+        30.03
+      ],
+      "approximate": true,
+      "note": "《后汉书·王充传》称王充会稽上虞人；坐标是现代区域参照，不推定其著书房间或讲学历程。"
+    },
+    {
+      "id": "zhaoling",
+      "name": "召陵（汝南）",
+      "modernName": "今河南漯河一带（区域参照）",
+      "coordinates": [
+        114.07,
+        33.58
+      ],
+      "approximate": true,
+      "note": "《古今图书集成》所引《后汉书》许慎本传称其汝南召陵人；不作具体里居定位。"
+    },
+    {
+      "id": "qiao",
+      "name": "谯（沛国）",
+      "modernName": "今安徽亳州一带",
+      "coordinates": [
+        115.78,
+        33.87
+      ],
+      "approximate": true,
+      "note": "《后汉书》称华佗沛国谯人，《三国志》亦称曹操沛国谯人；坐标只作现代城市级参照。"
+    },
+    {
+      "id": "chenliu",
+      "name": "陈留",
+      "modernName": "今河南开封、杞县一带（郡域区域示意）",
+      "coordinates": [
+        114.55,
+        34.65
+      ],
+      "approximate": true,
+      "note": "《后汉书·列女传》以陈留董祀妻和同郡蔡邕之女叙述蔡琰；不据此推定其出生宅址或全部流离路线。"
+    },
+    {
+      "id": "xuchang",
+      "name": "许（许都）",
+      "modernName": "今河南许昌一带",
+      "coordinates": [
+        113.85,
+        34.04
+      ],
+      "approximate": true,
+      "note": "《三国志·武帝纪》记196年汉献帝都许；坐标是现代城市级参照，不标宫城或官署位置。"
     }
   ],
   "events": [
@@ -128,6 +194,63 @@
         "houhanshu-59",
         "britannica-zhangheng"
       ]
+    },
+    {
+      "id": "gan-ying-mission",
+      "title": "甘英出使大秦的史传记载",
+      "dateLabel": "97年（永元九年）",
+      "start": 97,
+      "end": 97,
+      "summary": "《后汉书·西域传》记班超派甘英出使大秦，抵达条支、临大海而止，其报告扩展了汉文文献中的远方知识。",
+      "detail": "原文以‘使大秦’‘抵条支’‘临大海欲度’叙述行程，本包不将甘英写成已经到达罗马，也不把‘西海’和沿途距离直接换算成唯一现代路线。地点只关联班超都护驻地，不画旅行轨迹。",
+      "locations": [
+        "kucha"
+      ],
+      "people": [
+        "ban-chao",
+        "gan-ying"
+      ],
+      "sources": [
+        "houhanshu-88"
+      ]
+    },
+    {
+      "id": "hua-tuo-medical-record",
+      "title": "《后汉书》所见华佗医学叙事",
+      "dateLabel": "东汉中后期（非精确行医年表）",
+      "start": 100,
+      "end": 220,
+      "summary": "《后汉书》记华佗精于方药、针灸，并保存麻沸散和外科手术等医学叙事，是研究东汉医学知识与史传书写的重要材料。",
+      "detail": "传文同时含有长寿、神奇病案等叙事，不能把每个细节直接当成现代临床记录，也不能反向宣称其中全无技术史价值。本条只作文献分层，不提供诊疗建议或复原药方。",
+      "locations": [
+        "qiao"
+      ],
+      "people": [
+        "hua-tuo",
+        "cao-cao"
+      ],
+      "sources": [
+        "houhanshu-82b"
+      ]
+    },
+    {
+      "id": "cao-cao-xuchang-196",
+      "title": "曹操迎汉献帝都许",
+      "dateLabel": "196年（建安元年）",
+      "start": 196,
+      "end": 196,
+      "summary": "《三国志·武帝纪》记曹操迎汉献帝并都许，随后任大将军、封武平侯，东汉朝廷的政治军事权力进一步重组。",
+      "detail": "196年仍属东汉，不能把都许写成曹魏已经建立。曹操在东汉末年的地位、汉献帝朝廷与各地势力需要并置，曹魏代汉是220年以后的另一节点。",
+      "locations": [
+        "xuchang",
+        "luoyang"
+      ],
+      "people": [
+        "cao-cao"
+      ],
+      "sources": [
+        "sanguozhi-1"
+      ]
     }
   ],
   "people": [
@@ -146,6 +269,10 @@
         "guangwudi-gov",
         "houhanshu-1a",
         "britannica-han-transition"
+      ],
+      "categories": [
+        "politics",
+        "military"
       ]
     },
     {
@@ -162,6 +289,11 @@
       "sources": [
         "britannica-banchao",
         "houhanshu-47"
+      ],
+      "categories": [
+        "politics",
+        "military",
+        "cross-cultural-exchange"
       ]
     },
     {
@@ -179,6 +311,10 @@
       "sources": [
         "britannica-cailun",
         "houhanshu-78"
+      ],
+      "categories": [
+        "politics",
+        "science"
       ]
     },
     {
@@ -196,6 +332,189 @@
       "sources": [
         "britannica-zhangheng",
         "houhanshu-59"
+      ],
+      "categories": [
+        "science",
+        "literature"
+      ]
+    },
+    {
+      "id": "ban-gu",
+      "name": "班固",
+      "lifespan": "32—92（按《后汉书》卒年六十一及窦宪败亡叙事传统换算）",
+      "roles": "史学家、文学家、东汉官员",
+      "summary": "《后汉书》记班固承父班彪史学工作、奉诏撰《汉书》，另有辞赋等作品。其编纂经历跨越多年，卒后又由班昭等续成相关部分，不应把《汉书》看成一人一时完成。",
+      "categories": [
+        "literature",
+        "thought",
+        "politics"
+      ],
+      "locations": [
+        "anling",
+        "luoyang"
+      ],
+      "events": [],
+      "works": [
+        "han-shu"
+      ],
+      "sources": [
+        "houhanshu-40a",
+        "houhanshu-40b"
+      ]
+    },
+    {
+      "id": "ban-zhao",
+      "name": "班昭",
+      "lifespan": "生卒年不详（东汉，主要活动于1世纪后期至2世纪初）",
+      "roles": "史学家、文学家、宫廷教师",
+      "summary": "《后汉书》记班昭续成《汉书》八表及天文志、入宫教学并参与政事，又作《女诫》七篇。其学术贡献与《女诫》的性别规范可分别评价，生卒不采用未经互证的精确年份。",
+      "categories": [
+        "women",
+        "literature",
+        "thought",
+        "politics"
+      ],
+      "locations": [
+        "anling",
+        "luoyang"
+      ],
+      "events": [],
+      "works": [
+        "han-shu",
+        "nv-jie"
+      ],
+      "sources": [
+        "houhanshu-84"
+      ]
+    },
+    {
+      "id": "wang-chong",
+      "name": "王充",
+      "lifespan": "生卒年不详（东汉，主要活动于1世纪）",
+      "roles": "思想家、著述者",
+      "summary": "《后汉书》称其著《论衡》，以辨析物类同异和时俗嫌疑为目标，体现东汉思想中的质疑与论辩传统。传文只给永元中病卒等大致节点，本包不补写精确生卒年。",
+      "categories": [
+        "thought",
+        "literature"
+      ],
+      "locations": [
+        "shangyu"
+      ],
+      "events": [],
+      "works": [
+        "lun-heng"
+      ],
+      "sources": [
+        "houhanshu-49"
+      ]
+    },
+    {
+      "id": "xu-shen",
+      "name": "许慎",
+      "lifespan": "生卒年不详（东汉，主要活动于1—2世纪）",
+      "roles": "文字学者、《说文解字》编撰者",
+      "summary": "《说文解字》叙文署名许慎并说明分类编排、解谬误和晓学者的目标，古籍所引本传又记其汝南召陵人。其工作为研究汉字形义与文献语言提供重要工具，生卒年不据后世单一说法精确化。",
+      "categories": [
+        "thought",
+        "literature"
+      ],
+      "locations": [
+        "zhaoling"
+      ],
+      "events": [],
+      "works": [
+        "shuo-wen-jie-zi"
+      ],
+      "sources": [
+        "shuowen-15",
+        "gujin-xushen"
+      ]
+    },
+    {
+      "id": "hua-tuo",
+      "name": "华佗",
+      "lifespan": "生卒年不详（东汉末，主要活动于2世纪后期）",
+      "roles": "医者",
+      "summary": "《后汉书》记其精于方药、针灸，并保存麻沸散与外科处置的叙事。条目把医学技术线索与史传中的神奇病案分层，不把他神化为全能医者，也不把古代叙述直接当成临床指南。",
+      "categories": [
+        "science"
+      ],
+      "locations": [
+        "qiao"
+      ],
+      "events": [
+        "hua-tuo-medical-record"
+      ],
+      "works": [],
+      "sources": [
+        "houhanshu-82b"
+      ]
+    },
+    {
+      "id": "cai-yan",
+      "name": "蔡琰（蔡文姬）",
+      "lifespan": "生卒年不详（东汉末，主要活动于2世纪后期）",
+      "roles": "诗人、音乐修养深厚的文献保存者",
+      "summary": "《后汉书》称其博学有才辩、妙于音律，记其在战乱中被掳入南匈奴、十二年后归汉，并保存归于她的两章诗作。其经历涉及战争、性别和跨政权流动，不能只作爱情或才女神话。",
+      "categories": [
+        "women",
+        "literature",
+        "art",
+        "cross-cultural-exchange"
+      ],
+      "locations": [
+        "chenliu"
+      ],
+      "events": [],
+      "works": [
+        "cai-yan-poems"
+      ],
+      "sources": [
+        "houhanshu-84"
+      ]
+    },
+    {
+      "id": "gan-ying",
+      "name": "甘英",
+      "lifespan": "生卒年不详（东汉，主要活动于1世纪后期）",
+      "roles": "班超属吏、出使者",
+      "summary": "《后汉书》记97年班超派甘英出使大秦，抵条支、临海而止。甘英的远行反映汉文世界对安息以西交通与风土的知识追求，但不能写成已经抵达罗马或完成现代意义的测绘。",
+      "categories": [
+        "cross-cultural-exchange",
+        "politics"
+      ],
+      "locations": [
+        "kucha"
+      ],
+      "events": [
+        "gan-ying-mission"
+      ],
+      "works": [],
+      "sources": [
+        "houhanshu-88"
+      ]
+    },
+    {
+      "id": "cao-cao",
+      "name": "曹操",
+      "lifespan": "155—220（按《三国志》建安二十五年卒、年六十六传统年寿回推）",
+      "roles": "东汉末权臣、军事统帅",
+      "summary": "《三国志》记曹操在东汉末年迎献帝都许、重组中央权力并展开长期军事竞争，220年卒于洛阳。其东汉条目止于汉魏禅代之前，不把后来的曹魏制度提前投射到196年。",
+      "categories": [
+        "politics",
+        "military"
+      ],
+      "locations": [
+        "qiao",
+        "xuchang",
+        "luoyang"
+      ],
+      "events": [
+        "cao-cao-xuchang-196"
+      ],
+      "works": [],
+      "sources": [
+        "sanguozhi-1"
       ]
     }
   ],
@@ -258,6 +577,82 @@
       "sources": [
         "houhanshu-78",
         "britannica-cailun"
+      ]
+    },
+    {
+      "id": "han-shu",
+      "title": "汉书（班氏等相继撰述）",
+      "authorId": "ban-gu",
+      "kind": "document",
+      "summary": "《汉书》由班彪的前期工作、班固长期撰述及班昭等后续续成共同构成，是研究西汉与新朝历史的重要史书，也带有东汉作者的时代与正统立场。",
+      "background": "《后汉书》记班固自永平中受诏、积思二十余年，班昭后来续成八表及天文志，马续继之。本条强调相继撰述而非一人一时独立完成。",
+      "notes": [
+        "传文‘至建初中乃成’与后续续成叙事需要分层理解，不用一句话消除编纂过程的复杂性。"
+      ],
+      "locations": [
+        "luoyang"
+      ],
+      "sources": [
+        "houhanshu-40a",
+        "houhanshu-40b",
+        "houhanshu-84"
+      ]
+    },
+    {
+      "id": "nv-jie",
+      "title": "女诫",
+      "authorId": "ban-zhao",
+      "kind": "document",
+      "summary": "《后汉书》称班昭作《女诫》七篇，用于家族与宫廷女性教育。它既反映作者的写作与教学活动，也包含需要放在汉代礼制中辨析的性别规范。",
+      "background": "本条依据《后汉书·列女传》确认七篇及其教学语境，不把其中规范直接当作现代普遍准则，也不以现代标签抹去班昭的学术与政治参与。",
+      "locations": [
+        "luoyang"
+      ],
+      "sources": [
+        "houhanshu-84"
+      ]
+    },
+    {
+      "id": "lun-heng",
+      "title": "论衡",
+      "authorId": "wang-chong",
+      "kind": "document",
+      "summary": "《后汉书》记王充著《论衡》，以辨析物类同异、纠正时俗嫌疑为撰述目标，是研究东汉批判性思考与知识争论的重要文献。",
+      "background": "传文称八十五篇并概述其流传过程；今本与史传篇数、篇目传承属于版本研究问题，本条不以简单数字替代版本核对。",
+      "locations": [
+        "shangyu"
+      ],
+      "sources": [
+        "houhanshu-49"
+      ]
+    },
+    {
+      "id": "shuo-wen-jie-zi",
+      "title": "说文解字",
+      "authorId": "xu-shen",
+      "kind": "document",
+      "summary": "许慎编撰的文字学著作，以部分类并分析汉字形义，为阅读古代文献和研究汉字历史提供重要工具。",
+      "background": "卷十五叙文署名‘汉太尉祭酒许慎记’，说明‘分别部居’及解谬误、晓学者的目标；古籍所引《后汉书》本传可互证作者、籍贯和十四篇。空白的点校小节不作为证据。",
+      "locations": [
+        "zhaoling"
+      ],
+      "sources": [
+        "shuowen-15",
+        "gujin-xushen"
+      ]
+    },
+    {
+      "id": "cai-yan-poems",
+      "title": "蔡琰诗二章（《后汉书》所收）",
+      "authorId": "cai-yan",
+      "kind": "poem",
+      "summary": "《后汉书》董祀妻传保存归于蔡琰的两章诗作，呈现汉末战乱、迁徙与个人悲愤，适合与传主的流离经历及文献传承一起阅读。",
+      "background": "本条只确认《后汉书》所收二章及其史传归因，不把它与《胡笳十八拍》等其他作品的作者争议混为一谈，也不复制现代赏析文章。",
+      "locations": [
+        "chenliu"
+      ],
+      "sources": [
+        "houhanshu-84"
       ]
     }
   ],
@@ -324,6 +719,69 @@
       "url": "https://www.dcqjw.gov.cn/ljcq/lsbl/201702/t20170221_477834.html",
       "license": "仅作生卒口径核对、转述与官方页面链接，不复制文章或图片",
       "note": "页面列刘秀前6—57；本包加“约”并不写具体月日。"
+    },
+    {
+      "id": "houhanshu-40a",
+      "title": "《后汉书》卷四十上·班彪列传（班固附）",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B740%E4%B8%8A",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "班固学术背景、受诏撰《汉书》及长期编纂过程；页面校对状态较低，故与卷四十下和列女传互核。"
+    },
+    {
+      "id": "houhanshu-40b",
+      "title": "《后汉书》卷四十下·班彪列传（班固附）",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B740%E4%B8%8B",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "班固参与窦宪军事活动、窦宪败后死于狱中及时年六十一。"
+    },
+    {
+      "id": "houhanshu-84",
+      "title": "《后汉书》卷八十四·列女传",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B784",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "班昭续《汉书》、宫廷教学、《女诫》七篇，以及蔡琰音律、南匈奴经历与所收诗二章。"
+    },
+    {
+      "id": "houhanshu-49",
+      "title": "《后汉书》卷四十九·王充王符仲长统列传",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B749",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "王充会稽上虞人、《论衡》撰述目标及永元中病卒；不据此推精确生年。"
+    },
+    {
+      "id": "shuowen-15",
+      "title": "《说文解字》卷十五·叙",
+      "url": "https://zh.wikisource.org/wiki/%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97/15",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "许慎署名、分别部居与解谬误晓学者的撰述目标；仅摘核、转述，不复制全文。"
+    },
+    {
+      "id": "gujin-xushen",
+      "title": "《古今图书集成》卷650所引《后汉书》许慎本传（扫描页转写）",
+      "url": "https://zh.wikisource.org/wiki/Page:Gujin_Tushu_Jicheng,_Volume_650_(1700-1725).djvu/69",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "古籍引文核对许慎字叔重、汝南召陵人及《说文解字》十四篇；用于弥补点校本许慎小节空白，不视为现代独立传记。"
+    },
+    {
+      "id": "houhanshu-82b",
+      "title": "《后汉书》卷八十二下·方术列传（华佗）",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B782%E4%B8%8B",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "华佗籍贯、方药针灸、麻沸散及外科处置叙事；神奇病案与现代临床证据分层。"
+    },
+    {
+      "id": "houhanshu-88",
+      "title": "《后汉书》卷八十八·西域传",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B788",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "永元九年班超遣甘英使大秦、抵条支临海而止；不把古地名与路线唯一现代化。"
+    },
+    {
+      "id": "sanguozhi-1",
+      "title": "《三国志》卷一·魏书·武帝纪",
+      "url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%BF%97/%E5%8D%B701",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "曹操沛国谯人、196年都许及建安二十五年崩于洛阳年六十六；用于东汉末年与魏建立的区分。"
     }
   ]
 }
