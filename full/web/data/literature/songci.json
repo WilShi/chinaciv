@@ -1,0 +1,2882 @@
+{
+  "id": "songci",
+  "title": "宋词代表词四十二篇",
+  "version": "wikisource-fixed-revisions + chinese-poetry@b8594f81a897；2026-12-15",
+  "expectedCount": 42,
+  "language": "zh-Hant",
+  "editorialLanguage": "zh-Hans",
+  "description": "覆盖11位宋词代表作者的42篇常见名篇；正文采用固定古籍页主项，开放语料异本单列，摘要与问题不复制现代赏析。",
+  "editorial": {
+    "baseText": "39篇采用独立维基文库固定revision；《六丑》《西河》《点绛唇》3篇采用《宋詞三百首》revision 12827569的精确词牌作者章节。",
+    "collation": "41篇另与chinese-poetry固定commit的9个原始JSON文件互校；欧阳修《蝶恋花·庭院深深深几许》以《文忠集》卷132及《詞論》补充归属校记。",
+    "summaryPolicy": "摘要、问题与朗读提示由本库编者直接依据词作文本独立撰写；未抓取、改写或复制现代白话译文及现代赏析。",
+    "locationPolicy": "locations仅记录正文或题序明确出现的地名及原文证据，不添加坐标，不把词中地点自动等同写作地或历史事件精确地点。",
+    "eraPolicy": "eraId为历史浏览入口，不替代逐篇系年；李清照前三篇归北宋入口，《声声慢》归南宋入口。"
+  },
+  "license": {
+    "ancientText": "宋词原文：公有领域",
+    "wikisourceTranscription": "Wikisource contributors 编辑贡献：CC BY-SA 4.0 / GFDL；本数据对选取、模板展开与校记按 CC BY-SA 4.0 署名及同方式共享。",
+    "chinesePoetry": "chinese-poetry 数据文件：MIT（保留完整许可与版权行）；古代词作原文本身为公有领域。",
+    "editorialContent": "ChinaCiv contributors 原创摘要、问题与朗读提示：CC BY-SA 4.0。",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+    "changes": "选取指定首句对应作品，展开另/另2主项，移除网页模板与校注并转存variants/sourceComments，增加【序】标签、摘要、问题与朗读提示；未改写成现代文。"
+  },
+  "licenseNotices": {
+    "wikisourceAttribution": "Wikisource contributors；各独立页及《宋詞三百首》固定revision，逐篇URL、revisionId与rawSha256见sources。",
+    "wikisourceLicense": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "chinesePoetryMIT": "The MIT License (MIT)\n\nCopyright (c) 2016 JackeyGao\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\nTHE SOFTWARE."
+  },
+  "provenance": {
+    "retrievedAt": "2026-12-15T03:47:57+08:00",
+    "primaryApi": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&titles=%E4%B8%80%E5%89%AA%E6%A2%85+%28%E6%9D%8E%E6%B8%85%E7%85%A7%29%7C%E5%85%AB%E8%81%B2%E7%94%98%E5%B7%9E+%28%E6%9F%B3%E6%B0%B8%29%7C%E5%8D%9C%E7%AE%97%E5%AD%90+%28%E9%99%B8%E6%B8%B8%29%7C%E5%A4%9C%E9%81%8A%E5%AE%AE+%28%E9%99%B8%E6%B8%B8%29%7C%E5%A6%82%E5%A4%A2%E4%BB%A4+%28%E6%9D%8E%E6%B8%85%E7%85%A7%29%2F%E5%A6%82%E5%A4%A2%E4%BB%A4+%28%E5%B8%B8%E8%A8%98%E6%BA%AA%E4%BA%AD%E6%97%A5%E6%9A%AE%29%7C%E5%AE%8B%E8%A9%9E%E4%B8%89%E7%99%BE%E9%A6%96%7C%E5%AE%9A%E9%A2%A8%E6%B3%A2+%28%E8%8E%AB%E8%81%BD%E7%A9%BF%E6%9E%97%E6%89%93%E8%91%89%E8%81%B2%29%7C%E5%B0%8F%E9%87%8D%E5%B1%B1+%28%E5%B2%B3%E9%A3%9B%29%7C%E5%BF%B5%E5%A5%B4%E5%AC%8C+%28%E8%98%87%E8%BB%BE%29%7C%E6%8F%9A%E5%B7%9E%E6%85%A2%7C%E6%9A%97%E9%A6%99%7C%E6%9C%9B%E6%B5%B7%E6%BD%AE+%28%E6%9F%B3%E6%B0%B8%29%7C%E6%B0%B4%E8%AA%BF%E6%AD%8C%E9%A0%AD+%28%E6%98%8E%E6%9C%88%E5%B9%BE%E6%99%82%E6%9C%89%29%7C%E6%B0%B8%E9%81%87%E6%A8%82+%28%E8%BE%9B%E6%A3%84%E7%96%BE%29%7C%E6%B1%9F%E5%9F%8E%E5%AD%90+%28%E8%98%87%E8%BB%BE%29%2F%E6%B1%9F%E5%9F%8E%E5%AD%90+%28%E4%B9%99%E5%8D%AF%E6%AD%A3%E6%9C%88%E4%BA%8C%E5%8D%81%E6%97%A5%E5%A4%9C%E8%A8%98%E5%A4%A2%29%7C%E6%B5%A3%E6%BA%AA%E6%B2%99+%28%E6%99%8F%E6%AE%8A%29%7C%E6%B5%A3%E6%BA%AA%E6%B2%99+%28%E7%A7%A6%E8%A7%80%29%7C%E6%B5%AA%E6%B7%98%E6%B2%99+%28%E6%AD%90%E9%99%BD%E4%BF%AE%29%7C%E6%BB%BF%E5%BA%AD%E8%8A%B3+%28%E7%A7%A6%E8%A7%80%29%7C%E6%BB%BF%E6%B1%9F%E7%B4%85+%28%E6%80%92%E9%AB%AE%E8%A1%9D%E5%86%A0%29%7C%E7%8E%89%E6%A8%93%E6%98%A5+%28%E6%99%8F%E6%AE%8A%29%7C%E7%94%9F%E6%9F%A5%E5%AD%90+%28%E6%AD%90%E9%99%BD%E4%BF%AE%29%7C%E7%96%8F%E5%BD%B1%7C%E7%A0%B4%E9%99%A3%E5%AD%90+%28%E8%BE%9B%E6%A3%84%E7%96%BE%29%7C%E8%81%B2%E8%81%B2%E6%85%A2+%28%E6%9D%8E%E6%B8%85%E7%85%A7%29%7C%E8%98%87%E5%B9%95%E9%81%AE+%28%E5%91%A8%E9%82%A6%E5%BD%A5%29%7C%E8%98%AD%E9%99%B5%E7%8E%8B+%28%E5%91%A8%E9%82%A6%E5%BD%A5%29%7C%E8%9D%B6%E6%88%80%E8%8A%B1+%28%E6%99%8F%E6%AE%8A%29%7C%E8%9D%B6%E6%88%80%E8%8A%B1+%28%E6%9F%B3%E6%B0%B8%29%7C%E8%9D%B6%E6%88%80%E8%8A%B1+%28%E6%AD%90%E9%99%BD%E4%BF%AE%29%7C%E8%A5%BF%E6%B1%9F%E6%9C%88+%28%E8%BE%9B%E6%A3%84%E7%96%BE%29%7C%E8%A8%B4%E8%A1%B7%E6%83%85+%28%E9%99%B8%E6%B8%B8%29%7C%E8%B8%8F%E8%8E%8E%E8%A1%8C+%28%E6%99%8F%E6%AE%8A%29%7C%E8%B8%8F%E8%8E%8E%E8%A1%8C+%28%E6%AD%90%E9%99%BD%E4%BF%AE%29%7C%E8%B8%8F%E8%8E%8E%E8%A1%8C+%28%E7%A7%A6%E8%A7%80%29%7C%E9%86%89%E8%8A%B1%E9%99%B0+%28%E6%9D%8E%E6%B8%85%E7%85%A7%29%7C%E9%87%B5%E9%A0%AD%E9%B3%B3+%28%E9%99%B8%E6%B8%B8%29%7C%E9%9B%A8%E9%9C%96%E9%88%B4+%28%E6%9F%B3%E6%B0%B8%29%7C%E9%9D%92%E7%8E%89%E6%A1%88+%28%E8%BE%9B%E6%A3%84%E7%96%BE%29%7C%E9%B5%B2%E6%A9%8B%E4%BB%99+%28%E7%A7%A6%E8%A7%80%29&redirects=1&format=json&formatversion=2",
+    "attributionApi": "https://zh.wikisource.org/w/api.php?action=query&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&titles=%E6%96%87%E5%BF%A0%E9%9B%86+%28%E6%AD%90%E9%99%BD%E4%BF%AE%2C+%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29%2F%E5%8D%B7132%7C%E8%A9%9E%E8%AB%96+%28%E5%BC%B5%E6%83%A0%E8%A8%80%29&redirects=1&format=json&formatversion=2",
+    "wikisourceLicenseRead": "https://zh.wikisource.org/wiki/Wikisource:%E7%89%88%E6%AC%8A%E4%BF%A1%E6%81%AF",
+    "wikisourceLicenseReadSha256": "ceb064ef8f323788273a2b2a2a8005a37d6529cab2a2b75e219c354bf2b19b2e",
+    "ccLicenseRead": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+    "ccLicenseReadSha256": "e4ddebed9fe3c39c94d295934bb2f32ef42d7e539b742c8a0cd84cfc34819abd",
+    "chinesePoetryCommit": "b8594f81a89752241442f2ce267d6f66f96704ee",
+    "chinesePoetryReadmeSha256": "2c5dff386efd9eaa08a1b64489538fc96637b9e530e9815a1563e6ee7f880020",
+    "chinesePoetryLicenseSha256": "c195319aeaa3ffcbe16aa5d26eec19eae5a42f84337dd2b3dc3c9d5ccbbd6507",
+    "independentPrimaryPages": 39,
+    "anthologySections": 3,
+    "corpusFilesRead": 9,
+    "corpusWorksMatched": 41
+  },
+  "sources": [
+    {
+      "id": "wikisource-songci-001",
+      "title": "中文维基文库《水調歌頭 (明月幾時有)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E6%B0%B4%E8%AA%BF%E6%AD%8C%E9%A0%AD%20%28%E6%98%8E%E6%9C%88%E5%B9%BE%E6%99%82%E6%9C%89%29&oldid=10670765",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E6%B0%B4%E8%AA%BF%E6%AD%8C%E9%A0%AD%20%28%E6%98%8E%E6%9C%88%E5%B9%BE%E6%99%82%E6%9C%89%29",
+      "revisionId": 10670765,
+      "pageId": 110162,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "623d6ee128f64aead7acd0f91be37f9cff3919868cbfad0af4b8cffc65b0f4af",
+      "textSha256": "a411d01ca337a91c410c034bffdc0722937b655ed230c8aa1a02ca51b4fc13f0"
+    },
+    {
+      "id": "chinese-poetry-ci-song-1000",
+      "title": "chinese-poetry《全宋词》ci.song.1000.json（固定commit）",
+      "url": "https://raw.githubusercontent.com/chinese-poetry/chinese-poetry/b8594f81a89752241442f2ce267d6f66f96704ee/%E5%AE%8B%E8%AF%8D/ci.song.1000.json",
+      "license": "MIT；宋词原文公有领域",
+      "licenseUrl": "https://raw.githubusercontent.com/chinese-poetry/chinese-poetry/b8594f81a89752241442f2ce267d6f66f96704ee/LICENSE",
+      "copyright": "Copyright (c) 2016 JackeyGao",
+      "role": "定位与异本互校，不作为原刊定本",
+      "sha256": "5f79a2d9011e6d414f04e51176c5d4f4c762fd784dce98b035968367b6f2ef4e",
+      "bytes": 368986,
+      "recordCount": 1000,
+      "retrievedAt": "2026-12-15T03:47:57+08:00"
+    },
+    {
+      "id": "wikisource-songci-002",
+      "title": "中文维基文库《念奴嬌 (蘇軾)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E5%BF%B5%E5%A5%B4%E5%AC%8C%20%28%E8%98%87%E8%BB%BE%29&oldid=13728277",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E5%BF%B5%E5%A5%B4%E5%AC%8C%20%28%E8%98%87%E8%BB%BE%29",
+      "revisionId": 13728277,
+      "pageId": 18067,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "28fc251060cd3388cd910f00344f9ad470fe18b11971672fb43f1527e4c24c6a",
+      "textSha256": "01a3c1ac22524a3f6f79ff58714830fb3b13f2ad003b6e04783376f4f71dc029"
+    },
+    {
+      "id": "wikisource-songci-003",
+      "title": "中文维基文库《定風波 (莫聽穿林打葉聲)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E5%AE%9A%E9%A2%A8%E6%B3%A2%20%28%E8%8E%AB%E8%81%BD%E7%A9%BF%E6%9E%97%E6%89%93%E8%91%89%E8%81%B2%29&oldid=8732900",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E5%AE%9A%E9%A2%A8%E6%B3%A2%20%28%E8%8E%AB%E8%81%BD%E7%A9%BF%E6%9E%97%E6%89%93%E8%91%89%E8%81%B2%29",
+      "revisionId": 8732900,
+      "pageId": 59276,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "65d5d6acacb64e56993d0d2a586b2e9b21476389f3e1d7b62b63c107c74f6729",
+      "textSha256": "a0879fa36365b2b75c8ace6c38bf28e412e74387f39c4adfacfe588b962d0596"
+    },
+    {
+      "id": "wikisource-songci-004",
+      "title": "中文维基文库《江城子 (蘇軾)/江城子 (乙卯正月二十日夜記夢)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E6%B1%9F%E5%9F%8E%E5%AD%90%20%28%E8%98%87%E8%BB%BE%29%2F%E6%B1%9F%E5%9F%8E%E5%AD%90%20%28%E4%B9%99%E5%8D%AF%E6%AD%A3%E6%9C%88%E4%BA%8C%E5%8D%81%E6%97%A5%E5%A4%9C%E8%A8%98%E5%A4%A2%29&oldid=2131819",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E6%B1%9F%E5%9F%8E%E5%AD%90%20%28%E8%98%87%E8%BB%BE%29%2F%E6%B1%9F%E5%9F%8E%E5%AD%90%20%28%E4%B9%99%E5%8D%AF%E6%AD%A3%E6%9C%88%E4%BA%8C%E5%8D%81%E6%97%A5%E5%A4%9C%E8%A8%98%E5%A4%A2%29",
+      "revisionId": 2131819,
+      "pageId": 15084,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "e9691aef0edec9fa506d83e3f31ca712c43bafebec768039e0f58112c0483e4e",
+      "textSha256": "59ab456a8391b558a96f71eb19adc26fd404bba8cc76ffcbc29162881299568d"
+    },
+    {
+      "id": "wikisource-songci-005",
+      "title": "中文维基文库《永遇樂 (辛棄疾)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E6%B0%B8%E9%81%87%E6%A8%82%20%28%E8%BE%9B%E6%A3%84%E7%96%BE%29&oldid=2379496",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E6%B0%B8%E9%81%87%E6%A8%82%20%28%E8%BE%9B%E6%A3%84%E7%96%BE%29",
+      "revisionId": 2379496,
+      "pageId": 20059,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "9a5887a2794f213de479365636d829206ac8dbdd25684eaf1624bc751a641b31",
+      "textSha256": "4739f26ec35e53bccd75a4ab55646e8bd7fccc17aa068f36984cd0c6e82266ab"
+    },
+    {
+      "id": "chinese-poetry-ci-song-3000",
+      "title": "chinese-poetry《全宋词》ci.song.3000.json（固定commit）",
+      "url": "https://raw.githubusercontent.com/chinese-poetry/chinese-poetry/b8594f81a89752241442f2ce267d6f66f96704ee/%E5%AE%8B%E8%AF%8D/ci.song.3000.json",
+      "license": "MIT；宋词原文公有领域",
+      "licenseUrl": "https://raw.githubusercontent.com/chinese-poetry/chinese-poetry/b8594f81a89752241442f2ce267d6f66f96704ee/LICENSE",
+      "copyright": "Copyright (c) 2016 JackeyGao",
+      "role": "定位与异本互校，不作为原刊定本",
+      "sha256": "1791391a8a2ca855e133f7ea48bf0c104b3890d628ae2929f9378960a66c1427",
+      "bytes": 417829,
+      "recordCount": 1000,
+      "retrievedAt": "2026-12-15T03:47:57+08:00"
+    },
+    {
+      "id": "wikisource-songci-006",
+      "title": "中文维基文库《破陣子 (辛棄疾)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E7%A0%B4%E9%99%A3%E5%AD%90%20%28%E8%BE%9B%E6%A3%84%E7%96%BE%29&oldid=2501420",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E7%A0%B4%E9%99%A3%E5%AD%90%20%28%E8%BE%9B%E6%A3%84%E7%96%BE%29",
+      "revisionId": 2501420,
+      "pageId": 20034,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "59aa132ad3fd95270c905ba23216d64f0f39d3278346eec8ae101f6ab4a20fb1",
+      "textSha256": "35e360518a02f0aaa2f1e165105cae7a7a951a97842ebaa8c563290fdf3d592f"
+    },
+    {
+      "id": "chinese-poetry-ci-song-11000",
+      "title": "chinese-poetry《全宋词》ci.song.11000.json（固定commit）",
+      "url": "https://raw.githubusercontent.com/chinese-poetry/chinese-poetry/b8594f81a89752241442f2ce267d6f66f96704ee/%E5%AE%8B%E8%AF%8D/ci.song.11000.json",
+      "license": "MIT；宋词原文公有领域",
+      "licenseUrl": "https://raw.githubusercontent.com/chinese-poetry/chinese-poetry/b8594f81a89752241442f2ce267d6f66f96704ee/LICENSE",
+      "copyright": "Copyright (c) 2016 JackeyGao",
+      "role": "定位与异本互校，不作为原刊定本",
+      "sha256": "9a4f5082638f82339afbde99f1af7bae1719207f77d5516cb8f6d370c9c1d0c9",
+      "bytes": 414634,
+      "recordCount": 1000,
+      "retrievedAt": "2026-12-15T03:47:57+08:00"
+    },
+    {
+      "id": "wikisource-songci-007",
+      "title": "中文维基文库《青玉案 (辛棄疾)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E9%9D%92%E7%8E%89%E6%A1%88%20%28%E8%BE%9B%E6%A3%84%E7%96%BE%29&oldid=12969983",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E9%9D%92%E7%8E%89%E6%A1%88%20%28%E8%BE%9B%E6%A3%84%E7%96%BE%29",
+      "revisionId": 12969983,
+      "pageId": 7332,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "811778e5c6ecd985fe10db62e39e29a98b60d403aa877e9f0eb886086063bcf0",
+      "textSha256": "c7de0d3173188ed03457764ea858e534f9b21ce252b8c92dc71323a7540f1bca"
+    },
+    {
+      "id": "wikisource-songci-008",
+      "title": "中文维基文库《西江月 (辛棄疾)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E8%A5%BF%E6%B1%9F%E6%9C%88%20%28%E8%BE%9B%E6%A3%84%E7%96%BE%29&oldid=1968541",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E8%A5%BF%E6%B1%9F%E6%9C%88%20%28%E8%BE%9B%E6%A3%84%E7%96%BE%29",
+      "revisionId": 1968541,
+      "pageId": 20063,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "ce54f2be5bebbeac9074de53d9e8bc55b803bd0b545d8f19e780826f930b7625",
+      "textSha256": "adc29499904c1660da3801c3ecc2a1c95263870c25cb77ce65bded8a374cde07"
+    },
+    {
+      "id": "wikisource-songci-009",
+      "title": "中文维基文库《如夢令 (李清照)/如夢令 (常記溪亭日暮)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E5%A6%82%E5%A4%A2%E4%BB%A4%20%28%E6%9D%8E%E6%B8%85%E7%85%A7%29%2F%E5%A6%82%E5%A4%A2%E4%BB%A4%20%28%E5%B8%B8%E8%A8%98%E6%BA%AA%E4%BA%AD%E6%97%A5%E6%9A%AE%29&oldid=2288412",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E5%A6%82%E5%A4%A2%E4%BB%A4%20%28%E6%9D%8E%E6%B8%85%E7%85%A7%29%2F%E5%A6%82%E5%A4%A2%E4%BB%A4%20%28%E5%B8%B8%E8%A8%98%E6%BA%AA%E4%BA%AD%E6%97%A5%E6%9A%AE%29",
+      "revisionId": 2288412,
+      "pageId": 1049150,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "a88e0f6d02fa654d3eebfda9befa3682ba793a8745d92441199dbe81f9ce7a70",
+      "textSha256": "28b324e4cb2325c21c653766571708e952ccd7ad39fd4bf45496d3e71aa3abd2"
+    },
+    {
+      "id": "chinese-poetry-ci-song-6000",
+      "title": "chinese-poetry《全宋词》ci.song.6000.json（固定commit）",
+      "url": "https://raw.githubusercontent.com/chinese-poetry/chinese-poetry/b8594f81a89752241442f2ce267d6f66f96704ee/%E5%AE%8B%E8%AF%8D/ci.song.6000.json",
+      "license": "MIT；宋词原文公有领域",
+      "licenseUrl": "https://raw.githubusercontent.com/chinese-poetry/chinese-poetry/b8594f81a89752241442f2ce267d6f66f96704ee/LICENSE",
+      "copyright": "Copyright (c) 2016 JackeyGao",
+      "role": "定位与异本互校，不作为原刊定本",
+      "sha256": "8ff2b21b4e92a435f72da04fcb935a6a3498e839cde5c837ea418871f133c248",
+      "bytes": 390822,
+      "recordCount": 1000,
+      "retrievedAt": "2026-12-15T03:47:57+08:00"
+    },
+    {
+      "id": "wikisource-songci-010",
+      "title": "中文维基文库《醉花陰 (李清照)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E9%86%89%E8%8A%B1%E9%99%B0%20%28%E6%9D%8E%E6%B8%85%E7%85%A7%29&oldid=11094064",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E9%86%89%E8%8A%B1%E9%99%B0%20%28%E6%9D%8E%E6%B8%85%E7%85%A7%29",
+      "revisionId": 11094064,
+      "pageId": 7331,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "0980718f864d92d16326f3770dbc3a60864e41b5baa6bda5b30b3cde97b8fcea",
+      "textSha256": "fbf00c7c2d481b02f3b7c62f38c772ef5d592c6c2ee653f21296a78d4a11f392"
+    },
+    {
+      "id": "wikisource-songci-011",
+      "title": "中文维基文库《聲聲慢 (李清照)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E8%81%B2%E8%81%B2%E6%85%A2%20%28%E6%9D%8E%E6%B8%85%E7%85%A7%29&oldid=14054115",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E8%81%B2%E8%81%B2%E6%85%A2%20%28%E6%9D%8E%E6%B8%85%E7%85%A7%29",
+      "revisionId": 14054115,
+      "pageId": 7330,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "51319357ebe6b870c19d31b41141e37ed3ffefc7be8d668bbdcb13abd838574f",
+      "textSha256": "6651fc76eb5452afd14a1ed90136ab3f134c28271d62cd0fb839396cd54efb93"
+    },
+    {
+      "id": "wikisource-songci-012",
+      "title": "中文维基文库《一剪梅 (李清照)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E4%B8%80%E5%89%AA%E6%A2%85%20%28%E6%9D%8E%E6%B8%85%E7%85%A7%29&oldid=11094070",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E4%B8%80%E5%89%AA%E6%A2%85%20%28%E6%9D%8E%E6%B8%85%E7%85%A7%29",
+      "revisionId": 11094070,
+      "pageId": 15854,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "13f1fba9da63f800dbeec01c177eeb5ac0b220257fd355ec3ee2b389cfbd1755",
+      "textSha256": "a04848c16ae8d2414d9d22649c675ae51d03ba602feddda3e7b8a7c08fa1594a"
+    },
+    {
+      "id": "wikisource-songci-013",
+      "title": "中文维基文库《雨霖鈴 (柳永)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E9%9B%A8%E9%9C%96%E9%88%B4%20%28%E6%9F%B3%E6%B0%B8%29&oldid=7909727",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E9%9B%A8%E9%9C%96%E9%88%B4%20%28%E6%9F%B3%E6%B0%B8%29",
+      "revisionId": 7909727,
+      "pageId": 140,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "e8fd9ad37071b8ddf77ce42e391fb6d366056dfaa7ff22a33a6656f78f560698",
+      "textSha256": "9a5882e1b65c6f429a62475088be0961d7126da0c9ccac10dff4a3c2f1355128"
+    },
+    {
+      "id": "chinese-poetry-ci-song-0",
+      "title": "chinese-poetry《全宋词》ci.song.0.json（固定commit）",
+      "url": "https://raw.githubusercontent.com/chinese-poetry/chinese-poetry/b8594f81a89752241442f2ce267d6f66f96704ee/%E5%AE%8B%E8%AF%8D/ci.song.0.json",
+      "license": "MIT；宋词原文公有领域",
+      "licenseUrl": "https://raw.githubusercontent.com/chinese-poetry/chinese-poetry/b8594f81a89752241442f2ce267d6f66f96704ee/LICENSE",
+      "copyright": "Copyright (c) 2016 JackeyGao",
+      "role": "定位与异本互校，不作为原刊定本",
+      "sha256": "7761bc5ef50305753ea3dcea9e1ef3164e153e3ee366169e9c5a9a7d85b21b22",
+      "bytes": 406936,
+      "recordCount": 1000,
+      "retrievedAt": "2026-12-15T03:47:57+08:00"
+    },
+    {
+      "id": "wikisource-songci-014",
+      "title": "中文维基文库《望海潮 (柳永)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E6%9C%9B%E6%B5%B7%E6%BD%AE%20%28%E6%9F%B3%E6%B0%B8%29&oldid=7909745",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E6%9C%9B%E6%B5%B7%E6%BD%AE%20%28%E6%9F%B3%E6%B0%B8%29",
+      "revisionId": 7909745,
+      "pageId": 142528,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "f36cd2720052f40764d73e35e3aff74e735bd51fa7d056c337d10233be509949",
+      "textSha256": "e64eddfc135d2510fa52f9c2b2115a1f30900990b5d7cf54026076b25af6c7dd"
+    },
+    {
+      "id": "wikisource-songci-015",
+      "title": "中文维基文库《八聲甘州 (柳永)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E5%85%AB%E8%81%B2%E7%94%98%E5%B7%9E%20%28%E6%9F%B3%E6%B0%B8%29&oldid=2325470",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E5%85%AB%E8%81%B2%E7%94%98%E5%B7%9E%20%28%E6%9F%B3%E6%B0%B8%29",
+      "revisionId": 2325470,
+      "pageId": 9431,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "46acd5979c05764a3065f74b4977bb214382054101bba58752bb33e6843e29d2",
+      "textSha256": "5aab4a94a64c0a2ee1cae167676ca2ac63b950611d1e1be3ee3823bdf1ad4ae8"
+    },
+    {
+      "id": "wikisource-songci-016",
+      "title": "中文维基文库《蝶戀花 (柳永)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E8%9D%B6%E6%88%80%E8%8A%B1%20%28%E6%9F%B3%E6%B0%B8%29&oldid=7909732",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E8%9D%B6%E6%88%80%E8%8A%B1%20%28%E6%9F%B3%E6%B0%B8%29",
+      "revisionId": 7909732,
+      "pageId": 24487,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "3e4152b979c441a24e05171b9dde552f76c98cdd33bf91c82b4b3b170e207669",
+      "textSha256": "d96343c390e9e43b07e162d2d513a6ed7ac35fa26dc91c99645982aca870b81a"
+    },
+    {
+      "id": "wikisource-songci-017",
+      "title": "中文维基文库《浣溪沙 (晏殊)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E6%B5%A3%E6%BA%AA%E6%B2%99%20%28%E6%99%8F%E6%AE%8A%29&oldid=2632163",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E6%B5%A3%E6%BA%AA%E6%B2%99%20%28%E6%99%8F%E6%AE%8A%29",
+      "revisionId": 2632163,
+      "pageId": 11402,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "d203d59edbb164765a781bc323add6bd8d8e174a049c7ed8a1d58f6f82c3e06c",
+      "textSha256": "6780e8f13026b27b19be55afe8d3cb5c48ddf56eab9667553c103a56970add84"
+    },
+    {
+      "id": "wikisource-songci-018",
+      "title": "中文维基文库《蝶戀花 (晏殊)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E8%9D%B6%E6%88%80%E8%8A%B1%20%28%E6%99%8F%E6%AE%8A%29&oldid=346685",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E8%9D%B6%E6%88%80%E8%8A%B1%20%28%E6%99%8F%E6%AE%8A%29",
+      "revisionId": 346685,
+      "pageId": 24593,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "6c7528c2c90f604ea66a5baa2cfae2c8d9a0ab97356249f95e47362d9f42412d",
+      "textSha256": "6bfbbd7f21d28c93767e6b207bc4b7bef57ff5684bce832208be919ddb588d0b"
+    },
+    {
+      "id": "wikisource-songci-019",
+      "title": "中文维基文库《玉樓春 (晏殊)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E7%8E%89%E6%A8%93%E6%98%A5%20%28%E6%99%8F%E6%AE%8A%29&oldid=349118",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E7%8E%89%E6%A8%93%E6%98%A5%20%28%E6%99%8F%E6%AE%8A%29",
+      "revisionId": 349118,
+      "pageId": 24604,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "1c8c54b38cd288261005b9e6dadb3f0d0162b3f534d65a5a7dbab8e39106c6b2",
+      "textSha256": "14b265449b601bca5e2cefe2fef22accb64575bf1c63d8f0e2b06478d87c4de6"
+    },
+    {
+      "id": "wikisource-songci-020",
+      "title": "中文维基文库《踏莎行 (晏殊)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E8%B8%8F%E8%8E%8E%E8%A1%8C%20%28%E6%99%8F%E6%AE%8A%29&oldid=80775",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E8%B8%8F%E8%8E%8E%E8%A1%8C%20%28%E6%99%8F%E6%AE%8A%29",
+      "revisionId": 80775,
+      "pageId": 24311,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "858879f737265c634798484f459bff52f5b73d1ba2eb53620fd5d5c0abc2cbe7",
+      "textSha256": "5ab4ca5030810ce15eb67ee786357c7f6d778443bb48c9ad3c6e287c2127a819"
+    },
+    {
+      "id": "wikisource-songci-021",
+      "title": "中文维基文库《蝶戀花 (歐陽修)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E8%9D%B6%E6%88%80%E8%8A%B1%20%28%E6%AD%90%E9%99%BD%E4%BF%AE%29&oldid=477797",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E8%9D%B6%E6%88%80%E8%8A%B1%20%28%E6%AD%90%E9%99%BD%E4%BF%AE%29",
+      "revisionId": 477797,
+      "pageId": 24376,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "e4d12a99c43df36a425e1a1e76474bd347d342b3edd97bc1bd98c0377a551698",
+      "textSha256": "750dded4fbbc9583b64bb9f314f0d9289f575458b7e5989deab7f2f5bcb28f11"
+    },
+    {
+      "id": "wikisource-wenzhong-132",
+      "title": "中文维基文库《文忠集 (歐陽修, 四庫全書本)/卷132》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E6%96%87%E5%BF%A0%E9%9B%86%20%28%E6%AD%90%E9%99%BD%E4%BF%AE%2C%20%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29%2F%E5%8D%B7132&oldid=739555",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E6%96%87%E5%BF%A0%E9%9B%86%20%28%E6%AD%90%E9%99%BD%E4%BF%AE%2C%20%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29%2F%E5%8D%B7132",
+      "revisionId": 739555,
+      "pageId": 295555,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "古籍原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "《蝶戀花·庭院深深深幾許》正文/作者归属异说的互证",
+      "rawSha256": "fb0836965074730642f096c57002b6dafc504822be1e907fbd5ea3a526983b9a"
+    },
+    {
+      "id": "wikisource-cilun-attribution",
+      "title": "中文维基文库《詞論 (張惠言)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E8%A9%9E%E8%AB%96%20%28%E5%BC%B5%E6%83%A0%E8%A8%80%29&oldid=2070322",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E8%A9%9E%E8%AB%96%20%28%E5%BC%B5%E6%83%A0%E8%A8%80%29",
+      "revisionId": 2070322,
+      "pageId": 180776,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "古籍原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "《蝶戀花·庭院深深深幾許》正文/作者归属异说的互证",
+      "rawSha256": "483713e0ae78a85df598666cad3951afab4115fbc310bdce4b03f9937e08f82f"
+    },
+    {
+      "id": "wikisource-songci-022",
+      "title": "中文维基文库《生查子 (歐陽修)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E7%94%9F%E6%9F%A5%E5%AD%90%20%28%E6%AD%90%E9%99%BD%E4%BF%AE%29&oldid=6005814",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E7%94%9F%E6%9F%A5%E5%AD%90%20%28%E6%AD%90%E9%99%BD%E4%BF%AE%29",
+      "revisionId": 6005814,
+      "pageId": 24377,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "85b3a2cbfcc4e318294e4d80a8d394a69932aed86c691e3571fecb5d9b1e14db",
+      "textSha256": "23c198321f81d7833552641747013253b4a120dc3846f7d5e141aaeb261ee8af"
+    },
+    {
+      "id": "wikisource-songci-023",
+      "title": "中文维基文库《浪淘沙 (歐陽修)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E6%B5%AA%E6%B7%98%E6%B2%99%20%28%E6%AD%90%E9%99%BD%E4%BF%AE%29&oldid=2274984",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E6%B5%AA%E6%B7%98%E6%B2%99%20%28%E6%AD%90%E9%99%BD%E4%BF%AE%29",
+      "revisionId": 2274984,
+      "pageId": 24496,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "257c768b46ced4f301307ac81f7edf7e81c0fc6dcff02d159a986a1c8804754c",
+      "textSha256": "3d01c40b847187001357c10e2445dd181664cfc2a8fd181dc01ec8a56ed0339c"
+    },
+    {
+      "id": "wikisource-songci-024",
+      "title": "中文维基文库《踏莎行 (歐陽修)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E8%B8%8F%E8%8E%8E%E8%A1%8C%20%28%E6%AD%90%E9%99%BD%E4%BF%AE%29&oldid=477796",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E8%B8%8F%E8%8E%8E%E8%A1%8C%20%28%E6%AD%90%E9%99%BD%E4%BF%AE%29",
+      "revisionId": 477796,
+      "pageId": 24375,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "216b019d4bd8a4d853f211ce57085397638acc8b3133484c99e4dd1053d7b554",
+      "textSha256": "85daaf64e27a1fc8188d380da80568b198b2f8d6c525a845183789304753271e"
+    },
+    {
+      "id": "wikisource-songci-025",
+      "title": "中文维基文库《鵲橋仙 (秦觀)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E9%B5%B2%E6%A9%8B%E4%BB%99%20%28%E7%A7%A6%E8%A7%80%29&oldid=1491911",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E9%B5%B2%E6%A9%8B%E4%BB%99%20%28%E7%A7%A6%E8%A7%80%29",
+      "revisionId": 1491911,
+      "pageId": 20248,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "4349605014ad5606997406abceffe2821bbd9ce968245b42f85f057c00767ab7",
+      "textSha256": "299d6e1e68cc67c73dc6ac73ddef3cd6f0103df9e47038337d869c16d9442e85"
+    },
+    {
+      "id": "wikisource-songci-026",
+      "title": "中文维基文库《浣溪沙 (秦觀)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E6%B5%A3%E6%BA%AA%E6%B2%99%20%28%E7%A7%A6%E8%A7%80%29&oldid=59037",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E6%B5%A3%E6%BA%AA%E6%B2%99%20%28%E7%A7%A6%E8%A7%80%29",
+      "revisionId": 59037,
+      "pageId": 24583,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "b01f2c23187cc156942f1f097aa7f16b6af292fe95e62c24f7f99390f8599ee7",
+      "textSha256": "2f634437378c111ad88e96a4cdf2a946dee846276a14aac514d5daadeb812750"
+    },
+    {
+      "id": "wikisource-songci-027",
+      "title": "中文维基文库《踏莎行 (秦觀)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E8%B8%8F%E8%8E%8E%E8%A1%8C%20%28%E7%A7%A6%E8%A7%80%29&oldid=1305520",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E8%B8%8F%E8%8E%8E%E8%A1%8C%20%28%E7%A7%A6%E8%A7%80%29",
+      "revisionId": 1305520,
+      "pageId": 24582,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "30b262ba693a4169c29257c3e19ceb3cb930d45875deddafffc0467f3700e1c6",
+      "textSha256": "191a950dce86eae16d5998ea40e3cf4a77cbe7323febf9de8c0a7ec086c0649b"
+    },
+    {
+      "id": "wikisource-songci-028",
+      "title": "中文维基文库《滿庭芳 (秦觀)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E6%BB%BF%E5%BA%AD%E8%8A%B3%20%28%E7%A7%A6%E8%A7%80%29&oldid=2324688",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E6%BB%BF%E5%BA%AD%E8%8A%B3%20%28%E7%A7%A6%E8%A7%80%29",
+      "revisionId": 2324688,
+      "pageId": 24585,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "90d5b4fefe3c77184b3ad70a8d4ae40cba604ab4c613016d2d74490727637a11",
+      "textSha256": "ae770d27c398a5192dcfa0c36c80a9d839ef76189c15b7da4c1c95723e6d669a"
+    },
+    {
+      "id": "wikisource-songci-029",
+      "title": "中文维基文库《蘇幕遮 (周邦彥)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E8%98%87%E5%B9%95%E9%81%AE%20%28%E5%91%A8%E9%82%A6%E5%BD%A5%29&oldid=2595807",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E8%98%87%E5%B9%95%E9%81%AE%20%28%E5%91%A8%E9%82%A6%E5%BD%A5%29",
+      "revisionId": 2595807,
+      "pageId": 169192,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "382a6a04a80a08aa5febeb2b640d43c6ed348a45cfe04509d3daa0998620185c",
+      "textSha256": "875decaa344d57008ffe6c24cb6b402b0e8c8fbcbcbfbb9812ba3287849d74be"
+    },
+    {
+      "id": "chinese-poetry-ci-song-4000",
+      "title": "chinese-poetry《全宋词》ci.song.4000.json（固定commit）",
+      "url": "https://raw.githubusercontent.com/chinese-poetry/chinese-poetry/b8594f81a89752241442f2ce267d6f66f96704ee/%E5%AE%8B%E8%AF%8D/ci.song.4000.json",
+      "license": "MIT；宋词原文公有领域",
+      "licenseUrl": "https://raw.githubusercontent.com/chinese-poetry/chinese-poetry/b8594f81a89752241442f2ce267d6f66f96704ee/LICENSE",
+      "copyright": "Copyright (c) 2016 JackeyGao",
+      "role": "定位与异本互校，不作为原刊定本",
+      "sha256": "48c3e33bab920e17929ea08300c4c5ca72b246669ed5767e5cb985d894514150",
+      "bytes": 395848,
+      "recordCount": 1000,
+      "retrievedAt": "2026-12-15T03:47:57+08:00"
+    },
+    {
+      "id": "wikisource-songci-030",
+      "title": "中文维基文库《蘭陵王 (周邦彥)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E8%98%AD%E9%99%B5%E7%8E%8B%20%28%E5%91%A8%E9%82%A6%E5%BD%A5%29&oldid=2558735",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E8%98%AD%E9%99%B5%E7%8E%8B%20%28%E5%91%A8%E9%82%A6%E5%BD%A5%29",
+      "revisionId": 2558735,
+      "pageId": 24514,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "aba4c5bf83208110a233a439777e0e6f3011feade54117f8b67fa0d5a83932d7",
+      "textSha256": "62199d86367eddf4d3842351e9dba822ef7f4d54740ef77e9623536bf5739407"
+    },
+    {
+      "id": "wikisource-songci-031",
+      "title": "中文维基文库《宋詞三百首》·六丑（周邦彥）",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E5%AE%8B%E8%A9%9E%E4%B8%89%E7%99%BE%E9%A6%96&oldid=12827569#%E5%85%AD%E4%B8%91%EF%BC%88%E5%91%A8%E9%82%A6%E5%BD%A5%EF%BC%89",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E5%AE%8B%E8%A9%9E%E4%B8%89%E7%99%BE%E9%A6%96",
+      "revisionId": 12827569,
+      "pageId": 113098,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "《宋詞三百首》固定revision相应词牌作者章节主底本",
+      "rawSha256": "09911630c81fe306d6e649a181f04e7ee05183617cf47dd8e1cd8fe7dfe1f620",
+      "textSha256": "cccde29171d22c5ae7c77d60d1a6c9b61147a5daabe80dbb76720708efd87c41"
+    },
+    {
+      "id": "wikisource-songci-032",
+      "title": "中文维基文库《宋詞三百首》·西河（周邦彥）",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E5%AE%8B%E8%A9%9E%E4%B8%89%E7%99%BE%E9%A6%96&oldid=12827569#%E8%A5%BF%E6%B2%B3%EF%BC%88%E5%91%A8%E9%82%A6%E5%BD%A5%EF%BC%89",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E5%AE%8B%E8%A9%9E%E4%B8%89%E7%99%BE%E9%A6%96",
+      "revisionId": 12827569,
+      "pageId": 113098,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "《宋詞三百首》固定revision相应词牌作者章节主底本",
+      "rawSha256": "09911630c81fe306d6e649a181f04e7ee05183617cf47dd8e1cd8fe7dfe1f620",
+      "textSha256": "95fd1336325ef6084a9567ce37ec893120238a4da1fe8fc1d4780399d6aaa858"
+    },
+    {
+      "id": "wikisource-songci-033",
+      "title": "中文维基文库《釵頭鳳 (陸游)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E9%87%B5%E9%A0%AD%E9%B3%B3%20%28%E9%99%B8%E6%B8%B8%29&oldid=2554878",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E9%87%B5%E9%A0%AD%E9%B3%B3%20%28%E9%99%B8%E6%B8%B8%29",
+      "revisionId": 2554878,
+      "pageId": 7335,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "e02ccdeb8a87388a67d12cb0458233bcea436984f937d096105301c12adc7946",
+      "textSha256": "28b408fbc0dafdd3a382eb6f7815a3077dbf33c553735f6f07af1fb06df995bb"
+    },
+    {
+      "id": "chinese-poetry-ci-song-9000",
+      "title": "chinese-poetry《全宋词》ci.song.9000.json（固定commit）",
+      "url": "https://raw.githubusercontent.com/chinese-poetry/chinese-poetry/b8594f81a89752241442f2ce267d6f66f96704ee/%E5%AE%8B%E8%AF%8D/ci.song.9000.json",
+      "license": "MIT；宋词原文公有领域",
+      "licenseUrl": "https://raw.githubusercontent.com/chinese-poetry/chinese-poetry/b8594f81a89752241442f2ce267d6f66f96704ee/LICENSE",
+      "copyright": "Copyright (c) 2016 JackeyGao",
+      "role": "定位与异本互校，不作为原刊定本",
+      "sha256": "bd6a4d90b17ef195f32e38dfa483b0d39d671db3cdd5b462b292aac6916f26a6",
+      "bytes": 397207,
+      "recordCount": 1000,
+      "retrievedAt": "2026-12-15T03:47:57+08:00"
+    },
+    {
+      "id": "wikisource-songci-034",
+      "title": "中文维基文库《卜算子 (陸游)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E5%8D%9C%E7%AE%97%E5%AD%90%20%28%E9%99%B8%E6%B8%B8%29&oldid=2288552",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E5%8D%9C%E7%AE%97%E5%AD%90%20%28%E9%99%B8%E6%B8%B8%29",
+      "revisionId": 2288552,
+      "pageId": 11503,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "cf062233b5d3fdf7c9630e0cf25623073f933a6643ba4d9ea86789f59f8dd20b",
+      "textSha256": "d2acdd37f27ddb3d1c324d19b822b3f599d2494e2fbff1e1e921106ba67fa8a7"
+    },
+    {
+      "id": "wikisource-songci-035",
+      "title": "中文维基文库《訴衷情 (陸游)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E8%A8%B4%E8%A1%B7%E6%83%85%20%28%E9%99%B8%E6%B8%B8%29&oldid=2151571",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E8%A8%B4%E8%A1%B7%E6%83%85%20%28%E9%99%B8%E6%B8%B8%29",
+      "revisionId": 2151571,
+      "pageId": 35756,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "48e4ba7cddc2668fac13537925bf348e8d7b05d050885f1f835f110772d21656",
+      "textSha256": "00cba3300cd5c87461b2d420b97c3af60b90ed6cae8b7881ae2af34e5a0fd563"
+    },
+    {
+      "id": "wikisource-songci-036",
+      "title": "中文维基文库《夜遊宮 (陸游)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E5%A4%9C%E9%81%8A%E5%AE%AE%20%28%E9%99%B8%E6%B8%B8%29&oldid=316374",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E5%A4%9C%E9%81%8A%E5%AE%AE%20%28%E9%99%B8%E6%B8%B8%29",
+      "revisionId": 316374,
+      "pageId": 142461,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "cd2f7713d0908d1c898de255903fe3faf00b4ce74582acb214234459706fe233",
+      "textSha256": "710c27f0e95ccbb2da4e18d33a22fa25e92796188c0910f8616213b0fa820586"
+    },
+    {
+      "id": "wikisource-songci-037",
+      "title": "中文维基文库《滿江紅 (怒髮衝冠)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E6%BB%BF%E6%B1%9F%E7%B4%85%20%28%E6%80%92%E9%AB%AE%E8%A1%9D%E5%86%A0%29&oldid=10355339",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E6%BB%BF%E6%B1%9F%E7%B4%85%20%28%E6%80%92%E9%AB%AE%E8%A1%9D%E5%86%A0%29",
+      "revisionId": 10355339,
+      "pageId": 7327,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "0461f5389e46e072845be7d7784f7b06b0ac8b3d5ea7ea20f90a9410a4884eb1",
+      "textSha256": "9d2bcb674592f15cdd3e504778f85ed3a370930de5cba10fe5e9abeebaeb2c20"
+    },
+    {
+      "id": "chinese-poetry-ci-song-7000",
+      "title": "chinese-poetry《全宋词》ci.song.7000.json（固定commit）",
+      "url": "https://raw.githubusercontent.com/chinese-poetry/chinese-poetry/b8594f81a89752241442f2ce267d6f66f96704ee/%E5%AE%8B%E8%AF%8D/ci.song.7000.json",
+      "license": "MIT；宋词原文公有领域",
+      "licenseUrl": "https://raw.githubusercontent.com/chinese-poetry/chinese-poetry/b8594f81a89752241442f2ce267d6f66f96704ee/LICENSE",
+      "copyright": "Copyright (c) 2016 JackeyGao",
+      "role": "定位与异本互校，不作为原刊定本",
+      "sha256": "8fe3f7ac40ab7d6c80cdd42305e848c1dc51cff26bc42b335ddfdfaccd48d1ba",
+      "bytes": 415095,
+      "recordCount": 1000,
+      "retrievedAt": "2026-12-15T03:47:57+08:00"
+    },
+    {
+      "id": "wikisource-songci-038",
+      "title": "中文维基文库《小重山 (岳飛)》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E5%B0%8F%E9%87%8D%E5%B1%B1%20%28%E5%B2%B3%E9%A3%9B%29&oldid=2561785",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E5%B0%8F%E9%87%8D%E5%B1%B1%20%28%E5%B2%B3%E9%A3%9B%29",
+      "revisionId": 2561785,
+      "pageId": 7328,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "4843ba454731ddd2870eedb8eeec908e18582365713e811fab61ea6637cafffa",
+      "textSha256": "c662dc350b5759af91075101acb322706c5380b1b01459cc5454edd0b0e3f974"
+    },
+    {
+      "id": "wikisource-songci-039",
+      "title": "中文维基文库《揚州慢》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E6%8F%9A%E5%B7%9E%E6%85%A2&oldid=2494074",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E6%8F%9A%E5%B7%9E%E6%85%A2",
+      "revisionId": 2494074,
+      "pageId": 28993,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "3bb47bea382ada4e84458f1440f67e873161876afd57a4ca5793e5880da54860",
+      "textSha256": "d8afa32f09caa506943ff8751f64d9623dc4810239983cae2109930c6987ba55"
+    },
+    {
+      "id": "chinese-poetry-ci-song-12000",
+      "title": "chinese-poetry《全宋词》ci.song.12000.json（固定commit）",
+      "url": "https://raw.githubusercontent.com/chinese-poetry/chinese-poetry/b8594f81a89752241442f2ce267d6f66f96704ee/%E5%AE%8B%E8%AF%8D/ci.song.12000.json",
+      "license": "MIT；宋词原文公有领域",
+      "licenseUrl": "https://raw.githubusercontent.com/chinese-poetry/chinese-poetry/b8594f81a89752241442f2ce267d6f66f96704ee/LICENSE",
+      "copyright": "Copyright (c) 2016 JackeyGao",
+      "role": "定位与异本互校，不作为原刊定本",
+      "sha256": "a89094fed6b3003c171a9036052ff6a289367b4dd68d97c000b5f5e90ea2df2f",
+      "bytes": 417329,
+      "recordCount": 1000,
+      "retrievedAt": "2026-12-15T03:47:57+08:00"
+    },
+    {
+      "id": "wikisource-songci-040",
+      "title": "中文维基文库《暗香》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E6%9A%97%E9%A6%99&oldid=14137520",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E6%9A%97%E9%A6%99",
+      "revisionId": 14137520,
+      "pageId": 341269,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "e9c8c6a21285d1fac847f5c89f3024cff3b5eee1895b28f034dc43339bdfa7cc",
+      "textSha256": "3b1d8c497d168d43d88d06ceb091bc6df7131d7ad0436b3615c18654533519c8"
+    },
+    {
+      "id": "wikisource-songci-041",
+      "title": "中文维基文库《疏影》",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E7%96%8F%E5%BD%B1&oldid=1750155",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E7%96%8F%E5%BD%B1",
+      "revisionId": 1750155,
+      "pageId": 341271,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "逐篇主底本",
+      "rawSha256": "fb8afe7bcfc602cdeade29031d347ec5851d61dd4865b37ada80537a77c48d43",
+      "textSha256": "a3a3ac644d3c2a8b8f2bb69c077aa87a949a25158d237ca7375878a19d532835"
+    },
+    {
+      "id": "wikisource-songci-042",
+      "title": "中文维基文库《宋詞三百首》·點絳唇（姜夔）",
+      "url": "https://zh.wikisource.org/w/index.php?title=%E5%AE%8B%E8%A9%9E%E4%B8%89%E7%99%BE%E9%A6%96&oldid=12827569#%E9%BB%9E%E7%B5%B3%E5%94%87%EF%BC%88%E5%A7%9C%E5%A4%94%EF%BC%89",
+      "canonicalUrl": "https://zh.wikisource.org/wiki/%E5%AE%8B%E8%A9%9E%E4%B8%89%E7%99%BE%E9%A6%96",
+      "revisionId": 12827569,
+      "pageId": 113098,
+      "retrievedAt": "2026-12-15T03:47:57+08:00",
+      "license": "宋词原文公有领域；维基文库编辑贡献 CC BY-SA 4.0 / GFDL",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "role": "《宋詞三百首》固定revision相应词牌作者章节主底本",
+      "rawSha256": "09911630c81fe306d6e649a181f04e7ee05183617cf47dd8e1cd8fe7dfe1f620",
+      "textSha256": "13b99c1e2553accc2c42f1efeaf761bb88e67ae54c6e0644029299b4555b4c3c"
+    }
+  ],
+  "validation": {
+    "status": "PASS",
+    "workCount": 42,
+    "authorCounts": {
+      "苏轼": 4,
+      "辛弃疾": 4,
+      "李清照": 4,
+      "柳永": 4,
+      "晏殊": 4,
+      "欧阳修": 4,
+      "秦观": 4,
+      "周邦彦": 4,
+      "陆游": 4,
+      "岳飞": 2,
+      "姜夔": 4
+    },
+    "eraCounts": {
+      "northern-song-liao": 27,
+      "southern-song-jin": 15
+    },
+    "requiredFields": [
+      "id",
+      "title",
+      "authorName",
+      "eraId",
+      "kind",
+      "text",
+      "summary",
+      "notes",
+      "questions",
+      "reading",
+      "locations",
+      "sources"
+    ],
+    "allSourceUrlsHttps": true,
+    "sourceCount": 53,
+    "sourceRefsResolved": true,
+    "uniqueIds": true,
+    "templateResidueCount": 0,
+    "prefaceCount": 5,
+    "variantAndRefCount": 83,
+    "minimumCollationSimilarity": 0.5,
+    "minimumCollationSimilarityWork": "songci-026",
+    "errors": []
+  },
+  "works": [
+    {
+      "id": "songci-001",
+      "title": "水调歌头·明月几时有",
+      "authorName": "苏轼",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "水调歌头",
+      "text": "【序】丙辰中秋，歡飲達旦，大醉，作此篇，兼懷子由。\n\n明月幾時有，把酒問青天。\n不知天上宮闕，今夕是何年。\n我欲乘風歸去，惟恐瓊樓玉宇，高處不勝寒。\n起舞弄清影，何似在人間。\n\n轉朱閣，低綺戶，照無眠。\n不應有恨，何事長向別時圓。\n人有悲歡離合，月有陰晴圓缺，此事古難全。\n但願人長久，千里共嬋娟。",
+      "summary": "词由举杯问月写到想去天上又留恋人间，下片转写月下无眠与悲欢圆缺，最后以亲人长久、千里共月的祝愿收束。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E6%B0%B4%E8%AA%BF%E6%AD%8C%E9%A0%AD%20%28%E6%98%8E%E6%9C%88%E5%B9%BE%E6%99%82%E6%9C%89%29&oldid=10670765",
+        "revisionId": 10670765,
+        "variants": [
+          "另2|惟|《[[白香詞譜箋]]》作「又」。",
+          "另2|不應有恨，何事長向別時圓。|《白香詞譜箋》作「偏向別時圓」。又，據《[[四部叢刊]]》本《草堂詩餘》圈點本，本句句讀作「不應有恨何事，長向別時圓。」"
+        ],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-1000",
+          "file": "ci.song.1000.json",
+          "recordIndex": 459,
+          "similarity": 0.673684,
+          "alternateText": "明月几时有，把酒问青天。\n不知天上宫阙，今夕是何年。\n我欲乘风归去，又恐琼楼玉宇，高处不胜寒。\n起舞弄清影，何似在人间。\n转朱阁，低绮户，照无眠。\n不应有恨，何事长向别时圆。\n人有悲欢离合，月有阴晴圆缺，此事古难全。\n但愿人长久，千里共婵娟。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        },
+        "preface": {
+          "included": true,
+          "source": "wikisource-songci-001",
+          "note": "序文来自本词固定页；以【序】与词正文分隔。"
+        }
+      },
+      "questions": [
+        "“我欲乘风归去”与“何似在人间”之间有什么转折？",
+        "结尾怎样把个人的无眠扩展为对天下离人的祝愿？"
+      ],
+      "reading": {
+        "form": "词·水调歌头",
+        "lineCount": 8,
+        "guidance": "问句可稍提语调，“我欲”至“何似”读出转折；下片“不应有恨”后放慢，末两句舒展收束。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-songci-001",
+        "chinese-poetry-ci-song-1000"
+      ],
+      "textSha256": "a411d01ca337a91c410c034bffdc0722937b655ed230c8aa1a02ca51b4fc13f0"
+    },
+    {
+      "id": "songci-002",
+      "title": "念奴娇·赤壁怀古",
+      "authorName": "苏轼",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "念奴娇",
+      "text": "大江東去，浪淘盡、千古風流人物。\n故壘西邊，人道是、三國周郎赤壁。\n亂石崩雲，驚濤拍岸，捲起千堆雪。\n江山如畫，一時多少豪傑。\n\n遙想公瑾當年，小喬初嫁了，雄姿英發。\n羽扇綸巾，談笑間、檣艣灰飛煙滅。\n故國神遊，多情應笑我，早生華髮。\n人間如夢，一尊還酹江月。",
+      "summary": "词从大江与赤壁景物写到周瑜形象，再由历史想象回到自身华发，最后以江月收束怀古与人生感喟。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E5%BF%B5%E5%A5%B4%E5%AC%8C%20%28%E8%98%87%E8%BB%BE%29&oldid=13728277",
+        "revisionId": 13728277,
+        "variants": [
+          "另|浪淘盡|浪聲沈",
+          "另|三國|當日",
+          "另|周郎|孫吳",
+          "另|崩雲|穿空",
+          "另|拍|裂|掠",
+          "另|談笑|笑談",
+          "另|檣艣|强虜",
+          "另|笑我，早|是，笑我",
+          "另|人間|人生",
+          "另|如夢|如寄",
+          "另|酹|醉"
+        ],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-1000",
+          "file": "ci.song.1000.json",
+          "recordIndex": 467,
+          "similarity": 0.65,
+          "alternateText": "大江东去，浪淘尽、千古风流人物。\n故垒西边人道是，三国周郎赤壁。\n乱石穿空，惊涛拍岸，卷起千堆雪。\n江山如画，一时多少豪杰。\n遥想公瑾当年，小乔初嫁了，雄姿英发。\n羽扇纶巾谈笑间，强虏灰飞烟灭。\n故国神游，多情应笑，我早生华发。\n人间如梦，一尊还酹江月。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "上片哪些句子先写眼前景物，哪些句子转入历史？",
+        "“故国神游”之后，词的视角怎样从周瑜转向词人自己？"
+      ],
+      "reading": {
+        "form": "词·念奴娇",
+        "lineCount": 8,
+        "guidance": "上片读出开阔气势；到“遥想”稍缓，历史叙事与自我感慨分开，末句放低放慢。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [
+        {
+          "name": "赤壁",
+          "relation": "词中咏怀地点",
+          "evidence": "故壘西邊，人道是、三國周郎赤壁",
+          "precision": "textual-not-geocoded"
+        }
+      ],
+      "sources": [
+        "wikisource-songci-002",
+        "chinese-poetry-ci-song-1000"
+      ],
+      "textSha256": "01a3c1ac22524a3f6f79ff58714830fb3b13f2ad003b6e04783376f4f71dc029"
+    },
+    {
+      "id": "songci-003",
+      "title": "定风波·莫听穿林打叶声",
+      "authorName": "苏轼",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "定风波",
+      "text": "【序】三月七日沙湖道中遇雨，雨具先去，同行皆狼狽，余不覺。已而天晴，故作此。\n\n莫聽穿林打葉聲，何妨吟嘯且徐行。\n竹杖芒鞵輕勝馬，誰怕？一蓑煙雨任平生。\n\n料峭春風吹酒醒，微冷、山頭斜照卻相迎。\n回首向來蕭瑟處，歸去、也無風雨也無晴。",
+      "summary": "词写途中遇雨时拄杖徐行，继写春风酒醒与山头斜照，最后回望来路，以“也无风雨也无晴”表达超越眼前阴晴的态度。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E5%AE%9A%E9%A2%A8%E6%B3%A2%20%28%E8%8E%AB%E8%81%BD%E7%A9%BF%E6%9E%97%E6%89%93%E8%91%89%E8%81%B2%29&oldid=8732900",
+        "revisionId": 8732900,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-1000",
+          "file": "ci.song.1000.json",
+          "recordIndex": 509,
+          "similarity": 0.66129,
+          "alternateText": "莫听穿林打叶声。\n何妨吟啸且徐行。\n竹杖芒鞋轻胜马。\n谁怕。\n一蓑烟雨任平生。\n料峭春风吹酒醒。\n微冷。\n山头斜照却相迎。\n回首向来潇洒处。\n归去。\n也无风雨也无晴。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        },
+        "preface": {
+          "included": true,
+          "source": "wikisource-songci-003",
+          "note": "序文来自本词固定页；以【序】与词正文分隔。"
+        }
+      },
+      "questions": [
+        "“谁怕”与“微冷”分别处在怎样的情境中？",
+        "结尾的“风雨”和“晴”为什么不宜只按天气理解？"
+      ],
+      "reading": {
+        "form": "词·定风波",
+        "lineCount": 4,
+        "guidance": "上片在“谁怕”处短促有力；下片先写微冷，再在“回首”处放缓，结句平静而坚定。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-songci-003",
+        "chinese-poetry-ci-song-1000"
+      ],
+      "textSha256": "a0879fa36365b2b75c8ace6c38bf28e412e74387f39c4adfacfe588b962d0596"
+    },
+    {
+      "id": "songci-004",
+      "title": "江城子·乙卯正月二十日夜记梦",
+      "authorName": "苏轼",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "江城子",
+      "text": "十年生死兩茫茫，不思量，自難忘。千里孤墳，無處話淒涼。縱使相逢應不識，塵滿面，鬢如霜。\n\n夜來幽夢忽還鄉，小軒窗，正梳妝。相顧無言，惟有淚千行。料得年年腸斷處，明月夜，短松岡。",
+      "summary": "上片写十年生死相隔与无处倾诉的凄凉，下片写梦中还乡、窗前相见而无言落泪，梦醒后的思念落在明月短松冈。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E6%B1%9F%E5%9F%8E%E5%AD%90%20%28%E8%98%87%E8%BB%BE%29%2F%E6%B1%9F%E5%9F%8E%E5%AD%90%20%28%E4%B9%99%E5%8D%AF%E6%AD%A3%E6%9C%88%E4%BA%8C%E5%8D%81%E6%97%A5%E5%A4%9C%E8%A8%98%E5%A4%A2%29&oldid=2131819",
+        "revisionId": 2131819,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-1000",
+          "file": "ci.song.1000.json",
+          "recordIndex": 578,
+          "similarity": 0.614286,
+          "alternateText": "十年生死两茫茫。\n不思量。\n自难忘。\n千里孤坟，无处话凄凉。\n纵使相逢应不识，尘满面，鬓如霜。\n夜来幽梦忽还乡。\n小轩窗。\n正梳妆。\n相顾无言，惟有泪千行。\n料得年年断肠处，明月夜，短松冈。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "“纵使相逢应不识”怎样加强生死相隔之感？",
+        "梦中“相顾无言”与结尾景物之间有什么关系？"
+      ],
+      "reading": {
+        "form": "词·江城子",
+        "lineCount": 2,
+        "guidance": "上片低缓，下片从“夜来幽梦”稍放轻，到“相顾无言”停顿，结尾三句逐句收慢。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-songci-004",
+        "chinese-poetry-ci-song-1000"
+      ],
+      "textSha256": "59ab456a8391b558a96f71eb19adc26fd404bba8cc76ffcbc29162881299568d",
+      "aliases": [
+        "江神子·十年生死两茫茫"
+      ]
+    },
+    {
+      "id": "songci-005",
+      "title": "永遇乐·京口北固亭怀古",
+      "authorName": "辛弃疾",
+      "eraId": "southern-song-jin",
+      "kind": "词",
+      "rhythmic": "永遇乐",
+      "text": "千古江山，英雄無覓，孫仲謀處。\n舞榭歌臺，風流總被，雨打風吹去。\n斜陽草樹，尋常巷陌，人道寄奴曾住。\n想當年，金戈鐵馬，氣吞萬里如虎。\n\n元嘉草草，封狼居胥，贏得倉皇北顧。\n四十三年，望中猶記，烽火揚州路。\n可堪回首，佛貍祠下，一片神鴉社鼓。\n憑誰問、廉頗老矣，尚能飯否？",
+      "summary": "词登临怀古，接连写到孙权、刘裕、元嘉北伐与佛狸祠等历史记忆，最后借廉颇一问，把功业愿望与年老处境聚在一起。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E6%B0%B8%E9%81%87%E6%A8%82%20%28%E8%BE%9B%E6%A3%84%E7%96%BE%29&oldid=2379496",
+        "revisionId": 2379496,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-3000",
+          "file": "ci.song.3000.json",
+          "recordIndex": 281,
+          "similarity": 0.711538,
+          "alternateText": "千古江山，英雄无觅，孙仲谋处。\n舞榭歌台，风流总被，雨打风吹去。\n斜阳草树，寻常巷陌，人道寄奴曾住。\n想当年，金戈铁马，气吞万里如虎。\n元嘉草草，封狼居胥，赢得仓皇北顾。\n四十三年，望中犹记，烽火扬州路。\n可堪回首，佛狸祠下，一片神鸦社鼓。\n凭谁问，廉颇老矣，尚能饭否。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "词中几位历史人物分别对应怎样的功业或失败？",
+        "“凭谁问”这一问怎样改变前文怀古的落点？"
+      ],
+      "reading": {
+        "form": "词·永遇乐",
+        "lineCount": 8,
+        "guidance": "上片雄浑，下片在“元嘉草草”转为警醒，“四十三年”放慢，末句问而不答。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [
+        {
+          "name": "京口北固亭",
+          "relation": "题名所示登临地",
+          "evidence": "京口北固亭怀古",
+          "precision": "textual-not-geocoded"
+        },
+        {
+          "name": "扬州路",
+          "relation": "词中历史记忆所及",
+          "evidence": "烽火揚州路",
+          "precision": "textual-not-geocoded"
+        }
+      ],
+      "sources": [
+        "wikisource-songci-005",
+        "chinese-poetry-ci-song-3000"
+      ],
+      "textSha256": "4739f26ec35e53bccd75a4ab55646e8bd7fccc17aa068f36984cd0c6e82266ab"
+    },
+    {
+      "id": "songci-006",
+      "title": "破阵子·为陈同甫赋壮词以寄之",
+      "authorName": "辛弃疾",
+      "eraId": "southern-song-jin",
+      "kind": "词",
+      "rhythmic": "破阵子",
+      "text": "醉裡挑燈看劍，夢回吹角連營。\n八百里分麾下炙，五十弦翻塞外聲，\n沙場秋點兵。\n\n馬作的盧飛快，弓如霹靂弦驚。\n了卻君王天下事，贏得生前身後名，\n可憐白髮生。",
+      "summary": "词由醉里看剑进入梦回军营，铺写点兵、战马与弓箭，再以完成功业的愿望对照醒来后的白发。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E7%A0%B4%E9%99%A3%E5%AD%90%20%28%E8%BE%9B%E6%A3%84%E7%96%BE%29&oldid=2501420",
+        "revisionId": 2501420,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-11000",
+          "file": "ci.song.11000.json",
+          "recordIndex": 507,
+          "similarity": 0.693548,
+          "alternateText": "醉里挑灯看剑，梦回吹角连营。\n八百里分麾下炙，五十弦翻塞外声。\n沙场秋点兵。\n马作的卢飞快，弓如霹雳弦惊。\n了却君王天下事，赢得生前身后名。\n可怜白发生。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "“梦回”两字怎样组织全词的时空？",
+        "末尾“可怜白发生”与前文的壮语形成什么反差？"
+      ],
+      "reading": {
+        "form": "词·破阵子",
+        "lineCount": 6,
+        "guidance": "军营句读要紧凑有力，“沙场秋点兵”稍顿；末句突然放缓，突出梦醒反差。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-songci-006",
+        "chinese-poetry-ci-song-11000"
+      ],
+      "textSha256": "35e360518a02f0aaa2f1e165105cae7a7a951a97842ebaa8c563290fdf3d592f"
+    },
+    {
+      "id": "songci-007",
+      "title": "青玉案·元夕",
+      "authorName": "辛弃疾",
+      "eraId": "southern-song-jin",
+      "kind": "词",
+      "rhythmic": "青玉案",
+      "text": "東風夜放花千樹，更吹落、星如雨。\n寶馬雕車香滿路，鳳簫聲動，玉壺光轉，一夜魚龍舞。\n\n蛾兒雪柳黃金縷，笑語盈盈暗香去。\n眾裡尋他千百度；驀然回首，那人卻在，燈火闌珊處。",
+      "summary": "词先铺写元夕灯火、车马、音乐和游人的热闹，继而写追寻，最后在灯火阑珊处忽然看见所寻之人。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E9%9D%92%E7%8E%89%E6%A1%88%20%28%E8%BE%9B%E6%A3%84%E7%96%BE%29&oldid=12969983",
+        "revisionId": 12969983,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-11000",
+          "file": "ci.song.11000.json",
+          "recordIndex": 195,
+          "similarity": 0.597015,
+          "alternateText": "东风夜放花千树。\n更吹落、星如雨。\n宝马雕车香满路。\n凤箫声动，玉壶光转，一夜鱼龙舞。\n蛾儿雪柳黄金缕。\n笑语盈盈暗香去。\n众里寻他千百度。\n蓦然回首，那人却在，灯火阑珊处。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "上片的繁华场景为下片的寻找提供了什么背景？",
+        "“蓦然”一词怎样改变全词节奏？"
+      ],
+      "reading": {
+        "form": "词·青玉案",
+        "lineCount": 4,
+        "guidance": "上片流动明快，下片“众里寻他”逐渐收住，“蓦然”略顿，结尾轻而清晰。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-songci-007",
+        "chinese-poetry-ci-song-11000"
+      ],
+      "textSha256": "c7de0d3173188ed03457764ea858e534f9b21ce252b8c92dc71323a7540f1bca"
+    },
+    {
+      "id": "songci-008",
+      "title": "西江月·夜行黄沙道中",
+      "authorName": "辛弃疾",
+      "eraId": "southern-song-jin",
+      "kind": "词",
+      "rhythmic": "西江月",
+      "text": "明月別枝驚鵲 清風半夜鳴蟬\n稻花香裡說豐年 聽取蛙聲一片\n\n七八個星天外 兩三點雨山前\n舊時茅店社林邊 路轉溪橋忽見",
+      "summary": "词按夜行所见所闻写月、鹊、蝉、稻香、蛙声、星雨与溪桥茅店，在转折处显出旧地重见的亲切。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E8%A5%BF%E6%B1%9F%E6%9C%88%20%28%E8%BE%9B%E6%A3%84%E7%96%BE%29&oldid=1968541",
+        "revisionId": 1968541,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-11000",
+          "file": "ci.song.11000.json",
+          "recordIndex": 272,
+          "similarity": 0.6,
+          "alternateText": "明月别枝惊鹊，清风半夜鸣蝉。\n稻花香里说丰年。\n听取蛙声一片。\n七八个星天外，两三点雨山前。\n旧时茅店社林边。\n路转溪桥忽见。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "词中哪些景物靠听觉写出，哪些靠视觉写出？",
+        "“路转溪桥忽见”为何适合放在结尾？"
+      ],
+      "reading": {
+        "form": "词·西江月",
+        "lineCount": 4,
+        "guidance": "用夜行脚步般的自然节奏，上片稻香蛙声稍明快，下片“路转”略顿，“忽见”读出惊喜。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [
+        {
+          "name": "黄沙道中",
+          "relation": "题名所示夜行路线",
+          "evidence": "夜行黃沙道中",
+          "precision": "textual-not-geocoded"
+        }
+      ],
+      "sources": [
+        "wikisource-songci-008",
+        "chinese-poetry-ci-song-11000"
+      ],
+      "textSha256": "adc29499904c1660da3801c3ecc2a1c95263870c25cb77ce65bded8a374cde07"
+    },
+    {
+      "id": "songci-009",
+      "title": "如梦令·常记溪亭日暮",
+      "authorName": "李清照",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "如梦令",
+      "text": "常記溪亭日暮，沉醉不知歸路。興盡晚回舟，誤入藕花深處。爭渡，爭渡，驚起一灘鷗鷺。",
+      "summary": "小令回忆溪亭日暮游赏，醉后归舟误入藕花深处，连用“争渡”写急切动作，以惊起鸥鹭收尾。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E5%A6%82%E5%A4%A2%E4%BB%A4%20%28%E6%9D%8E%E6%B8%85%E7%85%A7%29%2F%E5%A6%82%E5%A4%A2%E4%BB%A4%20%28%E5%B8%B8%E8%A8%98%E6%BA%AA%E4%BA%AD%E6%97%A5%E6%9A%AE%29&oldid=2288412",
+        "revisionId": 2288412,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-6000",
+          "file": "ci.song.6000.json",
+          "recordIndex": 684,
+          "similarity": 0.606061,
+          "alternateText": "常记溪亭日暮。\n沈醉不知归路。\n兴尽晚回舟，误入藕花深处。\n争渡。\n争渡。\n惊起一滩鸥鹭。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "“常记”表明这首词写的是现实正在进行还是回忆？",
+        "两个“争渡”与结尾鸥鹭怎样形成动作上的连续？"
+      ],
+      "reading": {
+        "form": "词·如梦令",
+        "lineCount": 1,
+        "guidance": "整体轻快，“误入”后略加速，两个“争渡”短促相接，结尾留出画面感。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [
+        {
+          "name": "溪亭",
+          "relation": "词中回忆场景",
+          "evidence": "常記溪亭日暮",
+          "precision": "textual-not-geocoded"
+        }
+      ],
+      "sources": [
+        "wikisource-songci-009",
+        "chinese-poetry-ci-song-6000"
+      ],
+      "textSha256": "28b324e4cb2325c21c653766571708e952ccd7ad39fd4bf45496d3e71aa3abd2"
+    },
+    {
+      "id": "songci-010",
+      "title": "醉花阴·薄雾浓云愁永昼",
+      "authorName": "李清照",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "醉花阴",
+      "text": "薄霧濃雲愁永晝，瑞腦銷金獸。佳節又重陽，玉枕紗廚，半夜涼初透。\n\n東籬把酒黃昏後，有暗香盈袖。莫道不銷魂，簾卷西風，人比黃花瘦。",
+      "summary": "词从重阳白昼的香消写到半夜凉透，再写黄昏东篱把酒，结尾以西风卷帘和黄花消瘦寄寓愁思。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E9%86%89%E8%8A%B1%E9%99%B0%20%28%E6%9D%8E%E6%B8%85%E7%85%A7%29&oldid=11094064",
+        "revisionId": 11094064,
+        "variants": [
+          "另|雲|雰",
+          "另|金|香",
+          "另|佳|時",
+          "另|玉|寳",
+          "另2|涼初|一作「愁初」，一作「秋初」，一作「秋先」",
+          "另|酒|菊",
+          "另|比|似"
+        ],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-6000",
+          "file": "ci.song.6000.json",
+          "recordIndex": 700,
+          "similarity": 0.576923,
+          "alternateText": "薄雾浓云愁永昼。\n瑞脑消金兽。\n佳节又重阳，玉枕纱厨，半夜凉初透。\n东篱把洒黄昏后，有暗香盈袖。\n莫道不消魂，帘卷西风，人似黄花瘦。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "“永昼”与“半夜”怎样共同写时间感受？",
+        "结尾为什么用黄花作比，而不直接再说愁？"
+      ],
+      "reading": {
+        "form": "词·醉花阴",
+        "lineCount": 2,
+        "guidance": "上片缓慢，突出昼长夜凉；下片“莫道”略提，结尾三句渐轻，余味留在“瘦”字。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-songci-010",
+        "chinese-poetry-ci-song-6000"
+      ],
+      "textSha256": "fbf00c7c2d481b02f3b7c62f38c772ef5d592c6c2ee653f21296a78d4a11f392"
+    },
+    {
+      "id": "songci-011",
+      "title": "声声慢·寻寻觅觅",
+      "authorName": "李清照",
+      "eraId": "southern-song-jin",
+      "kind": "词",
+      "rhythmic": "声声慢",
+      "text": "尋尋覓覓，冷冷清清，悽悽慘慘戚戚。\n乍暖還寒時候，最難將息。\n三杯兩盞淡酒，怎敵他、晚來風急？\n雁過也，正傷心，卻是舊時相識。\n\n滿地黃花堆積。憔悴損，如今有誰堪摘？\n守著窗兒，獨自怎生得黑？\n梧桐更兼細雨，到黃昏、點點滴滴。\n這次第，怎一個愁字了得！",
+      "summary": "开篇叠词写寻觅与冷清，随后借淡酒、晚风、过雁、黄花和梧桐细雨层层推进，结尾说一个“愁”字难以概括当下。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E8%81%B2%E8%81%B2%E6%85%A2%20%28%E6%9D%8E%E6%B8%85%E7%85%A7%29&oldid=14054115",
+        "revisionId": 14054115,
+        "variants": [
+          "另|悽悽|淒淒",
+          "另|暖|暖",
+          "另|最|正",
+          "另|盞|杯",
+          "另|他|它",
+          "另|晚|曉",
+          "另|急|力",
+          "另|正|縱",
+          "另|堪|忺",
+          "另|著|定"
+        ],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-6000",
+          "file": "ci.song.6000.json",
+          "recordIndex": 716,
+          "similarity": 0.618557,
+          "alternateText": "寻寻觅觅，冷冷清清，凄凄惨惨戚戚。\n乍暖还寒时候，最难将息。\n三杯两盏淡酒，怎敌他、晚来风急。\n雁过也，正伤心，却是旧时相识。\n满地黄花堆积。\n憔悴损，如今有谁忺摘。\n守著窗儿，独自怎生得黑。\n梧桐更兼细雨，到黄昏、点点滴滴。\n这次第，怎一个、愁字了得。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "开头叠词与结尾“怎一个愁字了得”怎样呼应？",
+        "过雁、黄花、细雨各自增加了哪一层感受？"
+      ],
+      "reading": {
+        "form": "词·声声慢",
+        "lineCount": 8,
+        "guidance": "叠词不可赶读，句间多留停顿；下片细雨“点点滴滴”放慢，结尾不作高喊而留不尽之意。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-songci-011",
+        "chinese-poetry-ci-song-6000"
+      ],
+      "textSha256": "6651fc76eb5452afd14a1ed90136ab3f134c28271d62cd0fb839396cd54efb93"
+    },
+    {
+      "id": "songci-012",
+      "title": "一剪梅·红藕香残玉簟秋",
+      "authorName": "李清照",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "一剪梅",
+      "text": "紅藕香殘玉簟秋。輕解羅裳，獨上蘭舟。雲中誰寄錦書來？雁字回時，月滿西樓。\n\n花自飄零水自流，一種相思，兩處閒愁。此情無計可消除，才下眉頭，卻上心頭。",
+      "summary": "词从秋景与独上兰舟写到云雁书信和月满西楼，再以花水流转引出两地相思，结尾写愁情从眉头转到心头。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E4%B8%80%E5%89%AA%E6%A2%85%20%28%E6%9D%8E%E6%B8%85%E7%85%A7%29&oldid=11094070",
+        "revisionId": 11094070,
+        "variants": [
+          "另|裳|裙",
+          "另|誰寄|不見",
+          "另|回|來",
+          "另2|自|一作「月」，一作「落」",
+          "另|處|地",
+          "另2|閒|一作「離」，一作「凝」",
+          "另|才|方",
+          "另|卻|又"
+        ],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-6000",
+          "file": "ci.song.6000.json",
+          "recordIndex": 693,
+          "similarity": 0.6,
+          "alternateText": "红藕香残玉簟秋。\n轻解罗裳，独上兰舟。\n雪中谁寄锦书来，雁字回时，月满西楼。\n花自飘零水自流。\n一种相思，两处闲愁。\n此情无计可消除，才下眉头，却上心头。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "“云中谁寄锦书来”怎样把眼前月楼与远方联系起来？",
+        "“才下”与“却上”为什么形成难以消除的感受？"
+      ],
+      "reading": {
+        "form": "词·一剪梅",
+        "lineCount": 2,
+        "guidance": "上片在问句处稍提，下片花水两句连贯，结尾“才下”“却上”读出反复而不作生硬停顿。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-songci-012",
+        "chinese-poetry-ci-song-6000"
+      ],
+      "textSha256": "a04848c16ae8d2414d9d22649c675ae51d03ba602feddda3e7b8a7c08fa1594a",
+      "aliases": [
+        "一翦梅·红藕香残玉簟秋"
+      ]
+    },
+    {
+      "id": "songci-013",
+      "title": "雨霖铃·寒蝉凄切",
+      "authorName": "柳永",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "雨霖铃",
+      "text": "寒蟬凄切。\n對長亭晚，驟雨初歇。\n都門帳飲無緒，留戀處、蘭舟催發。\n執手相看淚眼，竟無語凝噎。\n念去去、千里煙波，暮靄沈沈楚天闊。\n\n多情自古傷離別。\n更那堪、冷落清秋節。\n今宵酒醒何處，楊柳岸、曉風殘月。\n此去經年，應是良辰、好景虛設。\n便縱有、千種風情，更與何人說。",
+      "summary": "词写长亭晚雨中的分别与兰舟催发，随后设想别后千里烟波、晓风残月和良辰虚设，把难舍之情推向无人可诉。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E9%9B%A8%E9%9C%96%E9%88%B4%20%28%E6%9F%B3%E6%B0%B8%29&oldid=7909727",
+        "revisionId": 7909727,
+        "variants": [
+          "另|對|向",
+          "另|帳|暢、悵",
+          "另|噎|咽",
+          "另|宵|霄",
+          "另|縱|總",
+          "另|情|流",
+          "另|更|待",
+          "ref|《高麗史》「蘭舟」後多一「初」字。"
+        ],
+        "sourceComments": [
+          "底本在“都門帳飲無緒”后保留“（方）”校记，正文不混入该标记。",
+          "底本在“蘭舟催發”后引《高麗史》“蘭舟”後多一“初”字；此说存校记。",
+          "底本“良辰(、)好景”的括号标点整理为“良辰、好景”。"
+        ],
+        "collation": {
+          "source": "chinese-poetry-ci-song-0",
+          "file": "ci.song.0.json",
+          "recordIndex": 89,
+          "similarity": 0.627451,
+          "alternateText": "寒蝉凄切。\n对长亭晚，骤雨初歇。\n都门帐饮无绪，留恋处、兰舟催发。\n执手相看泪眼，竟无语凝噎。\n念去去、千里烟波，暮霭沈沈楚天阔。\n多情自古伤离别。\n更那堪、冷落清秋节。\n今宵酒醒何处，杨柳岸、晓风残月。\n此去经年，应是良辰、好景虚设。\n便纵有、千种风情，更与何人说。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "上片哪些动作表现离别已经逼近？",
+        "下片设想的“晓风残月”与“良辰好景虚设”有什么联系？"
+      ],
+      "reading": {
+        "form": "词·雨霖铃",
+        "lineCount": 10,
+        "guidance": "上片在“执手相看泪眼”放慢，下片想象场景宜低回；“此去经年”后层层收束。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-songci-013",
+        "chinese-poetry-ci-song-0"
+      ],
+      "textSha256": "9a5882e1b65c6f429a62475088be0961d7126da0c9ccac10dff4a3c2f1355128"
+    },
+    {
+      "id": "songci-014",
+      "title": "望海潮·东南形胜",
+      "authorName": "柳永",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "望海潮",
+      "text": "東南形勝，三吳都會，錢塘自古繁華。\n煙柳畫橋，風簾翠幕，參差十萬人家。\n雲樹繞堤沙，怒濤卷霜雪，天塹無涯。\n市列珠璣，戶盈羅綺，競豪奢。\n\n重湖疊巘清嘉。\n有三秋桂子，十里荷花。\n羌管弄晴，菱歌泛夜，嬉嬉釣叟蓮娃。\n千騎擁高牙。\n乘醉聽簫鼓，吟賞煙霞。\n異日圖將好景，歸去鳳池誇。",
+      "summary": "词总写钱塘的地理与繁华，分写城市人家、江海波涛、湖山桂荷和游乐人物，结尾以图写好景、归朝称赞作收。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E6%9C%9B%E6%B5%B7%E6%BD%AE%20%28%E6%9F%B3%E6%B0%B8%29&oldid=7909745",
+        "revisionId": 7909745,
+        "variants": [
+          "另|三|江",
+          "另|吳|湖",
+          "另|十|千",
+          "另|萬|里",
+          "另|霜雪|雪屋",
+          "另|嘉|佳",
+          "另|管|笛、篴",
+          "另|醉|時"
+        ],
+        "sourceComments": [
+          "底本作“（歸去）鳳池誇”，正文去除标示性括号，异文模板另存。"
+        ],
+        "collation": {
+          "source": "chinese-poetry-ci-song-0",
+          "file": "ci.song.0.json",
+          "recordIndex": 184,
+          "similarity": 0.635514,
+          "alternateText": "东南形胜，三吴都会，钱塘自古繁华。\n烟柳画桥，风帘翠幕，参差十万人家。\n云树绕堤沙。\n怒涛卷霜雪，天堑无涯。\n市列珠玑，户盈罗绮竞豪奢。\n重湖叠巘清嘉。\n有三秋桂子，十里荷花。\n羌管弄晴，菱歌泛夜，嬉嬉钓叟莲娃。\n千骑拥高牙。\n乘醉听箫鼓，吟赏烟霞。\n异日图将好景，归去凤池夸。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "词怎样在城市、自然和人物活动之间转换？",
+        "“异日图将好景”说明前文景物还被设想成什么？"
+      ],
+      "reading": {
+        "form": "词·望海潮",
+        "lineCount": 10,
+        "guidance": "铺陈句要层次清楚，城市句稍密，湖山句稍舒展；结尾“图将好景”读出收束与夸赏。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [
+        {
+          "name": "钱塘",
+          "relation": "词中描绘的城市",
+          "evidence": "錢塘自古繁華",
+          "precision": "textual-not-geocoded"
+        }
+      ],
+      "sources": [
+        "wikisource-songci-014",
+        "chinese-poetry-ci-song-0"
+      ],
+      "textSha256": "e64eddfc135d2510fa52f9c2b2115a1f30900990b5d7cf54026076b25af6c7dd"
+    },
+    {
+      "id": "songci-015",
+      "title": "八声甘州·对潇潇暮雨洒江天",
+      "authorName": "柳永",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "八声甘州",
+      "text": "對瀟瀟暮雨灑江天，一番洗清秋。\n漸霜風淒緊，關河冷落，殘照當樓。\n是處紅衰翠減，苒苒物華休。\n惟有長江水，無語東流。\n\n不忍登高臨遠，望故鄉渺邈，歸思難收。\n歎年來蹤跡，何事苦淹留。\n想佳人、妝樓顒望，誤幾回、天際識歸舟。\n爭知我、倚闌干處，正恁凝愁！",
+      "summary": "词从暮雨清秋写到霜风残照和长江东流，再写登高望乡的归思，并想象佳人在妆楼误识归舟，以两地凝望相映。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E5%85%AB%E8%81%B2%E7%94%98%E5%B7%9E%20%28%E6%9F%B3%E6%B0%B8%29&oldid=2325470",
+        "revisionId": 2325470,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-0",
+          "file": "ci.song.0.json",
+          "recordIndex": 199,
+          "similarity": 0.597938,
+          "alternateText": "对潇潇、暮雨洒江天，一番洗清秋。\n渐霜风凄惨，关河冷落，残照当楼。\n是处红衰翠减，苒苒物华休。\n惟有长江水，无语东流。\n不忍登高临远，望故乡渺邈，归思难收。\n叹年来踪迹，何事苦淹留。\n想佳人、妆楼顒望，误几回、天际识归舟。\n争知我、倚阑干处，正恁凝愁。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "上片的秋景怎样为下片归思作铺垫？",
+        "“想佳人”以后，视角发生了怎样的变化？"
+      ],
+      "reading": {
+        "form": "词·八声甘州",
+        "lineCount": 8,
+        "guidance": "上片开阔而渐低，下片“不忍”后放慢；“误几回”读出期待与落空，结尾含蓄。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [
+        {
+          "name": "长江",
+          "relation": "词中江景",
+          "evidence": "惟有長江水，無語東流",
+          "precision": "textual-not-geocoded"
+        }
+      ],
+      "sources": [
+        "wikisource-songci-015",
+        "chinese-poetry-ci-song-0"
+      ],
+      "textSha256": "5aab4a94a64c0a2ee1cae167676ca2ac63b950611d1e1be3ee3823bdf1ad4ae8"
+    },
+    {
+      "id": "songci-016",
+      "title": "蝶恋花·伫倚危楼风细细",
+      "authorName": "柳永",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "蝶恋花",
+      "text": "竚倚危樓風細細。\n望極春愁，黯黯生天際。\n草色煙光殘照裏，無言誰會凭闌意。\n\n擬把疏狂圖一醉。\n對酒當歌，強樂還無味。\n衣帶漸寬終不悔。\n為伊消得人憔悴。",
+      "summary": "词写危楼远望中的春愁，想借饮酒排遣却觉强乐无味，最后以衣带渐宽而不悔直写为所思之人憔悴。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E8%9D%B6%E6%88%80%E8%8A%B1%20%28%E6%9F%B3%E6%B0%B8%29&oldid=7909732",
+        "revisionId": 7909732,
+        "variants": [
+          "另|竚|獨",
+          "另|倚|立",
+          "另|春|離、清",
+          "另|煙|山",
+          "另|光|花",
+          "另|無言誰會|無人會得",
+          "另|擬把|也擬",
+          "另|消|銷"
+        ],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-0",
+          "file": "ci.song.0.json",
+          "recordIndex": 110,
+          "similarity": 0.55,
+          "alternateText": "伫倚危楼风细细。\n望极春愁，黯黯生天际。\n草色烟光残照里。\n无言谁会凭阑意。\n拟把疏狂图一醉。\n对酒当歌，强乐还无味。\n衣带渐宽终不悔。\n为伊消得人憔悴。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "“拟把疏狂图一醉”为什么没有达到排遣目的？",
+        "结尾两句怎样把前文含蓄的春愁说破？"
+      ],
+      "reading": {
+        "form": "词·蝶恋花",
+        "lineCount": 7,
+        "guidance": "上片舒缓低回，下片“拟把”略有振起又落下；结尾两句坚定而放慢。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-songci-016",
+        "chinese-poetry-ci-song-0"
+      ],
+      "textSha256": "d96343c390e9e43b07e162d2d513a6ed7ac35fa26dc91c99645982aca870b81a",
+      "aliases": [
+        "凤栖梧·伫倚危楼风细细"
+      ]
+    },
+    {
+      "id": "songci-017",
+      "title": "浣溪沙·一曲新词酒一杯",
+      "authorName": "晏殊",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "浣溪沙",
+      "text": "一曲新詞酒一杯，去年天氣舊亭台。夕陽西下幾時回？\n\n無可奈何花落去，似曾相識燕歸來。小園香徑獨徘徊。",
+      "summary": "词以新词美酒对照去年天气与旧亭台，借夕阳西下、花落燕归写流逝与重现，末句落在小园香径独自徘徊。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E6%B5%A3%E6%BA%AA%E6%B2%99%20%28%E6%99%8F%E6%AE%8A%29&oldid=2632163",
+        "revisionId": 2632163,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-0",
+          "file": "ci.song.0.json",
+          "recordIndex": 435,
+          "similarity": 0.690476,
+          "alternateText": "一曲新词酒一杯。\n去年天气旧亭台。\n夕阳西下几时回。\n无可奈何花落去，似曾相识燕归来。\n小园香径独徘徊。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "“新”与“旧”在上片怎样交错？",
+        "“无可奈何”与“似曾相识”分别对应哪种经验？"
+      ],
+      "reading": {
+        "form": "词·浣溪沙",
+        "lineCount": 2,
+        "guidance": "上片从容，夕阳问句稍提；下片对偶句读清楚，结尾“独徘徊”放慢。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-songci-017",
+        "chinese-poetry-ci-song-0"
+      ],
+      "textSha256": "6780e8f13026b27b19be55afe8d3cb5c48ddf56eab9667553c103a56970add84"
+    },
+    {
+      "id": "songci-018",
+      "title": "蝶恋花·槛菊愁烟兰泣露",
+      "authorName": "晏殊",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "蝶恋花",
+      "text": "檻菊愁煙蘭泣露。\n羅幕輕寒，\n燕子雙飛去。\n明月不諳離恨苦，\n斜光到曉穿朱戶。\n\n昨夜西風凋碧樹。\n獨上高樓，\n望盡天涯路。\n欲寄彩箋兼尺素，\n山長水闊知何處？",
+      "summary": "词由槛菊、罗幕和斜光写长夜离恨，继写西风凋树与高楼远望，最后想寄书信却面对山长水阔不知何处。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E8%9D%B6%E6%88%80%E8%8A%B1%20%28%E6%99%8F%E6%AE%8A%29&oldid=346685",
+        "revisionId": 346685,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-0",
+          "file": "ci.song.0.json",
+          "recordIndex": 449,
+          "similarity": 0.666667,
+          "alternateText": "槛菊愁烟兰泣露。\n罗幕轻寒，燕子双飞去。\n明月不谙离恨苦。\n斜光到晓穿朱户。\n昨夜西风凋碧树。\n独上高楼，望尽天涯路。\n欲寄彩笺兼尺素。\n山长水阔知何处。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "“明月不谙离恨苦”怎样把外在景物转为人的感受？",
+        "结尾的问句为什么比直接说“寄不到”更有余味？"
+      ],
+      "reading": {
+        "form": "词·蝶恋花",
+        "lineCount": 10,
+        "guidance": "上片细腻低缓，下片“独上高楼”稍开阔，结尾两句渐弱，突出无处投递。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-songci-018",
+        "chinese-poetry-ci-song-0"
+      ],
+      "textSha256": "6bfbbd7f21d28c93767e6b207bc4b7bef57ff5684bce832208be919ddb588d0b",
+      "aliases": [
+        "鹊踏枝·槛菊愁烟兰泣露"
+      ]
+    },
+    {
+      "id": "songci-019",
+      "title": "玉楼春·绿杨芳草长亭路",
+      "authorName": "晏殊",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "玉楼春",
+      "text": "綠楊芳草長亭路，\n年少抛人容易去。\n樓頭殘夢五更鐘，\n花底離愁三月雨。\n\n無情不似多情苦，\n一寸還成千萬縷。\n天涯地角有窮時，\n只有相思無盡處！",
+      "summary": "词从长亭分别写年少轻易离去，再以五更钟、三月雨烘托离情，后用无情与多情对比，突出相思无尽。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E7%8E%89%E6%A8%93%E6%98%A5%20%28%E6%99%8F%E6%AE%8A%29&oldid=349118",
+        "revisionId": 349118,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-0",
+          "file": "ci.song.0.json",
+          "recordIndex": 562,
+          "similarity": 0.660714,
+          "alternateText": "绿杨芳草长亭路。\n年少抛人容易去。\n楼头残梦五更钟，花底离情三月雨。\n无情不似多情苦。\n一寸还成千万缕。\n天涯地角有穷时，只有相思无尽处。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "“楼头残梦”与“花底离情”分别由什么声音或雨景烘托？",
+        "“天涯地角有穷时”怎样反衬末句？"
+      ],
+      "reading": {
+        "form": "词·玉楼春",
+        "lineCount": 8,
+        "guidance": "上片离别的叙述稍收，下片对比句读分明，末两句前顿后放，落在“无尽处”。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-songci-019",
+        "chinese-poetry-ci-song-0"
+      ],
+      "textSha256": "14b265449b601bca5e2cefe2fef22accb64575bf1c63d8f0e2b06478d87c4de6"
+    },
+    {
+      "id": "songci-020",
+      "title": "踏莎行·小径红稀",
+      "authorName": "晏殊",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "踏莎行",
+      "text": "小徑紅稀，芳郊綠徧，高臺樹色陰陰見。春風不解禁楊花，濛濛亂撲行人面。\n翠葉藏鶯，朱簾隔燕，爐香靜逐遊絲轉。一場愁夢酒醒時，斜陽卻照深深院。",
+      "summary": "词写晚春小径、芳郊与扑面杨花，下片转入翠叶、朱帘和炉香的深院，酒醒时斜阳照院，闲愁留在静景中。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E8%B8%8F%E8%8E%8E%E8%A1%8C%20%28%E6%99%8F%E6%AE%8A%29&oldid=80775",
+        "revisionId": 80775,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-0",
+          "file": "ci.song.0.json",
+          "recordIndex": 508,
+          "similarity": 0.551724,
+          "alternateText": "小径红稀，芳郊绿遍。\n高台树色阴阴见。\n春风不解禁杨花，濛濛乱扑行人面。\n翠叶藏莺，朱帘隔燕。\n炉香静逐游丝转。\n一场愁梦酒醒时，斜阳却照深深院。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "上片杨花“乱扑”与下片炉香“静逐”形成什么动静关系？",
+        "结尾斜阳深院怎样承接“一场愁梦”？"
+      ],
+      "reading": {
+        "form": "词·踏莎行",
+        "lineCount": 2,
+        "guidance": "上片稍流动，下片放慢；“酒醒时”一顿，最后以安静而不急促的语气结束。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-songci-020",
+        "chinese-poetry-ci-song-0"
+      ],
+      "textSha256": "5ab4ca5030810ce15eb67ee786357c7f6d778443bb48c9ad3c6e287c2127a819"
+    },
+    {
+      "id": "songci-021",
+      "title": "蝶恋花·庭院深深深几许",
+      "authorName": "欧阳修",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "蝶恋花",
+      "text": "庭院深深深幾許，楊柳堆煙、簾幕無重數；玉勒雕鞍遊冶處，樓高不見章臺路。\n雨橫風狂三月暮，門掩黃昏、無計留春住；淚眼問花花不語，亂紅飛過鞦韆去。",
+      "summary": "词由重门深院与楼高不见写隔绝，继写三月风雨、黄昏门掩和留春无计，最后以问花不答、乱红飞过秋千收束。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E8%9D%B6%E6%88%80%E8%8A%B1%20%28%E6%AD%90%E9%99%BD%E4%BF%AE%29&oldid=477797",
+        "revisionId": 477797,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "wikisource-wenzhong-132",
+          "note": "固定开放语料未定位此首；以《文忠集》卷132第九首和单篇固定页互核。"
+        },
+        "attribution": "《文忠集》卷132第九首及单篇固定页列欧阳修；张惠言《詞論》明确说“此詞亦見馮延巳集中”，故本库保留归属异说，不写成无争议定论。"
+      },
+      "questions": [
+        "三个“深”字与“帘幕无重数”怎样共同写出空间感受？",
+        "“泪眼问花”之后，花的“不语”与乱红飞过有什么表达作用？"
+      ],
+      "reading": {
+        "form": "词·蝶恋花",
+        "lineCount": 2,
+        "guidance": "首句重叠处不宜急促，上片末句稍沉；下片“无计”放慢，结尾读出问而无答的空白。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-songci-021",
+        "wikisource-wenzhong-132",
+        "wikisource-cilun-attribution"
+      ],
+      "textSha256": "750dded4fbbc9583b64bb9f314f0d9289f575458b7e5989deab7f2f5bcb28f11"
+    },
+    {
+      "id": "songci-022",
+      "title": "生查子·元夕",
+      "authorName": "欧阳修",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "生查子",
+      "text": "去年元夜時，花市燈如晝；月上柳梢頭，人約黃昏後。\n今年元夜時，月與燈依舊；不見去年人，淚濕春衫袖。",
+      "summary": "词把去年与今年元夜并置：灯月似乎依旧，去年相约之人却已不见，以简单对照写景物依旧和人事改变。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E7%94%9F%E6%9F%A5%E5%AD%90%20%28%E6%AD%90%E9%99%BD%E4%BF%AE%29&oldid=6005814",
+        "revisionId": 6005814,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-0",
+          "file": "ci.song.0.json",
+          "recordIndex": 624,
+          "similarity": 0.625,
+          "alternateText": "去年元夜时，花市灯如昼。\n月到柳梢头，人约黄昏后。\n今年元夜时，月与灯依旧。\n不见去年人，泪满春衫袖。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "两年元夜各写了哪些相同与不同的内容？",
+        "为什么结尾只写“泪湿春衫袖”，不再需要解释原因？"
+      ],
+      "reading": {
+        "form": "词·生查子",
+        "lineCount": 2,
+        "guidance": "“去年”与“今年”两段用相近节奏形成对照；后段渐慢，结尾轻收。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-songci-022",
+        "chinese-poetry-ci-song-0"
+      ],
+      "textSha256": "23c198321f81d7833552641747013253b4a120dc3846f7d5e141aaeb261ee8af"
+    },
+    {
+      "id": "songci-023",
+      "title": "浪淘沙·把酒祝东风",
+      "authorName": "欧阳修",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "浪淘沙",
+      "text": "把酒祝東風\n且共從容\n垂楊紫陌洛城東\n總是當時攜手處\n游遍芳叢\n\n聚散苦匆匆\n此恨無窮\n今年花勝去年紅\n可惜明年花更好\n知與誰同",
+      "summary": "词从把酒祝东风写到洛城携手游春，再转入聚散匆匆的遗憾，结尾设想明年花更好，却不知与谁同赏。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E6%B5%AA%E6%B7%98%E6%B2%99%20%28%E6%AD%90%E9%99%BD%E4%BF%AE%29&oldid=2274984",
+        "revisionId": 2274984,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-0",
+          "file": "ci.song.0.json",
+          "recordIndex": 726,
+          "similarity": 0.685185,
+          "alternateText": "把酒祝东风。\n且共从容。\n垂杨紫陌洛城东。\n总是当时携手处，游遍芳丛。\n聚散苦匆匆。\n此恨无穷。\n今年花胜去年红。\n可惜明年花更好，知与谁同。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "上片的“当时携手”与下片的“知与谁同”怎样呼应？",
+        "“今年花胜去年红”为什么没有单纯带来喜悦？"
+      ],
+      "reading": {
+        "form": "词·浪淘沙",
+        "lineCount": 10,
+        "guidance": "上片舒展，下片“聚散苦匆匆”稍急，随后放缓，结尾问句留住余情。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [
+        {
+          "name": "洛城东",
+          "relation": "词中游春地点",
+          "evidence": "垂楊紫陌洛城東",
+          "precision": "textual-not-geocoded"
+        }
+      ],
+      "sources": [
+        "wikisource-songci-023",
+        "chinese-poetry-ci-song-0"
+      ],
+      "textSha256": "3d01c40b847187001357c10e2445dd181664cfc2a8fd181dc01ec8a56ed0339c"
+    },
+    {
+      "id": "songci-024",
+      "title": "踏莎行·候馆梅残",
+      "authorName": "欧阳修",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "踏莎行",
+      "text": "候館梅殘，溪橋柳細，草薰風暖搖征轡，離愁漸遠漸無窮，迢迢不斷如春水。\n寸寸柔腸，盈盈粉淚，樓高莫近危欄倚，平蕪盡處是春山，行人更在春山外。",
+      "summary": "上片写旅途中梅残柳细，行人渐远而离愁如春水不断；下片写居者柔肠粉泪，并以春山之外更远的行人收束两地相思。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E8%B8%8F%E8%8E%8E%E8%A1%8C%20%28%E6%AD%90%E9%99%BD%E4%BF%AE%29&oldid=477796",
+        "revisionId": 477796,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-0",
+          "file": "ci.song.0.json",
+          "recordIndex": 616,
+          "similarity": 0.62069,
+          "alternateText": "候馆梅残，溪桥柳细。\n草熏风暖摇征辔。\n离愁渐远渐无穷，迢迢不断如春水。\n寸寸柔肠，盈盈粉泪。\n楼高莫近危阑倚。\n平芜尽处是春山，行人更在春山外。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "“离愁渐远渐无穷”中的“远”有哪两重关联？",
+        "结尾“行人更在春山外”怎样把空间推远？"
+      ],
+      "reading": {
+        "form": "词·踏莎行",
+        "lineCount": 2,
+        "guidance": "上片春水句连贯，下片“楼高莫近”稍顿；最后两句逐层拉远，语缓意长。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-songci-024",
+        "chinese-poetry-ci-song-0"
+      ],
+      "textSha256": "85daaf64e27a1fc8188d380da80568b198b2f8d6c525a845183789304753271e"
+    },
+    {
+      "id": "songci-025",
+      "title": "鹊桥仙·纤云弄巧",
+      "authorName": "秦观",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "鹊桥仙",
+      "text": "纖雲弄巧，飛星傳恨，銀漢迢迢暗度。\n金風玉露一相逢，便勝卻人間無數。\n\n柔情似水，佳期如夢，忍顧鵲橋歸路。\n兩情若是久長時，又豈在朝朝暮暮。",
+      "summary": "词借纤云、飞星与银汉写牛郎织女相会，继写佳期如梦和不忍回望归路，结尾以长久之情不必限于朝暮相处作翻转。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E9%B5%B2%E6%A9%8B%E4%BB%99%20%28%E7%A7%A6%E8%A7%80%29&oldid=1491911",
+        "revisionId": 1491911,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-3000",
+          "file": "ci.song.3000.json",
+          "recordIndex": 753,
+          "similarity": 0.625,
+          "alternateText": "纤云弄巧，飞星传恨，银汉迢迢暗度。\n金风玉露一相逢，便胜却、人间无数。\n柔情似水，佳期如梦，忍顾鹊桥归路。\n两情若是长久时，又岂在、朝朝暮暮。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "“金风玉露一相逢”为什么能“胜却人间无数”？",
+        "结尾两句是在否定相聚，还是重新理解相聚与离别？"
+      ],
+      "reading": {
+        "form": "词·鹊桥仙",
+        "lineCount": 4,
+        "guidance": "上片清远，下片“忍顾”稍顿；结尾两句读得坚定而不口号化。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-songci-025",
+        "chinese-poetry-ci-song-3000"
+      ],
+      "textSha256": "299d6e1e68cc67c73dc6ac73ddef3cd6f0103df9e47038337d869c16d9442e85"
+    },
+    {
+      "id": "songci-026",
+      "title": "浣溪沙·漠漠轻寒上小楼",
+      "authorName": "秦观",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "浣溪沙",
+      "text": "漠漠輕寒上小樓\n曉陰無賴似窮秋\n淡煙流水畫屏幽\n\n自在飛花輕似夢\n無邊絲雨細如愁\n寶簾閒挂小銀鈎",
+      "summary": "词写小楼轻寒、晓阴与画屏幽景，随后以飞花似梦、丝雨如愁把无形感受化为可见意象，末句停在闲挂的宝帘银钩。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E6%B5%A3%E6%BA%AA%E6%B2%99%20%28%E7%A7%A6%E8%A7%80%29&oldid=59037",
+        "revisionId": 59037,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-3000",
+          "file": "ci.song.3000.json",
+          "recordIndex": 767,
+          "similarity": 0.5,
+          "alternateText": "漠漠轻寒上小楼。\n晓阴无赖似穷秋。\n淡烟流水画屏幽。\n自在飞花轻似梦，无边丝雨细如愁。\n宝帘闲挂小银钩。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "“自在”与“无边”分别怎样修饰飞花和丝雨？",
+        "末尾宝帘银钩为什么能延续前面的幽静氛围？"
+      ],
+      "reading": {
+        "form": "词·浣溪沙",
+        "lineCount": 6,
+        "guidance": "全篇宜轻缓，对偶句节奏匀称；末句稍顿，不把“愁”读得过重。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-songci-026",
+        "chinese-poetry-ci-song-3000"
+      ],
+      "textSha256": "2f634437378c111ad88e96a4cdf2a946dee846276a14aac514d5daadeb812750"
+    },
+    {
+      "id": "songci-027",
+      "title": "踏莎行·郴州旅舍",
+      "authorName": "秦观",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "踏莎行",
+      "text": "霧失樓臺\n月迷津渡\n桃源望斷無尋處\n可堪孤館閉春寒\n杜鵑聲裡斜陽暮\n\n驛寄梅花\n魚傳尺素\n砌成此恨無重數\n郴江幸自繞郴山\n為誰流下瀟湘去",
+      "summary": "词以雾失楼台、月迷津渡写孤馆春寒与杜鹃斜阳，再写梅花尺素反而堆积离恨，结尾借郴江绕山流向潇湘发问。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E8%B8%8F%E8%8E%8E%E8%A1%8C%20%28%E7%A7%A6%E8%A7%80%29&oldid=1305520",
+        "revisionId": 1305520,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-3000",
+          "file": "ci.song.3000.json",
+          "recordIndex": 759,
+          "similarity": 0.62069,
+          "alternateText": "雾失楼台，月迷津渡。\n桃源望断无寻处。\n可堪孤馆闭春寒，杜鹃声里斜阳暮。\n驿寄梅花，鱼传尺素。\n砌成此恨无重数。\n郴江幸自绕郴山，为谁流下潇湘去。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "“雾失”“月迷”怎样表现桃源无处寻觅？",
+        "最后两句为什么把情感转到郴江流向上？"
+      ],
+      "reading": {
+        "form": "词·踏莎行",
+        "lineCount": 10,
+        "guidance": "上片朦胧低沉，下片“砌成此恨”稍重；结尾问句放缓，留出不尽之意。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [
+        {
+          "name": "郴江、郴山",
+          "relation": "旅舍词中的水山",
+          "evidence": "郴江幸自繞郴山",
+          "precision": "textual-not-geocoded"
+        },
+        {
+          "name": "潇湘",
+          "relation": "词中水流方向",
+          "evidence": "為誰流下瀟湘去",
+          "precision": "textual-not-geocoded"
+        }
+      ],
+      "sources": [
+        "wikisource-songci-027",
+        "chinese-poetry-ci-song-3000"
+      ],
+      "textSha256": "191a950dce86eae16d5998ea40e3cf4a77cbe7323febf9de8c0a7ec086c0649b"
+    },
+    {
+      "id": "songci-028",
+      "title": "满庭芳·山抹微云",
+      "authorName": "秦观",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "满庭芳",
+      "text": "山抹微雲\n天粘衰草\n畫角聲斷譙門\n暫停征棹\n聊共引離尊\n多少蓬萊舊事\n空回首、煙靄紛紛\n斜陽外\n寒鴉萬點\n流水繞孤村\n\n銷魂\n當此際\n香囊暗解\n羅帶輕分\n謾贏得、青樓薄倖名存\n此去何時見也\n襟袖上、空惹啼痕\n傷情處\n高城望斷\n燈火已黃昏",
+      "summary": "词由微云衰草、斜阳寒鸦写离别场景，回忆香囊罗带的分别细节，最后以高城望断和灯火黄昏收住伤情。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E6%BB%BF%E5%BA%AD%E8%8A%B3%20%28%E7%A7%A6%E8%A7%80%29&oldid=2324688",
+        "revisionId": 2324688,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-3000",
+          "file": "ci.song.3000.json",
+          "recordIndex": 745,
+          "similarity": 0.610526,
+          "alternateText": "山抹微云，天连衰草，画角声断谯门。\n暂停征棹，聊共引离尊。\n多少蓬莱旧事，空回首、烟霭纷纷。\n斜阳外，寒鸦万点，流水绕孤村。\n销魂。\n当此际，香囊暗解，罗带轻分。\n谩赢得、青楼薄幸名存。\n此去何时见也，襟袖上、空惹啼痕。\n伤情处，高城望断，灯火已黄昏。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "“暂停征棹”与“此去何时见”之间有哪些离别动作？",
+        "上片的斜阳寒鸦与结尾灯火黄昏怎样照应？"
+      ],
+      "reading": {
+        "form": "词·满庭芳",
+        "lineCount": 20,
+        "guidance": "上片景物铺开，下片“销魂”短顿；结尾从“伤情处”渐慢，画面止于黄昏。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-songci-028",
+        "chinese-poetry-ci-song-3000"
+      ],
+      "textSha256": "ae770d27c398a5192dcfa0c36c80a9d839ef76189c15b7da4c1c95723e6d669a"
+    },
+    {
+      "id": "songci-029",
+      "title": "苏幕遮·燎沉香",
+      "authorName": "周邦彦",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "苏幕遮",
+      "text": "燎沉香，消溽暑。\n鳥雀呼晴，侵曉窺檐語。葉上初陽乾宿雨。\n水面清圓，一一風荷舉。\n\n故鄉遙，何日去。\n家住吳門，久作長安旅。五月漁郎相憶否？\n小楫輕舟，夢入芙蓉浦。",
+      "summary": "上片写夏日焚香、鸟雀呼晴与风荷挺举，下片由眼前景转入故乡吴门之思，以梦中轻舟进入芙蓉浦作结。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E8%98%87%E5%B9%95%E9%81%AE%20%28%E5%91%A8%E9%82%A6%E5%BD%A5%29&oldid=2595807",
+        "revisionId": 2595807,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-4000",
+          "file": "ci.song.4000.json",
+          "recordIndex": 396,
+          "similarity": 0.693548,
+          "alternateText": "燎沈香，消溽暑。\n鸟雀呼晴，侵晓窥檐语。\n叶上初阳乾宿雨，水面清圆，一一风荷举。\n故乡遥，何日去。\n家住吴门，久作长安旅。\n五月渔郎相忆否。\n小楫轻舟，梦入芙蓉浦。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "“一一风荷举”中的“举”怎样改变荷塘画面？",
+        "下片为什么由“故乡遥”转入“梦入芙蓉浦”？"
+      ],
+      "reading": {
+        "form": "词·苏幕遮",
+        "lineCount": 6,
+        "guidance": "上片清新明朗，下片“何日去”稍沉，末尾梦境读得轻柔。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [
+        {
+          "name": "吴门",
+          "relation": "词中故乡",
+          "evidence": "家住吳門",
+          "precision": "textual-not-geocoded"
+        },
+        {
+          "name": "长安",
+          "relation": "词中久旅之地",
+          "evidence": "久作長安旅",
+          "precision": "textual-not-geocoded"
+        },
+        {
+          "name": "芙蓉浦",
+          "relation": "梦中归处",
+          "evidence": "夢入芙蓉浦",
+          "precision": "textual-not-geocoded"
+        }
+      ],
+      "sources": [
+        "wikisource-songci-029",
+        "chinese-poetry-ci-song-4000"
+      ],
+      "textSha256": "875decaa344d57008ffe6c24cb6b402b0e8c8fbcbcbfbb9812ba3287849d74be"
+    },
+    {
+      "id": "songci-030",
+      "title": "兰陵王·柳",
+      "authorName": "周邦彦",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "兰陵王",
+      "text": "柳陰直，煙裡絲絲弄碧。隋堤上、曾見幾番，拂水飄綿送行色。登臨望故國，誰識、京華倦客？長亭路、年去歲來，應折柔條過千尺。\n\n閒尋舊蹤跡。又酒趁哀絃，燈照離席，梨花榆火催寒食。愁一箭風快，半篙波暖。回頭迢遞便數驛，望人在天北。\n\n淒惻，恨堆積！漸別浦縈回，津堠岑寂。斜陽冉冉春無極。念月榭攜手，露橋聞笛。沉思前事，似夢裏、淚暗滴。",
+      "summary": "词借隋堤柳色写送行与京华倦客，再寻旧踪迹、写离席与别浦，最后在斜阳中追忆月榭携手和露桥闻笛。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E8%98%AD%E9%99%B5%E7%8E%8B%20%28%E5%91%A8%E9%82%A6%E5%BD%A5%29&oldid=2558735",
+        "revisionId": 2558735,
+        "variants": [
+          "另|識|惜",
+          "另|應|攀",
+          "另|沉|追",
+          "ref|《花菴詞選》作「記月」；《樂府雅詞》作「空月」"
+        ],
+        "sourceComments": [
+          "“念月榭”后底本注《花菴詞選》作“記月”、《樂府雅詞》作“空月”。"
+        ],
+        "collation": {
+          "source": "chinese-poetry-ci-song-4000",
+          "file": "ci.song.4000.json",
+          "recordIndex": 438,
+          "similarity": 0.623077,
+          "alternateText": "柳阴直。\n烟里丝丝弄碧。\n隋堤上、曾见几番，拂水飘绵送行色。\n登临望故国。\n谁识。\n京华倦客。\n长亭路，年去岁来，应折柔条过千尺。\n闲寻旧踪迹。\n又酒趁哀弦，灯照离席。\n梨花榆火催寒食。\n愁一箭风快，半篙波暖，回头迢递便数驿。\n望人在天北。\n凄恻。\n恨堆积。\n渐别浦萦回，津堠岑寂。\n斜阳冉冉春无极。\n念月榭携手，露桥闻笛。\n沈思前事，似梦里，泪暗滴。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "“柳”怎样把送行、旧踪迹和回忆贯穿起来？",
+        "第三段“斜阳冉冉春无极”怎样扩大离别的时空感受？"
+      ],
+      "reading": {
+        "form": "词·兰陵王",
+        "lineCount": 3,
+        "guidance": "三段层次要分明：首段写柳与客，次段写离席，末段低回；“沉思前事”后渐轻。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [
+        {
+          "name": "隋堤",
+          "relation": "词中柳与送行场景",
+          "evidence": "隋堤上、曾見幾番",
+          "precision": "textual-not-geocoded"
+        },
+        {
+          "name": "京华",
+          "relation": "词中倦客所处",
+          "evidence": "京華倦客",
+          "precision": "textual-not-geocoded"
+        }
+      ],
+      "sources": [
+        "wikisource-songci-030",
+        "chinese-poetry-ci-song-4000"
+      ],
+      "textSha256": "62199d86367eddf4d3842351e9dba822ef7f4d54740ef77e9623536bf5739407"
+    },
+    {
+      "id": "songci-031",
+      "title": "六丑·蔷薇谢后作",
+      "authorName": "周邦彦",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "六丑",
+      "text": "正單衣試酒，悵客裏、光陰虛擲。\n願春暫留，春歸如過翼，一去無跡。\n為問花何在？\n夜來風雨，葬楚宮傾國。\n釵鈿墮處遺香澤，亂點桃蹊，輕翻柳陌。\n多情為誰追惜？\n但蜂媒蝶使，時叩窗槅。\n東園岑寂，漸朦朧暗碧，靜繞珍叢底。\n成嘆息：長條故惹行客，似牽衣待話，別情無極。\n殘英小、強簪巾幘，終不似、一朵釵頭顫裊，向人欹側。\n漂流處、莫趁潮汐，恐斷紅、尚有相思字，何由見得？",
+      "summary": "词从春归无迹与风雨葬花写起，继而绕丛追惜、以长条牵衣和残英簪巾写惜花，末尾设想断红上的相思字已无从得见。",
+      "notes": {
+        "edition": "正文取《宋詞三百首》固定revision的精确词牌作者章节；该汇编所略小序不冒充已收录。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E5%AE%8B%E8%A9%9E%E4%B8%89%E7%99%BE%E9%A6%96&oldid=12827569#%E5%85%AD%E4%B8%91%EF%BC%88%E5%91%A8%E9%82%A6%E5%BD%A5%EF%BC%89",
+        "revisionId": 12827569,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-4000",
+          "file": "ci.song.4000.json",
+          "recordIndex": 435,
+          "similarity": 0.55,
+          "alternateText": "正单衣试酒，恨客里、光阴虚掷。\n愿春暂留，春归如过翼。\n一去无迹。\n为问花何在，夜来风雨，葬楚宫倾国。\n钗钿堕处遗香泽。\n乱点桃蹊，轻翻柳陌。\n多情为谁追惜。\n但蜂媒蝶使，时叩窗隔。\n东园岑寂。\n渐蒙笼暗碧。\n静绕珍丛底，成叹息。\n长条故惹行客。\n似牵衣待话，别情无极。\n残英小、强簪巾帻。\n终不似一朵，钗头颤袅，向人敧侧。\n漂流处、莫趁潮汐。\n恐断红、尚有相思字，何由见得。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "词中哪些动作把落花写得仿佛有情？",
+        "结尾“何由见得”怎样把惜花转成无凭的相思？"
+      ],
+      "reading": {
+        "form": "词·六丑",
+        "lineCount": 11,
+        "guidance": "长句先理清主语和停顿，不可一味急促；“成叹息”后放缓，结尾问句轻收。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-songci-031",
+        "chinese-poetry-ci-song-4000"
+      ],
+      "textSha256": "cccde29171d22c5ae7c77d60d1a6c9b61147a5daabe80dbb76720708efd87c41"
+    },
+    {
+      "id": "songci-032",
+      "title": "西河·金陵怀古",
+      "authorName": "周邦彦",
+      "eraId": "northern-song-liao",
+      "kind": "词",
+      "rhythmic": "西河",
+      "text": "佳麗地，南朝盛事誰記？\n山圍故國繞清江，髻鬟對起。\n怒濤寂寞打孤城，風檣遙度天際。\n斷崖樹，猶倒倚，莫愁艇子誰繫？\n空餘舊跡鬱蒼蒼，霧沈半壘。\n夜深月過女牆來，傷心東望淮水。\n酒旗戲鼓甚處市？\n想依稀王謝鄰里。燕子不知何世，入尋常巷陌人家，相對如說興亡，斜陽裏。",
+      "summary": "词由金陵山川、孤城与莫愁遗迹写历史空存，继写月夜淮水与王谢旧里，末以燕子进入寻常巷陌、如在斜阳中诉说兴亡作结。",
+      "notes": {
+        "edition": "正文取《宋詞三百首》固定revision的精确词牌作者章节；该汇编所略小序不冒充已收录。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E5%AE%8B%E8%A9%9E%E4%B8%89%E7%99%BE%E9%A6%96&oldid=12827569#%E8%A5%BF%E6%B2%B3%EF%BC%88%E5%91%A8%E9%82%A6%E5%BD%A5%EF%BC%89",
+        "revisionId": 12827569,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-4000",
+          "file": "ci.song.4000.json",
+          "recordIndex": 443,
+          "similarity": 0.619048,
+          "alternateText": "佳丽地。\n南朝盛事谁记。\n山围故国绕清江，髻鬟对起。\n怒涛寂寞打孤城，风樯遥度天际。\n断崖树，犹倒倚。\n莫愁艇子曾系。\n空馀旧迹郁苍苍，雾沈半垒。\n夜深月过女墙来，赏心东望淮水。\n酒旗戏鼓甚处市。\n想依稀、王谢邻里。\n燕子不知何世。\n入寻常、巷陌人家，相对如说兴亡，斜阳里。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "词中哪些地点属于现实景物，哪些引出历史想象？",
+        "燕子“不知何世”为什么适合承载兴亡之感？"
+      ],
+      "reading": {
+        "form": "词·西河",
+        "lineCount": 8,
+        "guidance": "首句短顿，山川句开阔；后段“想依稀”转入想象，结尾在“斜阳里”放慢。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [
+        {
+          "name": "金陵",
+          "relation": "题名与正文所示怀古城市",
+          "evidence": "金陵懷古",
+          "precision": "textual-not-geocoded"
+        },
+        {
+          "name": "淮水",
+          "relation": "词中月夜东望之水",
+          "evidence": "東望淮水",
+          "precision": "textual-not-geocoded"
+        }
+      ],
+      "sources": [
+        "wikisource-songci-032",
+        "chinese-poetry-ci-song-4000"
+      ],
+      "textSha256": "95fd1336325ef6084a9567ce37ec893120238a4da1fe8fc1d4780399d6aaa858"
+    },
+    {
+      "id": "songci-033",
+      "title": "钗头凤·红酥手",
+      "authorName": "陆游",
+      "eraId": "southern-song-jin",
+      "kind": "词",
+      "rhythmic": "钗头凤",
+      "text": "紅酥手，黃縢酒，滿城春色宮牆柳。\n東風惡，歡情薄，一懷愁緒，幾年離索，錯！錯！錯！\n\n春如舊，人空瘦，淚痕紅浥鮫綃透。\n桃花落，閑池閣，山盟雖在，錦書難託，莫！莫！莫！",
+      "summary": "词以红酥手、黄縢酒和宫墙柳写重逢场景，转入欢情淡薄与多年离索，下片春如旧而人空瘦，山盟虽在却锦书难托，叠字收束悔恨无奈。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E9%87%B5%E9%A0%AD%E9%B3%B3%20%28%E9%99%B8%E6%B8%B8%29&oldid=2554878",
+        "revisionId": 2554878,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-9000",
+          "file": "ci.song.9000.json",
+          "recordIndex": 841,
+          "similarity": 0.533333,
+          "alternateText": "红酥手。\n黄縢酒。\n满城春色宫墙柳。\n东风恶。\n欢情薄。\n一怀愁绪，几年离索。\n错错错。\n春如旧。\n人空瘦。\n泪痕红浥鲛绡透。\n桃花落。\n闲池阁。\n山盟虽在，锦书难托。\n莫莫莫。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "“春如旧”与“人空瘦”形成怎样的对照？",
+        "“错错错”与“莫莫莫”分别处在怎样的语意层次中？"
+      ],
+      "reading": {
+        "form": "词·钗头凤",
+        "lineCount": 4,
+        "guidance": "短句与叠字要分明，不可只追求激烈；“山盟虽在”后稍顿，结尾三组叠字逐次收住。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-songci-033",
+        "chinese-poetry-ci-song-9000"
+      ],
+      "textSha256": "28b408fbc0dafdd3a382eb6f7815a3077dbf33c553735f6f07af1fb06df995bb",
+      "aliases": [
+        "撷芳词·红酥手"
+      ]
+    },
+    {
+      "id": "songci-034",
+      "title": "卜算子·咏梅",
+      "authorName": "陆游",
+      "eraId": "southern-song-jin",
+      "kind": "词",
+      "rhythmic": "卜算子",
+      "text": "驛外斷橋邊，寂寞開無主。已是黃昏獨自愁，更著風和雨。\n\n無意苦爭春，一任群芳妒。零落成泥碾作塵，只有香如故。",
+      "summary": "词写驿外断桥边的梅在黄昏风雨中独自开放，不争春光而任群芳妒忌，最后说即使零落成泥，香气仍如故，以物寄托品格。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E5%8D%9C%E7%AE%97%E5%AD%90%20%28%E9%99%B8%E6%B8%B8%29&oldid=2288552",
+        "revisionId": 2288552,
+        "variants": [
+          "另|只|惟"
+        ],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-9000",
+          "file": "ci.song.9000.json",
+          "recordIndex": 847,
+          "similarity": 0.727273,
+          "alternateText": "驿外断桥边，寂寞开无主。\n已是黄昏独自愁，更著风和雨。\n无意苦争春，一任群芳妒。\n零落成泥碾作尘，只有香如故。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "“寂寞开无主”与“无意苦争春”怎样共同塑造梅的形象？",
+        "结尾为什么先写“成泥碾作尘”，再写“香如故”？"
+      ],
+      "reading": {
+        "form": "词·卜算子",
+        "lineCount": 2,
+        "guidance": "上片孤清，下片“一任”稍坚定；结尾先抑后扬，“只有香如故”放慢。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [
+        {
+          "name": "驿外断桥",
+          "relation": "词中梅所在场景",
+          "evidence": "驛外斷橋邊",
+          "precision": "textual-not-geocoded"
+        }
+      ],
+      "sources": [
+        "wikisource-songci-034",
+        "chinese-poetry-ci-song-9000"
+      ],
+      "textSha256": "d2acdd37f27ddb3d1c324d19b822b3f599d2494e2fbff1e1e921106ba67fa8a7"
+    },
+    {
+      "id": "songci-035",
+      "title": "诉衷情·当年万里觅封侯",
+      "authorName": "陆游",
+      "eraId": "southern-song-jin",
+      "kind": "词",
+      "rhythmic": "诉衷情",
+      "text": "當年萬里覓封侯，匹馬戍梁州。\n關河夢斷何處？塵暗舊貂裘。\n\n胡未滅，鬢先秋，淚空流！\n此生誰料，心在天山，身老滄洲。",
+      "summary": "词由当年匹马戍梁州写到关河梦断、貂裘尘暗，继以胡未灭、鬓先秋和泪空流，结尾对照心在天山与身老沧洲。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E8%A8%B4%E8%A1%B7%E6%83%85%20%28%E9%99%B8%E6%B8%B8%29&oldid=2151571",
+        "revisionId": 2151571,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-9000",
+          "file": "ci.song.9000.json",
+          "recordIndex": 906,
+          "similarity": 0.659091,
+          "alternateText": "当年万里觅封侯。\n匹马戍梁州。\n关河梦断何处，尘暗旧貂裘。\n胡未灭，鬓先秋。\n泪空流。\n此生谁料，心在天山，身老沧洲。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "“当年”与“此生谁料”怎样组织今昔对照？",
+        "结尾“心在”与“身老”为什么必须放在一起读？"
+      ],
+      "reading": {
+        "form": "词·诉衷情",
+        "lineCount": 4,
+        "guidance": "上片回忆稍有力，下片三个短句渐沉；结尾两句对照清楚，收而不喊。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [
+        {
+          "name": "梁州",
+          "relation": "词中当年戍守地",
+          "evidence": "匹馬戍梁州",
+          "precision": "textual-not-geocoded"
+        },
+        {
+          "name": "天山",
+          "relation": "词中功业心志所向",
+          "evidence": "心在天山",
+          "precision": "textual-not-geocoded"
+        }
+      ],
+      "sources": [
+        "wikisource-songci-035",
+        "chinese-poetry-ci-song-9000"
+      ],
+      "textSha256": "00cba3300cd5c87461b2d420b97c3af60b90ed6cae8b7881ae2af34e5a0fd563"
+    },
+    {
+      "id": "songci-036",
+      "title": "夜游宫·记梦寄师伯浑",
+      "authorName": "陆游",
+      "eraId": "southern-song-jin",
+      "kind": "词",
+      "rhythmic": "夜游宫",
+      "text": "雪曉清笳亂起。夢遊處、不知何地。\n鐵騎無聲望似水。\n想關河，雁門西，青海際。\n\n睡覺寒燈裏。漏聲斷、月斜窗紙。\n自許封侯在萬里。\n有誰知，鬢雖殘，心未死。",
+      "summary": "上片写雪晓清笳中的梦境，铁骑与关河雁门青海展开边地想象；下片醒后寒灯漏断，仍以鬓残心未死表明报国之志。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E5%A4%9C%E9%81%8A%E5%AE%AE%20%28%E9%99%B8%E6%B8%B8%29&oldid=316374",
+        "revisionId": 316374,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-9000",
+          "file": "ci.song.9000.json",
+          "recordIndex": 868,
+          "similarity": 0.578947,
+          "alternateText": "雪晓清笳乱起。\n梦游处、不知何地。\n铁骑无声望似水。\n想关河，雁门西，青海际。\n睡觉寒灯里。\n漏声断、月斜窗纸。\n自许封侯在万里。\n有谁知，鬓虽残，心未死。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "梦境与醒后寒灯在景物和气氛上有何不同？",
+        "“自许封侯在万里”与“鬓虽残，心未死”怎样衔接？"
+      ],
+      "reading": {
+        "form": "词·夜游宫",
+        "lineCount": 6,
+        "guidance": "上片梦境开阔，下片“睡觉寒灯里”突然收小；结尾坚定而克制。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [
+        {
+          "name": "雁门、青海",
+          "relation": "梦中关河想象所及",
+          "evidence": "想關河，雁門西，青海際",
+          "precision": "textual-not-geocoded"
+        }
+      ],
+      "sources": [
+        "wikisource-songci-036",
+        "chinese-poetry-ci-song-9000"
+      ],
+      "textSha256": "710c27f0e95ccbb2da4e18d33a22fa25e92796188c0910f8616213b0fa820586"
+    },
+    {
+      "id": "songci-037",
+      "title": "满江红·怒发冲冠",
+      "authorName": "岳飞",
+      "eraId": "southern-song-jin",
+      "kind": "词",
+      "rhythmic": "满江红",
+      "text": "怒髮衝冠，憑闌處、瀟瀟雨歇。\n抬望眼，仰天長嘯，壯懷激烈。\n三十功名塵與土，八千里路雲和月。\n莫等閒，白了少年頭，空悲切。\n\n靖康恥，猶未雪；臣子恨，何時滅？\n駕長車，踏破賀蘭山缺。\n壯志飢飡胡虜肉，笑談渴飲匈奴血。\n待從頭，收拾舊山河，朝金闕。",
+      "summary": "词以怒发冲冠、仰天长啸开篇，回顾功名与征途，继而写靖康耻与收复山河的誓愿，全篇以激烈情感和行动愿望推进。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E6%BB%BF%E6%B1%9F%E7%B4%85%20%28%E6%80%92%E9%AB%AE%E8%A1%9D%E5%86%A0%29&oldid=10355339",
+        "revisionId": 10355339,
+        "variants": [
+          "另|飢|饑",
+          "另|飡|餐",
+          "另|金|天",
+          "ref|"
+        ],
+        "sourceComments": [
+          "底本正文作“朝金闕”，页内说明明中后期“金”改为“天”；开放语料作“朝天闕”，两读并见正文与collation。"
+        ],
+        "collation": {
+          "source": "chinese-poetry-ci-song-7000",
+          "file": "ci.song.7000.json",
+          "recordIndex": 981,
+          "similarity": 0.612903,
+          "alternateText": "怒发冲冠，凭阑处、潇潇雨歇。\n抬望眼、仰天长啸，壮怀激烈。\n三十功名尘与土，八千里路云和月。\n莫等闲、白了少年头，空悲切。\n靖康耻，犹未雪。\n臣子恨，何时灭。\n驾长车踏破，贺兰山缺。\n壮志饥餐胡虏肉，笑谈渴饮匈奴血。\n待从头、收拾旧山河，朝天阙。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        },
+        "attribution": "底本与《宋詞三百首》均署名岳飞；本库按传世署名收录，不以网页署名替代作者真伪与系年考证。"
+      },
+      "questions": [
+        "上片的“三十功名”与“八千里路”怎样概括经历？",
+        "下片从“靖康耻”到“收拾旧山河”怎样由愤恨转为行动誓愿？"
+      ],
+      "reading": {
+        "form": "词·满江红",
+        "lineCount": 8,
+        "guidance": "开篇有力但不嘶喊，短句需读清；下片“待从头”后坚定收束。异文“金阙/天阙”不影响朗读节奏。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [
+        {
+          "name": "贺兰山",
+          "relation": "词中誓愿所指的地理意象",
+          "evidence": "踏破賀蘭山缺",
+          "precision": "textual-not-geocoded"
+        }
+      ],
+      "sources": [
+        "wikisource-songci-037",
+        "chinese-poetry-ci-song-7000"
+      ],
+      "textSha256": "9d2bcb674592f15cdd3e504778f85ed3a370930de5cba10fe5e9abeebaeb2c20"
+    },
+    {
+      "id": "songci-038",
+      "title": "小重山·昨夜寒蛩不住鸣",
+      "authorName": "岳飞",
+      "eraId": "southern-song-jin",
+      "kind": "词",
+      "rhythmic": "小重山",
+      "text": "昨夜寒蛩不住鳴。\n驚回千里夢，已三更。\n起來獨自遶階行。\n人悄悄，簾外月朧明。\n\n白首為功名。\n舊山松竹老，阻歸程。\n欲將心事付瑤琴。\n知音少，弦斷有誰聽？",
+      "summary": "词写寒蛩惊回千里梦、三更独自绕阶与帘外月色，下片写功名未就、旧山归程受阻，末以瑶琴弦断而少知音寄托孤愤。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E5%B0%8F%E9%87%8D%E5%B1%B1%20%28%E5%B2%B3%E9%A3%9B%29&oldid=2561785",
+        "revisionId": 2561785,
+        "variants": [
+          "另|琴|箏",
+          "ref|"
+        ],
+        "sourceComments": [
+          "“瑤琴”后底本列《花草稡編》《詞綜》《岳武穆遺文》等作“琴”，《歷代詩餘》引《藏一話腴》作“箏”。"
+        ],
+        "collation": {
+          "source": "chinese-poetry-ci-song-7000",
+          "file": "ci.song.7000.json",
+          "recordIndex": 980,
+          "similarity": 0.706897,
+          "alternateText": "昨夜寒蛩不住鸣。\n惊回千里梦，已三更。\n起来独自绕阶行。\n人悄悄，帘外月胧明。\n白首为功名。\n旧山松竹老，阻归程。\n欲将心事付瑶琴。\n知音少，弦断有谁听。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "上片的梦境、行动与月色怎样共同写不寐？",
+        "结尾“弦断有谁听”与“知音少”是什么关系？"
+      ],
+      "reading": {
+        "form": "词·小重山",
+        "lineCount": 8,
+        "guidance": "上片安静低回，下片“白首为功名”稍沉；结尾问句轻而有余音。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-songci-038",
+        "chinese-poetry-ci-song-7000"
+      ],
+      "textSha256": "c662dc350b5759af91075101acb322706c5380b1b01459cc5454edd0b0e3f974"
+    },
+    {
+      "id": "songci-039",
+      "title": "扬州慢·淮左名都",
+      "authorName": "姜夔",
+      "eraId": "southern-song-jin",
+      "kind": "词",
+      "rhythmic": "扬州慢",
+      "text": "【序】淳熙丙申至日，予過維揚。夜雪初霽，薺麥彌望。入其城則四顧蕭條，寒水自碧，暮色漸起，戍角悲吟。予懷愴然，感慨今昔。因自度此曲。千巖老人以為有《黍離》之悲也。\n\n淮左名都，竹西佳處，解鞍少駐初程。\n過春風十里，盡薺麥青青。\n自胡馬窺江去後，廢池喬木，猶厭言兵。\n漸黃昏，清角吹寒，都在空城。\n\n杜郎俊賞，算而今、重到須驚。\n縱豆蔻詞工，青樓夢好，難賦深情。\n二十四橋仍在，波心蕩、冷月無聲。\n念橋邊紅藥，年年知為誰生？",
+      "summary": "序写雪后入维扬所见萧条并说明自度此曲；词由名都旧称转到荠麦、废池与空城，再借杜牧和二十四桥冷月、红药对照今昔。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E6%8F%9A%E5%B7%9E%E6%85%A2&oldid=2494074",
+        "revisionId": 2494074,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-12000",
+          "file": "ci.song.12000.json",
+          "recordIndex": 702,
+          "similarity": 0.642857,
+          "alternateText": "淮左名都，竹西佳处，解鞍少驻初程。\n过春风十里，尽荠麦青青。\n自胡马窥江去后，废池乔木，犹厌言兵。\n渐黄昏，清角吹寒，都在空城。\n杜郎俊赏，算而今，重到须惊。\n纵豆蔻词工，青楼梦好，难赋深情。\n二十四桥仍在，波心荡、冷月无声。\n念桥边红药，年年知为谁生。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        },
+        "preface": {
+          "included": true,
+          "source": "wikisource-songci-039",
+          "note": "序文来自本词固定页；以【序】与词正文分隔。"
+        }
+      },
+      "questions": [
+        "词中“名都”与“空城”的对照由哪些景物支撑？",
+        "结尾红药“为谁生”怎样延续今昔之感？"
+      ],
+      "reading": {
+        "form": "词·扬州慢",
+        "lineCount": 8,
+        "guidance": "序与词分开读；上片低回，下片“二十四桥仍在”稍顿，结尾问句放缓。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [
+        {
+          "name": "维扬（扬州）",
+          "relation": "序与词所写城市",
+          "evidence": "予過維揚；淮左名都",
+          "precision": "textual-not-geocoded"
+        },
+        {
+          "name": "二十四桥",
+          "relation": "词中今昔对照地点",
+          "evidence": "二十四橋仍在",
+          "precision": "textual-not-geocoded"
+        }
+      ],
+      "sources": [
+        "wikisource-songci-039",
+        "chinese-poetry-ci-song-12000"
+      ],
+      "textSha256": "d8afa32f09caa506943ff8751f64d9623dc4810239983cae2109930c6987ba55"
+    },
+    {
+      "id": "songci-040",
+      "title": "暗香·旧时月色",
+      "authorName": "姜夔",
+      "eraId": "southern-song-jin",
+      "kind": "词",
+      "rhythmic": "暗香",
+      "text": "【序】辛亥之冬，予載雪詣石湖。止既月，授簡索句，且徵新聲，作此兩曲。石湖把玩不已，使工妓肄習之，音節諧婉，乃名之曰〈暗香〉、〈疎影〉。\n\n舊時月色，算幾番照我，梅邊吹笛。喚起玉人，不管清寒與攀摘。何遜而今漸老，都忘卻春風詞筆。但怪得、竹外疏花，香冷入瑤席。\n\n江國，正寂寂。歎寄與路遙，夜雪初積。翠尊易泣，紅萼無言耿相憶。長記曾攜手處，千樹壓、西湖寒碧。又片片、吹盡也，幾時見得？",
+      "summary": "序记石湖索句并命名二曲；词由旧时月色与梅边吹笛写到竹外疏花、江国夜雪，再以千树西湖与携手记忆寄托相忆。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E6%9A%97%E9%A6%99&oldid=14137520",
+        "revisionId": 14137520,
+        "variants": [
+          "ref|「攀摘」《全芳備祖集》作「輕折」",
+          "ref|「詞筆」《全芳備祖集》作「詩筆」",
+          "ref|「疎花」《全芳備祖集》作「疎枝」",
+          "ref|「歎」《全芳備祖集》作「恨」",
+          "ref|「泣」《全芳備祖集》作「竭」",
+          "ref|「幾」《全芳備祖集》作「甚」"
+        ],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-12000",
+          "file": "ci.song.12000.json",
+          "recordIndex": 706,
+          "similarity": 0.680412,
+          "alternateText": "旧时月色。\n算几番照我，梅边吹笛。\n唤起玉人，不管清寒与攀摘。\n何逊而今渐老，都忘却、春风词笔。\n但怪得、竹外疏花，香冷入瑶席。\n江国。\n正寂寂。\n叹寄与路遥，夜雪初积。\n翠尊易泣。\n红萼无言耿相忆。\n长记曾携手处，千树压、西湖寒碧。\n又片片、吹尽也，几时见得。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        },
+        "preface": {
+          "included": true,
+          "source": "wikisource-songci-040",
+          "note": "序文来自本词固定页；以【序】与词正文分隔。"
+        }
+      },
+      "questions": [
+        "“旧时”与“而今”怎样改变梅花景象的时间层次？",
+        "结尾“几时见得”是在问花，还是也在问往昔人事？"
+      ],
+      "reading": {
+        "form": "词·暗香",
+        "lineCount": 2,
+        "guidance": "序文平读，词从“旧时月色”缓慢展开；下片“长记”稍顿，结尾轻放。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [
+        {
+          "name": "石湖",
+          "relation": "序中所述访游与索句地点",
+          "evidence": "予載雪詣石湖",
+          "precision": "textual-not-geocoded"
+        },
+        {
+          "name": "西湖",
+          "relation": "词中携手赏梅记忆",
+          "evidence": "千樹壓、西湖寒碧",
+          "precision": "textual-not-geocoded"
+        }
+      ],
+      "sources": [
+        "wikisource-songci-040",
+        "chinese-poetry-ci-song-12000"
+      ],
+      "textSha256": "3b1d8c497d168d43d88d06ceb091bc6df7131d7ad0436b3615c18654533519c8"
+    },
+    {
+      "id": "songci-041",
+      "title": "疏影·苔枝缀玉",
+      "authorName": "姜夔",
+      "eraId": "southern-song-jin",
+      "kind": "词",
+      "rhythmic": "疏影",
+      "text": "【序】辛亥之冬，予載雪詣石湖。止既月，授簡索句，且徵新聲，作此兩曲。石湖把玩不已，使工妓肄習之，音節諧婉，乃名之曰〈暗香〉、〈疎影〉。\n\n苔枝綴玉，有翠禽小小，枝上同宿。客裏相逢，籬角黄昏，無言自𠋣修竹。昭君不慣胡沙逺，但暗憶江南江北。想珮環、月夜歸來，化作此花幽獨。\n\n猶記深宫舊事，那人正睡裏，飛近蛾緑。莫似春風，不管盈盈，早與安排金屋。還敎一片隨波去，又却怨玉龍哀曲。等恁時、再覔幽香，已入小窗横幅。",
+      "summary": "词以苔枝、翠禽、篱角修竹写梅花幽独，又借昭君与深宫旧事展开想象，末写落花随波、玉龙哀曲和幽香入画。",
+      "notes": {
+        "edition": "正文取固定revision的主项文字；另/另2模板展开其第一主项，异文存variants；网页校注不混入正文。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E7%96%8F%E5%BD%B1&oldid=1750155",
+        "revisionId": 1750155,
+        "variants": [
+          "另|猶記|回首",
+          "另|還敎一片隨波去|從敎幾片隨風去",
+          "另|等|待",
+          "另|再|重"
+        ],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-12000",
+          "file": "ci.song.12000.json",
+          "recordIndex": 707,
+          "similarity": 0.745455,
+          "alternateText": "苔枝缀玉。\n有翠禽小小，枝上同宿。\n客里相逢，篱角黄昏，无言自倚修竹。\n昭君不惯胡沙远，但暗忆、江南江北。\n想佩环、月夜归来，化作此花幽独。\n犹记深宫旧事，那人正睡里，飞近蛾绿。\n莫似春风，不管盈盈，早与安排金屋。\n还教一片随波去，又却怨、玉龙哀曲。\n等恁时、重觅幽香，已入小窗横幅。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        },
+        "preface": {
+          "included": true,
+          "sourceWork": "songci-040",
+          "note": "二曲共用《暗香》独立页所载序；本页原词与共用序分别标明来源。"
+        }
+      },
+      "questions": [
+        "昭君想象怎样把梅花与幽独之情联系起来？",
+        "结尾由“重觅幽香”到“小窗横幅”，梅花以什么形式留存？"
+      ],
+      "reading": {
+        "form": "词·疏影",
+        "lineCount": 2,
+        "guidance": "上片清冷舒缓，下片典故长句要读清层次；结尾两句渐轻。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [],
+      "sources": [
+        "wikisource-songci-041",
+        "chinese-poetry-ci-song-12000",
+        "wikisource-songci-040"
+      ],
+      "textSha256": "a3a3ac644d3c2a8b8f2bb69c077aa87a949a25158d237ca7375878a19d532835"
+    },
+    {
+      "id": "songci-042",
+      "title": "点绛唇·丁未冬过吴松作",
+      "authorName": "姜夔",
+      "eraId": "southern-song-jin",
+      "kind": "词",
+      "rhythmic": "点绛唇",
+      "text": "燕雁無心，太湖西畔隨雲去。\n數峰清苦，商略黃昏雨。\n第四橋邊，擬共天隨住。\n今何許？\n憑欄懷古，殘柳參差舞。",
+      "summary": "词写燕雁随云、太湖西畔与黄昏欲雨的山峰，继写第四桥边怀古之意，结尾只以残柳参差舞动收住，不把怀古说尽。",
+      "notes": {
+        "edition": "正文取《宋詞三百首》固定revision的精确词牌作者章节；该汇编所略小序不冒充已收录。",
+        "sourcePage": "https://zh.wikisource.org/w/index.php?title=%E5%AE%8B%E8%A9%9E%E4%B8%89%E7%99%BE%E9%A6%96&oldid=12827569#%E9%BB%9E%E7%B5%B3%E5%94%87%EF%BC%88%E5%A7%9C%E5%A4%94%EF%BC%89",
+        "revisionId": 12827569,
+        "variants": [],
+        "sourceComments": [],
+        "collation": {
+          "source": "chinese-poetry-ci-song-12000",
+          "file": "ci.song.12000.json",
+          "recordIndex": 657,
+          "similarity": 0.634146,
+          "alternateText": "燕雁无心，太湖西畔随云去。\n数峰清苦。\n商略黄昏雨。\n第四桥边，拟共天随住。\n今何许。\n凭栏怀古。\n残柳参差舞。",
+          "note": "跨繁简、标点与主项异文的相似度仅用于排查错篇；不以自动比较决定版本优劣。"
+        }
+      },
+      "questions": [
+        "“数峰清苦”为什么不是单纯交代天气？",
+        "结尾残柳之舞怎样延续“凭栏怀古”的情绪？"
+      ],
+      "reading": {
+        "form": "词·点绛唇",
+        "lineCount": 5,
+        "guidance": "上片清远，下片“今何许”短顿；结尾不解释，放慢读完画面。",
+        "pronunciationNote": "多音字、异体字与古今音差异须另据规范字典核定；本库不凭韵脚生造读音。"
+      },
+      "locations": [
+        {
+          "name": "吴松",
+          "relation": "题名所示经过地",
+          "evidence": "丁未冬，過吳松作",
+          "precision": "textual-not-geocoded"
+        },
+        {
+          "name": "太湖西畔、第四桥",
+          "relation": "词中景物与拟居之地",
+          "evidence": "太湖西畔隨雲去；第四橋邊",
+          "precision": "textual-not-geocoded"
+        }
+      ],
+      "sources": [
+        "wikisource-songci-042",
+        "chinese-poetry-ci-song-12000"
+      ],
+      "textSha256": "13b99c1e2553accc2c42f1efeaf761bb88e67ae54c6e0644029299b4555b4c3c"
+    }
+  ]
+}
