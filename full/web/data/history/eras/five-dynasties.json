@@ -47,6 +47,28 @@
       ],
       "approximate": true,
       "note": "《新五代史》北汉叙事的相关地点；坐标不表示979年具体受降台、晋阳古城遗址或北汉边界。"
+    },
+    {
+      "id": "zizhou",
+      "name": "梓州",
+      "modernName": "今四川三台一带，古今政区不重合",
+      "coordinates": [
+        105.09,
+        31.09
+      ],
+      "approximate": true,
+      "note": "中国医药信息查询平台所记李珣籍贯参照，不据此推定《海药本草》全部资料在当地采得。"
+    },
+    {
+      "id": "luoyang-five",
+      "name": "洛阳",
+      "modernName": "今河南洛阳一带",
+      "coordinates": [
+        112.45,
+        34.62
+      ],
+      "approximate": true,
+      "note": "五代政权更替与官员活动的地理参照；不表示冯道全部仕宦地点或经典刻印的具体作坊。"
     }
   ],
   "events": [
@@ -81,7 +103,9 @@
       "locations": [
         "bianjing"
       ],
-      "people": [],
+      "people": [
+        "li-cunxu"
+      ],
       "sources": [
         "britannica-five",
         "met-rulers"
@@ -141,6 +165,26 @@
         "xinwudai-70",
         "britannica-ten"
       ]
+    },
+    {
+      "id": "later-zhou-reforms",
+      "title": "后周世宗时期的制度与军事活动",
+      "dateLabel": "954—959年",
+      "start": 954,
+      "end": 959,
+      "summary": "柴荣继位后整军并推动礼乐、刑统等制度工作，同时展开对南唐、后蜀及北方地区的军事行动。王朴等官员参与政策、京城与历法事务，为后来政治整合提供条件，但不能把北宋统一写成柴荣生前已经完成。",
+      "detail": "《新五代史》记柴荣显德六年崩、年三十九，并列举其军事与制度活动，也记毁佛寺、铜佛铸钱等政策；《旧五代史》王朴传记《平边策》与京城经度。这里同时呈现制度建设和强制措施，不作单一“圣主”叙事。",
+      "locations": [
+        "bianjing"
+      ],
+      "people": [
+        "chai-rong",
+        "wang-pu"
+      ],
+      "sources": [
+        "new-wudai-12",
+        "old-wudai-128"
+      ]
     }
   ],
   "people": [
@@ -157,6 +201,10 @@
       "sources": [
         "britannica-zhu-wen",
         "britannica-five"
+      ],
+      "categories": [
+        "政治",
+        "军事"
       ]
     },
     {
@@ -175,6 +223,177 @@
       "sources": [
         "britannica-li-yu",
         "wikisource-nantang"
+      ],
+      "categories": [
+        "政治",
+        "文学"
+      ]
+    },
+    {
+      "id": "li-cunxu",
+      "name": "李存勖",
+      "lifespan": "约885—926（通行生年；《新五代史》记同光四年卒、年四十三）",
+      "roles": "后唐庄宗、军事统帅",
+      "summary": "908年在太原继晋王位，923年建立后唐并灭后梁，之后又在政局动荡与兵变中身亡。其军事胜利和统治失败都是生平的一部分，不只采用“少年英雄”或“伶官误国”的单线评价。",
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "locations": [
+        "taiyuan",
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "new-wudai-05",
+        "britannica-five"
+      ]
+    },
+    {
+      "id": "feng-dao",
+      "name": "冯道",
+      "lifespan": "882—954",
+      "roles": "五代官员、儒家经典印刷推动者",
+      "summary": "历仕多个政权，长期被视为932年发起儒家经典官刻的重要人物，工程至953年完成。Britannica同时提醒其首功归属仍有疑问；其政治评价也不能只依后世忠节标准或印刷贡献一面裁定。",
+      "categories": [
+        "政治",
+        "思想",
+        "出版"
+      ],
+      "locations": [
+        "bianjing",
+        "luoyang-five"
+      ],
+      "works": [
+        "classics-printing-953"
+      ],
+      "sources": [
+        "britannica-feng-dao",
+        "britannica-five"
+      ]
+    },
+    {
+      "id": "chai-rong",
+      "name": "柴荣",
+      "lifespan": "921—959（通行纪年；《新五代史》记显德六年崩、年三十九）",
+      "roles": "后周世宗",
+      "summary": "在位期间整军并推动礼乐、刑统等制度工作，展开多方向军事行动，也实施毁佛寺、铜佛铸钱等强制措施。评价其改革与统一尝试时，应同时讨论实际成效、未完成目标和社会代价。",
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "new-wudai-12"
+      ]
+    },
+    {
+      "id": "wenyi",
+      "name": "文益",
+      "lifespan": "约885—958（《宋高僧传》记显德五年卒、俗年七十四；生年按传统年龄约推）",
+      "roles": "禅僧、法眼宗祖师，谥大法眼",
+      "summary": "在罗汉桂琛门下入悟，后应南唐李氏迎请住金陵报恩禅院，号净慧；其禅法、偈颂与法嗣形成法眼传统，私谥大法眼。后世宗派传播不能全部写成文益生前的直接事迹。",
+      "categories": [
+        "思想",
+        "宗教"
+      ],
+      "locations": [
+        "jinling"
+      ],
+      "works": [
+        "fayan-wenyi"
+      ],
+      "sources": [
+        "song-gaoseng-13"
+      ]
+    },
+    {
+      "id": "li-xun",
+      "name": "李珣",
+      "lifespan": "生卒年未详；约活动于9世纪末至10世纪前期",
+      "roles": "前蜀词人、本草学者，字德润",
+      "summary": "既有词作收入《花间集》，又以《海药本草》记录海外与南方药物知识。国家中医药管理局项目页面记其祖籍波斯、家族经营香药；这里据此讨论知识交流，同时避免把家族传说当成可逐代核验的完整族谱。",
+      "categories": [
+        "文学",
+        "科学",
+        "医学",
+        "跨文化交流"
+      ],
+      "locations": [
+        "zizhou"
+      ],
+      "works": [
+        "huajianji",
+        "haiyao-bencao"
+      ],
+      "sources": [
+        "dayi-haiyao",
+        "wikisource-huajianji"
+      ]
+    },
+    {
+      "id": "empress-zhou",
+      "name": "周氏（大周后）",
+      "lifespan": "生年未详；乾德二年（964）十一月卒，传统纪年（《十国春秋》记年二十九）",
+      "roles": "南唐后主李煜昭惠国后、音乐创作者，小名娥皇",
+      "summary": "《南唐书》《十国春秋》记其通书史、善歌舞、尤工琵琶，作《邀醉舞破》《恨来迟破》，并以残谱弹奏《霓裳羽衣》。这里聚焦其音乐创作与演奏，不反推精确公历生年，也不把古曲传承说成现代录音式复原。",
+      "categories": [
+        "女性",
+        "艺术"
+      ],
+      "locations": [
+        "jinling"
+      ],
+      "works": [
+        "empress-zhou-music"
+      ],
+      "sources": [
+        "nantang-16",
+        "shiguo-18"
+      ]
+    },
+    {
+      "id": "gu-hongzhong",
+      "name": "顾闳中",
+      "lifespan": "生卒年未详；10世纪南唐画家",
+      "roles": "南唐人物画家",
+      "summary": "画史记其奉诏绘韩熙载夜宴情景，以分段构图、人物神态和宴乐细节著称。故宫藏卷被考定为南宋摹本，可用于研究原作传统，但不是顾闳中亲笔原卷，也不是夜宴现场的摄影式记录。",
+      "categories": [
+        "艺术"
+      ],
+      "locations": [
+        "jinling"
+      ],
+      "works": [
+        "han-xizai-night-revels"
+      ],
+      "sources": [
+        "dpm-hanxizai"
+      ]
+    },
+    {
+      "id": "wang-pu",
+      "name": "王朴",
+      "lifespan": "约915—959（《旧五代史》记显德六年卒、时年四十五；生年按传统年龄约推）",
+      "roles": "后周官员、历法与礼乐学者，字文伯",
+      "summary": "曾献《平边策》，参与京城道路规划和后周政务，又撰成《显德钦天历》并交司天监行用。其贡献横跨政策、城市与历法，但《平边策》是战略文本，不能写成已经实现的统一成果。",
+      "categories": [
+        "政治",
+        "科学",
+        "军事"
+      ],
+      "locations": [
+        "bianjing"
+      ],
+      "works": [
+        "xian-de-qintianli"
+      ],
+      "sources": [
+        "old-wudai-128",
+        "old-wudai-116"
       ]
     }
   ],
@@ -260,6 +479,78 @@
       "sources": [
         "britannica-five"
       ]
+    },
+    {
+      "id": "fayan-wenyi",
+      "title": "文益的禅法与偈颂",
+      "authorId": "wenyi",
+      "kind": "achievement",
+      "summary": "《宋高僧传》记文益的参学、金陵弘法、法嗣和偈颂创作，并称其私谥大法眼。这里以传记可核的禅法实践和教学为主，不把后世法眼宗的全部谱系与海外传播直接写成其生前活动。",
+      "text": null,
+      "locations": [
+        "jinling"
+      ],
+      "sources": [
+        "song-gaoseng-13"
+      ]
+    },
+    {
+      "id": "haiyao-bencao",
+      "title": "海药本草（原书散佚，辑佚本存）",
+      "authorId": "li-xun",
+      "kind": "document",
+      "summary": "国家中医药管理局项目页面记此书为李珣所撰海药专著，汇集海外及南方药物资料；原书散佚，今据《证类本草》等保存的佚文和现代辑本研究。这里不将辑本文献当作完整原书，也不直接照搬古代药效说法作医疗建议。",
+      "text": null,
+      "locations": [
+        "zizhou"
+      ],
+      "sources": [
+        "dayi-haiyao"
+      ]
+    },
+    {
+      "id": "empress-zhou-music",
+      "title": "邀醉舞破、恨来迟破与琵琶演奏（史载）",
+      "authorId": "empress-zhou",
+      "kind": "achievement",
+      "summary": "《南唐书》《十国春秋》记周氏创作两支新声，并以所得残谱弹奏《霓裳羽衣》。这些是史书对其音乐活动的记载，不等于仍有可据的现代音频或完整原谱，也不据此虚构演奏效果。",
+      "text": null,
+      "locations": [
+        "jinling"
+      ],
+      "sources": [
+        "nantang-16",
+        "shiguo-18"
+      ]
+    },
+    {
+      "id": "han-xizai-night-revels",
+      "title": "韩熙载夜宴图（传顾闳中，故宫藏南宋摹本）",
+      "authorId": "gu-hongzhong",
+      "kind": "artwork",
+      "summary": "故宫名画记将藏卷考定为南宋孝宗至宁宗朝摹本，认为其基本反映顾闳中原作面貌。画卷的分段构图与宴乐场景可用于艺术史学习，但不能称为五代原迹，也不把画面当成宴会现场的直接影像证据。",
+      "text": null,
+      "locations": [
+        "jinling"
+      ],
+      "sources": [
+        "dpm-hanxizai"
+      ]
+    },
+    {
+      "id": "xian-de-qintianli",
+      "title": "显德钦天历",
+      "authorId": "wang-pu",
+      "kind": "document",
+      "summary": "《旧五代史》世宗本纪记王朴撰成新历，命名为《显德钦天历》并交司天监行用；本传另记其正星历、定声律。这里只说明正史所载历法编制与使用，不虚构完整历文、算法或现存版本。",
+      "text": null,
+      "locations": [
+        "bianjing"
+      ],
+      "sources": [
+        "old-wudai-116",
+        "old-wudai-128"
+      ]
     }
   ],
   "sources": [
@@ -325,6 +616,76 @@
       "url": "https://zh.wikisource.org/wiki/%E8%99%9E%E7%BE%8E%E4%BA%BA_(%E6%9D%8E%E7%85%9C)",
       "license": "五代作品原文公有领域；维基文库编辑贡献按站点许可，不复制现代整理成果",
       "note": "已读：与《南唐二主词》互核正文、“雕阑”异文及标点差异；页面同时有未校对提示。"
+    },
+    {
+      "id": "new-wudai-05",
+      "title": "《新五代史》卷五·唐庄宗本纪",
+      "url": "https://zh.wikisource.org/zh-hant/%E6%96%B0%E4%BA%94%E4%BB%A3%E5%8F%B2/%E5%8D%B705",
+      "license": "北宋古籍原文公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
+      "note": "已读：李存勖太原继位、后唐建立与灭亡、同光四年卒年四十三；生年采用通行约年并注明年龄口径。"
+    },
+    {
+      "id": "new-wudai-12",
+      "title": "《新五代史》卷十二·周世宗本纪",
+      "url": "https://zh.wikisource.org/zh-hant/%E6%96%B0%E4%BA%94%E4%BB%A3%E5%8F%B2/%E5%8D%B712",
+      "license": "北宋古籍原文公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
+      "note": "已读：柴荣显德六年崩年三十九、制度与军事活动、毁佛寺及铜佛铸钱；不采用单一圣主叙事。"
+    },
+    {
+      "id": "britannica-feng-dao",
+      "title": "Britannica · Feng Dao",
+      "url": "https://www.britannica.com/biography/Feng-Dao",
+      "license": "未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
+      "note": "已读编辑正文：冯道882—954、932年发起经典印刷的传统评价及首功归属疑问、历仕多朝争议。"
+    },
+    {
+      "id": "song-gaoseng-13",
+      "title": "《宋高僧传》卷十三·周金陵清凉文益传",
+      "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E9%AB%98%E5%83%A7%E5%82%B3/%E5%8D%B713",
+      "license": "北宋古籍原文公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
+      "note": "已读：文益参学、金陵报恩禅院、净慧、法嗣与偈颂、显德五年卒俗年七十四及私谥大法眼。"
+    },
+    {
+      "id": "dayi-haiyao",
+      "title": "中国医药信息查询平台·海药本草",
+      "url": "https://www.dayi.org.cn/classics/100008",
+      "license": "现代网页未按开放许可复用；仅作事实核对与链接，不复制正文；古代药效不作现代医疗建议",
+      "note": "已读：国家中医药管理局项目审核条目，李珣生卒未详、约9世纪末至10世纪初、波斯祖籍口径、《海药本草》散佚与辑佚。"
+    },
+    {
+      "id": "nantang-16",
+      "title": "陆游《南唐书》卷十六·昭惠国后周氏",
+      "url": "https://zh.wikisource.org/zh-hant/%E5%8D%97%E5%94%90%E6%9B%B8_(%E9%99%B8%E6%B8%B8,_%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B716",
+      "license": "南宋古籍原文公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
+      "note": "已读：周氏小名娥皇、书史歌舞琵琶、《邀醉舞破》《恨来迟破》及《霓裳羽衣》残谱叙事。"
+    },
+    {
+      "id": "shiguo-18",
+      "title": "《十国春秋》卷十八·后主昭惠国后周氏",
+      "url": "https://zh.wikisource.org/wiki/%E5%8D%81%E5%9C%8B%E6%98%A5%E7%A7%8B/%E5%8D%B7018",
+      "license": "清代古籍原文公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
+      "note": "已读：乾德二年十一月甲戌卒、年二十九及音乐创作；不反推精确公历生年。"
+    },
+    {
+      "id": "dpm-hanxizai",
+      "title": "故宫博物院·顾闳中韩熙载夜宴图卷",
+      "url": "https://m-minghuaji.dpm.org.cn/paint/detail?id=ebfcda63da386f527526ef7d780ce30f",
+      "license": "现代网页未按开放许可复用；仅作事实核对与链接，不复制图片或现代赏析",
+      "note": "已读：顾闳中奉诏作画的不同记载、分段构图；藏卷考定为1163—1224年南宋摹本，非五代原迹。"
+    },
+    {
+      "id": "old-wudai-128",
+      "title": "《旧五代史》卷一百二十八·王朴传（汉典古籍）",
+      "url": "https://gj.zdic.net/shibu/99/4906.html",
+      "license": "五代古籍原文公有领域；网站编辑与整理未按开放许可复用，仅概述核对",
+      "note": "已读：王朴《平边策》、京城经度、正星历与显德六年卒时四十五；生年只作约推。"
+    },
+    {
+      "id": "old-wudai-116",
+      "title": "《旧五代史》卷一百十六·周世宗本纪三（汉典古籍）",
+      "url": "https://gj.zdic.net/shibu/99/4894.html",
+      "license": "五代古籍原文公有领域；网站编辑与整理未按开放许可复用，仅概述核对",
+      "note": "已读：王朴撰成新历、命曰《显德钦天历》并付司天监行用。"
     }
   ]
 }
