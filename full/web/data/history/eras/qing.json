@@ -10,7 +10,7 @@
   },
   "map": {
     "src": "schematic",
-    "alt": "清代盛京、北京、虎门、福州与江宁的非精确地点示意，不绘历史疆域",
+    "alt": "清代人物、事件与作品相关地点的非精确示意，不绘历史疆域",
     "caption": "src=schematic：仅标示本切片涉及的地点，坐标取现代地理参照；不表示任一年的清代边界、面积、行政归属、条约界线或同时控制状态。",
     "credit": "本项目原创非精确地点示意；未使用来源或许可不明晰的历史边界素材，不以现代地图冒充清代疆域。"
   },
@@ -69,6 +69,160 @@
       ],
       "approximate": true,
       "note": "曹雪芹家族任江宁织造的历史背景地点，不把小说场景直接定位为作者生平地点。"
+    },
+    {
+      "id": "nerchinsk",
+      "name": "尼布楚",
+      "modernName": "今俄罗斯涅尔琴斯克一带",
+      "coordinates": [
+        116,
+        51.98
+      ],
+      "approximate": true,
+      "note": "1689 年谈判与签约相关地点，现代坐标不用于重画条约界线。"
+    },
+    {
+      "id": "yuyao",
+      "name": "余姚",
+      "modernName": "今浙江宁波余姚一带",
+      "coordinates": [
+        121.15,
+        30.04
+      ],
+      "approximate": true,
+      "note": "黄宗羲籍贯相关地点。"
+    },
+    {
+      "id": "hengyang",
+      "name": "衡阳",
+      "modernName": "今湖南衡阳一带",
+      "coordinates": [
+        112.57,
+        26.9
+      ],
+      "approximate": true,
+      "note": "王夫之出生、归乡著述相关地点。"
+    },
+    {
+      "id": "xiuning",
+      "name": "休宁",
+      "modernName": "今安徽黄山休宁一带",
+      "coordinates": [
+        118.18,
+        29.79
+      ],
+      "approximate": true,
+      "note": "戴震出生地相关地点。"
+    },
+    {
+      "id": "hangzhou",
+      "name": "杭州",
+      "modernName": "今浙江杭州一带",
+      "coordinates": [
+        120.16,
+        30.25
+      ],
+      "approximate": true,
+      "note": "龚自珍出生地及魏源卒地相关地点。"
+    },
+    {
+      "id": "danyang",
+      "name": "丹阳",
+      "modernName": "今江苏镇江丹阳一带",
+      "coordinates": [
+        119.57,
+        32
+      ],
+      "approximate": true,
+      "note": "龚自珍卒地相关地点。"
+    },
+    {
+      "id": "shaoyang",
+      "name": "邵阳",
+      "modernName": "今湖南邵阳一带",
+      "coordinates": [
+        111.47,
+        27.24
+      ],
+      "approximate": true,
+      "note": "魏源出生地相关地点。"
+    },
+    {
+      "id": "xuancheng",
+      "name": "宣城",
+      "modernName": "今安徽宣城一带",
+      "coordinates": [
+        118.76,
+        30.95
+      ],
+      "approximate": true,
+      "note": "石涛康熙年间活动相关地点，不表示其全部行迹。"
+    },
+    {
+      "id": "macau",
+      "name": "澳门",
+      "modernName": "今澳门一带",
+      "coordinates": [
+        113.54,
+        22.2
+      ],
+      "approximate": true,
+      "note": "郎世宁 1715 年抵达中国相关节点，不据此复原行程。"
+    },
+    {
+      "id": "shaoxing",
+      "name": "绍兴",
+      "modernName": "今浙江绍兴一带",
+      "coordinates": [
+        120.58,
+        30
+      ],
+      "approximate": true,
+      "note": "秋瑾祖籍、大通学堂活动及就义相关地点。"
+    },
+    {
+      "id": "guangzhou",
+      "name": "广州府南海县",
+      "modernName": "今广东广州一带",
+      "coordinates": [
+        113.26,
+        23.13
+      ],
+      "approximate": true,
+      "note": "詹天佑出生地相关地点，古今辖境不视为相同。"
+    },
+    {
+      "id": "zhangjiakou",
+      "name": "张家口",
+      "modernName": "今河北张家口一带",
+      "coordinates": [
+        114.88,
+        40.82
+      ],
+      "approximate": true,
+      "note": "京张铁路终点相关地点，坐标不表示历史线路细节。"
+    },
+    {
+      "id": "xiangyin",
+      "name": "湘阴",
+      "modernName": "今湖南岳阳湘阴一带",
+      "coordinates": [
+        112.88,
+        28.68
+      ],
+      "approximate": true,
+      "note": "左宗棠出生地相关地点。"
+    },
+    {
+      "id": "xinjiang",
+      "name": "新疆（西北战事区域示意）",
+      "modernName": "今新疆维吾尔自治区一带，坐标取乌鲁木齐作区域参照",
+      "coordinates": [
+        87.62,
+        43.82
+      ],
+      "approximate": true,
+      "note": "只示左宗棠西北活动的大区域，不表示战役路线、清代边界或各民族分布。"
     }
   ],
   "events": [
@@ -126,6 +280,98 @@
         "wikisource-qing-abdication",
         "dpm-xinhai"
       ]
+    },
+    {
+      "id": "nerchinsk-1689",
+      "title": "中俄尼布楚条约签订",
+      "dateLabel": "1689 年（康熙二十八年）",
+      "start": 1689,
+      "end": 1689,
+      "summary": "康熙帝筹划，索额图等赴尼布楚，与俄国签订界约。条约同时涉及边界和持证往来贸易，本包不把其条款画成此后不变的边界示意。",
+      "detail": "故宫博物院《中俄尼布楚条约》词条记 1689 年、康熙帝筹划与索额图代表团，并概述边界、往来和贸易条款；大英百科康熙帝正文用于互核其生卒与在位时期。",
+      "locations": [
+        "nerchinsk"
+      ],
+      "people": [
+        "kangxi"
+      ],
+      "sources": [
+        "dpm-nerchinsk",
+        "britannica-kangxi"
+      ]
+    },
+    {
+      "id": "dai-zhen-siku-1773",
+      "title": "戴震入四库馆任纂修",
+      "dateLabel": "1773 年",
+      "start": 1773,
+      "end": 1773,
+      "summary": "戴震因学术声誉于 1773 年受召入馆，得以接触罕见书籍。他的研究还涉及数学、训诂、古地理和经典，不宜只用政治编纂工程概括其学术。",
+      "detail": "大英百科戴震正文明确记载 1773 年入 Imperial Manuscript Library 任纂修，并列举其研究领域。本包据此建立事件关联，未额外添加该来源未点名的作品。",
+      "locations": [
+        "beijing-qing"
+      ],
+      "people": [
+        "dai-zhen"
+      ],
+      "sources": [
+        "britannica-dai-zhen"
+      ]
+    },
+    {
+      "id": "zuo-zongtang-xinjiang",
+      "title": "左宗棠经营西北与收复新疆",
+      "dateLabel": "1867—1881 年（观察段）",
+      "start": 1867,
+      "end": 1881,
+      "summary": "左宗棠任陕甘总督后组织军需、生产与军事行动，随后推动收复新疆；军事过程、俄国占领相关地带及 1881 年条约是相互关联的不同节点，不压缩为一场战役。",
+      "detail": "大英百科左宗棠正文以 1867 年总督任命、其后西北行动和 1881 年条约为叙事节点。本包把这一范围明确标为观察段，而不是宣称收复新疆持续到 1881 年或所有战事发生于同一地点。",
+      "locations": [
+        "xinjiang"
+      ],
+      "people": [
+        "zuo-zongtang"
+      ],
+      "sources": [
+        "britannica-zuo-zongtang"
+      ]
+    },
+    {
+      "id": "qiu-jin-1907",
+      "title": "秋瑾在绍兴就义",
+      "dateLabel": "1907 年",
+      "start": 1907,
+      "end": 1907,
+      "summary": "秋瑾在绍兴大通学堂组织光复军，事发后在轩亭口就义。她此前曾留学日本、参加革命团体并创办《中国女报》，这些活动联结反清革命与女性解放。",
+      "detail": "广东政协网《半天足，行天下——秋瑾的革命人生》记其 1907 年在绍兴就义，并详述留日、光复会与同盟会活动及《中国女报》。本包只采用年份，不在该来源之外补写具体月日。",
+      "locations": [
+        "shaoxing"
+      ],
+      "people": [
+        "qiu-jin"
+      ],
+      "sources": [
+        "gdszx-qiu-jin"
+      ]
+    },
+    {
+      "id": "jingzhang-railway-1909",
+      "title": "京张铁路建成通车",
+      "dateLabel": "1909 年（宣统元年）",
+      "start": 1909,
+      "end": 1909,
+      "summary": "詹天佑主持建设的京张铁路于 1909 年建成通车，是其铁路工程实践的重要节点；他的留美经历也体现清末官派留学与跨国技术学习。",
+      "detail": "北京市文物局刊载的中国铁道博物馆作者文章记詹天佑 1871 年考取首批留美官学生、1881 年毕业及 1909 年京张铁路建成通车，并专门考辨其字号，故本包不混入未经核定的字号。",
+      "locations": [
+        "beijing-qing",
+        "zhangjiakou"
+      ],
+      "people": [
+        "zhan-tianyou"
+      ],
+      "sources": [
+        "beijing-zhan-tianyou"
+      ]
     }
   ],
   "people": [
@@ -135,8 +381,15 @@
       "lifespan": "1592—1643",
       "roles": "后金统治者、清帝",
       "summary": "皇太极于 1636 年即皇帝位，改国号为大清、改元崇德。这里将其放在政权名称与制度变化的节点中介绍，不把后世全部清代制度都归于他一人。",
+      "categories": [
+        "政治",
+        "军事"
+      ],
       "locations": [
         "shengjing"
+      ],
+      "events": [
+        "daqing-proclaimed"
       ],
       "works": [],
       "sources": [
@@ -150,9 +403,16 @@
       "lifespan": "1785—1850",
       "roles": "清代官员、禁烟与经世实践代表人物",
       "summary": "林则徐为福建侯官人，1838 年受命赴广东禁烟，次年在虎门主持销毁鸦片。他也组织翻译西书西报以了解外部情况；其个人行动不能替代对战争与条约体系的结构分析。",
+      "categories": [
+        "政治",
+        "跨文化交流"
+      ],
       "locations": [
         "fuzhou",
         "humen"
+      ],
+      "events": [
+        "humen-1839"
       ],
       "works": [],
       "sources": [
@@ -166,16 +426,289 @@
       "lifespan": "约1715—约1763",
       "roles": "《红楼梦》作者",
       "summary": "曹雪芹名霑，家族曾与江宁织造相关，晚年居北京西郊并创作《红楼梦》。生卒年均按故宫博物院词条保留约年，作品版本与后四十回问题不在本包中写成定论。",
+      "categories": [
+        "文学"
+      ],
       "locations": [
         "jiangning",
         "beijing-qing"
       ],
+      "events": [],
       "works": [
         "hongloumeng"
       ],
       "sources": [
         "dpm-cao-xueqin",
         "hongloumeng-001"
+      ]
+    },
+    {
+      "id": "kangxi",
+      "name": "康熙帝（玄烨）",
+      "lifespan": "1654—1722",
+      "roles": "清圣祖、1661—1722 年在位皇帝",
+      "summary": "康熙帝的统治涉及三藩战争、对俄交涉、贸易与书籍编纂等多方面。《尼布楚条约》是理解其对外关系的一个节点，不能以单一“盛世”概括。",
+      "categories": [
+        "政治",
+        "军事",
+        "跨文化交流"
+      ],
+      "locations": [
+        "beijing-qing",
+        "nerchinsk"
+      ],
+      "events": [
+        "nerchinsk-1689"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-kangxi",
+        "dpm-nerchinsk"
+      ]
+    },
+    {
+      "id": "huang-zongxi",
+      "name": "黄宗羲",
+      "lifespan": "1610—1695",
+      "roles": "明清之际思想家、《明夷待访录》作者",
+      "summary": "黄宗羲为余姚人，曾参与抗清，后隐居著述。《明夷待访录》以天下之法、万民忧乐等议题反思政治秩序，也提出工商皆本。",
+      "categories": [
+        "思想",
+        "政治"
+      ],
+      "locations": [
+        "yuyao"
+      ],
+      "events": [],
+      "works": [
+        "mingyi-daifang-lu"
+      ],
+      "sources": [
+        "chnmuseum-mingyi"
+      ]
+    },
+    {
+      "id": "wang-fuzhi",
+      "name": "王夫之",
+      "lifespan": "1619—1692",
+      "roles": "明清之际哲学家、史学家、诗人",
+      "summary": "王夫之为衡阳人，抗清失败后归乡著述。《读通鉴论》等作品讨论历史制度变化，反对把古代制度简单照搬到当代。",
+      "categories": [
+        "思想",
+        "文学"
+      ],
+      "locations": [
+        "hengyang"
+      ],
+      "events": [],
+      "works": [
+        "du-tongjian-lun"
+      ],
+      "sources": [
+        "britannica-wang-fuzhi"
+      ]
+    },
+    {
+      "id": "dai-zhen",
+      "name": "戴震",
+      "lifespan": "1724—1777",
+      "roles": "清代哲学家、考据学者",
+      "summary": "戴震为休宁人，研究涉及数学、训诂、古地理和经典。1773 年入四库馆，主张通过严谨考察求知，反对把理与欲截然二分。",
+      "categories": [
+        "思想",
+        "科学"
+      ],
+      "locations": [
+        "xiuning",
+        "beijing-qing"
+      ],
+      "events": [
+        "dai-zhen-siku-1773"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-dai-zhen"
+      ]
+    },
+    {
+      "id": "gong-zizhen",
+      "name": "龚自珍",
+      "lifespan": "1792—1841",
+      "roles": "清代诗人、散文家、改革意识鲜明的作家",
+      "summary": "龚自珍为杭州人，散文、绝句和词皆有成就，《己亥杂诗》是其 1839 年代表诗集；其改革关切与诗文创作影响后世改革知识分子。",
+      "categories": [
+        "文学",
+        "思想"
+      ],
+      "locations": [
+        "hangzhou",
+        "danyang"
+      ],
+      "events": [],
+      "works": [
+        "jihai-zashi"
+      ],
+      "sources": [
+        "britannica-gong-zizhen"
+      ]
+    },
+    {
+      "id": "wei-yuan",
+      "name": "魏源",
+      "lifespan": "1794—1857",
+      "roles": "清代史学家、地理学者、经世学者",
+      "summary": "魏源为邵阳人，《海国图志》利用西方资料译文介绍外国地理和物质状况，体现以知识回应外部挑战的经世思路。",
+      "categories": [
+        "思想",
+        "科学",
+        "跨文化交流"
+      ],
+      "locations": [
+        "shaoyang",
+        "hangzhou"
+      ],
+      "events": [],
+      "works": [
+        "haiguo-tuzhi"
+      ],
+      "sources": [
+        "britannica-wei-yuan"
+      ]
+    },
+    {
+      "id": "shi-tao",
+      "name": "石涛",
+      "lifespan": "1642—1707",
+      "roles": "清初画家、画论作者",
+      "summary": "石涛的《画语录》借道家和禅宗思想讨论艺术创作；《十六罗汉图》等作品显示诗、画与宗教思考的结合，不能把其艺术只归为笔墨技巧。",
+      "categories": [
+        "艺术",
+        "思想"
+      ],
+      "locations": [
+        "xuancheng"
+      ],
+      "events": [],
+      "works": [
+        "hua-yulu"
+      ],
+      "sources": [
+        "dpm-shitao"
+      ]
+    },
+    {
+      "id": "giuseppe-castiglione",
+      "name": "郎世宁（Giuseppe Castiglione）",
+      "lifespan": "1688—1766",
+      "roles": "意大利耶稣会士、清代宫廷画家",
+      "summary": "郎世宁为意大利米兰人，1715 年到澳门后北上京师。其绘画与《视学》合作体现欧洲透视法和中国宫廷艺术的交流，而非彼此隔绝的两种传统。",
+      "categories": [
+        "艺术",
+        "跨文化交流"
+      ],
+      "locations": [
+        "macau",
+        "beijing-qing"
+      ],
+      "events": [],
+      "works": [
+        "baijun-tu"
+      ],
+      "sources": [
+        "dpm-castiglione",
+        "dpm-baijun-tu"
+      ]
+    },
+    {
+      "id": "wang-zhenyi",
+      "name": "王贞仪",
+      "lifespan": "1768—1797",
+      "roles": "清代天文与算学研究者、诗人",
+      "summary": "王贞仪生于南京，《月食解》以图文解释月亮盈亏和日月食，著作收入《德风亭初集》；其生平可用于理解女性参与科学的历史条件。",
+      "categories": [
+        "女性",
+        "科学",
+        "文学"
+      ],
+      "locations": [
+        "jiangning"
+      ],
+      "events": [],
+      "works": [
+        "yueshi-jie"
+      ],
+      "sources": [
+        "hkspm-wang-zhenyi",
+        "nanjing-wang-zhenyi"
+      ]
+    },
+    {
+      "id": "qiu-jin",
+      "name": "秋瑾",
+      "lifespan": "1875—1907",
+      "roles": "清末革命家、诗人、女性解放倡导者",
+      "summary": "秋瑾祖籍绍兴、生于福建，曾留学日本，参与光复会、同盟会并创办《中国女报》，1907 年在绍兴就义；其活动联结反清革命与女性解放。",
+      "categories": [
+        "女性",
+        "政治",
+        "文学",
+        "跨文化交流"
+      ],
+      "locations": [
+        "shaoxing"
+      ],
+      "events": [
+        "qiu-jin-1907"
+      ],
+      "works": [],
+      "sources": [
+        "gdszx-qiu-jin"
+      ]
+    },
+    {
+      "id": "zhan-tianyou",
+      "name": "詹天佑",
+      "lifespan": "1861—1919",
+      "roles": "近代铁路工程师、清末官派留美学生",
+      "summary": "詹天佑为广东南海人，清末首批官费留美学生之一，毕业于耶鲁，主持京张铁路等工程。1909 年京张铁路通车体现跨国技术学习与本土建设。",
+      "categories": [
+        "科学",
+        "跨文化交流"
+      ],
+      "locations": [
+        "guangzhou",
+        "beijing-qing",
+        "zhangjiakou"
+      ],
+      "events": [
+        "jingzhang-railway-1909"
+      ],
+      "works": [],
+      "sources": [
+        "beijing-zhan-tianyou"
+      ]
+    },
+    {
+      "id": "zuo-zongtang",
+      "name": "左宗棠",
+      "lifespan": "1812—1885",
+      "roles": "清代官员、军事将领",
+      "summary": "左宗棠为湖南湘阴人，参与军政、后勤生产与西北战事，推动收复新疆；其活动与清廷治理、俄国扩张及 1881 年条约需结合考察。",
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "locations": [
+        "xiangyin",
+        "fuzhou",
+        "xinjiang"
+      ],
+      "events": [
+        "zuo-zongtang-xinjiang"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-zuo-zongtang"
       ]
     }
   ],
@@ -210,6 +743,101 @@
       "sources": [
         "hongloumeng-001",
         "dpm-cao-xueqin"
+      ]
+    },
+    {
+      "id": "mingyi-daifang-lu",
+      "title": "明夷待访录",
+      "authorId": "huang-zongxi",
+      "kind": "book",
+      "summary": "黄宗羲代表作，讨论政治秩序与万民忧乐。中国国家博物馆资料可用于了解其反对一家之法、重视天下之法的主张，现代评价不直接当成作者原句。",
+      "locations": [
+        "yuyao"
+      ],
+      "sources": [
+        "chnmuseum-mingyi"
+      ]
+    },
+    {
+      "id": "du-tongjian-lun",
+      "title": "读通鉴论",
+      "authorId": "wang-fuzhi",
+      "kind": "book",
+      "summary": "王夫之读《资治通鉴》而作的历史评论，大英百科将其列为知名著作；作品可用于观察其历史与制度思考，而非简单复古。",
+      "locations": [
+        "hengyang"
+      ],
+      "sources": [
+        "britannica-wang-fuzhi"
+      ]
+    },
+    {
+      "id": "jihai-zashi",
+      "title": "己亥杂诗",
+      "authorId": "gong-zizhen",
+      "kind": "book",
+      "summary": "龚自珍 1839 年诗集，大英百科特别列为其代表诗作之一；其改革关切与诗文创作应相互参照。",
+      "locations": [
+        "hangzhou",
+        "danyang"
+      ],
+      "sources": [
+        "britannica-gong-zizhen"
+      ]
+    },
+    {
+      "id": "haiguo-tuzhi",
+      "title": "海国图志",
+      "authorId": "wei-yuan",
+      "kind": "book",
+      "summary": "大英百科记魏源此书于 1844 年刊行，以西方资料译文介绍外国地理和物质状况。本包着重其知识来源与经世目的，不沿用原书中的时代性称谓。",
+      "locations": [
+        "shaoyang",
+        "hangzhou"
+      ],
+      "sources": [
+        "britannica-wei-yuan"
+      ]
+    },
+    {
+      "id": "hua-yulu",
+      "title": "画语录",
+      "authorId": "shi-tao",
+      "kind": "book",
+      "summary": "石涛论艺术创作的著作，故宫博物院院刊指出其援引道家与禅宗思想；本包只概述其画论价值，不摘抄现代论文。",
+      "locations": [
+        "xuancheng"
+      ],
+      "sources": [
+        "dpm-shitao"
+      ]
+    },
+    {
+      "id": "baijun-tu",
+      "title": "百骏图",
+      "authorId": "giuseppe-castiglione",
+      "kind": "artwork",
+      "summary": "郎世宁独立完成的长卷，故宫院刊据档案记 1724 年始绘、1728 年完成；作品结合欧洲明暗、透视与中国长卷形式，适合观察宫廷艺术交流。",
+      "locations": [
+        "beijing-qing"
+      ],
+      "sources": [
+        "dpm-baijun-tu",
+        "dpm-castiglione"
+      ]
+    },
+    {
+      "id": "yueshi-jie",
+      "title": "月食解",
+      "authorId": "wang-zhenyi",
+      "kind": "document",
+      "summary": "王贞仪天文著作，配以自绘图说明月亮盈亏与日月食原理，收入《德风亭初集》；本包据香港太空馆页面概述，不夸大为现代实验体系。",
+      "locations": [
+        "jiangning"
+      ],
+      "sources": [
+        "hkspm-wang-zhenyi",
+        "nanjing-wang-zhenyi"
       ]
     }
   ],
@@ -269,6 +897,111 @@
       "url": "https://zh.wikisource.org/wiki/%E7%B4%85%E6%A8%93%E5%A4%A2/%E7%AC%AC001%E5%9B%9E",
       "license": "古籍公有领域；维基文库编辑贡献按站点许可；所引短诗已核对",
       "note": "“满纸荒唐言”短诗及《石头记》题名、真假叙事。"
+    },
+    {
+      "id": "britannica-kangxi",
+      "title": "Encyclopaedia Britannica · Kangxi",
+      "url": "https://www.britannica.com/biography/Kangxi",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "玄烨 1654—1722 年、1661—1722 年在位、军事与对外关系；采用署名正文。"
+    },
+    {
+      "id": "dpm-nerchinsk",
+      "title": "故宫博物院·中俄尼布楚条约",
+      "url": "https://www.dpm.org.cn/lemmas/241561.html",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "1689 年、康熙帝筹划、索额图代表团及条约的边界与贸易内容。"
+    },
+    {
+      "id": "chnmuseum-mingyi",
+      "title": "中国国家博物馆·《明夷待访录》",
+      "url": "https://www.chnmuseum.cn/zp/zpml/gjwxbt/202203/t20220301_254073.shtml",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "黄宗羲 1610—1695 年、余姚人、抗清与著述、天下之法及工商皆本。"
+    },
+    {
+      "id": "britannica-wang-fuzhi",
+      "title": "Encyclopaedia Britannica · Wang Fuzhi",
+      "url": "https://www.britannica.com/biography/Wang-Fuzhi",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "王夫之 1619—1692 年、衡阳、抗清后著述及《读通鉴论》。"
+    },
+    {
+      "id": "britannica-dai-zhen",
+      "title": "Encyclopaedia Britannica · Dai Zhen",
+      "url": "https://www.britannica.com/biography/Dai-Zhen",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "戴震 1724—1777 年、休宁与北京、1773 年入馆、数学训诂与哲学；采用正文。"
+    },
+    {
+      "id": "britannica-gong-zizhen",
+      "title": "Encyclopaedia Britannica · Gong Zizhen",
+      "url": "https://www.britannica.com/biography/Gong-Zizhen",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "龚自珍 1792—1841 年、杭州与丹阳、改革关切及 1839 年《己亥杂诗》。"
+    },
+    {
+      "id": "britannica-wei-yuan",
+      "title": "Encyclopaedia Britannica · Wei Yuan",
+      "url": "https://www.britannica.com/biography/Wei-Yuan",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "魏源 1794—1857 年、邵阳与杭州、经世之学及《海国图志》。"
+    },
+    {
+      "id": "dpm-shitao",
+      "title": "《故宫博物院院刊》·降龙归瓶：石涛《十六罗汉图》卷的核心与寄托",
+      "url": "https://www.dpm.org.cn/Uploads/File/2020/06/19/u5eec3a19d212e.pdf",
+      "license": "现代论文仅作事实核对与链接；未复制论文或图片",
+      "note": "石涛 1642—1707 年、《画语录》及宣城活动、《十六罗汉图》。"
+    },
+    {
+      "id": "dpm-castiglione",
+      "title": "故宫博物院·宝吉骝图轴（郎世宁词条）",
+      "url": "https://www.dpm.org.cn/collection/paint/231961.html",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "郎世宁 1688—1766 年、米兰人、1715 年到澳门后赴京、透视法与《视学》合作。"
+    },
+    {
+      "id": "dpm-baijun-tu",
+      "title": "《故宫博物院院刊》·清代宫廷绘画稿本述考",
+      "url": "https://www.dpm.org.cn/Uploads/pdf/4635/T00083_00.pdf",
+      "license": "现代论文仅作事实核对与链接；未复制论文或藏品图片",
+      "note": "《百骏图》1724 年始绘、1728 年完成、郎世宁独立完成及绘画特点。"
+    },
+    {
+      "id": "hkspm-wang-zhenyi",
+      "title": "香港太空馆·王贞仪：清代女天文学家",
+      "url": "https://hk.space.museum/sc/web/spm/resources/curators-blog/2021/03/wang-zhenyi-an-extraordinary-woman-astronomer-from-the-qing-dynasty.html",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "王贞仪 1768—1797 年、《月食解》图文内容及《德风亭初集》。"
+    },
+    {
+      "id": "nanjing-wang-zhenyi",
+      "title": "南京市地方志工作办公室·金陵才女王贞仪的运河诗旅",
+      "url": "https://dfz.nanjing.gov.cn/gzdt/202606/t20260610_5855308.html",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "王贞仪生卒年、南京出生、天文算学与诗文著作。"
+    },
+    {
+      "id": "gdszx-qiu-jin",
+      "title": "广东政协网·半天足，行天下——秋瑾的革命人生",
+      "url": "https://www.gdszx.gov.cn/zxkw/tzgj/2023/01/content/post_32450.html",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "秋瑾 1875 年生、祖籍绍兴、留日、革命团体、《中国女报》及 1907 年就义。"
+    },
+    {
+      "id": "beijing-zhan-tianyou",
+      "title": "北京市文物局·詹天佑字号考辨（中国铁道博物馆作者）",
+      "url": "https://wwj.beijing.gov.cn/bjww/362760/362770/743594241/index.html",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "詹天佑 1861—1919 年、南海出生、留美及 1909 年京张铁路通车；不采用有争议字号。"
+    },
+    {
+      "id": "britannica-zuo-zongtang",
+      "title": "Encyclopaedia Britannica · Zuo Zongtang",
+      "url": "https://www.britannica.com/biography/Zuo-Zongtang",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "左宗棠 1812—1885 年、湘阴与福州、1867 年以后的西北活动及 1881 年条约；采用署名正文。"
     }
   ]
 }
