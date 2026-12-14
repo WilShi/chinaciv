@@ -9,11 +9,11 @@
     "adult": "西晋（266—316）的“短暂统一”须加上时间限定：266 年代魏时吴尚在，280 年才灭吴；291—306 年通常概括为八王之乱，但各王与战事并非同时、同地行动。316 年长安陷落、愍帝出降是西晋终结节点，随后东晋与北方诸政权并立，不能把政权更替画成全国边界的瞬时替换。"
   },
   "map": {
-    "src": "schematic",
-    "alt": "西晋与吴在 280 年前并置、280 年后短暂统一的非精确文字示意",
-    "caption": "非精确示意：266—280 年须保留西晋与吴的并置关系；280 年灭吴与 291—306 年诸王相攻是不同阶段。不绘未经核验的疆域线。",
-    "credit": "项目自制文字示意，无外部地图或边界素材；现代地点坐标仅作参照，无外部素材许可限制",
-    "link": null
+    "src": "assets/history/western-jin-280.svg",
+    "alt": "约280年西晋州级区划示意图",
+    "caption": "约280年西晋州级区划，不用于回推266年建国当年或所有十六国前后状态。边界与遥领州郡、军事控制线应区别。",
+    "credit": "Zunkir / Wikimedia Commons，CC BY-SA 4.0；原图未修改。来源参考 Victor Cunrui Xiong《Historical Dictionary of Medieval China》（2009）及 Damien Chaussende《Des trois royaumes aux Jin》（2010）。",
+    "link": "https://commons.wikimedia.org/wiki/File:Jin_occidentaux_280.svg"
   },
   "locations": [
     {
