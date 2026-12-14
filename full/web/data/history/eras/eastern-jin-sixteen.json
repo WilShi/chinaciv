@@ -48,6 +48,83 @@
       ],
       "approximate": true,
       "note": "《宋书》记陶潜为寻阳柴桑人；现代坐标仅作籍贯地域参照，不是《桃花源记》真实村落地图。"
+    },
+    {
+      "id": "kuaiji",
+      "name": "会稽山阴",
+      "modernName": "今浙江绍兴一带",
+      "coordinates": [
+        120.58,
+        30
+      ],
+      "approximate": true,
+      "note": "王羲之兰亭雅集、谢道韫后期会稽生活及谢玄任职相关地域；不表示具体庄园或住宅。"
+    },
+    {
+      "id": "jurong",
+      "name": "句容",
+      "modernName": "今江苏镇江句容一带",
+      "coordinates": [
+        119.17,
+        31.95
+      ],
+      "approximate": true,
+      "note": "《晋书》记葛洪为丹阳句容人；坐标只作籍贯地域参照。"
+    },
+    {
+      "id": "luofu",
+      "name": "罗浮山",
+      "modernName": "今广东惠州博罗一带",
+      "coordinates": [
+        114.05,
+        23.25
+      ],
+      "approximate": true,
+      "note": "《晋书》记葛洪于罗浮山炼丹、著述；坐标为山地区域示意。"
+    },
+    {
+      "id": "changan",
+      "name": "长安",
+      "modernName": "今陕西西安一带",
+      "coordinates": [
+        108.94,
+        34.34
+      ],
+      "approximate": true,
+      "note": "法显出发寻求律藏与鸠摩罗什译经相关城市地域；不代表精确寺院位置。"
+    },
+    {
+      "id": "laoshan",
+      "name": "牢山（今崂山一带）",
+      "modernName": "今山东青岛崂山一带",
+      "coordinates": [
+        120.62,
+        36.17
+      ],
+      "approximate": true,
+      "note": "《佛国记》记法显海路归至青州长广郡牢山南岸；古今地名对应采用常见口径，不表示精确登陆点。"
+    },
+    {
+      "id": "qiuci",
+      "name": "龟兹",
+      "modernName": "今新疆库车一带",
+      "coordinates": [
+        82.96,
+        41.72
+      ],
+      "approximate": true,
+      "note": "《高僧传》记鸠摩罗什在龟兹成长、求学相关地域；不表示其全部旅行路线。"
+    },
+    {
+      "id": "wuxi",
+      "name": "晋陵无锡",
+      "modernName": "今江苏无锡一带",
+      "coordinates": [
+        120.3,
+        31.57
+      ],
+      "approximate": true,
+      "note": "《晋书》记顾恺之为晋陵无锡人；坐标只作籍贯地域参照。"
     }
   ],
   "events": [
@@ -81,7 +158,8 @@
         "feishui"
       ],
       "people": [
-        "xie-an"
+        "xie-an",
+        "xie-xuan"
       ],
       "sources": [
         "zizhi-105",
@@ -118,6 +196,12 @@
       "works": [],
       "sources": [
         "jinshu-006"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": [
+        "eastern-jin-founded"
       ]
     },
     {
@@ -133,6 +217,13 @@
       "sources": [
         "jinshu-079",
         "jinshu-009"
+      ],
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "events": [
+        "feishui-battle"
       ]
     },
     {
@@ -149,6 +240,165 @@
       ],
       "sources": [
         "songshu-93"
+      ],
+      "categories": [
+        "文学",
+        "思想"
+      ],
+      "events": []
+    },
+    {
+      "id": "xie-xuan",
+      "name": "谢玄",
+      "lifespan": "343—388（依《晋书》太元十三年卒、年四十六的传统口径）",
+      "roles": "东晋将领，字幼度",
+      "summary": "参与组建、统率北府兵，383 年与谢石、谢琰等迎击前秦军并渡肥水作战。其前线职责与谢安的朝廷统筹分开，史书中的伤亡数字不当作现代精确统计。",
+      "categories": [
+        "军事"
+      ],
+      "locations": [
+        "feishui",
+        "kuaiji"
+      ],
+      "events": [
+        "feishui-battle"
+      ],
+      "works": [],
+      "sources": [
+        "jinshu-079"
+      ]
+    },
+    {
+      "id": "wang-xizhi",
+      "name": "王羲之",
+      "lifespan": "303—361（常见传统口径；《晋书》仅记年五十九，另有 321—379 等生卒说）",
+      "roles": "东晋书法家、文学家，字逸少",
+      "summary": "以书法和文学见长，353 年与同好在会稽山阴兰亭宴集并作序。条目区分《晋书》传记、序文文本与后世‘书圣’评价，不以摹本形态反推唯一原始面貌。",
+      "categories": [
+        "艺术",
+        "文学"
+      ],
+      "locations": [
+        "kuaiji"
+      ],
+      "events": [],
+      "works": [
+        "lantingji-xu"
+      ],
+      "sources": [
+        "jinshu-080"
+      ]
+    },
+    {
+      "id": "xie-daoyun",
+      "name": "谢道韫",
+      "lifespan": "约 4 世纪（生卒年不详；《晋书》记其活动自谢安时至孙恩之乱后）",
+      "roles": "东晋文学与清谈人物，谢安侄女、王凝之妻",
+      "summary": "以咏雪譬喻、诗义讨论和清谈见长，晚年仍在会稽与太守刘柳谈议。她既是有独立表达的知识女性，也经历了家族战争灾难；本包不虚构完整诗集或确切生卒年。",
+      "categories": [
+        "女性",
+        "文学",
+        "思想"
+      ],
+      "locations": [
+        "kuaiji"
+      ],
+      "events": [],
+      "works": [
+        "yongxue-record"
+      ],
+      "sources": [
+        "jinshu-096"
+      ]
+    },
+    {
+      "id": "ge-hong",
+      "name": "葛洪",
+      "lifespan": "283—363（依《晋书》年八十一的传统虚岁口径）",
+      "roles": "东晋思想家、医药与道教文献编纂者，字稚川",
+      "summary": "著述包括《抱朴子》内外篇及医药方书，兼具神仙思想、政治社会评论与方技知识。条目把宗教信念和知识史材料分层，不将炼丹神异叙事写成现代科学结论。",
+      "categories": [
+        "思想",
+        "科学",
+        "文学"
+      ],
+      "locations": [
+        "jurong",
+        "luofu"
+      ],
+      "events": [],
+      "works": [
+        "baopuzi"
+      ],
+      "sources": [
+        "jinshu-072"
+      ]
+    },
+    {
+      "id": "faxian",
+      "name": "法显",
+      "lifespan": "约 4—5 世纪（生卒年不详；《佛国记》记其弘始二年从长安出发，纪年另有考订）",
+      "roles": "东晋僧人、旅行者与译经者",
+      "summary": "为求律藏从长安出发，经陆路到天竺，后经海路返回，记录多地宗教与社会见闻。《佛国记》是旅行者的观察文本，地名、纪年与见闻须同其他材料互证，不把每一描述当成现代测绘。",
+      "categories": [
+        "跨文化交流",
+        "思想"
+      ],
+      "locations": [
+        "changan",
+        "laoshan",
+        "jiankang"
+      ],
+      "events": [],
+      "works": [
+        "foguo-ji"
+      ],
+      "sources": [
+        "foguo-ji"
+      ]
+    },
+    {
+      "id": "kumarajiva",
+      "name": "鸠摩罗什",
+      "lifespan": "约 4 世纪—409（生年不详；《高僧传》采弘始十一年、晋义熙五年卒说，并明言诸记不同）",
+      "roles": "后秦译经僧，生于龟兹，汉语译经事业的重要人物",
+      "summary": "在长安组织译经，译出《金刚波若》《法华》等经论，吸引各地学者并影响汉语佛教思想表达。其家族与学习经历跨天竺、龟兹及中亚多地，译本也常依赖讲说、笔受和校订团队。",
+      "categories": [
+        "跨文化交流",
+        "思想"
+      ],
+      "locations": [
+        "qiuci",
+        "changan"
+      ],
+      "events": [],
+      "works": [
+        "kumarajiva-yijing"
+      ],
+      "sources": [
+        "gaoseng-02"
+      ]
+    },
+    {
+      "id": "gu-kaizhi",
+      "name": "顾恺之",
+      "lifespan": "约 4 世纪（生卒年不详；《晋书》仅记年六十二，活动于桓温、桓玄时期）",
+      "roles": "东晋画家、文学家，字长康",
+      "summary": "《晋书》称其博学、善丹青，并以‘才绝、画绝、痴绝’概括当时评价。其人物画重形神表现的记载是早期绘画史材料；现存相关作品多涉及后世摹本与归属问题，不直接当作东晋真迹。",
+      "categories": [
+        "艺术",
+        "文学"
+      ],
+      "locations": [
+        "wuxi",
+        "jiankang"
+      ],
+      "events": [],
+      "works": [
+        "gu-figure-painting"
+      ],
+      "sources": [
+        "jinshu-092"
       ]
     }
   ],
@@ -181,6 +431,155 @@
       "sources": [
         "taohuayuan",
         "songshu-93"
+      ]
+    },
+    {
+      "id": "lantingji-xu",
+      "title": "兰亭集序",
+      "authorId": "wang-xizhi",
+      "kind": "prose",
+      "summary": "王羲之在会稽山阴兰亭宴集时作序，文字由宴饮山水转入对生死与古今的感慨，兼具文学与书法史意义。",
+      "text": null,
+      "background": "《晋书·王羲之传》记永和九年宴集并载序文。本包不内嵌全文或摹本图像，后续展示书法时应另列具体摹本、收藏机构与图像许可。",
+      "notes": [
+        "文学文本与后世书法摹本是不同载体，不互相替代证明。"
+      ],
+      "questions": [],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "本包未内嵌正文或图像；后续使用须另核底本、存佚情况与素材许可。"
+        ]
+      },
+      "locations": [
+        "kuaiji"
+      ],
+      "sources": [
+        "jinshu-080"
+      ]
+    },
+    {
+      "id": "yongxue-record",
+      "title": "咏雪与清谈（《晋书》所载）",
+      "authorId": "xie-daoyun",
+      "kind": "literary-record",
+      "summary": "《晋书》保存谢道韫以柳絮喻雪、讨论《毛诗》和参与清谈的材料，展示东晋知识女性的语言与思想活动。",
+      "text": null,
+      "background": "这些材料是史书所记言谈片段，不等于一部完整诗集。本包不补写失传作品，也不把才德叙事当成其生平的全部。",
+      "notes": [],
+      "questions": [],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "本包未内嵌正文或图像；后续使用须另核底本、存佚情况与素材许可。"
+        ]
+      },
+      "locations": [
+        "kuaiji"
+      ],
+      "sources": [
+        "jinshu-096"
+      ]
+    },
+    {
+      "id": "baopuzi",
+      "title": "抱朴子",
+      "authorId": "ge-hong",
+      "kind": "philosophical-work",
+      "summary": "《抱朴子》内外篇分别包含神仙、方术与政治社会评论等内容，可用于理解东晋宗教思想和知识结构的复杂性。",
+      "text": null,
+      "background": "《晋书·葛洪传》记其自号抱朴子、内外篇规模及其他医药方书。本包不将修仙、炼丹叙述改写成经过现代验证的科学成果。",
+      "notes": [
+        "古代方术、医药与宗教文本须置于各自知识语境，不作现代疗效承诺。"
+      ],
+      "questions": [],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "本包未内嵌正文或图像；后续使用须另核底本、存佚情况与素材许可。"
+        ]
+      },
+      "locations": [
+        "jurong",
+        "luofu"
+      ],
+      "sources": [
+        "jinshu-072"
+      ]
+    },
+    {
+      "id": "foguo-ji",
+      "title": "佛国记",
+      "authorId": "faxian",
+      "kind": "travel-record",
+      "summary": "法显以旅行经历记录陆路前往天竺和海路返回的过程，以及多地佛教与风土见闻，是研究跨地域交流的重要一手叙事。",
+      "text": null,
+      "background": "《佛国记》题署东晋沙门释法显撰，卷首及历代提要提示纪年、书名异同。本包保留弘始二年系年与其他考订之间的差异，不强造统一日期。",
+      "notes": [
+        "旅行记述需与其他文献互证，不把宗教神异或估计数字当作测绘结果。"
+      ],
+      "questions": [],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "本包未内嵌正文或图像；后续使用须另核底本、存佚情况与素材许可。"
+        ]
+      },
+      "locations": [
+        "changan",
+        "laoshan",
+        "jiankang"
+      ],
+      "sources": [
+        "foguo-ji"
+      ]
+    },
+    {
+      "id": "kumarajiva-yijing",
+      "title": "鸠摩罗什译经（《高僧传》所载）",
+      "authorId": "kumarajiva",
+      "kind": "translation-achievement",
+      "summary": "《高僧传》列《金刚波若》《法华》等译经，显示长安译场在汉语佛教文本与思想史中的重要作用。",
+      "text": null,
+      "background": "《高僧传》同时记录译经目录、译者合作与卒年异说。本包不复制经文全文，也不把三百余卷总数当作无争议的现存目录统计。",
+      "notes": [],
+      "questions": [],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "本包未内嵌正文或图像；后续使用须另核底本、存佚情况与素材许可。"
+        ]
+      },
+      "locations": [
+        "changan",
+        "qiuci"
+      ],
+      "sources": [
+        "gaoseng-02"
+      ]
+    },
+    {
+      "id": "gu-figure-painting",
+      "title": "顾恺之人物画（《晋书》所载）",
+      "authorId": "gu-kaizhi",
+      "kind": "achievement",
+      "summary": "《晋书》称顾恺之善丹青并记录其人物表现与当时评价，为东晋绘画史提供传记材料。",
+      "text": null,
+      "background": "本包只概括《晋书》所载艺术成就，不将后世摹本或传称作品直接标为顾恺之东晋真迹，也不复制现代博物馆图像。",
+      "notes": [],
+      "questions": [],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "本包未内嵌正文或图像；后续使用须另核底本、存佚情况与素材许可。"
+        ]
+      },
+      "locations": [
+        "wuxi",
+        "jiankang"
+      ],
+      "sources": [
+        "jinshu-092"
       ]
     }
   ],
@@ -233,6 +632,48 @@
       "url": "https://zh.wikisource.org/wiki/%E6%A1%83%E8%8A%B1%E6%BA%90%E8%A8%98",
       "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
       "note": "核对作者与原文，保留异文，不强定作年或真实村落位置。"
+    },
+    {
+      "id": "jinshu-080",
+      "title": "《晋书》卷八十·王羲之等传",
+      "url": "https://zh.wikisource.org/wiki/%E6%99%89%E6%9B%B8/%E5%8D%B7080",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对王羲之生平、年五十九、永和九年兰亭宴集与序文；具体生卒年另存异说。"
+    },
+    {
+      "id": "jinshu-096",
+      "title": "《晋书》卷九十六·列女传·王凝之妻谢道韫",
+      "url": "https://zh.wikisource.org/wiki/%E6%99%89%E6%9B%B8/%E5%8D%B7096",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对咏雪、诗义讨论、清谈、孙恩之乱及晚年会稽谈议；不虚构生卒与诗集。"
+    },
+    {
+      "id": "jinshu-072",
+      "title": "《晋书》卷七十二·郭璞、葛洪传",
+      "url": "https://zh.wikisource.org/wiki/%E6%99%89%E6%9B%B8/%E5%8D%B7072",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对葛洪籍贯、罗浮山著述、《抱朴子》内外篇、医药方书与年八十一。"
+    },
+    {
+      "id": "foguo-ji",
+      "title": "《佛国记》（释法显撰）",
+      "url": "https://zh.wikisource.org/wiki/%E4%BD%9B%E5%9C%8B%E8%A8%98",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对从长安出发、陆路与海路旅行、牢山归返及纪年、书名异文提示。"
+    },
+    {
+      "id": "gaoseng-02",
+      "title": "《梁高僧传》卷二·鸠摩罗什传",
+      "url": "https://zh.wikisource.org/zh-hans/%E6%A2%81%E9%AB%98%E5%83%A7%E5%82%B3/%E5%8D%B7%E4%BA%8C",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对龟兹家世、长安译经、《金刚波若》等目录，以及弘始十一年/义熙五年卒说和诸记不同。"
+    },
+    {
+      "id": "jinshu-092",
+      "title": "《晋书》卷九十二·文苑传·顾恺之",
+      "url": "https://zh.wikisource.org/wiki/%E6%99%89%E6%9B%B8/%E5%8D%B7092",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对顾恺之籍贯、博学善画、‘三绝’评价与年六十二；不据此确认存世作品归属。"
     }
   ]
 }

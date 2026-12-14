@@ -48,6 +48,50 @@
       ],
       "approximate": true,
       "note": "西晋后期重要都城地域；316 年事件标记不表示城池精确边界。"
+    },
+    {
+      "id": "wenxi",
+      "name": "河东闻喜",
+      "modernName": "今山西运城闻喜一带",
+      "coordinates": [
+        111.2,
+        35.35
+      ],
+      "approximate": true,
+      "note": "《晋书》记裴秀为河东闻喜人；坐标只作籍贯地域参照。"
+    },
+    {
+      "id": "chaona",
+      "name": "安定朝那",
+      "modernName": "今甘肃平凉相关地域（古城定位不强定）",
+      "coordinates": [
+        106.7,
+        35.5
+      ],
+      "approximate": true,
+      "note": "《晋书》记皇甫谧为安定朝那人；现代坐标只作宽泛地域示意，不替代故城考证。"
+    },
+    {
+      "id": "dunhuang",
+      "name": "敦煌",
+      "modernName": "今甘肃敦煌一带",
+      "coordinates": [
+        94.66,
+        40.14
+      ],
+      "approximate": true,
+      "note": "《高僧传》记竺法护世居敦煌并由此往来译经；不表示其全部旅行路线。"
+    },
+    {
+      "id": "mianchi",
+      "name": "渑池",
+      "modernName": "今河南渑池一带",
+      "coordinates": [
+        111.76,
+        34.76
+      ],
+      "approximate": true,
+      "note": "《高僧传》记竺法护东下至渑池卒；坐标只作县域地域参照。"
     }
   ],
   "events": [
@@ -119,6 +163,13 @@
       "works": [],
       "sources": [
         "jinshu-003"
+      ],
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "events": [
+        "western-jin-unification"
       ]
     },
     {
@@ -136,6 +187,143 @@
       "sources": [
         "jinshu-054",
         "author-luji"
+      ],
+      "categories": [
+        "文学",
+        "思想"
+      ],
+      "events": [
+        "eight-princes"
+      ]
+    },
+    {
+      "id": "pei-xiu",
+      "name": "裴秀",
+      "lifespan": "224—271（依《晋书》泰始七年薨、年四十八的传统口径）",
+      "roles": "西晋政治家、地图学家，字季彦",
+      "summary": "主持编绘《禹贡地域图》，其序讨论分率、准望等制图原则，强调地图需要比例、方位与道里等相互校正。原图已佚，不能把后世复原图当作裴秀原稿。",
+      "categories": [
+        "科学",
+        "政治"
+      ],
+      "locations": [
+        "wenxi",
+        "luoyang"
+      ],
+      "events": [],
+      "works": [
+        "yugong-diyu-tu"
+      ],
+      "sources": [
+        "jinshu-035"
+      ]
+    },
+    {
+      "id": "huangfu-mi",
+      "name": "皇甫谧",
+      "lifespan": "215—282（依《晋书》太康三年卒、年六十八的传统口径）",
+      "roles": "西晋学者、医学文献编纂者，字士安",
+      "summary": "一方面著述历史与隐逸传记，另一方面编纂针灸文献。《针灸甲乙经》宋校本序言显示其整理多部旧文，应理解为汇编整理而非凭空创作全部医学知识。",
+      "categories": [
+        "科学",
+        "思想",
+        "文学"
+      ],
+      "locations": [
+        "chaona"
+      ],
+      "events": [],
+      "works": [
+        "zhenjiu-jiayi-jing"
+      ],
+      "sources": [
+        "jinshu-051",
+        "zhenjiu-jiayi"
+      ]
+    },
+    {
+      "id": "wei-heng",
+      "name": "卫恒",
+      "lifespan": "生年不详—291（《晋书》记其在卫瓘遇害时同死；常见生年 252 不作定论）",
+      "roles": "西晋书法家、书学论著作者，字巨山",
+      "summary": "善草隶，撰《四体书势》论述古文、篆、隶、草等书体演变，为早期书学史重要材料；其家族在政治冲突中遇害，艺术贡献与政治遭遇应分开。",
+      "categories": [
+        "艺术",
+        "思想"
+      ],
+      "locations": [
+        "luoyang"
+      ],
+      "events": [],
+      "works": [
+        "si-ti-shu-shi"
+      ],
+      "sources": [
+        "jinshu-036"
+      ]
+    },
+    {
+      "id": "zuo-fen",
+      "name": "左芬（左棻）",
+      "lifespan": "约 3 世纪后期（生卒年不详；《晋书》记其于 272 年拜修仪）",
+      "roles": "西晋文学家、晋武帝贵嫔，《晋书》作左芬",
+      "summary": "少好学善缀文，泰始八年（272）拜修仪，奉诏作《离思赋》等。作品既服务宫廷，也书写与家庭隔绝的感受，不应只以容貌或妃嫔等级评价其文学价值。",
+      "categories": [
+        "女性",
+        "文学"
+      ],
+      "locations": [
+        "luoyang"
+      ],
+      "events": [],
+      "works": [
+        "li-si-fu"
+      ],
+      "sources": [
+        "jinshu-031"
+      ]
+    },
+    {
+      "id": "guo-xiang",
+      "name": "郭象",
+      "lifespan": "生年不详—312（《晋书》记永嘉末卒；生年不采用无确证的现代推算）",
+      "roles": "西晋思想家，字子玄",
+      "summary": "以清谈和《庄子》注闻名。《晋书》同时记载向秀注与郭象增改、承袭问题，故条目把文本贡献和归属争议并列，而不写成无争议的独立完成。",
+      "categories": [
+        "思想"
+      ],
+      "locations": [
+        "luoyang"
+      ],
+      "events": [],
+      "works": [
+        "zhuangzi-zhu"
+      ],
+      "sources": [
+        "jinshu-050"
+      ]
+    },
+    {
+      "id": "zhu-fahu",
+      "name": "竺法护",
+      "lifespan": "约 3—4 世纪（生卒年不详；《高僧传》记其于晋惠帝西奔后东下、至渑池卒，年七十八）",
+      "roles": "西晋译经僧，汉名法护，祖先为月支人",
+      "summary": "世居敦煌，曾游历西域并学习多种语言，后携梵本经敦煌至长安沿路传译。其经历显示佛教经典翻译依赖旅行、语言学习和笔受、详校等协作，而非孤立人物的一次完成。",
+      "categories": [
+        "跨文化交流",
+        "思想"
+      ],
+      "locations": [
+        "dunhuang",
+        "changan",
+        "mianchi"
+      ],
+      "events": [],
+      "works": [
+        "zhufahu-yijing"
+      ],
+      "sources": [
+        "gaoseng-01"
       ]
     }
   ],
@@ -166,6 +354,153 @@
       "sources": [
         "wenfu",
         "jinshu-054"
+      ]
+    },
+    {
+      "id": "yugong-diyu-tu",
+      "title": "禹贡地域图（原图已佚）",
+      "authorId": "pei-xiu",
+      "kind": "cartography",
+      "summary": "裴秀以《禹贡》等文献与当时地理知识编绘地图，其序是理解中国早期制图理论的重要材料。",
+      "text": null,
+      "background": "《晋书·裴秀传》载《禹贡地域图》十八篇及序文，原图未传世。本包只概述文献中的制图原则，不绘制冒充原图的复原图。",
+      "notes": [
+        "分率、准望等原则来自传载序文；具体图面内容不可凭空恢复。"
+      ],
+      "questions": [],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "本包未内嵌正文或图像；后续使用须另核底本、存佚情况与素材许可。"
+        ]
+      },
+      "locations": [
+        "luoyang",
+        "wenxi"
+      ],
+      "sources": [
+        "jinshu-035"
+      ]
+    },
+    {
+      "id": "zhenjiu-jiayi-jing",
+      "title": "针灸甲乙经",
+      "authorId": "huangfu-mi",
+      "kind": "medical-compilation",
+      "summary": "皇甫谧整理针灸与经脉相关旧文，使多种材料按类编排，是研究魏晋医学知识传承的重要文献。",
+      "text": null,
+      "background": "《晋书》核对皇甫谧生平，维基文库宋校本页面及其自序核对编纂方法与版本提示。页面保留后世校勘说明，本包不把宋校过程删去而冒充西晋原貌。",
+      "notes": [
+        "古代医书属于知识史材料，条目不提供现代诊疗建议。"
+      ],
+      "questions": [],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "本包未内嵌正文或图像；后续使用须另核底本、存佚情况与素材许可。"
+        ]
+      },
+      "locations": [
+        "chaona"
+      ],
+      "sources": [
+        "zhenjiu-jiayi",
+        "jinshu-051"
+      ]
+    },
+    {
+      "id": "si-ti-shu-shi",
+      "title": "四体书势",
+      "authorId": "wei-heng",
+      "kind": "calligraphy-theory",
+      "summary": "卫恒以书体演变和书写特点为中心论述文字与书法，为理解西晋书学观念提供直接材料。",
+      "text": null,
+      "background": "《晋书·卫瓘传》附载卫恒生平与《四体书势》文本。本包不复制全文，也不把后世碑帖图像冒充卫恒亲笔。",
+      "notes": [],
+      "questions": [],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "本包未内嵌正文或图像；后续使用须另核底本、存佚情况与素材许可。"
+        ]
+      },
+      "locations": [
+        "luoyang"
+      ],
+      "sources": [
+        "jinshu-036"
+      ]
+    },
+    {
+      "id": "li-si-fu",
+      "title": "离思赋",
+      "authorId": "zuo-fen",
+      "kind": "prose",
+      "summary": "左芬以宫廷生活与亲族隔绝为主题写作此赋，可用来讨论宫廷女性作者的文学表达及其制度环境。",
+      "text": null,
+      "background": "《晋书·后妃传》记泰始八年拜修仪并载奉诏作赋的语境。本包不复制全文，不把自述性文学表达等同于宫廷生活全部事实。",
+      "notes": [],
+      "questions": [],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "本包未内嵌正文或图像；后续使用须另核底本、存佚情况与素材许可。"
+        ]
+      },
+      "locations": [
+        "luoyang"
+      ],
+      "sources": [
+        "jinshu-031"
+      ]
+    },
+    {
+      "id": "zhuangzi-zhu",
+      "title": "庄子注（向秀、郭象传承与归属问题）",
+      "authorId": "guo-xiang",
+      "kind": "commentary",
+      "summary": "传统署郭象的《庄子注》是魏晋玄学重要文本，其形成与向秀旧注的关系也是思想史和文献学问题。",
+      "text": null,
+      "background": "《晋书·郭象传》明确叙述向秀旧注、郭象增改与承袭争议。本包保留这一复杂关系，不将现存文本简单宣称为郭象完全独立创作。",
+      "notes": [
+        "作品条目侧重归属问题，不以现代通行署名消除史料争议。"
+      ],
+      "questions": [],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "本包未内嵌正文或图像；后续使用须另核底本、存佚情况与素材许可。"
+        ]
+      },
+      "locations": [
+        "luoyang"
+      ],
+      "sources": [
+        "jinshu-050"
+      ]
+    },
+    {
+      "id": "zhufahu-yijing",
+      "title": "竺法护译经（《高僧传》所载）",
+      "authorId": "zhu-fahu",
+      "kind": "translation-achievement",
+      "summary": "《高僧传》记竺法护携梵本从敦煌至长安沿路传译，并列多部译经，体现跨语言合作与文本传播。",
+      "text": null,
+      "background": "僧传所载部数与书名属于该传目录口径，不与后世经录无差别合并。本包不虚构译本全文，也不采用其中的神异叙事证明历史事实。",
+      "notes": [],
+      "questions": [],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "本包未内嵌正文或图像；后续使用须另核底本、存佚情况与素材许可。"
+        ]
+      },
+      "locations": [
+        "dunhuang",
+        "changan"
+      ],
+      "sources": [
+        "gaoseng-01"
       ]
     }
   ],
@@ -211,6 +546,55 @@
       "url": "https://zh.wikisource.org/wiki/%E6%96%87%E8%B3%A6",
       "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
       "note": "核对作者、原文与“诗缘情而绮靡”；页面标示尚未完全校对，故仅提供概述和链接。"
+    },
+    {
+      "id": "jinshu-035",
+      "title": "《晋书》卷三十五·裴秀等传",
+      "url": "https://zh.wikisource.org/wiki/%E6%99%89%E6%9B%B8/%E5%8D%B7035",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对裴秀生平、泰始七年薨与年四十八、《禹贡地域图》十八篇及序中的制图原则。"
+    },
+    {
+      "id": "jinshu-051",
+      "title": "《晋书》卷五十一·皇甫谧等传",
+      "url": "https://zh.wikisource.org/wiki/%E6%99%89%E6%9B%B8/%E5%8D%B7051",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对皇甫谧籍贯、太康三年卒与年六十八，以及历史、隐逸类著述。"
+    },
+    {
+      "id": "zhenjiu-jiayi",
+      "title": "《针灸甲乙经》宋校本与皇甫谧序",
+      "url": "https://zh.wikisource.org/zh-hans/%E9%87%9D%E7%81%B8%E7%94%B2%E4%B9%99%E7%B6%93",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对作者、整理旧文的编纂方法及宋校、后世校勘提示；不把后世校文当作西晋原稿。"
+    },
+    {
+      "id": "jinshu-036",
+      "title": "《晋书》卷三十六·卫瓘、卫恒等传",
+      "url": "https://zh.wikisource.org/wiki/%E6%99%89%E6%9B%B8/%E5%8D%B7036",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对卫恒善草隶、《四体书势》文本及家族遇害背景。"
+    },
+    {
+      "id": "jinshu-031",
+      "title": "《晋书》卷三十一·后妃传·左贵嫔",
+      "url": "https://zh.wikisource.org/wiki/%E6%99%89%E6%9B%B8/%E5%8D%B7031",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对《晋书》作左芬、泰始八年拜修仪及《离思赋》的写作语境；不强定生卒年。"
+    },
+    {
+      "id": "jinshu-050",
+      "title": "《晋书》卷五十·郭象等传",
+      "url": "https://zh.wikisource.org/wiki/%E6%99%89%E6%9B%B8/%E5%8D%B7050",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对郭象清谈、永嘉末卒及向秀、郭象《庄子》注的承袭与归属问题。"
+    },
+    {
+      "id": "gaoseng-01",
+      "title": "《梁高僧传》卷一·竺昙摩罗刹（竺法护）传",
+      "url": "https://zh.wikisource.org/zh-hans/%E6%A2%81%E9%AB%98%E5%83%A7%E5%82%B3/%E5%8D%B7%E4%B8%80",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对竺法护月支家世、世居敦煌、西域学习、沿路传译、协作校订与渑池卒；神异内容不作事实依据。"
     }
   ]
 }
