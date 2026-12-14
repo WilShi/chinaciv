@@ -347,7 +347,9 @@ try {
   await desktop.evaluate(async names => { await Promise.all(names.map(name => window.__app.loadData(name))); }, productionNames);
   const publicData = [...new Set(responses.filter(row => row.label === "public-desktop" && row.url.includes("/nested/chinaciv/data/") && row.url.endsWith(".json") && row.status === 200)
     .map(row => new URL(row.url).pathname.split("/").at(-1)))].sort();
-  check("all 17 production JSON requests succeed from the unpacked public subpath", JSON.stringify(publicData) === JSON.stringify(productionNames.map(name => `${name}.json`).sort()), publicData);
+  const historyManifest = JSON.parse(await readFile(path.join(sourceTree, "web/data/history/manifest.json"), "utf8"));
+  const expectedPublicData = [...productionNames.map(name => `${name}.json`), "manifest.json", ...historyManifest.eras.map(id => `${id}.json`)].sort();
+  check("all core and history production JSON requests succeed from the unpacked public subpath", JSON.stringify(publicData) === JSON.stringify(expectedPublicData), publicData);
   check("public requests never assume the development web/source-tree path", responses.filter(row => row.label === "public-desktop")
     .every(row => new URL(row.url).pathname.startsWith("/nested/chinaciv/") && !new URL(row.url).pathname.includes("/web/")), responses.filter(row => row.label === "public-desktop").map(row => row.url));
 
