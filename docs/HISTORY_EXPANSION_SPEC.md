@@ -57,7 +57,7 @@
 
 ## 6. Gate G0：全局历史搜索与关联导航
 
-状态：in_review（本地验收通过，待 PR/main CI）
+状态：completed（PR #13 与 main CI 均通过，合并提交 f8b3fff）
 
 ### 需求目标
 
@@ -83,7 +83,7 @@
 
 ## 7. Gate G1：《诗经》与《唐诗三百首》底本全文库
 
-状态：pending（G0 完成后启动）
+状态：in_progress
 
 ### 需求目标
 
@@ -228,7 +228,8 @@
 
 | Gate | 状态 | 验收证据 |
 |---|---|---|
-| G0 全局搜索与关联导航 | in_review | search.js、aliases.json、history_search.test.mjs、history_search_acceptance.mjs；本地浏览器验收通过，待 PR/main CI |
+| G0 全局搜索与关联导航 | completed | PR #13，main CI 49332666344，合并提交 f8b3fff；全局索引、别名、筛选、键盘、移动端与无结果验收通过 |
+| G1 诗经与唐诗底本库 | in_progress | 底本与全文库建设中 |
 | G1 诗经与唐诗底本库 | pending | 未启动 |
 | G2 宋词、古文与史书名篇 | pending | 未启动 |
 | G3 事件情节与主题扩充 | pending | 未启动 |
