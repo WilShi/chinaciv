@@ -88,6 +88,21 @@ try {
   check("mobile history layout has no horizontal overflow", overflow === false);
   await writeFile(path.join(OUT, "history-mobile.png"), await mobile.screenshot({ type: "png" }));
   await mobile.close();
+  const fallback = await browser.newPage({ viewport: { width: 1100, height: 800 }, reducedMotion: "reduce" });
+  await fallback.addInitScript(() => {
+    Object.defineProperty(window, "speechSynthesis", { configurable: true, value: undefined });
+    Object.defineProperty(window, "SpeechSynthesisUtterance", { configurable: true, value: undefined });
+  });
+  await fallback.goto(base, { waitUntil: "networkidle" });
+  await fallback.waitForFunction(() => window.__app?.extensions?.length >= 5 && !document.getElementById("loading"));
+  await fallback.locator("#btn-history").click();
+  await selectEra(fallback, "tang");
+  await fallback.locator('[data-tab="works"]').click();
+  await fallback.locator('[data-work="jingyesi"]').click();
+  check("unsupported speech browsers disable reading and explain the fallback", await fallback.locator('[data-act="read"]').count() === 0
+    && (await fallback.locator(".history-audio button[disabled]").innerText()).includes("无可用朗读语音")
+    && (await fallback.locator(".history-reading").innerText()).includes("请换用支持中文语音的浏览器，或直接阅读原文"));
+  await fallback.close();
   check("history acceptance has no console errors or failed resources", errors.length === 0 && failedRequests.length === 0, { errors, failedRequests });
 } catch (error) { failure = String(error?.stack || error); console.error(failure); process.exitCode = 1; }
 finally {
