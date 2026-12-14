@@ -57,9 +57,10 @@ try {
   check("the poem text is the reviewed classroom version", (await page.locator("#history-lines").innerText()).includes("床前明月光") && (await page.locator("#history-lines").innerText()).includes("举头望明月"));
   check("poem background does not invent a fixed date or place", (await page.locator(".history-detail").innerText()).includes("作年、作地没有统一定论"));
   await page.locator('[data-act="read"]').click();
+  await page.waitForFunction(() => document.querySelector("#history-lines li.on") !== null, null, { timeout: 4000 });
+  check("line highlighting follows the spoken line", (await page.locator("#history-lines li.on").count()) >= 1);
   await page.waitForFunction(() => window.__spoken.length >= 2, null, { timeout: 4000 });
   check("reading uses speech synthesis with the original text", (await page.evaluate(() => window.__spoken.length)) >= 2 && (await page.evaluate(() => window.__spoken[0].text)).includes("床前明月光"), await page.evaluate(() => window.__spoken.map((u) => u.text)));
-  check("line highlighting follows the spoken line", (await page.locator("#history-lines li.on").count()) >= 1);
   await page.locator('[data-work="jiangjinjiu"]').click();
   await page.locator('[data-act="read"]').click();
   await page.waitForFunction(() => window.__spoken.some((u) => u.text.includes("枪进酒")), null, { timeout: 4000 });
