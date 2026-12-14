@@ -19,20 +19,22 @@ function injectCss() {
 export async function install(app) {
   await injectCss();
   const speech = createSpeech(), ambience = createAmbience();
-  const v = { data: null, era: null, eraIndex: 0, tab: "era", level: "child", peopleQuery: "", peopleCategory: "all", searchIndex: [], searchQuery: "", searchType: "all", searchEra: "all", searchActiveIndex: -1, searchResultId: null, eventId: null, personId: null, workId: null, dock: null, selectedLocationIds: new Set(), line: -1, error: null, speechError: speech.supported() ? null : "当前浏览器没有可用的朗读语音。请换用支持中文语音的浏览器，或直接阅读原文。" };
+  const v = { data: null, era: null, eraIndex: 0, tab: "era", level: "child", peopleQuery: "", peopleCategory: "all", libraryCollectionId: null, libraryWorkId: null, searchIndex: [], searchQuery: "", searchType: "all", searchEra: "all", searchActiveIndex: -1, searchResultId: null, eventId: null, personId: null, workId: null, dock: null, selectedLocationIds: new Set(), line: -1, error: null, speechError: speech.supported() ? null : "当前浏览器没有可用的朗读语音。请换用支持中文语音的浏览器，或直接阅读原文。" };
   const layer = createHistoryLayer(app, () => app.mode === MODE ? v : null);
   try {
     const aliases = await loadHistoryAliases();
     v.data = await loadHistoryData();
     v.searchIndex = createHistoryIndex(v.data, aliases);
     v.era = v.data.eras[0];
+    v.libraryCollectionId = v.data.literature?.[0]?.id || null;
     v.selectedLocationIds = new Set(v.era.locations.map((l) => l.id));
   } catch (error) { v.error = String(error?.message || error); }
 
-  const source = (id) => v.era.sources.find((s) => s.id === id);
+  const source = (id) => v.era.sources.find((s) => s.id === id) || v.data.literature?.flatMap((c) => c.sources).find((s) => s.id === id);
   const event = () => v.era.events.find((e) => e.id === v.eventId);
   const person = () => v.era.people.find((p) => p.id === v.personId);
   const work = () => v.era.works.find((w) => w.id === v.workId);
+  const currentWork = () => v.tab === "library" ? v.data.literature?.find((c) => c.id === v.libraryCollectionId)?.works.find((w) => w.id === v.libraryWorkId) : work();
   const author = (id) => v.era.people.find((p) => p.id === id);
   const sourceLinks = (ids) => '<ul class="history-sources">' + ids.map((id) => {
     const s = source(id);
@@ -116,6 +118,31 @@ export async function install(app) {
         + (w.reading?.notes?.length ? '<h4>朗读提示</h4><ul>' + w.reading.notes.map((n) => '<li>' + esc(n) + '</li>').join("") + '</ul>' : "")
         + '<h4>原文与来源</h4>' + sourceLinks(w.sources) + '</section>' : "");
   }
+  function selectLiteratureWork(collectionId, workId) {
+    speech.cancel(); v.line = -1; v.libraryCollectionId = collectionId; v.libraryWorkId = workId; v.tab = "library";
+    const w = currentWork();
+    if (w?.locations?.length && v.era.locations.some((l) => l.id === w.locations[0])) selectLocation(w.locations[0]); else renderAll();
+  }
+  const NOTE_LABELS = { edition: "底本", sourcePage: "固定底本页", variants: "异文", upstreamAnnotations: "原注", titleVariants: "题名异文", authorVariants: "署名异文", sourceRefs: "其他来源", otherSourceTemplates: "其他模板", collation: "互校", alternateText: "另本", source: "来源", similarity: "相似度", note: "说明", title: "题名", authorName: "作者", text: "原文", requestedCatalogLink: "目录链接" };
+  function noteValue(value, key = "") {
+    if (value == null || value === false || value === "") return "";
+    if (Array.isArray(value)) return value.length ? '<ul>' + value.map((v) => '<li>' + noteValue(v) + '</li>').join("") + '</ul>' : "";
+    if (typeof value === "object") return '<dl>' + Object.entries(value).map(([k, v]) => '<dt>' + esc(NOTE_LABELS[k] || k) + '</dt><dd>' + noteValue(v, k) + '</dd>').join("") + '</dl>';
+    if (key === "sourcePage" && /^https:\/\//.test(value)) return '<a href="' + esc(value) + '" target="_blank" rel="noopener">查看固定底本页</a>';
+    return esc(String(value));
+  }
+  function libraryBody() {
+    const collection = v.data.literature?.find((c) => c.id === v.libraryCollectionId);
+    if (!collection) return '<p class="history-muted">文库正在建设中。</p>';
+    const w = currentWork();
+    return '<div class="history-library-tools"><select id="history-library-collection" aria-label="选择文集">' + v.data.literature.map((c) => '<option value="' + c.id + '"' + (c.id === collection.id ? " selected" : "") + '>' + esc(c.title) + '（' + c.works.length + '）</option>').join("") + '</select><small>' + esc(collection.version) + '</small></div>'
+      + '<div class="history-cards">' + collection.works.map((x) => '<button type="button" class="history-card' + (v.libraryWorkId === x.id ? " on" : "") + '" data-literature-work="' + x.id + '"><b>' + esc(x.title) + '</b><span>' + esc(x.authorName || x.section || x.kind) + '</span><p>' + esc(x.summary) + '</p></button>').join("") + '</div>'
+      + (w ? '<section class="history-detail"><h3>' + esc(w.title) + '</h3><p>' + esc(w.summary) + '</p>' + readingMarkup(w)
+        + (w.background ? '<h4>背景与版本</h4><p>' + esc(w.background) + '</p>' : "")
+        + (w.notes ? '<h4>版本与校记</h4>' + noteValue(w.notes) : "")
+        + (w.questions?.length ? '<h4>想一想</h4><ol>' + w.questions.map((q) => '<li>' + esc(q) + '</li>').join("") + '</ol>' : "")
+        + '<h4>原文与来源</h4>' + sourceLinks(w.sources) + '</section>' : "");
+  }
   function searchBody() {
     const results = searchHistory(v.searchIndex, v.searchQuery, { type: v.searchType, era: v.searchEra });
     if (!results.length) return '<div class="history-no-results"><h3>当前知识库尚未收录</h3><p>未收录不代表这个人物、事件或事物不存在。这里不会自动生成未经核验的答案。</p><p>可以尝试更短的名称、别名，或切换类型与时代筛选。</p></div>';
@@ -124,7 +151,7 @@ export async function install(app) {
   function searchResultDetail() {
     const e = v.searchIndex.find((item) => item.id === v.searchResultId);
     if (!e) return "";
-    return '<section class="history-detail history-search-detail"><small>' + esc(e.typeLabel) + ' · ' + esc(e.eraName) + ' · ' + esc(e.dateLabel) + '</small><h3>' + esc(e.title) + '</h3><p>' + esc(e.summary) + '</p>' + (e.detail !== e.summary ? '<p>' + esc(e.detail) + '</p>' : '') + (e.sources.length ? '<h4>来源</h4>' + sourceLinks(e.sources) : '') + '</section>';
+    return '<section class="history-detail history-search-detail"><small>' + esc(e.typeLabel) + ' · ' + esc(e.eraName) + ' · ' + esc(e.dateLabel) + '</small><h3>' + esc(e.title) + '</h3>' + (e.authorName ? '<p><b>作者：</b>' + esc(e.authorName) + '</p>' : '') + (e.collectionTitle ? '<p><b>文集：</b>' + esc(e.collectionTitle) + '</p>' : '') + '<p>' + esc(e.summary) + '</p>' + (e.detail !== e.summary ? '<p>' + esc(e.detail) + '</p>' : '') + (e.sources.length ? '<h4>来源</h4>' + sourceLinks(e.sources) : '') + '</section>';
   }
   function openSearchResult(id) {
     const e = v.searchIndex.find((item) => item.id === id);
@@ -133,6 +160,7 @@ export async function install(app) {
     v.searchActiveIndex = -1; v.searchResultId = id;
     if (e.type === "person") selectPerson(e.refId);
     else if (e.type === "event") selectEvent(e.refId);
+    else if (e.type === "work" && e.collectionId) selectLiteratureWork(e.collectionId, e.refId.split(":").at(-1));
     else if (e.type === "work") selectWork(e.refId);
     else {
       v.tab = "era";
@@ -151,8 +179,8 @@ export async function install(app) {
   function renderDock() {
     if (!v.dock) return;
     if (v.error) { v.dock.innerHTML = '<div class="history-error"><h2>史料内容暂时无法加载</h2><p>' + esc(v.error) + '</p><p>为避免展示未核验内容，本模式已停止渲染。</p></div>'; return; }
-    const body = v.searchQuery.trim() ? searchBody() : (v.tab === "era" ? eraBody() : v.tab === "people" ? peopleBody() : v.tab === "works" ? worksBody() : sourcesBody());
-    const tabs = [["era", "时代"], ["people", "人物"], ["works", "作品"], ["sources", "来源"]];
+    const body = v.searchQuery.trim() ? searchBody() : (v.tab === "era" ? eraBody() : v.tab === "people" ? peopleBody() : v.tab === "works" ? worksBody() : v.tab === "library" ? libraryBody() : sourcesBody());
+    const tabs = [["era", "时代"], ["people", "人物"], ["works", "作品"], ...(v.data.literature?.length ? [["library", "文库"]] : []), ["sources", "来源"]];
     v.dock.innerHTML = '<header class="history-head"><div class="history-title"><b>文明长卷</b><span>' + esc(v.era.name) + ' · ' + esc(v.era.displayYears) + '</span></div>'
       + '<label class="history-timeline">时间轴<input id="history-timeline" type="range" min="0" max="' + (v.data.eras.length - 1) + '" step="1" value="' + v.eraIndex + '" aria-label="选择历史时代"' + (v.data.eras.length === 1 ? " disabled" : "") + '></label>'
       + '<div class="history-era-nav"><button type="button" class="history-btn history-btn-ghost" data-act="prev"' + (v.eraIndex === 0 ? " disabled" : "") + '>上一时代</button><button type="button" class="history-btn history-btn-ghost" data-act="next"' + (v.eraIndex === v.data.eras.length - 1 ? " disabled" : "") + '>下一时代</button></div>'
@@ -172,11 +200,12 @@ export async function install(app) {
     if (b.dataset.event) { selectEvent(b.dataset.event); return; }
     if (b.dataset.person) { selectPerson(b.dataset.person); return; }
     if (b.dataset.work) { selectWork(b.dataset.work); return; }
+    if (b.dataset.literatureWork) { selectLiteratureWork(v.libraryCollectionId, b.dataset.literatureWork); return; }
     if (b.dataset.level) { v.level = b.dataset.level; renderDock(); return; }
     switch (b.dataset.act) {
       case "prev": setEra(v.eraIndex - 1); break;
       case "next": setEra(v.eraIndex + 1); break;
-      case "read": speech.speak(work(), { onLine: (index) => { v.line = index; v.dock.querySelectorAll("#history-lines li").forEach((li) => li.classList.toggle("on", +li.dataset.line === index)); }, onError: (error) => { v.speechError = "朗读暂时失败（" + error + "）。请检查中文语音，或直接阅读原文。"; renderDock(); } }); renderDock(); break;
+      case "read": speech.speak(currentWork(), { onLine: (index) => { v.line = index; v.dock.querySelectorAll("#history-lines li").forEach((li) => li.classList.toggle("on", +li.dataset.line === index)); }, onError: (error) => { v.speechError = "朗读暂时失败（" + error + "）。请检查中文语音，或直接阅读原文。"; renderDock(); } }); renderDock(); break;
       case "pause": speech.pause(); renderDock(); break;
       case "resume": speech.resume(); renderDock(); break;
       case "cancel": speech.cancel(); v.line = -1; renderDock(); break;
@@ -188,6 +217,7 @@ export async function install(app) {
     if (e.target.id === "history-people-category") { v.peopleCategory = e.target.value; renderDock(); }
     if (e.target.id === "history-search-type") { v.searchType = e.target.value; v.searchActiveIndex = -1; renderDock(); }
     if (e.target.id === "history-search-era") { v.searchEra = e.target.value; v.searchActiveIndex = -1; renderDock(); }
+    if (e.target.id === "history-library-collection") { v.libraryCollectionId = e.target.value; v.libraryWorkId = null; speech.cancel(); renderDock(); }
   }
   function onDockInput(e) {
     if (!["history-people-search", "history-search"].includes(e.target.id)) return;

@@ -25,6 +25,9 @@
 .history-global-search input, .history-search-filters select { width: 100%; min-width: 0; background: #1d2630; color: #f8f0d8; border: 1px solid rgba(201,164,92,.4); border-radius: 6px; padding: 8px; font: inherit; font-size: 12px; }
 .history-search-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 .history-search-result small { display: block; margin-top: 6px; color: #a79f8c; }
+.history-library-tools { display: grid; gap: 6px; margin-bottom: 10px; }
+.history-library-tools select { background: #1d2630; color: #f8f0d8; border: 1px solid rgba(201,164,92,.35); border-radius: 6px; padding: 7px 8px; font: inherit; font-size: 12px; }
+.history-library-tools small { color: #a79f8c; }
 .history-search-meta { margin-bottom: 9px; color: #c8c0ad; font-size: 12px; }
 .history-no-results { padding: 14px; border: 1px solid rgba(201,164,92,.25); border-radius: 8px; background: rgba(201,164,92,.08); color: #d8cfb8; }
 .history-search-detail > small { color: #c9a45c; }
