@@ -69,6 +69,28 @@
       ],
       "approximate": true,
       "note": "杂剧的故事设定地点，不把它标记为某一起真实案件的已证实发生地。"
+    },
+    {
+      "id": "wuxing",
+      "name": "吴兴（湖州）",
+      "modernName": "今浙江湖州一带",
+      "coordinates": [
+        120.09,
+        30.89
+      ],
+      "approximate": true,
+      "note": "赵孟頫与管道昇相关故里地点，现代坐标仅作参照。"
+    },
+    {
+      "id": "changshu",
+      "name": "常熟",
+      "modernName": "今江苏常熟一带",
+      "coordinates": [
+        120.75,
+        31.65
+      ],
+      "approximate": true,
+      "note": "Britannica 所记黄公望出生地，现代坐标仅作参照。"
     }
   ],
   "events": [
@@ -104,7 +126,8 @@
         "linan"
       ],
       "people": [
-        "kublai-khan"
+        "kublai-khan",
+        "bayan"
       ],
       "sources": [
         "britannica-kublai",
@@ -129,6 +152,28 @@
         "britannica-yuan",
         "met-yuan"
       ]
+    },
+    {
+      "id": "shoushi-calendar",
+      "title": "授时历研制与颁行",
+      "dateLabel": "1280—1281 年（成历与开始通行分节点）",
+      "start": 1280,
+      "end": 1281,
+      "summary": "许衡、王恂、郭守敬等共同完成历法研制，随后颁行；观测、计算与集体分工缺一不可。",
+      "detail": "《元史》卷一百六十四记王恂以算术主持、荐许衡并与郭守敬等改历，也保留本纪、历志与列传记述颁行时间的差异。",
+      "locations": [
+        "dadu"
+      ],
+      "people": [
+        "guo-shoujing",
+        "wang-xun",
+        "xu-heng"
+      ],
+      "sources": [
+        "standrews-guo",
+        "yuanshi-164",
+        "yuanshi-052"
+      ]
     }
   ],
   "people": [
@@ -145,6 +190,15 @@
       "sources": [
         "britannica-kublai",
         "yuanshi-007"
+      ],
+      "categories": [
+        "政治",
+        "军事",
+        "跨文化交流"
+      ],
+      "events": [
+        "dayuan-proclaimed",
+        "yuan-southern-song-end"
       ]
     },
     {
@@ -164,6 +218,14 @@
         "standrews-guo",
         "yuanshi-164",
         "yuanshi-052"
+      ],
+      "categories": [
+        "科学",
+        "技术",
+        "水利"
+      ],
+      "events": [
+        "shoushi-calendar"
       ]
     },
     {
@@ -181,6 +243,212 @@
       "sources": [
         "britannica-guan",
         "wikisource-doue"
+      ],
+      "categories": [
+        "文学",
+        "艺术"
+      ],
+      "events": []
+    },
+    {
+      "id": "zhao-mengfu",
+      "name": "赵孟頫",
+      "lifespan": "1254—1322",
+      "roles": "元代书画家、官员",
+      "summary": "以书画实践影响文人艺术传统，同时曾仕元；对其政治选择的评价不应抹杀或替代对具体作品与书风的分析。",
+      "locations": [
+        "wuxing",
+        "dadu"
+      ],
+      "events": [],
+      "works": [
+        "twin-pines-level-distance"
+      ],
+      "categories": [
+        "艺术",
+        "政治"
+      ],
+      "sources": [
+        "britannica-zhao-mengfu"
+      ]
+    },
+    {
+      "id": "huang-gongwang",
+      "name": "黄公望",
+      "lifespan": "1269—1354",
+      "roles": "元代山水画家",
+      "summary": "作为后世所称元四家之一，以山水和《富春山居图》影响后世绘画；画史地位与作品递藏、真伪问题应分开讨论。",
+      "locations": [
+        "changshu"
+      ],
+      "events": [],
+      "works": [
+        "dwelling-fuchun"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "sources": [
+        "britannica-huang-gongwang"
+      ]
+    },
+    {
+      "id": "guan-daosheng",
+      "name": "管道昇",
+      "lifespan": "1262—1319",
+      "roles": "元代女性书画家、诗人",
+      "summary": "以墨竹、书法和诗文著称，故宫《竹石》提供作品归属与材质证据；不将其仅写成赵孟頫的附属人物。",
+      "locations": [
+        "wuxing"
+      ],
+      "events": [],
+      "works": [
+        "guan-bamboo-rocks"
+      ],
+      "categories": [
+        "女性",
+        "艺术",
+        "文学"
+      ],
+      "sources": [
+        "encyclopedia-guan",
+        "npm-guan-bamboo"
+      ]
+    },
+    {
+      "id": "ma-zhiyuan",
+      "name": "马致远",
+      "lifespan": "约 1250—约 1321",
+      "roles": "元代杂剧与散曲作家",
+      "summary": "从事杂剧、散曲创作，《汉宫秋》等作品影响后世戏曲；生平资料有限，生卒年只采用学术页面的约年口径。",
+      "locations": [
+        "dadu"
+      ],
+      "events": [],
+      "works": [
+        "han-gong-qiu"
+      ],
+      "categories": [
+        "文学",
+        "艺术"
+      ],
+      "sources": [
+        "cuhk-ma-zhiyuan"
+      ]
+    },
+    {
+      "id": "marco-polo",
+      "name": "马可·波罗",
+      "lifespan": "约 1254—1324",
+      "roles": "威尼斯商人、旅行叙述者",
+      "summary": "其亚洲旅行与《马可·波罗游记》成为欧洲认识元代中国及交通网络的重要文本；书中叙述、转述与后世接受须分层。",
+      "locations": [
+        "dadu"
+      ],
+      "events": [],
+      "works": [
+        "travels-marco-polo"
+      ],
+      "categories": [
+        "跨文化交流",
+        "文学"
+      ],
+      "sources": [
+        "britannica-marco-polo"
+      ]
+    },
+    {
+      "id": "xu-heng",
+      "name": "许衡",
+      "lifespan": "1209—1281",
+      "roles": "元代思想家、教育与制度参与者",
+      "summary": "在忽必烈朝廷传播理学并参与教育、官制与历法工作；其思想贡献与政治实践不能用单一‘汉化’框架概括。",
+      "locations": [
+        "dadu"
+      ],
+      "events": [
+        "shoushi-calendar"
+      ],
+      "works": [
+        "shoushi-li"
+      ],
+      "categories": [
+        "思想",
+        "政治",
+        "科学"
+      ],
+      "sources": [
+        "britannica-xu-heng",
+        "yuanshi-158"
+      ]
+    },
+    {
+      "id": "wang-xun",
+      "name": "王恂",
+      "lifespan": "1235—1281（《元史》传统年龄口径换算）",
+      "roles": "元代数学家、天文历法官员",
+      "summary": "以算术参与并主持改历，荐许衡并与郭守敬等共同研制《授时历》；不将团队历法成果归于郭守敬一人。",
+      "locations": [
+        "dadu"
+      ],
+      "events": [
+        "shoushi-calendar"
+      ],
+      "works": [
+        "shoushi-li"
+      ],
+      "categories": [
+        "科学",
+        "数学",
+        "教育"
+      ],
+      "sources": [
+        "yuanshi-164"
+      ]
+    },
+    {
+      "id": "bayan",
+      "name": "伯颜",
+      "lifespan": "约 1236—1295（《元史》记卒年五十九）",
+      "roles": "元代将领与政治人物",
+      "summary": "统领对宋军事行动并进入临安，其后仍参与北方军政；对其记载须区分战争征服、行政接收与《元史》的赞颂。",
+      "locations": [
+        "linan",
+        "dadu"
+      ],
+      "events": [
+        "yuan-southern-song-end"
+      ],
+      "works": [],
+      "categories": [
+        "军事",
+        "政治",
+        "跨文化交流"
+      ],
+      "sources": [
+        "yuanshi-127"
+      ]
+    },
+    {
+      "id": "zhu-shijie",
+      "name": "朱世杰",
+      "lifespan": "约 1260—约 1320（依著作年代推定）",
+      "roles": "元代数学家",
+      "summary": "《算学启蒙》《四元玉鉴》涉及方程与多元方法，并在朝鲜、日本流传；生卒年仅据著作年代推定，不写成确年。",
+      "locations": [
+        "dadu"
+      ],
+      "events": [],
+      "works": [
+        "siyuan-yujian"
+      ],
+      "categories": [
+        "科学",
+        "数学",
+        "跨文化交流"
+      ],
+      "sources": [
+        "mactutor-zhu-shijie"
       ]
     }
   ],
@@ -224,6 +492,103 @@
       "sources": [
         "britannica-guan",
         "wikisource-doue"
+      ]
+    },
+    {
+      "id": "twin-pines-level-distance",
+      "title": "双松平远图",
+      "authorId": "zhao-mengfu",
+      "kind": "painting",
+      "summary": "归于赵孟頫名下的山水作品，以双松和平远构图展示其文人画实践。",
+      "text": null,
+      "background": "Britannica 页面标明约 1310 年及大都会艺术博物馆藏；本包不复制图片，也不把作品风格概述替代正式藏品著录。",
+      "questions": [],
+      "locations": [
+        "dadu"
+      ],
+      "sources": [
+        "britannica-zhao-mengfu"
+      ]
+    },
+    {
+      "id": "dwelling-fuchun",
+      "title": "富春山居图",
+      "authorId": "huang-gongwang",
+      "kind": "painting",
+      "summary": "黄公望晚年山水长卷，后世分藏与临摹历史亦是理解其影响的一部分。",
+      "text": null,
+      "background": "Britannica 核对 1347—1350 年创作及国立故宫博物院藏信息；不复制图片或将后世临摹本混同原作。",
+      "questions": [],
+      "locations": [
+        "changshu"
+      ],
+      "sources": [
+        "britannica-huang-gongwang"
+      ]
+    },
+    {
+      "id": "guan-bamboo-rocks",
+      "title": "竹石",
+      "authorId": "guan-daosheng",
+      "kind": "painting",
+      "summary": "故宫著录为元代管道昇所作的纸本墨画轴，呈现其墨竹艺术。",
+      "text": null,
+      "background": "故宫藏品页提供作者、尺寸、纸本及印记信息；页面同时保留董其昌题跋中的归属讨论，不把题跋当作现代鉴定结论。",
+      "questions": [],
+      "locations": [
+        "wuxing"
+      ],
+      "sources": [
+        "npm-guan-bamboo",
+        "encyclopedia-guan"
+      ]
+    },
+    {
+      "id": "han-gong-qiu",
+      "title": "汉宫秋",
+      "authorId": "ma-zhiyuan",
+      "kind": "drama",
+      "summary": "马致远杂剧代表作之一，以汉代故事组织历史想象与舞台抒情。",
+      "text": null,
+      "background": "香港中文大学 Renditions 作者页列出 The Sorrows of Han 英译，可复核作品归属；剧情不作为汉代史事档案。",
+      "questions": [],
+      "locations": [
+        "dadu"
+      ],
+      "sources": [
+        "cuhk-ma-zhiyuan"
+      ]
+    },
+    {
+      "id": "travels-marco-polo",
+      "title": "马可·波罗游记",
+      "authorId": "marco-polo",
+      "kind": "document",
+      "summary": "由马可·波罗旅行叙述形成的旅行文学经典，记录欧亚交通与元代中国见闻。",
+      "text": null,
+      "background": "Britannica 记其约 1254—1324、1271—1295 年旅行及在中国居留背景；本包不将书中全部内容写成均经现代证实的亲历事实。",
+      "questions": [],
+      "locations": [
+        "dadu"
+      ],
+      "sources": [
+        "britannica-marco-polo"
+      ]
+    },
+    {
+      "id": "siyuan-yujian",
+      "title": "四元玉鉴",
+      "authorId": "zhu-shijie",
+      "kind": "document",
+      "summary": "朱世杰于 1303 年刊行的数学著作，以四元方法处理多方程问题。",
+      "text": null,
+      "background": "MacTutor 明确给出 1303 年、书名及朱世杰生卒仅依著作年代推定的限制；不将约年写成确年。",
+      "questions": [],
+      "locations": [
+        "dadu"
+      ],
+      "sources": [
+        "mactutor-zhu-shijie"
       ]
     }
   ],
@@ -297,6 +662,76 @@
       "url": "https://zh.wikisource.org/wiki/%E7%AB%87%E5%A8%A5%E5%86%A4",
       "license": "古籍原文公有领域；编辑贡献按其站点许可，现代整理与译文不复制",
       "note": "关汉卿作者归属、楚州故事设定及杂剧文本复核。"
+    },
+    {
+      "id": "britannica-zhao-mengfu",
+      "title": "Britannica · Zhao Mengfu",
+      "url": "https://www.britannica.com/biography/Zhao-Mengfu",
+      "license": "仅作事实核对与链接，不复制文章、现代译文或页面生成内容",
+      "note": "已读：1254—1322、吴兴、文人书画与《双松平远图》。"
+    },
+    {
+      "id": "britannica-huang-gongwang",
+      "title": "Britannica · Huang Gongwang",
+      "url": "https://www.britannica.com/biography/Huang-Gongwang",
+      "license": "仅作事实核对与链接，不复制文章、现代译文或页面生成内容",
+      "note": "已读：1269—1354、常熟、元四家与《富春山居图》。"
+    },
+    {
+      "id": "encyclopedia-guan",
+      "title": "Encyclopedia.com · Guan Daosheng (1262–1319)",
+      "url": "https://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/guan-daosheng-1262-1319",
+      "license": "仅作事实核对与链接，不复制文章、现代译文或页面生成内容",
+      "note": "已读：1262—1319、吴兴、墨竹与书画贡献；采用 Women in World History 条目口径。"
+    },
+    {
+      "id": "npm-guan-bamboo",
+      "title": "国立故宫博物院 · 元管道昇竹石轴",
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/483?dep=P",
+      "license": "藏品文字依页面标示使用；此处仅作事实核对与链接，不复制影像",
+      "note": "已读：作者、纸本、尺寸、印记与董其昌题跋；仅作作品核对。"
+    },
+    {
+      "id": "cuhk-ma-zhiyuan",
+      "title": "CUHK Renditions · Ma Zhiyuan",
+      "url": "https://www.cuhk.edu.hk/rct/renditions/authors/mazy.html",
+      "license": "仅作事实核对与链接，不复制文章、现代译文或页面生成内容",
+      "note": "已读：约 1250—约 1321、大都、杂剧散曲与 The Sorrows of Han。"
+    },
+    {
+      "id": "britannica-marco-polo",
+      "title": "Britannica · Marco Polo",
+      "url": "https://www.britannica.com/biography/Marco-Polo",
+      "license": "仅作事实核对与链接，不复制文章、现代译文或页面生成内容",
+      "note": "已读：约 1254—1324、1271—1295 旅行、在中国居留与游记。"
+    },
+    {
+      "id": "britannica-xu-heng",
+      "title": "Britannica · Xu Heng",
+      "url": "https://www.britannica.com/biography/Xu-Heng",
+      "license": "仅作事实核对与链接，不复制文章、现代译文或页面生成内容",
+      "note": "已读：1209—1281、忽必烈朝廷、理学与教育。"
+    },
+    {
+      "id": "yuanshi-158",
+      "title": "《元史》卷一百五十八·许衡传",
+      "url": "https://zh.wikisource.org/wiki/%E5%85%83%E5%8F%B2/%E5%8D%B7158",
+      "license": "古籍原文公有领域；编辑贡献按站点许可",
+      "note": "已读：许衡籍贯、泰和九年生、教育官制与学术活动。"
+    },
+    {
+      "id": "yuanshi-127",
+      "title": "《元史》卷一百二十七·伯颜传",
+      "url": "https://zh.wikisource.org/wiki/%E5%85%83%E5%8F%B2/%E5%8D%B7127",
+      "license": "古籍原文公有领域；编辑贡献按站点许可",
+      "note": "已读：八邻部、伐宋入临安、北方军政与卒年五十九。"
+    },
+    {
+      "id": "mactutor-zhu-shijie",
+      "title": "MacTutor · Zhu Shijie",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Zhu_Shijie/",
+      "license": "仅作事实核对与链接，不复制文章、现代译文或页面生成内容",
+      "note": "已读：约 1260—约 1320、1299《算学启蒙》、1303《四元玉鉴》及朝鲜日本流传。"
     }
   ]
 }
