@@ -19,6 +19,8 @@ function entityFor(era, type, row, aliases) {
     tags: row.categories || row.tags || [], sources: row.sources || [],
     certainty: row.certainty || certaintyOf([row.lifespan, summary, row.background].join(" ")),
     refId: row.id,
+    collectionId: row.collectionId || null,
+    collectionTitle: row.collectionTitle || null,
   };
 }
 export function createHistoryIndex(data, aliases = {}) {
@@ -31,6 +33,12 @@ export function createHistoryIndex(data, aliases = {}) {
     }
     for (const place of era.locations || []) {
       entities.push(entityFor(era, "place", { ...place, summary: place.note || place.modernName, sources: place.sources || [] }, aliases));
+    }
+  }
+  for (const collection of data.literature || []) {
+    for (const work of collection.works || []) {
+      const era = (data.eras || []).find((item) => item.id === work.eraId) || { id: work.eraId || collection.id, name: collection.title, displayYears: collection.title, summary: { child: collection.title } };
+      entities.push(entityFor(era, "work", { ...work, id: collection.id + ":" + work.id, collectionId: collection.id, collectionTitle: collection.title }, aliases));
     }
   }
   return entities;

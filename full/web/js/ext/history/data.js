@@ -56,6 +56,7 @@ export function validatePeopleCoverage(data, requiredPeople = {}) {
   }
   return errors;
 }
+import { loadLiteratureCollections } from "./literature.js";
 export async function loadHistoryAliases(url = "data/history/aliases.json") {
   const response = await fetch(url, { cache: "no-cache" });
   if (!response.ok) throw new Error("history aliases unavailable: " + response.status);
@@ -70,7 +71,7 @@ export async function loadHistoryData(url = "data/history/manifest.json") {
     if (!response.ok) throw new Error("history era unavailable: " + id + " (" + response.status + ")");
     return response.json();
   }));
-  const data = { version: 1, eras }, errors = validateHistoryData(data);
+  const data = { version: 1, eras, literature: await loadLiteratureCollections(manifest.literature || []) }, errors = validateHistoryData(data);
   if (manifest.requiredEras) {
     const present = new Set(eras.map((era) => era.id));
     for (const id of manifest.requiredEras) if (!present.has(id)) errors.push("required era missing: " + id);
