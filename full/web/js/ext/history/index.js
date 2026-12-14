@@ -19,7 +19,7 @@ export async function install(app) {
   await injectCss();
   const speech = createSpeech(), ambience = createAmbience();
   const v = { data: null, era: null, eraIndex: 0, tab: "era", level: "child", eventId: null, personId: null, workId: null, dock: null, selectedLocationIds: new Set(), line: -1, error: null };
-  const layer = createHistoryLayer(app, () => v);
+  const layer = createHistoryLayer(app, () => app.mode === MODE ? v : null);
   try {
     v.data = await loadHistoryData();
     v.era = v.data.eras[0];

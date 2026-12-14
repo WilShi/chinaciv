@@ -59,6 +59,9 @@ try {
   const count = await page.locator(".history-sources a").count();
   check("the Tang package exposes many verifiable sources", count >= 25, { count });
   await writeFile(path.join(OUT, "history-desktop.png"), await page.screenshot({ type: "png" }));
+  await page.locator("#btn-history").click();
+  await page.waitForTimeout(250);
+  check("leaving history hides its dock and restores the visualization mode", (await page.evaluate(() => window.__app.mode)) === null && (await page.locator(".app-dock-right").evaluate((el) => el.hidden)) === true);
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
   mobile.on("pageerror", (e) => errors.push(String(e)));
   mobile.on("response", (r) => { if (r.status() >= 400) failedRequests.push(r.status() + " " + r.url()); });
