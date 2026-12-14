@@ -51,8 +51,15 @@ try {
   await page.locator('[data-level="adult"]').click();
   check("adult reading has substantive different context", (await page.locator(".history-summary").innerText()).includes("结构变化"));
   await page.locator('[data-tab="people"]').click();
+  await page.locator("#history-people-search").fill("李白");
+  check("people search narrows the directory by name", (await page.locator("[data-person]").count()) === 1);
+  await page.locator("#history-people-search").fill("");
+  await page.locator("#history-people-category").selectOption({ label: "文学" });
+  check("people category filter keeps the literary figures", (await page.locator("[data-person]").count()) === 7, await page.evaluate(() => ({ count: document.querySelectorAll("[data-person]").length, query: document.querySelector("#history-people-search")?.value, category: document.querySelector("#history-people-category")?.value, names: [...document.querySelectorAll("[data-person] b")].map((n) => n.textContent) })));
+  await page.locator("#history-people-category").selectOption("all");
   await page.locator('[data-person="libai"]').click();
   check("Li Bai's disputed biography is not presented as settled", (await page.locator(".history-detail").innerText()).includes("出生地有碎叶、江油等不同说法"));
+  await writeFile(path.join(OUT, "history-people.png"), await page.screenshot({ type: "png" }));
   await page.locator('[data-work="jingyesi"]').click();
   check("the poem text is the reviewed classroom version", (await page.locator("#history-lines").innerText()).includes("床前明月光") && (await page.locator("#history-lines").innerText()).includes("举头望明月"));
   check("poem background does not invent a fixed date or place", (await page.locator(".history-detail").innerText()).includes("作年、作地没有统一定论"));

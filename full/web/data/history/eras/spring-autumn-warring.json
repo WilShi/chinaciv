@@ -58,6 +58,105 @@
       ],
       "approximate": true,
       "note": "只作战国秦的地理参照，不表示秦国或前221年后帝国的精确边界。"
+    },
+    {
+      "id": "qi-region",
+      "name": "齐（管仲活动区域参照）",
+      "modernName": "今山东淄博临淄一带",
+      "coordinates": [
+        118.05,
+        36.82
+      ],
+      "approximate": true,
+      "note": "《史记》管仲相齐叙事的宽区域参照，不表示齐国边界或其全部施政地点。"
+    },
+    {
+      "id": "wu-region",
+      "name": "吴（孙武文献关联地）",
+      "modernName": "今江苏南部、苏州一带作宽区域参照",
+      "coordinates": [
+        120.58,
+        31.3
+      ],
+      "approximate": true,
+      "note": "《史记》记孙武以兵法见吴王阖闾；只表示吴国政治关联，不是孙武出生地或精确活动轨迹。"
+    },
+    {
+      "id": "meng-region",
+      "name": "蒙（庄子传记关联的宽区域）",
+      "modernName": "今豫东一带作非精确参照",
+      "coordinates": [
+        115.15,
+        34.65
+      ],
+      "approximate": true,
+      "note": "汉代传记推定庄子为蒙人，今地对应难以由文本直接确认；此点不是出生地证明或活动范围。"
+    },
+    {
+      "id": "zou-region",
+      "name": "邹（孟子文献关联地）",
+      "modernName": "今山东邹城一带",
+      "coordinates": [
+        116.97,
+        35.4
+      ],
+      "approximate": true,
+      "note": "SEP记孟子据说出生于邹，今山东境内；地点只作传统生平关联，不表示邹国精确边界。"
+    },
+    {
+      "id": "wei-region",
+      "name": "卫（《载驰》文献关联地）",
+      "modernName": "今河南淇县及豫北宽区域",
+      "coordinates": [
+        114.2,
+        35.6
+      ],
+      "approximate": true,
+      "note": "《左传》卫难与《载驰》叙事的宽区域参照，不是许穆夫人出生证明或行程路线。"
+    },
+    {
+      "id": "chu-laozi",
+      "name": "楚（老子文献关联的宽区域）",
+      "modernName": "《史记》楚人叙事的非精确区域参照，不定现代出生点",
+      "coordinates": [
+        114.3,
+        32.4
+      ],
+      "approximate": true,
+      "note": "SEP引《史记》称老子为楚人，同时说明籍贯与今地对应有争议；坐标只作楚地非精确参照，不表示楚国边界或出生地。"
+    },
+    {
+      "id": "dujiangyan",
+      "name": "都江堰",
+      "modernName": "今四川成都都江堰市一带",
+      "coordinates": [
+        103.62,
+        31
+      ],
+      "approximate": true,
+      "note": "UNESCO遗产及《史记》蜀守冰水利叙事的现代区域参照，不表示战国工程全部范围。"
+    },
+    {
+      "id": "quyi-region",
+      "name": "屈邑／秭归（大英百科地理对应）",
+      "modernName": "今湖北宜昌秭归一带",
+      "coordinates": [
+        110.98,
+        30.83
+      ],
+      "approximate": true,
+      "note": "大英百科将屈原出生地Quyi对应为今湖北秭归；只作传统生平地理参照，不表示楚国边界或放逐路线。"
+    },
+    {
+      "id": "zenghouyi-tomb",
+      "name": "曾侯乙墓（擂鼓墩）",
+      "modernName": "今湖北随州擂鼓墩一带",
+      "coordinates": [
+        113.38,
+        31.72
+      ],
+      "approximate": true,
+      "note": "湖北省博物馆所记编钟出土地点的宽区域参照，不表示曾国疆域或墓区精确边界。"
     }
   ],
   "events": [
@@ -93,11 +192,17 @@
       ],
       "people": [
         "kongzi",
-        "mozi"
+        "mozi",
+        "laozi",
+        "zhuangzi",
+        "mengzi"
       ],
       "sources": [
         "sep-confucius",
-        "sep-mohism"
+        "sep-mohism",
+        "sep-laozi",
+        "sep-zhuangzi",
+        "sep-mencius"
       ]
     },
     {
@@ -115,6 +220,123 @@
       "sources": [
         "britannica-warring",
         "britannica-zhou"
+      ]
+    },
+    {
+      "id": "guanzhong-qi-reform",
+      "title": "管仲相齐与政治经济实践",
+      "dateLabel": "春秋时期；改革与政策并非一年完成",
+      "summary": "《史记·管晏列传》记管仲相齐后发展财货流通、富国富民与军事，并以因势利导处理诸侯关系。",
+      "detail": "条目概括其政治经济实践，不将《管子》全部篇章视为管仲个人亲笔，也不把齐国强盛解释为单一人物的即时效果。",
+      "locations": [
+        "qi-region"
+      ],
+      "people": [
+        "guan-zhong"
+      ],
+      "sources": [
+        "shiji-62"
+      ]
+    },
+    {
+      "id": "sunwu-bingfa-tradition",
+      "title": "孙武与《孙子兵法》的作者及成书问题",
+      "dateLabel": "人物传统在春秋末期；文本有战国早期成书说",
+      "summary": "《史记》记孙武以兵法见吴王阖闾，大英百科称其为《孙子兵法》的传世作者，并提示文本更可能形成于战国早期。",
+      "detail": "人物和文本必须分层：条目讨论孙武的军事思想传统，不把十三篇直接认定为孙武一人一次写定，也不复述训练故事中的戏剧化细节。",
+      "locations": [
+        "wu-region"
+      ],
+      "people": [
+        "sun-wu"
+      ],
+      "sources": [
+        "shiji-65",
+        "britannica-sunzi"
+      ]
+    },
+    {
+      "id": "xumu-zaichi-tradition",
+      "title": "许穆夫人赋《载驰》",
+      "dateLabel": "前660年卫难之后（《左传》叙事）",
+      "summary": "《左传·闵公二年》明确记‘许穆夫人赋《载驰》’，《诗经》保存这首诗，呈现卫难背景下的忧思、判断与行动表达。",
+      "detail": "这是早期文献中的作者归属，比后世增补的婚姻劝谏、具体卒年等故事更可核；条目不采用‘世界第一’等无法统一比较的荣誉性断言。",
+      "locations": [
+        "wei-region"
+      ],
+      "people": [
+        "xu-mu-furen"
+      ],
+      "sources": [
+        "zuozhuan-min",
+        "shijing-zaichi"
+      ]
+    },
+    {
+      "id": "youyu-qin-rong",
+      "title": "由余与晋、戎、秦之间的人才流动",
+      "dateLabel": "秦缪公时期（《史记》叙事）",
+      "summary": "《史记·秦本纪》记由余祖先自晋入戎、本人能晋言，受戎王派遣观秦，后又进入秦缪公的政治谋划。",
+      "detail": "条目将其作为跨地域、跨政治共同体交流的案例，同时保留司马迁借对话比较不同治理方式的文学构造，不给由余强加单一现代民族身份。",
+      "locations": [
+        "qin-region"
+      ],
+      "people": [
+        "you-yu"
+      ],
+      "sources": [
+        "shiji-5"
+      ]
+    },
+    {
+      "id": "dujiangyan-li-bing",
+      "title": "李冰与都江堰水利传统",
+      "dateLabel": "战国晚期至前3世纪（文献与遗产综合口径）",
+      "summary": "《史记·河渠书》记蜀守冰治理沫水、在成都穿二江，UNESCO则确认都江堰灌溉系统始于前3世纪并长期发挥分水与灌溉作用。",
+      "detail": "古籍只写‘蜀守冰’，后世文献补全李冰传记；条目聚焦水利治理，不把现存工程的每一处设施都归为李冰个人一次设计建成。",
+      "locations": [
+        "dujiangyan"
+      ],
+      "people": [
+        "li-bing"
+      ],
+      "sources": [
+        "shiji-29",
+        "unesco-dujiangyan"
+      ]
+    },
+    {
+      "id": "quyuan-chuci-tradition",
+      "title": "屈原与《楚辞》文学传统",
+      "dateLabel": "战国；约前339—前278为大英百科生卒口径",
+      "summary": "《史记》记屈原仕楚、政治失意与作《离骚》的传统，大英百科概述其诗歌影响，同时指出《楚辞》中部分作品应归于后来作者。",
+      "detail": "条目以文学传统与作者问题为中心，不把整部《楚辞》都署为屈原亲笔，也不把端午习俗当成证明每段生平的独立材料。",
+      "locations": [
+        "quyi-region"
+      ],
+      "people": [
+        "qu-yuan"
+      ],
+      "sources": [
+        "shiji-84",
+        "britannica-quyuan"
+      ]
+    },
+    {
+      "id": "zenghouyi-bianzhong",
+      "title": "曾侯乙墓与编钟的礼乐、工艺和乐律",
+      "dateLabel": "战国早期；镈钟纪年通常对应前433年",
+      "summary": "湖北省博物馆记曾侯乙编钟65件、3755字铭文及双音、乐律信息，文物部门又据镈钟铭文说明楚惠王赠器与前433年的关系。",
+      "detail": "曾侯乙是墓主和器物铭名人物，不是整套编钟的匿名铸造者。条目以礼乐赞助、艺术工艺与乐律知识为贡献关联，不把器物技术成就全部归为个人发明。",
+      "locations": [
+        "zenghouyi-tomb"
+      ],
+      "people": [
+        "zeng-hou-yi"
+      ],
+      "sources": [
+        "hubei-zenghouyi",
+        "baoji-zenghouyi"
       ]
     }
   ],
@@ -134,6 +356,10 @@
       "sources": [
         "sep-confucius",
         "wikisource-lunyu-xueer"
+      ],
+      "categories": [
+        "思想",
+        "教育"
       ]
     },
     {
@@ -151,6 +377,229 @@
       "sources": [
         "sep-mohism",
         "wikisource-mozi-jianai"
+      ],
+      "categories": [
+        "思想",
+        "科学",
+        "军事"
+      ]
+    },
+    {
+      "id": "guan-zhong",
+      "name": "管仲",
+      "lifespan": "生卒年不详；春秋时期齐国政治家",
+      "roles": "《史记》所记齐桓公相与政治经济实践者",
+      "summary": "《管晏列传》记其相齐后重视财货流通、富国与强兵，并善于把局势转化为外交与政治成果。条目聚焦施政与诸侯关系，不把《管子》全书直接归为管仲一人所写。",
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "locations": [
+        "qi-region"
+      ],
+      "events": [
+        "guanzhong-qi-reform"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-62"
+      ]
+    },
+    {
+      "id": "sun-wu",
+      "name": "孙武",
+      "lifespan": "生卒年不详；大英百科以约前5世纪活跃为口径",
+      "roles": "《史记》所记军事人物；《孙子兵法》的传世作者",
+      "summary": "其军事思想传统强调战略、信息与灵活用兵。《史记》记其见吴王阖闾，大英百科则提示《孙子兵法》更可能形成于战国早期，因此人物活动与文本成书不能简单写成同一年。",
+      "categories": [
+        "军事",
+        "思想"
+      ],
+      "locations": [
+        "wu-region"
+      ],
+      "events": [
+        "sunwu-bingfa-tradition"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-65",
+        "britannica-sunzi"
+      ]
+    },
+    {
+      "id": "laozi",
+      "name": "老子（老聃／李耳的传统合称）",
+      "lifespan": "生卒年不详；传统上视为孔子年长的同代人，人物身份与年代有争议",
+      "roles": "道家思想传统核心人物；《老子》的传世作者",
+      "summary": "《史记》传记将其记为楚人、周廷守藏史，SEP同时说明出生、姓名及传记可靠性均有争论。《老子》围绕道、德与政治秩序展开，文本传承和出土写本显示其并非可简单核验的一次性个人定稿。",
+      "categories": [
+        "思想",
+        "文学"
+      ],
+      "locations": [
+        "chu-laozi"
+      ],
+      "events": [
+        "hundred-schools"
+      ],
+      "works": [],
+      "sources": [
+        "sep-laozi"
+      ]
+    },
+    {
+      "id": "xu-mu-furen",
+      "name": "许穆夫人",
+      "lifespan": "生卒年不详；前7世纪，与《左传》所记前660年卫难相关",
+      "roles": "卫国出身、许穆公夫人；《左传》所记《载驰》作者",
+      "summary": "《左传·闵公二年》记‘许穆夫人赋《载驰》’，使她成为早期有明确文本归属线索的女性诗人。《载驰》保存对卫难的忧思与求援表达；后世增补的出生年、卒年和传奇情节不作为确定事实。",
+      "categories": [
+        "文学",
+        "女性"
+      ],
+      "locations": [
+        "wei-region"
+      ],
+      "events": [
+        "xumu-zaichi-tradition"
+      ],
+      "works": [],
+      "sources": [
+        "zuozhuan-min",
+        "shijing-zaichi"
+      ]
+    },
+    {
+      "id": "you-yu",
+      "name": "由余",
+      "lifespan": "生卒年不详；春秋时期，与秦缪公叙事相关",
+      "roles": "《史记》所记往来晋、戎、秦的政治人物",
+      "summary": "《秦本纪》记其祖先自晋入戎、本人能晋言，受戎王派遣观秦，后来参与秦的谋划。其经历可用于讨论人才流动与跨政治共同体交流；治理对话有史书构造，不强加现代民族身份。",
+      "categories": [
+        "政治",
+        "军事",
+        "跨文化交流"
+      ],
+      "locations": [
+        "qin-region"
+      ],
+      "events": [
+        "youyu-qin-rong"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-5"
+      ]
+    },
+    {
+      "id": "li-bing",
+      "name": "李冰（《史记》称蜀守冰）",
+      "lifespan": "生卒年不详；战国晚期至前3世纪水利传统人物",
+      "roles": "秦蜀郡守；都江堰水利传统的关联人物",
+      "summary": "《河渠书》记蜀守冰治理沫水、穿二江成都，UNESCO确认都江堰始于前3世纪并长期灌溉成都平原。条目肯定水利治理贡献，同时区分古代创始叙事与后世持续改建，不把现存工程全部归为一人建成。",
+      "categories": [
+        "政治",
+        "科学"
+      ],
+      "locations": [
+        "dujiangyan"
+      ],
+      "events": [
+        "dujiangyan-li-bing"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-29",
+        "unesco-dujiangyan"
+      ]
+    },
+    {
+      "id": "qu-yuan",
+      "name": "屈原",
+      "lifespan": "约前339—前278（大英百科口径；传统年表有异）",
+      "roles": "战国时期楚国政治人物与诗人",
+      "summary": "《史记》记其仕楚、政治失意与《离骚》创作传统，其作品以丰富意象和抒情方式深刻影响后世文学。《楚辞》包含后人作品，不能把整部文集都归为屈原亲笔；条目也不以节俗代替生平证据。",
+      "categories": [
+        "文学",
+        "政治"
+      ],
+      "locations": [
+        "quyi-region"
+      ],
+      "events": [
+        "quyuan-chuci-tradition"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-84",
+        "britannica-quyuan"
+      ]
+    },
+    {
+      "id": "zhuangzi",
+      "name": "庄子（庄周）",
+      "lifespan": "生卒年不详；约前4世纪后半叶活跃（SEP口径）",
+      "roles": "战国思想与文学传统的核心人物",
+      "summary": "《庄子》以寓言、对话和语言思辨反思固化的是非与人生路径。SEP指出其生平细节难以由外证确认，内篇归属也仍是研究假说，因此条目同时呈现思想影响和文本层累，不将全书视为一人一时写成。",
+      "categories": [
+        "思想",
+        "文学"
+      ],
+      "locations": [
+        "meng-region"
+      ],
+      "events": [
+        "hundred-schools"
+      ],
+      "works": [],
+      "sources": [
+        "sep-zhuangzi"
+      ]
+    },
+    {
+      "id": "mengzi",
+      "name": "孟子（孟轲）",
+      "lifespan": "传统前372—前289；现代研究有前移约20年的意见（SEP注6）",
+      "roles": "战国儒家思想家与政治论辩者",
+      "summary": "《孟子》围绕性善、德性培养、政治义务与民生展开论辩。SEP采用前4世纪定位并记录传统生卒年的争议，条目保留两种口径，不把书中每次会面和对话都当成现代意义的实录。",
+      "categories": [
+        "思想",
+        "政治"
+      ],
+      "locations": [
+        "zou-region"
+      ],
+      "events": [
+        "hundred-schools"
+      ],
+      "works": [],
+      "sources": [
+        "sep-mencius",
+        "sep-mencius-notes"
+      ]
+    },
+    {
+      "id": "zeng-hou-yi",
+      "name": "曾侯乙",
+      "lifespan": "生年不详；约前433年去世（镈钟纪年参照）",
+      "roles": "战国早期曾国君主；曾侯乙墓墓主",
+      "summary": "其墓葬出土的65件编钟保存双音演奏、3755字标音与乐律铭文，为研究礼乐、铸造和音乐知识提供核心证据。贡献关联在礼乐赞助与遗物所呈现的文化成就，不把编钟设计或铸造直接说成曾侯乙本人完成。",
+      "categories": [
+        "政治",
+        "艺术",
+        "科学"
+      ],
+      "locations": [
+        "zenghouyi-tomb"
+      ],
+      "events": [
+        "zenghouyi-bianzhong"
+      ],
+      "works": [],
+      "sources": [
+        "hubei-zenghouyi",
+        "baoji-zenghouyi"
       ]
     }
   ],
@@ -263,6 +712,118 @@
       "url": "https://zh.wikisource.org/wiki/%E5%A2%A8%E5%AD%90/%E5%85%BC%E6%84%9B%E4%B8%8A",
       "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；短句按公有领域使用",
       "note": "“若使天下兼相爱，爱人若爱其身”原文；用于文本核对而非证明单句作者。"
+    },
+    {
+      "id": "shiji-5",
+      "title": "《史记》卷五·秦本纪（维基文库点校转录）",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7005",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅作核对与链接",
+      "note": "由余祖先自晋入戎、能晋言、观秦及参与秦缪公政治谋划；属于汉代史书叙事。"
+    },
+    {
+      "id": "shiji-29",
+      "title": "《史记》卷二十九·河渠书（维基文库点校转录）",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7029",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅作核对与链接",
+      "note": "‘蜀守冰’治理沫水、穿二江成都及灌溉舟行之利；不据此把现存工程全部归为一次建成。"
+    },
+    {
+      "id": "shiji-62",
+      "title": "《史记》卷六十二·管晏列传（维基文库点校转录）",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7062",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅作核对与链接",
+      "note": "管仲相齐、通货积财、富国强兵与因势利导的政治实践；不等于《管子》全书作者证明。"
+    },
+    {
+      "id": "shiji-65",
+      "title": "《史记》卷六十五·孙子吴起列传（维基文库点校转录）",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7065",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅作核对与链接",
+      "note": "孙武以兵法见吴王阖闾及十三篇叙事；训练故事不作逐字实录。"
+    },
+    {
+      "id": "shiji-84",
+      "title": "《史记》卷八十四·屈原贾生列传（维基文库点校转录）",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7084",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅作核对与链接",
+      "note": "屈原仕楚、政治失意及《离骚》创作传统；属于汉代传记，不代替逐篇作者研究。"
+    },
+    {
+      "id": "sep-laozi",
+      "title": "Stanford Encyclopedia of Philosophy · Laozi",
+      "url": "https://plato.stanford.edu/entries/laozi/",
+      "license": "仅作事实核对、转述与链接，不复制全文；正文依 SEP 版权条款",
+      "note": "《史记》所记楚人、周守藏史及孔子同代传统；同时核对姓名、籍贯、人物身份和文本传承的争议。"
+    },
+    {
+      "id": "sep-zhuangzi",
+      "title": "Stanford Encyclopedia of Philosophy · Zhuangzi",
+      "url": "https://plato.stanford.edu/entries/zhuangzi/",
+      "license": "仅作事实核对、转述与链接，不复制全文；正文依 SEP 版权条款",
+      "note": "约前4世纪后半叶活跃、蒙人传记线索、语言与思想贡献，以及内篇和全书归属的不确定性。"
+    },
+    {
+      "id": "sep-mencius",
+      "title": "Stanford Encyclopedia of Philosophy · Mencius",
+      "url": "https://plato.stanford.edu/entries/mencius/",
+      "license": "仅作事实核对、转述与链接，不复制全文；正文依 SEP 版权条款",
+      "note": "前4世纪儒家思想家、邹国生平线索、性善与德性培养等思想。"
+    },
+    {
+      "id": "sep-mencius-notes",
+      "title": "Stanford Encyclopedia of Philosophy · Mencius, note 6",
+      "url": "https://plato.stanford.edu/entries/mencius/notes.html",
+      "license": "仅作事实核对、转述与链接，不复制全文；正文依 SEP 版权条款",
+      "note": "传统前372—前289，以及部分现代研究将生平提前约20年的不同意见。"
+    },
+    {
+      "id": "britannica-sunzi",
+      "title": "Britannica · Sun Tzu",
+      "url": "https://www.britannica.com/biography/Sunzi",
+      "license": "仅作事实核对、转述与出版方链接，不复制文章或图片",
+      "note": "约前5世纪活跃、《孙子兵法》传世作者及更可能战国早期成书的限定；只采用署名正文。"
+    },
+    {
+      "id": "britannica-quyuan",
+      "title": "Britannica · Qu Yuan",
+      "url": "https://www.britannica.com/biography/Qu-Yuan",
+      "license": "仅作事实核对、转述与出版方链接，不复制文章或图片",
+      "note": "约前339—前278、秭归地理对应、诗歌影响与《楚辞》部分作品为后人所作的限定；只采用署名正文。"
+    },
+    {
+      "id": "zuozhuan-min",
+      "title": "《春秋左氏传·闵公》（维基文库转录）",
+      "url": "https://zh.wikisource.org/wiki/%E6%98%A5%E7%A7%8B%E5%B7%A6%E6%B0%8F%E5%82%B3/%E9%96%94%E5%85%AC",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅作核对与链接",
+      "note": "闵公二年卫难、‘许穆夫人赋《载驰》’与齐侯戍曹；不用于补写无依据的精确生卒年。"
+    },
+    {
+      "id": "shijing-zaichi",
+      "title": "《诗经·鄘风·载驰》（维基文库转录）",
+      "url": "https://zh.wikisource.org/wiki/%E8%A9%A9%E7%B6%93/%E8%BC%89%E9%A6%B3",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅作核对与链接",
+      "note": "《载驰》原文中的归唁卫侯、忧思与控于大邦等表达；作者归属另由《左传》核对。"
+    },
+    {
+      "id": "unesco-dujiangyan",
+      "title": "UNESCO World Heritage Centre · Mount Qingcheng and the Dujiangyan Irrigation System",
+      "url": "https://whc.unesco.org/en/list/1001/",
+      "license": "遗产说明正文依页面标为 CC BY-SA IGO 3.0；本包转述并署名链接，不复制图片",
+      "note": "都江堰系统始于前3世纪及岷江分水、成都平原灌溉功能。"
+    },
+    {
+      "id": "hubei-zenghouyi",
+      "title": "湖北省博物馆 · 曾侯乙编钟",
+      "url": "https://www.hbww.org.cn/zgzb/p/4695.html",
+      "license": "仅作事实核对、转述与博物馆链接，不复制网页或图片",
+      "note": "1978年随州曾侯乙墓出土、战国早期、65件、3755字铭文、双音与乐律信息。"
+    },
+    {
+      "id": "baoji-zenghouyi",
+      "title": "宝鸡市文物局 · 首批禁止出国（境）展览文物——曾侯乙编钟",
+      "url": "https://wwj.baoji.gov.cn/zzzb/wbwy/202503/t20250313_1127774.html",
+      "license": "仅作事实核对、转述与政府机构链接，不复制网页或图片",
+      "note": "‘曾侯乙乍持用终’铭文、楚惠王赠镈钟及在位第56年对应前433年的断代依据。"
     }
   ]
 }

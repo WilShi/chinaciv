@@ -37,7 +37,8 @@ try {
     check(id + ": child and adult explanations are substantively different", child !== adult && adult.length > 20);
     check(id + ": at least two events are available", (await page.locator("[data-event]").count()) >= 2);
     await page.locator('[data-tab="people"]').click();
-    check(id + ": at least two people are available", (await page.locator("[data-person]").count()) >= 2);
+    const peopleCount = await page.locator("[data-person]").count(), peopleTarget = manifest.requiredPeople?.[id] || 2;
+    check(id + ": the required core people directory is available", peopleCount >= peopleTarget, { peopleCount, peopleTarget });
     await page.locator('[data-tab="works"]').click();
     check(id + ": at least one work, document or archaeological result is available", (await page.locator("[data-work]").count()) >= 1);
     if (era.map.src !== "schematic") {

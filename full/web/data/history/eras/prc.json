@@ -48,6 +48,138 @@
       ],
       "approximate": true,
       "note": "袁隆平长期工作与逝世地点，现代坐标仅作参照。"
+    },
+    {
+      "id": "shaoshan",
+      "name": "韶山",
+      "modernName": "今湖南韶山",
+      "coordinates": [
+        112.53,
+        27.92
+      ],
+      "approximate": true,
+      "note": "毛泽东出生地。现代坐标仅作参照。"
+    },
+    {
+      "id": "huaian",
+      "name": "淮安",
+      "modernName": "今江苏淮安",
+      "coordinates": [
+        119.02,
+        33.61
+      ],
+      "approximate": true,
+      "note": "周恩来出生地。现代坐标仅作参照。"
+    },
+    {
+      "id": "guangan",
+      "name": "广安",
+      "modernName": "今四川广安",
+      "coordinates": [
+        106.63,
+        30.46
+      ],
+      "approximate": true,
+      "note": "邓小平出生地。现代坐标仅作参照。"
+    },
+    {
+      "id": "huaining",
+      "name": "怀宁",
+      "modernName": "今安徽怀宁",
+      "coordinates": [
+        116.63,
+        30.83
+      ],
+      "approximate": true,
+      "note": "邓稼先出生地。现代坐标仅作参照。"
+    },
+    {
+      "id": "huanggang",
+      "name": "黄冈",
+      "modernName": "今湖北黄冈",
+      "coordinates": [
+        114.87,
+        30.45
+      ],
+      "approximate": true,
+      "note": "李四光出生地。现代坐标仅作参照。"
+    },
+    {
+      "id": "jintan",
+      "name": "金坛",
+      "modernName": "今江苏常州金坛",
+      "coordinates": [
+        119.56,
+        31.72
+      ],
+      "approximate": true,
+      "note": "华罗庚出生地。现代坐标仅作参照。"
+    },
+    {
+      "id": "xiamen",
+      "name": "厦门",
+      "modernName": "今福建厦门",
+      "coordinates": [
+        118.09,
+        24.48
+      ],
+      "approximate": true,
+      "note": "林巧稚出生地。现代坐标仅作参照。"
+    },
+    {
+      "id": "ningbo",
+      "name": "宁波",
+      "modernName": "今浙江宁波",
+      "coordinates": [
+        121.55,
+        29.88
+      ],
+      "approximate": true,
+      "note": "屠呦呦出生地。现代坐标仅作参照。"
+    },
+    {
+      "id": "pingtang",
+      "name": "平塘",
+      "modernName": "今贵州平塘",
+      "coordinates": [
+        107.32,
+        25.83
+      ],
+      "approximate": true,
+      "note": "FAST 所在地。现代坐标仅作参照。"
+    },
+    {
+      "id": "fuzhou",
+      "name": "福州",
+      "modernName": "今福建福州",
+      "coordinates": [
+        119.3,
+        26.08
+      ],
+      "approximate": true,
+      "note": "冰心出生地。现代坐标仅作参照。"
+    },
+    {
+      "id": "shexian",
+      "name": "歙县",
+      "modernName": "今安徽歙县",
+      "coordinates": [
+        118.43,
+        29.86
+      ],
+      "approximate": true,
+      "note": "陶行知出生地。现代坐标仅作参照。"
+    },
+    {
+      "id": "wangcheng",
+      "name": "望城",
+      "modernName": "今湖南望城",
+      "coordinates": [
+        112.82,
+        28.37
+      ],
+      "approximate": true,
+      "note": "雷锋出生地。现代坐标仅作参照。"
     }
   ],
   "events": [
@@ -62,7 +194,10 @@
       "locations": [
         "beijing"
       ],
-      "people": [],
+      "people": [
+        "mao-zedong",
+        "zhou-enlai"
+      ],
       "sources": [
         "forestry-1949",
         "yantian-1949"
@@ -79,7 +214,9 @@
       "locations": [
         "beijing"
       ],
-      "people": [],
+      "people": [
+        "deng-xiaoping"
+      ],
       "sources": [
         "nopss-reform"
       ]
@@ -101,6 +238,10 @@
       ],
       "sources": [
         "cas-qian"
+      ],
+      "categories": [
+        "科学",
+        "航天"
       ]
     },
     {
@@ -117,6 +258,259 @@
       ],
       "sources": [
         "people-yuan"
+      ],
+      "categories": [
+        "科学",
+        "农业"
+      ]
+    },
+    {
+      "id": "mao-zedong",
+      "name": "毛泽东",
+      "lifespan": "1893—1976",
+      "roles": "中华人民共和国主要缔造者之一",
+      "categories": [
+        "政治",
+        "革命"
+      ],
+      "summary": "毛泽东是中国革命和中华人民共和国成立的重要人物，其历史作用需要结合革命、建国及此后的政治社会变化具体研究。",
+      "locations": [
+        "shaoshan",
+        "beijing"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-mao"
+      ]
+    },
+    {
+      "id": "zhou-enlai",
+      "name": "周恩来",
+      "lifespan": "1898—1976",
+      "roles": "政治家、外交家",
+      "categories": [
+        "政治",
+        "外交"
+      ],
+      "summary": "周恩来长期参与中国政治与外交工作，1949年后担任政府重要职务，内政与外交经历需要分阶段理解。",
+      "locations": [
+        "huaian",
+        "beijing"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-zhou"
+      ]
+    },
+    {
+      "id": "deng-xiaoping",
+      "name": "邓小平",
+      "lifespan": "1904—1997",
+      "roles": "政治人物、改革开放重要推动者",
+      "categories": [
+        "政治",
+        "改革"
+      ],
+      "summary": "邓小平与改革开放进程密切相关，改革政策、经济变化和不同群体的体验需要结合具体阶段分析。",
+      "locations": [
+        "guangan",
+        "beijing"
+      ],
+      "works": [
+        "truth-standard"
+      ],
+      "sources": [
+        "britannica-deng"
+      ]
+    },
+    {
+      "id": "deng-jiaxian",
+      "name": "邓稼先",
+      "lifespan": "1924—1986",
+      "roles": "核物理学家、“两弹一星”功勋奖章获得者",
+      "categories": [
+        "科学",
+        "核物理"
+      ],
+      "summary": "邓稼先参与中国核武器理论研究，个人贡献应与科研团队和工程体系一起理解。",
+      "locations": [
+        "huaining",
+        "beijing"
+      ],
+      "works": [
+        "two-bombs-one-satellite"
+      ],
+      "sources": [
+        "sastind-dengjiaxian"
+      ]
+    },
+    {
+      "id": "li-siguang",
+      "name": "李四光",
+      "lifespan": "1889—1971",
+      "roles": "地质学家、地质教育家",
+      "categories": [
+        "科学",
+        "地质"
+      ],
+      "summary": "李四光是中国地质力学的重要创立者之一，参与地质研究、教育和新中国地质工作。",
+      "locations": [
+        "huanggang",
+        "beijing"
+      ],
+      "works": [],
+      "sources": [
+        "cas-li-siguang"
+      ]
+    },
+    {
+      "id": "hua-luogeng",
+      "name": "华罗庚",
+      "lifespan": "1910—1985",
+      "roles": "数学家",
+      "categories": [
+        "科学",
+        "数学"
+      ],
+      "summary": "华罗庚在解析数论等领域有重要贡献，并参与数学研究、教育和应用推广，自学经历不等于无需基础教育。",
+      "locations": [
+        "jintan",
+        "beijing"
+      ],
+      "works": [],
+      "sources": [
+        "amss-hua"
+      ]
+    },
+    {
+      "id": "lin-qiaozhi",
+      "name": "林巧稚",
+      "lifespan": "1901—1983",
+      "roles": "医学家、医学教育家",
+      "categories": [
+        "医学",
+        "教育"
+      ],
+      "summary": "林巧稚是中国现代妇产科学的重要开拓者之一，也是新中国第一位女学部委员，长期结合临床与妇幼健康教育。",
+      "locations": [
+        "xiamen",
+        "beijing"
+      ],
+      "works": [],
+      "sources": [
+        "cctv-linqiaozhi"
+      ]
+    },
+    {
+      "id": "tu-youyou",
+      "name": "屠呦呦",
+      "lifespan": "1930—",
+      "roles": "药学家、2015年诺贝尔生理学或医学奖获得者",
+      "categories": [
+        "科学",
+        "医学"
+      ],
+      "summary": "屠呦呦因青蒿素及其抗疟作用获得诺贝尔奖，研究同时利用传统医药文献、现代实验方法和团队工作。",
+      "locations": [
+        "ningbo",
+        "beijing"
+      ],
+      "works": [],
+      "sources": [
+        "nobel-tu"
+      ]
+    },
+    {
+      "id": "nan-rendong",
+      "name": "南仁东",
+      "lifespan": "1945—2017",
+      "roles": "天文学家、FAST工程主要推动者",
+      "categories": [
+        "科学",
+        "天文"
+      ],
+      "summary": "南仁东长期推动FAST的选址、论证和建设，大科学工程也依赖大量科研、工程人员与当地支持。",
+      "locations": [
+        "pingtang",
+        "beijing"
+      ],
+      "works": [],
+      "sources": [
+        "cas-nan"
+      ]
+    },
+    {
+      "id": "lao-she",
+      "name": "老舍",
+      "lifespan": "1899—1966",
+      "roles": "小说家、剧作家，原名舒庆春",
+      "categories": [
+        "文学",
+        "戏剧"
+      ],
+      "summary": "老舍以《骆驼祥子》《四世同堂》《茶馆》等作品描绘城市、社会与普通人的命运。",
+      "locations": [
+        "beijing"
+      ],
+      "works": [],
+      "sources": [
+        "chinawriter-laoshe"
+      ]
+    },
+    {
+      "id": "bing-xin",
+      "name": "冰心",
+      "lifespan": "1900—1999",
+      "roles": "作家、翻译家、儿童文学作家，原名谢婉莹",
+      "categories": [
+        "文学",
+        "儿童文学",
+        "翻译"
+      ],
+      "summary": "冰心创作诗歌、散文、小说和儿童文学作品，也从事翻译与社会活动。",
+      "locations": [
+        "fuzhou",
+        "beijing"
+      ],
+      "works": [],
+      "sources": [
+        "beijing-bingxin"
+      ]
+    },
+    {
+      "id": "tao-xingzhi",
+      "name": "陶行知",
+      "lifespan": "1891—1946",
+      "roles": "教育家",
+      "categories": [
+        "教育",
+        "社会"
+      ],
+      "summary": "陶行知提出“生活即教育”等教育思想，关注大众教育和实践，不能只记口号而忽略当时的教育条件。",
+      "locations": [
+        "shexian"
+      ],
+      "works": [],
+      "sources": [
+        "seu-tao"
+      ]
+    },
+    {
+      "id": "lei-feng",
+      "name": "雷锋",
+      "lifespan": "1940—1962",
+      "roles": "军人、社会榜样人物",
+      "categories": [
+        "社会",
+        "军人"
+      ],
+      "summary": "雷锋的生平与助人为乐事迹后来被广泛传播，学习时应区分个人经历、历史记录和后世纪念叙事。",
+      "locations": [
+        "wangcheng"
+      ],
+      "works": [],
+      "sources": [
+        "bjdj-leifeng"
       ]
     }
   ],
@@ -199,6 +593,97 @@
       "url": "https://paper.people.com.cn/zgjjzk/html/2021-05/30/content_3054906.htm",
       "license": "仅作事实核对与链接，不复制文章",
       "note": "袁隆平生平、杂交水稻研究及共和国勋章。"
+    },
+    {
+      "id": "britannica-mao",
+      "title": "Britannica · Mao Zedong",
+      "url": "https://www.britannica.com/biography/Mao-Zedong/0",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "毛泽东生卒年与政治经历。"
+    },
+    {
+      "id": "britannica-zhou",
+      "title": "Britannica · Zhou Enlai",
+      "url": "https://www.britannica.com/biography/Zhou-Enlai",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "周恩来生卒年与政治外交经历。"
+    },
+    {
+      "id": "britannica-deng",
+      "title": "Britannica · Deng Xiaoping",
+      "url": "https://www.britannica.com/biography/Deng-Xiaoping/0",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "邓小平生平与改革开放。"
+    },
+    {
+      "id": "sastind-dengjiaxian",
+      "title": "国家国防科技工业局·百年巨匠——邓稼先",
+      "url": "https://www.sastind.gov.cn/n10086200/n10086361/n10561063/n10561078/c10562672/content.html",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "邓稼先生平与核物理贡献。"
+    },
+    {
+      "id": "cas-li-siguang",
+      "title": "中国科学院南京地质古生物研究所·李四光院士",
+      "url": "https://www.nigpas.cas.cn/sq70/na/202106/t20210601_6058706.html",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "李四光生平、地质研究与教育。"
+    },
+    {
+      "id": "amss-hua",
+      "title": "中国科学院数学与系统科学研究院·华罗庚",
+      "url": "https://amss.cas.cn/ryszl/hlg/rwjs",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "华罗庚生卒年、数学研究与自学经历。"
+    },
+    {
+      "id": "cctv-linqiaozhi",
+      "title": "央视网·林巧稚：一生献给妇女儿童健康事业",
+      "url": "https://people.cctv.com/2019/09/23/ARTIot7fWDqbHJQTR2TN13zY190923.shtml",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "林巧稚生平、妇产科学与医学教育。"
+    },
+    {
+      "id": "nobel-tu",
+      "title": "NobelPrize.org · Tu Youyou Facts",
+      "url": "https://www.nobelprize.org/prizes/medicine/2015/tu/facts",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "屠呦呦出生信息与2015年诺贝尔奖。"
+    },
+    {
+      "id": "cas-nan",
+      "title": "中国科学院·追忆“时代楷模”南仁东",
+      "url": "https://www.cas.cn/zt/rwzt/mhnrd/nrdmtbd/201711/t20171120_4622533.shtml",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "南仁东与FAST建设。"
+    },
+    {
+      "id": "chinawriter-laoshe",
+      "title": "中国作家网·纪念老舍诞辰120周年",
+      "url": "https://www.chinawriter.com.cn/n1/2019/0223/c404030-30898526.html",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "老舍生平与代表作品。"
+    },
+    {
+      "id": "beijing-bingxin",
+      "title": "北京市文物局·冰心、吴文藻与大觉寺",
+      "url": "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1731063/1731066/djs/1731072/1731286/index.html",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "冰心原名、生卒年、文学与翻译工作。"
+    },
+    {
+      "id": "seu-tao",
+      "title": "东南大学·陶行知：生活即教育",
+      "url": "https://www.seu.edu.cn/2017/0601/c124a190576/page.htm",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "陶行知生平与教育思想。"
+    },
+    {
+      "id": "bjdj-leifeng",
+      "title": "北京组工·雷锋：有限生命投入无限事业",
+      "url": "https://www.bjdj.gov.cn/article/30173.html",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "雷锋生平与社会纪念。"
     }
   ]
 }

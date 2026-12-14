@@ -80,6 +80,61 @@
       ],
       "approximate": true,
       "note": "《全隋文》陆法言小传所记籍贯参照，不据此推定《切韵》的成书地点或其全部活动轨迹。"
+    },
+    {
+      "id": "zhaoxian",
+      "name": "赵州洨河",
+      "modernName": "今河北赵县一带",
+      "coordinates": [
+        114.78,
+        37.76
+      ],
+      "approximate": true,
+      "note": "《石桥铭序》所述洨河石桥的地理参照；现代坐标不表示隋代桥址的全部遗存范围或后世修缮层次。"
+    },
+    {
+      "id": "yangxin",
+      "name": "渤海（展子虔籍贯）",
+      "modernName": "今山东阳信一带，古今政区不重合",
+      "coordinates": [
+        117.58,
+        37.63
+      ],
+      "approximate": true,
+      "note": "故宫名画记所记展子虔籍贯参照，不据此推定《游春图》的创作地点。"
+    },
+    {
+      "id": "zhangye",
+      "name": "张掖",
+      "modernName": "今甘肃张掖一带",
+      "coordinates": [
+        100.45,
+        38.93
+      ],
+      "approximate": true,
+      "note": "裴矩管理西域互市与访问商人的相关地点；不表示隋代关市四至。"
+    },
+    {
+      "id": "dunhuang",
+      "name": "敦煌",
+      "modernName": "今甘肃敦煌一带",
+      "coordinates": [
+        94.66,
+        40.14
+      ],
+      "approximate": true,
+      "note": "《西域图记》序所述三道总凑地点；坐标仅作地理参照，不将古文路线转成精确现代路线。"
+    },
+    {
+      "id": "tiantaishan",
+      "name": "天台山",
+      "modernName": "今浙江天台一带",
+      "coordinates": [
+        121,
+        29.18
+      ],
+      "approximate": true,
+      "note": "智顗晚年活动及天台宗命名相关区域；现代坐标不表示寺院边界或其全部游学路线。"
     }
   ],
   "events": [
@@ -95,7 +150,9 @@
         "changan-daxing"
       ],
       "people": [
-        "yang-jian"
+        "yang-jian",
+        "dugu-jialuo",
+        "gao-jiong"
       ],
       "sources": [
         "suishu-1",
@@ -116,7 +173,9 @@
       ],
       "people": [
         "yang-jian",
-        "yang-guang"
+        "yang-guang",
+        "gao-jiong",
+        "han-qinhu"
       ],
       "sources": [
         "suishu-2",
@@ -181,6 +240,9 @@
         "britannica-wendi",
         "britannica-china-sui",
         "suishu-1"
+      ],
+      "categories": [
+        "政治"
       ]
     },
     {
@@ -201,6 +263,11 @@
         "britannica-yangdi",
         "britannica-sui",
         "suishu-4"
+      ],
+      "categories": [
+        "政治",
+        "军事",
+        "工程"
       ]
     },
     {
@@ -219,6 +286,173 @@
         "qieyun-preface",
         "sicnu-qieyun",
         "britannica-chinese-languages"
+      ],
+      "categories": [
+        "文学",
+        "语言学"
+      ]
+    },
+    {
+      "id": "dugu-jialuo",
+      "name": "独孤伽罗",
+      "lifespan": "约544—602（通行生年；《隋书》记仁寿二年卒，网页文本年龄与通行生年不合）",
+      "roles": "隋文帝文献皇后，政治参与者",
+      "summary": "《隋书》记她在杨坚受禅前劝进，朝政有失时多所匡谏，也参与高颎去位与太子废立。这里既呈现其政治作用，也保留史书评价的立场，不把“二圣”解释为正式共同皇帝制度。",
+      "categories": [
+        "政治",
+        "女性"
+      ],
+      "locations": [
+        "changan-daxing",
+        "luoyang"
+      ],
+      "works": [],
+      "sources": [
+        "suishu-36"
+      ]
+    },
+    {
+      "id": "gao-jiong",
+      "name": "高颎",
+      "lifespan": "生年未详；607年卒（《隋书》本纪记大业三年被杀）",
+      "roles": "隋代宰相、军事谋臣，字昭玄",
+      "summary": "参与隋初行政与伐陈部署，曾推荐韩擒虎等将领；伐陈时任元帅长史，后在大业三年被杀。其行政贡献、军事作用和与文帝、炀帝的关系需分别依据本纪与列传理解。",
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "locations": [
+        "changan-daxing",
+        "jianye"
+      ],
+      "works": [],
+      "sources": [
+        "suishu-41",
+        "suishu-3"
+      ]
+    },
+    {
+      "id": "han-qinhu",
+      "name": "韩擒虎",
+      "lifespan": "约538—592（《隋书》记开皇十二年卒、时年五十五；生年按传统年龄约推）",
+      "roles": "隋代将领，字子通",
+      "summary": "589年伐陈时任先锋，渡江后进入建邺并俘陈后主。本纪与列传可互核其军事行动；列传中的“死作阎罗王”等叙事属于志怪材料，不作为可验证事实展示。",
+      "categories": [
+        "军事"
+      ],
+      "locations": [
+        "jianye",
+        "changan-daxing"
+      ],
+      "works": [],
+      "sources": [
+        "suishu-52",
+        "suishu-2"
+      ]
+    },
+    {
+      "id": "yuwen-kai",
+      "name": "宇文恺",
+      "lifespan": "约555—612（《隋书》记辽东之役当年卒、时年五十八；生年按传统年龄约推）",
+      "roles": "隋代建筑规划者、工程官员，字安乐",
+      "summary": "任营新都副监、营东都副监，《隋书》称具体规划多出其手，另有漕运、明堂图议等工作。都城与工程依靠统筹官员、工匠和劳役共同完成，不写成一人独立建造。",
+      "categories": [
+        "科学",
+        "工程",
+        "艺术"
+      ],
+      "locations": [
+        "changan-daxing",
+        "luoyang"
+      ],
+      "works": [
+        "sui-capital-planning"
+      ],
+      "sources": [
+        "suishu-68"
+      ]
+    },
+    {
+      "id": "li-chun",
+      "name": "李春",
+      "lifespan": "生卒年未详；隋代匠师",
+      "roles": "隋代造桥匠师",
+      "summary": "唐张嘉贞《石桥铭序》称赵郡洨河石桥为“隋匠李春之迹”，并描述其用石与“两涯嵌四穴”。可据此讨论隋代桥梁工艺，但铭文不提供其生卒年，也不把后世修缮全部当成隋代原构。",
+      "categories": [
+        "科学",
+        "工程",
+        "艺术"
+      ],
+      "locations": [
+        "zhaoxian"
+      ],
+      "works": [
+        "zhaozhou-bridge"
+      ],
+      "sources": [
+        "zhang-shiqiao"
+      ]
+    },
+    {
+      "id": "zhan-ziqian",
+      "name": "展子虔",
+      "lifespan": "生卒年未详；历北齐、北周至隋",
+      "roles": "隋代画家，曾任朝散大夫、帐内都督",
+      "summary": "以人物、鞍马、台阁和山水画见于画史，传统上与《游春图》相连。故宫名画记同时提示此卷作者与时代存在不同学术看法，因此保留传统归属而不写成毫无争议的真迹鉴定。",
+      "categories": [
+        "艺术"
+      ],
+      "locations": [
+        "yangxin"
+      ],
+      "works": [
+        "youchuntu"
+      ],
+      "sources": [
+        "dpm-youchun"
+      ]
+    },
+    {
+      "id": "pei-ju",
+      "name": "裴矩",
+      "lifespan": "约547—627（《旧唐书》记武德末“年且八十”、贞观元年卒；生年为约推）",
+      "roles": "隋唐官员、西域事务与历史地理记录者，字弘大",
+      "summary": "在张掖管理互市，访问商人并撰《西域图记》三卷，序文保存于《隋书》。其工作既增加西域知识，也服务炀帝扩张政策；《旧唐书》同时记载役戍费用，不把交流写成没有代价的单一叙事。",
+      "categories": [
+        "政治",
+        "跨文化交流",
+        "历史地理"
+      ],
+      "locations": [
+        "zhangye",
+        "dunhuang"
+      ],
+      "works": [
+        "xiyu-tuji"
+      ],
+      "sources": [
+        "suishu-67",
+        "old-tang-pei-63"
+      ]
+    },
+    {
+      "id": "zhiyi",
+      "name": "智顗",
+      "lifespan": "538—597",
+      "roles": "隋代佛教思想者、天台宗创立者",
+      "summary": "在天台山弘法，以五时教判组织不同佛说，强调学习与观想并重，并提升《法华经》在天台传统中的地位。其思想影响跨出隋代，但不能把后世中国与日本天台宗的发展都写成其生前事迹。",
+      "categories": [
+        "思想",
+        "宗教"
+      ],
+      "locations": [
+        "tiantaishan"
+      ],
+      "works": [
+        "zhiyi-tiantai"
+      ],
+      "sources": [
+        "britannica-zhiyi"
       ]
     }
   ],
@@ -274,6 +508,77 @@
         "qieyun-preface",
         "sicnu-qieyun",
         "britannica-chinese-languages"
+      ]
+    },
+    {
+      "id": "sui-capital-planning",
+      "title": "大兴城与东都洛阳的规划设计",
+      "authorId": "yuwen-kai",
+      "kind": "achievement",
+      "summary": "《隋书》记宇文恺参与大兴城和东都洛阳规划，并涉及漕运与明堂图议。这里呈现制度、技术和集体劳作的结合，不将两都建设归于一人，也不把规划图说等同于现存城址全貌。",
+      "text": null,
+      "locations": [
+        "changan-daxing",
+        "luoyang"
+      ],
+      "sources": [
+        "suishu-68"
+      ]
+    },
+    {
+      "id": "zhaozhou-bridge",
+      "title": "赵州桥（洨河石桥）",
+      "authorId": "li-chun",
+      "kind": "achievement",
+      "summary": "唐张嘉贞《石桥铭序》把洨河石桥记为李春之迹，并描述石工与四穴结构。文献可证明唐人如何记述此桥，具体建造过程、历代修缮和现存结构仍须分层考察。",
+      "text": null,
+      "locations": [
+        "zhaoxian"
+      ],
+      "sources": [
+        "zhang-shiqiao"
+      ]
+    },
+    {
+      "id": "youchuntu",
+      "title": "游春图（传展子虔）",
+      "authorId": "zhan-ziqian",
+      "kind": "artwork",
+      "summary": "故宫名画记以此卷说明展子虔与早期山水画传统，并明确提示作者和时代存在学术讨论。这里采用“传展子虔”的归属表述，不复制现代赏析，也不把存世卷轴当作无争议隋代原迹。",
+      "text": null,
+      "locations": [],
+      "sources": [
+        "dpm-youchun"
+      ]
+    },
+    {
+      "id": "xiyu-tuji",
+      "title": "西域图记（佚，序存正史）",
+      "authorId": "pei-ju",
+      "kind": "document",
+      "summary": "裴矩在张掖互市背景下撰成三卷，原书今不存。《隋书》本传存序，记四十四国及从敦煌出发的三道；这些名称和路线属于隋代文献叙述，不直接套作现代国界或精确导航图。",
+      "text": null,
+      "locations": [
+        "zhangye",
+        "dunhuang"
+      ],
+      "sources": [
+        "suishu-67",
+        "old-tang-pei-63"
+      ]
+    },
+    {
+      "id": "zhiyi-tiantai",
+      "title": "智顗的天台教判与止观思想",
+      "authorId": "zhiyi",
+      "kind": "achievement",
+      "summary": "智顗以五时教判解释不同佛说的次第，主张宗教学习与实践观想不可偏废，并以《法华经》为重要依据。此处只概括其思想贡献，不将后世宗派成员数或日本天台宗史直接归于隋代本人。",
+      "text": null,
+      "locations": [
+        "tiantaishan"
+      ],
+      "sources": [
+        "britannica-zhiyi"
       ]
     }
   ],
@@ -354,6 +659,76 @@
       "url": "https://kids.britannica.com/scholars/article/Chinese-languages/109794?cmpscreen=",
       "license": "未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
       "note": "已读：陆法言601年发音词典及其在中古音研究中的作用。"
+    },
+    {
+      "id": "suishu-36",
+      "title": "《隋书》卷三十六·文献独孤皇后传",
+      "url": "https://zh.wikisource.org/wiki/%E9%9A%8B%E6%9B%B8/%E5%8D%B736",
+      "license": "古籍原文公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
+      "note": "已读：劝进、匡谏朝政、太子废立及仁寿二年卒；网页年龄文字与通行544年生年不合，故生年标约并说明。"
+    },
+    {
+      "id": "suishu-41",
+      "title": "《隋书》卷四十一·高颎传",
+      "url": "https://zh.wikisource.org/wiki/%E9%9A%8B%E6%9B%B8/%E5%8D%B741",
+      "license": "古籍原文公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
+      "note": "已读：高颎参与开国、伐陈、举荐人物及其政治结局；列传未据此补写精确生年。"
+    },
+    {
+      "id": "suishu-52",
+      "title": "《隋书》卷五十二·韩擒虎传",
+      "url": "https://zh.wikisource.org/wiki/%E9%9A%8B%E6%9B%B8/%E5%8D%B752",
+      "license": "古籍原文公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
+      "note": "已读：589年渡江入建邺、俘陈后主及卒时五十五；阎罗王叙事仅作志怪材料识别。"
+    },
+    {
+      "id": "suishu-68",
+      "title": "《隋书》卷六十八·宇文恺传",
+      "url": "https://zh.wikisource.org/wiki/%E9%9A%8B%E6%9B%B8/%E5%8D%B768",
+      "license": "古籍原文公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
+      "note": "已读：营新都、营东都、漕运、明堂图议、卒时五十八及所撰图记。"
+    },
+    {
+      "id": "suishu-3",
+      "title": "《隋书》卷三·炀帝本纪上",
+      "url": "https://zh.wikisource.org/wiki/%E9%9A%8B%E6%9B%B8/%E5%8D%B703",
+      "license": "古籍原文公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
+      "note": "已读：大业三年高颎与贺若弼等被杀，用于确定卒年而不反推生年。"
+    },
+    {
+      "id": "suishu-67",
+      "title": "《隋书》卷六十七·裴矩传",
+      "url": "https://zh.wikisource.org/zh-hant/%E9%9A%8B%E6%9B%B8/%E5%8D%B767",
+      "license": "古籍原文公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
+      "note": "已读：张掖互市、访问商胡、《西域图记》三卷、四十四国与敦煌三道；页面有未校对提示，另以《旧唐书》互核。"
+    },
+    {
+      "id": "old-tang-pei-63",
+      "title": "《旧唐书》卷六十三·裴矩传",
+      "url": "https://zh.wikisource.org/wiki/%E8%88%8A%E5%94%90%E6%9B%B8/%E5%8D%B763",
+      "license": "古籍原文公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
+      "note": "已读：裴矩西域事务、扩张代价、武德末年且八十与贞观元年卒，生年只作约推。"
+    },
+    {
+      "id": "dpm-youchun",
+      "title": "故宫博物院·展子虔游春图卷",
+      "url": "https://m-minghuaji.dpm.org.cn/paint/detail?id=796340a0de3845319bae0b76a4f47b22",
+      "license": "现代网页未按开放许可复用；仅作事实核对与链接，不复制图片或现代赏析",
+      "note": "已读：展子虔生卒不详、籍贯与绘画贡献；《游春图》传统归属及作者、时代争议。"
+    },
+    {
+      "id": "zhang-shiqiao",
+      "title": "张嘉贞《石桥铭序》（《唐文粹》卷六十七）",
+      "url": "https://zh.wikisource.org/wiki/%E7%9F%B3%E6%A9%8B%E9%8A%98%E5%BA%8F",
+      "license": "唐代作品公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
+      "note": "已读：‘隋匠李春之迹’、用石与两涯四穴描述；铭文未给李春生卒年或现代意义上的精确建造年。"
+    },
+    {
+      "id": "britannica-zhiyi",
+      "title": "Britannica · Zhiyi",
+      "url": "https://www.britannica.com/biography/Zhiyi",
+      "license": "未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
+      "note": "已读：智顗538—597、天台山、五时教判、《法华经》及学习与观想并重。"
     }
   ]
 }

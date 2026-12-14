@@ -36,6 +36,39 @@
       ],
       "approximate": true,
       "note": "《后汉书》注称昆阳故城在叶县北；这里只给现代区域级近似坐标，不标古战场边界。"
+    },
+    {
+      "id": "chengdu",
+      "name": "成都",
+      "modernName": "今四川成都一带",
+      "coordinates": [
+        104.07,
+        30.57
+      ],
+      "approximate": true,
+      "note": "《汉书·扬雄传》记扬雄为蜀郡成都人；现代坐标仅作城市级地理参照。"
+    },
+    {
+      "id": "xiang",
+      "name": "相（沛国相县）",
+      "modernName": "今安徽淮北一带（区域参照）",
+      "coordinates": [
+        116.8,
+        33.95
+      ],
+      "approximate": true,
+      "note": "《后汉书·桓谭传》称桓谭沛国相人；坐标不指认其家族宅址。"
+    },
+    {
+      "id": "ju",
+      "name": "莒",
+      "modernName": "今山东莒县一带",
+      "coordinates": [
+        118.84,
+        35.58
+      ],
+      "approximate": true,
+      "note": "《后汉书》记樊崇起兵于莒；现代坐标只作县域参照，不标义军营地或行军路线。"
     }
   ],
   "events": [
@@ -96,6 +129,48 @@
         "houhanshu-1a",
         "britannica-han-transition"
       ]
+    },
+    {
+      "id": "xin-intellectual-life",
+      "title": "新朝官员中的校书、著述与音乐活动",
+      "dateLabel": "9—23年（新朝时期）",
+      "start": 9,
+      "end": 23,
+      "summary": "刘歆、扬雄、桓谭都在新朝任职或活动：刘歆任国师，扬雄转为大夫，桓谭任掌乐大夫，他们的目录学、著述和音乐实践跨越政权更替。",
+      "detail": "《汉书》《后汉书》的作者立场与成书时代不同，本包不以‘国师’‘大夫’等官名替人物作思想定性。刘歆的《七略》工作早于新朝，扬雄《太玄》《法言》也有西汉时期的撰述背景，不能全部标成9年后的新作。",
+      "locations": [
+        "changan"
+      ],
+      "people": [
+        "liu-xin",
+        "yang-xiong",
+        "huan-tan"
+      ],
+      "sources": [
+        "hanshu-36",
+        "hanshu-87b",
+        "houhanshu-28a"
+      ]
+    },
+    {
+      "id": "red-eyebrows-rise",
+      "title": "樊崇与赤眉军的兴起",
+      "dateLabel": "约18—27年；新末起事，后续越出23年",
+      "start": 18,
+      "end": 27,
+      "summary": "樊崇在新末饥荒与地方动荡中起兵于莒，其部众以赤眉识别，后来成为推翻新朝及23—27年竞争局势中的重要力量。",
+      "detail": "《汉书·王莽传》把樊崇等起事置于新朝天凤年间，《后汉书》叙述其组织、战争、降汉与结局。兵力和‘百万’等叙述不作现代统计；事件终点越出新朝，是为了不切断人物后续，不把23—25年写成稳定东汉。",
+      "locations": [
+        "ju",
+        "changan"
+      ],
+      "people": [
+        "fan-chong"
+      ],
+      "sources": [
+        "hanshu-99b",
+        "houhanshu-11"
+      ]
     }
   ],
   "people": [
@@ -113,6 +188,10 @@
         "britannica-wangmang",
         "hanshu-99a",
         "hanshu-99b"
+      ],
+      "categories": [
+        "politics",
+        "thought"
       ]
     },
     {
@@ -129,6 +208,148 @@
         "guangwudi-gov",
         "houhanshu-1a",
         "britannica-han-transition"
+      ],
+      "categories": [
+        "politics",
+        "military"
+      ]
+    },
+    {
+      "id": "liu-xin",
+      "name": "刘歆",
+      "lifespan": "生年不详—23",
+      "roles": "目录学者、历法研究者、新朝国师",
+      "summary": "《汉书》记刘歆与父刘向校秘书、分类群书为《七略》，并考定律历、著《三统历谱》；新朝时任国师，23年因政治谋议事发自杀。校书工作主要早于新朝，不能全部标作新朝成果。",
+      "categories": [
+        "thought",
+        "science",
+        "literature",
+        "politics"
+      ],
+      "locations": [
+        "changan"
+      ],
+      "events": [
+        "xin-intellectual-life"
+      ],
+      "works": [],
+      "sources": [
+        "hanshu-36",
+        "hanshu-99b"
+      ]
+    },
+    {
+      "id": "yang-xiong",
+      "name": "扬雄",
+      "lifespan": "前53—18（按《汉书》年七十一、天凤五年卒的传统年寿回推）",
+      "roles": "思想家、辞赋家、新朝大夫",
+      "summary": "以《太玄》《法言》和辞赋闻名。《汉书》记其在王莽称帝后转为大夫、天凤五年卒；其多数重要作品有西汉时期背景，条目重点是其新朝任职与学术交游，不把作品都改写为新朝创作。",
+      "categories": [
+        "thought",
+        "literature",
+        "art"
+      ],
+      "locations": [
+        "chengdu",
+        "changan"
+      ],
+      "events": [
+        "xin-intellectual-life"
+      ],
+      "works": [],
+      "sources": [
+        "hanshu-87b"
+      ]
+    },
+    {
+      "id": "huan-tan",
+      "name": "桓谭",
+      "lifespan": "生卒年不详（西汉末至东汉初，主要活动于1世纪）",
+      "roles": "思想家、音乐实践者、新朝掌乐大夫",
+      "summary": "《后汉书》记其好音律善鼓琴、与刘歆扬雄辨析学术，新朝任掌乐大夫，后著《新论》。其经历连接新与东汉，生卒不采用未经本文互证的精确年份。",
+      "categories": [
+        "thought",
+        "art",
+        "literature",
+        "politics"
+      ],
+      "locations": [
+        "xiang",
+        "changan"
+      ],
+      "events": [
+        "xin-intellectual-life"
+      ],
+      "works": [],
+      "sources": [
+        "houhanshu-28a"
+      ]
+    },
+    {
+      "id": "liu-xuan",
+      "name": "刘玄（更始帝）",
+      "lifespan": "生年不详—25（《后汉书》更始结局的通行纪年口径）",
+      "roles": "更始政权皇帝、新末政治领袖",
+      "summary": "刘玄在新末由诸将拥立，建立更始政权；23年其相关力量进入长安、新朝灭亡，但刘秀、赤眉等势力仍并立。25年刘玄被杀，不能把更始、新朝和东汉写成无缝接续。",
+      "categories": [
+        "politics",
+        "military"
+      ],
+      "locations": [
+        "changan"
+      ],
+      "events": [
+        "xin-ended"
+      ],
+      "works": [],
+      "sources": [
+        "houhanshu-11"
+      ]
+    },
+    {
+      "id": "fan-chong",
+      "name": "樊崇",
+      "lifespan": "生年不详—27（《后汉书》建武三年后续叙事口径）",
+      "roles": "赤眉军领袖",
+      "summary": "樊崇在新末起兵于莒，率赤眉军参与反新及其后的政权竞争，27年降汉后又因谋反而被诛。其活动越出新朝终点，条目保留后续以免把23年当作所有势力同时消失。",
+      "categories": [
+        "military",
+        "politics"
+      ],
+      "locations": [
+        "ju",
+        "changan"
+      ],
+      "events": [
+        "red-eyebrows-rise"
+      ],
+      "works": [],
+      "sources": [
+        "houhanshu-11",
+        "hanshu-99b"
+      ]
+    },
+    {
+      "id": "wang-xun",
+      "name": "王寻",
+      "lifespan": "生年不详—23",
+      "roles": "新朝大司徒、昆阳之战新军统帅之一",
+      "summary": "《汉书》《后汉书》记王寻与王邑统军围攻昆阳，23年战败，王寻在战斗中被杀。古籍中的‘百万’等兵力不作精确统计，王寻的条目用于理解新末军事指挥与政权崩溃。",
+      "categories": [
+        "military",
+        "politics"
+      ],
+      "locations": [
+        "changan",
+        "kunyang"
+      ],
+      "events": [
+        "kunyang-battle"
+      ],
+      "works": [],
+      "sources": [
+        "hanshu-99b",
+        "houhanshu-1a"
       ]
     }
   ],
@@ -207,6 +428,34 @@
       "url": "https://www.dcqjw.gov.cn/ljcq/lsbl/201702/t20170221_477834.html",
       "license": "仅作生卒口径核对、转述与官方页面链接，不复制文章或图片",
       "note": "页面列刘秀前6—57；本包加“约”并不写具体月日。"
+    },
+    {
+      "id": "hanshu-36",
+      "title": "《汉书》卷三十六·楚元王传（刘向、刘歆附）",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7036",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "刘歆校秘书、分类《七略》、考定律历与任新朝国师；主要学术工作有西汉背景。"
+    },
+    {
+      "id": "hanshu-87b",
+      "title": "《汉书》卷八十七·扬雄传",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7087%E4%B8%8B",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "扬雄《太玄》《法言》、王莽时期为大夫及年七十一于天凤五年卒；页面重定向到卷八十七合卷点校本。"
+    },
+    {
+      "id": "houhanshu-28a",
+      "title": "《后汉书》卷二十八上·桓谭冯衍列传",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B728%E4%B8%8A",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "桓谭籍贯、音律与学术交游、新朝掌乐大夫及《新论》；未给可直接采用的精确生卒年。"
+    },
+    {
+      "id": "houhanshu-11",
+      "title": "《后汉书》卷十一·刘玄刘盆子列传",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B711",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "刘玄更始政权与结局、樊崇莒县起兵和赤眉军活动；后续延伸至27年。"
     }
   ]
 }

@@ -81,6 +81,61 @@
       ],
       "approximate": true,
       "note": "《三国志》记诸葛亮建兴五年北驻汉中；不是《出师表》逐字写作地点的精确测绘。"
+    },
+    {
+      "id": "ye-city",
+      "name": "邺城",
+      "modernName": "今河北临漳一带",
+      "coordinates": [
+        114.5,
+        36.35
+      ],
+      "approximate": true,
+      "note": "曹植铜爵台活动等经历的相关地域；不据此定位其全部作品写作地。"
+    },
+    {
+      "id": "wan-jiashi",
+      "name": "皖城—夹石地域",
+      "modernName": "今安徽安庆、桐城一带（区域级示意）",
+      "coordinates": [
+        116.85,
+        30.85
+      ],
+      "approximate": true,
+      "note": "228 年陆逊迎击曹休相关区域；《三国志》叙及皖、夹石，坐标不表示精确战场。"
+    },
+    {
+      "id": "wuxing",
+      "name": "吴兴",
+      "modernName": "今浙江湖州一带",
+      "coordinates": [
+        120.09,
+        30.89
+      ],
+      "approximate": true,
+      "note": "《历代名画记》称曹不兴为吴兴人；坐标只作籍贯地域参照。"
+    },
+    {
+      "id": "jiaozhi",
+      "name": "交趾",
+      "modernName": "今越南北部一带（历史政区参照）",
+      "coordinates": [
+        105.85,
+        21.03
+      ],
+      "approximate": true,
+      "note": "《高僧传》记康僧会之父因商贾移于交趾；不等于现代河内一城或精确出生点。"
+    },
+    {
+      "id": "wei-region",
+      "name": "曹魏地域（刘徽活动地点不详）",
+      "modernName": "今中国北方相关地域，无法据现存材料精确定位",
+      "coordinates": [
+        113.5,
+        35.5
+      ],
+      "approximate": true,
+      "note": "刘徽生卒、籍贯与具体工作地点不详；此区域符号只表示曹魏历史背景，不是其籍贯或工作室坐标。"
     }
   ],
   "events": [
@@ -95,10 +150,14 @@
       "locations": [
         "fanyang"
       ],
-      "people": [],
+      "people": [
+        "cao-pi",
+        "bian-empress"
+      ],
       "sources": [
         "sanguozhi-02",
-        "lhrb-fanyang"
+        "lhrb-fanyang",
+        "sanguozhi-05"
       ]
     },
     {
@@ -151,9 +210,48 @@
       "locations": [
         "jianye"
       ],
-      "people": [],
+      "people": [
+        "wang-jun"
+      ],
       "sources": [
-        "jinshu-003"
+        "jinshu-003",
+        "jinshu-042"
+      ]
+    },
+    {
+      "id": "gaoping-tombs",
+      "title": "高平陵之变与司马懿掌权",
+      "dateLabel": "249 年，魏嘉平元年",
+      "start": 249,
+      "end": 249,
+      "summary": "司马懿趁曹爽兄弟随魏帝谒高平陵，奏请太后废曹爽兄弟并控制京师，随后曹爽集团被诛。这是曹魏权力转移的关键节点，不是西晋已经在当年建立。",
+      "detail": "《晋书·宣帝纪》保存了司马懿一方的政治叙事，既可用来核对过程，也要看到其为后来权力正当化服务的可能。本包不把诛杀与政治控制美化成无成本和平交接。",
+      "locations": [
+        "luoyang"
+      ],
+      "people": [
+        "sima-yi"
+      ],
+      "sources": [
+        "jinshu-001"
+      ]
+    },
+    {
+      "id": "luxun-caoxiu",
+      "title": "陆逊迎击曹休（石亭之战）",
+      "dateLabel": "228 年，吴黄武七年",
+      "start": 228,
+      "end": 228,
+      "summary": "孙权命周鲂诱曹休入皖，陆逊以大都督统军迎击，追至夹石。‘石亭之战’是常用名称，本传具体叙及皖、夹石，地点采用区域级示意。",
+      "detail": "《三国志·陆逊传》记载周鲂诱敌、陆逊统军和追击过程。本包不摘用史书中的斩获数字作现代精确统计，也不把区域坐标标成唯一战场点。",
+      "locations": [
+        "wan-jiashi"
+      ],
+      "people": [
+        "lu-xun"
+      ],
+      "sources": [
+        "sanguozhi-58"
       ]
     }
   ],
@@ -170,6 +268,13 @@
       "works": [],
       "sources": [
         "sanguozhi-32"
+      ],
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "events": [
+        "shu-founded"
       ]
     },
     {
@@ -187,6 +292,14 @@
       ],
       "sources": [
         "sanguozhi-35"
+      ],
+      "categories": [
+        "政治",
+        "军事",
+        "文学"
+      ],
+      "events": [
+        "shu-founded"
       ]
     },
     {
@@ -202,6 +315,227 @@
       "works": [],
       "sources": [
         "sanguozhi-47"
+      ],
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "events": [
+        "wu-founded"
+      ]
+    },
+    {
+      "id": "cao-pi",
+      "name": "曹丕",
+      "lifespan": "187—226（依《三国志》黄初七年崩、年四十的传统口径）",
+      "roles": "魏文帝、文学家，字子桓",
+      "summary": "220 年受汉禅建魏，在位至 226 年。作为曹魏开国皇帝，他的政治决策与文学活动应分别评价；不以文采淡化受禅的权力背景，也不以政治争议抹去其文学史地位。",
+      "categories": [
+        "政治",
+        "文学"
+      ],
+      "locations": [
+        "luoyang",
+        "fanyang"
+      ],
+      "events": [
+        "wei-founded"
+      ],
+      "works": [],
+      "sources": [
+        "sanguozhi-02"
+      ]
+    },
+    {
+      "id": "cao-zhi",
+      "name": "曹植",
+      "lifespan": "192—232（依《三国志》太和六年薨、年四十一的传统口径）",
+      "roles": "曹魏文学家、陈王，字子建",
+      "summary": "以诗赋成就著称，黄初以后屡遭迁徙与藩国限制。《三国志》正文与裴注保存其书信、奏疏和《赠白马王彪》相关材料，可用来区分政治经历、文学文本与后世传说。",
+      "categories": [
+        "文学",
+        "政治"
+      ],
+      "locations": [
+        "ye-city",
+        "luoyang"
+      ],
+      "events": [],
+      "works": [
+        "zeng-baimawang-biao"
+      ],
+      "sources": [
+        "sanguozhi-19"
+      ]
+    },
+    {
+      "id": "sima-yi",
+      "name": "司马懿",
+      "lifespan": "179—251（常见传统口径；《晋书》记其于嘉平三年葬于河阴）",
+      "roles": "曹魏政治与军事人物，后被追尊为晋宣帝",
+      "summary": "长期仕魏，249 年高平陵之变后掌握朝政。其军事活动、政变手段与西晋追尊属于不同层次，不把后来王朝的合法化叙事写成当时已经完成的改朝换代。",
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "locations": [
+        "luoyang"
+      ],
+      "events": [
+        "gaoping-tombs"
+      ],
+      "works": [],
+      "sources": [
+        "jinshu-001"
+      ]
+    },
+    {
+      "id": "lu-xun",
+      "name": "陆逊",
+      "lifespan": "183—245（常见传统口径；《三国志》记其卒时六十三）",
+      "roles": "孙吴将领、政治家，字伯言",
+      "summary": "228 年统军迎击曹休，后任丞相并参与军国事务。其本传也记录司法、赋役与继位问题上的意见，人物形象不应只缩成一场战役。",
+      "categories": [
+        "军事",
+        "政治"
+      ],
+      "locations": [
+        "jianye",
+        "wuchang-old",
+        "wan-jiashi"
+      ],
+      "events": [
+        "luxun-caoxiu"
+      ],
+      "works": [],
+      "sources": [
+        "sanguozhi-58"
+      ]
+    },
+    {
+      "id": "wang-jun",
+      "name": "王濬",
+      "lifespan": "206—285（依《晋书》太康六年卒、年八十的传统虚岁口径）",
+      "roles": "西晋将领，参与灭吴，字士治",
+      "summary": "长期在蜀地任职并经营舟师，280 年从成都东下至建业，是晋灭吴的重要执行者。其军事贡献与战后争功、奢侈等史书评价可并读，避免单一英雄化。",
+      "categories": [
+        "军事"
+      ],
+      "locations": [
+        "chengdu",
+        "jianye"
+      ],
+      "events": [
+        "jin-conquers-wu"
+      ],
+      "works": [],
+      "sources": [
+        "jinshu-042"
+      ]
+    },
+    {
+      "id": "wang-bi",
+      "name": "王弼",
+      "lifespan": "226—249（依裴注引何劭《王弼传》正始十年卒、年二十四的传统口径）",
+      "roles": "曹魏思想家，字辅嗣",
+      "summary": "注《易》《老子》，以简短生平留下重要玄学解释传统。阅读其思想应结合注本，而不是把‘玄学’当成脱离文本与政治环境的标签。",
+      "categories": [
+        "思想"
+      ],
+      "locations": [
+        "luoyang"
+      ],
+      "events": [],
+      "works": [
+        "laozi-zhu"
+      ],
+      "sources": [
+        "sanguozhi-28"
+      ]
+    },
+    {
+      "id": "liu-hui",
+      "name": "刘徽",
+      "lifespan": "约 3 世纪（生卒年不详；以 263 年《九章算术注》传统系年为活动线索）",
+      "roles": "曹魏数学家，生平和籍贯材料有限",
+      "summary": "以《九章算术注》建立论证与算法体系，中科院自然科学史研究所资料强调其在率、出入相补、分割方法等方面的贡献。生卒年不详，不以现代传记细节填补空白。",
+      "categories": [
+        "科学",
+        "思想"
+      ],
+      "locations": [
+        "wei-region"
+      ],
+      "events": [],
+      "works": [
+        "jiuzhang-commentary"
+      ],
+      "sources": [
+        "ihns-liuhui"
+      ]
+    },
+    {
+      "id": "kang-senghui",
+      "name": "康僧会",
+      "lifespan": "生年不详—280（《高僧传》记其于吴天纪四年、晋太康元年卒）",
+      "roles": "孙吴时期佛教译经僧，祖先为康居人",
+      "summary": "家族经历康居、天竺、交趾等迁徙，后于建业译经并注经。《高僧传》记其译出《六度集》等，体现交通、商贸与宗教文本传播交织；神异叙事不当作可验证史实。",
+      "categories": [
+        "跨文化交流",
+        "思想"
+      ],
+      "locations": [
+        "jiaozhi",
+        "jianye"
+      ],
+      "events": [],
+      "works": [
+        "liuduji-yiben"
+      ],
+      "sources": [
+        "gaoseng-01"
+      ]
+    },
+    {
+      "id": "bian-empress",
+      "name": "卞皇后",
+      "lifespan": "160—230（裴注引《魏书》记延熹三年生，《三国志》记太和四年崩）",
+      "roles": "曹魏皇太后，曹操继室、曹丕之母",
+      "summary": "曹丕即位后为皇太后，本传记录其抚育诸子、约束外家与宫廷政治的位置。她的条目用于观察女性在宗室、继承与外戚制度中的作用，不只作贤德故事的附属。",
+      "categories": [
+        "女性",
+        "政治"
+      ],
+      "locations": [
+        "luoyang"
+      ],
+      "events": [
+        "wei-founded"
+      ],
+      "works": [],
+      "sources": [
+        "sanguozhi-05"
+      ]
+    },
+    {
+      "id": "cao-buxing",
+      "name": "曹不兴",
+      "lifespan": "约 3 世纪（生卒年不详；《历代名画记》记其活动于孙权至孙皓时期）",
+      "roles": "孙吴画家，画史文献所载人物",
+      "summary": "唐代《历代名画记》将其列为吴地‘八绝’之一并记录屏风、龙图等故事。材料包含传说与后世品评，且无可靠真迹可据，本包只作早期绘画史证据使用。",
+      "categories": [
+        "艺术"
+      ],
+      "locations": [
+        "wuxing",
+        "jianye"
+      ],
+      "events": [],
+      "works": [
+        "cao-buxing-painting-record"
+      ],
+      "sources": [
+        "lidai-minghua-04"
       ]
     }
   ],
@@ -234,6 +568,127 @@
       ],
       "sources": [
         "sanguozhi-35"
+      ]
+    },
+    {
+      "id": "zeng-baimawang-biao",
+      "title": "赠白马王彪（裴注引《魏略》所载）",
+      "authorId": "cao-zhi",
+      "kind": "poetry",
+      "summary": "曹植诗作与黄初四年朝京、诸侯被迫分离的背景相连，可讨论宗室隔离和兄弟情感；正文与注文层次需区分。",
+      "text": null,
+      "background": "《三国志》卷十九正文记黄初四年朝京都，裴注引《魏略》载相关诗作。网页点校不当作唯一底本，本包不内嵌全文。",
+      "notes": [
+        "作品背景涉及裴注引书，不与《三国志》正文混作同一史料层。"
+      ],
+      "questions": [],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "本包未内嵌正文或图像；后续使用须另核底本、存佚情况与素材许可。"
+        ]
+      },
+      "locations": [
+        "luoyang",
+        "ye-city"
+      ],
+      "sources": [
+        "sanguozhi-19"
+      ]
+    },
+    {
+      "id": "laozi-zhu",
+      "title": "老子注",
+      "authorId": "wang-bi",
+      "kind": "commentary",
+      "summary": "王弼《老子》注是魏晋思想史重要文本，可用来讨论‘贵无’等解释传统及其与同时代思想的关系。",
+      "text": null,
+      "background": "《三国志》卷二十八及裴注引何劭《王弼传》确认王弼注《易》《老子》并记其卒年。本包只确认著述与提供概述，不指定某一网页版本为唯一校定本。",
+      "notes": [],
+      "questions": [],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "本包未内嵌正文或图像；后续使用须另核底本、存佚情况与素材许可。"
+        ]
+      },
+      "locations": [
+        "luoyang"
+      ],
+      "sources": [
+        "sanguozhi-28"
+      ]
+    },
+    {
+      "id": "jiuzhang-commentary",
+      "title": "九章算术注（史载数学成果）",
+      "authorId": "liu-hui",
+      "kind": "achievement",
+      "summary": "刘徽通过注释讨论算法依据与数学证明，是理解中国古代数学理论化的重要成果。",
+      "text": null,
+      "background": "中国科学院自然科学史研究所页面是郭书春《古代世界数学泰斗刘徽》简介，不是刘徽原文；本包只概括其研究指向，具体算法须另对《九章算术注》底本。",
+      "notes": [
+        "263 年系年和约 3 世纪活动口径不等于已知刘徽完整生卒。"
+      ],
+      "questions": [],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "本包未内嵌正文或图像；后续使用须另核底本、存佚情况与素材许可。"
+        ]
+      },
+      "locations": [
+        "wei-region"
+      ],
+      "sources": [
+        "ihns-liuhui"
+      ]
+    },
+    {
+      "id": "liuduji-yiben",
+      "title": "六度集（《高僧传》所载译本）",
+      "authorId": "kang-senghui",
+      "kind": "translation",
+      "summary": "《高僧传》列《六度集》为康僧会在建初寺译出作品之一，可用来观察译者、寺院与跨区域文本流动。",
+      "text": null,
+      "background": "僧传同时含宗教神异与译经目录信息，本包只使用后一类可核对记载，不复制经文全文或把神异当史实。",
+      "notes": [],
+      "questions": [],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "本包未内嵌正文或图像；后续使用须另核底本、存佚情况与素材许可。"
+        ]
+      },
+      "locations": [
+        "jianye"
+      ],
+      "sources": [
+        "gaoseng-01"
+      ]
+    },
+    {
+      "id": "cao-buxing-painting-record",
+      "title": "曹不兴绘画（《历代名画记》所载）",
+      "authorId": "cao-buxing",
+      "kind": "achievement",
+      "summary": "唐代画史记录曹不兴的宫廷绘画与后世品评，为了解孙吴艺术提供文献线索，但不等于现存真迹目录。",
+      "text": null,
+      "background": "《历代名画记》晚于曹不兴数百年，且含屏风误笔成蝇、龙图致雨等传说性叙事。本包不内嵌图像、不断定作品尚存，也不把故事当现场实录。",
+      "notes": [],
+      "questions": [],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "本包未内嵌正文或图像；后续使用须另核底本、存佚情况与素材许可。"
+        ]
+      },
+      "locations": [
+        "wuxing",
+        "jianye"
+      ],
+      "sources": [
+        "lidai-minghua-04"
       ]
     }
   ],
@@ -279,6 +734,69 @@
       "url": "https://zh.wikisource.org/wiki/%E6%99%89%E6%9B%B8/%E5%8D%B7003",
       "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
       "note": "核对太康元年王濬到建业、孙皓出降。"
+    },
+    {
+      "id": "sanguozhi-19",
+      "title": "《三国志》卷十九·魏书·任城陈萧王传",
+      "url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%BF%97/%E5%8D%B719",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对曹植生平、太和六年薨与年四十一，以及裴注所引《赠白马王彪》材料。"
+    },
+    {
+      "id": "jinshu-001",
+      "title": "《晋书》卷一·宣帝纪",
+      "url": "https://zh.wikisource.org/wiki/%E6%99%89%E6%9B%B8/%E5%8D%B7001",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对司马懿仕魏、249 年高平陵之变与嘉平三年葬事；注意本纪的晋室追尊立场。"
+    },
+    {
+      "id": "sanguozhi-58",
+      "title": "《三国志》卷五十八·吴书·陆逊传",
+      "url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%BF%97/%E5%8D%B758",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对陆逊黄武七年迎击曹休、皖与夹石叙事、后任丞相及卒时六十三。"
+    },
+    {
+      "id": "jinshu-042",
+      "title": "《晋书》卷四十二·王浑、王濬等传",
+      "url": "https://zh.wikisource.org/wiki/%E6%99%89%E6%9B%B8/%E5%8D%B7042",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对王濬从成都东下、太康元年灭吴及太康六年卒、年八十。"
+    },
+    {
+      "id": "sanguozhi-28",
+      "title": "《三国志》卷二十八·魏书·钟会传附王弼材料",
+      "url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%BF%97/%E5%8D%B728",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对王弼注《易》《老子》及裴注引何劭《王弼传》的正始十年卒、年二十四。"
+    },
+    {
+      "id": "ihns-liuhui",
+      "title": "中国科学院自然科学史研究所·《古代世界数学泰斗刘徽》简介",
+      "url": "https://www.ihns.ac.cn/yjcg/xszz/zztj/202212/t20221207_6570672.html",
+      "license": "现代网页版权归原发布机构，仅作事实核对、概括与链接，不复制全文或图片",
+      "note": "核对刘徽《九章算术注》的数学史贡献与 263 年传统系年；不据此虚构籍贯、生卒或工作地点。"
+    },
+    {
+      "id": "gaoseng-01",
+      "title": "《梁高僧传》卷一·康僧会、竺法护等传",
+      "url": "https://zh.wikisource.org/zh-hans/%E6%A2%81%E9%AB%98%E5%83%A7%E5%82%B3/%E5%8D%B7%E4%B8%80",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对康僧会家族迁徙、建业译经、《六度集》及太康元年卒；神异叙事不作为事实依据。"
+    },
+    {
+      "id": "sanguozhi-05",
+      "title": "《三国志》卷五·魏书·后妃传",
+      "url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%BF%97/%E5%8D%B705",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对卞皇后为曹丕之母、皇太后身份、宫廷与外家叙事，以及裴注所生年和太和四年崩。"
+    },
+    {
+      "id": "lidai-minghua-04",
+      "title": "《历代名画记》卷第四·吴·曹不兴",
+      "url": "https://zh.wikisource.org/zh-hans/%E6%AD%B7%E4%BB%A3%E5%90%8D%E7%95%AB%E8%A8%98/%E5%8D%B7%E7%AC%AC%E5%9B%9B",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对曹不兴为吴兴人、孙权时绘画与后世品评；故事含传说，未据此宣称真迹存世。"
     }
   ]
 }

@@ -92,7 +92,9 @@
 | ![文明长卷·唐代与来源面板](media/history/tang-scroll.jpg) | ![文明长卷·移动端诗歌与来源](media/history/mobile-scroll.jpg) |
 
 - 历史地图来源与许可：[742 年唐图署名](../full/web/assets/history/ATTRIBUTION.md)。示意图不用于精确行政归属或面积计算。
-- 史料与扩展指南：[HISTORY.md](HISTORY.md)；图片哈希见[清单](media/history/manifest.json)。
+- 史料与扩展指南：[HISTORY.md](HISTORY.md)；核心人物群与人数验收：[HISTORY_PEOPLE.md](HISTORY_PEOPLE.md)；图片哈希见[清单](media/history/manifest.json)。
+
+![唐代20位核心人物与领域筛选](media/history/people-directory.jpg)
 
 ---
 

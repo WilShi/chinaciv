@@ -69,6 +69,50 @@
       ],
       "approximate": true,
       "note": "西夏政治中心之一，用于提示并置关系；西夏并不在 1127 年同时结束。"
+    },
+    {
+      "id": "meishan",
+      "name": "眉山",
+      "modernName": "今四川眉山一带",
+      "coordinates": [
+        103.83,
+        30.04
+      ],
+      "approximate": true,
+      "note": "苏轼故里，现代坐标仅作地理参照。"
+    },
+    {
+      "id": "hubei-region",
+      "name": "湖北地区（毕昇相关活动区域）",
+      "modernName": "今湖北省一带，具体城邑未由《梦溪笔谈》确认",
+      "coordinates": [
+        114.3,
+        30.6
+      ],
+      "approximate": true,
+      "note": "EBSCO 概述其生活于湖北地区；区域标记不表示已知精确籍贯或作坊位置。"
+    },
+    {
+      "id": "huaiyang",
+      "name": "淮阳",
+      "modernName": "今江苏淮安一带",
+      "coordinates": [
+        119.02,
+        33.61
+      ],
+      "approximate": true,
+      "note": "Britannica 所记米芾去世地，坐标仅作参照。"
+    },
+    {
+      "id": "chang-an",
+      "name": "长安",
+      "modernName": "今陕西西安一带",
+      "coordinates": [
+        108.94,
+        34.34
+      ],
+      "approximate": true,
+      "note": "《宋史》所记张载籍贯，现代坐标不表示其全部讲学地点。"
     }
   ],
   "events": [
@@ -83,7 +127,9 @@
       "locations": [
         "bianjing"
       ],
-      "people": [],
+      "people": [
+        "zhao-kuangyin"
+      ],
       "sources": [
         "met-northern",
         "britannica-xixia"
@@ -100,7 +146,10 @@
       "locations": [
         "chanzhou"
       ],
-      "people": [],
+      "people": [
+        "xiao-chuo",
+        "kou-zhun"
+      ],
       "sources": [
         "liaoshi-14",
         "britannica-liao",
@@ -122,6 +171,83 @@
       "sources": [
         "britannica-jingkang"
       ]
+    },
+    {
+      "id": "liao-founded",
+      "title": "阿保机称帝与辽政权建立",
+      "dateLabel": "916 年（神册元年；辽史另有 907 年起算口径）",
+      "start": 916,
+      "end": 916,
+      "summary": "耶律阿保机于 916 年称帝、建元神册，是辽建国的重要节点；辽的起始年仍有 907 与 916 两种常见口径。",
+      "detail": "《辽史》卷一记阿保机姓名、唐咸通十三年生及其建国前活动。本事件不把不同建国口径合并为无争议的单一年份。",
+      "locations": [
+        "liao-shangjing"
+      ],
+      "people": [
+        "yelu-abaoji"
+      ],
+      "sources": [
+        "liaoshi-001"
+      ]
+    },
+    {
+      "id": "xixia-founded",
+      "title": "李元昊称帝与西夏建国",
+      "dateLabel": "1038 年",
+      "start": 1038,
+      "end": 1038,
+      "summary": "李元昊于 1038 年称帝，建立通常称为西夏的政权；它与北宋、辽并置，不能写成北宋内部行政设置。",
+      "detail": "Britannica 记李元昊 1003—1048、1038—1048 在位及建立西夏。此处只采用建国节点，不补写未经本次核定的疆域。",
+      "locations": [
+        "xixia-xingqing"
+      ],
+      "people": [
+        "li-yuanhao"
+      ],
+      "sources": [
+        "britannica-li-yuanhao",
+        "britannica-xixia"
+      ]
+    },
+    {
+      "id": "qingli-reform",
+      "title": "庆历新政",
+      "dateLabel": "1043—1044 年（改革主推阶段）",
+      "start": 1043,
+      "end": 1044,
+      "summary": "范仲淹等于 1043 年提出以吏治、学校、选官等为重点的改革主张，随后因反对压力而退缩。",
+      "detail": "Britannica 记范仲淹十点纲领及皇帝采纳约一年后后退，欧阳修亦参与当时新政讨论。此处以主推阶段为范围，不把后来所有政策变化都并入。",
+      "locations": [
+        "bianjing"
+      ],
+      "people": [
+        "fan-zhongyan",
+        "ouyang-xiu"
+      ],
+      "sources": [
+        "britannica-fan",
+        "britannica-ouyang"
+      ]
+    },
+    {
+      "id": "xining-reform",
+      "title": "熙宁新法与争论",
+      "dateLabel": "1069—1076 年（王安石主导阶段）",
+      "start": 1069,
+      "end": 1076,
+      "summary": "王安石自 1069 年推行财政、役法、保甲与考试等新法，司马光等提出批评；政策效果与政治争论应分别分析。",
+      "detail": "Britannica 以 1069—1076 为王安石推行 New Policies 的主要阶段，并记其后仍有弱化复行。事件不写成所有新法在 1076 年同时废止。",
+      "locations": [
+        "bianjing"
+      ],
+      "people": [
+        "wang-anshi",
+        "sima-guang"
+      ],
+      "sources": [
+        "britannica-wang",
+        "britannica-sima"
+      ]
     }
   ],
   "people": [
@@ -140,7 +266,13 @@
       "sources": [
         "britannica-shen",
         "wikisource-mengxi"
-      ]
+      ],
+      "categories": [
+        "科学",
+        "技术",
+        "政治"
+      ],
+      "events": []
     },
     {
       "id": "sima-guang",
@@ -157,6 +289,303 @@
       "sources": [
         "britannica-sima",
         "wikisource-zizhi"
+      ],
+      "categories": [
+        "政治",
+        "思想",
+        "史学"
+      ],
+      "events": [
+        "xining-reform"
+      ]
+    },
+    {
+      "id": "zhao-kuangyin",
+      "name": "赵匡胤",
+      "lifespan": "927—976",
+      "roles": "北宋开国皇帝、军事与政治领导者",
+      "summary": "960 年建立宋朝并逐步推进整合，调整军政与地方行政；统一是持续过程，不能写成 960 年各政权已同时归一。",
+      "locations": [
+        "bianjing"
+      ],
+      "events": [
+        "northern-song-start"
+      ],
+      "works": [],
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "sources": [
+        "britannica-taizu"
+      ]
+    },
+    {
+      "id": "fan-zhongyan",
+      "name": "范仲淹",
+      "lifespan": "989—1052",
+      "roles": "北宋政治家、思想与文学人物",
+      "summary": "1043 年提出十点改革纲领，重视吏治、学校与选官；其政治实践和文学写作可分别讨论，不以单一名篇概括全部贡献。",
+      "locations": [
+        "bianjing"
+      ],
+      "events": [
+        "qingli-reform"
+      ],
+      "works": [],
+      "categories": [
+        "政治",
+        "思想",
+        "文学"
+      ],
+      "sources": [
+        "britannica-fan"
+      ]
+    },
+    {
+      "id": "wang-anshi",
+      "name": "王安石",
+      "lifespan": "1021—1086",
+      "roles": "北宋改革家、经学与诗文作者",
+      "summary": "主导熙宁新法，涉及财政、役法、保甲和考试制度，同时从事经学阐释与诗文创作；改革目标、执行和争议须分开评价。",
+      "locations": [
+        "bianjing"
+      ],
+      "events": [
+        "xining-reform"
+      ],
+      "works": [],
+      "categories": [
+        "政治",
+        "思想",
+        "文学"
+      ],
+      "sources": [
+        "britannica-wang"
+      ]
+    },
+    {
+      "id": "su-shi",
+      "name": "苏轼",
+      "lifespan": "1037—1101",
+      "roles": "北宋文学家、书画家、官员",
+      "summary": "兼擅诗、词、赋、散文与书法，强调表达和个人经验；其仕宦沉浮、文学创新和书画成就共同构成贡献。",
+      "locations": [
+        "meishan"
+      ],
+      "events": [],
+      "works": [
+        "su-shi-literature-art"
+      ],
+      "categories": [
+        "文学",
+        "艺术",
+        "政治"
+      ],
+      "sources": [
+        "britannica-su-shi"
+      ]
+    },
+    {
+      "id": "ouyang-xiu",
+      "name": "欧阳修",
+      "lifespan": "1007—1072",
+      "roles": "北宋文学家、史学家、官员",
+      "summary": "倡导古文，参与庆历时期政治讨论，并编纂《新五代史》等史学著作；文学、史学与政治活动不宜混为单一成就。",
+      "locations": [
+        "bianjing"
+      ],
+      "events": [
+        "qingli-reform"
+      ],
+      "works": [
+        "xin-wudai-shi"
+      ],
+      "categories": [
+        "文学",
+        "史学",
+        "政治"
+      ],
+      "sources": [
+        "britannica-ouyang"
+      ]
+    },
+    {
+      "id": "bi-sheng",
+      "name": "毕昇",
+      "lifespan": "生年不详—1051（《梦溪笔谈》记庆历年间活动）",
+      "roles": "北宋工匠、胶泥活字技术实践者",
+      "summary": "《梦溪笔谈》记其以胶泥刻字、烧硬并排板印刷，是活字技术的重要早期记录；生平细节有限，不虚构精确生年或作坊。",
+      "locations": [
+        "hubei-region"
+      ],
+      "events": [],
+      "works": [
+        "clay-movable-type"
+      ],
+      "categories": [
+        "科学",
+        "技术"
+      ],
+      "sources": [
+        "wikisource-mengxi-18",
+        "ebsco-bi-sheng"
+      ]
+    },
+    {
+      "id": "xiao-chuo",
+      "name": "萧绰",
+      "lifespan": "生年不详—1009（《辽史》记统和二十七年崩）",
+      "roles": "辽景宗皇后、圣宗朝摄政皇太后",
+      "summary": "摄政期间参与大政并习知军政，澶渊之役中亲御军队；以《辽史》的政治军事记录呈现其贡献，不沿用戏曲化形象代替史料。",
+      "locations": [
+        "liao-shangjing",
+        "chanzhou"
+      ],
+      "events": [
+        "chanyuan-covenant"
+      ],
+      "works": [],
+      "categories": [
+        "政治",
+        "军事",
+        "女性",
+        "跨文化交流"
+      ],
+      "sources": [
+        "liaoshi-071"
+      ]
+    },
+    {
+      "id": "yelu-abaoji",
+      "name": "耶律阿保机",
+      "lifespan": "872—926（《辽史》传统纪年换算）",
+      "roles": "辽政权建立者、契丹政治与军事领导者",
+      "summary": "整合契丹诸部并于 916 年称帝建元，推动辽政权制度建设；其统治与多族群政治环境相关，不简单套用后世单一民族叙事。",
+      "locations": [
+        "liao-shangjing"
+      ],
+      "events": [
+        "liao-founded"
+      ],
+      "works": [],
+      "categories": [
+        "政治",
+        "军事",
+        "跨文化交流"
+      ],
+      "sources": [
+        "liaoshi-001",
+        "liaoshi-002"
+      ]
+    },
+    {
+      "id": "li-yuanhao",
+      "name": "李元昊",
+      "lifespan": "1003—1048",
+      "roles": "西夏建立者、党项政治与军事领导者",
+      "summary": "1038 年称帝并建立西夏，改变宋辽之外的西北政治格局；西夏的并置地位与后续延续须明确呈现。",
+      "locations": [
+        "xixia-xingqing"
+      ],
+      "events": [
+        "xixia-founded"
+      ],
+      "works": [],
+      "categories": [
+        "政治",
+        "军事",
+        "跨文化交流"
+      ],
+      "sources": [
+        "britannica-li-yuanhao"
+      ]
+    },
+    {
+      "id": "kou-zhun",
+      "name": "寇准",
+      "lifespan": "生年不详—1023（《宋史》记天圣元年卒）",
+      "roles": "北宋宰相、政治与军事决策者",
+      "summary": "辽军南下时力主真宗亲赴澶州并参与军事、议和决策；《宋史》同时记其政治争议，不能只以孤注或忠臣故事概括。",
+      "locations": [
+        "bianjing",
+        "chanzhou"
+      ],
+      "events": [
+        "chanyuan-covenant"
+      ],
+      "works": [],
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "sources": [
+        "songshi-281"
+      ]
+    },
+    {
+      "id": "mi-fu",
+      "name": "米芾",
+      "lifespan": "1051—1107",
+      "roles": "北宋书法家、画家、艺术评论者",
+      "summary": "以书法、山水和绘画品评著称，重视自发性与个人表达；《画史》等著述为理解其收藏与批评观点提供入口。",
+      "locations": [
+        "huaiyang"
+      ],
+      "events": [],
+      "works": [
+        "hua-shi"
+      ],
+      "categories": [
+        "艺术",
+        "文学"
+      ],
+      "sources": [
+        "britannica-mi-fu"
+      ]
+    },
+    {
+      "id": "su-song",
+      "name": "苏颂",
+      "lifespan": "1020—1101",
+      "roles": "北宋官员、天文仪器与医药知识整理者",
+      "summary": "参与药物、博物与技术知识整理，并主持建造水轮驱动、链传动机构的天文钟塔；不把仪器概括为现代钟表的简单等同物。",
+      "locations": [
+        "bianjing"
+      ],
+      "events": [],
+      "works": [
+        "water-driven-armillary-clock"
+      ],
+      "categories": [
+        "科学",
+        "技术",
+        "政治"
+      ],
+      "sources": [
+        "britannica-su-song"
+      ]
+    },
+    {
+      "id": "zhang-zai",
+      "name": "张载",
+      "lifespan": "1020—1077",
+      "roles": "北宋思想家、关中讲学与地方治理实践者",
+      "summary": "以气的理论、人性论和《西铭》的万物一体与普遍关怀影响后代理学；《宋史》亦记其地方治理与礼学实践。",
+      "locations": [
+        "chang-an"
+      ],
+      "events": [],
+      "works": [
+        "zhengmeng-ximing"
+      ],
+      "categories": [
+        "思想",
+        "政治"
+      ],
+      "sources": [
+        "iep-zhang-zai",
+        "songshi-427"
       ]
     }
   ],
@@ -197,6 +626,100 @@
       "sources": [
         "britannica-sima",
         "wikisource-zizhi"
+      ]
+    },
+    {
+      "id": "su-shi-literature-art",
+      "title": "苏轼诗文与书法",
+      "authorId": "su-shi",
+      "kind": "achievement",
+      "summary": "苏轼在诗、词、赋、散文和书法等领域的综合创作成就。",
+      "text": null,
+      "background": "Britannica 核对多种文体、书法与绘画及强调自然表达的特点；本项是人物关联成就入口，不伪造单一文集版本或成书年。",
+      "questions": [],
+      "locations": [
+        "meishan"
+      ],
+      "sources": [
+        "britannica-su-shi"
+      ]
+    },
+    {
+      "id": "xin-wudai-shi",
+      "title": "新五代史",
+      "authorId": "ouyang-xiu",
+      "kind": "document",
+      "summary": "欧阳修所撰五代史著作，以新的体例与褒贬书写重新组织这一时期历史。",
+      "text": null,
+      "background": "Britannica 明确列为其代表作并说明对政治边缘人物设类传等特点；不复制现代点校或译文。",
+      "questions": [],
+      "locations": [],
+      "sources": [
+        "britannica-ouyang"
+      ]
+    },
+    {
+      "id": "clay-movable-type",
+      "title": "胶泥活字印刷（《梦溪笔谈》所记）",
+      "authorId": "bi-sheng",
+      "kind": "achievement",
+      "summary": "以胶泥刻单字、烧硬、排入铁范并交替使用铁板的活字印刷方法。",
+      "text": null,
+      "background": "《梦溪笔谈》卷十八是核心记录，EBSCO 用于生平与技术史背景互证；记录一种技术不等于夸大为所有后世印刷形式的唯一直接来源。",
+      "questions": [],
+      "locations": [
+        "hubei-region"
+      ],
+      "sources": [
+        "wikisource-mengxi-18",
+        "ebsco-bi-sheng"
+      ]
+    },
+    {
+      "id": "hua-shi",
+      "title": "画史",
+      "authorId": "mi-fu",
+      "kind": "document",
+      "summary": "米芾关于绘画收藏、鉴赏与批评的著述，体现其艺术史与审美判断。",
+      "text": null,
+      "background": "Britannica 将 Hua Shi 列为其绘画收藏与批评著述之一；本条只作概述，不指定未经核验的版本。",
+      "questions": [],
+      "locations": [],
+      "sources": [
+        "britannica-mi-fu"
+      ]
+    },
+    {
+      "id": "water-driven-armillary-clock",
+      "title": "苏颂水运天文钟塔",
+      "authorId": "su-song",
+      "kind": "achievement",
+      "summary": "以水轮和链传动机构驱动的天文观测与报时装置，服务于历法改革。",
+      "text": null,
+      "background": "Britannica 记其水轮、链传动与约十一米钟塔；本条避免将中世纪仪器与现代机械钟作无条件等同。",
+      "questions": [],
+      "locations": [
+        "bianjing"
+      ],
+      "sources": [
+        "britannica-su-song"
+      ]
+    },
+    {
+      "id": "zhengmeng-ximing",
+      "title": "正蒙与西铭",
+      "authorId": "zhang-zai",
+      "kind": "document",
+      "summary": "张载哲学的重要著作与篇名，涉及气、人性、万物一体及伦理关怀。",
+      "text": null,
+      "background": "《宋史》记其著《正蒙》《西铭》，Internet Encyclopedia of Philosophy 说明其形上学和《西铭》的普遍关怀；不以后世学派框架替代原文阅读。",
+      "questions": [],
+      "locations": [
+        "chang-an"
+      ],
+      "sources": [
+        "iep-zhang-zai",
+        "songshi-427"
       ]
     }
   ],
@@ -270,6 +793,118 @@
       "url": "https://zh.wikisource.org/wiki/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%91_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)",
       "license": "古籍原文公有领域；编辑贡献按其站点许可，现代译注不复制",
       "note": "《进资治通鉴表》、二百九十四卷规模、目录考异与胡三省音注的版本区别。"
+    },
+    {
+      "id": "britannica-taizu",
+      "title": "Britannica · Taizu (Zhao Kuangyin)",
+      "url": "https://www.britannica.com/biography/Taizu-emperor-of-Song-dynasty",
+      "license": "仅作事实核对与链接，不复制文章、现代译文或页面生成内容",
+      "note": "已读：927—976、960—976 在位、开国与逐步整合。"
+    },
+    {
+      "id": "britannica-fan",
+      "title": "Britannica · Fan Zhongyan",
+      "url": "https://www.britannica.com/biography/Fan-Zhongyan",
+      "license": "仅作事实核对与链接，不复制文章、现代译文或页面生成内容",
+      "note": "已读：989—1052、1043 年十点纲领及改革退缩。"
+    },
+    {
+      "id": "britannica-wang",
+      "title": "Britannica · Wang Anshi",
+      "url": "https://www.britannica.com/biography/Wang-Anshi",
+      "license": "仅作事实核对与链接，不复制文章、现代译文或页面生成内容",
+      "note": "已读：1021—1086、1069—1076 新法主推阶段、经学与文学。"
+    },
+    {
+      "id": "britannica-su-shi",
+      "title": "Britannica · Su Shi",
+      "url": "https://www.britannica.com/biography/Su-Shi",
+      "license": "仅作事实核对与链接，不复制文章、现代译文或页面生成内容",
+      "note": "已读：1037—1101、眉山、多种文体与书法。"
+    },
+    {
+      "id": "britannica-ouyang",
+      "title": "Britannica · Ouyang Xiu",
+      "url": "https://www.britannica.com/biography/Ouyang-Xiu",
+      "license": "仅作事实核对与链接，不复制文章、现代译文或页面生成内容",
+      "note": "已读：1007—1072、古文、《新五代史》与庆历政治活动。"
+    },
+    {
+      "id": "ebsco-bi-sheng",
+      "title": "EBSCO Research Starters · Bi Sheng",
+      "url": "https://www.ebsco.com/research-starters/history/bi-sheng",
+      "license": "仅作事实核对与链接，不复制文章、现代译文或页面生成内容",
+      "note": "已读：生平材料稀少、湖北地区与 1051 年卒的参考口径；精确生年不补写。"
+    },
+    {
+      "id": "wikisource-mengxi-18",
+      "title": "《梦溪笔谈》卷十八·技艺",
+      "url": "https://zh.wikisource.org/wiki/%E5%A4%A2%E6%BA%AA%E7%AD%86%E8%AB%87/%E5%8D%B718",
+      "license": "古籍原文公有领域；编辑贡献按站点许可，不复制现代点校译文",
+      "note": "已读：庆历中布衣毕昇、胶泥刻字烧硬、排版与双板交替。"
+    },
+    {
+      "id": "liaoshi-071",
+      "title": "《辽史》卷七十一·后妃",
+      "url": "https://zh.wikisource.org/wiki/%E9%81%BC%E5%8F%B2/%E5%8D%B771",
+      "license": "古籍原文公有领域；编辑贡献按站点许可",
+      "note": "已读：景宗睿智皇后萧绰摄国政、统和二十七年崩、澶渊之役亲御军。"
+    },
+    {
+      "id": "liaoshi-001",
+      "title": "《辽史》卷一·太祖本纪上",
+      "url": "https://zh.wikisource.org/wiki/%E9%81%BC%E5%8F%B2/%E5%8D%B71",
+      "license": "古籍原文公有领域；编辑贡献按站点许可",
+      "note": "已读：耶律亿字阿保机、唐咸通十三年生及建国前活动。"
+    },
+    {
+      "id": "liaoshi-002",
+      "title": "《辽史》卷二·太祖本纪下",
+      "url": "https://zh.wikisource.org/wiki/%E9%81%BC%E5%8F%B2/%E5%8D%B72",
+      "license": "古籍原文公有领域；编辑贡献按站点许可",
+      "note": "已读：天显元年七月崩、年五十五；用于 926 年卒的传统纪年换算。"
+    },
+    {
+      "id": "britannica-li-yuanhao",
+      "title": "Britannica · Li Yuanhao",
+      "url": "https://www.britannica.com/biography/Li-Yuanhao",
+      "license": "仅作事实核对与链接，不复制文章、现代译文或页面生成内容",
+      "note": "已读：1003—1048、1038 年称帝与西夏建立。"
+    },
+    {
+      "id": "songshi-281",
+      "title": "《宋史》卷二百八十一·寇准传",
+      "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7281",
+      "license": "古籍原文公有领域；编辑贡献按站点许可",
+      "note": "已读：澶州决策、议和及天圣元年卒；不采用戏曲化增补。"
+    },
+    {
+      "id": "britannica-mi-fu",
+      "title": "Britannica · Mi Fu",
+      "url": "https://www.britannica.com/biography/Mi-Fu",
+      "license": "仅作事实核对与链接，不复制文章、现代译文或页面生成内容",
+      "note": "已读：1051—1107、淮阳卒、书画与《画史》。"
+    },
+    {
+      "id": "britannica-su-song",
+      "title": "Britannica · Su Song",
+      "url": "https://www.britannica.com/biography/Su-Song",
+      "license": "仅作事实核对与链接，不复制文章、现代译文或页面生成内容",
+      "note": "已读：1020—1101、药物知识与水轮链传动天文钟塔。"
+    },
+    {
+      "id": "iep-zhang-zai",
+      "title": "Internet Encyclopedia of Philosophy · Zhang Zai",
+      "url": "https://iep.utm.edu/zhang-zai-chang-tsai",
+      "license": "仅作事实核对与链接，不复制文章、现代译文或页面生成内容",
+      "note": "已读：1020—1077、气论、人性论与《西铭》的伦理思想。"
+    },
+    {
+      "id": "songshi-427",
+      "title": "《宋史》卷四百二十七·张载传",
+      "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7427",
+      "license": "古籍原文公有领域；编辑贡献按站点许可",
+      "note": "已读：长安人、地方治理、讲学及《正蒙》《西铭》。"
     }
   ]
 }

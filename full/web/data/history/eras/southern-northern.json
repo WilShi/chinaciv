@@ -59,6 +59,116 @@
       ],
       "approximate": true,
       "note": "孝文帝迁都决策与营建相关地点；坐标不代表北魏洛阳城精确轴线或疆界。"
+    },
+    {
+      "id": "jingkou",
+      "name": "京口",
+      "modernName": "今江苏镇江一带",
+      "coordinates": [
+        119.45,
+        32.2
+      ],
+      "approximate": true,
+      "note": "《宋书》《南史》记刘裕家族移居京口及其早期活动；不表示具体宅第。"
+    },
+    {
+      "id": "kuaiji",
+      "name": "会稽",
+      "modernName": "今浙江绍兴一带",
+      "coordinates": [
+        120.58,
+        30
+      ],
+      "approximate": true,
+      "note": "谢灵运修营别业与山水文学相关地域；不表示《山居赋》每一处景物的精确位置。"
+    },
+    {
+      "id": "hengshan",
+      "name": "衡山",
+      "modernName": "今湖南衡阳一带",
+      "coordinates": [
+        112.7,
+        27.25
+      ],
+      "approximate": true,
+      "note": "《宋书》记宗炳南登衡岳并结宇衡山；坐标为山地区域示意。"
+    },
+    {
+      "id": "jiangling",
+      "name": "江陵",
+      "modernName": "今湖北荆州一带",
+      "coordinates": [
+        112.24,
+        30.33
+      ],
+      "approximate": true,
+      "note": "《宋书》记宗炳晚年还江陵并以卧游观山；不表示具体住所。"
+    },
+    {
+      "id": "maoshan",
+      "name": "茅山",
+      "modernName": "今江苏句容、金坛一带",
+      "coordinates": [
+        119.3,
+        31.95
+      ],
+      "approximate": true,
+      "note": "陶弘景隐居著述相关山地区域；坐标不表示具体馆舍。"
+    },
+    {
+      "id": "fanyang-li",
+      "name": "范阳",
+      "modernName": "今河北涿州一带",
+      "coordinates": [
+        115.97,
+        39.49
+      ],
+      "approximate": true,
+      "note": "《水经注》提要称郦道元为范阳人；不据此推定其全部考察路线。"
+    },
+    {
+      "id": "yellow-river-middle-lower",
+      "name": "黄河中下游",
+      "modernName": "今山东、河南、河北、山西等相关地域",
+      "coordinates": [
+        114,
+        36
+      ],
+      "approximate": true,
+      "note": "依据中科院农史资料所述贾思勰活动范围作区域级示意，不推定其籍贯或高阳郡确切治所。"
+    },
+    {
+      "id": "gaoliang",
+      "name": "高凉",
+      "modernName": "今广东西南部相关地域（不强定单一县点）",
+      "coordinates": [
+        111,
+        21.8
+      ],
+      "approximate": true,
+      "note": "《隋书》记冼夫人为高凉洗氏之女并在此类岭南地域活动；坐标只作区域示意。"
+    },
+    {
+      "id": "guangzhou",
+      "name": "广州（南海）",
+      "modernName": "今广东广州一带",
+      "coordinates": [
+        113.26,
+        23.13
+      ],
+      "approximate": true,
+      "note": "真谛译经与隋初岭南政治活动相关地域；不表示具体寺院或军营位置。"
+    },
+    {
+      "id": "ujjayin",
+      "name": "优禅尼国",
+      "modernName": "今印度中央邦乌贾因一带（区域级参照）",
+      "coordinates": [
+        75.79,
+        23.18
+      ],
+      "approximate": true,
+      "note": "《续高僧传》记真谛为西天竺优禅尼国人；现代坐标仅作跨区域旅行的地域参照。"
     }
   ],
   "events": [
@@ -73,7 +183,9 @@
       "locations": [
         "jiankang"
       ],
-      "people": [],
+      "people": [
+        "liu-yu"
+      ],
       "sources": [
         "songshu-16"
       ]
@@ -106,10 +218,12 @@
         "pingcheng"
       ],
       "people": [
-        "tuoba-hong"
+        "tuoba-hong",
+        "feng-empress-dowager"
       ],
       "sources": [
-        "weishu-110"
+        "weishu-110",
+        "weishu-13"
       ]
     },
     {
@@ -146,6 +260,25 @@
       "sources": [
         "suishu-02"
       ]
+    },
+    {
+      "id": "lingnan-sui-pacification",
+      "title": "陈亡后的岭南秩序重组",
+      "dateLabel": "589 年陈亡后（具体月份不强定）",
+      "start": 589,
+      "end": 589,
+      "summary": "陈亡后，岭南数郡奉冼夫人为圣母以保境安民。隋遣韦洸安抚岭外，冼夫人确认陈亡后遣孙冯魂迎韦洸入广州，岭南政治秩序随之重组。",
+      "detail": "《隋书·谯国夫人传》记载犀杖验信、冯魂迎韦洸等过程。‘岭南悉定’是史书概括，不表示所有地方、族群关系在同一日完成改变，也不把冼夫人的地方主导作用写成被动归附。",
+      "locations": [
+        "gaoliang",
+        "guangzhou"
+      ],
+      "people": [
+        "xian-furen"
+      ],
+      "sources": [
+        "suishu-80"
+      ]
     }
   ],
   "people": [
@@ -163,6 +296,13 @@
       "sources": [
         "weishu-7a",
         "weishu-7b"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": [
+        "equal-field-edict",
+        "xiaowen-luoyang"
       ]
     },
     {
@@ -180,6 +320,233 @@
       "sources": [
         "nanshi-72",
         "suishu-16"
+      ],
+      "categories": [
+        "科学"
+      ],
+      "events": []
+    },
+    {
+      "id": "liu-yu",
+      "name": "刘裕",
+      "lifespan": "363—422（《宋书》记兴宁元年生、永初三年崩，年六十）",
+      "roles": "刘宋开国皇帝、军事将领，字德舆",
+      "summary": "出身京口并经历多次军事行动，420 年受晋禅建立刘宋。评价其南方政治重组和北伐等活动时，须区分东晋末军事扩张与南朝建国，不把 420 写成全国同时统一。",
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "locations": [
+        "jingkou",
+        "jiankang"
+      ],
+      "events": [
+        "southern-song-founded"
+      ],
+      "works": [],
+      "sources": [
+        "songshu-01",
+        "songshu-03"
+      ]
+    },
+    {
+      "id": "feng-empress-dowager",
+      "name": "冯太后",
+      "lifespan": "442—490（《魏书》记太和十四年崩、年四十九的传统口径）",
+      "roles": "北魏文明太皇太后，临朝听政的政治人物",
+      "summary": "两度临朝听政，参与孝文帝前期政治决策；485 年均田诏令处于其政治影响仍重要的时期，但不能把制度设计归于她一人。其权力、改革与史书所载专制手段应一并考察。",
+      "categories": [
+        "女性",
+        "政治"
+      ],
+      "locations": [
+        "pingcheng"
+      ],
+      "events": [
+        "equal-field-edict"
+      ],
+      "works": [],
+      "sources": [
+        "weishu-13"
+      ]
+    },
+    {
+      "id": "xie-lingyun",
+      "name": "谢灵运",
+      "lifespan": "385—433（依《宋书》元嘉十年年四十九的传统口径）",
+      "roles": "刘宋文学家，山水诗代表人物",
+      "summary": "诗文在当时广泛传写，《山居赋》及自注记录山居环境、物产与生活安排。他的文学贡献与士族特权、政治冲突并存，不能只以‘寄情山水’遮蔽庄园与社会背景。",
+      "categories": [
+        "文学"
+      ],
+      "locations": [
+        "kuaiji",
+        "jiankang"
+      ],
+      "events": [],
+      "works": [
+        "shanju-fu"
+      ],
+      "sources": [
+        "songshu-67"
+      ]
+    },
+    {
+      "id": "liu-yiqing",
+      "name": "刘义庆",
+      "lifespan": "403—444（依《宋书》元嘉二十一年薨、年四十二的传统口径）",
+      "roles": "刘宋宗室、文学编纂者，临川王",
+      "summary": "本传记其招聚文学之士、撰《徐州先贤传》，《世说新语》传统署其撰并保存汉末至东晋人物言行。作品应作为有选择与编排的叙事集阅读，而不是每则都当作可独立验证的实况记录。",
+      "categories": [
+        "文学",
+        "政治"
+      ],
+      "locations": [
+        "jiankang"
+      ],
+      "events": [],
+      "works": [
+        "shishuo-xinyu"
+      ],
+      "sources": [
+        "songshu-51",
+        "shishuo"
+      ]
+    },
+    {
+      "id": "zong-bing",
+      "name": "宗炳",
+      "lifespan": "375—443（依《宋书》元嘉二十年卒、年六十九的传统口径）",
+      "roles": "刘宋画家、琴家与山水思想人物",
+      "summary": "好山水远游，晚年将游历山川图于室内，以‘卧游’继续观道，并传授琴曲。他的艺术实践把绘画、音乐与隐逸思想结合，不能仅以一件后世归属作品概括。",
+      "categories": [
+        "艺术",
+        "思想"
+      ],
+      "locations": [
+        "hengshan",
+        "jiangling"
+      ],
+      "events": [],
+      "works": [
+        "zong-bing-landscape-art"
+      ],
+      "sources": [
+        "songshu-93"
+      ]
+    },
+    {
+      "id": "tao-hongjing",
+      "name": "陶弘景",
+      "lifespan": "456—536（《梁书》记其卒年八十五的传统口径）",
+      "roles": "南朝齐梁学者、道教思想家与医药知识编纂者，字通明",
+      "summary": "读书广博，涉及医术本草、星算、地理，并造浑天象；隐居茅山而仍与朝廷往来。其知识实践兼有宗教、科学与政治顾问层面，不能用现代学科边界硬切。",
+      "categories": [
+        "科学",
+        "思想",
+        "艺术"
+      ],
+      "locations": [
+        "maoshan",
+        "jiankang"
+      ],
+      "events": [],
+      "works": [
+        "tao-hongjing-knowledge"
+      ],
+      "sources": [
+        "liangshu-51"
+      ]
+    },
+    {
+      "id": "li-daoyuan",
+      "name": "郦道元",
+      "lifespan": "生卒年不详（约活动于 5 世纪末至 6 世纪初；《水经注》题署为后魏郦道元撰）",
+      "roles": "北魏地理学家，《水经注》作者，字善长",
+      "summary": "以注《水经》形式汇集河流水道、地名、史迹与文献材料，既有地理价值也含文学描写。其记载来自观察与前代文献的层次需要分别核对，不能把全部文字当作作者亲历测绘。",
+      "categories": [
+        "科学",
+        "文学"
+      ],
+      "locations": [
+        "fanyang-li",
+        "luoyang"
+      ],
+      "events": [],
+      "works": [
+        "shuijing-zhu"
+      ],
+      "sources": [
+        "shuijing-zhu"
+      ]
+    },
+    {
+      "id": "jia-sixie",
+      "name": "贾思勰",
+      "lifespan": "生卒年不详（约活动于 6 世纪前半叶；依中国科学院农史专题口径）",
+      "roles": "北魏农学家，《齐民要术》作者",
+      "summary": "系统整理耕作、园艺、畜牧、酿造等生产知识，并重视文献、民谚、访问和亲身验证。中科院资料指出其籍贯、生卒不详且高阳郡所指仍待考，故不补写确定郡望与完整仕履。",
+      "categories": [
+        "科学",
+        "思想"
+      ],
+      "locations": [
+        "yellow-river-middle-lower"
+      ],
+      "events": [],
+      "works": [
+        "qimin-yaoshu"
+      ],
+      "sources": [
+        "ihns-jiasixie",
+        "qimin-yaoshu"
+      ]
+    },
+    {
+      "id": "xian-furen",
+      "name": "冼夫人",
+      "lifespan": "生年不详—约 602（《隋书》仅称仁寿初卒；602 为常见系年）",
+      "roles": "岭南俚人首领、梁陈隋之际政治与军事人物，后封谯国夫人",
+      "summary": "来自高凉洗氏，能行军用师并调解部族冲突；陈亡后参与岭南秩序重组，后又巡视诸州、招抚地方。她的活动体现地方首领、族群关系与中央政权的协商，不简化成单向‘归化’故事。",
+      "categories": [
+        "女性",
+        "政治",
+        "军事",
+        "跨文化交流"
+      ],
+      "locations": [
+        "gaoliang",
+        "guangzhou"
+      ],
+      "events": [
+        "lingnan-sui-pacification"
+      ],
+      "works": [],
+      "sources": [
+        "suishu-80"
+      ]
+    },
+    {
+      "id": "zhen-di",
+      "name": "真谛",
+      "lifespan": "499—569（依《续高僧传》太建元年卒、年七十一的传统口径）",
+      "roles": "南朝梁陈译经僧，拘那罗陀，意译真谛",
+      "summary": "来自西天竺优禅尼国，经海路至南海、建康，在梁陈动荡中译出《摄大乘》等经论并讲授。其译经与弟子笔记、疏解共同构成跨语言知识传递，不能只看译者个人名声。",
+      "categories": [
+        "跨文化交流",
+        "思想"
+      ],
+      "locations": [
+        "ujjayin",
+        "guangzhou",
+        "jiankang"
+      ],
+      "events": [],
+      "works": [
+        "zhendi-yijing"
+      ],
+      "sources": [
+        "xugaoseng-01"
       ]
     }
   ],
@@ -212,6 +579,179 @@
       "sources": [
         "suishu-16",
         "nanshi-72"
+      ]
+    },
+    {
+      "id": "shanju-fu",
+      "title": "山居赋（并自注）",
+      "authorId": "xie-lingyun",
+      "kind": "prose",
+      "summary": "谢灵运以赋和自注铺写山居环境、道路、物产与生活安排，是理解其山水文学和庄园背景的重要文本。",
+      "text": null,
+      "background": "《宋书·谢灵运传》记其修营会稽别业并载《山居赋》及自注。本包不内嵌长篇正文，也不把文学中的山居描写等同现代土地测量。",
+      "notes": [],
+      "questions": [],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "本包未内嵌正文或图像；后续使用须另核底本、存佚情况与素材许可。"
+        ]
+      },
+      "locations": [
+        "kuaiji"
+      ],
+      "sources": [
+        "songshu-67"
+      ]
+    },
+    {
+      "id": "shishuo-xinyu",
+      "title": "世说新语",
+      "authorId": "liu-yiqing",
+      "kind": "literary-collection",
+      "summary": "作品以分类编纂的人物言行片段呈现汉末至东晋士人社会，可讨论叙事选择、人物评价与历史记忆。",
+      "text": null,
+      "background": "《世说新语》题署南朝刘义庆撰、梁刘孝标注；《宋书》另记其文学交游与《徐州先贤传》。本包区分作者题署、后世注文与本传材料，不复制全文。",
+      "notes": [
+        "网页标示尚需校对，具体篇目引用须另核底本；故事集不等于逐条实录。"
+      ],
+      "questions": [],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "本包未内嵌正文或图像；后续使用须另核底本、存佚情况与素材许可。"
+        ]
+      },
+      "locations": [
+        "jiankang"
+      ],
+      "sources": [
+        "shishuo",
+        "songshu-51"
+      ]
+    },
+    {
+      "id": "zong-bing-landscape-art",
+      "title": "宗炳山水画与‘卧游’（《宋书》所载）",
+      "authorId": "zong-bing",
+      "kind": "achievement",
+      "summary": "宗炳把游历山川图于室内，以卧游、抚琴等方式延续山水体验，体现绘画、音乐与隐逸思想的结合。",
+      "text": null,
+      "background": "《宋书·隐逸传》记其衡山游历、晚年江陵卧游和传琴，不提供可确认为真迹的作品目录。本包不内嵌图像或虚构存世画作。",
+      "notes": [],
+      "questions": [],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "本包未内嵌正文或图像；后续使用须另核底本、存佚情况与素材许可。"
+        ]
+      },
+      "locations": [
+        "hengshan",
+        "jiangling"
+      ],
+      "sources": [
+        "songshu-93"
+      ]
+    },
+    {
+      "id": "tao-hongjing-knowledge",
+      "title": "陶弘景本草与天文知识（《梁书》所载）",
+      "authorId": "tao-hongjing",
+      "kind": "achievement",
+      "summary": "《梁书》记陶弘景通医术本草、星算与地理，并造浑天象，显示南朝知识实践的跨领域特征。",
+      "text": null,
+      "background": "本包只概述《梁书》明确记载的知识活动，不将宗教体验写成现代实验结论，也不在未另核书目时补列全部著作。",
+      "notes": [],
+      "questions": [],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "本包未内嵌正文或图像；后续使用须另核底本、存佚情况与素材许可。"
+        ]
+      },
+      "locations": [
+        "maoshan"
+      ],
+      "sources": [
+        "liangshu-51"
+      ]
+    },
+    {
+      "id": "shuijing-zhu",
+      "title": "水经注",
+      "authorId": "li-daoyuan",
+      "kind": "geographical-commentary",
+      "summary": "郦道元以《水经》为纲，广泛记录水道、地名、史迹与文献传说，兼具地理、历史和文学价值。",
+      "text": null,
+      "background": "《水经注》题署后魏郦道元撰，页面提要确认其字善长、范阳人。本包不将书中所有材料都视为作者亲历，具体地名须按时代互证。",
+      "notes": [
+        "《魏书》卷八十九在线点校页的郦道元正文目前缺略，故本包不用该页强定其生卒年。"
+      ],
+      "questions": [],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "本包未内嵌正文或图像；后续使用须另核底本、存佚情况与素材许可。"
+        ]
+      },
+      "locations": [
+        "fanyang-li",
+        "luoyang"
+      ],
+      "sources": [
+        "shuijing-zhu"
+      ]
+    },
+    {
+      "id": "qimin-yaoshu",
+      "title": "齐民要术",
+      "authorId": "jia-sixie",
+      "kind": "agricultural-work",
+      "summary": "《齐民要术》综合记载耕作、园艺、畜牧、酿造与加工知识，并保存文献摘录、民谚和经验验证的线索。",
+      "text": null,
+      "background": "中国科学院农史专题与《齐民要术》提要互核作者、内容及生平不确定性。本包不复制全文，不把其中所有技术直接当作适合现代生产的指导。",
+      "notes": [
+        "成书约年、籍贯和高阳郡所指均需保留研究分歧。"
+      ],
+      "questions": [],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "本包未内嵌正文或图像；后续使用须另核底本、存佚情况与素材许可。"
+        ]
+      },
+      "locations": [
+        "yellow-river-middle-lower"
+      ],
+      "sources": [
+        "ihns-jiasixie",
+        "qimin-yaoshu"
+      ]
+    },
+    {
+      "id": "zhendi-yijing",
+      "title": "真谛译经与《摄大乘》讲授（《续高僧传》所载）",
+      "authorId": "zhen-di",
+      "kind": "translation-achievement",
+      "summary": "真谛在梁陈之际翻译、讲授《摄大乘》等经论，弟子笔受与后续疏解共同促成跨语言思想传递。",
+      "text": null,
+      "background": "《续高僧传》记其自西天竺经海路来华、译经与弟子协作，并列梁陈二代译出总数。本包不复制全文，也不把不同经录的部卷统计强行合并。",
+      "notes": [],
+      "questions": [],
+      "reading": {
+        "homophones": {},
+        "notes": [
+          "本包未内嵌正文或图像；后续使用须另核底本、存佚情况与素材许可。"
+        ]
+      },
+      "locations": [
+        "ujjayin",
+        "guangzhou",
+        "jiankang"
+      ],
+      "sources": [
+        "xugaoseng-01"
       ]
     }
   ],
@@ -271,6 +811,97 @@
       "url": "https://zh.wikisource.org/wiki/%E9%9A%8B%E6%9B%B8/%E5%8D%B716",
       "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
       "note": "核对圆周率上下限、密率与约率；明确其为后世史书记载而非《缀术》原稿。"
+    },
+    {
+      "id": "songshu-01",
+      "title": "《宋书》卷一·武帝纪上",
+      "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E6%9B%B8/%E5%8D%B71",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对刘裕家世、京口、兴宁元年生及早期军事政治活动。"
+    },
+    {
+      "id": "songshu-03",
+      "title": "《宋书》卷三·武帝纪下",
+      "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E6%9B%B8/%E5%8D%B73",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对刘裕永初三年崩、年六十；与卷一合读得出 363—422 口径。"
+    },
+    {
+      "id": "weishu-13",
+      "title": "《魏书》卷十三·皇后列传·文明皇后",
+      "url": "https://zh.wikisource.org/wiki/%E9%AD%8F%E6%9B%B8/%E5%8D%B713",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对冯太后两度临朝听政、太和十四年崩与年四十九；均田诏令只作其临朝背景关联，不归为个人独创。"
+    },
+    {
+      "id": "songshu-67",
+      "title": "《宋书》卷六十七·谢灵运传",
+      "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E6%9B%B8/%E5%8D%B767",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对谢灵运文学活动、会稽别业、《山居赋》及元嘉十年年四十九。"
+    },
+    {
+      "id": "songshu-51",
+      "title": "《宋书》卷五十一·宗室传·临川王刘义庆",
+      "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E6%9B%B8/%E5%8D%B751",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对刘义庆生平、文学交游、《徐州先贤传》及元嘉二十一年薨、年四十二。"
+    },
+    {
+      "id": "shishuo",
+      "title": "《世说新语》题署与版本提示",
+      "url": "https://zh.wikisource.org/wiki/%E4%B8%96%E8%AA%AA%E6%96%B0%E8%AA%9E",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对刘义庆撰、刘孝标注的题署及网页尚需校对的提示；不复制全文。"
+    },
+    {
+      "id": "songshu-93",
+      "title": "《宋书》卷九十三·隐逸传·宗炳",
+      "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E6%9B%B8/%E5%8D%B793",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对宗炳衡山游历、图山于室、卧游、传琴及元嘉二十年卒、年六十九。"
+    },
+    {
+      "id": "liangshu-51",
+      "title": "《梁书》卷五十一·处士传·陶弘景",
+      "url": "https://zh.wikisource.org/wiki/%E6%A2%81%E6%9B%B8/%E5%8D%B751",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对陶弘景籍贯、医术本草与星算知识、浑天象、隐居及年八十五。"
+    },
+    {
+      "id": "shuijing-zhu",
+      "title": "《水经注》题署与提要",
+      "url": "https://zh.wikisource.org/wiki/%E6%B0%B4%E7%B6%93%E6%B3%A8",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对后魏郦道元撰、字善长、范阳人及四十卷提要；不以缺略的《魏书》在线正文强定生卒。"
+    },
+    {
+      "id": "ihns-jiasixie",
+      "title": "中国科学院自然科学史研究所·中国农业历史与文化·贾思勰",
+      "url": "https://www.ihns.ac.cn/agri-his/scholars/202607/t20260724_8254799.html",
+      "license": "现代网页版权归原发布机构，仅作事实核对、概括与链接，不复制全文或图片",
+      "note": "核对籍贯、生卒年不详，约活动于 6 世纪前半叶，黄河中下游活动范围及高阳郡所指待考。"
+    },
+    {
+      "id": "qimin-yaoshu",
+      "title": "《齐民要术》题署与提要",
+      "url": "https://zh.wikisource.org/wiki/%E9%BD%8A%E6%B0%91%E8%A6%81%E8%A1%93",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对后魏贾思勰撰、内容范围、作者始末未详及版本、杂说等问题。"
+    },
+    {
+      "id": "suishu-80",
+      "title": "《隋书》卷八十·列女传·谯国夫人",
+      "url": "https://zh.wikisource.org/wiki/%E9%9A%8B%E6%9B%B8/%E5%8D%B780",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对冼夫人高凉洗氏、部族调解、陈亡后岭南秩序重组、巡视招抚及仁寿初卒；生年不强定。"
+    },
+    {
+      "id": "xugaoseng-01",
+      "title": "《续高僧传》卷一·拘那罗陀（真谛）传",
+      "url": "https://zh.wikisource.org/zh-hans/%E7%BA%8C%E9%AB%98%E5%83%A7%E5%82%B3/%E5%8D%B701",
+      "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
+      "note": "核对真谛西天竺优禅尼国籍贯、海路来华、《摄大乘》译讲、弟子协作及太建元年卒、年七十一。"
     }
   ]
 }

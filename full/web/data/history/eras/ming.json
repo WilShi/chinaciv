@@ -10,7 +10,7 @@
   },
   "map": {
     "src": "schematic",
-    "alt": "明代南京、北京、刘家港、昆阳与奉新的非精确地点示意，不绘历史疆域",
+    "alt": "明代人物、事件与作品相关地点的非精确示意，不绘历史疆域",
     "caption": "src=schematic：仅标示本切片涉及的地点，坐标取现代地理参照；不表示任一年的明代边界、面积、行政归属、航线或同时控制状态。",
     "credit": "本项目原创非精确地点示意；未使用来源或许可不明晰的历史边界素材，不以现代地图冒充明代疆域。"
   },
@@ -69,6 +69,149 @@
       ],
       "approximate": true,
       "note": "宋应星籍贯及《天工开物》自序署名相关地点，不表示全部资料都在此采集。"
+    },
+    {
+      "id": "yuyao",
+      "name": "余姚",
+      "modernName": "今浙江宁波余姚一带",
+      "coordinates": [
+        121.15,
+        30.04
+      ],
+      "approximate": true,
+      "note": "王守仁籍贯相关地点，现代坐标仅作参照。"
+    },
+    {
+      "id": "jiangling",
+      "name": "江陵",
+      "modernName": "今湖北荆州一带",
+      "coordinates": [
+        112.24,
+        30.33
+      ],
+      "approximate": true,
+      "note": "张居正籍贯相关地点，不以今行政边界推定明代辖区。"
+    },
+    {
+      "id": "penglai",
+      "name": "登州／蓬莱",
+      "modernName": "今山东烟台蓬莱一带",
+      "coordinates": [
+        120.83,
+        37.81
+      ],
+      "approximate": true,
+      "note": "戚继光籍贯相关地点。"
+    },
+    {
+      "id": "jizhou",
+      "name": "蓟州",
+      "modernName": "今天津蓟州一带",
+      "coordinates": [
+        117.4,
+        40.05
+      ],
+      "approximate": true,
+      "note": "戚继光镇守北方相关地点，坐标不表示防区边界。"
+    },
+    {
+      "id": "shanghai",
+      "name": "上海县",
+      "modernName": "今上海一带",
+      "coordinates": [
+        121.47,
+        31.23
+      ],
+      "approximate": true,
+      "note": "徐光启出生地相关地点，现代坐标仅作参照。"
+    },
+    {
+      "id": "qizhou",
+      "name": "蕲州",
+      "modernName": "今湖北黄冈蕲春一带",
+      "coordinates": [
+        115.44,
+        30.23
+      ],
+      "approximate": true,
+      "note": "李时珍籍贯相关地点。"
+    },
+    {
+      "id": "jiangyin",
+      "name": "江阴",
+      "modernName": "今江苏无锡江阴一带",
+      "coordinates": [
+        120.27,
+        31.91
+      ],
+      "approximate": true,
+      "note": "徐霞客出生与籍贯相关地点。"
+    },
+    {
+      "id": "yunnan",
+      "name": "云南考察区域",
+      "modernName": "今云南一带，坐标取昆明作区域参照",
+      "coordinates": [
+        102.83,
+        24.88
+      ],
+      "approximate": true,
+      "note": "仅示徐霞客西南考察的大区域，不表示路线、考察点集合或明代边界。"
+    },
+    {
+      "id": "linchuan",
+      "name": "临川",
+      "modernName": "今江西抚州临川一带",
+      "coordinates": [
+        116.31,
+        27.98
+      ],
+      "approximate": true,
+      "note": "汤显祖及临川四梦相关地点，不据此定位剧作情节。"
+    },
+    {
+      "id": "suzhou",
+      "name": "长洲／吴门",
+      "modernName": "今江苏苏州一带",
+      "coordinates": [
+        120.58,
+        31.3
+      ],
+      "approximate": true,
+      "note": "沈周籍贯与吴派画风的地点参照。"
+    },
+    {
+      "id": "zhongzhou",
+      "name": "忠州",
+      "modernName": "今重庆忠县一带",
+      "coordinates": [
+        108.04,
+        30.3
+      ],
+      "approximate": true,
+      "note": "秦良玉籍贯相关地点。"
+    },
+    {
+      "id": "bozhou",
+      "name": "播州",
+      "modernName": "今贵州遵义一带",
+      "coordinates": [
+        106.93,
+        27.73
+      ],
+      "approximate": true,
+      "note": "1599 年播州战事的大区域参照，不表示具体战场或辖境。"
+    },
+    {
+      "id": "wujiang",
+      "name": "吴江",
+      "modernName": "今江苏苏州吴江一带",
+      "coordinates": [
+        120.64,
+        31.16
+      ],
+      "approximate": true,
+      "note": "柳如是籍贯相关地点。"
     }
   ],
   "events": [
@@ -128,6 +271,44 @@
         "mingshi-024",
         "chnmuseum-epic"
       ]
+    },
+    {
+      "id": "zhang-juzheng-reforms",
+      "title": "张居正主持万历初年改革",
+      "dateLabel": "1572—1582 年",
+      "start": 1572,
+      "end": 1582,
+      "summary": "张居正在任内阁首辅的十年间主持行政、财政、边防等改革，涉及考成、清丈和一条鞭法等措施。不同措施的推行时间、地方落实与后续成效不能压缩为一道命令在全国同时完成。",
+      "detail": "故宫博物院张居正词条记其 1572 年任首辅、前后当国十年，并载 1578 年清丈及其后的赋役改革。本包以此作为观察段，不把改革写成一人独立完成，也不把万历初年的所有政策都归于张居正。",
+      "locations": [
+        "beijing",
+        "jiangling"
+      ],
+      "people": [
+        "zhang-juzheng"
+      ],
+      "sources": [
+        "dpm-zhang-juzheng"
+      ]
+    },
+    {
+      "id": "qin-liangyu-bozhou",
+      "title": "秦良玉参与播州战事",
+      "dateLabel": "1599 年（万历二十七年）",
+      "start": 1599,
+      "end": 1599,
+      "summary": "秦良玉与马千乘参与播州战事。《明史》记她另统精卒、携带粮饷并参与邓坎等地作战，可见其后勤与战斗双重角色。",
+      "detail": "《明史》卷二百七十以万历二十七年为时间标记，记秦良玉随军参与播州战事。该卷为清修正史，维基文库页面又提示尚未完成校对，因此本包不渲染杀伤数字，只保留可读的军事活动主线；人物生卒与身份另以中央纪委网页互核。",
+      "locations": [
+        "bozhou"
+      ],
+      "people": [
+        "qin-liangyu"
+      ],
+      "sources": [
+        "mingshi-270",
+        "ccdi-qin-liangyu"
+      ]
     }
   ],
   "people": [
@@ -137,8 +318,15 @@
       "lifespan": "1328—1398",
       "roles": "明太祖、明朝建立者",
       "summary": "朱元璋于 1368 年建立明朝，定都南京、建元洪武。其生平与明初制度需要结合不同材料讨论，本包只采用已经核对的生卒年、建国与都城节点。",
+      "categories": [
+        "政治",
+        "军事"
+      ],
       "locations": [
         "nanjing"
+      ],
+      "events": [
+        "ming-founded"
       ],
       "works": [],
       "sources": [
@@ -152,10 +340,17 @@
       "lifespan": "约1371—1433（出生年取约年）",
       "roles": "明代宦官、航海与外交活动领导者",
       "summary": "郑和来自云南昆阳，1405—1433 年间多次率领船队远航。评价其活动应兼顾组织、交流与冲突，不能把船队曾到之地等同为明朝疆域。",
+      "categories": [
+        "跨文化交流",
+        "军事"
+      ],
       "locations": [
         "kunyang",
         "nanjing",
         "liujiagang"
+      ],
+      "events": [
+        "zheng-he-voyages"
       ],
       "works": [],
       "sources": [
@@ -170,9 +365,13 @@
       "lifespan": "1587—约1666",
       "roles": "明代技术知识记录者、《天工开物》作者",
       "summary": "宋应星为江西奉新人，《天工开物》记录农业与多种手工业技术。卒年采用中国国家博物馆资料的约年，不写成无争议的精确日期。",
+      "categories": [
+        "科学"
+      ],
       "locations": [
         "fengxin"
       ],
+      "events": [],
       "works": [
         "tiangong-kaiwu"
       ],
@@ -180,6 +379,272 @@
         "chnmuseum-epic",
         "cas-tiangong-intro",
         "tiangong-preface"
+      ]
+    },
+    {
+      "id": "zhu-di",
+      "name": "朱棣",
+      "lifespan": "1360—1424",
+      "roles": "明成祖、永乐帝",
+      "summary": "朱棣为明太祖第四子，经靖难之役即位，年号永乐。其统治时期组织《永乐大典》编纂、营建北京并命郑和率船队出使；文化、建设与军事活动应分别评价。",
+      "categories": [
+        "政治",
+        "军事",
+        "跨文化交流"
+      ],
+      "locations": [
+        "nanjing",
+        "beijing"
+      ],
+      "events": [
+        "zheng-he-voyages"
+      ],
+      "works": [],
+      "sources": [
+        "dpm-yongle"
+      ]
+    },
+    {
+      "id": "wang-shouren",
+      "name": "王守仁（王阳明）",
+      "lifespan": "1472—1529",
+      "roles": "明代哲学家、教育家、官员",
+      "summary": "王守仁号阳明，浙江余姚人。他提出知行合一与致良知，讲学问答汇为《传习录》，同时有军事与书法实践；其思想、仕宦和军功不能互相替代。",
+      "categories": [
+        "思想",
+        "军事",
+        "艺术"
+      ],
+      "locations": [
+        "yuyao"
+      ],
+      "events": [],
+      "works": [
+        "chuanxilu"
+      ],
+      "sources": [
+        "britannica-wang-yangming",
+        "dpm-wang-shouren"
+      ]
+    },
+    {
+      "id": "zhang-juzheng",
+      "name": "张居正",
+      "lifespan": "1525—1582",
+      "roles": "明代内阁首辅、政治改革者",
+      "summary": "张居正为湖广江陵人，1572—1582 年主持政务，推行考成、清丈和一条鞭法等措施，也调整边防与治河用人；改革成效和局限需分别考察。",
+      "categories": [
+        "政治"
+      ],
+      "locations": [
+        "jiangling",
+        "beijing"
+      ],
+      "events": [
+        "zhang-juzheng-reforms"
+      ],
+      "works": [],
+      "sources": [
+        "dpm-zhang-juzheng"
+      ]
+    },
+    {
+      "id": "qi-jiguang",
+      "name": "戚继光",
+      "lifespan": "1528—1587（故宫博物院词条口径）",
+      "roles": "明代将领、军事家",
+      "summary": "戚继光为山东蓬莱人，长期参与东南沿海抗倭，后镇守蓟州；他重视练兵、治械与阵图，著有《纪效新书》《练兵实纪》等。",
+      "categories": [
+        "军事"
+      ],
+      "locations": [
+        "penglai",
+        "jizhou"
+      ],
+      "events": [],
+      "works": [
+        "jixiao-xinshu"
+      ],
+      "sources": [
+        "dpm-qi-jiguang"
+      ]
+    },
+    {
+      "id": "xu-guangqi",
+      "name": "徐光启",
+      "lifespan": "1562—1633",
+      "roles": "明代官员、数学与科学知识交流者",
+      "summary": "徐光启与利玛窦合译《几何原本》，并参与数学、水利、地理与历法知识交流；其经历体现明末士人与传教士合作，不宜简化成单向知识输入。",
+      "categories": [
+        "科学",
+        "跨文化交流",
+        "政治"
+      ],
+      "locations": [
+        "shanghai",
+        "beijing"
+      ],
+      "events": [],
+      "works": [
+        "jihe-yuanben-translation"
+      ],
+      "sources": [
+        "britannica-xu-guangqi"
+      ]
+    },
+    {
+      "id": "matteo-ricci",
+      "name": "利玛窦",
+      "lifespan": "1552—1610",
+      "roles": "意大利耶稣会士、中西文化与地图知识交流者",
+      "summary": "利玛窦于 1601 年到北京，与李之藻等中国士人交往。《坤舆万国全图》的重刻与注解体现地图知识、语言和出版合作，不应被解释为明代疆域图。",
+      "categories": [
+        "跨文化交流",
+        "科学",
+        "艺术"
+      ],
+      "locations": [
+        "beijing"
+      ],
+      "events": [],
+      "works": [
+        "kunyu-wanguo-quantu"
+      ],
+      "sources": [
+        "dpm-li-zhizao"
+      ]
+    },
+    {
+      "id": "li-shizhen",
+      "name": "李时珍",
+      "lifespan": "1518—1593",
+      "roles": "明代医药学者、《本草纲目》编撰者",
+      "summary": "李时珍为蕲州人，行医并编撰《本草纲目》，在药物分类、形态与功效记录方面作出贡献；其著作需放在明代医学知识体系中理解。",
+      "categories": [
+        "科学"
+      ],
+      "locations": [
+        "qizhou"
+      ],
+      "events": [],
+      "works": [
+        "bencao-gangmu"
+      ],
+      "sources": [
+        "chnmuseum-bencao"
+      ]
+    },
+    {
+      "id": "xu-xiake",
+      "name": "徐霞客",
+      "lifespan": "1587—1641",
+      "roles": "明代旅行家、地理记录者",
+      "summary": "徐霞客名弘祖，南直隶江阴人，通过长期旅行和实地观察记录山川、地貌、水文与社会风土，后经后人编成《徐霞客游记》，兼具地理和文学价值。",
+      "categories": [
+        "科学",
+        "文学"
+      ],
+      "locations": [
+        "jiangyin",
+        "yunnan"
+      ],
+      "events": [],
+      "works": [
+        "xuxiake-youji"
+      ],
+      "sources": [
+        "jiangyin-xu-xiake"
+      ]
+    },
+    {
+      "id": "tang-xianzu",
+      "name": "汤显祖",
+      "lifespan": "1550—1616",
+      "roles": "明代戏曲家、《牡丹亭》作者",
+      "summary": "汤显祖的《牡丹亭》等剧作以梦境、情感与人物命运展开叙事，后世合称“临川四梦”；戏剧可提示社会文化问题，但情节不能直接当作社会史实。",
+      "categories": [
+        "文学",
+        "艺术"
+      ],
+      "locations": [
+        "linchuan"
+      ],
+      "events": [],
+      "works": [
+        "mudan-ting"
+      ],
+      "sources": [
+        "dpm-mudanting",
+        "tianmen-mudanting"
+      ]
+    },
+    {
+      "id": "shen-zhou",
+      "name": "沈周",
+      "lifespan": "1427—1509",
+      "roles": "明代画家、吴派代表人物",
+      "summary": "沈周为长洲人，擅长山水、花鸟，开创吴派画风，与文徵明、唐寅、仇英并称明四家；《庐山高图》体现其诗画结合与师门交游。",
+      "categories": [
+        "艺术",
+        "文学"
+      ],
+      "locations": [
+        "suzhou"
+      ],
+      "events": [],
+      "works": [
+        "lushan-gao"
+      ],
+      "sources": [
+        "dpm-shen-zhou",
+        "npm-lushan-gao"
+      ]
+    },
+    {
+      "id": "qin-liangyu",
+      "name": "秦良玉",
+      "lifespan": "1574—1648",
+      "roles": "明末女将、白杆兵统领",
+      "summary": "秦良玉为忠州人，统领白杆兵，曾参与播州战事及此后的多项军事行动。《明史》卷二百七十保存其军事活动记载，可用于讨论女性的实际军事领导。",
+      "categories": [
+        "女性",
+        "军事",
+        "政治"
+      ],
+      "locations": [
+        "zhongzhou",
+        "bozhou"
+      ],
+      "events": [
+        "qin-liangyu-bozhou"
+      ],
+      "works": [],
+      "sources": [
+        "ccdi-qin-liangyu",
+        "mingshi-270"
+      ]
+    },
+    {
+      "id": "liu-rushi",
+      "name": "柳如是",
+      "lifespan": "1618—1664",
+      "roles": "明末清初诗人、画家",
+      "summary": "柳如是为江苏吴江人，能诗善画，与黄媛介等诗画交游；《月堤烟柳图》为了解其艺术创作与明末文人网络的重要实物。",
+      "categories": [
+        "女性",
+        "文学",
+        "艺术"
+      ],
+      "locations": [
+        "wujiang",
+        "nanjing"
+      ],
+      "events": [],
+      "works": [
+        "yuedi-yanliu"
+      ],
+      "sources": [
+        "dpm-liu-rushi"
       ]
     }
   ],
@@ -215,6 +680,129 @@
         "tiangong-index",
         "cas-tiangong-intro",
         "chnmuseum-epic"
+      ]
+    },
+    {
+      "id": "chuanxilu",
+      "title": "传习录",
+      "authorId": "wang-shouren",
+      "kind": "book",
+      "summary": "王守仁与弟子问答、论学内容形成的著作，大英百科据其谈话与讲授加以介绍。可用以了解心学、知行合一与致良知，但不应把汇编文本的每一句话都当作同一时点的自述。",
+      "locations": [
+        "yuyao"
+      ],
+      "sources": [
+        "britannica-wang-yangming"
+      ]
+    },
+    {
+      "id": "jixiao-xinshu",
+      "title": "纪效新书",
+      "authorId": "qi-jiguang",
+      "kind": "book",
+      "summary": "戚继光军事著作之一，与《练兵实纪》等同载于故宫博物院词条。本包只据此说明其重视练兵、治械和阵图，不虚构具体篇目或原文。",
+      "locations": [
+        "penglai",
+        "jizhou"
+      ],
+      "sources": [
+        "dpm-qi-jiguang"
+      ]
+    },
+    {
+      "id": "jihe-yuanben-translation",
+      "title": "几何原本（汉译）",
+      "authorId": "xu-guangqi",
+      "kind": "document",
+      "summary": "徐光启与利玛窦合作翻译的欧几里得《几何原本》汉译成果，是明末数学与跨文化知识交流的重要案例；本包不据此声称全部欧洲数学都在此时传入。",
+      "locations": [
+        "beijing",
+        "shanghai"
+      ],
+      "sources": [
+        "britannica-xu-guangqi"
+      ]
+    },
+    {
+      "id": "kunyu-wanguo-quantu",
+      "title": "坤舆万国全图",
+      "authorId": "matteo-ricci",
+      "kind": "map",
+      "summary": "利玛窦世界地图经李之藻于 1602 年重刻并使用此名，利玛窦增加注解。其意义在于地图知识与中西合作，而不是把世界地图当作明代疆域图。",
+      "locations": [
+        "beijing"
+      ],
+      "sources": [
+        "dpm-li-zhizao"
+      ]
+    },
+    {
+      "id": "bencao-gangmu",
+      "title": "本草纲目",
+      "authorId": "li-shizhen",
+      "kind": "book",
+      "summary": "李时珍编撰的药物学著作，中国国家博物馆资料记其 1552 年起编写、1578 年完成，并强调药物分类和插图。不同版本的种数与方数统计不在此混用。",
+      "locations": [
+        "qizhou"
+      ],
+      "sources": [
+        "chnmuseum-bencao"
+      ]
+    },
+    {
+      "id": "xuxiake-youji",
+      "title": "徐霞客游记",
+      "authorId": "xu-xiake",
+      "kind": "document",
+      "summary": "徐霞客旅行记录经后人编辑而成，涉及地貌、水文、植物、交通与风土人情等；作者生前记录与后世编订应区分。",
+      "locations": [
+        "jiangyin",
+        "yunnan"
+      ],
+      "sources": [
+        "jiangyin-xu-xiake"
+      ]
+    },
+    {
+      "id": "mudan-ting",
+      "title": "牡丹亭",
+      "authorId": "tang-xianzu",
+      "kind": "book",
+      "summary": "汤显祖剧作，写杜丽娘与柳梦梅故事，《惊梦》等出目也持续影响后世绘画与戏曲讨论。文学作品不能直接当作明代社会统计。",
+      "locations": [
+        "linchuan"
+      ],
+      "sources": [
+        "dpm-mudanting",
+        "tianmen-mudanting"
+      ]
+    },
+    {
+      "id": "lushan-gao",
+      "title": "庐山高图",
+      "authorId": "shen-zhou",
+      "kind": "artwork",
+      "summary": "沈周 1467 年所作山水轴，款识说明为老师陈宽祝寿；台北故宫藏品页用于核对作者、年代和作品信息。",
+      "locations": [
+        "suzhou"
+      ],
+      "sources": [
+        "npm-lushan-gao",
+        "dpm-shen-zhou"
+      ]
+    },
+    {
+      "id": "yuedi-yanliu",
+      "title": "月堤烟柳图",
+      "authorId": "liu-rushi",
+      "kind": "artwork",
+      "summary": "柳如是 1643 年作纸本设色山水卷，画幅与钱谦益跋文并存。本包据故宫页介绍其写生与诗画交游，不复制现代评价全文。",
+      "locations": [
+        "wujiang",
+        "nanjing"
+      ],
+      "sources": [
+        "dpm-liu-rushi"
       ]
     }
   ],
@@ -281,6 +869,111 @@
       "url": "https://zh.wikisource.org/wiki/%E5%A4%A9%E5%B7%A5%E9%96%8B%E7%89%A9/%E8%87%AA%E5%BA%8F",
       "license": "古籍公有领域；维基文库编辑贡献按站点许可；短句已核对",
       "note": "“此书于功名进取毫不相关也”及崇祯丁丑、奉新宋应星署名。"
+    },
+    {
+      "id": "dpm-wang-shouren",
+      "title": "故宫博物院·草书龙江留别诗卷",
+      "url": "https://www.dpm.org.cn/collection/handwriting/259344.html",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "王守仁 1472—1529 年、余姚人、哲学家与教育家及书法活动。"
+    },
+    {
+      "id": "britannica-wang-yangming",
+      "title": "Encyclopaedia Britannica · Wang Yangming",
+      "url": "https://www.britannica.com/biography/Wang-Yangming",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "王守仁生卒年、心学、知行合一、致良知及《传习录》；采用正文而非页面自动问答。"
+    },
+    {
+      "id": "dpm-zhang-juzheng",
+      "title": "故宫博物院·张居正",
+      "url": "https://www.dpm.org.cn/court/figure/104014.html",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "1525—1582 年、江陵人、1572—1582 年当国及改革措施。"
+    },
+    {
+      "id": "dpm-qi-jiguang",
+      "title": "故宫博物院·戚继光",
+      "url": "https://www.dpm.org.cn/lemmas/244776.html",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "采用该页 1528—1587 年口径；蓬莱人、抗倭、镇守蓟州及《纪效新书》。"
+    },
+    {
+      "id": "britannica-xu-guangqi",
+      "title": "Encyclopaedia Britannica · Xu Guangqi",
+      "url": "https://www.britannica.com/biography/Xu-Guangqi",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "1562—1633 年、上海与北京、与利玛窦合译《几何原本》及科学交流。"
+    },
+    {
+      "id": "dpm-li-zhizao",
+      "title": "故宫博物院·李之藻",
+      "url": "https://www.dpm.org.cn/court/figure/104041.html",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "利玛窦 1552—1610 年、1601 年到北京及 1602 年《坤舆万国全图》重刻合作。"
+    },
+    {
+      "id": "chnmuseum-bencao",
+      "title": "中国国家博物馆·《本草纲目》",
+      "url": "https://www.chnmuseum.cn/zp/zpml/gjwxbt/202203/t20220301_254064.shtml",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "李时珍 1518—1593 年、蕲州人、行医与著作编写过程、分类贡献。"
+    },
+    {
+      "id": "jiangyin-xu-xiake",
+      "title": "江阴市人民政府·徐霞客",
+      "url": "https://www.jiangyin.gov.cn/doc/2018/08/29/146.shtml",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "1587—1641 年、江阴出生、旅行考察及后人编成《徐霞客游记》。"
+    },
+    {
+      "id": "dpm-mudanting",
+      "title": "《故宫博物院院刊》·框中美人——清代绘画中的女性形象",
+      "url": "https://www.dpm.org.cn/Uploads/File/2022/11/21/u637b12d683ad8.pdf",
+      "license": "现代论文仅作事实核对与链接；未复制论文、图片或展签",
+      "note": "汤显祖 1550—1616 年、《牡丹亭》及《惊梦》出目。"
+    },
+    {
+      "id": "tianmen-mudanting",
+      "title": "天门市人民政府·试析古典戏剧《牡丹亭》等蕴涵的茶文化信息",
+      "url": "https://www.tianmen.gov.cn/csly/cwh/202311/t20231128_4973344.shtml",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "汤显祖生卒年、《牡丹亭》故事与临川四梦。"
+    },
+    {
+      "id": "dpm-shen-zhou",
+      "title": "故宫博物院·梅清高山流水图轴（沈周词条）",
+      "url": "https://www.dpm.org.cn/collection/paint/232545.html",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "沈周 1427—1509 年、长洲人、山水花鸟与吴派画风。"
+    },
+    {
+      "id": "npm-lushan-gao",
+      "title": "台北故宫博物院·明沈周画庐山高轴",
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/3593?dep=P",
+      "license": "馆藏元数据仅作事实核对与链接；未复制藏品图片或现代研究文字",
+      "note": "《庐山高图》作者、1467 年款识及祝寿背景。"
+    },
+    {
+      "id": "ccdi-qin-liangyu",
+      "title": "中央纪委网站·执干戈以卫社稷——走近一代传奇女将秦良玉",
+      "url": "https://m.ccdi.gov.cn/content/6d/fa/8213.html",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "秦良玉 1574—1648 年、忠州人、白杆兵及明末军事活动。"
+    },
+    {
+      "id": "mingshi-270",
+      "title": "《明史》卷二百七十·秦良玉传",
+      "url": "https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B7270",
+      "license": "古籍公有领域；维基文库编辑贡献按站点许可；仅核对与概述，不复制现代文字",
+      "note": "万历二十七年播州战事及白杆兵；页面提示尚未校对，已避免渲染数字细节。"
+    },
+    {
+      "id": "dpm-liu-rushi",
+      "title": "故宫博物院·柳如是与《月堤烟柳图》",
+      "url": "https://www.dpm.org.cn/Uploads/wenhua/E9/09-01.htm",
+      "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
+      "note": "柳如是 1618—1664 年、吴江人、诗画交游及 1643 年《月堤烟柳图》。"
     }
   ]
 }

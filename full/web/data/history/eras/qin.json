@@ -37,6 +37,39 @@
       ],
       "approximate": true,
       "note": "《史记》所记起事地点；坐标只作区域示意，不用来解决古地名对应或遗址边界问题。"
+    },
+    {
+      "id": "shangjun",
+      "name": "上郡",
+      "modernName": "今陕西北部一带（郡域随时代变化）",
+      "coordinates": [
+        109.7,
+        37.6
+      ],
+      "approximate": true,
+      "note": "《史记·蒙恬列传》记蒙恬长期居上郡；坐标仅作陕北区域示意，不画秦郡边界或驻军点。"
+    },
+    {
+      "id": "ba-region",
+      "name": "巴地（巴寡妇清活动区域）",
+      "modernName": "今重庆及周边巴地一带（区域示意）",
+      "coordinates": [
+        107.7,
+        29.9
+      ],
+      "approximate": true,
+      "note": "《史记·货殖列传》只称巴寡妇清；此处给巴地区域参照，不推定其矿场、籍贯或女怀清台的精确位置。"
+    },
+    {
+      "id": "shaqiu",
+      "name": "沙丘",
+      "modernName": "今河北广宗一带（古地对应为区域口径）",
+      "coordinates": [
+        115.06,
+        37.07
+      ],
+      "approximate": true,
+      "note": "《史记》记秦始皇崩于沙丘及赵高、胡亥等谋议；现代坐标只作区域参照，不宣称平台遗址已经精确定位。"
     }
   ],
   "events": [
@@ -76,6 +109,69 @@
         "shiji-48",
         "britannica-qin"
       ]
+    },
+    {
+      "id": "meng-tian-northern-operations",
+      "title": "蒙恬北击匈奴与北边经营",
+      "dateLabel": "前215年起至前210年前后（《史记》叙事）",
+      "start": -215,
+      "end": -210,
+      "summary": "《史记》记蒙恬率军北击匈奴、取得河南地，并参与长城与道路等北边工程，长期驻守上郡。",
+      "detail": "《秦始皇本纪》把发兵置于始皇三十二年（前215），《蒙恬列传》以秦统一后的概述叙述后续活动。古籍中的兵数与‘万馀里’不转作现代精确统计；工程也不等同于今天所见明长城。",
+      "locations": [
+        "shangjun"
+      ],
+      "people": [
+        "qin-shihuang",
+        "meng-tian"
+      ],
+      "sources": [
+        "shiji-6",
+        "shiji-88"
+      ]
+    },
+    {
+      "id": "shaqiu-succession",
+      "title": "沙丘政变与秦二世即位",
+      "dateLabel": "前210年（始皇三十七年）",
+      "start": -210,
+      "end": -210,
+      "summary": "秦始皇在沙丘去世后，《史记》记赵高、胡亥与李斯隐秘谋议，改立胡亥，并赐死扶苏、蒙恬。",
+      "detail": "本条按《史记》的宫廷叙事呈现继承危机，不把隐秘谋议写成可逐字复原的现场记录。胡亥即位后的统治与赵高专权，是理解秦末政治崩溃的重要背景。",
+      "locations": [
+        "shaqiu",
+        "xianyang"
+      ],
+      "people": [
+        "hu-hai",
+        "zhao-gao",
+        "li-si",
+        "meng-tian"
+      ],
+      "sources": [
+        "shiji-6",
+        "shiji-87",
+        "shiji-88"
+      ]
+    },
+    {
+      "id": "ba-qing-record",
+      "title": "《史记》所见巴寡妇清",
+      "dateLabel": "秦皇帝时期（不确指某一年）",
+      "start": -221,
+      "end": -210,
+      "summary": "《史记·货殖列传》记巴寡妇清家族世代经营丹砂矿，清能守业自卫，并受到秦皇帝礼遇。",
+      "detail": "原文只给家族产业、守业和礼遇等简要信息，不能据此补写她的生卒年、矿场位置或帝国政策全貌。‘贞妇’与‘女怀清台’属于史书中的价值表述和纪念叙事。",
+      "locations": [
+        "ba-region"
+      ],
+      "people": [
+        "ba-qing",
+        "qin-shihuang"
+      ],
+      "sources": [
+        "shiji-129"
+      ]
     }
   ],
   "people": [
@@ -92,6 +188,10 @@
       "sources": [
         "britannica-shihuangdi",
         "shiji-6"
+      ],
+      "categories": [
+        "politics",
+        "military"
       ]
     },
     {
@@ -109,6 +209,141 @@
       "sources": [
         "britannica-lisi",
         "shiji-87"
+      ],
+      "categories": [
+        "politics",
+        "thought",
+        "literature"
+      ]
+    },
+    {
+      "id": "meng-tian",
+      "name": "蒙恬",
+      "lifespan": "生年不详—前210",
+      "roles": "秦将领、内史",
+      "summary": "《史记》记其参与攻齐，秦统一后率军北击匈奴并经营长城、道路等北边工程，后在沙丘政变引发的诏令中被赐死。兵力和工程里数按史书叙事理解，不作现代精确测量。",
+      "categories": [
+        "military",
+        "politics"
+      ],
+      "locations": [
+        "shangjun"
+      ],
+      "events": [
+        "meng-tian-northern-operations",
+        "shaqiu-succession"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-88",
+        "shiji-6"
+      ]
+    },
+    {
+      "id": "zhao-gao",
+      "name": "赵高",
+      "lifespan": "生年不详—前207",
+      "roles": "秦中车府令、后任丞相",
+      "summary": "《史记》记其通狱法、参与沙丘谋议并在二世朝专权，最终被子婴刺杀。其经历可用于分析秦廷继承、法制与权力失控，但隐秘对话仍属史传叙事。",
+      "categories": [
+        "politics"
+      ],
+      "locations": [
+        "shaqiu",
+        "xianyang"
+      ],
+      "events": [
+        "shaqiu-succession"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-6",
+        "shiji-87"
+      ]
+    },
+    {
+      "id": "hu-hai",
+      "name": "胡亥（秦二世）",
+      "lifespan": "生年不详—前207",
+      "roles": "秦始皇之子、秦二世皇帝",
+      "summary": "《史记》记其在赵高、李斯参与的沙丘谋议后被立为太子并即位；在位期间反抗扩大，前207年于望夷宫被迫自杀。生年不据后世排行或传说补猜。",
+      "categories": [
+        "politics"
+      ],
+      "locations": [
+        "shaqiu",
+        "xianyang"
+      ],
+      "events": [
+        "shaqiu-succession"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-6",
+        "shiji-88"
+      ]
+    },
+    {
+      "id": "ba-qing",
+      "name": "巴寡妇清",
+      "lifespan": "生卒年不详（秦皇帝时期）",
+      "roles": "巴地丹砂业经营者",
+      "summary": "《史记·货殖列传》保存其守持家族丹砂产业、以财自卫并受秦皇帝礼遇的记载，是观察秦代女性、资源经营与社会财富的罕见材料；不把简短传记扩写成传奇。",
+      "categories": [
+        "women",
+        "economy"
+      ],
+      "locations": [
+        "ba-region"
+      ],
+      "events": [
+        "ba-qing-record"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-129"
+      ]
+    },
+    {
+      "id": "chen-sheng",
+      "name": "陈胜（陈涉）",
+      "lifespan": "生年不详—前208",
+      "roles": "秦末起事领袖、张楚政权建立者",
+      "summary": "《史记·陈涉世家》记其与吴广大泽乡起事、称王并推动秦末反抗扩展。其失败与内部关系也在传文之中，不能把秦亡归结为单一人物或单一战役。",
+      "categories": [
+        "politics",
+        "military"
+      ],
+      "locations": [
+        "dazexiang"
+      ],
+      "events": [
+        "dazexiang-uprising"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-48"
+      ]
+    },
+    {
+      "id": "wu-guang",
+      "name": "吴广",
+      "lifespan": "生年不详—前208",
+      "roles": "秦末起事领袖",
+      "summary": "《史记》记吴广与陈胜同为大泽乡戍卒屯长，共同发动起事并任假王；其后被部将田臧所杀。个人结局须与秦末多地反抗的整体进程区分。",
+      "categories": [
+        "politics",
+        "military"
+      ],
+      "locations": [
+        "dazexiang"
+      ],
+      "events": [
+        "dazexiang-uprising"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-48"
       ]
     }
   ],
@@ -186,6 +421,20 @@
       "url": "https://www.britannica.com/biography/Li-Si",
       "license": "仅作事实核对、转述与原文出版方链接，不复制文章",
       "note": "李斯生年标作280?、卒于前208；保留生年不确定性。"
+    },
+    {
+      "id": "shiji-88",
+      "title": "《史记》卷八十八·蒙恬列传",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7088",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "蒙恬北击匈奴、居上郡、赵高与胡亥及沙丘谋议；卒年按始皇三十七年通行换算。"
+    },
+    {
+      "id": "shiji-129",
+      "title": "《史记》卷一百二十九·货殖列传",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7129",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "巴寡妇清家族丹砂业、守业与秦皇帝礼遇；未提供生卒年或精确矿址。"
     }
   ]
 }

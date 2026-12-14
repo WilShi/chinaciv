@@ -103,6 +103,13 @@
       "sources": [
         "sun-yat-sen",
         "sun-revolution-1911"
+      ],
+      "categories": [
+        "政治",
+        "革命"
+      ],
+      "events": [
+        "xinhai-republic"
       ]
     },
     {
@@ -120,6 +127,296 @@
       "sources": [
         "britannica-luxun",
         "kuangren-wikisource"
+      ],
+      "categories": [
+        "文学",
+        "思想"
+      ],
+      "events": [
+        "may-fourth"
+      ]
+    },
+    {
+      "id": "cai-yuanpei",
+      "name": "蔡元培",
+      "lifespan": "1868—1940",
+      "roles": "教育家、思想家，北京大学校长、中华民国首任教育总长",
+      "summary": "蔡元培任北京大学校长期间倡导思想自由、兼容并包，推动校制与学术改革，为北大成为新文化运动中心和五四运动策源地创造条件；亦曾任中央研究院院长。",
+      "categories": [
+        "教育",
+        "思想",
+        "政治"
+      ],
+      "locations": [
+        "beijing"
+      ],
+      "events": [
+        "may-fourth"
+      ],
+      "works": [],
+      "sources": [
+        "cai-yuanpei-pku"
+      ]
+    },
+    {
+      "id": "hu-shi",
+      "name": "胡适",
+      "lifespan": "1891—1962",
+      "roles": "学者、教育家、外交人物，新文化运动倡导者",
+      "summary": "胡适倡导以白话文建设新文学，并介绍实验主义方法，推动新文化运动与现代教育。其在北大的教学、1938—1942 年驻美大使经历及后来的中央研究院院长职务应分阶段叙述。",
+      "categories": [
+        "思想",
+        "文学",
+        "教育"
+      ],
+      "locations": [
+        "shanghai",
+        "beijing"
+      ],
+      "events": [
+        "may-fourth"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-hu-shih"
+      ]
+    },
+    {
+      "id": "li-dazhao",
+      "name": "李大钊",
+      "lifespan": "约1889—1927（Britannica 生年作 1888/89）",
+      "roles": "思想家、政治人物、北京大学图书馆主任与教授",
+      "summary": "李大钊参与《新青年》编辑，在北京大学任教并研究、讲授马克思主义，影响青年学生，后参与中国共产党创建。生年存在 1888/1889 两种记载，本包不写成无争议的单一年份。",
+      "categories": [
+        "思想",
+        "政治",
+        "教育"
+      ],
+      "locations": [
+        "beijing"
+      ],
+      "events": [
+        "may-fourth"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-li-dazhao"
+      ]
+    },
+    {
+      "id": "chen-duxiu",
+      "name": "陈独秀",
+      "lifespan": "1879—1942",
+      "roles": "思想家、政治人物、编辑与教育工作者",
+      "summary": "陈独秀创办《青年杂志》（后改名《新青年》），在北大任文科学长，推动新文化运动并参与创建中国共产党；其后来的政治际遇不与早年文化贡献混为一谈。",
+      "categories": [
+        "思想",
+        "政治",
+        "教育"
+      ],
+      "locations": [
+        "shanghai",
+        "beijing"
+      ],
+      "events": [
+        "may-fourth"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-chen-duxiu"
+      ]
+    },
+    {
+      "id": "chiang-kai-shek",
+      "name": "蒋介石",
+      "lifespan": "1887—1975",
+      "roles": "政治与军事人物，1928—1949 年国民政府领导人",
+      "summary": "蒋介石早年参与 1911 年革命，后在国民党内崛起，领导北伐并于 1928 年在南京建立国民政府；其统治、抗战及国共关系需分阶段评价。",
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "locations": [
+        "nanjing"
+      ],
+      "events": [
+        "xinhai-republic"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-chiang-kai-shek"
+      ]
+    },
+    {
+      "id": "mao-zedong",
+      "name": "毛泽东",
+      "lifespan": "1893—1976",
+      "roles": "政治与军事人物、马克思主义理论写作者",
+      "summary": "毛泽东民国时期曾在北京大学图书馆工作，受李大钊、陈独秀影响，参与创建中国共产党，后来成为中共主要领导人。其 1949 年前的革命活动与 1949 年后的国家治理不能混写。",
+      "categories": [
+        "政治",
+        "思想",
+        "军事"
+      ],
+      "locations": [
+        "beijing"
+      ],
+      "events": [
+        "may-fourth"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-mao-zedong"
+      ]
+    },
+    {
+      "id": "soong-ching-ling",
+      "name": "宋庆龄",
+      "lifespan": "1893—1981",
+      "roles": "政治人物、社会活动家，妇女与儿童福利事业推动者",
+      "summary": "宋庆龄 1913 年毕业后追随孙中山，投身民主革命，并长期维护妇女权益、发展儿童文化教育福利事业。其民国时期的革命活动与中华人民共和国成立后的公职应分别理解。",
+      "categories": [
+        "政治",
+        "女性",
+        "社会活动"
+      ],
+      "locations": [
+        "shanghai"
+      ],
+      "events": [],
+      "works": [],
+      "sources": [
+        "soong-ching-ling-jstz"
+      ]
+    },
+    {
+      "id": "li-siguang",
+      "name": "李四光",
+      "lifespan": "1889—1971",
+      "roles": "地质学家、地质教育家",
+      "summary": "李四光发现第四纪冰川遗迹，创立地质力学，并以相关理论研究地壳运动、矿产分布及能源勘探；早年参加同盟会，辛亥革命后曾在湖北军政府任职，后任北京大学地质系教授、系主任。",
+      "categories": [
+        "科学",
+        "教育"
+      ],
+      "locations": [
+        "beijing",
+        "nanjing"
+      ],
+      "events": [
+        "xinhai-republic"
+      ],
+      "works": [],
+      "sources": [
+        "li-siguang-casad",
+        "li-siguang-nigpas"
+      ]
+    },
+    {
+      "id": "zhu-kezhen",
+      "name": "竺可桢",
+      "lifespan": "1890—1974",
+      "roles": "气象学家、地理学家、教育家，浙江大学校长",
+      "summary": "竺可桢从事气象、地理与中国科学史研究，在南京高等师范学校和东南大学教授地学，曾任中央研究院气象研究所所长、浙江大学校长，推动科研与大学教育。",
+      "categories": [
+        "科学",
+        "教育"
+      ],
+      "locations": [
+        "nanjing"
+      ],
+      "events": [],
+      "works": [],
+      "sources": [
+        "zhu-kezhen-cas",
+        "zhu-kezhen-seu"
+      ]
+    },
+    {
+      "id": "xu-beihong",
+      "name": "徐悲鸿",
+      "lifespan": "1895—1953",
+      "roles": "画家、美术教育家",
+      "summary": "徐悲鸿倡导保留中国传统绘画所长并吸收西方写实方法，擅长历史画、肖像和动物题材，尤以画马著称；曾在上海举办展览，并在北平从事美术教育。",
+      "categories": [
+        "艺术",
+        "教育"
+      ],
+      "locations": [
+        "shanghai",
+        "beijing"
+      ],
+      "events": [],
+      "works": [],
+      "sources": [
+        "britannica-xu-beihong"
+      ]
+    },
+    {
+      "id": "liang-sicheng",
+      "name": "梁思成",
+      "lifespan": "1901—1972",
+      "roles": "建筑史学家、建筑教育家",
+      "summary": "梁思成系统调查、整理和研究中国古代建筑历史与理论，参与创办建筑系、培养建筑人才，并提出文物建筑保护方法。清华资料亦记其在五四运动时参加爱国组织。",
+      "categories": [
+        "建筑",
+        "艺术",
+        "科学",
+        "教育"
+      ],
+      "locations": [
+        "beijing"
+      ],
+      "events": [
+        "may-fourth"
+      ],
+      "works": [],
+      "sources": [
+        "liang-sicheng-tsinghua"
+      ]
+    },
+    {
+      "id": "lin-huiyin",
+      "name": "林徽因",
+      "lifespan": "1904—1955",
+      "roles": "建筑学家、文学家",
+      "summary": "林徽因曾在东北大学教授建筑相关课程，参加中国营造学社的古建筑研究，并参与北京大学建筑设计。她的建筑与文学贡献不应只以生平轶事或后世追授学位概括。",
+      "categories": [
+        "建筑",
+        "文学",
+        "艺术",
+        "女性",
+        "教育"
+      ],
+      "locations": [
+        "beijing"
+      ],
+      "events": [],
+      "works": [],
+      "sources": [
+        "lin-huiyin-tsinghua"
+      ]
+    },
+    {
+      "id": "bing-xin",
+      "name": "冰心",
+      "lifespan": "1900—1999",
+      "roles": "作家、诗人、翻译家，原名谢婉莹",
+      "summary": "冰心在五四时期开始发表小说与诗歌，后以《寄小读者》等通讯散文成为中国儿童文学的重要作家，亦从事翻译与文学教育。",
+      "categories": [
+        "文学",
+        "女性",
+        "教育"
+      ],
+      "locations": [
+        "beijing"
+      ],
+      "events": [
+        "may-fourth"
+      ],
+      "works": [],
+      "sources": [
+        "bing-xin-chinawriter"
       ]
     }
   ],
@@ -190,6 +487,111 @@
       "url": "https://zh.wikisource.org/wiki/%E7%8B%82%E4%BA%BA%E6%97%A5%E8%A8%98",
       "license": "鲁迅原著为公有领域；维基文库编辑贡献按其许可",
       "note": "原文开头与版本核对。"
+    },
+    {
+      "id": "cai-yuanpei-pku",
+      "title": "北京大学校史馆 · 蔡元培",
+      "url": "https://www.xsg.pku.edu.cn/details/1893.html",
+      "license": "仅作事实核对与链接",
+      "note": "生卒年、北大改革、首任教育总长及五四运动关联。"
+    },
+    {
+      "id": "britannica-hu-shih",
+      "title": "Britannica · Hu Shih",
+      "url": "https://www.britannica.com/biography/Hu-Shih",
+      "license": "仅作事实核对与链接",
+      "note": "生卒年、白话文、实验主义、北大与外交经历。"
+    },
+    {
+      "id": "britannica-li-dazhao",
+      "title": "Britannica · Li Dazhao",
+      "url": "https://www.britannica.com/biography/Li-Dazhao",
+      "license": "仅作事实核对与链接",
+      "note": "生年 1888/89 口径、北大、《新青年》与马克思主义传播。"
+    },
+    {
+      "id": "britannica-chen-duxiu",
+      "title": "Britannica · Chen Duxiu",
+      "url": "https://www.britannica.com/biography/Chen-Duxiu",
+      "license": "仅作事实核对与链接",
+      "note": "生卒年、《新青年》、北大与新文化运动。"
+    },
+    {
+      "id": "britannica-chiang-kai-shek",
+      "title": "Britannica · Chiang Kai-shek",
+      "url": "https://www.britannica.com/biography/Chiang-Kai-shek",
+      "license": "仅作事实核对与链接",
+      "note": "生卒年、1911 年革命、北伐与 1928—1949 年国民政府。"
+    },
+    {
+      "id": "britannica-mao-zedong",
+      "title": "Britannica · Mao Zedong",
+      "url": "https://www.britannica.com/biography/Mao-Zedong",
+      "license": "仅作事实核对与链接",
+      "note": "生卒年、北大经历、五四时期与中共早期活动。"
+    },
+    {
+      "id": "soong-ching-ling-jstz",
+      "title": "江苏统一战线 · 宋庆龄生平与中国宋庆龄基金会",
+      "url": "https://www.jstz.gov.cn/a/20211223/164022709747.shtml",
+      "license": "仅作事实核对与链接",
+      "note": "生卒年、上海出生、民主革命及妇女儿童福利事业。"
+    },
+    {
+      "id": "li-siguang-casad",
+      "title": "中国科学院学部 · 李四光",
+      "url": "https://casad.cas.cn/ysxx2022/ygys/200906/t20090624_1809986.html",
+      "license": "仅作事实核对与链接",
+      "note": "生卒年、第四纪冰川、地质力学与代表著作。"
+    },
+    {
+      "id": "li-siguang-nigpas",
+      "title": "中国科学院南京地质古生物研究所 · 李四光院士",
+      "url": "https://nigpas.cas.cn/sq70/na/202106/t20210601_6058706.html",
+      "license": "仅作事实核对与链接",
+      "note": "辛亥革命后任职、北京大学地质系与地质研究贡献。"
+    },
+    {
+      "id": "zhu-kezhen-cas",
+      "title": "中国科学院 · 纪念竺可桢先生诞辰120周年",
+      "url": "https://www.cas.cn/zt/rwzt/jnzkz",
+      "license": "仅作事实核对与链接",
+      "note": "生卒年、气象学与地理学、浙江大学及科研机构任职。"
+    },
+    {
+      "id": "zhu-kezhen-seu",
+      "title": "东南大学校友总会 · 竺可桢",
+      "url": "https://seuaa.seu.edu.cn/2008/0110/c1670a26525/page.htm",
+      "license": "仅作事实核对与链接",
+      "note": "南京高等师范学校、东南大学教学及《气象学》等成果。"
+    },
+    {
+      "id": "britannica-xu-beihong",
+      "title": "Britannica · Xu Beihong",
+      "url": "https://www.britannica.com/biography/Xu-Beihong",
+      "license": "仅作事实核对与链接",
+      "note": "生卒年、融合中西绘画、上海展览与美术教育。"
+    },
+    {
+      "id": "liang-sicheng-tsinghua",
+      "title": "清华大学 · 中国古建筑学科的开拓者和奠基人梁思成",
+      "url": "https://www.tsinghua.edu.cn/info/1925/75833.htm",
+      "license": "仅作事实核对与链接",
+      "note": "生卒年、古建筑研究、建筑教育与五四运动关联。"
+    },
+    {
+      "id": "lin-huiyin-tsinghua",
+      "title": "清华大学 · 林徽因生平与建筑学习",
+      "url": "https://www.tsinghua.edu.cn/info/1182/111612.htm",
+      "license": "仅作事实核对与链接",
+      "note": "生卒年、建筑与文学身份、营造学社及设计实践。"
+    },
+    {
+      "id": "bing-xin-chinawriter",
+      "title": "中国作家网 · 冰心：才情之外有学问",
+      "url": "https://www.chinawriter.com.cn/n1/2017/0921/c404064-29549671.html",
+      "license": "仅作事实核对与链接",
+      "note": "生卒年、五四时期创作、《寄小读者》及儿童文学贡献。"
     }
   ]
 }

@@ -37,6 +37,94 @@
       ],
       "approximate": true,
       "note": "《史记》称张骞等“俱出陇西”；这里只作区域示意，不标具体出发门、路线或郡界。"
+    },
+    {
+      "id": "pei",
+      "name": "沛（刘邦故里）",
+      "modernName": "今江苏沛县一带",
+      "coordinates": [
+        116.93,
+        34.73
+      ],
+      "approximate": true,
+      "note": "Britannica列刘邦出生地为Peixian；现代坐标仅作县域参照，不指认具体故居。"
+    },
+    {
+      "id": "guangchuan",
+      "name": "广川",
+      "modernName": "今河北枣强一带（区域参照）",
+      "coordinates": [
+        115.72,
+        37.52
+      ],
+      "approximate": true,
+      "note": "《汉书·董仲舒传》称董仲舒广川人；坐标只作现代区域示意，不推定其讲学地点。"
+    },
+    {
+      "id": "pingyang",
+      "name": "平阳",
+      "modernName": "今山西临汾一带",
+      "coordinates": [
+        111.52,
+        36.08
+      ],
+      "approximate": true,
+      "note": "《史记·卫将军骠骑列传》以平阳为卫青故里并记霍去病的亲属关系；不作宅址定位。"
+    },
+    {
+      "id": "chengdu",
+      "name": "成都",
+      "modernName": "今四川成都一带",
+      "coordinates": [
+        104.07,
+        30.57
+      ],
+      "approximate": true,
+      "note": "《史记·司马相如列传》称其为蜀郡成都人；坐标是现代城市级参照。"
+    },
+    {
+      "id": "huainan",
+      "name": "淮南（刘安封国区域）",
+      "modernName": "今安徽淮南、寿县一带（区域示意）",
+      "coordinates": [
+        116.8,
+        32.6
+      ],
+      "approximate": true,
+      "note": "刘安为淮南王，古淮南国范围随时代变化；此处不画封国边界，只标主要区域。"
+    },
+    {
+      "id": "yangwu",
+      "name": "阳武",
+      "modernName": "今河南原阳一带（区域参照）",
+      "coordinates": [
+        113.97,
+        35.05
+      ],
+      "approximate": true,
+      "note": "《史记·张丞相列传》称张苍阳武人；坐标不指认具体里居。"
+    },
+    {
+      "id": "xiongnu-region",
+      "name": "匈奴活动区域",
+      "modernName": "蒙古高原及相邻区域（非固定边界）",
+      "coordinates": [
+        105,
+        46
+      ],
+      "approximate": true,
+      "note": "苏武出使和王昭君入匈奴均涉及多方政权与移动地域；此点仅作宏观区域参照，不表示单一都城、牧场或精确路线。"
+    },
+    {
+      "id": "hetao",
+      "name": "河套与漠南区域",
+      "modernName": "今内蒙古河套至漠南一带（区域示意）",
+      "coordinates": [
+        108.5,
+        40.8
+      ],
+      "approximate": true,
+      "note": "卫青、霍去病相关战役跨越多地；此处仅表示部分北方战区，不将一次战役或汉代‘河南地’等同今河南省，也不画固定边界。"
     }
   ],
   "events": [
@@ -76,6 +164,110 @@
         "britannica-zhangqian",
         "shiji-123"
       ]
+    },
+    {
+      "id": "wudi-intellectual-life",
+      "title": "汉武帝时期的学术、辞赋与知识网络",
+      "dateLabel": "汉武帝时期（前141—前87）",
+      "start": -141,
+      "end": -87,
+      "summary": "董仲舒的贤良对策、刘安与宾客的撰述、司马相如的辞赋，展示武帝时期不同的思想与文学活动。",
+      "detail": "《汉书》分别保存董仲舒对策与刘安内书等记载，《史记》保存司马相如辞赋及其仕宦经历。这些内容不能被概括成某一年突然完成的思想统一；刘安内书与今传《淮南子》的关系、后世文本编纂也须分层。",
+      "locations": [
+        "changan",
+        "huainan"
+      ],
+      "people": [
+        "wudi",
+        "dong-zhongshu",
+        "liu-an",
+        "si-ma-xiangru"
+      ],
+      "sources": [
+        "hanshu-56",
+        "hanshu-44",
+        "shiji-117"
+      ]
+    },
+    {
+      "id": "wei-huo-campaigns",
+      "title": "卫青、霍去病参与的对匈奴战争",
+      "dateLabel": "前129—前119（主要战役时段）",
+      "start": -129,
+      "end": -119,
+      "summary": "卫青、霍去病在汉武帝时期多次参与对匈奴战争，涉及河套、河西与漠南等不同区域。",
+      "detail": "《史记》以诏书、军功和列传叙事组织材料，包含大量首虏与封户数。本包不把这些数字直接当作现代战损统计，也不以军事胜负抹去战争成本及汉、匈奴与地方人群的复杂关系。",
+      "locations": [
+        "hetao"
+      ],
+      "people": [
+        "wudi",
+        "wei-qing",
+        "huo-qubing"
+      ],
+      "sources": [
+        "shiji-111"
+      ]
+    },
+    {
+      "id": "su-wu-mission",
+      "title": "苏武出使匈奴与归汉",
+      "dateLabel": "前100—前81（《汉书》年号纪年通行换算）",
+      "start": -100,
+      "end": -81,
+      "summary": "《汉书》记苏武于天汉元年出使匈奴，被扣留多年，始元六年春归汉，前后十九年。",
+      "detail": "苏武的经历既是使节交往，也是扣留、胁迫与坚守的历史叙事。传文中的北海、牧羊等细节按史传阅读，不据此绘制精确路线或把十九年写成不间断的和平交流。",
+      "locations": [
+        "changan",
+        "xiongnu-region"
+      ],
+      "people": [
+        "wudi",
+        "su-wu"
+      ],
+      "sources": [
+        "hanshu-54"
+      ]
+    },
+    {
+      "id": "wang-zhaojun-chanyu",
+      "title": "王昭君与呼韩邪单于的婚姻关系",
+      "dateLabel": "前33年（竟宁元年）",
+      "start": -33,
+      "end": -33,
+      "summary": "《汉书·元帝纪》记竟宁元年呼韩邪单于来朝，汉廷以待诏掖庭王樯为阏氏；《后汉书》保存更详细的昭君叙事。",
+      "detail": "王樯、王嫱等文字形式及后世‘昭君出塞’形象需要区分。这里把婚姻放在汉与匈奴外交及宫廷制度中理解，不将其浪漫化为个人单独换来永久和平，也不补写生卒年。",
+      "locations": [
+        "changan",
+        "xiongnu-region"
+      ],
+      "people": [
+        "wang-zhaojun"
+      ],
+      "sources": [
+        "hanshu-9",
+        "houhanshu-89"
+      ]
+    },
+    {
+      "id": "zhang-cang-administration",
+      "title": "张苍与汉初计籍、律历实践",
+      "dateLabel": "汉初至前152年（张苍活动时段）",
+      "start": -202,
+      "end": -152,
+      "summary": "《史记》记张苍熟悉图书计籍、善用算律历，曾主计、领郡国上计，后任御史大夫与丞相。",
+      "detail": "张苍的技术知识服务于汉初行政与财政核算。传文可证明‘好书律历’‘善用算律历’等评价，但不能据此把《九章算术》或某一部后世历法的最终形式归给他个人。",
+      "locations": [
+        "yangwu",
+        "changan"
+      ],
+      "people": [
+        "liu-bang",
+        "zhang-cang"
+      ],
+      "sources": [
+        "shiji-96"
+      ]
     }
   ],
   "people": [
@@ -92,6 +284,10 @@
       "sources": [
         "britannica-wudi",
         "britannica-zhangqian"
+      ],
+      "categories": [
+        "politics",
+        "military"
       ]
     },
     {
@@ -108,6 +304,10 @@
       "sources": [
         "britannica-zhangqian",
         "shiji-123"
+      ],
+      "categories": [
+        "politics",
+        "cross-cultural-exchange"
       ]
     },
     {
@@ -125,6 +325,217 @@
       "sources": [
         "britannica-simaqian",
         "shiji-123"
+      ],
+      "categories": [
+        "thought",
+        "literature"
+      ]
+    },
+    {
+      "id": "liu-bang",
+      "name": "刘邦（汉高祖）",
+      "lifespan": "前256—前195（采用Britannica生年口径）",
+      "roles": "西汉建立者、军事与政治领袖",
+      "summary": "从秦末起兵到楚汉竞争，刘邦在前202年称帝，本包以此为西汉起点。生年采用已读Britannica的前256年口径并明确标出来源，不把它包装成各家唯一的生年结论。",
+      "categories": [
+        "politics",
+        "military"
+      ],
+      "locations": [
+        "pei",
+        "changan"
+      ],
+      "events": [
+        "western-han-founded",
+        "zhang-cang-administration"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-gaozu",
+        "hanshu-1b"
+      ]
+    },
+    {
+      "id": "dong-zhongshu",
+      "name": "董仲舒",
+      "lifespan": "生卒年不详（西汉景帝至武帝时期）",
+      "roles": "经学学者、官员",
+      "summary": "《汉书》记其治《春秋》、以贤良对策回应武帝，并讨论大一统、学校与选拔等问题。其主张对汉代政治思想影响深远，但‘罢黜百家’不能简化成当时所有学术立刻消失。",
+      "categories": [
+        "thought",
+        "politics",
+        "literature"
+      ],
+      "locations": [
+        "guangchuan",
+        "changan"
+      ],
+      "events": [
+        "wudi-intellectual-life"
+      ],
+      "works": [],
+      "sources": [
+        "hanshu-56"
+      ]
+    },
+    {
+      "id": "wei-qing",
+      "name": "卫青",
+      "lifespan": "生年不详—前106（通行卒年口径）",
+      "roles": "西汉将领、大将军",
+      "summary": "《史记》记卫青多次出征匈奴并参与河套等方向的战争，也保存其早年身份与仕宦经历。评价军功时应同时阅读传文中的战争数字、封赏和长期消耗。",
+      "categories": [
+        "military",
+        "politics"
+      ],
+      "locations": [
+        "pingyang",
+        "changan"
+      ],
+      "events": [
+        "wei-huo-campaigns"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-111"
+      ]
+    },
+    {
+      "id": "huo-qubing",
+      "name": "霍去病",
+      "lifespan": "生年不详—前117",
+      "roles": "西汉将领、骠骑将军",
+      "summary": "《史记》记霍去病青年从军，参与河西、漠南等方向战事，元狩六年去世。传文的军事成就与士卒处境可以并读，不只用名言塑造单一英雄形象。",
+      "categories": [
+        "military"
+      ],
+      "locations": [
+        "pingyang",
+        "changan"
+      ],
+      "events": [
+        "wei-huo-campaigns"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-111"
+      ]
+    },
+    {
+      "id": "su-wu",
+      "name": "苏武",
+      "lifespan": "生年不详—前60（《汉书》神爵二年口径）",
+      "roles": "汉使、典属国",
+      "summary": "苏武在前100年出使匈奴，被扣留十九年后于前81年归汉。《汉书》以此呈现使节责任、政治胁迫与跨政权交往；后世苏武形象不能替代对原文语境的分析。",
+      "categories": [
+        "politics",
+        "cross-cultural-exchange"
+      ],
+      "locations": [
+        "changan",
+        "xiongnu-region"
+      ],
+      "events": [
+        "su-wu-mission"
+      ],
+      "works": [],
+      "sources": [
+        "hanshu-54"
+      ]
+    },
+    {
+      "id": "si-ma-xiangru",
+      "name": "司马相如",
+      "lifespan": "前179—前117（Britannica生卒年口径）",
+      "roles": "辞赋家、西汉官员",
+      "summary": "以《子虚赋》《上林赋》等辞赋闻名，也曾参与出使等政治活动。《史记》保留大量赋文与仕宦叙事；本包区分文学文本、政治谏喻与后世爱情故事的层次。",
+      "categories": [
+        "literature",
+        "art",
+        "politics"
+      ],
+      "locations": [
+        "chengdu",
+        "changan"
+      ],
+      "events": [
+        "wudi-intellectual-life"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-simaxiangru",
+        "shiji-117"
+      ]
+    },
+    {
+      "id": "liu-an",
+      "name": "刘安",
+      "lifespan": "生年不详—前122（通行卒年口径）",
+      "roles": "淮南王、学术与文学活动赞助者",
+      "summary": "《汉书》记其好书鼓琴、招集宾客方术之士并作内书、外书等，是理解汉代知识群体与诸侯王文化的重要人物；其政治结局与学术贡献应分开评价。",
+      "categories": [
+        "politics",
+        "thought",
+        "literature",
+        "art"
+      ],
+      "locations": [
+        "huainan",
+        "changan"
+      ],
+      "events": [
+        "wudi-intellectual-life"
+      ],
+      "works": [],
+      "sources": [
+        "hanshu-44",
+        "shiji-118"
+      ]
+    },
+    {
+      "id": "wang-zhaojun",
+      "name": "王昭君",
+      "lifespan": "生卒年不详（西汉元帝时期，前1世纪）",
+      "roles": "汉宫待诏掖庭、后为匈奴阏氏",
+      "summary": "前33年汉廷以王樯为呼韩邪单于阏氏，是汉与匈奴关系史中的重要人物。《后汉书》的详细叙事与后世文学艺术形象并不完全同层，生卒年不作无依据补写。",
+      "categories": [
+        "women",
+        "cross-cultural-exchange",
+        "politics"
+      ],
+      "locations": [
+        "changan",
+        "xiongnu-region"
+      ],
+      "events": [
+        "wang-zhaojun-chanyu"
+      ],
+      "works": [],
+      "sources": [
+        "hanshu-9",
+        "houhanshu-89"
+      ]
+    },
+    {
+      "id": "zhang-cang",
+      "name": "张苍",
+      "lifespan": "生年不详—前152（《史记》孝景前五年口径）",
+      "roles": "西汉官员、律历与计算知识持有者",
+      "summary": "《史记》称其好书律历、明习图书计籍、善用算律历，并长期参与汉初财政行政。其贡献放在制度与知识实践中理解，不把后世数学书的成书简单归于一人。",
+      "categories": [
+        "politics",
+        "science"
+      ],
+      "locations": [
+        "yangwu",
+        "changan"
+      ],
+      "events": [
+        "zhang-cang-administration"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-96"
       ]
     }
   ],
@@ -197,6 +608,90 @@
       "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7123",
       "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；短句按公有领域使用",
       "note": "张骞首句、出陇西、13年、未达结盟目的以及亲历／传闻之别。"
+    },
+    {
+      "id": "britannica-gaozu",
+      "title": "Britannica · Gaozu",
+      "url": "https://www.britannica.com/biography/Gaozu-emperor-of-Han-dynasty",
+      "license": "仅作事实核对、转述与原文出版方链接，不复制文章或图片",
+      "note": "刘邦（汉高祖）前256—前195的生卒年口径；正文仅作互核，不复制。"
+    },
+    {
+      "id": "hanshu-1b",
+      "title": "《汉书》卷一·高帝纪（下）",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7001%E4%B8%8B",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "刘邦称帝、汉初政治及其去世；页面重定向到卷一合卷点校本。"
+    },
+    {
+      "id": "hanshu-56",
+      "title": "《汉书》卷五十六·董仲舒传",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7056",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "董仲舒治《春秋》、贤良对策、大一统与学校选拔论述；未据此补精确生卒年。"
+    },
+    {
+      "id": "hanshu-54",
+      "title": "《汉书》卷五十四·李广苏建传（苏武附）",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7054",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "苏武天汉元年出使、始元六年归汉、十九年扣留与神爵二年病卒。"
+    },
+    {
+      "id": "houhanshu-89",
+      "title": "《后汉书》卷八十九·南匈奴列传",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B789",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "王昭君入宫、随呼韩邪单于入匈奴及其后叙事；详细描写须与《元帝纪》互核。"
+    },
+    {
+      "id": "shiji-96",
+      "title": "《史记》卷九十六·张丞相列传",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7096",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "张苍阳武人、好书律历、善用算律历、主计与孝景前五年卒。"
+    },
+    {
+      "id": "shiji-111",
+      "title": "《史记》卷一百一十一·卫将军骠骑列传",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7111",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "卫青、霍去病战事、元狩六年霍去病卒与卫青后续卒年叙事；数字不作现代统计。"
+    },
+    {
+      "id": "shiji-117",
+      "title": "《史记》卷一百一十七·司马相如列传",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7117",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "司马相如成都人、辞赋创作、仕宦与出使活动。"
+    },
+    {
+      "id": "shiji-118",
+      "title": "《史记》卷一百一十八·淮南衡山列传",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7118",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "刘安读书鼓琴、政治活动及自杀结局；与《汉书》互核。"
+    },
+    {
+      "id": "hanshu-44",
+      "title": "《汉书》卷四十四·淮南衡山济北王传",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7044",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "刘安招致宾客方术之士、内外书撰述及与武帝朝文化的关系。"
+    },
+    {
+      "id": "hanshu-9",
+      "title": "《汉书》卷九·元帝纪",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7009",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "竟宁元年前33年呼韩邪单于来朝及以王樯为阏氏。"
+    },
+    {
+      "id": "britannica-simaxiangru",
+      "title": "Britannica · Sima Xiangru",
+      "url": "https://www.britannica.com/biography/Sima-Xiangru",
+      "license": "仅作事实核对、转述与原文出版方链接，不复制文章或图片",
+      "note": "司马相如前179—前117及《子虚赋》等资料，仅作生卒与作品互核。"
     }
   ]
 }

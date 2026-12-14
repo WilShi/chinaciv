@@ -80,6 +80,94 @@
       ],
       "approximate": true,
       "note": "西夏政治中心之一；西夏至 1227 年结束，不能在本时段地图上提前消失。"
+    },
+    {
+      "id": "jinhua",
+      "name": "金华",
+      "modernName": "今浙江金华一带",
+      "coordinates": [
+        119.65,
+        29.08
+      ],
+      "approximate": true,
+      "note": "Britannica 记李清照晚年至金华并可能于 1155 年后去世；不标精确卒地。"
+    },
+    {
+      "id": "shanyin",
+      "name": "山阴",
+      "modernName": "今浙江绍兴一带",
+      "coordinates": [
+        120.58,
+        30
+      ],
+      "approximate": true,
+      "note": "《宋史》所记陆游籍贯，现代坐标仅作参照。"
+    },
+    {
+      "id": "shangrao",
+      "name": "上饶",
+      "modernName": "今江西上饶一带",
+      "coordinates": [
+        117.97,
+        28.45
+      ],
+      "approximate": true,
+      "note": "Britannica 所记辛弃疾退居与去世地。"
+    },
+    {
+      "id": "jishui",
+      "name": "吉水",
+      "modernName": "今江西吉安吉水一带",
+      "coordinates": [
+        115.14,
+        27.21
+      ],
+      "approximate": true,
+      "note": "《宋史》所记文天祥籍贯，现代坐标仅作参照。"
+    },
+    {
+      "id": "jiangxi-lu",
+      "name": "江西（陆九渊相关区域）",
+      "modernName": "今江西省一带，本包不标精确乡里",
+      "coordinates": [
+        115.9,
+        27.6
+      ],
+      "approximate": true,
+      "note": "Britannica 所记出生省份；区域标记不冒充精确地点。"
+    },
+    {
+      "id": "jin-shangjing",
+      "name": "金上京",
+      "modernName": "今黑龙江哈尔滨阿城一带",
+      "coordinates": [
+        126.97,
+        45.54
+      ],
+      "approximate": true,
+      "note": "《金史》记完颜雍生于上京，现代坐标仅作参照。"
+    },
+    {
+      "id": "xinzhou",
+      "name": "秀容（忻州）",
+      "modernName": "今山西忻州一带",
+      "coordinates": [
+        112.73,
+        38.42
+      ],
+      "approximate": true,
+      "note": "元好问故里相关地点，坐标不表示其全部游历与避乱路线。"
+    },
+    {
+      "id": "anyue",
+      "name": "普州（安岳）",
+      "modernName": "今四川安岳一带",
+      "coordinates": [
+        105.34,
+        30.1
+      ],
+      "approximate": true,
+      "note": "Britannica 所记秦九韶出生地的现代对应，坐标仅作参照。"
     }
   ],
   "events": [
@@ -95,7 +183,10 @@
         "bianjing",
         "linan"
       ],
-      "people": [],
+      "people": [
+        "zhao-gou",
+        "li-qingzhao"
+      ],
       "sources": [
         "britannica-jingkang",
         "britannica-gaozong"
@@ -113,7 +204,8 @@
         "linan"
       ],
       "people": [
-        "yue-fei"
+        "yue-fei",
+        "zhao-gou"
       ],
       "sources": [
         "britannica-yue",
@@ -132,10 +224,52 @@
       "locations": [
         "linan"
       ],
-      "people": [],
+      "people": [
+        "wen-tianxiang"
+      ],
       "sources": [
         "britannica-kublai",
         "britannica-yuan"
+      ]
+    },
+    {
+      "id": "jin-dading-reign",
+      "title": "金世宗大定时期",
+      "dateLabel": "1161—1189 年",
+      "start": 1161,
+      "end": 1189,
+      "summary": "完颜雍于 1161 年即位，大定时期涉及与宋、高丽、西夏的往来及内部治理，不能只从南宋一侧理解金朝。",
+      "detail": "《金史》卷六记其天辅七年生、正隆六年即位改元大定，卷八记二十九年正月崩、寿六十七。官修本纪的祥瑞与赞语不当作中立事实证明。",
+      "locations": [
+        "jin-zhongdu",
+        "jin-shangjing"
+      ],
+      "people": [
+        "wanyan-yong"
+      ],
+      "sources": [
+        "jinshi-006",
+        "jinshi-008"
+      ]
+    },
+    {
+      "id": "jin-collapse-1234",
+      "title": "金朝灭亡与元好问的文化保存",
+      "dateLabel": "1234 年",
+      "start": 1234,
+      "end": 1234,
+      "summary": "金于 1234 年灭亡；元好问经历政权崩溃并以诗歌保存战乱经验与文化记忆。",
+      "detail": "香港中文大学出版社介绍其关于金衰亡及蒙古接管北方的诗作，强调保存历史文化记录；本事件不把其全部诗作限定在同一年。",
+      "locations": [
+        "jin-zhongdu",
+        "xinzhou"
+      ],
+      "people": [
+        "yuan-haowen"
+      ],
+      "sources": [
+        "britannica-jin",
+        "cuhkpress-yuan-haowen"
       ]
     }
   ],
@@ -154,6 +288,13 @@
       "sources": [
         "britannica-yue",
         "songshi-365"
+      ],
+      "categories": [
+        "军事",
+        "政治"
+      ],
+      "events": [
+        "song-jin-peace-yuefei"
       ]
     },
     {
@@ -172,6 +313,238 @@
         "britannica-zhu",
         "wikisource-sishu",
         "npm-sishu"
+      ],
+      "categories": [
+        "思想",
+        "文学",
+        "教育"
+      ],
+      "events": []
+    },
+    {
+      "id": "zhao-gou",
+      "name": "赵构",
+      "lifespan": "1107—1187",
+      "roles": "南宋第一位皇帝",
+      "summary": "1127 年在南方重建宋政权，其后统治同时涉及对金战争、和议与内部权力安排；重建政权与临安建都不是同日完成。",
+      "locations": [
+        "linan"
+      ],
+      "events": [
+        "southern-song-reestablished",
+        "song-jin-peace-yuefei"
+      ],
+      "works": [],
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "sources": [
+        "britannica-gaozong"
+      ]
+    },
+    {
+      "id": "li-qingzhao",
+      "name": "李清照",
+      "lifespan": "1084—1155 年后（卒年不详）",
+      "roles": "宋代词人、词学评论者",
+      "summary": "以词作和词论著称，南渡经历、丧偶与作品流传影响后世阅读；作品仅存一部分，不用完整文集的想象补足佚失。",
+      "locations": [
+        "linan",
+        "jinhua"
+      ],
+      "events": [
+        "southern-song-reestablished"
+      ],
+      "works": [],
+      "categories": [
+        "文学",
+        "女性"
+      ],
+      "sources": [
+        "britannica-li-qingzhao"
+      ]
+    },
+    {
+      "id": "lu-you",
+      "name": "陆游",
+      "lifespan": "1125—1210（常见公元纪年；《宋史》记嘉定二年卒）",
+      "roles": "南宋诗人、史学撰述参与者",
+      "summary": "以大量诗歌和史学撰述活动著称，亦曾议论军政与地方治理；爱国主题之外，其仕宦与日常书写同样重要。",
+      "locations": [
+        "shanyin"
+      ],
+      "events": [],
+      "works": [
+        "lu-you-poetry"
+      ],
+      "categories": [
+        "文学",
+        "政治"
+      ],
+      "sources": [
+        "songshi-395"
+      ]
+    },
+    {
+      "id": "xin-qiji",
+      "name": "辛弃疾",
+      "lifespan": "1140—1207",
+      "roles": "南宋词人、军事与政治人物",
+      "summary": "由北方南归后历经军事与地方职务，以词作扩展抒情和用典表达；军事理想、实际仕宦与文学成就应分别核对。",
+      "locations": [
+        "shangrao"
+      ],
+      "events": [],
+      "works": [
+        "xin-qiji-ci"
+      ],
+      "categories": [
+        "文学",
+        "军事",
+        "政治"
+      ],
+      "sources": [
+        "britannica-xin-qiji"
+      ]
+    },
+    {
+      "id": "wen-tianxiang",
+      "name": "文天祥",
+      "lifespan": "1236—1283",
+      "roles": "南宋末年政治与军事人物、诗人",
+      "summary": "在元军南下时组织勤王与抵抗，后被囚并处死；《正气歌》等作品与政治选择可并读，但不把文学化叙事当作每次行动的现场档案。",
+      "locations": [
+        "jishui",
+        "linan"
+      ],
+      "events": [
+        "southern-song-end"
+      ],
+      "works": [
+        "zhengqi-ge"
+      ],
+      "categories": [
+        "政治",
+        "军事",
+        "文学"
+      ],
+      "sources": [
+        "songshi-418",
+        "newworld-wen"
+      ]
+    },
+    {
+      "id": "lu-jiuyuan",
+      "name": "陆九渊",
+      "lifespan": "1139—1193",
+      "roles": "南宋思想家、心学代表",
+      "summary": "强调心即理等思想，与朱熹形成重要学术分歧，后由王阳明发展；不用单一‘唯心’标签覆盖其经典诠释与教学。",
+      "locations": [
+        "jiangxi-lu"
+      ],
+      "events": [],
+      "works": [
+        "lu-jiuyuan-thought"
+      ],
+      "categories": [
+        "思想",
+        "教育"
+      ],
+      "sources": [
+        "britannica-lu-jiuyuan"
+      ]
+    },
+    {
+      "id": "ma-yuan",
+      "name": "马远",
+      "lifespan": "约 1160/1165—1225（生年为约年区间）",
+      "roles": "南宋宫廷画家",
+      "summary": "以山水画和‘一角’构图闻名，与夏圭共同构成后世所称马夏画派；传世作品真伪与追随者仿作须审慎区分。",
+      "locations": [
+        "linan"
+      ],
+      "events": [],
+      "works": [
+        "ma-yuan-landscape"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "sources": [
+        "britannica-ma-yuan"
+      ]
+    },
+    {
+      "id": "wanyan-yong",
+      "name": "完颜雍",
+      "lifespan": "1123—1189（《金史》传统纪年换算）",
+      "roles": "金世宗、金朝皇帝",
+      "summary": "1161 年即位并改元大定，本纪记其治理与对宋、高丽、西夏往来；本包同时保留官修本纪的立场提示。",
+      "locations": [
+        "jin-shangjing",
+        "jin-zhongdu"
+      ],
+      "events": [
+        "jin-dading-reign"
+      ],
+      "works": [],
+      "categories": [
+        "政治",
+        "军事",
+        "跨文化交流"
+      ],
+      "sources": [
+        "jinshi-006",
+        "jinshi-008"
+      ]
+    },
+    {
+      "id": "yuan-haowen",
+      "name": "元好问",
+      "lifespan": "1190—1257",
+      "roles": "金元之际诗人、文化与历史记录者",
+      "summary": "以诗歌书写金朝衰亡和战乱经验，并承担保存文化记录的意义；其作品不能只按宋金对峙的南方视角阅读。",
+      "locations": [
+        "xinzhou"
+      ],
+      "events": [
+        "jin-collapse-1234"
+      ],
+      "works": [
+        "yuan-haowen-jin-poetry"
+      ],
+      "categories": [
+        "文学",
+        "史学",
+        "跨文化交流"
+      ],
+      "sources": [
+        "cuhkpress-yuan-haowen",
+        "encyclopedia-yuan-haowen-wiki"
+      ]
+    },
+    {
+      "id": "qin-jiushao",
+      "name": "秦九韶",
+      "lifespan": "约 1202—约 1261",
+      "roles": "南宋数学家、官员",
+      "summary": "《数书九章》包含一次同余式组等数学方法；他亦曾在临安学习天文数学，科学与仕宦经历可分开呈现。",
+      "locations": [
+        "anyue",
+        "linan"
+      ],
+      "events": [],
+      "works": [
+        "shushu-jiuzhang"
+      ],
+      "categories": [
+        "科学",
+        "数学",
+        "军事"
+      ],
+      "sources": [
+        "britannica-qin-jiushao"
       ]
     }
   ],
@@ -193,6 +566,119 @@
         "britannica-zhu",
         "wikisource-sishu",
         "npm-sishu"
+      ]
+    },
+    {
+      "id": "lu-you-poetry",
+      "title": "陆游诗歌",
+      "authorId": "lu-you",
+      "kind": "achievement",
+      "summary": "陆游以诗为主的文学创作，兼及朝政议论、军旅经验与日常生活。",
+      "text": null,
+      "background": "《宋史》称其才气超逸、尤长于诗，并记参与实录与国史撰述；本项不虚构未经核验的诗歌总数或单一版本。",
+      "questions": [],
+      "locations": [
+        "shanyin"
+      ],
+      "sources": [
+        "songshi-395"
+      ]
+    },
+    {
+      "id": "xin-qiji-ci",
+      "title": "辛弃疾词作",
+      "authorId": "xin-qiji",
+      "kind": "achievement",
+      "summary": "辛弃疾以词为载体结合个人抱负、历史典故与形式实验的创作。",
+      "text": null,
+      "background": "Britannica 记其词作数量、形式实验及南归和军旅背景；数量是该条来源口径，不在摘要中改写成绝对无争议统计。",
+      "questions": [],
+      "locations": [
+        "shangrao"
+      ],
+      "sources": [
+        "britannica-xin-qiji"
+      ]
+    },
+    {
+      "id": "zhengqi-ge",
+      "title": "正气歌",
+      "authorId": "wen-tianxiang",
+      "kind": "poem",
+      "summary": "文天祥被囚北方期间所作诗歌，以历代人物与浩然之气表达价值选择。",
+      "text": null,
+      "background": "维基文库所收《正气歌并序》可复核作者与囚禁背景；本包只概述，不复制现代赏析或把诗中用典故成作者亲历。",
+      "questions": [],
+      "locations": [
+        "jishui"
+      ],
+      "sources": [
+        "wikisource-zhengqige",
+        "songshi-418"
+      ]
+    },
+    {
+      "id": "lu-jiuyuan-thought",
+      "title": "陆九渊心学论述",
+      "authorId": "lu-jiuyuan",
+      "kind": "achievement",
+      "summary": "以心即理等命题为核心的思想与教学，后与明代王阳明学说合称陆王心学。",
+      "text": null,
+      "background": "Britannica 用于核对其与朱熹的思想差异及后世影响；本项是思想关联，不冒充单一原书题名或版本。",
+      "questions": [],
+      "locations": [
+        "jiangxi-lu"
+      ],
+      "sources": [
+        "britannica-lu-jiuyuan"
+      ]
+    },
+    {
+      "id": "ma-yuan-landscape",
+      "title": "马远山水画",
+      "authorId": "ma-yuan",
+      "kind": "achievement",
+      "summary": "马远以抒情化山水和‘一角’构图形成的宫廷绘画实践。",
+      "text": null,
+      "background": "Britannica 说明其构图特点及真伪与追随者作品的辨别困难；本项不将某件传世画一概认定为无可争议真迹。",
+      "questions": [],
+      "locations": [
+        "linan"
+      ],
+      "sources": [
+        "britannica-ma-yuan"
+      ]
+    },
+    {
+      "id": "yuan-haowen-jin-poetry",
+      "title": "元好问金亡前后诗作",
+      "authorId": "yuan-haowen",
+      "kind": "achievement",
+      "summary": "记录金朝衰亡、蒙古接管北方及个人战乱经验的诗歌创作。",
+      "text": null,
+      "background": "香港中文大学出版社介绍其金亡主题、历史保存意识与语言特点；本项为作品群入口，不虚构统一的写作年份。",
+      "questions": [],
+      "locations": [
+        "xinzhou"
+      ],
+      "sources": [
+        "cuhkpress-yuan-haowen"
+      ]
+    },
+    {
+      "id": "shushu-jiuzhang",
+      "title": "数书九章",
+      "authorId": "qin-jiushao",
+      "kind": "document",
+      "summary": "秦九韶的数学著作，包含一次同余式组求解及多项式方程等方法。",
+      "text": null,
+      "background": "Britannica 记其在守母丧期间撰写及 1247 年成书背景；本条不将古代算法直接等同于现代符号体系。",
+      "questions": [],
+      "locations": [
+        "linan"
+      ],
+      "sources": [
+        "britannica-qin-jiushao"
       ]
     }
   ],
@@ -273,6 +759,97 @@
       "url": "https://www.britannica.com/topic/Yuan-dynasty",
       "license": "仅作事实核对与链接，不复制文章或页面生成的问答",
       "note": "1279 年灭南宋及元的建立背景。"
+    },
+    {
+      "id": "britannica-li-qingzhao",
+      "title": "Britannica · Li Qingzhao",
+      "url": "https://www.britannica.com/biography/Li-Qingzhao",
+      "license": "仅作事实核对与链接，不复制文章、现代译文或页面生成内容",
+      "note": "已读：1084 年生、1155 年后卒、南渡、词作与存世散佚。"
+    },
+    {
+      "id": "songshi-395",
+      "title": "《宋史》卷三百九十五·陆游传",
+      "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7395",
+      "license": "古籍原文公有领域；编辑贡献按站点许可",
+      "note": "已读：山阴人、仕宦、史学撰述、尤长于诗及嘉定二年卒。"
+    },
+    {
+      "id": "britannica-xin-qiji",
+      "title": "Britannica · Xin Qiji",
+      "url": "https://www.britannica.com/biography/Xin-Qiji",
+      "license": "仅作事实核对与链接，不复制文章、现代译文或页面生成内容",
+      "note": "已读：1140—1207、南归、军旅与词作。"
+    },
+    {
+      "id": "songshi-418",
+      "title": "《宋史》卷四百十八·文天祥传",
+      "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E5%8F%B2/%E5%8D%B7418",
+      "license": "古籍原文公有领域；编辑贡献按站点许可",
+      "note": "已读：吉水人、勤王、被囚及政治军事经历。"
+    },
+    {
+      "id": "newworld-wen",
+      "title": "New World Encyclopedia · Wen Tianxiang",
+      "url": "https://www.newworldencyclopedia.org/entry/Wen_Tianxiang",
+      "license": "仅作事实核对与链接，不复制文章、现代译文或页面生成内容",
+      "note": "已读：1236—1283、勤王与诗歌背景，作为正史之外的纪年互证。"
+    },
+    {
+      "id": "britannica-lu-jiuyuan",
+      "title": "Britannica · Lu Jiuyuan",
+      "url": "https://www.britannica.com/biography/Lu-Jiuyuan",
+      "license": "仅作事实核对与链接，不复制文章、现代译文或页面生成内容",
+      "note": "已读：1139—1193、心学及与朱熹的思想差异。"
+    },
+    {
+      "id": "britannica-ma-yuan",
+      "title": "Britannica · Ma Yuan",
+      "url": "https://www.britannica.com/biography/Ma-Yuan-Chinese-painter",
+      "license": "仅作事实核对与链接，不复制文章、现代译文或页面生成内容",
+      "note": "已读：约 1160/65—1225、钱塘、山水画与一角构图。"
+    },
+    {
+      "id": "jinshi-006",
+      "title": "《金史》卷六·世宗本纪上",
+      "url": "https://zh.wikisource.org/wiki/%E9%87%91%E5%8F%B2/%E5%8D%B76",
+      "license": "古籍原文公有领域；编辑贡献按站点许可",
+      "note": "已读：完颜雍、天辅七年生于上京、正隆六年即位改元大定。"
+    },
+    {
+      "id": "jinshi-008",
+      "title": "《金史》卷八·世宗本纪下",
+      "url": "https://zh.wikisource.org/wiki/%E9%87%91%E5%8F%B2/%E5%8D%B78",
+      "license": "古籍原文公有领域；编辑贡献按站点许可",
+      "note": "已读：大定二十九年正月崩、寿六十七及对外来贺记录。"
+    },
+    {
+      "id": "cuhkpress-yuan-haowen",
+      "title": "The Chinese University of Hong Kong Press · The Poetry of Yuan Haowen",
+      "url": "https://cup.cuhk.edu.hk/ThePoetryofYuanHaowen",
+      "license": "仅作事实核对与链接，不复制文章、现代译文或页面生成内容",
+      "note": "已读：1190—1257、金亡与蒙古接管背景、诗歌的文化保存意义。"
+    },
+    {
+      "id": "encyclopedia-yuan-haowen-wiki",
+      "title": "Wikipedia · Yuan Haowen",
+      "url": "https://en.wikipedia.org/wiki/Yuan_Haowen",
+      "license": "条目按站点许可；仅作事实核对与链接，不复制条目",
+      "note": "已读：1190—1257、忻州与金元之际文学身份，仅作地点和体裁补充。"
+    },
+    {
+      "id": "britannica-qin-jiushao",
+      "title": "Britannica · Qin Jiushao",
+      "url": "https://www.britannica.com/biography/Qin-Jiushao",
+      "license": "仅作事实核对与链接，不复制文章、现代译文或页面生成内容",
+      "note": "已读：约 1202—约 1261、安岳、临安学习及《数书九章》。"
+    },
+    {
+      "id": "wikisource-zhengqige",
+      "title": "维基文库 · 正气歌并序",
+      "url": "https://zh.wikisource.org/wiki/%E6%AD%A3%E6%B0%A3%E6%AD%8C",
+      "license": "古籍原文公有领域；编辑贡献按站点许可，现代赏析不复制",
+      "note": "已读：文天祥作者归属、囚禁背景与作品文本。"
     }
   ]
 }

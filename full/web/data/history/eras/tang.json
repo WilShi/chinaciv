@@ -81,6 +81,72 @@
       ],
       "approximate": true,
       "note": "杜甫《登高》的传统系年地点，现代坐标仅作参照。"
+    },
+    {
+      "id": "fanyang",
+      "name": "范阳",
+      "modernName": "今北京一带，古今政区不重合",
+      "coordinates": [
+        116.4,
+        39.9
+      ],
+      "approximate": true,
+      "note": "安禄山兼任范阳节度及755年起兵的相关区域；不表示唐军或叛军的精确战线。"
+    },
+    {
+      "id": "liuzhou",
+      "name": "柳州",
+      "modernName": "今广西柳州一带",
+      "coordinates": [
+        109.43,
+        24.33
+      ],
+      "approximate": true,
+      "note": "Britannica所记柳宗元卒地及其晚年任官区域；不据此推定全部古文作品写于此。"
+    },
+    {
+      "id": "huayuan",
+      "name": "京兆华原",
+      "modernName": "今陕西铜川耀州一带，古今政区不重合",
+      "coordinates": [
+        108.98,
+        34.91
+      ],
+      "approximate": true,
+      "note": "中国中医科学院页面所记孙思邈籍贯参照，不据此推定其全部采药、行医路线。"
+    },
+    {
+      "id": "yuxian",
+      "name": "阳翟",
+      "modernName": "今河南禹州一带，古今地名沿革不重合",
+      "coordinates": [
+        113.47,
+        34.16
+      ],
+      "approximate": true,
+      "note": "Britannica所记吴道子活动背景地之一；不据此推定某一传世画卷的创作地点。"
+    },
+    {
+      "id": "yangzhou",
+      "name": "扬州",
+      "modernName": "今江苏扬州一带",
+      "coordinates": [
+        119.4,
+        32.4
+      ],
+      "approximate": true,
+      "note": "唐招提寺官方所记鉴真出生及东渡前活动相关地点；不表示每次航行的具体港口。"
+    },
+    {
+      "id": "nara",
+      "name": "奈良",
+      "modernName": "今日本奈良一带",
+      "coordinates": [
+        135.83,
+        34.68
+      ],
+      "approximate": true,
+      "note": "鉴真与阿倍仲麻吕所体现的中日交流关联地；现代城市坐标不表示古代寺院、宫城或航线范围。"
     }
   ],
   "events": [
@@ -96,7 +162,8 @@
         "changan"
       ],
       "people": [
-        "li-shimin"
+        "li-shimin",
+        "li-yuan"
       ],
       "sources": [
         "old-tang-book-1",
@@ -115,7 +182,9 @@
         "changan"
       ],
       "people": [
-        "li-shimin"
+        "li-shimin",
+        "wei-zheng",
+        "empress-zhangsun"
       ],
       "sources": [
         "old-tang-book-2",
@@ -158,12 +227,51 @@
         "luoyang"
       ],
       "people": [
-        "dufu"
+        "dufu",
+        "an-lushan-person",
+        "guo-ziyi"
       ],
       "sources": [
         "old-tang-book-9",
         "old-tang-book-11",
         "britannica-anlushan"
+      ]
+    },
+    {
+      "id": "wu-zhou-rule",
+      "title": "武则天称帝与武周时期",
+      "dateLabel": "690—705年",
+      "start": 690,
+      "end": 705,
+      "summary": "武则天于690年以本人名义称帝并改国号为周，705年退位后唐朝复辟。武周通常放在唐代长时段中讨论，但国号变化与她作为女性统治者的政治实践不能被省略。",
+      "detail": "Britannica记其624—705、690—705年以本人名义统治，并记卒于洛阳。本包不以宫廷轶事代替制度史，也不把其统治简单写成唐朝年表中的无差别一段。",
+      "locations": [
+        "luoyang"
+      ],
+      "people": [
+        "wu-zetian"
+      ],
+      "sources": [
+        "britannica-wuhou"
+      ]
+    },
+    {
+      "id": "jianzhen-voyage",
+      "title": "鉴真东渡与唐招提寺",
+      "dateLabel": "753年抵日；759年开创唐招提寺",
+      "start": 753,
+      "end": 759,
+      "summary": "鉴真应日本僧人的传戒邀请，历经十二年与五次未成功后，于753年第六次航行抵日，随后在日本授戒；759年开创唐招提寺。",
+      "detail": "唐招提寺官方页面记鉴真688—763、扬州出生，曾在洛阳和长安修学，并记753年抵日及此后的授戒活动。这里区分邀请、航行、抵日、建寺等节点，不笼统写成一次当年完成的往返。",
+      "locations": [
+        "yangzhou",
+        "nara"
+      ],
+      "people": [
+        "jianzhen"
+      ],
+      "sources": [
+        "toshodaiji-ganjin"
       ]
     }
   ],
@@ -183,6 +291,10 @@
       "sources": [
         "britannica-taizong",
         "old-tang-book-2"
+      ],
+      "categories": [
+        "政治",
+        "思想"
       ]
     },
     {
@@ -203,6 +315,12 @@
         "britannica-xuanzang",
         "cbeta-xuanzang",
         "old-tang-xiyu"
+      ],
+      "categories": [
+        "思想",
+        "宗教",
+        "跨文化交流",
+        "翻译"
       ]
     },
     {
@@ -222,6 +340,9 @@
         "britannica-libai",
         "brill-libai",
         "author-libai"
+      ],
+      "categories": [
+        "文学"
       ]
     },
     {
@@ -243,6 +364,332 @@
         "britannica-dufu",
         "chengdu-dufu",
         "author-dufu"
+      ],
+      "categories": [
+        "文学"
+      ]
+    },
+    {
+      "id": "li-yuan",
+      "name": "李渊",
+      "lifespan": "566—635",
+      "roles": "唐高祖，唐朝建立者",
+      "summary": "隋末在太原起兵，617年取得长安，618年建立唐朝，随后推进税赋、钱币等制度安排；626年退位。建立政权与完成统一是不同节点，不能把618年写成全国已经统一。",
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-gaozu",
+        "old-tang-book-1"
+      ]
+    },
+    {
+      "id": "wei-zheng",
+      "name": "魏征",
+      "lifespan": "580—643（通行纪年；《新唐书》记贞观十七年卒，《旧唐书》记时年六十四）",
+      "roles": "唐初政治家、谏臣与文献整理者，字玄成",
+      "summary": "贞观时期多次进谏，也参与校定秘府图籍、编纂《类礼》。其贡献不只是后世“敢谏”形象，还包括礼制与文献工作；《旧唐书》网页文本纪年有歧，采用《新唐书》贞观十七年口径。",
+      "categories": [
+        "政治",
+        "思想"
+      ],
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "old-tang-book-71",
+        "new-tang-book-97"
+      ]
+    },
+    {
+      "id": "wu-zetian",
+      "name": "武则天",
+      "lifespan": "624—705",
+      "roles": "唐代政治人物、武周皇帝",
+      "summary": "由唐高宗皇后逐步掌握最高权力，690—705年以本人名义称帝并建立武周。其统治涉及官僚选拔、权力整合与政治斗争，应同时讨论制度实践和女性统治者的历史处境，不以后宫叙事概括一生。",
+      "categories": [
+        "政治",
+        "女性"
+      ],
+      "locations": [
+        "luoyang"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-wuhou"
+      ]
+    },
+    {
+      "id": "empress-zhangsun",
+      "name": "长孙皇后",
+      "lifespan": "601—636（通行纪年；《旧唐书》记贞观十年卒、时年三十六）",
+      "roles": "唐太宗文德皇后，《女则》编撰者",
+      "summary": "《旧唐书》记她支持魏征进谏、提醒太宗避免外戚权重，并要求薄葬；又记其采古代妇女事迹撰《女则》十卷。这里同时呈现其政治判断和著述，而不只写“贤后”标签。",
+      "categories": [
+        "政治",
+        "女性",
+        "文学"
+      ],
+      "locations": [
+        "changan"
+      ],
+      "works": [
+        "nvze"
+      ],
+      "sources": [
+        "old-tang-book-51"
+      ]
+    },
+    {
+      "id": "guo-ziyi",
+      "name": "郭子仪",
+      "lifespan": "697—781",
+      "roles": "唐代将领",
+      "summary": "在平定安史之乱及此后防卫中发挥重要军事作用，763年曾收复长安。其军事活动跨越多位皇帝与不同阶段，不能只用755—757年的早期战事概括，也不采用后世神化传说作为生平事实。",
+      "categories": [
+        "军事",
+        "政治"
+      ],
+      "locations": [
+        "changan",
+        "luoyang"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-guoziyi"
+      ]
+    },
+    {
+      "id": "an-lushan-person",
+      "name": "安禄山",
+      "lifespan": "703—757",
+      "roles": "唐代节度使、安史之乱发动者",
+      "summary": "成长于粟特、突厥等族群交往的北边环境，曾任互市牙郎并兼三镇节度使，755年发动叛乱。其族裔与语言经历可说明唐代多族群互动，却不能被用作叛乱的本质化解释；战争影响也不能只归因于个人。",
+      "categories": [
+        "军事",
+        "政治"
+      ],
+      "locations": [
+        "fanyang",
+        "luoyang"
+      ],
+      "works": [],
+      "sources": [
+        "britannica-anlushan-person",
+        "old-tang-book-200a"
+      ]
+    },
+    {
+      "id": "wang-wei",
+      "name": "王维",
+      "lifespan": "701—761",
+      "roles": "诗人、画家、音乐家，字摩诘",
+      "summary": "在诗歌、绘画和音乐方面均有贡献，辋川别业周边山水启发其晚年诗作。其绘画面貌主要依靠当时记录与后世摹本重建，“诗画合一”的评价也不能代替对作品流传过程的辨析。",
+      "categories": [
+        "文学",
+        "艺术",
+        "思想"
+      ],
+      "locations": [
+        "changan"
+      ],
+      "works": [
+        "wang-wei-wangchuan"
+      ],
+      "sources": [
+        "britannica-wang-wei"
+      ]
+    },
+    {
+      "id": "bai-juyi",
+      "name": "白居易",
+      "lifespan": "772—846",
+      "roles": "诗人、官员，新乐府倡导者",
+      "summary": "以明白流畅的语言写作讽喻与叙事诗，强调文学的社会目的，并与元稹等推动新乐府。其作品还进入日本《源氏物语》的引用传统，可讨论跨地域阅读，但不能把每首诗都当作社会统计资料。",
+      "categories": [
+        "文学",
+        "政治"
+      ],
+      "locations": [
+        "changan",
+        "luoyang"
+      ],
+      "works": [
+        "bai-xinyuefu"
+      ],
+      "sources": [
+        "britannica-bai-juyi"
+      ]
+    },
+    {
+      "id": "han-yu",
+      "name": "韩愈",
+      "lifespan": "768—824",
+      "roles": "文学家、儒学思想者，字退之",
+      "summary": "提倡较为自由简明的古文，反对过度程式化的骈文，并通过重新阐释儒家经典回应佛、道影响。其思想被后世视为宋代理学先声之一，但不能把后世理学体系直接写成韩愈本人已经完成的理论。",
+      "categories": [
+        "文学",
+        "思想"
+      ],
+      "locations": [
+        "changan"
+      ],
+      "works": [
+        "han-yu-guwen"
+      ],
+      "sources": [
+        "britannica-han-yu"
+      ]
+    },
+    {
+      "id": "liu-zongyuan",
+      "name": "柳宗元",
+      "lifespan": "773—819",
+      "roles": "文学家、政治人物，字子厚",
+      "summary": "与韩愈共同推动古文创作，以清晰灵活的散文突破骈文程式，后被列为唐宋八大家之一。其政治贬谪经历与文学相关，但不能把所有作品简化成单一愤懑情绪。",
+      "categories": [
+        "文学",
+        "思想",
+        "政治"
+      ],
+      "locations": [
+        "liuzhou"
+      ],
+      "works": [
+        "liu-zongyuan-prose"
+      ],
+      "sources": [
+        "britannica-liu-zongyuan"
+      ]
+    },
+    {
+      "id": "yi-xing",
+      "name": "一行",
+      "lifespan": "约683—727（《旧唐书》记开元十五年卒、年四十五；生年按传统年龄约推）",
+      "roles": "唐代僧人、天文历法学者，俗姓张，初名遂",
+      "summary": "精通历象，奉诏比较前代历法并改撰《开元大衍历经》，又与梁令瓒等制作黄道游仪以考七曜行度。这里以《旧唐书》可核的历法与仪器工作为主，不将宗教神异叙事当作科学证据。",
+      "categories": [
+        "科学",
+        "宗教"
+      ],
+      "locations": [
+        "changan"
+      ],
+      "works": [
+        "dayanli"
+      ],
+      "sources": [
+        "old-tang-book-191"
+      ]
+    },
+    {
+      "id": "sun-simiao",
+      "name": "孙思邈",
+      "lifespan": "约581—682（生年采用中国中医科学院页面口径，另有异说；《旧唐书》记永淳元年卒）",
+      "roles": "医药学家、医伦理述者",
+      "summary": "《旧唐书》记其通晓老庄与佛典、撰《千金方》三十卷，中国中医科学院页面另介绍《千金要方》《千金翼方》。其医学与医德影响可作为核心内容，但不采用网页中未经逐项论证的“世界第一”等宣传语。",
+      "categories": [
+        "科学",
+        "医学",
+        "思想"
+      ],
+      "locations": [
+        "huayuan"
+      ],
+      "works": [
+        "qianjinfang"
+      ],
+      "sources": [
+        "old-tang-book-191",
+        "ibtcm-sun-simiao"
+      ]
+    },
+    {
+      "id": "yan-liben",
+      "name": "阎立本",
+      "lifespan": "约600—673（Britannica作c.600）",
+      "roles": "唐初宫廷画家、官员",
+      "summary": "以人物画和宫廷命题创作著称，《历代帝王图》是讨论其艺术的重要传世归属。Britannica指出画卷不同段落存在原作与摹绘关系，因此不能把整卷当成同一时一次完成的阎立本真迹。",
+      "categories": [
+        "艺术",
+        "政治"
+      ],
+      "locations": [
+        "changan"
+      ],
+      "works": [
+        "lidai-di-wang"
+      ],
+      "sources": [
+        "britannica-yan-liben"
+      ]
+    },
+    {
+      "id": "wu-daozi",
+      "name": "吴道子",
+      "lifespan": "生卒年未详；约700—760年活跃（Britannica flourished口径）",
+      "roles": "唐代画家，又称吴道玄",
+      "summary": "以宗教题材壁画和富有表现力的笔法见称于画史。Britannica明确说明没有公认存世作品可清晰呈现其真貌，因此主要依据当时评论和后世传承讨论，不随意把某幅名画写成确定真迹。",
+      "categories": [
+        "艺术",
+        "宗教"
+      ],
+      "locations": [
+        "yuxian"
+      ],
+      "works": [
+        "wu-daozi-painting"
+      ],
+      "sources": [
+        "britannica-wu-daoxuan"
+      ]
+    },
+    {
+      "id": "jianzhen",
+      "name": "鉴真",
+      "lifespan": "688—763",
+      "roles": "唐代僧人、戒律传播者",
+      "summary": "扬州出生，曾在洛阳、长安修学，应日本僧人邀请东渡传戒，历经多次航行挫折后于753年抵日，后来开创唐招提寺。其经历体现人员、戒律与寺院文化的跨海流动，不简化为一次成功的单向输出。",
+      "categories": [
+        "宗教",
+        "跨文化交流"
+      ],
+      "locations": [
+        "yangzhou",
+        "nara"
+      ],
+      "works": [],
+      "sources": [
+        "toshodaiji-ganjin"
+      ]
+    },
+    {
+      "id": "abe-nakamaro",
+      "name": "阿倍仲麻吕",
+      "lifespan": "约698—770（奈良县记出生698或700年；日本国立国会图书馆记卒于770年）",
+      "roles": "日本遣唐留学生、唐廷官员，汉名朝衡（晁衡）",
+      "summary": "奈良国立博物馆记其作为遣唐使入唐，以朝衡之名活动，凭学识与人格得到唐廷信任，并在长安度过一生。其经历是双向理解中日交流的案例，不以后世轶事补写未核实的朋友圈与行程。",
+      "categories": [
+        "跨文化交流",
+        "政治"
+      ],
+      "locations": [
+        "nara",
+        "changan"
+      ],
+      "works": [
+        "abe-in-tang"
+      ],
+      "sources": [
+        "nara-museum-abe",
+        "nara-pref-abe",
+        "ndl-abe"
       ]
     }
   ],
@@ -405,6 +852,148 @@
         "du-collection-12",
         "quanshi-227",
         "chinawriter-kuizhou"
+      ]
+    },
+    {
+      "id": "nvze",
+      "title": "女则（原书不存）",
+      "authorId": "empress-zhangsun",
+      "kind": "document",
+      "summary": "《旧唐书》记长孙皇后采古代妇女善事撰成十卷并自序，原书不存。这里只说明正史所载著述与观念，不伪造篇章、原文或后世流传本。",
+      "text": null,
+      "locations": [
+        "changan"
+      ],
+      "sources": [
+        "old-tang-book-51"
+      ]
+    },
+    {
+      "id": "wang-wei-wangchuan",
+      "title": "辋川山水诗画传统",
+      "authorId": "wang-wei",
+      "kind": "achievement",
+      "summary": "Britannica记辋川别业周边山水启发王维晚年诗作，其绘画则需通过当时记录与后世摹本重建。这里将诗歌、山水经验和画史评价并置，不虚构一件仍可确指的王维亲笔原迹。",
+      "text": null,
+      "locations": [
+        "changan"
+      ],
+      "sources": [
+        "britannica-wang-wei"
+      ]
+    },
+    {
+      "id": "bai-xinyuefu",
+      "title": "新乐府组诗",
+      "authorId": "bai-juyi",
+      "kind": "poem",
+      "summary": "白居易以新乐府和讽喻、寓言式歌行强调文学的社会目的，关注官员腐败、战争与民生。此处提供作品群概述，不复制现代论文或将诗中人物直接当作统计样本。",
+      "text": null,
+      "locations": [
+        "changan",
+        "luoyang"
+      ],
+      "sources": [
+        "britannica-bai-juyi"
+      ]
+    },
+    {
+      "id": "han-yu-guwen",
+      "title": "韩愈的古文与儒学论述",
+      "authorId": "han-yu",
+      "kind": "achievement",
+      "summary": "韩愈倡导古文，并借《孟子》《大学》《中庸》《易经》等经典回应时代思想问题，对后世儒学产生重要影响。此处区分其本人论述与宋代理学的后续发展。",
+      "text": null,
+      "locations": [
+        "changan"
+      ],
+      "sources": [
+        "britannica-han-yu"
+      ]
+    },
+    {
+      "id": "liu-zongyuan-prose",
+      "title": "柳宗元的古文创作",
+      "authorId": "liu-zongyuan",
+      "kind": "achievement",
+      "summary": "柳宗元以清晰灵活的散文实践古文主张，与韩愈共同反对骈文的过度程式化，后世列为唐宋八大家之一。这里概述文学贡献，不将后世选本中的全部归属当成无争议文本学结论。",
+      "text": null,
+      "locations": [
+        "liuzhou"
+      ],
+      "sources": [
+        "britannica-liu-zongyuan"
+      ]
+    },
+    {
+      "id": "dayanli",
+      "title": "开元大衍历经",
+      "authorId": "yi-xing",
+      "kind": "document",
+      "summary": "《旧唐书》记一行因《麟德历经》推步渐疏而奉诏改撰新历，并以黄道游仪考七曜行度。这里只呈现正史所载历法、计算与仪器工作，不把宗教神异叙事当作天文观测证据。",
+      "text": null,
+      "locations": [
+        "changan"
+      ],
+      "sources": [
+        "old-tang-book-191"
+      ]
+    },
+    {
+      "id": "qianjinfang",
+      "title": "千金方（正史记三十卷）",
+      "authorId": "sun-simiao",
+      "kind": "document",
+      "summary": "《旧唐书》记孙思邈撰《千金方》三十卷，中国中医科学院页面介绍《千金要方》《千金翼方》的医学与医德影响。不同书名、卷数和今传版本需分别考察，不把它们混作同一未变古本。",
+      "text": null,
+      "locations": [
+        "huayuan"
+      ],
+      "sources": [
+        "old-tang-book-191",
+        "ibtcm-sun-simiao"
+      ]
+    },
+    {
+      "id": "lidai-di-wang",
+      "title": "历代帝王图（传阎立本）",
+      "authorId": "yan-liben",
+      "kind": "artwork",
+      "summary": "传世《历代帝王图》常用于讨论阎立本的人物画，Britannica指出画卷前后段存在不同摹绘关系。这里采用“传阎立本”并保留作品内部层次，不将全卷当作一次完成的确定真迹。",
+      "text": null,
+      "locations": [],
+      "sources": [
+        "britannica-yan-liben"
+      ]
+    },
+    {
+      "id": "wu-daozi-painting",
+      "title": "吴道子的宗教壁画与画史传统",
+      "authorId": "wu-daozi",
+      "kind": "achievement",
+      "summary": "画史记录显示吴道子擅长宗教题材大型壁画，以富于变化的线条和想象力著称；Britannica同时说明没有公认存世真迹可供直接验证。这里以文献传统为对象，不指定未经核实的传世作品。",
+      "text": null,
+      "locations": [
+        "yuxian"
+      ],
+      "sources": [
+        "britannica-wu-daoxuan"
+      ]
+    },
+    {
+      "id": "abe-in-tang",
+      "title": "阿倍仲麻吕的入唐学习与中日交流",
+      "kind": "achievement",
+      "summary": "奈良国立博物馆记阿倍仲麻吕以遣唐使身份入唐、采用汉名朝衡并在长安终老。这里以其跨地域学习和仕宦经历为主，不虚构精确到日的旅程或未经核实的交游场景。",
+      "text": null,
+      "locations": [
+        "nara",
+        "changan"
+      ],
+      "sources": [
+        "nara-museum-abe",
+        "nara-pref-abe",
+        "ndl-abe"
       ]
     }
   ],
@@ -611,6 +1200,146 @@
       "url": "https://www.chinawriter.com.cn/n1/2021/1206/c404064-32300400.html",
       "license": "仅作背景核对与链接，不复制文章",
       "note": "《登高》767 年夔州系年旁证。"
+    },
+    {
+      "id": "britannica-gaozu",
+      "title": "Britannica · Gaozu",
+      "url": "https://www.britannica.com/biography/Gaozu-emperor-of-Tang-dynasty",
+      "license": "未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
+      "note": "已读编辑正文：李渊566—635、617年起兵与入长安、618年建唐及626年退位。"
+    },
+    {
+      "id": "old-tang-book-71",
+      "title": "《旧唐书》卷七十一·魏征传",
+      "url": "https://zh.wikisource.org/wiki/%E8%88%8A%E5%94%90%E6%9B%B8/%E5%8D%B771",
+      "license": "古籍原文公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
+      "note": "已读：进谏、校定图籍、《类礼》及卒年六十四；网页纪年文字与《新唐书》有歧，未机械换算。"
+    },
+    {
+      "id": "new-tang-book-97",
+      "title": "《新唐书》卷九十七·魏征传",
+      "url": "https://zh.wikisource.org/wiki/%E6%96%B0%E5%94%90%E6%9B%B8/%E5%8D%B7097",
+      "license": "古籍原文公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
+      "note": "已读：贞观十七年病重、去世及此前进谏与文献工作，用于采用643年通行卒年。"
+    },
+    {
+      "id": "britannica-wuhou",
+      "title": "Britannica · Wuhou",
+      "url": "https://www.britannica.com/biography/Wuhou",
+      "license": "未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
+      "note": "已读编辑正文：武则天624—705、690—705年以本人名义统治及洛阳卒地；未采用页面AI问答。"
+    },
+    {
+      "id": "old-tang-book-51",
+      "title": "《旧唐书》卷五十一·文德皇后长孙氏传",
+      "url": "https://zh.wikisource.org/wiki/%E8%88%8A%E5%94%90%E6%9B%B8/%E5%8D%B751",
+      "license": "古籍原文公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
+      "note": "已读：支持进谏、约束外戚、薄葬、贞观十年卒年三十六及《女则》十卷；原书不存。"
+    },
+    {
+      "id": "britannica-guoziyi",
+      "title": "Britannica · Guo Ziyi",
+      "url": "https://www.britannica.com/biography/Guo-Ziyi",
+      "license": "未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
+      "note": "已读编辑正文：郭子仪697—781、平定安史之乱及763年收复长安；民间神化不作为史实。"
+    },
+    {
+      "id": "britannica-anlushan-person",
+      "title": "Britannica · An Lushan",
+      "url": "https://www.britannica.com/biography/An-Lushan",
+      "license": "未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
+      "note": "已读编辑正文：安禄山703—757、族裔与北边经历、三镇节度使及755年叛乱；未采用页面AI摘要。"
+    },
+    {
+      "id": "old-tang-book-200a",
+      "title": "《旧唐书》卷二百上·安禄山传",
+      "url": "https://zh.wikisource.org/zh-hant/%E8%88%8A%E5%94%90%E6%9B%B8/%E5%8D%B7200%E4%B8%8A",
+      "license": "古籍原文公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
+      "note": "已读：互市牙郎、多种语言、范阳节度与起兵过程；正史污名化语汇不直接用作现代人物分类。"
+    },
+    {
+      "id": "britannica-wang-wei",
+      "title": "Britannica · Wang Wei",
+      "url": "https://www.britannica.com/biography/Wang-Wei",
+      "license": "未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
+      "note": "已读编辑正文：王维701—761、诗歌音乐绘画、辋川别业与作品靠记录和摹本重建。"
+    },
+    {
+      "id": "britannica-bai-juyi",
+      "title": "Britannica · Bai Juyi",
+      "url": "https://www.britannica.com/biography/Bai-Juyi",
+      "license": "未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
+      "note": "已读编辑正文：白居易772—846、新乐府、社会关怀及作品进入《源氏物语》的引用传统。"
+    },
+    {
+      "id": "britannica-han-yu",
+      "title": "Britannica · Han Yu",
+      "url": "https://www.britannica.com/biography/Han-Yu",
+      "license": "未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
+      "note": "已读编辑正文：韩愈768—824、古文主张、儒家经典阐释及对后世思想的影响。"
+    },
+    {
+      "id": "britannica-liu-zongyuan",
+      "title": "Britannica · Liu Zongyuan",
+      "url": "https://www.britannica.com/biography/Liu-Zongyuan",
+      "license": "未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
+      "note": "已读编辑正文：柳宗元773—819、柳州卒地、古文实践及唐宋八大家地位。"
+    },
+    {
+      "id": "old-tang-book-191",
+      "title": "《旧唐书》卷一百九十一·孙思邈、僧一行传",
+      "url": "https://zh.wikisource.org/wiki/%E8%88%8A%E5%94%90%E6%9B%B8/%E5%8D%B7191",
+      "license": "古籍原文公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
+      "note": "已读：孙思邈永淳元年卒与《千金方》三十卷；一行开元十五年卒年四十五、《开元大衍历经》及黄道游仪。"
+    },
+    {
+      "id": "ibtcm-sun-simiao",
+      "title": "中国中医科学院中医基础理论研究所·孙思邈",
+      "url": "https://www.ibtcm.ac.cn/detail.thtml?contentId=8380",
+      "license": "现代网页未按开放许可复用；仅作事实核对与链接，不复制正文",
+      "note": "已读：581—682通行口径、华原籍贯及《千金要方》《千金翼方》；页面夸张排名与未经论证的第一不采用。"
+    },
+    {
+      "id": "britannica-yan-liben",
+      "title": "Britannica · Yan Liben",
+      "url": "https://www.britannica.com/biography/Yan-Liben",
+      "license": "未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
+      "note": "已读编辑正文：阎立本约600—673、宫廷人物画与《历代帝王图》不同段落的原作／摹绘关系。"
+    },
+    {
+      "id": "britannica-wu-daoxuan",
+      "title": "Britannica · Wu Daoxuan（吴道子）",
+      "url": "https://www.britannica.com/biography/Wu-Daoxuan",
+      "license": "未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
+      "note": "已读编辑正文：吴道子约700—760年活跃、宗教壁画、笔法及无公认存世真迹。"
+    },
+    {
+      "id": "toshodaiji-ganjin",
+      "title": "唐招提寺官方·鉴真大和上",
+      "url": "https://toshodaiji.jp/ganjin.html",
+      "license": "现代网页未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
+      "note": "已读：鉴真688—763、扬州与修学经历、753年第六次航行抵日、授戒及唐招提寺相关经历。"
+    },
+    {
+      "id": "nara-museum-abe",
+      "title": "奈良国立博物馆·阿倍仲麻吕与西安纪念碑",
+      "url": "https://edu.narahaku.go.jp/post_note/80",
+      "license": "现代网页未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
+      "note": "已读：阿倍仲麻吕遣唐、汉名朝衡、唐廷信任、长安终老及日中交流纪念。"
+    },
+    {
+      "id": "nara-pref-abe",
+      "title": "奈良县官方·阿倍仲麻吕相关文化资源",
+      "url": "https://www.pref.nara.jp/miryoku/ikasu-nara/bunkashigen/main00102.html",
+      "license": "现代网页未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
+      "note": "已读：出生年列698或700年；页面明示资料由地方与所有者提供，故 lifespan 标约年。"
+    },
+    {
+      "id": "ndl-abe",
+      "title": "日本国立国会图书馆典据·阿倍仲麻吕",
+      "url": "https://id.ndl.go.jp/auth/ndlna/00621717",
+      "license": "典据数据仅作事实核对与链接，不复制网页设计或图片",
+      "note": "已读：典据记录卒年770；与奈良县698／700年出生年口径并用。"
     }
   ]
 }

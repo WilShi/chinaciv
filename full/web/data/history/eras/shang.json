@@ -51,12 +51,14 @@
         "zhengzhou-shang"
       ],
       "people": [
-        "shang-tang"
+        "shang-tang",
+        "yi-yin"
       ],
       "sources": [
         "britannica-xia",
         "britannica-shang",
-        "smithsonian-shang"
+        "smithsonian-shang",
+        "shiji-3"
       ]
     },
     {
@@ -70,10 +72,14 @@
       "locations": [
         "yinxu"
       ],
-      "people": [],
+      "people": [
+        "wu-ding",
+        "fu-shuo"
+      ],
       "sources": [
         "unesco-yinxu",
-        "britannica-shang"
+        "britannica-shang",
+        "shiji-3"
       ]
     },
     {
@@ -86,11 +92,47 @@
         "yinxu"
       ],
       "people": [
-        "fu-hao"
+        "fu-hao",
+        "wu-ding"
       ],
       "sources": [
         "unesco-yinxu",
         "cambridge-oracle"
+      ]
+    },
+    {
+      "id": "pangeng-move-tradition",
+      "title": "盘庚迁都叙事与晚商探索",
+      "dateLabel": "商代中晚期；具体公历年在不同年表中不一",
+      "summary": "《史记·殷本纪》以盘庚迁都和遵行汤政解释商的中兴。殷墟提供晚商都城的独立考古证据，但文献中的迁治地点与考古城址仍需综合论证。",
+      "detail": "人物条目不把盘庚每一次迁徙都落到现代地图，也不把殷墟的全部遗存直接归为盘庚时期。地点只用于对照文献传统与晚商考古。",
+      "locations": [
+        "yinxu"
+      ],
+      "people": [
+        "pan-geng"
+      ],
+      "sources": [
+        "shiji-3",
+        "britannica-shang"
+      ]
+    },
+    {
+      "id": "shang-end-tradition",
+      "title": "商末谏诤与亡国叙事",
+      "dateLabel": "商末；前1046为常见亡国综合断代",
+      "summary": "《殷本纪》把比干强谏、帝辛拒谏和牧野之战连接起来，形成后世理解商亡的重要叙事。",
+      "detail": "这些记述可讨论政治伦理与史书解释，不等于商代宫廷对话的逐字记录；前1046用于时代定位，不反推个人确切生卒年。",
+      "locations": [
+        "yinxu"
+      ],
+      "people": [
+        "bi-gan",
+        "di-xin"
+      ],
+      "sources": [
+        "shiji-3",
+        "britannica-shang"
       ]
     }
   ],
@@ -108,6 +150,10 @@
       "sources": [
         "britannica-xia",
         "britannica-shang"
+      ],
+      "categories": [
+        "政治",
+        "军事"
       ]
     },
     {
@@ -122,6 +168,135 @@
       "works": [],
       "sources": [
         "unesco-yinxu"
+      ],
+      "categories": [
+        "女性",
+        "政治"
+      ]
+    },
+    {
+      "id": "yi-yin",
+      "name": "伊尹",
+      "lifespan": "生卒年不详；传统文献中的商初人物",
+      "roles": "《史记》所记商汤辅政者与阿衡",
+      "summary": "《殷本纪》记伊尹以王道说汤、被举任国政并随汤伐桀，后又保存其辅佐太甲的政治叙事。不同入仕说法已显示传说不一，条目不把任何一版写成同期档案。",
+      "categories": [
+        "政治"
+      ],
+      "locations": [
+        "zhengzhou-shang"
+      ],
+      "events": [
+        "shang-founding-tradition"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-3"
+      ]
+    },
+    {
+      "id": "pan-geng",
+      "name": "盘庚",
+      "lifespan": "生卒年不详；传统文献中的商代中晚期君主",
+      "roles": "《史记》所记迁都与整顿政治的商王",
+      "summary": "《殷本纪》记盘庚渡河迁治、以遵行汤政安定殷民，是理解商王权与都城移动的重要文献传统；不把每次迁徙或所有殷墟遗存都直接归于其本人。",
+      "categories": [
+        "政治"
+      ],
+      "locations": [
+        "yinxu"
+      ],
+      "events": [
+        "pangeng-move-tradition"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-3",
+        "britannica-shang"
+      ]
+    },
+    {
+      "id": "wu-ding",
+      "name": "武丁",
+      "lifespan": "生卒年不详；晚商君主",
+      "roles": "《史记》所记商王；甲骨文可互证的王统人物",
+      "summary": "《殷本纪》记武丁求贤、任用傅说与修整政治，殷墟甲骨则为晚商王名和继承顺序提供同时代文字证据。两类材料可互证王统，却不能据此把梦中求贤等故事当成实录。",
+      "categories": [
+        "政治"
+      ],
+      "locations": [
+        "yinxu"
+      ],
+      "events": [
+        "yinxu-late-shang",
+        "oracle-and-fuhao"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-3",
+        "cambridge-oracle"
+      ]
+    },
+    {
+      "id": "fu-shuo",
+      "name": "傅说",
+      "lifespan": "生卒年不详；传统文献中的晚商人物",
+      "roles": "《史记》所记武丁辅政者",
+      "summary": "《殷本纪》记武丁在傅险寻得傅说，与其交谈后举以为相，并把殷国大治与这次任用联系起来。条目用于讨论选贤叙事，不把胥靡出身、梦境和对话写成已被考古证实的经历。",
+      "categories": [
+        "政治"
+      ],
+      "locations": [
+        "yinxu"
+      ],
+      "events": [
+        "yinxu-late-shang"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-3"
+      ]
+    },
+    {
+      "id": "bi-gan",
+      "name": "比干",
+      "lifespan": "生卒年不详；传统文献中的商末王族与谏臣",
+      "roles": "《史记》所记强谏帝辛者",
+      "summary": "《殷本纪》记比干以人臣责任强谏帝辛，后被杀。这一叙事成为讨论谏诤与政治责任的重要文本，但具体言辞和残酷细节属于后世史书叙述，不冒充商代现场记录。",
+      "categories": [
+        "政治"
+      ],
+      "locations": [
+        "yinxu"
+      ],
+      "events": [
+        "shang-end-tradition"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-3"
+      ]
+    },
+    {
+      "id": "di-xin",
+      "name": "帝辛（纣）",
+      "lifespan": "生卒年不详；商末，前1046为常见亡国综合断代",
+      "roles": "《史记》所记商末君主",
+      "summary": "《殷本纪》以拒谏、重刑和诸侯离叛解释商亡，并记牧野兵败。条目用于分析亡国叙事和商周更替，既不以文学化暴虐清单替代全部历史，也不据此抹除商末政治冲突。",
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "locations": [
+        "yinxu"
+      ],
+      "events": [
+        "shang-end-tradition"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-3",
+        "britannica-shang"
       ]
     }
   ],
@@ -214,6 +389,13 @@
       "url": "https://www.metmuseum.org/essays/shang-and-zhou-dynasties-the-bronze-age-of-china",
       "license": "仅作事实核对、转述与博物馆链接，不复制网页或图片",
       "note": "块范法、礼器及纹饰意义未知的明确限定。"
+    },
+    {
+      "id": "shiji-3",
+      "title": "《史记》卷三·殷本纪（维基文库点校转录）",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7003",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅作核对与链接",
+      "note": "伊尹、盘庚、武丁、傅说、比干与帝辛的传统叙事；汉代史书不是商代宫廷实录，王名世系可另与甲骨材料对照。"
     }
   ]
 }

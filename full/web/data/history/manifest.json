@@ -47,5 +47,29 @@
     "qing",
     "republic",
     "prc"
-  ]
+  ],
+  "requiredPeople": {
+    "xia": 6,
+    "shang": 8,
+    "western-zhou": 10,
+    "spring-autumn-warring": 12,
+    "qin": 8,
+    "western-han": 12,
+    "xin": 8,
+    "eastern-han": 12,
+    "three-kingdoms": 12,
+    "western-jin": 8,
+    "eastern-jin-sixteen": 10,
+    "southern-northern": 12,
+    "sui": 10,
+    "tang": 20,
+    "five-dynasties": 10,
+    "northern-song-liao": 15,
+    "southern-song-jin": 12,
+    "yuan": 12,
+    "ming": 15,
+    "qing": 15,
+    "republic": 15,
+    "prc": 15
+  }
 }

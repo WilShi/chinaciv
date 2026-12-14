@@ -50,12 +50,17 @@
       ],
       "people": [
         "yu",
-        "qi"
+        "qi",
+        "bo-yi",
+        "tai-kang",
+        "shao-kang",
+        "jie"
       ],
       "sources": [
         "shiji-2",
         "britannica-xia",
-        "britannica-shiji"
+        "britannica-shiji",
+        "zuozhuan-ai"
       ]
     },
     {
@@ -90,6 +95,9 @@
       "sources": [
         "shiji-2",
         "britannica-xia"
+      ],
+      "categories": [
+        "政治"
       ]
     },
     {
@@ -100,6 +108,92 @@
       "summary": "《史记·夏本纪》记禹死后诸侯朝启，启遂即位。这个叙事是研究世袭观念与夏史记忆的材料，不是夏代当时的王位继承档案。",
       "locations": [
         "he-luo"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-2"
+      ],
+      "categories": [
+        "政治"
+      ]
+    },
+    {
+      "id": "bo-yi",
+      "name": "伯益（益）",
+      "lifespan": "生卒年不详；夏建国前后的后世文献人物",
+      "roles": "《史记》所记禹的协助者与受举荐者",
+      "summary": "《夏本纪》记益参与禹的治水与供给，又被禹举任政事；禹死后，益让位于启的叙事成为讨论禅让与世袭的重要文本。这里的分工和继位细节均属汉代史书保存的早期传统。",
+      "categories": [
+        "政治"
+      ],
+      "locations": [
+        "he-luo"
+      ],
+      "events": [
+        "xia-lineage-tradition"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-2"
+      ]
+    },
+    {
+      "id": "tai-kang",
+      "name": "太康",
+      "lifespan": "生卒年不详；后世文献中的夏王",
+      "roles": "《史记》所记夏王与失国叙事人物",
+      "summary": "《夏本纪》简述太康失国及兄弟五人作《五子之歌》，可用于观察后世怎样叙述王权中断与讽谏；不把歌辞直接归为太康或其兄弟已经证实的亲笔作品。",
+      "categories": [
+        "政治"
+      ],
+      "locations": [
+        "he-luo"
+      ],
+      "events": [
+        "xia-lineage-tradition"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-2"
+      ]
+    },
+    {
+      "id": "shao-kang",
+      "name": "少康",
+      "lifespan": "生卒年不详；后世文献中的夏王",
+      "roles": "《史记》《左传》所记夏王统与复国叙事人物",
+      "summary": "《夏本纪》列其王统，《左传·哀公元年》借伍员之口追述他收聚夏众、恢复禹绩。后者是春秋文本中的远古往事，可展示复国传统，不能视为夏代同期档案。",
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "locations": [
+        "he-luo"
+      ],
+      "events": [
+        "xia-lineage-tradition"
+      ],
+      "works": [],
+      "sources": [
+        "shiji-2",
+        "zuozhuan-ai"
+      ]
+    },
+    {
+      "id": "jie",
+      "name": "桀（履癸）",
+      "lifespan": "生卒年不详；后世文献中的夏末君主",
+      "roles": "《史记》所记夏末君主",
+      "summary": "《夏本纪》以诸侯离叛、汤伐夏解释王朝更替，是研究亡国叙事与政权合法性观念的重要材料；具体暴虐故事和人物言语不写成已有夏代实录证实的细节。",
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "locations": [
+        "he-luo"
+      ],
+      "events": [
+        "xia-lineage-tradition"
       ],
       "works": [],
       "sources": [
@@ -194,6 +288,13 @@
       "url": "https://www.metmuseum.org/zh/toah/ht/03/eac.html",
       "license": "仅作事实核对、转述与博物馆链接，不复制网页或图片",
       "note": "夏标为 unconfirmed；二里头约前1700—前1500城市中心及 may represent 限定语。"
+    },
+    {
+      "id": "zuozhuan-ai",
+      "title": "《春秋左氏传·哀公》（维基文库转录）",
+      "url": "https://zh.wikisource.org/wiki/%E6%98%A5%E7%A7%8B%E5%B7%A6%E6%B0%8F%E5%82%B3/%E5%93%80%E5%85%AC",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅作核对与链接",
+      "note": "哀公元年伍员追述少康收聚夏众、恢复禹绩；属于春秋文本中的远古叙事，不是夏代当时记录。"
     }
   ]
 }
