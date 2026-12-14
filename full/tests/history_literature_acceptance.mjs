@@ -52,7 +52,7 @@ try {
   await page.waitForFunction(() => window.__spoken.at(-1)?.text.includes("牀前明月光"), null, { timeout: 4000 });
   check("Tang reading uses the selected edition text", (await page.evaluate(() => window.__spoken.at(-1).text)).includes("牀前明月光"));
   await page.locator("#history-search").fill("静夜思");
-  check("simplified search finds the Tang anthology work", (await page.locator('[data-search-id="work:tang:tang300:tang300-251"]').count()) === 1);
+  check("simplified search finds the Tang anthology work", (await page.locator('[data-search-id="work:tang:tang300:tang300-251"]').count()) === 1, await page.evaluate(() => ({ query: document.querySelector("#history-search")?.value, results: [...document.querySelectorAll("[data-search-id]")].map((el) => el.dataset.searchId) })));
   await page.locator('[data-search-id="work:tang:tang300:tang300-251"]').click();
   check("search opens Tang work with author and source context", (await page.locator(".history-search-detail").innerText()).includes("靜夜思") && (await page.locator(".history-search-detail").innerText()).includes("李白"));
   await writeFile(path.join(OUT, "shijing-library-desktop.png"), await page.screenshot({ type: "png" }));

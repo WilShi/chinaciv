@@ -98,6 +98,8 @@
 
 ![全局历史搜索与结果导航](media/history/global-search.jpg)
 
+![唐诗三百首文库与异文校记](media/history/tang300-library.jpg)
+
 ---
 
 ## 视频
