@@ -180,6 +180,72 @@
       ],
       "approximate": true,
       "note": "雷锋出生地。现代坐标仅作参照。"
+    },
+    {
+      "id": "bandung",
+      "name": "万隆",
+      "modernName": "今印度尼西亚万隆",
+      "coordinates": [
+        107.61,
+        -6.92
+      ],
+      "approximate": true,
+      "note": "1955年亚非会议地点。现代坐标仅作参照。"
+    },
+    {
+      "id": "new-york",
+      "name": "纽约联合国总部",
+      "modernName": "今美国纽约",
+      "coordinates": [
+        -73.99,
+        40.75
+      ],
+      "approximate": true,
+      "note": "1971年联合国大会第2758号决议相关地点。现代坐标仅作参照。"
+    },
+    {
+      "id": "shenzhen",
+      "name": "深圳",
+      "modernName": "今广东深圳",
+      "coordinates": [
+        114.06,
+        22.55
+      ],
+      "approximate": true,
+      "note": "经济特区相关地点。现代坐标仅作参照。"
+    },
+    {
+      "id": "hongkong",
+      "name": "香港",
+      "modernName": "今中国香港",
+      "coordinates": [
+        114.17,
+        22.32
+      ],
+      "approximate": true,
+      "note": "1997年香港回归相关地点。现代坐标仅作参照。"
+    },
+    {
+      "id": "jiuquan",
+      "name": "酒泉",
+      "modernName": "今甘肃酒泉",
+      "coordinates": [
+        98.5,
+        39.7
+      ],
+      "approximate": true,
+      "note": "神舟五号相关航天地点。现代坐标仅作参照。"
+    },
+    {
+      "id": "geneva",
+      "name": "日内瓦",
+      "modernName": "今瑞士日内瓦",
+      "coordinates": [
+        6.14,
+        46.2
+      ],
+      "approximate": true,
+      "note": "世界贸易组织相关地点。现代坐标仅作参照。"
     }
   ],
   "events": [
@@ -201,6 +267,66 @@
       "sources": [
         "forestry-1949",
         "yantian-1949"
+      ],
+      "background": "1949年前后，中国政治与社会结构发生深刻变化。新中国成立是长期革命、战争与政治协商共同作用的结果，不能只理解成一场典礼。",
+      "causes": [
+        "长期的民族独立与社会变革诉求",
+        "人民解放战争与政治格局变化",
+        "中国人民政治协商会议的筹备与共同纲领形成"
+      ],
+      "process": [
+        {
+          "dateLabel": "1949年9月",
+          "title": "政协第一届全体会议",
+          "detail": "会议通过共同纲领、中央人民政府组织法等文件，决定国都、国旗、国歌和纪年等事项。",
+          "locations": [
+            "beijing"
+          ],
+          "sources": [
+            "yantian-1949"
+          ]
+        },
+        {
+          "dateLabel": "1949年10月1日",
+          "title": "开国大典",
+          "detail": "下午三时，开国大典在北京天安门广场举行，毛泽东宣读中央人民政府公告。",
+          "locations": [
+            "beijing"
+          ],
+          "sources": [
+            "forestry-1949"
+          ]
+        },
+        {
+          "dateLabel": "1949年以后",
+          "title": "国家建设展开",
+          "detail": "新政府开始建立行政、经济、教育、科技与外交体系，社会建设进入新的阶段。",
+          "locations": [
+            "beijing"
+          ],
+          "sources": [
+            "forestry-1949"
+          ]
+        }
+      ],
+      "turningPoints": [
+        "中央人民政府宣告成立，新的国家制度建设开始"
+      ],
+      "outcomes": [
+        "中华人民共和国成立",
+        "共同纲领与中央人民政府组织体系开始实施"
+      ],
+      "longTermImpact": "中国的政治、经济、教育、科技和外交进入新的历史阶段。此后不同领域的建设需要分别评价，不能用一场典礼概括全部变化。",
+      "differentAccounts": [
+        {
+          "label": "仪式与历史的区别",
+          "detail": "1949年10月1日是开国大典的重要节点，但政协筹备、制度建立和后续社会变革各有过程，不能把全部历史压缩为一天的庆祝活动。"
+        }
+      ],
+      "topics": [
+        "政治制度",
+        "现代中国",
+        "国家建设"
       ]
     },
     {
@@ -219,6 +345,365 @@
       ],
       "sources": [
         "nopss-reform"
+      ],
+      "background": "“文化大革命”结束后，思想路线、经济体制和社会发展方向需要重新讨论。真理标准讨论与改革开放相互关联，但不同地区、行业和群体的经历并不完全一致。",
+      "causes": [
+        "对实践与理论关系的重新讨论",
+        "改变经济体制和提高生产力的现实需求",
+        "教育、科技与国际交流的恢复"
+      ],
+      "process": [
+        {
+          "dateLabel": "1978年5月",
+          "title": "真理标准文章发表",
+          "detail": "《实践是检验真理的唯一标准》发表，推动关于实践与理论关系的讨论。",
+          "locations": [
+            "beijing"
+          ],
+          "sources": [
+            "nopss-reform"
+          ]
+        },
+        {
+          "dateLabel": "1978年12月",
+          "title": "十一届三中全会",
+          "detail": "会议作出把党和国家工作中心转移到经济建设上来、实行改革开放的历史性决策。",
+          "locations": [
+            "beijing"
+          ],
+          "sources": [
+            "nopss-reform"
+          ]
+        },
+        {
+          "dateLabel": "1978—1980年代",
+          "title": "农村与经济特区探索",
+          "detail": "家庭联产承包责任制逐步推广，深圳等经济特区开始探索新的经济管理与开放方式。",
+          "locations": [
+            "shenzhen"
+          ],
+          "sources": [
+            "britannica-shenzhen"
+          ]
+        },
+        {
+          "dateLabel": "1990年代以后",
+          "title": "改革与开放继续深化",
+          "detail": "经济、教育、科技和对外交流持续变化，发展成果与地区、行业差异并存。",
+          "locations": [
+            "beijing"
+          ],
+          "sources": [
+            "britannica-deng"
+          ]
+        }
+      ],
+      "turningPoints": [
+        "工作重心转向经济建设",
+        "农村改革与经济特区等实践逐步展开"
+      ],
+      "outcomes": [
+        "改革开放成为长期发展进程",
+        "经济、科技、教育和日常生活发生深刻变化"
+      ],
+      "longTermImpact": "改革开放影响了中国的经济结构、社会生活和对外关系。评价时应区分不同阶段与群体，不能简化成“所有人同时变富”的单线故事。",
+      "differentAccounts": [
+        {
+          "label": "进程并非单一经验",
+          "detail": "不同地区、行业和群体对改革的感受与收益不同，需要同时研究经济增长、社会变化和发展不平衡。"
+        }
+      ],
+      "topics": [
+        "政治制度",
+        "社会经济",
+        "改革开放"
+      ]
+    },
+    {
+      "id": "korean-war",
+      "title": "朝鲜战争与停战协定",
+      "dateLabel": "1950—1953",
+      "start": 1950,
+      "end": 1953,
+      "summary": "朝鲜战争从1950年爆发，1953年签署停战协定。战争背景、参战方和停战安排需要分别理解，不能把停战写成战争正式和平条约。",
+      "detail": "Britannica 将朝鲜战争日期列为1950年6月25日至1953年7月27日。教学中应区分战争爆发、参战、停战协定与后续半岛局势。",
+      "locations": [
+        "beijing"
+      ],
+      "people": [
+        "zhou-enlai"
+      ],
+      "sources": [
+        "britannica-korean-war"
+      ],
+      "topics": [
+        "战争外交",
+        "现代中国"
+      ]
+    },
+    {
+      "id": "constitution-1954",
+      "title": "第一届全国人大与1954年宪法",
+      "dateLabel": "1954年",
+      "start": 1954,
+      "end": 1954,
+      "summary": "1954年9月20日，第一届全国人民代表大会第一次会议通过《中华人民共和国宪法》。宪法制度、制定过程与历史环境应一起学习。",
+      "detail": "官方宪法历程资料记载，1954年宪法共4章106条，以共同纲领为基础并规定国家制度与任务。不能把它与1975、1978、1982年宪法混为一部。",
+      "locations": [
+        "beijing"
+      ],
+      "people": [
+        "mao-zedong"
+      ],
+      "sources": [
+        "shanwei-constitution"
+      ],
+      "topics": [
+        "政治制度",
+        "法律"
+      ]
+    },
+    {
+      "id": "bandung-1955",
+      "title": "万隆会议",
+      "dateLabel": "1955年",
+      "start": 1955,
+      "end": 1955,
+      "summary": "1955年亚非会议在印度尼西亚万隆举行，周恩来率中国代表团参加。会议体现亚非国家合作与冷战背景下的外交选择。",
+      "detail": "Britannica 记载会议于1955年5月18日至24日举行。万隆精神与不结盟运动、冷战格局和亚非合作相关，但各国外交目标并不完全相同。",
+      "locations": [
+        "bandung"
+      ],
+      "people": [
+        "zhou-enlai"
+      ],
+      "sources": [
+        "britannica-bandung"
+      ],
+      "topics": [
+        "战争外交",
+        "对外交流"
+      ]
+    },
+    {
+      "id": "first-five-year-plan",
+      "title": "第一个五年计划",
+      "dateLabel": "1953—1957",
+      "start": 1953,
+      "end": 1957,
+      "summary": "第一个五年计划于1953—1957年实施，重点推动工业化建设。计划文本、实施条件和建设结果需要区分。",
+      "detail": "国家发展改革委公开的“一五”计划文本说明其编制、讨论与实施背景。学习时既要看工业化建设，也要注意计划经济体制的形成与局限。",
+      "locations": [
+        "beijing"
+      ],
+      "people": [
+        "zhou-enlai"
+      ],
+      "sources": [
+        "ndrc-first-plan"
+      ],
+      "topics": [
+        "社会经济",
+        "工业化"
+      ]
+    },
+    {
+      "id": "first-atomic-bomb",
+      "title": "第一颗原子弹试验",
+      "dateLabel": "1964年",
+      "start": 1964,
+      "end": 1964,
+      "summary": "1964年10月16日，中国在罗布泊成功进行第一次核试验。科技协作、工程条件和国际背景共同构成这一事件。",
+      "detail": "中国科学技术协会资料记载试验时间与地点。第一颗原子弹是科研团队与工程体系的成果，不能把贡献只归于一个人。",
+      "locations": [
+        "beijing"
+      ],
+      "people": [
+        "qian-xuesen",
+        "deng-jiaxian"
+      ],
+      "sources": [
+        "scei-atomic"
+      ],
+      "topics": [
+        "科技文化",
+        "核物理"
+      ]
+    },
+    {
+      "id": "un-seat-1971",
+      "title": "恢复联合国合法席位",
+      "dateLabel": "1971年",
+      "start": 1971,
+      "end": 1971,
+      "summary": "1971年10月25日，联合国大会通过第2758号决议，恢复中华人民共和国在联合国的合法权利。决议文本与投票背景是理解这一事件的关键。",
+      "detail": "联合国 Mandate Registry 收录 A/RES/2758(XXVI) 及其通过日期和主题。教学应区分决议原文、联合国会员国态度与不同历史解释。",
+      "locations": [
+        "new-york"
+      ],
+      "people": [
+        "zhou-enlai"
+      ],
+      "sources": [
+        "un-2758"
+      ],
+      "topics": [
+        "战争外交",
+        "国际组织"
+      ]
+    },
+    {
+      "id": "nixon-1972",
+      "title": "尼克松访华与上海公报",
+      "dateLabel": "1972年",
+      "start": 1972,
+      "end": 1972,
+      "summary": "1972年尼克松访华并签署上海公报，中美关系出现重要转折。访问、公报文本和冷战背景需要结合理解。",
+      "detail": "美国国务院历史办公室记载1972年访问及其外交背景。上海公报不是普通旅游访问，而是关系正常化进程中的外交文件。",
+      "locations": [
+        "beijing"
+      ],
+      "people": [
+        "zhou-enlai"
+      ],
+      "sources": [
+        "history-nixon"
+      ],
+      "topics": [
+        "战争外交",
+        "对外交流"
+      ]
+    },
+    {
+      "id": "hybrid-rice",
+      "title": "杂交水稻研究与推广",
+      "dateLabel": "20世纪后期",
+      "start": 1960,
+      "end": 2021,
+      "summary": "袁隆平等农业科研工作者长期推动杂交水稻研究、应用与推广。粮食生产还依赖品种、栽培、水利、气候和农民劳动。",
+      "detail": "人民网资料介绍袁隆平的科研与生平。杂交水稻不能被简化成“一个人解决所有粮食问题”，应同时理解科研协作与农业生产条件。",
+      "locations": [
+        "changsha"
+      ],
+      "people": [
+        "yuan-longping"
+      ],
+      "sources": [
+        "people-yuan"
+      ],
+      "topics": [
+        "科技文化",
+        "农业"
+      ]
+    },
+    {
+      "id": "special-economic-zones",
+      "title": "经济特区建立",
+      "dateLabel": "1980年",
+      "start": 1980,
+      "end": 1980,
+      "summary": "1980年深圳等经济特区开始探索新的经济管理与开放方式。特区政策、地理条件和全国改革进程相互关联。",
+      "detail": "Britannica 的深圳条目可用于城市与特区背景核对。经济特区不是一夜形成的“自由市场孤岛”，其制度、产业与社会变化有长期过程。",
+      "locations": [
+        "shenzhen"
+      ],
+      "people": [
+        "deng-xiaoping"
+      ],
+      "sources": [
+        "britannica-shenzhen"
+      ],
+      "topics": [
+        "社会经济",
+        "改革开放"
+      ]
+    },
+    {
+      "id": "hongkong-1997",
+      "title": "香港回归",
+      "dateLabel": "1997年",
+      "start": 1997,
+      "end": 1997,
+      "summary": "1997年7月1日，香港回归中国。中英联合声明、特别行政区制度和历史背景需要一起学习。",
+      "detail": "Britannica 的香港回归条目说明1997年交接与特别行政区背景。回归不是简单的庆典，还涉及殖民历史、条约、制度安排和居民生活。",
+      "locations": [
+        "hongkong"
+      ],
+      "people": [
+        "deng-xiaoping"
+      ],
+      "sources": [
+        "britannica-hongkong"
+      ],
+      "topics": [
+        "政治制度",
+        "现代中国"
+      ]
+    },
+    {
+      "id": "wto-2001",
+      "title": "加入世界贸易组织",
+      "dateLabel": "2001年",
+      "start": 2001,
+      "end": 2001,
+      "summary": "2001年中国加入世界贸易组织，对外开放与经贸关系进入新阶段。谈判、承诺和后续影响需要结合研究。",
+      "detail": "美国贸易代表办公室资料记录中国加入WTO的批准与加入日期。加入WTO不是只带来收益，也伴随产业调整、规则变化与全球竞争。",
+      "locations": [
+        "geneva"
+      ],
+      "people": [
+        "deng-xiaoping"
+      ],
+      "sources": [
+        "ustr-wto"
+      ],
+      "topics": [
+        "对外交流",
+        "经济贸易"
+      ]
+    },
+    {
+      "id": "shenzhou-5",
+      "title": "神舟五号载人航天",
+      "dateLabel": "2003年",
+      "start": 2003,
+      "end": 2003,
+      "summary": "2003年神舟五号完成中国首次载人航天飞行，杨利伟绕地球运行14圈后安全返回。航天工程是科研、制造、测控和保障团队的共同成果。",
+      "detail": "中国国家航天局资料记载飞行日期、圈数与任务完成情况。载人航天不能只讲成个人英雄故事，还要理解工程体系与团队协作。",
+      "locations": [
+        "jiuquan"
+      ],
+      "people": [
+        "qian-xuesen"
+      ],
+      "sources": [
+        "cnsa-shenzhou5"
+      ],
+      "topics": [
+        "科技文化",
+        "航天"
+      ]
+    },
+    {
+      "id": "gaokao-1977",
+      "title": "恢复高考",
+      "dateLabel": "1977年",
+      "start": 1977,
+      "end": 1977,
+      "summary": "1977年恢复高等学校统一招生考试，许多青年因此改变学习与人生道路。恢复高考是教育制度变化，也影响了后来的科技与人才培养。",
+      "detail": "教育部与人民日报相关资料可用于恢复高考背景。高考改变了许多人的机会，但不能把个人成功简单归结为一次考试或单一人物。",
+      "locations": [
+        "beijing"
+      ],
+      "people": [
+        "deng-xiaoping"
+      ],
+      "sources": [
+        "people-gaokao"
+      ],
+      "topics": [
+        "教育",
+        "社会生活"
       ]
     }
   ],
@@ -684,6 +1169,90 @@
       "url": "https://www.bjdj.gov.cn/article/30173.html",
       "license": "仅作事实核对与链接，不复制现代文章",
       "note": "雷锋生平与社会纪念。"
+    },
+    {
+      "id": "britannica-korean-war",
+      "title": "Britannica · Korean War",
+      "url": "https://www.britannica.com/event/Korean-War",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "1950—1953年朝鲜战争与停战。"
+    },
+    {
+      "id": "shanwei-constitution",
+      "title": "汕尾市政府·中华人民共和国宪法历程",
+      "url": "https://www.shanwei.gov.cn/swsczj/gkmlpt/content/0/689/mpost_689942.html",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "1954年宪法通过与制度背景。"
+    },
+    {
+      "id": "britannica-bandung",
+      "title": "Britannica · Bandung Conference",
+      "url": "https://www.britannica.com/event/Bandung-Conference",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "1955年万隆会议。"
+    },
+    {
+      "id": "ndrc-first-plan",
+      "title": "国家发展改革委·“一五”计划文本",
+      "url": "https://www.ndrc.gov.cn/fggz/fzzlgh/gjfzgh/202112/P020211214370085847910.pdf",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "1953—1957年第一个五年计划原始文本。"
+    },
+    {
+      "id": "scei-atomic",
+      "title": "中国科学技术协会·中国第一颗原子弹爆炸成功",
+      "url": "https://www.scei.org.cn/djgz/dqxddfh/kjcxzzlgsp/art/2022/art_097ab17194f241578de9a51889b5182b.html",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "1964年第一次核试验。"
+    },
+    {
+      "id": "un-2758",
+      "title": "UN Mandate Registry · A/RES/2758(XXVI)",
+      "url": "https://mandates.un.org/mandate/A/RES/2758(XXVI)?subject=China",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "1971年联合国大会第2758号决议。"
+    },
+    {
+      "id": "history-nixon",
+      "title": "Office of the Historian · Rapprochement with China, 1972",
+      "url": "https://history.state.gov/milestones/1969-1976/rapprochement-china",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "1972年尼克松访华与上海公报。"
+    },
+    {
+      "id": "britannica-shenzhen",
+      "title": "Britannica · Shenzhen",
+      "url": "https://www.britannica.com/place/Shenzhen",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "深圳与经济特区背景。"
+    },
+    {
+      "id": "britannica-hongkong",
+      "title": "Britannica · Handover of Hong Kong",
+      "url": "https://www.britannica.com/event/handover-of-Hong-Kong",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "1997年香港回归。"
+    },
+    {
+      "id": "ustr-wto",
+      "title": "USTR · China’s Accession to the WTO",
+      "url": "https://ustr.gov/archive/Document_Library/Fact_Sheets/2001/Background_Information_on_China%27s_Accession_to_the_World_Trade_Organization.html",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "2001年中国加入世界贸易组织。"
+    },
+    {
+      "id": "cnsa-shenzhou5",
+      "title": "中国国家航天局·神舟五号",
+      "url": "https://www.cnsa.gov.cn/n6758824/n6759008/n6759014/c6794322/content.html",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "2003年首次载人航天飞行。"
+    },
+    {
+      "id": "people-gaokao",
+      "title": "人民日报·恢复高考：开启改变命运的大门",
+      "url": "https://paper.people.com.cn/rmrbhwb/html/2021-02/27/content_2035848.htm",
+      "license": "仅作事实核对与链接，不复制现代文章",
+      "note": "1977年恢复高考与教育变化。"
     }
   ]
 }
