@@ -1772,6 +1772,137 @@
           "note": "刘禹锡与白居易中年后唱和频繁，白居易称其为“诗豪”，两人并称“刘白”。"
         }
       ]
+    },
+    {
+      "id": "meng-haoran",
+      "name": "孟浩然",
+      "lifespan": "689—740",
+      "roles": "诗人，字浩然，号孟山人",
+      "summary": "盛唐山水田园诗人，与王维并称“王孟”；一生大部分时间隐居襄阳鹿门山，诗风清淡自然，《春晓》《过故人庄》广为传诵。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws2-menghaoran"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "wang-bo",
+      "name": "王勃",
+      "lifespan": "650—676（一说 676，卒年有异说）",
+      "roles": "文学家，字子安",
+      "summary": "初唐文学家，“初唐四杰”之首，《滕王阁序》为骈文名篇；渡海溺水而卒，年方二十余。卒年有 675、676 等说法，本包并列。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws2-wangbo"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "chen-ziang",
+      "name": "陈子昂",
+      "lifespan": "661—702",
+      "roles": "诗人，字伯玉",
+      "summary": "初唐诗人，倡导汉魏风骨、反对齐梁绮靡诗风，《登幽州台歌》《感遇》为代表作，被视为唐诗革新的先声。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws2-chenziang"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "luo-binwang",
+      "name": "骆宾王",
+      "lifespan": "约 640—约 684",
+      "roles": "文学家，字观光",
+      "summary": "初唐文学家，“初唐四杰”之一，七岁作《咏鹅》；随徐敬业起兵讨武则天，作《讨武曌檄》，兵败后下落不明。生卒年为约年。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws2-luobinwang"
+      ],
+      "categories": [
+        "文学",
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "jia-dao",
+      "name": "贾岛",
+      "lifespan": "779—843",
+      "roles": "诗人，字阆仙，号长江叟",
+      "summary": "中唐苦吟诗人，以“推敲”典故知名，诗风清峭僻涩，与孟郊并称“郊寒岛瘦”。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws2-jiadao"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "li-he",
+      "name": "李贺",
+      "lifespan": "790—816",
+      "roles": "诗人，字长吉",
+      "summary": "中唐诗人，世称“诗鬼”，想象奇诡、辞采瑰丽，《雁门太守行》《金铜仙人辞汉歌》为代表作；年二十七卒。生卒年另据维基百科核对。",
+      "locations": [
+        "changan",
+        "luoyang"
+      ],
+      "works": [],
+      "sources": [
+        "ws2-lihe",
+        "wiki-lihe"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "wang-changling",
+      "name": "王昌龄",
+      "lifespan": "698？—755？（生卒年不确定）",
+      "roles": "诗人，字少伯",
+      "summary": "盛唐边塞诗人，擅长七绝，《出塞》《从军行》为名作，被誉为“七绝圣手”；安史之乱中还乡途中遇害。生卒年均有疑问，本包如实标注。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws2-wangchangling"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [
+        "an-lushan"
+      ]
     }
   ],
   "works": [
@@ -2589,6 +2720,62 @@
       "url": "https://zh.wikisource.org/wiki/Author:%E5%88%98%E7%A6%B9%E9%94%A1",
       "license": "公有领域；维基文库编辑贡献按其许可",
       "note": "刘禹锡生卒年与作品目录。"
+    },
+    {
+      "id": "ws2-menghaoran",
+      "title": "维基文库·作者：孟浩然",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%AD%9F%E6%B5%A9%E7%84%B6",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "孟浩然的作品目录（维基文库作者页）。"
+    },
+    {
+      "id": "ws2-wangbo",
+      "title": "维基文库·作者：王勃",
+      "url": "https://zh.wikisource.org/wiki/Author:%E7%8E%8B%E5%8B%83",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "王勃的作品目录（维基文库作者页）。"
+    },
+    {
+      "id": "ws2-chenziang",
+      "title": "维基文库·作者：陈子昂",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%99%88%E5%AD%90%E6%98%82",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "陈子昂的作品目录（维基文库作者页）。"
+    },
+    {
+      "id": "ws2-luobinwang",
+      "title": "维基文库·作者：骆宾王",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%AA%86%E5%AE%BE%E7%8E%8B",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "骆宾王的作品目录（维基文库作者页）。"
+    },
+    {
+      "id": "ws2-jiadao",
+      "title": "维基文库·作者：贾岛",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%B4%BE%E5%B2%9B",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "贾岛的作品目录（维基文库作者页）。"
+    },
+    {
+      "id": "ws2-lihe",
+      "title": "维基文库·作者：李贺",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%8E%E8%B4%BA",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "李贺的作品目录（维基文库作者页）。"
+    },
+    {
+      "id": "ws2-wangchangling",
+      "title": "维基文库·作者：王昌龄",
+      "url": "https://zh.wikisource.org/wiki/Author:%E7%8E%8B%E6%98%8C%E9%BE%84",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "王昌龄的作品目录（维基文库作者页）。"
+    },
+    {
+      "id": "wiki-lihe",
+      "title": "维基百科：李贺",
+      "url": "https://zh.wikipedia.org/wiki/%E6%9D%8E%E8%B4%BA",
+      "license": "仅作事实核对与链接（CC BY-SA）",
+      "note": "李贺生卒年核对。"
     }
   ],
   "topics": [
