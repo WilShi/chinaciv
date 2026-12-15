@@ -820,6 +820,145 @@
       "sources": [
         "mactutor-zhu-shijie"
       ]
+    },
+    {
+      "id": "bai-pu",
+      "name": "白朴",
+      "lifespan": "1226—1306",
+      "roles": "曲作家，字太素，号兰谷",
+      "summary": "元代杂剧作家，“元曲四大家”之一，代表作《墙头马上》《梧桐雨》；幼经金末战乱，终身不仕，与关汉卿、马致远齐名。",
+      "locations": [
+        "dadu"
+      ],
+      "works": [],
+      "sources": [
+        "wiki-baipu"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [
+        "yuan-zaju-dou-e"
+      ]
+    },
+    {
+      "id": "zheng-guangzu",
+      "name": "郑光祖",
+      "lifespan": "约 1260—约 1320",
+      "roles": "曲作家，字德辉",
+      "summary": "元代杂剧作家，“元曲四大家”之一，代表作《倩女离魂》；曾任杭州路吏，晚居杭州。生卒年为约年。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "wiki-zhengguangzu"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [
+        "yuan-zaju-dou-e"
+      ]
+    },
+    {
+      "id": "wang-shifu",
+      "name": "王实甫",
+      "lifespan": "1260 年以前—约 1336",
+      "roles": "杂剧作家，名德信",
+      "summary": "元代杂剧作家，《西厢记》为其代表作，被誉为北曲杂剧的巅峰之作；生平记载很少，生卒年均为推定。",
+      "locations": [
+        "dadu"
+      ],
+      "works": [],
+      "sources": [
+        "wiki-wangshifu"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [
+        "yuan-zaju-dou-e"
+      ]
+    },
+    {
+      "id": "ni-zan",
+      "name": "倪瓒",
+      "lifespan": "1301—1374",
+      "roles": "画家、诗人，字元镇，号云林",
+      "summary": "元代画家与诗人，“元四家”之一，创“折带皴”，画风简淡萧疏；家境富足而晚年散尽家财，扁舟五湖。",
+      "locations": [
+        "wuxing"
+      ],
+      "works": [],
+      "sources": [
+        "wiki-nizan"
+      ],
+      "categories": [
+        "艺术",
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "yelu-chucai",
+      "name": "耶律楚材",
+      "lifespan": "1190—1244",
+      "roles": "政治家，字晋卿，契丹族",
+      "summary": "蒙古汗国时期政治家，辅佐成吉思汗与窝阔台，主张以儒术治国、保护中原农业与赋税制度，对蒙古统治汉地政策影响深远。",
+      "locations": [
+        "dadu"
+      ],
+      "works": [],
+      "sources": [
+        "wiki-yeluchucai"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": [
+        "dayuan-proclaimed"
+      ]
+    },
+    {
+      "id": "yang-weizhen",
+      "name": "杨维桢",
+      "lifespan": "1296—1370",
+      "roles": "文学家、书法家，字廉夫，号铁崖",
+      "summary": "元末明初文学家与书法家，创“铁崖体”，诗风奇诡；入明后拒不出仕，为元末文坛领袖。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "wiki-yangweizhen"
+      ],
+      "categories": [
+        "文学",
+        "艺术"
+      ],
+      "events": [
+        "red-turban-uprising-1351"
+      ]
+    },
+    {
+      "id": "wang-mian",
+      "name": "王冕",
+      "lifespan": "1287 或 1310—1359（生年有异说）",
+      "roles": "画家、诗人，字元章，号煮石山农",
+      "summary": "元末画家与诗人，以画梅著称，《墨梅图》自题“不要人夸好颜色，只留清气满乾坤”；出身农家，自学成才，生年有 1287 与 1310 两说。",
+      "locations": [
+        "wuxing"
+      ],
+      "works": [],
+      "sources": [
+        "wiki-wangmian"
+      ],
+      "categories": [
+        "艺术",
+        "文学"
+      ],
+      "events": []
     }
   ],
   "works": [
@@ -1151,6 +1290,55 @@
       "url": "https://whc.unesco.org/en/list/1443/",
       "license": "遗产说明按页面标示 CC-BY-SA IGO 3.0；此处仅作事实核对与链接，不复制图片",
       "note": "已读：大运河跨期建设、13世纪元代形成超过2000公里的内河网络及运输粮食、沟通五大流域的作用。"
+    },
+    {
+      "id": "wiki-baipu",
+      "title": "维基百科：白朴",
+      "url": "https://zh.wikipedia.org/wiki/%E7%99%BD%E6%9C%B4",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "白朴生卒年核对。"
+    },
+    {
+      "id": "wiki-zhengguangzu",
+      "title": "维基百科：郑光祖",
+      "url": "https://zh.wikipedia.org/wiki/%E9%83%91%E5%85%89%E7%A5%96",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "郑光祖生卒年核对（约年）。"
+    },
+    {
+      "id": "wiki-wangshifu",
+      "title": "维基百科：王实甫",
+      "url": "https://zh.wikipedia.org/wiki/%E7%8E%8B%E5%AE%9E%E7%94%AB",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "王实甫生卒年核对（约年）。"
+    },
+    {
+      "id": "wiki-nizan",
+      "title": "维基百科：倪瓒",
+      "url": "https://zh.wikipedia.org/wiki/%E5%80%AA%E7%93%92",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "倪瓒生卒年核对。"
+    },
+    {
+      "id": "wiki-yeluchucai",
+      "title": "维基百科：耶律楚材",
+      "url": "https://zh.wikipedia.org/wiki/%E8%80%B6%E5%BE%8B%E6%A5%9A%E6%9D%90",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "耶律楚材生卒年核对。"
+    },
+    {
+      "id": "wiki-yangweizhen",
+      "title": "维基百科：杨维桢",
+      "url": "https://zh.wikipedia.org/wiki/%E6%9D%A8%E7%BB%B4%E6%A1%A2",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "杨维桢生卒年核对。"
+    },
+    {
+      "id": "wiki-wangmian",
+      "title": "维基百科：王冕",
+      "url": "https://zh.wikipedia.org/wiki/%E7%8E%8B%E5%86%95",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "王冕生卒年核对（生年有异说）。"
     }
   ]
 }
