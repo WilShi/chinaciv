@@ -114,6 +114,17 @@
       ],
       "approximate": true,
       "note": "1936 年西安事变地点；现代坐标仅作参照。"
+    },
+    {
+      "id": "nantong",
+      "name": "南通",
+      "modernName": "今江苏南通",
+      "coordinates": [
+        120.89,
+        32.01
+      ],
+      "approximate": true,
+      "note": "张謇实业所在地；现代坐标仅作参照。"
     }
   ],
   "events": [
@@ -396,8 +407,8 @@
         }
       ],
       "topics": [
-        "社会生活",
-        "思想教育"
+        "日常生活",
+        "思想文学"
       ]
     },
     {
@@ -489,7 +500,7 @@
       ],
       "topics": [
         "政治制度",
-        "思想教育"
+        "思想文学"
       ]
     },
     {
@@ -731,7 +742,8 @@
       "sources": [
         "northern-expedition",
         "northeast-flag-1928"
-      ]
+      ],
+      "topics": []
     },
     {
       "id": "dec-9-movement",
@@ -747,7 +759,8 @@
       "people": [],
       "sources": [
         "dec-9-movement"
-      ]
+      ],
+      "topics": []
     },
     {
       "id": "xian-incident",
@@ -766,7 +779,8 @@
       "sources": [
         "xian-incident",
         "xian-incident-2"
-      ]
+      ],
+      "topics": []
     },
     {
       "id": "new-life-movement",
@@ -784,6 +798,75 @@
       ],
       "sources": [
         "britannica-chiang-kai-shek"
+      ],
+      "topics": []
+    },
+    {
+      "id": "national-industry-wwi",
+      "title": "民国初年民族工业的发展",
+      "dateLabel": "1912—1919 年",
+      "start": 1912,
+      "end": 1919,
+      "summary": "民国初年特别是第一次世界大战期间，民族资本经营的纺织、面粉等轻工业发展迅速，新设工厂数量明显增加，被称为民族工业的“黄金时代”。",
+      "detail": "据农商部统计，1912 年设厂 1504 家，1913 年 1373 家；张謇在南通创办的大生纱厂 1913 年纱锭由 2.04 万枚增至 4.8 万枚。一战结束后外国资本卷土重来，发展势头减弱。",
+      "locations": [
+        "nantong",
+        "shanghai"
+      ],
+      "people": [
+        "cai-yuanpei"
+      ],
+      "sources": [
+        "zhang-jian-industry",
+        "minzu-industry-xhgmw"
+      ],
+      "topics": [
+        "社会经济"
+      ]
+    },
+    {
+      "id": "academia-sinica-1928",
+      "title": "中央研究院成立",
+      "dateLabel": "1928 年 6 月",
+      "start": 1928,
+      "end": 1928,
+      "summary": "1928 年 6 月 9 日，中央研究院在上海召开第一次院务会议宣告正式成立，蔡元培任院长，成为中国近代第一个国家科学研究机构。",
+      "detail": "1927 年南京国民政府成立后议决设立中央研究院，1928 年 4 月蔡元培出任院长；至 1929 年设有物理、化学、工程、地质、天文、气象、历史语言、心理、社会科学等 10 个研究所。",
+      "locations": [
+        "shanghai",
+        "nanjing"
+      ],
+      "people": [
+        "cai-yuanpei"
+      ],
+      "sources": [
+        "academia-sinica"
+      ],
+      "topics": [
+        "科技文化",
+        "思想文学"
+      ]
+    },
+    {
+      "id": "boxer-indemnity-students",
+      "title": "庚款留美与清华学堂",
+      "dateLabel": "1909—1911 年",
+      "start": 1909,
+      "end": 1911,
+      "summary": "1908 年美国国会决定退还部分庚子赔款用于中国派遣留美学生，清政府于 1909—1911 年分三批招考，并创办清华学堂作为留美预备学校。",
+      "detail": "三批共录取 47 人、70 人、63 人，包括梅贻琦、胡适、赵元任等；1911 年 4 月清华学堂开学。清华学堂于 1928 年改称国立清华大学。",
+      "locations": [
+        "beijing"
+      ],
+      "people": [
+        "hu-shi"
+      ],
+      "sources": [
+        "boxer-indemnity-study"
+      ],
+      "topics": [
+        "对外交流",
+        "科技文化"
       ]
     }
   ],
@@ -1388,6 +1471,34 @@
       "url": "https://epaper.gmw.cn/gmrb/html/2015-08/15/nw.D110000gmrb_20150815_5-01.htm",
       "license": "仅作事实核对与链接，不复制文章",
       "note": "1935 年一二·九运动经过。"
+    },
+    {
+      "id": "zhang-jian-industry",
+      "title": "新华网·强毅力行，先贤张謇践行“实业救国”",
+      "url": "https://www.xinhuanet.com/politics/2018-11/21/c_1123746039.htm",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "张謇创办大生纱厂与民国初年实业活动。"
+    },
+    {
+      "id": "minzu-industry-xhgmw",
+      "title": "辛亥革命网·曲折与延续：民国时期民族工业的发展",
+      "url": "https://www.xhgmw.com/m/view.php?aid=7367",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "民国初年设厂数量与民族工业发展。"
+    },
+    {
+      "id": "academia-sinica",
+      "title": "中国社会科学院·崔志海：蔡元培——中国现代文化奠基者",
+      "url": "https://jds.cssn.cn/newzxdt/202101/t20210128_5298510.shtml",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "1928 年中央研究院成立经过。"
+    },
+    {
+      "id": "boxer-indemnity-study",
+      "title": "解放日报·学林随笔：近代中国五波留学热潮（熊月之）",
+      "url": "https://www.jfdaily.com/wx/detail.do?id=823695",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "1909—1911 年庚款留美三批招考。"
     }
   ]
 }

@@ -709,6 +709,134 @@
         "sanguozhi-47",
         "sanguozhi-33"
       ]
+    },
+    {
+      "id": "cao-zhi-literature",
+      "title": "曹植的文学创作",
+      "dateLabel": "建安至黄初年间（196—232 年）",
+      "start": 196,
+      "end": 232,
+      "summary": "曹植是建安时期的重要诗人，现存诗、赋、文各体作品数量众多；《洛神赋》《赠白马王彪》等作品对后世文学影响深远。",
+      "detail": "《三国志》陈思王传记载曹植少善属文，太祖曹操曾疑其为人代笔；《洛神赋》与《赠白马王彪》分别代表其赋与诗的成就。",
+      "locations": [
+        "luoyang"
+      ],
+      "people": [
+        "cao-zhi"
+      ],
+      "sources": [
+        "sanguozhi-19"
+      ],
+      "topics": [
+        "思想文学"
+      ]
+    },
+    {
+      "id": "wang-bi-xuanxue",
+      "title": "王弼与魏晋玄学",
+      "dateLabel": "正始年间（240—249 年）",
+      "start": 240,
+      "end": 249,
+      "summary": "王弼是正始玄学的代表人物，所著《周易注》《老子注》以简驭繁，开启魏晋玄学的诠释路径，对后世经学影响深远。",
+      "detail": "《三国志》钟会传附记王弼事迹，称其“好论儒道”、辞才逸辩。王弼年二十四卒，著作由后人整理流传。",
+      "locations": [
+        "luoyang"
+      ],
+      "people": [
+        "wang-bi"
+      ],
+      "sources": [
+        "sanguozhi-28"
+      ],
+      "topics": [
+        "思想文学"
+      ]
+    },
+    {
+      "id": "liu-hui-mathematics",
+      "title": "刘徽注《九章算术》",
+      "dateLabel": "魏景元四年（263 年）",
+      "start": 263,
+      "end": 263,
+      "summary": "263 年刘徽为《九章算术》作注，系统证明原书公式与解法，提出“出入相补”等原理，奠定了中国古代数学的理论基础。",
+      "detail": "刘徽在注文中运用割圆术、出入相补原理与极限思想，弥补了《九章算术》缺少证明的不足；其圆周率计算程序为祖冲之所继承。",
+      "locations": [
+        "luoyang"
+      ],
+      "people": [
+        "liu-hui"
+      ],
+      "sources": [
+        "ihns-liuhui"
+      ],
+      "topics": [
+        "科技文化"
+      ]
+    },
+    {
+      "id": "kang-senghui-buddhism",
+      "title": "康僧会与江南佛教",
+      "dateLabel": "吴赤乌十年（247 年）前后",
+      "start": 247,
+      "end": 247,
+      "summary": "康僧会于三国吴时期从交趾来到建业，营建寺庙、翻译佛经，是江南佛教传播早期的重要人物。",
+      "detail": "《梁高僧传》记载康僧会世居天竺、移居交趾，后到建业营建茅屋设像行道，孙权为之建塔寺，江南佛教由此兴起。",
+      "locations": [
+        "jianye",
+        "jiaozhi"
+      ],
+      "people": [
+        "kang-senghui"
+      ],
+      "sources": [
+        "gaoseng-01"
+      ],
+      "topics": [
+        "对外交流",
+        "思想文学"
+      ]
+    },
+    {
+      "id": "cao-buxing-painting",
+      "title": "曹不兴的绘画",
+      "dateLabel": "吴赤乌年间（238—251 年）前后",
+      "start": 238,
+      "end": 251,
+      "summary": "曹不兴是三国吴的画家，以画龙、佛像著称，被称为中国早期佛像画的代表画家之一。",
+      "detail": "《历代名画记》记载曹不兴善画，曾在五十尺绢上画一佛像，比例准确；后世画史把他与顾恺之、陆探微、张僧繇并称。",
+      "locations": [
+        "jianye"
+      ],
+      "people": [
+        "cao-buxing"
+      ],
+      "sources": [
+        "lidai-minghua-04"
+      ],
+      "topics": [
+        "科技文化",
+        "日常生活"
+      ]
+    },
+    {
+      "id": "wei-tuntian-agriculture",
+      "title": "曹魏屯田与水利",
+      "dateLabel": "建安元年（196 年）起",
+      "start": 196,
+      "end": 196,
+      "summary": "196 年曹操采纳枣祗、韩浩建议推行屯田，许下屯田当年获得丰收；此后又在各州郡推广，并兴修水利、改良农具。",
+      "detail": "屯田分为民屯与军屯，由典农中郎将、典农校尉等管理；水利与农业技术的推广为曹魏恢复了战乱后的农业生产。",
+      "locations": [
+        "ye-city"
+      ],
+      "people": [],
+      "sources": [
+        "sanguozhi-01"
+      ],
+      "topics": [
+        "社会经济",
+        "日常生活"
+      ]
     }
   ],
   "people": [
@@ -1295,6 +1423,13 @@
       "url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%BF%97/%E5%8D%B722",
       "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
       "note": "核对‘制九品官人之法，群所建也’；传记未给出可排除异说的单一始行日。"
+    },
+    {
+      "id": "sanguozhi-01",
+      "title": "《三国志》卷一·魏书·武帝纪",
+      "url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%BF%97/%E5%8D%B701",
+      "license": "公有领域",
+      "note": "曹操事迹与建安屯田记载。"
     }
   ]
 }
