@@ -1857,5 +1857,41 @@
       "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
       "note": "巨鹿、章邯降楚、楚汉分封与垓下叙事；兵力和隐秘对话不作现代统计或逐字现场记录。"
     }
+  ],
+  "topics": [
+    {
+      "id": "silk-road-exchange",
+      "title": "丝绸之路与对外交流",
+      "aliases": [
+        "丝绸之路",
+        "西域",
+        "张骞",
+        "西域都护"
+      ],
+      "eraIds": [
+        "western-han",
+        "eastern-han",
+        "western-jin",
+        "sui",
+        "tang"
+      ],
+      "dateLabel": "西汉至唐（跨时代专题）",
+      "summary": "张骞出使西域后，汉朝与中亚各地的联系逐渐建立，之后设置西域都护。东汉班超在西域活动多年，甘英出使大秦。魏晋时期佛教经此东传，译经者往来于敦煌与长安之间。唐代玄奘西行，丝绸之路成为物质与思想交流的重要通道。",
+      "detail": "“丝绸之路”是19世纪德国地理学家李希霍芬提出的现代名称，古代并无此统一称呼；交流路线不止一条，也并非始终畅通。",
+      "eventIds": [
+        "zhangqian-first-mission",
+        "western-regions-protectorate",
+        "eastern-han/ban-chao-western-regions",
+        "eastern-han/gan-ying-mission",
+        "western-jin/fahu-translation-network",
+        "sui/sui-zhangye-exchange",
+        "tang/xuanzang-journey"
+      ],
+      "sources": [
+        "britannica-zhangqian",
+        "shiji-123"
+      ],
+      "certainty": "专题为跨时代综合叙述；“丝绸之路”为现代名称，各事件以所属时代条目为准。"
+    }
   ]
 }

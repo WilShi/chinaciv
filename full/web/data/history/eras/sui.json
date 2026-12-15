@@ -1338,5 +1338,35 @@
       "license": "古籍原文公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
       "note": "已读：开皇三年罢郡以州统县、品官除授与考课迁转。"
     }
+  ],
+  "topics": [
+    {
+      "id": "canal-transport",
+      "title": "运河与漕运",
+      "aliases": [
+        "大运河",
+        "邗沟",
+        "漕运",
+        "会通河"
+      ],
+      "eraIds": [
+        "spring-autumn-warring",
+        "sui",
+        "yuan"
+      ],
+      "dateLabel": "春秋至元代（跨时代专题）",
+      "summary": "中国开凿人工运河的历史很久，早期多为区域性工程，如春秋战国时期的邗沟和李冰主持的都江堰水利。隋代把若干河段连接为贯通南北的运河体系，元代开会通河调整南北漕运路线，形成今日大运河的主要格局。2014年中国大运河被列入世界遗产名录。",
+      "detail": "运河不是一次性建成的单一工程，而是不同时期分段营建、改造和连接的结果；各段的功能（军事、漕运、灌溉）也随时代变化。",
+      "eventIds": [
+        "spring-autumn-warring/dujiangyan-li-bing",
+        "sui-canal-integration",
+        "yuan/huitong-canal-1289"
+      ],
+      "sources": [
+        "unesco-grand-canal",
+        "suishu-24"
+      ],
+      "certainty": "专题为跨时代综合叙述；各河段的开凿年代与用途以所属事件条目为准。"
+    }
   ]
 }

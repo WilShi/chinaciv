@@ -2498,5 +2498,42 @@
       "license": "现代机构网页未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
       "note": "已读：Or.8210/P.2、868年、世界最早有明确纪年的印刷书籍及敦煌莫高窟秘藏卷轴发现。"
     }
+  ],
+  "topics": [
+    {
+      "id": "keju-education",
+      "title": "科举教育与选官制度",
+      "aliases": [
+        "科举",
+        "进士科",
+        "九品中正",
+        "太学",
+        "高考"
+      ],
+      "eraIds": [
+        "three-kingdoms",
+        "western-jin",
+        "eastern-han",
+        "tang",
+        "republic",
+        "prc"
+      ],
+      "dateLabel": "魏晋至当代（跨时代专题）",
+      "summary": "选官方式从汉代的察举，到魏晋的九品中正，再到隋唐确立的科举考试，经历长期演变。宋代加以改革，明清沿用至1905年废止。民国时期以新式学堂与留学教育取代，1977年恢复高考。本专题串联各时代相关事件，不把科举简单等同于“古代高考”。",
+      "detail": "每个时代的选官制度都与当时的门第、学校和官僚体制相互作用；同一制度在不同时期的实际运作差别很大，需分时代阅读。",
+      "eventIds": [
+        "three-kingdoms/nine-rank-institution",
+        "western-jin/liuyi-nine-rank-critique",
+        "eastern-han/xiping-stone-classics",
+        "tang-examination-system",
+        "republic/boxer-indemnity-students",
+        "prc/gaokao-1977"
+      ],
+      "sources": [
+        "new-tang-book-44",
+        "met-tang"
+      ],
+      "certainty": "专题为跨时代综合叙述，各事件的具体史实以所属时代条目与来源为准。"
+    }
   ]
 }
