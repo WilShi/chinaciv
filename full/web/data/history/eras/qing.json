@@ -1106,6 +1106,125 @@
       "sources": [
         "britannica-zuo-zongtang"
       ]
+    },
+    {
+      "id": "nalan-xingde",
+      "name": "纳兰性德",
+      "lifespan": "1655—1685",
+      "roles": "词人，字容若，号楞伽山人",
+      "summary": "清代词人，满洲正黄旗人，大学士明珠之子；词风哀感顽艳，近李煜，有《饮水词》，王国维称其“北宋以来，一人而已”。年三十卒。",
+      "locations": [
+        "beijing-qing"
+      ],
+      "works": [],
+      "sources": [
+        "wiki-nalanxingde"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "wu-jingzi",
+      "name": "吴敬梓",
+      "lifespan": "1701—1754",
+      "roles": "小说家，字敏轩，号粒民，晚号文木老人",
+      "summary": "清代小说家，出身科举世家而厌弃八股，移居南京后著《儒林外史》，以讽刺笔法写科举制度下的士人百态，为中国讽刺小说的代表作。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wiki-wujingzi"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "yuan-mei",
+      "name": "袁枚",
+      "lifespan": "1716—1797",
+      "roles": "诗人、散文家，字子才，号简斋，晚号随园主人",
+      "summary": "清代诗人与散文家，“性灵说”倡导者，与赵翼、蒋士铨并称“乾隆三大家”；辞官后居南京随园，著《随园诗话》《子不语》，亦以《随园食单》知名。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wiki-yuanmei"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "zheng-xie",
+      "name": "郑燮",
+      "lifespan": "1693—1766",
+      "roles": "书画家、文学家，字克柔，号板桥",
+      "summary": "清代书画家与文学家，“扬州八怪”代表人物；擅画兰竹石，书法自创“六分半书”，任潍县知县时因赈济灾民而去官，有“咬定青山不放松”之名句。",
+      "locations": [
+        "beijing-qing"
+      ],
+      "works": [],
+      "sources": [
+        "wiki-zhengxie"
+      ],
+      "categories": [
+        "艺术",
+        "文学",
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "jin-nong",
+      "name": "金农",
+      "lifespan": "1687—1763",
+      "roles": "书画家、诗人，字寿门，号冬心",
+      "summary": "清代书画家与诗人，“扬州八怪”之首；首创“漆书”，画风古朴奇拙，五十岁后才开始作画，亦精于鉴古，著有《冬心先生集》。",
+      "locations": [
+        "hangzhou"
+      ],
+      "works": [],
+      "sources": [
+        "wiki-jinnong"
+      ],
+      "categories": [
+        "艺术",
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "gu-yanwu",
+      "name": "顾炎武",
+      "lifespan": "1613—1682",
+      "roles": "思想家、学者，初名绛，字宁人，号亭林",
+      "summary": "明末清初思想家与学者，与黄宗羲、王夫之并称“明末清初三大儒”；提倡“经世致用”，著《日知录》《天下郡国利病书》，提出“天下兴亡，匹夫有责”的思想。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wiki-guyanwu"
+      ],
+      "categories": [
+        "思想",
+        "政治"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "huang-zongxi",
+          "note": "顾炎武与黄宗羲同为明末清初三大儒，均抗清不仕、以学术总结明亡教训，并称于世。"
+        }
+      ]
     }
   ],
   "works": [
@@ -1440,6 +1559,48 @@
       "url": "https://www.britannica.com/event/Taiping-Rebellion",
       "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
       "note": "1850—1864 年、1851 年建号、1853 年南京、1864 年失守及零星抵抗至 1868 年；估计死亡数字不采用。"
+    },
+    {
+      "id": "wiki-nalanxingde",
+      "title": "维基百科：纳兰性德",
+      "url": "https://zh.wikipedia.org/wiki/%E7%BA%B3%E5%85%B0%E6%80%A7%E5%BE%B7",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "纳兰性德生卒年核对。"
+    },
+    {
+      "id": "wiki-wujingzi",
+      "title": "维基百科：吴敬梓",
+      "url": "https://zh.wikipedia.org/wiki/%E5%90%B4%E6%95%AC%E6%A2%93",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "吴敬梓生卒年核对。"
+    },
+    {
+      "id": "wiki-yuanmei",
+      "title": "维基百科：袁枚",
+      "url": "https://zh.wikipedia.org/wiki/%E8%A2%81%E6%9E%9A",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "袁枚生卒年核对。"
+    },
+    {
+      "id": "wiki-zhengxie",
+      "title": "维基百科：郑燮",
+      "url": "https://zh.wikipedia.org/wiki/%E9%83%91%E7%87%AE",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "郑燮（郑板桥）生卒年核对。"
+    },
+    {
+      "id": "wiki-jinnong",
+      "title": "维基百科：金农",
+      "url": "https://zh.wikipedia.org/wiki/%E9%87%91%E5%86%9C",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "金农生卒年核对。"
+    },
+    {
+      "id": "wiki-guyanwu",
+      "title": "维基百科：顾炎武",
+      "url": "https://zh.wikipedia.org/wiki/%E9%A1%BE%E7%82%8E%E6%AD%A6",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "顾炎武生卒年核对。"
     }
   ]
 }
