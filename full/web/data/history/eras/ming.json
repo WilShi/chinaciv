@@ -1104,6 +1104,151 @@
       "sources": [
         "dpm-liu-rushi"
       ]
+    },
+    {
+      "id": "tang-yin",
+      "name": "唐寅",
+      "lifespan": "1470—1524",
+      "roles": "画家、诗人，字伯虎，号六如居士",
+      "summary": "明代画家与诗人，“吴门四家”之一，“江南四大才子”之一；山水、人物、花鸟皆能，画风秀逸，诗文题画相得益彰。科场案后绝意仕途，以卖画为生。",
+      "locations": [
+        "suzhou"
+      ],
+      "works": [],
+      "sources": [
+        "wiki-tangyin"
+      ],
+      "categories": [
+        "艺术",
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "wen-zhengming",
+          "note": "唐寅与文徵明同乡齐名，同列“吴门四家”，早年共从沈周学画。"
+        }
+      ]
+    },
+    {
+      "id": "wen-zhengming",
+      "name": "文徵明",
+      "lifespan": "1470—1559",
+      "roles": "书画家、文学家，初名壁，字徵明",
+      "summary": "明代书画家与文学家，“吴门四家”之一，诗、文、书、画无一不精，人称“四绝”；晚年主持吴中文坛数十年，门生众多。",
+      "locations": [
+        "suzhou"
+      ],
+      "works": [],
+      "sources": [
+        "wiki-wenzhengming"
+      ],
+      "categories": [
+        "艺术",
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "shen-zhou",
+          "note": "文徵明从沈周学画，为沈周弟子，承吴门画派衣钵。"
+        }
+      ]
+    },
+    {
+      "id": "zhu-yunming",
+      "name": "祝允明",
+      "lifespan": "1461—1527",
+      "roles": "书法家、文学家，字希哲，号枝山",
+      "summary": "明代书法家与文学家，“江南四大才子”之一，狂草尤为著名，与文徵明、王宠并称书法名家；性情豪放，著有《怀星堂集》。",
+      "locations": [
+        "suzhou"
+      ],
+      "works": [],
+      "sources": [
+        "wiki-zhuyunming"
+      ],
+      "categories": [
+        "艺术",
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "dong-qichang",
+      "name": "董其昌",
+      "lifespan": "1555—1636",
+      "roles": "书画家、理论家，字玄宰，号思白",
+      "summary": "明代晚期书画家与艺术理论家，提出“南北宗论”影响后世画史；其书画与鉴藏对清初画坛影响极大，作品流传广泛。",
+      "locations": [
+        "shanghai"
+      ],
+      "works": [],
+      "sources": [
+        "wiki-dongqichang"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "events": []
+    },
+    {
+      "id": "gui-youguang",
+      "name": "归有光",
+      "lifespan": "1507—1571",
+      "roles": "散文家，字熙甫，号震川",
+      "summary": "明代散文家，“唐宋派”代表，反对拟古文风，提倡自然真挚；《项脊轩志》《先妣事略》以细节写亲情，为明代散文名篇。",
+      "locations": [
+        "suzhou"
+      ],
+      "works": [],
+      "sources": [
+        "wiki-guiyouguang"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "hai-rui",
+      "name": "海瑞",
+      "lifespan": "1514—1587",
+      "roles": "官员，字汝贤，号刚峰",
+      "summary": "明代官员，以刚直著称。任户部主事时上《治安疏》直陈时弊，遭逮下狱；晚年任南京右都御史，力主肃清吏治。其事迹在后世被多次演绎。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wiki-hairui"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": [
+        "zhang-juzheng-reforms"
+      ]
+    },
+    {
+      "id": "yuan-hongdao",
+      "name": "袁宏道",
+      "lifespan": "1568—1610",
+      "roles": "文学家，字中郎，号石公",
+      "summary": "明代文学家，“公安派”领袖，与兄宗道、弟中道并称“三袁”；主张“独抒性灵，不拘格套”，反对复古摹拟，小品文成就尤高。",
+      "locations": [
+        "beijing"
+      ],
+      "works": [],
+      "sources": [
+        "wiki-yuanhongdao"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
     }
   ],
   "works": [
@@ -1453,6 +1598,55 @@
       "url": "https://www.dpm.org.cn/court/figure/104028.html",
       "license": "现代文字仅作事实核对与链接；JSON 为本项目重新概述，未复制文章或图片",
       "note": "1555 年调浙江、1559 年义乌募兵、1561 年台州及 1562—1564 年福建战事；杀伤数字不采用。"
+    },
+    {
+      "id": "wiki-tangyin",
+      "title": "维基百科：唐寅",
+      "url": "https://zh.wikipedia.org/wiki/%E5%94%90%E5%AF%85",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "唐寅生卒年核对。"
+    },
+    {
+      "id": "wiki-wenzhengming",
+      "title": "维基百科：文徵明",
+      "url": "https://zh.wikipedia.org/wiki/%E6%96%87%E5%BE%B5%E6%98%8E",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "文徵明生卒年核对。"
+    },
+    {
+      "id": "wiki-zhuyunming",
+      "title": "维基百科：祝允明",
+      "url": "https://zh.wikipedia.org/wiki/%E7%A5%9D%E5%85%81%E6%98%8E",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "祝允明生卒年核对。"
+    },
+    {
+      "id": "wiki-dongqichang",
+      "title": "维基百科：董其昌",
+      "url": "https://zh.wikipedia.org/wiki/%E8%91%A3%E5%85%B6%E6%98%8C",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "董其昌生卒年核对。"
+    },
+    {
+      "id": "wiki-guiyouguang",
+      "title": "维基百科：归有光",
+      "url": "https://zh.wikipedia.org/wiki/%E5%BD%92%E6%9C%89%E5%85%89",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "归有光生卒年核对。"
+    },
+    {
+      "id": "wiki-hairui",
+      "title": "维基百科：海瑞",
+      "url": "https://zh.wikipedia.org/wiki/%E6%B5%B7%E7%91%9E",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "海瑞生卒年核对。"
+    },
+    {
+      "id": "wiki-yuanhongdao",
+      "title": "维基百科：袁宏道",
+      "url": "https://zh.wikipedia.org/wiki/%E8%A2%81%E5%AE%8F%E9%81%93",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "袁宏道生卒年核对。"
     }
   ]
 }
