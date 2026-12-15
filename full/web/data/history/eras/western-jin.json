@@ -743,6 +743,88 @@
       "sources": [
         "gaoseng-01"
       ]
+    },
+    {
+      "id": "zuo-si",
+      "name": "左思",
+      "lifespan": "250—305",
+      "roles": "文学家，字太冲",
+      "summary": "西晋文学家，以《三都赋》闻名，成书后都城洛阳争相传抄，时人谓之“洛阳纸贵”；其《咏史》八首借古人抒怀，开创咏史诗新境。",
+      "locations": [
+        "luoyang"
+      ],
+      "works": [],
+      "sources": [
+        "ws-zuosi"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "pan-yue",
+      "name": "潘岳",
+      "lifespan": "247—300",
+      "roles": "文学家，字安仁",
+      "summary": "西晋文学家，与陆机并称“潘江陆海”，以《悼亡诗》悼念亡妻，情辞哀婉，为悼亡诗之祖；相貌俊美，后世以“潘安”为美男子代称。",
+      "locations": [
+        "luoyang"
+      ],
+      "works": [],
+      "sources": [
+        "ws-panyue"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "lu-yun",
+      "name": "陆云",
+      "lifespan": "262—303",
+      "roles": "文学家，字士龙",
+      "summary": "西晋文学家，陆机之弟，与兄并称“二陆”；文章清新短小，尤善书札，官至清河内史，后与兄同遇害。",
+      "locations": [
+        "luoyang"
+      ],
+      "works": [],
+      "sources": [
+        "ws-luyun"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [
+        "luoji-wenfu-literary-thought"
+      ],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "lu-ji",
+          "note": "陆云为陆机之弟，兄弟二人吴亡后入洛，以文才并称“二陆”。"
+        }
+      ]
+    },
+    {
+      "id": "guo-pu",
+      "name": "郭璞",
+      "lifespan": "276—324",
+      "roles": "文学家、训诂学家，字景纯",
+      "summary": "西晋末东晋初文学家与学者，注《尔雅》《方言》《山海经》，为训诂学重要著作；其游仙诗十四首为东晋玄言诗先声，亦以卜筮闻名。",
+      "locations": [
+        "luoyang"
+      ],
+      "works": [],
+      "sources": [
+        "ws-guopu"
+      ],
+      "categories": [
+        "文学",
+        "思想"
+      ],
+      "events": []
     }
   ],
   "works": [
@@ -1055,6 +1137,34 @@
       "url": "https://zh.wikisource.org/wiki/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%91/%E5%8D%B7085",
       "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
       "note": "核对太安二年（303）陆机战败遇害与永兴元年（304）长沙王乂被收捕、张方杀害的不同时间节点。"
+    },
+    {
+      "id": "ws-zuosi",
+      "title": "维基文库·作者：左思",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%B7%A6%E6%80%9D",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "左思生卒年与作品目录。"
+    },
+    {
+      "id": "ws-panyue",
+      "title": "维基文库·作者：潘岳",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%BD%98%E5%B2%B3",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "潘岳生卒年与作品目录。"
+    },
+    {
+      "id": "ws-luyun",
+      "title": "维基文库·作者：陆云",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%99%86%E4%BA%91",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "陆云生卒年与作品目录。"
+    },
+    {
+      "id": "ws-guopu",
+      "title": "维基文库·作者：郭璞",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%83%AD%E7%92%9E",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "郭璞生卒年与作品目录。"
     }
   ]
 }
