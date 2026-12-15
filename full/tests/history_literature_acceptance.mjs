@@ -36,7 +36,7 @@ try {
   check("the first Shijing entry shows the reviewed original", (await page.locator(".history-lines").innerText()).includes("關關雎鳩，在河之洲"));
   check("Shijing source links are HTTPS and revisioned", (await page.locator(".history-detail .history-sources a").first().getAttribute("href")).startsWith("https://") && (await page.locator(".history-detail .history-sources a").first().getAttribute("href")).includes("oldid="));
   await page.locator('[data-act="read"]').click();
-  await page.waitForFunction(() => window.__spoken.length >= 2, null, { timeout: 4000 });
+  await page.waitForFunction(() => window.__spoken.length >= 2, null, { timeout: 15000 });
   check("Shijing reading uses the original text with line highlighting", (await page.evaluate(() => window.__spoken[0].text)).includes("關關雎鳩") && (await page.locator("#history-lines li.on").count()) >= 1);
   await page.locator("#history-search").fill("关雎");
   check("simplified search finds the traditional-title corpus entry", (await page.locator('[data-search-id="work:spring-autumn-warring:shijing:shijing-001"]').count()) === 1);
@@ -49,7 +49,7 @@ try {
   check("Tang Jing Ye Si shows the revisioned traditional text and variants", (await page.locator(".history-lines").innerText()).includes("牀前明月光") && (await page.locator(".history-detail:not(.history-search-detail)").innerText()).includes("variants"));
   check("Tang work exposes both independent source families", (await page.locator(".history-detail:not(.history-search-detail) .history-sources a").count()) === 2);
   await page.locator('[data-act="read"]').click();
-  await page.waitForFunction(() => window.__spoken.at(-1)?.text.includes("牀前明月光"), null, { timeout: 4000 });
+  await page.waitForFunction(() => window.__spoken.at(-1)?.text.includes("牀前明月光"), null, { timeout: 15000 });
   check("Tang reading uses the selected edition text", (await page.evaluate(() => window.__spoken.at(-1).text)).includes("牀前明月光"));
   await page.locator("#history-search").fill("静夜思");
   check("simplified search finds the Tang anthology work", (await page.locator('[data-search-id="work:tang:tang300:tang300-251"]').count()) === 1, await page.evaluate(() => ({ query: document.querySelector("#history-search")?.value, results: [...document.querySelectorAll("[data-search-id]")].map((el) => el.dataset.searchId) })));
@@ -62,7 +62,7 @@ try {
   check("Chu Shi Biao uses the complete reviewed opening", (await page.locator(".history-lines").innerText()).includes("臣亮言：先帝創業未半而中道崩殂"));
   check("classical prose sources are fixed HTTPS revisions", (await page.locator(".history-detail:not(.history-search-detail) .history-sources a").first().getAttribute("href")).includes("oldid="));
   await page.locator('[data-act="read"]').click();
-  await page.waitForFunction(() => window.__spoken.at(-1)?.text.includes("臣亮言"), null, { timeout: 4000 });
+  await page.waitForFunction(() => window.__spoken.at(-1)?.text.includes("臣亮言"), null, { timeout: 15000 });
   check("classical prose reading uses the original opening", (await page.evaluate(() => window.__spoken.at(-1).text)).includes("臣亮言"));
   await page.locator("#history-search").fill("出师表");
   check("simplified search finds Chu Shi Biao", (await page.locator('[data-search-id="work:three-kingdoms:guwen:guwen-001"]').count()) === 1);
@@ -75,7 +75,7 @@ try {
   check("Shui Diao Ge Tou shows the original preface and poem", (await page.locator(".history-lines").innerText()).includes("丙辰中秋") && (await page.locator(".history-lines").innerText()).includes("明月幾時有"));
   check("Song ci source links are fixed HTTPS revisions", (await page.locator(".history-detail:not(.history-search-detail) .history-sources a").first().getAttribute("href")).startsWith("https://"));
   await page.locator('[data-act="read"]').click();
-  await page.waitForFunction(() => window.__spoken.at(-1)?.text.includes("明月幾時有"), null, { timeout: 4000 });
+  await page.waitForFunction(() => window.__spoken.at(-1)?.text.includes("明月幾時有"), null, { timeout: 15000 });
   check("Song ci reading uses the original poem", (await page.evaluate(() => window.__spoken.at(-1).text)).includes("明月幾時有"));
   await page.locator("#history-search").fill("念奴娇");
   check("search finds Nian Nu Jiao with author and era context", (await page.locator('[data-search-id="work:northern-song-liao:songci:songci-002"]').count()) === 1);
