@@ -27,6 +27,24 @@ test("reading advances line by line with highlighting and can be cancelled", () 
   speech.resume(); assert.equal(speech.state, "speaking"); speech.cancel(); assert.equal(speech.state, "idle");
 });
 
+test("a cancelled utterance's late onend or onerror cannot disturb the new reading", () => {
+  // Regression for the CI flake: the browser (or the test double) may deliver the previous
+  // utterance's onend after cancel() and a new speak() have already started.
+  const { synth, U, utterances } = fakeSpeech(), lines = [];
+  const speech = createSpeech({ synth, Utterance: U });
+  speech.speak({ text: "關關雎鳩\n在河之洲" }, { onLine: (i) => lines.push(i) });
+  const stale = utterances[0];
+  speech.speak({ text: "牀前明月光\n疑是地上霜\n舉頭望明月" }, { onLine: (i) => lines.push(i) });
+  const before = [...lines], spokenBefore = synth.spoken.length;
+  stale.onend(); stale.onerror({ error: "interrupted" });
+  assert.equal(speech.state, "speaking", "stale callbacks must not end the new reading");
+  assert.deepEqual(lines, before, "stale onend must not advance the new reading's line");
+  assert.equal(synth.spoken.length, spokenBefore, "stale callbacks must not start extra utterances");
+  utterances[1].onend(); utterances[2].onend(); utterances[3].onend();
+  assert.equal(speech.state, "idle");
+  assert.deepEqual(lines, [0, 0, 1, 2, 3]);
+});
+
 test("unsupported browsers fail explicitly and speech errors are surfaced", () => {
   const silent = createSpeech({ synth: null, Utterance: null });
   let error = null;
