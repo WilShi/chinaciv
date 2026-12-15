@@ -8,7 +8,7 @@ const eras = manifest.eras.map((id) => JSON.parse(readFileSync(new URL("../web/d
 const index = createHistoryIndex({ eras }, aliases);
 test("the global index includes all eras, people, events, works and locations", () => {
   assert.ok(index.filter((e) => e.type === "era").length === 22);
-  assert.equal(index.filter((e) => e.type === "person").length, 259);
+  assert.equal(index.filter((e) => e.type === "person").length, eras.reduce((n, era) => n + era.people.length, 0));
   assert.ok(index.filter((e) => e.type === "event").length > 40);
   assert.ok(index.filter((e) => e.type === "work").length > 20);
   assert.ok(index.filter((e) => e.type === "place").length > 20);
