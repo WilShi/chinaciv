@@ -1121,6 +1121,34 @@
       "sources": [
         "lidai-minghua-04"
       ]
+    },
+    {
+      "id": "ruan-ji",
+      "name": "阮籍",
+      "lifespan": "210—263",
+      "roles": "文学家、思想家，字嗣宗",
+      "summary": "三国魏文学家与思想家，“竹林七贤”之一，与嵇康齐名；身处魏晋易代之际，以《咏怀诗》八十二首隐晦抒发忧愤，并著有《达庄论》。",
+      "locations": [
+        "luoyang"
+      ],
+      "works": [],
+      "sources": [
+        "ws-ruanji"
+      ],
+      "categories": [
+        "文学",
+        "思想"
+      ],
+      "events": [
+        "wang-bi-xuanxue"
+      ],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "wang-bi",
+          "note": "阮籍与王弼同为正始年间玄学代表人物，一以诗文、一以注《易》《老》发挥玄理。"
+        }
+      ]
     }
   ],
   "works": [
@@ -1430,6 +1458,13 @@
       "url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%BF%97/%E5%8D%B701",
       "license": "公有领域",
       "note": "曹操事迹与建安屯田记载。"
+    },
+    {
+      "id": "ws-ruanji",
+      "title": "维基文库·作者：阮籍",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%98%AE%E7%B1%8D",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "阮籍生卒年与作品目录。"
     }
   ],
   "anecdotes": [
