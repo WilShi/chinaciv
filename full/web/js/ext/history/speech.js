@@ -16,8 +16,8 @@ export function createSpeech({ synth = globalThis.speechSynthesis, Utterance = g
     const item = queue[index], utter = new Utterance(item.text);
     active = utter;
     utter.lang = item.lang || "zh-CN"; utter.rate = item.rate || 0.86;
-    utter.onend = () => { index++; item.onLine?.(index); next(); };
-    utter.onerror = (event) => { if (event.error !== "canceled" && event.error !== "interrupted") { state = "error"; item.onError?.(event.error || "speech-failed"); } };
+    utter.onend = () => { if (active !== utter) return; index++; item.onLine?.(index); next(); };
+    utter.onerror = (event) => { if (active !== utter) return; if (event.error !== "canceled" && event.error !== "interrupted") { state = "error"; item.onError?.(event.error || "speech-failed"); } };
     synth.speak(utter);
   }
   return {
