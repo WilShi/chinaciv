@@ -1701,6 +1701,77 @@
         "nara-pref-abe",
         "ndl-abe"
       ]
+    },
+    {
+      "id": "li-shangyin",
+      "name": "李商隐",
+      "lifespan": "813—858",
+      "roles": "诗人，字义山，号玉谿生",
+      "summary": "晚唐诗人，与杜牧合称“小李杜”。其诗以构思精巧、用典深婉著称，部分作品旨意隐晦，历来解读不一；本包只记录可核验的生平与作品，不替诗作指定唯一解释。",
+      "locations": [
+        "changan",
+        "luoyang"
+      ],
+      "works": [],
+      "sources": [
+        "wikisource-author-lishangyin"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [
+        "tang-examination-system",
+        "tang-huang-chao-war"
+      ]
+    },
+    {
+      "id": "du-mu",
+      "name": "杜牧",
+      "lifespan": "803—852",
+      "roles": "诗人、书法家，字牧之",
+      "summary": "晚唐诗人与官员，京兆万年人，与李商隐并称“小李杜”。其咏史诗与写景诗流传较广，也注过《孙子兵法》。生卒年据维基文库作者页。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "wikisource-author-dumu"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [
+        "tang-examination-system",
+        "tang-huang-chao-war"
+      ]
+    },
+    {
+      "id": "liu-yuxi",
+      "name": "刘禹锡",
+      "lifespan": "772—842",
+      "roles": "诗人、散文家，字梦得",
+      "summary": "中唐诗人与官员，与白居易唱和甚多，并称“刘白”。他吸收巴楚民歌声调写作《竹枝词》等作品，也以咏史与酬赠诗寄托政治感慨。",
+      "locations": [
+        "luoyang",
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "wikisource-author-liuyuxi"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [
+        "tang-examination-system"
+      ],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "bai-juyi",
+          "note": "刘禹锡与白居易中年后唱和频繁，白居易称其为“诗豪”，两人并称“刘白”。"
+        }
+      ]
     }
   ],
   "works": [
@@ -2497,6 +2568,27 @@
       "url": "https://idp.bl.uk/blog/the-diamond-sutra",
       "license": "现代机构网页未按开放许可复用；仅作事实核对与链接，不复制正文或图片",
       "note": "已读：Or.8210/P.2、868年、世界最早有明确纪年的印刷书籍及敦煌莫高窟秘藏卷轴发现。"
+    },
+    {
+      "id": "wikisource-author-lishangyin",
+      "title": "维基文库·作者：李商隐",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%8E%E5%95%86%E9%9A%B1",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "李商隐生卒年与作品目录。"
+    },
+    {
+      "id": "wikisource-author-dumu",
+      "title": "维基文库·作者：杜牧",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%9C%E7%89%A7",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "杜牧生卒年与作品目录。"
+    },
+    {
+      "id": "wikisource-author-liuyuxi",
+      "title": "维基文库·作者：刘禹锡",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%88%98%E7%A6%B9%E9%94%A1",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "刘禹锡生卒年与作品目录。"
     }
   ],
   "topics": [

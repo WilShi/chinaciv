@@ -2,13 +2,16 @@
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 import { createServer } from "node:net";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.resolve(process.env.CHINACIV_OUT || path.join(process.cwd(), "out"), "progress", "history");
 await mkdir(OUT, { recursive: true });
 const results = [], errors = [], failedRequests = [];
+// Expected counts come from the real Tang data so that adding sourced people does not break the filter check.
+const tang = JSON.parse(await readFile(path.join(ROOT, "web/data/history/eras/tang.json"), "utf8"));
+const tangLiterary = tang.people.filter((p) => p.categories.includes("文学")).length;
 const check = (name, ok, evidence = null) => { results.push({ name, pass: !!ok, evidence }); console.log((ok ? "PASS " : "FAIL ") + name); if (!ok) throw new Error(name + ": " + JSON.stringify(evidence)); };
 const freePort = () => new Promise((resolve, reject) => { const s = createServer(); s.on("error", reject); s.listen(0, "127.0.0.1", () => { const p = s.address().port; s.close(() => resolve(p)); }); });
 const port = await freePort(), server = spawn(process.env.PYTHON || "python3", ["-m", "pipeline", "serve", "--port", String(port)], { cwd: ROOT, stdio: "ignore" });
@@ -55,7 +58,7 @@ try {
   check("people search narrows the directory by name", (await page.locator("[data-person]").count()) === 1);
   await page.locator("#history-people-search").fill("");
   await page.locator("#history-people-category").selectOption({ label: "文学" });
-  check("people category filter keeps the literary figures", (await page.locator("[data-person]").count()) === 7, await page.evaluate(() => ({ count: document.querySelectorAll("[data-person]").length, query: document.querySelector("#history-people-search")?.value, category: document.querySelector("#history-people-category")?.value, names: [...document.querySelectorAll("[data-person] b")].map((n) => n.textContent) })));
+  check("people category filter keeps the literary figures", (await page.locator("[data-person]").count()) === tangLiterary, await page.evaluate(() => ({ count: document.querySelectorAll("[data-person]").length, query: document.querySelector("#history-people-search")?.value, category: document.querySelector("#history-people-category")?.value, names: [...document.querySelectorAll("[data-person] b")].map((n) => n.textContent) })));
   await page.locator("#history-people-category").selectOption("all");
   await page.locator('[data-person="libai"]').click();
   check("Li Bai's disputed biography is not presented as settled", (await page.locator(".history-detail").innerText()).includes("出生地有碎叶、江油等不同说法"));
