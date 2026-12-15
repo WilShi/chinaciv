@@ -35,3 +35,26 @@ test("ranking and ordering are deterministic", () => {
   assert.deepEqual(a, b);
   assert.equal(a[0].title, "李白");
 });
+test("anecdotes and topics are indexed with their fields and findable by title", () => {
+  const fixtureEra = {
+    id: "tang", name: "唐", displayYears: "618–907", summary: { child: "简明", adult: "探究" },
+    sources: [{ id: "s1", title: "来源", url: "https://example.org/source", license: "公共领域" }],
+    events: [{ id: "e1", title: "事件", summary: "说明", sources: ["s1"] }], people: [{ id: "p1", name: "人物", summary: "说明", sources: ["s1"] }], works: [],
+    anecdotes: [{ id: "an1", title: "卧薪尝胆", aliases: ["尝胆"], summary: "说明", origin: "《史记·越王勾践世家》", people: ["p1"], events: ["e1"], sources: ["s1"] }],
+    topics: [{ id: "t1", title: "科举教育", summary: "说明", eraIds: ["song", "tang"], eventIds: ["e1"], sources: ["s1"] }],
+  };
+  const local = createHistoryIndex({ eras: [fixtureEra] }, { 卧薪尝胆: ["薪尝胆"] });
+  const hit = searchHistory(local, "卧薪尝胆")[0];
+  assert.equal(hit.id, "anecdote:tang:an1"); assert.equal(hit.type, "anecdote"); assert.equal(hit.typeLabel, "典故");
+  assert.deepEqual(hit.peopleIds, ["p1"]); assert.deepEqual(hit.eventIds, ["e1"]); assert.deepEqual(hit.sources, ["s1"]);
+  assert.deepEqual(hit.aliases, ["an1", "卧薪尝胆", "尝胆", "薪尝胆"]); assert.equal(hit.origin, "《史记·越王勾践世家》");
+  assert.equal(searchHistory(local, "尝胆")[0].id, hit.id, "row aliases are searchable");
+  assert.equal(searchHistory(local, "薪尝胆")[0].id, hit.id, "curated aliases are searchable");
+  assert.equal(searchHistory(local, "越王勾践世家")[0].id, hit.id, "origin text is searchable");
+  assert.equal(searchHistory(local, "卧薪尝胆", { type: "person" }).length, 0);
+  const topic = searchHistory(local, "科举", { type: "topic" })[0];
+  assert.equal(topic.id, "topic:tang:t1"); assert.equal(topic.typeLabel, "专题");
+  assert.deepEqual(topic.eraIds, ["tang", "song"], "defining era first, then spanned eras"); assert.deepEqual(topic.eventIds, ["e1"]);
+  assert.ok(searchHistory(local, "科举", { era: "song" }).some((e) => e.type === "topic"), "cross-era topics match every spanned era filter");
+  assert.deepEqual(searchHistory(local, "卧薪尝胆", { era: "song" }), []);
+});

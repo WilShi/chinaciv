@@ -58,8 +58,14 @@
 .history-sources a { color: #9fd3ff; overflow-wrap: anywhere; }
 .history-sources small { display: block; margin-top: 3px; color: #a79f8c; line-height: 1.45; }
 .history-muted { color: #a79f8c; font-size: 12px; }
-.history-work-links { display: flex; flex-wrap: wrap; gap: 7px; }
+.history-work-links, .history-chips { display: flex; flex-wrap: wrap; gap: 7px; }
 .history-link { color: #ffe9a8; background: rgba(201,164,92,.12); border: 1px solid rgba(201,164,92,.35); border-radius: 6px; padding: 4px 9px; font: inherit; cursor: pointer; }
+.history-relations { list-style: none; padding: 0; margin: 6px 0; display: grid; gap: 8px; }
+.history-relations li { display: grid; gap: 3px; justify-items: start; }
+.history-relations small { color: #a79f8c; font-size: 11px; line-height: 1.45; }
+.history-anecdote-origin { margin: 4px 0 0; }
+.history-anecdote-origin dt { color: #c9a45c; font-size: 12px; margin-top: 6px; }
+.history-anecdote-origin dd { margin: 2px 0 0; color: #d8cfb8; overflow-wrap: anywhere; }
 .history-lines { list-style: none; padding: 0; margin: 8px 0; font-family: "Songti SC", "Noto Serif CJK SC", "Noto Serif CJK", serif; font-size: 18px; line-height: 1.9; }
 .history-lines li { padding: 2px 8px; border-left: 3px solid transparent; border-radius: 4px; transition: background-color .2s, border-color .2s; }
 .history-lines li.on { color: #ffe9a8; background: rgba(201,164,92,.12); border-left-color: #c9a45c; }
