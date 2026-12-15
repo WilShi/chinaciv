@@ -125,23 +125,340 @@
       ],
       "approximate": true,
       "note": "卫青、霍去病相关战役跨越多地；此处仅表示部分北方战区，不将一次战役或汉代‘河南地’等同今河南省，也不画固定边界。"
+    },
+    {
+      "id": "hanzhong",
+      "name": "汉中、南郑",
+      "modernName": "今陕西汉中一带",
+      "coordinates": [
+        107.02,
+        33.07
+      ],
+      "approximate": true,
+      "note": "《史记》记刘邦为汉王、都南郑；现代城市级参照。"
+    },
+    {
+      "id": "pengcheng",
+      "name": "彭城",
+      "modernName": "今江苏徐州一带",
+      "coordinates": [
+        117.18,
+        34.26
+      ],
+      "approximate": true,
+      "note": "楚汉彭城战事区域参照，不推定各路军队精确阵地。"
+    },
+    {
+      "id": "honggou",
+      "name": "鸿沟（荥阳一带）",
+      "modernName": "今河南荥阳一带（区域示意）",
+      "coordinates": [
+        113.38,
+        34.79
+      ],
+      "approximate": true,
+      "note": "《史记》楚汉约和叙事中的区域参照，不画古河道精确线。"
+    },
+    {
+      "id": "gaixia",
+      "name": "垓下",
+      "modernName": "今安徽灵璧东南一带（古地对应为区域口径）",
+      "coordinates": [
+        117.55,
+        33.32
+      ],
+      "approximate": true,
+      "note": "《史记》垓下决战地点的区域参照，不据此复原各军阵型。"
+    },
+    {
+      "id": "fanshui",
+      "name": "汜水之阳",
+      "modernName": "今山东定陶一带（即位地点的区域口径）",
+      "coordinates": [
+        115.98,
+        35.07
+      ],
+      "approximate": true,
+      "note": "《史记》记刘邦即皇帝位于汜水之阳；不与后来长安都城混为一地。"
+    },
+    {
+      "id": "pingcheng",
+      "name": "平城、白登",
+      "modernName": "今山西大同东北一带（区域示意）",
+      "coordinates": [
+        113.3,
+        40.1
+      ],
+      "approximate": true,
+      "note": "《史记》白登之围区域参照，不推定白登山精确合围范围。"
+    },
+    {
+      "id": "central-asia",
+      "name": "大宛、康居、大月氏活动区域",
+      "modernName": "今中亚费尔干纳、锡尔河与阿姆河流域一带（宽泛示意）",
+      "coordinates": [
+        66.5,
+        41.2
+      ],
+      "approximate": true,
+      "note": "只表示《史记》所述多个不同政权的大致西方区域，不将古地名唯一等同现代国家或城市。"
+    },
+    {
+      "id": "guangling",
+      "name": "广陵",
+      "modernName": "今江苏扬州一带",
+      "coordinates": [
+        119.43,
+        32.39
+      ],
+      "approximate": true,
+      "note": "《史记》记吴王濞在广陵起兵；现代城市级参照。"
+    },
+    {
+      "id": "changyi",
+      "name": "昌邑",
+      "modernName": "今山东巨野一带（古地对应为区域口径）",
+      "coordinates": [
+        116.09,
+        35.39
+      ],
+      "approximate": true,
+      "note": "《史记》记周亚夫引兵昌邑、深壁而守；不指定营垒遗址。"
+    },
+    {
+      "id": "liangguo",
+      "name": "梁国、睢阳",
+      "modernName": "今河南商丘一带",
+      "coordinates": [
+        115.65,
+        34.41
+      ],
+      "approximate": true,
+      "note": "吴楚攻梁的区域参照，不把汉代梁国等同现代行政边界。"
+    },
+    {
+      "id": "dantu",
+      "name": "丹徒",
+      "modernName": "今江苏镇江丹徒一带",
+      "coordinates": [
+        119.45,
+        32.13
+      ],
+      "approximate": true,
+      "note": "《史记》记吴王濞退保丹徒及其后结局，坐标为区域参照。"
+    },
+    {
+      "id": "hu-county",
+      "name": "湖（太子刘据自杀地）",
+      "modernName": "今河南灵宝一带（古地对应为区域口径）",
+      "coordinates": [
+        110.9,
+        34.55
+      ],
+      "approximate": true,
+      "note": "《汉书》记太子自杀于湖；不推定具体聚落或房舍。"
+    },
+    {
+      "id": "wulei",
+      "name": "乌垒城（西域都护治所）",
+      "modernName": "今新疆轮台一带（古地对应为区域口径）",
+      "coordinates": [
+        84.2,
+        41.8
+      ],
+      "approximate": true,
+      "note": "《汉书》记都护治乌垒城；坐标只作区域参照，不冒充考古城址。"
     }
   ],
   "events": [
     {
       "id": "western-han-founded",
-      "title": "刘邦称帝与西汉开端",
-      "dateLabel": "前202年",
-      "start": -202,
+      "title": "楚汉战争、刘邦称帝与西汉开端",
+      "dateLabel": "前206—前202年（前202年称帝）",
+      "start": -206,
       "end": -202,
-      "summary": "刘邦在前202年称帝，本包以此作为西汉起点，并以长安为这一时期的重要都城。",
-      "detail": "Britannica的汉史正文明确给出刘邦前202年称帝，同时说明汉史另有前206或前202年的起算方式。本包采用年表规定的前202年，不把汉王国建立、称帝和长安宫殿营建混成同一天，也不宣称前202年各地已经统一。",
+      "summary": "秦亡后项羽分封诸侯，楚汉战争随之展开。刘邦经历彭城失败、荥阳—成皋相持与垓下决战，最终在前202年即皇帝位。",
+      "detail": "《史记》以《项羽本纪》《高祖本纪》交叉叙述战争。西汉起点有前206年汉王政权与前202年皇帝即位两种口径，本包把前206—前202写成过程，不以一条无间断朝代线覆盖楚汉竞争。",
       "locations": [
+        "hanzhong",
+        "pengcheng",
+        "honggou",
+        "gaixia",
+        "fanshui",
         "changan"
       ],
-      "people": [],
+      "people": [
+        "liu-bang"
+      ],
       "sources": [
-        "britannica-han-transition"
+        "britannica-han-transition",
+        "shiji-7",
+        "shiji-8",
+        "hanshu-1b"
+      ],
+      "topics": [
+        "政治制度",
+        "战争外交"
+      ],
+      "background": "前207年秦亡并未带来统一秩序。项羽主持分封，刘邦为汉王；不同诸侯王、将领与地方势力继续竞争，楚汉战争是西汉建立前的关键阶段。",
+      "causes": [
+        {
+          "title": "秦亡后的权力真空",
+          "detail": "各地反秦势力并未在秦王子婴投降后立即形成稳定中央，项羽分封重新安排了诸侯关系。",
+          "sources": [
+            "shiji-7"
+          ]
+        },
+        {
+          "title": "分封与利益冲突",
+          "detail": "《项羽本纪》记刘邦、项羽及其他诸侯对分封、地盘和军功的不同立场，成为战争的重要背景。",
+          "sources": [
+            "shiji-7"
+          ]
+        },
+        {
+          "title": "联盟、补给与指挥差异",
+          "detail": "《高祖本纪》以萧何、韩信、张良等说明刘邦一方的组织与补给能力；这是史传中的刘邦自我总结，需与战役过程互读。",
+          "sources": [
+            "shiji-8"
+          ]
+        }
+      ],
+      "process": [
+        {
+          "dateLabel": "前206年（汉元年）",
+          "title": "刘邦受封汉王",
+          "detail": "项羽分封诸侯，刘邦为汉王，王巴蜀、汉中并都南郑；这不是前202年皇帝即位的同一事件。",
+          "locations": [
+            "hanzhong"
+          ],
+          "sources": [
+            "shiji-7"
+          ]
+        },
+        {
+          "dateLabel": "前205年（汉二年）",
+          "title": "彭城大败与反攻受挫",
+          "detail": "刘邦等诸侯兵入彭城后被项羽军击破，刘邦退走，楚汉战争远未在初期决定胜负。",
+          "locations": [
+            "pengcheng"
+          ],
+          "sources": [
+            "shiji-7"
+          ]
+        },
+        {
+          "dateLabel": "前205—前203年",
+          "title": "荥阳、成皋一带相持",
+          "detail": "双方在荥阳、成皋及粮道附近反复争夺；楚汉曾约以鸿沟为界，随后战事再起。",
+          "locations": [
+            "honggou"
+          ],
+          "sources": [
+            "shiji-7",
+            "shiji-8"
+          ]
+        },
+        {
+          "dateLabel": "前202年（汉五年）",
+          "title": "垓下决战",
+          "detail": "刘邦与诸侯兵共击楚军，项羽败走并被追及，楚地相继降汉。原文兵力、斩首数不转作现代统计。",
+          "locations": [
+            "gaixia"
+          ],
+          "sources": [
+            "shiji-8",
+            "shiji-7"
+          ]
+        },
+        {
+          "dateLabel": "前202年正月",
+          "title": "汜水之阳称帝",
+          "detail": "诸侯将相请尊汉王为皇帝，刘邦在汜水之阳即位，随后安排诸侯王与罢兵归家等事务。",
+          "locations": [
+            "fanshui"
+          ],
+          "sources": [
+            "shiji-8",
+            "hanshu-1b",
+            "britannica-han-transition"
+          ]
+        }
+      ],
+      "turningPoints": [
+        {
+          "dateLabel": "前205年",
+          "title": "彭城失败后的持续经营",
+          "detail": "彭城之败说明刘邦并非一路顺利；其后关中补给与荥阳一带相持使战争延续。",
+          "locations": [
+            "pengcheng",
+            "honggou"
+          ],
+          "sources": [
+            "shiji-7"
+          ]
+        },
+        {
+          "dateLabel": "前202年",
+          "title": "垓下胜利转化为皇位",
+          "detail": "军事胜利后，刘邦经诸侯将相推尊即位，完成从汉王到皇帝的转变。",
+          "locations": [
+            "gaixia",
+            "fanshui"
+          ],
+          "sources": [
+            "shiji-8"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "title": "项羽政权失败",
+          "detail": "项羽死于楚汉战争末段，楚地降汉；其他诸侯王问题并未因此全部消失。",
+          "sources": [
+            "shiji-7",
+            "shiji-8"
+          ]
+        },
+        {
+          "title": "西汉皇帝即位",
+          "detail": "前202年刘邦称帝，成为本包采用的西汉皇帝即位节点。",
+          "sources": [
+            "shiji-8",
+            "britannica-han-transition"
+          ]
+        },
+        {
+          "title": "郡国并行格局延续",
+          "detail": "即位后仍有多个诸侯王被封或徙封，汉初不能简单写成秦郡县制的无缝复制。",
+          "sources": [
+            "shiji-8"
+          ]
+        }
+      ],
+      "longTermImpact": "楚汉战争决定了秦后政治竞争的主要结果，刘邦建立汉皇朝。前206与前202两种起点分别强调汉王政权与皇帝即位，并用这一过程性纪年保留楚汉并争的历史。",
+      "differentAccounts": [
+        {
+          "title": "《项羽本纪》",
+          "detail": "以项羽、项梁及楚军行动为中心，突出分封、彭城反击和垓下败亡。",
+          "sources": [
+            "shiji-7"
+          ]
+        },
+        {
+          "title": "《高祖本纪》",
+          "detail": "以刘邦及汉军为中心，详写垓下、即位与对功臣、补给的总结。",
+          "sources": [
+            "shiji-8"
+          ]
+        },
+        {
+          "title": "现代朝代概说",
+          "detail": "Britannica提示前206与前202的起算差异；本包不选一个日期抹掉另一个历史节点。",
+          "sources": [
+            "britannica-han-transition"
+          ]
+        }
       ]
     },
     {
@@ -163,6 +480,157 @@
       "sources": [
         "britannica-zhangqian",
         "shiji-123"
+      ],
+      "topics": [
+        "对外交流",
+        "战争外交",
+        "日常生活"
+      ],
+      "background": "汉武帝希望联络与匈奴有仇怨的月氏。张骞应募出陇西，途中被匈奴扣留，之后经大宛、康居到大月氏；《史记》明确区分亲历与传闻。",
+      "causes": [
+        {
+          "title": "对月氏结盟的设想",
+          "detail": "汉廷从匈奴降者处听说月氏与匈奴有仇，希望通使共同对付匈奴。",
+          "sources": [
+            "shiji-123"
+          ]
+        },
+        {
+          "title": "交通必须经过匈奴控制区",
+          "detail": "《大宛列传》指出出使路线须经过匈奴，张骞因此在途中被截留。",
+          "sources": [
+            "shiji-123"
+          ]
+        }
+      ],
+      "process": [
+        {
+          "dateLabel": "前138年（现代纪年；《史记》称建元中）",
+          "title": "应募出陇西",
+          "detail": "张骞以郎应募，与堂邑父等从陇西出发，目标是联络月氏。",
+          "locations": [
+            "changan",
+            "longxi"
+          ],
+          "sources": [
+            "shiji-123",
+            "britannica-zhangqian"
+          ]
+        },
+        {
+          "dateLabel": "出使初期，扣留十余岁",
+          "title": "匈奴扣留而持节不失",
+          "detail": "张骞在匈奴被留十余年，史传记其持汉节不失；该段不能压缩成短暂过境。",
+          "locations": [
+            "xiongnu-region"
+          ],
+          "sources": [
+            "shiji-123"
+          ]
+        },
+        {
+          "dateLabel": "逃离匈奴以后",
+          "title": "经大宛、康居至大月氏",
+          "detail": "张骞与随行者西行，大宛遣导译，经康居到大月氏。大月氏已经安居其地，史传记其无报匈奴之心。",
+          "locations": [
+            "central-asia"
+          ],
+          "sources": [
+            "shiji-123"
+          ]
+        },
+        {
+          "dateLabel": "约前126年（以十三年旅程互核）",
+          "title": "归汉",
+          "detail": "张骞返回途中再被匈奴截留，后趁匈奴内乱归汉。《史记》称“去十三岁”，现代概说据此给出约前126年。",
+          "locations": [
+            "xiongnu-region",
+            "changan"
+          ],
+          "sources": [
+            "shiji-123",
+            "britannica-zhangqian"
+          ]
+        },
+        {
+          "dateLabel": "归汉以后",
+          "title": "报告亲历与传闻",
+          "detail": "张骞向汉廷报告大宛、大月氏、大夏、康居等；原文把“身所至”与“传闻其旁大国”分开，是评估地理知识的重要提示。",
+          "locations": [
+            "changan",
+            "central-asia"
+          ],
+          "sources": [
+            "shiji-123"
+          ]
+        }
+      ],
+      "turningPoints": [
+        {
+          "dateLabel": "出使中期",
+          "title": "从被扣使者到继续西行",
+          "detail": "张骞逃离匈奴后仍继续寻找月氏，使出使从扣留经历转为跨区域调查与联络。",
+          "locations": [
+            "xiongnu-region",
+            "central-asia"
+          ],
+          "sources": [
+            "shiji-123"
+          ]
+        },
+        {
+          "dateLabel": "约前126年",
+          "title": "未结盟却带回新知识",
+          "detail": "军事结盟目标未实现，但归汉报告成为汉廷认识西域的重要文献来源。",
+          "locations": [
+            "changan"
+          ],
+          "sources": [
+            "shiji-123",
+            "britannica-zhangqian"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "title": "联络月氏的军事目标未实现",
+          "detail": "大月氏无意按汉廷设想报复匈奴，不能把出使写成成功缔结同盟。",
+          "sources": [
+            "shiji-123"
+          ]
+        },
+        {
+          "title": "张骞与少数随行者归汉",
+          "detail": "《史记》说“去十三岁，唯二人得还”，突出旅程代价；本包不把出发、返回人数扩写成完整名册。",
+          "sources": [
+            "shiji-123"
+          ]
+        },
+        {
+          "title": "西域知识进入汉廷决策",
+          "detail": "亲历与传闻报告为后续外交、军事与交通提供信息，但不等于一条现代地图式“丝绸之路”在某年突然开通。",
+          "sources": [
+            "shiji-123",
+            "britannica-zhangqian"
+          ]
+        }
+      ],
+      "longTermImpact": "张骞出使扩大了汉廷对中亚政权、物产与交通的认识，成为汉代西域关系的重要节点。其长期影响不能掩盖首次出使在军事结盟上的未竟目标。",
+      "differentAccounts": [
+        {
+          "title": "《大宛列传》的证据分层",
+          "detail": "原文把张骞亲历诸地与传闻中的周边国家分别列出，适合训练史料批判，而非把所有地名当成同等可靠的实测。",
+          "sources": [
+            "shiji-123"
+          ]
+        },
+        {
+          "title": "Britannica的现代概述",
+          "detail": "以138 BCE出发和十三年旅程概括其外交探险，可用于纪年互核，但“丝绸之路先驱”的现代框架不能代替原始出使目的。",
+          "sources": [
+            "britannica-zhangqian"
+          ]
+        }
       ]
     },
     {
@@ -187,6 +655,11 @@
         "hanshu-56",
         "hanshu-44",
         "shiji-117"
+      ],
+      "topics": [
+        "思想文学",
+        "科技文化",
+        "政治制度"
       ]
     },
     {
@@ -207,6 +680,9 @@
       ],
       "sources": [
         "shiji-111"
+      ],
+      "topics": [
+        "战争外交"
       ]
     },
     {
@@ -227,6 +703,11 @@
       ],
       "sources": [
         "hanshu-54"
+      ],
+      "topics": [
+        "战争外交",
+        "对外交流",
+        "日常生活"
       ]
     },
     {
@@ -247,6 +728,11 @@
       "sources": [
         "hanshu-9",
         "houhanshu-89"
+      ],
+      "topics": [
+        "战争外交",
+        "对外交流",
+        "日常生活"
       ]
     },
     {
@@ -267,6 +753,530 @@
       ],
       "sources": [
         "shiji-96"
+      ],
+      "topics": [
+        "政治制度",
+        "科技文化",
+        "社会经济"
+      ]
+    },
+    {
+      "id": "baideng-heqin",
+      "title": "白登之围与汉初和亲",
+      "dateLabel": "前200年白登之围；此后缔结和亲（《史记》叙事）",
+      "start": -200,
+      "end": -200,
+      "summary": "《匈奴列传》记刘邦在平城一带被围于白登，脱围后刘敬负责结和亲之约，汉初对匈奴关系进入军事与和亲并用的阶段。",
+      "detail": "原文关于冒顿匿精兵、四十万骑及阏氏对话属于史传叙事，不写成精确兵力统计或唯一脱围原因；和亲也不等于此后边境完全无战事。",
+      "locations": [
+        "pingcheng",
+        "xiongnu-region"
+      ],
+      "people": [
+        "liu-bang"
+      ],
+      "topics": [
+        "战争外交",
+        "对外交流"
+      ],
+      "sources": [
+        "shiji-110",
+        "hanshu-1b"
+      ]
+    },
+    {
+      "id": "wenjing-agriculture",
+      "title": "文景时期劝农、减租与减省",
+      "dateLabel": "前180—前141年（文帝、景帝时期）",
+      "start": -180,
+      "end": -141,
+      "summary": "《文帝纪》《景帝纪》保存劝农、除田租、令田半租及遇灾减省等诏令，反映汉初恢复农业与调整财政负担的政策方向。",
+      "detail": "“文景之治”是后世概括，不应遮蔽匈奴侵扰、七国之乱及不同年份、地区的差异；诏令文本也不能直接证明所有措施均等落实。",
+      "locations": [
+        "changan"
+      ],
+      "people": [],
+      "topics": [
+        "社会经济",
+        "日常生活",
+        "政治制度"
+      ],
+      "sources": [
+        "hanshu-4",
+        "hanshu-5"
+      ]
+    },
+    {
+      "id": "seven-kingdoms-rebellion",
+      "title": "吴楚七国之乱",
+      "dateLabel": "前154年（景帝前元三年正月至三月前后）",
+      "start": -154,
+      "end": -154,
+      "summary": "削地争议引发吴楚等七国起兵。朝廷斩晁错未能止乱，周亚夫以坚壁、断粮道等策略击破吴楚，中央随后加强对诸侯国的控制。",
+      "detail": "《史记》从吴王濞、晁错和周亚夫三个视角记述同一战事。叛军人数、斩首数不作统计事实；“诛晁错”既是叛军口号，也是朝廷一度采用的政治处置。",
+      "locations": [
+        "guangling",
+        "changan",
+        "changyi",
+        "liangguo",
+        "dantu"
+      ],
+      "people": [],
+      "topics": [
+        "政治制度",
+        "战争外交",
+        "社会经济"
+      ],
+      "sources": [
+        "hanshu-5",
+        "shiji-106",
+        "shiji-101",
+        "shiji-57"
+      ],
+      "background": "汉初同姓诸侯王拥有封国、财政与军事资源。晁错主张削地以尊京师，吴王濞等则以诛晁错为名起兵；战争因此既是中央—封国权力冲突，也是联盟与补给能力的较量。",
+      "causes": [
+        {
+          "title": "诸侯国坐大与削地政策",
+          "detail": "《吴王濞列传》记晁错分析吴王铸钱、煮盐与聚集亡命等问题，主张削地；吴王则联络诸王反抗。",
+          "sources": [
+            "shiji-106"
+          ]
+        },
+        {
+          "title": "朝廷对危机的政治处置",
+          "detail": "袁盎等建议斩晁错以谢七国，朝廷采纳后仍未止兵，说明口号与实际权力冲突不能等同。",
+          "sources": [
+            "shiji-101",
+            "hanshu-5"
+          ]
+        }
+      ],
+      "process": [
+        {
+          "dateLabel": "景帝前元三年正月（前154）",
+          "title": "七国起兵",
+          "detail": "吴王濞在广陵起兵，胶西、楚、赵、济南、菑川、胶东等相继响应，吴楚军西向并攻梁。",
+          "locations": [
+            "guangling",
+            "liangguo"
+          ],
+          "sources": [
+            "hanshu-5",
+            "shiji-106"
+          ]
+        },
+        {
+          "dateLabel": "前154年（起兵后）",
+          "title": "晁错被斩而叛军不止",
+          "detail": "景帝斩御史大夫晁错以谢七国，但吴楚并未退兵；邓公随后以“以诛错为名”评价这一处置。",
+          "locations": [
+            "changan"
+          ],
+          "sources": [
+            "hanshu-5",
+            "shiji-101"
+          ]
+        },
+        {
+          "dateLabel": "前154年（吴楚攻梁期间）",
+          "title": "周亚夫昌邑坚壁、断粮道",
+          "detail": "周亚夫引兵至昌邑，未按梁国请求直接救援，而以轻骑断吴楚粮道，待其乏粮退走后追击。",
+          "locations": [
+            "changyi",
+            "liangguo"
+          ],
+          "sources": [
+            "shiji-57"
+          ]
+        },
+        {
+          "dateLabel": "前154年二月至随后数月",
+          "title": "七国失败与吴王败亡",
+          "detail": "《景帝纪》记诸将破七国、追斩吴王濞于丹徒；《周亚夫传》说吴楚相攻守三月而破平。",
+          "locations": [
+            "dantu",
+            "changyi"
+          ],
+          "sources": [
+            "hanshu-5",
+            "shiji-106",
+            "shiji-57"
+          ]
+        }
+      ],
+      "turningPoints": [
+        {
+          "dateLabel": "前154年",
+          "title": "斩晁错未能止兵",
+          "detail": "这一结果削弱了“只需处置一名官员即可解决冲突”的解释，暴露封国与中央之间更深矛盾。",
+          "locations": [
+            "changan"
+          ],
+          "sources": [
+            "shiji-101"
+          ]
+        },
+        {
+          "dateLabel": "前154年",
+          "title": "吴楚粮道被截断",
+          "detail": "周亚夫的坚壁与断粮道策略改变攻守节奏，成为吴楚军由攻转退的关键。",
+          "locations": [
+            "changyi",
+            "liangguo"
+          ],
+          "sources": [
+            "shiji-57"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "title": "七国军事失败",
+          "detail": "吴王濞死，其他参与诸王或自杀，朝廷平定叛乱。",
+          "sources": [
+            "hanshu-5",
+            "shiji-106"
+          ]
+        },
+        {
+          "title": "中央对封国的控制增强",
+          "detail": "战后诸侯王权力进一步受限；本条不把后续所有制度变化都写成当年一次完成。",
+          "sources": [
+            "hanshu-5"
+          ]
+        },
+        {
+          "title": "政治和解留下复杂评价",
+          "detail": "晁错之死引起邓公等批评，周亚夫与梁孝王也因未直接救梁产生嫌隙。",
+          "sources": [
+            "shiji-101",
+            "shiji-57"
+          ]
+        }
+      ],
+      "longTermImpact": "七国之乱是西汉中央与封国关系的重要转折，为此后削弱诸侯、调整郡国关系创造条件。其叙事也提示政策目标、政治口号与实际军事后果需要分别分析。",
+      "differentAccounts": [
+        {
+          "title": "《吴王濞列传》",
+          "detail": "以吴国财政、人员与反削地动员解释起兵，同时保留晁错“削之亦反，不削亦反”的主张。",
+          "sources": [
+            "shiji-106"
+          ]
+        },
+        {
+          "title": "《袁盎晁错列传》",
+          "detail": "突出晁错之死及邓公的事后批评，强调“诛错”只是叛军名义。",
+          "sources": [
+            "shiji-101"
+          ]
+        },
+        {
+          "title": "《绛侯周勃世家》",
+          "detail": "以周亚夫昌邑坚壁、断粮道解释军事胜负，与景帝纪的月序互相补充。",
+          "sources": [
+            "shiji-57",
+            "hanshu-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuin-edict",
+      "title": "推恩令与诸侯国分封子弟",
+      "dateLabel": "前127年（元朔二年春正月）",
+      "start": -127,
+      "end": -127,
+      "summary": "武帝准许诸侯王以邑分封子弟为侯，《汉书》称“于是藩国始分，而子弟毕侯矣”；主父偃传保存以推恩分化诸侯的建议。",
+      "detail": "推恩令以分封子弟的形式削弱单一封国的连续性，不应写成当场废除所有诸侯国。元朔二年本纪是纪年依据，主父偃传用于解释政策思路。",
+      "locations": [
+        "changan"
+      ],
+      "people": [
+        "wudi"
+      ],
+      "topics": [
+        "政治制度"
+      ],
+      "sources": [
+        "hanshu-6",
+        "hanshu-64a"
+      ]
+    },
+    {
+      "id": "salt-iron-fiscal-policy",
+      "title": "盐铁官营、均输与平准",
+      "dateLabel": "武帝元狩至元封年间（约前119—前110，逐步实施）",
+      "start": -119,
+      "end": -110,
+      "summary": "武帝时期为支持财政与物资调度，逐步发展盐铁官营、均输与平准；《平准书》《食货志》同时记录国家收入、市场干预和社会争议。",
+      "detail": "这些制度并非同年一次推出。均输侧重郡国物资转输，平准在京师调节买卖；原文也记刑罚、官营逐利和百姓负担，不能只写“民不益赋而天下用饶”的一面。",
+      "locations": [
+        "changan"
+      ],
+      "people": [
+        "wudi"
+      ],
+      "topics": [
+        "社会经济",
+        "政治制度",
+        "日常生活"
+      ],
+      "sources": [
+        "shiji-30",
+        "hanshu-24b",
+        "hanshu-6"
+      ]
+    },
+    {
+      "id": "taichu-calendar",
+      "title": "太初改历与正月岁首",
+      "dateLabel": "前104年（太初元年夏五月）",
+      "start": -104,
+      "end": -104,
+      "summary": "《武帝纪》记太初元年夏五月“正历，以正月为岁首”，并协调音律等制度；《史记·历书》保存太初历术相关文本。",
+      "detail": "改历涉及朔旦、冬至、岁首与礼制，不只是更换年号。后世岁首传统与太初改历有关，但《历书》中的历术篇章也不能全部当成当年朝议的逐字记录。",
+      "locations": [
+        "changan"
+      ],
+      "people": [
+        "wudi"
+      ],
+      "topics": [
+        "科技文化",
+        "政治制度"
+      ],
+      "sources": [
+        "hanshu-6",
+        "shiji-26"
+      ]
+    },
+    {
+      "id": "witchcraft-crisis",
+      "title": "巫蛊之祸与戾太子败亡",
+      "dateLabel": "前92—前91年（征和元年至二年；重点为前91）",
+      "start": -92,
+      "end": -91,
+      "summary": "公孙贺案、江充治巫蛊与长安政治猜忌相互推进，太子刘据杀江充后起兵，最终与卫皇后相继败亡，成为武帝晚年严重的宫廷危机。",
+      "detail": "“巫蛊”是史传中的指控与政治语言，本包不确认诅咒具有实际效力。木人来源、宫廷密谋等按《汉书》转述；本纪月日、太子传与江充传用于互核。",
+      "locations": [
+        "changan",
+        "hu-county"
+      ],
+      "people": [
+        "wudi"
+      ],
+      "topics": [
+        "政治制度",
+        "日常生活",
+        "思想文学"
+      ],
+      "sources": [
+        "hanshu-6",
+        "hanshu-63",
+        "hanshu-45",
+        "hanshu-66",
+        "hanshu-8"
+      ],
+      "background": "武帝晚年，公孙贺父子案和巫蛊指控扩大。江充与太子、卫氏有隙，奉命治巫蛊；在信息隔绝与刑罚恐惧中，宫廷调查演变为太子起兵。",
+      "causes": [
+        {
+          "title": "相互诬告与政治猜忌",
+          "detail": "《江充传》记民众相互诬告、官吏穷治，武帝又怀疑左右以巫蛊祝诅，形成难以自证清白的局面。",
+          "sources": [
+            "hanshu-45",
+            "hanshu-63"
+          ]
+        },
+        {
+          "title": "江充与太子、卫氏的嫌隙",
+          "detail": "《武五子传》把江充担心武帝死后被太子诛杀写为其行动背景，属于该传的动机解释。",
+          "sources": [
+            "hanshu-63"
+          ]
+        },
+        {
+          "title": "信息不通与武力选择",
+          "detail": "武帝在甘泉，皇后、太子无法取得正常问安信息；石德以秦扶苏事劝太子收捕江充，危机由此升级。",
+          "sources": [
+            "hanshu-63"
+          ]
+        }
+      ],
+      "process": [
+        {
+          "dateLabel": "征和元年至二年（前92—前91）",
+          "title": "公孙贺父子案扩大",
+          "detail": "公孙贺、公孙敬声因巫蛊等指控下狱并死，案件进一步牵连公主与卫氏成员。",
+          "locations": [
+            "changan"
+          ],
+          "sources": [
+            "hanshu-66",
+            "hanshu-45",
+            "hanshu-63"
+          ]
+        },
+        {
+          "dateLabel": "征和二年七月（前91）",
+          "title": "江充掘蛊太子宫",
+          "detail": "江充等入宫掘蛊，太子传称在太子宫得到桐木人；木人究竟如何出现，本包不作超出史传的断言。",
+          "locations": [
+            "changan"
+          ],
+          "sources": [
+            "hanshu-63",
+            "hanshu-6"
+          ]
+        },
+        {
+          "dateLabel": "前91年七月壬午及随后数日",
+          "title": "太子杀江充、长安交战",
+          "detail": "太子与卫皇后决定斩江充并发兵，与丞相刘屈氂军战于长安；本纪随后记太子出走、皇后自杀。",
+          "locations": [
+            "changan"
+          ],
+          "sources": [
+            "hanshu-6",
+            "hanshu-66",
+            "hanshu-63"
+          ]
+        },
+        {
+          "dateLabel": "前91年八月辛亥",
+          "title": "太子死于湖",
+          "detail": "太子刘据在湖地自杀，巫蛊之祸以太子、卫皇后及大量相关人员败亡告终。",
+          "locations": [
+            "hu-county"
+          ],
+          "sources": [
+            "hanshu-6",
+            "hanshu-63"
+          ]
+        }
+      ],
+      "turningPoints": [
+        {
+          "dateLabel": "前91年七月",
+          "title": "调查转为太子起兵",
+          "detail": "江充掘蛊与信息隔绝促使太子以武力自保，宫廷案件升级为长安内战。",
+          "locations": [
+            "changan"
+          ],
+          "sources": [
+            "hanshu-63",
+            "hanshu-6"
+          ]
+        },
+        {
+          "dateLabel": "前91年八月",
+          "title": "太子败亡",
+          "detail": "太子死于湖，使武帝既定继承安排彻底破裂。",
+          "locations": [
+            "hu-county"
+          ],
+          "sources": [
+            "hanshu-6",
+            "hanshu-63"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "title": "卫皇后与太子刘据死亡",
+          "detail": "两人相继自杀，案件还造成公主、官员及大量牵连者死亡。",
+          "sources": [
+            "hanshu-6",
+            "hanshu-63",
+            "hanshu-45"
+          ]
+        },
+        {
+          "title": "武帝后来重新定性江充行为",
+          "detail": "《江充传》记武帝知江充有诈并夷其三族；《武五子传》另存太子冤屈的后续叙事，不把后续处置写成太子已复位。",
+          "sources": [
+            "hanshu-45",
+            "hanshu-63"
+          ]
+        },
+        {
+          "title": "皇位继承重新安排",
+          "detail": "太子败亡后，武帝晚年的继承格局改变；宣帝后来作为戾太子后裔即位，构成另一段历史。",
+          "sources": [
+            "hanshu-63",
+            "hanshu-8"
+          ]
+        }
+      ],
+      "longTermImpact": "巫蛊之祸揭示皇权继承、司法调查、信息控制与宫廷猜忌相互作用的风险。它也影响后来昭帝、宣帝时期的政治叙述与对戾太子的追念。",
+      "differentAccounts": [
+        {
+          "title": "《武帝纪》",
+          "detail": "以征和年间的月日列出掘蛊、交战、出走和死亡，提供简明年表。",
+          "sources": [
+            "hanshu-6"
+          ]
+        },
+        {
+          "title": "《武五子传》",
+          "detail": "详写江充与太子嫌隙、石德建议和太子自辩困难，是理解危机升级的主要叙事。",
+          "sources": [
+            "hanshu-63"
+          ]
+        },
+        {
+          "title": "《江充传》与公孙贺等传",
+          "detail": "以“起自朱安世，成于江充”概括案件链条，并记录后来对江充的处置，视角与太子传互补。",
+          "sources": [
+            "hanshu-45",
+            "hanshu-66"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "salt-iron-debate",
+      "title": "始元六年盐铁议",
+      "dateLabel": "前81年（始元六年）",
+      "start": -81,
+      "end": -81,
+      "summary": "昭帝诏郡国举贤良文学，询问民生疾苦，引发盐铁、酒榷、均输等政策争论；桑弘羊强调边防与国家事业，贤良文学主张务本抑末。",
+      "detail": "《汉书》保存的是对争论的概括，桓宽后来“推衍盐铁之议，增广条目”，故《盐铁论》不能被当成前81年逐字会议记录。政策分歧也不能简化成绝对的“民间对政府”两方。",
+      "locations": [
+        "changan"
+      ],
+      "people": [],
+      "topics": [
+        "社会经济",
+        "思想文学",
+        "政治制度"
+      ],
+      "sources": [
+        "hanshu-66",
+        "hanshu-24b"
+      ]
+    },
+    {
+      "id": "western-regions-protectorate",
+      "title": "西域都护设置与郑吉并护南北道",
+      "dateLabel": "前60年（神爵二年）",
+      "start": -60,
+      "end": -60,
+      "summary": "匈奴日逐王降汉后，郑吉迎接并获封安远侯，继而并护车师以西北道与鄯善以西南道，《汉书》称“都护之置自吉始”。",
+      "detail": "都护治乌垒城，承担督察、安辑与军事协调。其设置不是把现代主权边界一次性投射到整个西域，各城邦与匈奴、汉廷关系仍有变化；古地名坐标仅作区域示意。",
+      "locations": [
+        "wulei",
+        "central-asia"
+      ],
+      "people": [],
+      "topics": [
+        "政治制度",
+        "对外交流",
+        "战争外交"
+      ],
+      "sources": [
+        "hanshu-8",
+        "hanshu-70",
+        "hanshu-96a"
       ]
     }
   ],
@@ -353,6 +1363,13 @@
       "sources": [
         "britannica-gaozu",
         "hanshu-1b"
+      ],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "wudi",
+          "note": "汉武帝刘彻为汉高祖刘邦的曾孙（刘邦—文帝—景帝—武帝）。"
+        }
       ]
     },
     {
@@ -398,6 +1415,13 @@
       "works": [],
       "sources": [
         "shiji-111"
+      ],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "huo-qubing",
+          "note": "霍去病为卫青外甥，两人同为汉武帝时期对匈奴作战的主要将领。"
+        }
       ]
     },
     {
@@ -419,6 +1443,13 @@
       "works": [],
       "sources": [
         "shiji-111"
+      ],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "wei-qing",
+          "note": "霍去病是卫青姐姐卫少儿之子，十七岁随卫青出征，后独立率军。"
+        }
       ]
     },
     {
@@ -692,6 +1723,175 @@
       "url": "https://www.britannica.com/biography/Sima-Xiangru",
       "license": "仅作事实核对、转述与原文出版方链接，不复制文章或图片",
       "note": "司马相如前179—前117及《子虚赋》等资料，仅作生卒与作品互核。"
+    },
+    {
+      "id": "shiji-8",
+      "title": "《史记》卷八·高祖本纪",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7008",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "垓下、汜水之阳即位与汉初分封；数字和对话按史传叙事。"
+    },
+    {
+      "id": "shiji-110",
+      "title": "《史记》卷一百十·匈奴列传",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7110",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "白登之围与刘敬结和亲之约；骑兵人数不作精确统计。"
+    },
+    {
+      "id": "hanshu-4",
+      "title": "《汉书》卷四·文帝纪",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7004",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "劝农、除田之租税、减省与和亲诏令；不把单条诏令写成所有年份执行效果。"
+    },
+    {
+      "id": "hanshu-5",
+      "title": "《汉书》卷五·景帝纪",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7005",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "令田半租及前元三年七国之乱、斩晁错与平叛月序。"
+    },
+    {
+      "id": "shiji-106",
+      "title": "《史记》卷一百六·吴王濞列传",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7106",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "削地争论、广陵起兵、七国联军与周亚夫部署；叛军自述兵力不采用。"
+    },
+    {
+      "id": "shiji-101",
+      "title": "《史记》卷一百一·袁盎晁错列传",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7101",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "晁错削藩主张、被杀与邓公“以诛错为名”的事后评论。"
+    },
+    {
+      "id": "shiji-57",
+      "title": "《史记》卷五十七·绛侯周勃世家（周亚夫附）",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7057",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "昌邑坚壁、断吴楚粮道及三月破吴楚的叙事。"
+    },
+    {
+      "id": "hanshu-6",
+      "title": "《汉书》卷六·武帝纪",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7006",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "元朔二年推恩诏、太初改历及征和二年巫蛊月日。"
+    },
+    {
+      "id": "hanshu-64a",
+      "title": "《汉书》卷六十四上·主父偃传等",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7064%E4%B8%8A",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "主父偃“推恩分子弟，以地侯之”的建议及其分化诸侯的解释。"
+    },
+    {
+      "id": "shiji-30",
+      "title": "《史记》卷三十·平准书",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7030",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "武帝财政、盐铁、均输与平准的制度叙事及社会代价。"
+    },
+    {
+      "id": "hanshu-24b",
+      "title": "《汉书》卷二十四·食货志（下及合卷点校本）",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7024%E4%B8%8B",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "盐铁官营、均输平准、昭帝盐铁议与王莽食货政策；重定向至合卷。"
+    },
+    {
+      "id": "shiji-26",
+      "title": "《史记》卷二十六·历书",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7026",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "太初元年与历法叙事；不把后世历术细节都归到同一年。"
+    },
+    {
+      "id": "hanshu-63",
+      "title": "《汉书》卷六十三·武五子传",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7063",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "戾太子刘据、江充掘蛊、长安起兵与太子败亡。"
+    },
+    {
+      "id": "hanshu-45",
+      "title": "《汉书》卷四十五·蒯伍江息夫传",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7045",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "江充治巫蛊、相互诬告与“起自朱安世，成于江充”的史家概括。"
+    },
+    {
+      "id": "hanshu-66",
+      "title": "《汉书》卷六十六·公孙刘田王杨蔡陈郑传",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7066",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "公孙贺案、刘屈氂与太子战事、始元六年盐铁议及双方论点。"
+    },
+    {
+      "id": "hanshu-8",
+      "title": "《汉书》卷八·宣帝纪",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7008",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "神爵二年日逐王来降、郑吉迎接与宣帝时期政事。"
+    },
+    {
+      "id": "hanshu-70",
+      "title": "《汉书》卷七十·傅常郑甘陈段传",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7070",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "郑吉屯田、迎日逐王、并护南北道及治乌垒城。"
+    },
+    {
+      "id": "hanshu-96a",
+      "title": "《汉书》卷九十六上·西域传",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7096%E4%B8%8A",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "神爵二年都护之置、南北道与乌垒城；古地名不作唯一现代定位。"
+    },
+    {
+      "id": "shiji-7",
+      "title": "《史记》卷七·项羽本纪",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7007",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "巨鹿、章邯降楚、楚汉分封与垓下叙事；兵力和隐秘对话不作现代统计或逐字现场记录。"
+    }
+  ],
+  "topics": [
+    {
+      "id": "silk-road-exchange",
+      "title": "丝绸之路与对外交流",
+      "aliases": [
+        "丝绸之路",
+        "西域",
+        "张骞",
+        "西域都护"
+      ],
+      "eraIds": [
+        "western-han",
+        "eastern-han",
+        "western-jin",
+        "sui",
+        "tang"
+      ],
+      "dateLabel": "西汉至唐（跨时代专题）",
+      "summary": "张骞出使西域后，汉朝与中亚各地的联系逐渐建立，之后设置西域都护。东汉班超在西域活动多年，甘英出使大秦。魏晋时期佛教经此东传，译经者往来于敦煌与长安之间。唐代玄奘西行，丝绸之路成为物质与思想交流的重要通道。",
+      "detail": "“丝绸之路”是19世纪德国地理学家李希霍芬提出的现代名称，古代并无此统一称呼；交流路线不止一条，也并非始终畅通。",
+      "eventIds": [
+        "zhangqian-first-mission",
+        "western-regions-protectorate",
+        "eastern-han/ban-chao-western-regions",
+        "eastern-han/gan-ying-mission",
+        "western-jin/fahu-translation-network",
+        "sui/sui-zhangye-exchange",
+        "tang/xuanzang-journey"
+      ],
+      "sources": [
+        "britannica-zhangqian",
+        "shiji-123"
+      ],
+      "certainty": "专题为跨时代综合叙述；“丝绸之路”为现代名称，各事件以所属时代条目为准。"
     }
   ]
 }

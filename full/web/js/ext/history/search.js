@@ -8,16 +8,19 @@ function aliasesFor(row, title, aliases) {
 function entityFor(era, type, row, aliases) {
   const title = row.title || row.name;
   const summary = row.summary || era.summary.child;
+  // Cross-era topics (Gate G4) stay anchored to the era file that defines them, then list every era they span.
+  const eraIds = [...new Set([era.id, ...(type === "topic" ? row.eraIds || [] : [])])];
   return {
     id: type + ":" + era.id + ":" + row.id,
     type, typeLabel: TYPE_LABELS[type], title,
     aliases: aliasesFor(row, title, aliases),
-    eraIds: [era.id], eraName: era.name, dateLabel: row.dateLabel || row.lifespan || era.displayYears,
-    summary, detail: row.detail || row.background || summary,
+    eraIds, eraName: era.name, dateLabel: row.dateLabel || row.lifespan || era.displayYears,
+    summary, detail: row.detail || [row.origin, row.background, ...(row.causes || []), ...(row.process || []).map((s) => s.title + " " + s.detail), ...(row.outcomes || []), row.longTermImpact, ...(row.differentAccounts || []).map((a) => a.detail)].filter(Boolean).join(" ") || row.background || summary,
     locationIds: row.locations || [], peopleIds: row.people || (row.authorId ? [row.authorId] : []),
-    eventIds: row.events || [], workIds: row.works || [], topicIds: row.topics || [],
+    eventIds: row.events || row.eventIds || [], workIds: row.works || [], topicIds: row.topics || [],
     tags: row.categories || row.tags || [], sources: row.sources || [],
     certainty: row.certainty || certaintyOf([row.lifespan, summary, row.background].join(" ")),
+    origin: row.origin || null,
     refId: row.id,
     collectionId: row.collectionId || null,
     collectionTitle: row.collectionTitle || null,

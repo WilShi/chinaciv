@@ -114,27 +114,264 @@
       ],
       "approximate": true,
       "note": "《三国志·武帝纪》记196年汉献帝都许；坐标是现代城市级参照，不标宫城或官署位置。"
+    },
+    {
+      "id": "kunyang",
+      "name": "昆阳",
+      "modernName": "今河南叶县一带",
+      "coordinates": [
+        113.3,
+        33.62
+      ],
+      "approximate": true,
+      "note": "《后汉书》昆阳战事区域参照，不指定城垣与各军阵地。"
+    },
+    {
+      "id": "chengdu",
+      "name": "成都",
+      "modernName": "今四川成都一带",
+      "coordinates": [
+        104.07,
+        30.57
+      ],
+      "approximate": true,
+      "note": "公孙述政权及建武十二年战事的区域参照。"
+    },
+    {
+      "id": "julu",
+      "name": "巨鹿（张角活动区域）",
+      "modernName": "今河北平乡、巨鹿一带（区域示意）",
+      "coordinates": [
+        115,
+        37.35
+      ],
+      "approximate": true,
+      "note": "《后汉书》称巨鹿张角；不据此推定所有三十六方位置。"
+    },
+    {
+      "id": "changshe",
+      "name": "长社",
+      "modernName": "今河南长葛一带",
+      "coordinates": [
+        113.77,
+        34.22
+      ],
+      "approximate": true,
+      "note": "《后汉书》长社战事区域参照，不指定火攻营垒位置。"
+    },
+    {
+      "id": "guangzong",
+      "name": "广宗",
+      "modernName": "今河北广宗一带",
+      "coordinates": [
+        115.06,
+        37.07
+      ],
+      "approximate": true,
+      "note": "《后汉书》广宗战事区域参照，不据现代坐标复原战场。"
+    },
+    {
+      "id": "xiaquyang",
+      "name": "下曲阳",
+      "modernName": "今河北晋州一带（古地对应为区域口径）",
+      "coordinates": [
+        115.04,
+        38.03
+      ],
+      "approximate": true,
+      "note": "《后汉书》下曲阳战事区域参照，不指定城址与京观位置。"
     }
   ],
   "events": [
     {
       "id": "eastern-han-founded",
-      "title": "刘秀称帝与东汉建立",
-      "dateLabel": "25年（建武元年）",
-      "start": 25,
-      "end": 25,
-      "summary": "刘秀在鄗称帝，建元建武，后来以洛阳为都；同月赤眉另立刘盆子，更始及其他势力仍然存在。",
-      "detail": "《后汉书·光武帝纪》记六月己未即位，并紧接着记“是月，赤眉立刘盆子为天子”。Britannica指出竞争者到36年才被最终击败，因此25年是东汉政权开端，不是全国统一已经完成的日期。",
+      "title": "刘秀建立东汉与重新统一",
+      "dateLabel": "23—36年（25年称帝、定都洛阳；36年成都战事）",
+      "start": 23,
+      "end": 36,
+      "summary": "刘秀在新末战争中崛起，25年在鄗南即位，随后以洛阳为都；面对更始、赤眉及各地并立势力，东汉到36年成都战事后才完成主要统一战争。",
+      "detail": "25年是东汉皇帝即位节点，不是所有竞争者同时消失的年份。《光武帝纪》同月还记赤眉另立刘盆子，本包保留23—36年的并立与征服过程。",
       "locations": [
+        "kunyang",
         "gaoyi",
-        "luoyang"
+        "luoyang",
+        "chengdu"
       ],
       "people": [
         "liu-xiu"
       ],
       "sources": [
         "houhanshu-1a",
-        "britannica-han-transition"
+        "britannica-han-transition",
+        "houhanshu-13",
+        "houhanshu-1b"
+      ],
+      "topics": [
+        "政治制度",
+        "战争外交"
+      ],
+      "background": "新朝灭亡前后，刘玄、赤眉、地方军事首领和公孙述等势力并立。刘秀先在更始政权麾下活动，后在河北发展力量，25年称帝，仍需多年战争建立统治。",
+      "causes": [
+        {
+          "title": "新末多中心竞争",
+          "detail": "更始、赤眉及地方势力同时存在，刘秀必须处理联盟、河北根据地和各地军事行动。",
+          "sources": [
+            "houhanshu-1a",
+            "houhanshu-13"
+          ]
+        },
+        {
+          "title": "昆阳等战事带来的政治资本",
+          "detail": "《光武帝纪》把昆阳胜利列入即位祝文的功业叙述，显示其在刘秀合法性建构中的重要性。",
+          "sources": [
+            "houhanshu-1a"
+          ]
+        },
+        {
+          "title": "河北与洛阳的政治、战略位置",
+          "detail": "刘秀在河北集聚力量，随后以洛阳为都，为持续征服和行政重建提供中心。",
+          "sources": [
+            "houhanshu-1a",
+            "britannica-han-transition"
+          ]
+        }
+      ],
+      "process": [
+        {
+          "dateLabel": "23年（更始元年）",
+          "title": "昆阳战事",
+          "detail": "刘秀参与昆阳战事并击败新军重要将领。《后汉书》所列百万、四十二万等数字不作现代兵力统计。",
+          "locations": [
+            "kunyang"
+          ],
+          "sources": [
+            "houhanshu-1a"
+          ]
+        },
+        {
+          "dateLabel": "25年六月己未",
+          "title": "鄗南即位",
+          "detail": "刘秀在鄗南千秋亭五成陌即皇帝位，改元建武，改鄗为高邑；同月赤眉另立刘盆子，显示皇位竞争仍在。",
+          "locations": [
+            "gaoyi"
+          ],
+          "sources": [
+            "houhanshu-1a"
+          ]
+        },
+        {
+          "dateLabel": "25年十月",
+          "title": "以洛阳为政治中心",
+          "detail": "刘秀入洛阳并确定都城安排，东汉由此形成以洛阳为中心的政权。",
+          "locations": [
+            "luoyang"
+          ],
+          "sources": [
+            "houhanshu-1a",
+            "britannica-han-transition"
+          ]
+        },
+        {
+          "dateLabel": "25—35年（建武前期）",
+          "title": "各地战争与并立势力逐步削弱",
+          "detail": "光武纪连续记录铜马、刘永、隗嚣、公孙述等战事；这些势力有各自政治关系，不能统称为一支反汉军。",
+          "locations": [
+            "luoyang"
+          ],
+          "sources": [
+            "houhanshu-1a",
+            "houhanshu-1b",
+            "houhanshu-13"
+          ]
+        },
+        {
+          "dateLabel": "36年十一月（建武十二年）",
+          "title": "成都战事与公孙述败亡",
+          "detail": "吴汉、臧宫等与公孙述战于成都，公孙述受伤夜死，东汉主要统一战争至此接近完成；纪传也记吴汉屠成都，不能只写凯旋一面。",
+          "locations": [
+            "chengdu"
+          ],
+          "sources": [
+            "houhanshu-1b",
+            "houhanshu-13"
+          ]
+        }
+      ],
+      "turningPoints": [
+        {
+          "dateLabel": "25年",
+          "title": "即位与建都形成新政权中心",
+          "detail": "鄗南称帝和洛阳建都把军事集团转化为新的皇朝政权，但竞争尚未结束。",
+          "locations": [
+            "gaoyi",
+            "luoyang"
+          ],
+          "sources": [
+            "houhanshu-1a"
+          ]
+        },
+        {
+          "dateLabel": "36年",
+          "title": "公孙述政权覆亡",
+          "detail": "成都战事结束一个重要并立政权，通常被视为东汉完成主要统一过程的节点。",
+          "locations": [
+            "chengdu"
+          ],
+          "sources": [
+            "houhanshu-1b",
+            "britannica-han-transition"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "title": "东汉皇朝建立",
+          "detail": "刘秀于25年即位，后世称光武帝，洛阳成为都城。",
+          "sources": [
+            "houhanshu-1a",
+            "britannica-han-transition"
+          ]
+        },
+        {
+          "title": "主要并立势力被征服",
+          "detail": "到36年，公孙述败亡，东汉基本结束新末以来的主要分裂战争。",
+          "sources": [
+            "houhanshu-1b",
+            "houhanshu-13"
+          ]
+        },
+        {
+          "title": "行政与经济重建开始",
+          "detail": "省并县职、释放奴婢、恢复三十税一和五铢钱等见于建武纪，不能把重建写成即位当日已经完成。",
+          "sources": [
+            "houhanshu-1b"
+          ]
+        }
+      ],
+      "longTermImpact": "东汉的建立既是25年的皇位与制度事件，也是持续到36年的军事统一过程。明确这一时间差，有助于避免把更始、赤眉和各地政权从纪年中抹去。",
+      "differentAccounts": [
+        {
+          "title": "《光武帝纪》上",
+          "detail": "以刘秀功业、符瑞和即位祝文建构中兴合法性，同时记录同月刘盆子即位，适合分析并立与正统叙事。",
+          "sources": [
+            "houhanshu-1a"
+          ]
+        },
+        {
+          "title": "《光武帝纪》下与公孙述传",
+          "detail": "以多年战事和成都结局展示统一的军事成本，也保留屠城等不利记载。",
+          "sources": [
+            "houhanshu-1b",
+            "houhanshu-13"
+          ]
+        },
+        {
+          "title": "Britannica现代概说",
+          "detail": "以25年重建汉、36年前后统一概括过程，用于时间互核，不替代各并立势力的具体关系。",
+          "sources": [
+            "britannica-han-transition"
+          ]
+        }
       ]
     },
     {
@@ -155,6 +392,10 @@
       "sources": [
         "houhanshu-47",
         "britannica-banchao"
+      ],
+      "topics": [
+        "对外交流",
+        "战争外交"
       ]
     },
     {
@@ -174,6 +415,10 @@
       "sources": [
         "houhanshu-78",
         "britannica-cailun"
+      ],
+      "topics": [
+        "科技文化",
+        "日常生活"
       ]
     },
     {
@@ -193,6 +438,9 @@
       "sources": [
         "houhanshu-59",
         "britannica-zhangheng"
+      ],
+      "topics": [
+        "科技文化"
       ]
     },
     {
@@ -212,6 +460,10 @@
       ],
       "sources": [
         "houhanshu-88"
+      ],
+      "topics": [
+        "对外交流",
+        "战争外交"
       ]
     },
     {
@@ -231,6 +483,10 @@
       ],
       "sources": [
         "houhanshu-82b"
+      ],
+      "topics": [
+        "科技文化",
+        "日常生活"
       ]
     },
     {
@@ -250,6 +506,469 @@
       ],
       "sources": [
         "sanguozhi-1"
+      ],
+      "topics": [
+        "政治制度",
+        "战争外交"
+      ]
+    },
+    {
+      "id": "jianwu-land-registration",
+      "title": "建武度田与户口检核",
+      "dateLabel": "39—40年（建武十五年至十六年）",
+      "start": 39,
+      "end": 40,
+      "summary": "光武帝诏州郡检核垦田顷亩、户口年纪及长吏阿枉，随后多名官员因度田不实获罪，地方大姓与群盗又出现反抗。",
+      "detail": "度田旨在核查土地、户口与官吏行为，实际执行却伴随虚报、扰民和地方冲突。《东观记》所述聚人遮道啼呼与光武纪的安置措施应一起阅读，不能只写成一次成功人口普查。",
+      "locations": [
+        "luoyang"
+      ],
+      "people": [
+        "liu-xiu"
+      ],
+      "topics": [
+        "政治制度",
+        "社会经济",
+        "日常生活"
+      ],
+      "sources": [
+        "houhanshu-1b"
+      ]
+    },
+    {
+      "id": "white-tiger-hall",
+      "title": "白虎观会议与五经同异讲议",
+      "dateLabel": "79年（建初四年十一月）",
+      "start": 79,
+      "end": 79,
+      "summary": "章帝诏太常、博士、议郎、诸儒等会白虎观，讲议五经同异，皇帝亲临称制并形成白虎议奏。",
+      "detail": "《章帝纪》提供建初四年纪年，《儒林传》以“连月乃罢”概述学术活动。后世《白虎通》的编纂、传承与本条会议相关，但不把今本全部文字直接当作79年逐字记录。",
+      "locations": [
+        "luoyang"
+      ],
+      "people": [],
+      "topics": [
+        "思想文学",
+        "科技文化",
+        "政治制度"
+      ],
+      "sources": [
+        "houhanshu-3",
+        "houhanshu-79a"
+      ]
+    },
+    {
+      "id": "xiping-stone-classics",
+      "title": "熹平石经与太学文字校定",
+      "dateLabel": "175年奏请并刊刻（熹平四年；后续立碑）",
+      "start": 175,
+      "end": 183,
+      "summary": "蔡邕等因经籍文字多谬奏求正定，获准后书丹刻碑并立太学门外；《儒林传》称以古文、篆、隶三体相参检，供学者取则。",
+      "detail": "石经体现官方校经、书法与知识传播的结合。175年是奏请与开工的关键节点，不把全部刻立过程强行压成同日，也不以“车乘日千馀两”作精确交通统计。",
+      "locations": [
+        "luoyang"
+      ],
+      "people": [],
+      "topics": [
+        "科技文化",
+        "思想文学",
+        "日常生活"
+      ],
+      "sources": [
+        "houhanshu-60b",
+        "houhanshu-79a",
+        "houhanshu-8"
+      ]
+    },
+    {
+      "id": "partisan-prohibitions",
+      "title": "两次党锢之祸与士人网络受禁",
+      "dateLabel": "166—184年（166、169年为重点；184年赦党人）",
+      "start": 166,
+      "end": 184,
+      "summary": "桓帝、灵帝时期，李膺等士人被指为党人，两次大规模下狱、处死与禁锢扩展至门生故吏和亲属；黄巾起事后朝廷才大赦党人。",
+      "detail": "“党”既涉及清议、太学和官宦网络，也涉及宦官控制司法与政治指控。《党锢列传》道德褒扬鲜明，人物对话和“天下善士”等评价应与帝纪诏令区分。",
+      "locations": [
+        "luoyang"
+      ],
+      "people": [],
+      "topics": [
+        "政治制度",
+        "思想文学",
+        "日常生活"
+      ],
+      "sources": [
+        "houhanshu-7",
+        "houhanshu-8",
+        "houhanshu-67",
+        "houhanshu-71",
+        "houhanshu-72"
+      ],
+      "background": "桓帝后期，太学清议、地方士人和朝中官员形成复杂交游网络，与宦官及其依附者冲突加深。牢脩等告发使“结党”成为可用司法手段处理的政治罪名。",
+      "causes": [
+        {
+          "title": "清议与官宦交游的政治化",
+          "detail": "李膺等士人以品评和交游形成影响力，宦官方面则以钩党指控反击；这不是现代政党制度。",
+          "sources": [
+            "houhanshu-67"
+          ]
+        },
+        {
+          "title": "告发、司法与宫廷权力结合",
+          "detail": "牢脩告发、侯览等推动有司奏案，使私人怨隙和政治冲突转化为下狱、处死与禁锢。",
+          "sources": [
+            "houhanshu-7",
+            "houhanshu-8",
+            "houhanshu-67"
+          ]
+        }
+      ],
+      "process": [
+        {
+          "dateLabel": "166年（延熹九年）",
+          "title": "第一次党锢",
+          "detail": "李膺等二百余人被诬为党人并下狱，太尉陈蕃等争救；本包不把二百余人当作完整受害总数。",
+          "locations": [
+            "luoyang"
+          ],
+          "sources": [
+            "houhanshu-7",
+            "houhanshu-67"
+          ]
+        },
+        {
+          "dateLabel": "167年六月（永康元年）",
+          "title": "大赦并解除当次党锢",
+          "detail": "桓帝大赦、悉除党锢并改元永康，党人得以释放，但政治冲突并未消失。",
+          "locations": [
+            "luoyang"
+          ],
+          "sources": [
+            "houhanshu-7",
+            "houhanshu-67"
+          ]
+        },
+        {
+          "dateLabel": "169年十月（建宁二年）",
+          "title": "第二次党锢扩大",
+          "detail": "侯览等指使有司奏杜密、李膺等为钩党，多人下狱或死亡，家属被徙，州郡继续大举钩党。",
+          "locations": [
+            "luoyang"
+          ],
+          "sources": [
+            "houhanshu-8",
+            "houhanshu-67"
+          ]
+        },
+        {
+          "dateLabel": "176年（熹平五年）",
+          "title": "禁锢扩及门生故吏与亲属",
+          "detail": "曹鸾上书为党人申讼被杀，朝廷又诏考党人门生故吏、父子兄弟，在位者免官禁锢并及五属。",
+          "locations": [
+            "luoyang"
+          ],
+          "sources": [
+            "houhanshu-67"
+          ]
+        },
+        {
+          "dateLabel": "184年（中平元年）",
+          "title": "黄巾起事后赦党人",
+          "detail": "吕强以党锢积怨、可能与张角相合为由进言，灵帝大赦党人、让被徙者归故郡。",
+          "locations": [
+            "luoyang"
+          ],
+          "sources": [
+            "houhanshu-8",
+            "houhanshu-67",
+            "houhanshu-71"
+          ]
+        }
+      ],
+      "turningPoints": [
+        {
+          "dateLabel": "169年",
+          "title": "从一次下狱到大规模政治清洗",
+          "detail": "第二次党锢使更多士人、家属和交游者受害，禁锢成为长期政治工具。",
+          "locations": [
+            "luoyang"
+          ],
+          "sources": [
+            "houhanshu-8",
+            "houhanshu-67"
+          ]
+        },
+        {
+          "dateLabel": "184年",
+          "title": "战争压力下解除党禁",
+          "detail": "黄巾起事改变朝廷安全判断，解除党禁成为缓和内部矛盾、动员人才的措施。",
+          "locations": [
+            "luoyang"
+          ],
+          "sources": [
+            "houhanshu-8",
+            "houhanshu-67"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "title": "士人大量死徙废禁",
+          "detail": "李膺、杜密、范滂等死亡，其他人员被流放、禁锢或逃亡，具体总数依史传叙述而不作精确统计。",
+          "sources": [
+            "houhanshu-67",
+            "houhanshu-8"
+          ]
+        },
+        {
+          "title": "交游与亲属受到连带影响",
+          "detail": "门生故吏、父子兄弟和更广亲属关系被纳入禁锢，士人网络遭受长期破坏。",
+          "sources": [
+            "houhanshu-67"
+          ]
+        },
+        {
+          "title": "184年获赦不等于政治复原",
+          "detail": "党人被赦后，汉末战争与权力分裂已加深，不能把赦令写成士人政治立即恢复。",
+          "sources": [
+            "houhanshu-67",
+            "houhanshu-72"
+          ]
+        }
+      ],
+      "longTermImpact": "党锢之祸塑造了后世关于清议、士节与宦官专权的记忆，也反映司法、宫廷与士人网络之间的关系。它是东汉政治危机的重要部分，但不是汉亡的单一原因。",
+      "differentAccounts": [
+        {
+          "title": "《孝桓帝纪》《孝灵帝纪》",
+          "detail": "以诏令、告发、下狱和赦免的月序为主，提供制度与事件年表。",
+          "sources": [
+            "houhanshu-7",
+            "houhanshu-8"
+          ]
+        },
+        {
+          "title": "《党锢列传》",
+          "detail": "以“天下善士”等高度评价党人，详写范滂等道德选择，具有鲜明的褒扬立场。",
+          "sources": [
+            "houhanshu-67"
+          ]
+        },
+        {
+          "title": "吕强的宫廷安全论证",
+          "detail": "《党锢列传》记吕强以党人可能结合张角来劝赦，说明解禁不仅是道德纠正，也是战争下的政治计算。",
+          "sources": [
+            "houhanshu-67"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yellow-turban-uprising",
+      "title": "黄巾起义与汉末军事化",
+      "dateLabel": "184年（中平元年；余部与后续战争越出本年）",
+      "start": 184,
+      "end": 184,
+      "summary": "张角以太平道组织三十六方，计划泄露后提前起事。朝廷赦党人并调兵镇压，长社、广宗、下曲阳等战事后张氏兄弟失败，但余部和地方军事化持续。",
+      "detail": "《后汉书》以“贼”“妖巫”等称呼叙述，带有官方立场；兵力与斩首数字不作统计事实。184年的主要战事失败不等于各地黄巾及相关武装同时消失。",
+      "locations": [
+        "julu",
+        "luoyang",
+        "changshe",
+        "guangzong",
+        "xiaquyang"
+      ],
+      "people": [
+        "cao-cao"
+      ],
+      "topics": [
+        "战争外交",
+        "政治制度",
+        "社会经济",
+        "思想文学",
+        "日常生活"
+      ],
+      "sources": [
+        "houhanshu-8",
+        "houhanshu-71",
+        "houhanshu-72",
+        "houhanshu-67"
+      ],
+      "background": "张角以符水、首过等方式聚集弟子，设置三十六方并约定甲子起事。党锢与宫廷冲突削弱政治整合，但黄巾动员不能被简化为单一阶层或单一灾荒的自然结果。",
+      "causes": [
+        {
+          "title": "太平道的组织与传播",
+          "detail": "《皇甫嵩传》记张角以疗病、弟子传播和三十六方组织建立跨郡国网络，是迅速动员的重要条件。",
+          "sources": [
+            "houhanshu-71"
+          ]
+        },
+        {
+          "title": "政治冲突与地方治理危机",
+          "detail": "党锢、宦官与地方行政问题构成背景；吕强关于党人可能相合的进言显示朝廷对多重矛盾叠加的担忧。",
+          "sources": [
+            "houhanshu-67",
+            "houhanshu-8"
+          ]
+        },
+        {
+          "title": "计划泄露促使提前行动",
+          "detail": "唐周告发、马元义被捕后，张角等知道事已泄露，昼夜通知诸方同时起事。",
+          "sources": [
+            "houhanshu-71"
+          ]
+        }
+      ],
+      "process": [
+        {
+          "dateLabel": "184年春以前至二月",
+          "title": "计划泄露与三十六方同起",
+          "detail": "张角原定约期起事，马元义事发后被处死，朝廷搜捕相关者；张角等遂提前以黄巾为标志同时起兵。",
+          "locations": [
+            "julu",
+            "luoyang"
+          ],
+          "sources": [
+            "houhanshu-71",
+            "houhanshu-8"
+          ]
+        },
+        {
+          "dateLabel": "184年三月",
+          "title": "朝廷设防、赦党人与分路出兵",
+          "detail": "灵帝置八关都尉、赦党人，派卢植讨张角，皇甫嵩、朱儁讨颍川黄巾，显示战事迅速影响中央决策。",
+          "locations": [
+            "luoyang"
+          ],
+          "sources": [
+            "houhanshu-8",
+            "houhanshu-67",
+            "houhanshu-71"
+          ]
+        },
+        {
+          "dateLabel": "184年五月",
+          "title": "长社战事",
+          "detail": "朱儁初败后，皇甫嵩在长社以火攻等战术反击波才；曹操率兵到达后与皇甫嵩、朱儁合兵作战。",
+          "locations": [
+            "changshe"
+          ],
+          "sources": [
+            "houhanshu-8",
+            "houhanshu-71"
+          ]
+        },
+        {
+          "dateLabel": "184年十月至十一月",
+          "title": "广宗、下曲阳战事",
+          "detail": "皇甫嵩在广宗击败张梁，传称张角此前已病死；十一月又在下曲阳击败张宝。原文大量首级数字不作统计事实。",
+          "locations": [
+            "guangzong",
+            "xiaquyang"
+          ],
+          "sources": [
+            "houhanshu-8",
+            "houhanshu-71"
+          ]
+        },
+        {
+          "dateLabel": "184年以后（后续，不与同年平定混写）",
+          "title": "余部与地方武装持续",
+          "detail": "《董卓列传》记黄巾余党和白波等活动，说明张氏兄弟失败后仍有相关武装和地方战争。",
+          "locations": [
+            "luoyang"
+          ],
+          "sources": [
+            "houhanshu-72"
+          ]
+        }
+      ],
+      "turningPoints": [
+        {
+          "dateLabel": "184年春",
+          "title": "秘密组织转为公开大规模战争",
+          "detail": "告发迫使张角提前行动，朝廷则从搜捕转为全国军事动员。",
+          "locations": [
+            "julu",
+            "luoyang"
+          ],
+          "sources": [
+            "houhanshu-71",
+            "houhanshu-8"
+          ]
+        },
+        {
+          "dateLabel": "184年五月",
+          "title": "长社反击改变颍川战局",
+          "detail": "皇甫嵩、朱儁与曹操等合兵击败波才，为随后官军连续行动打开局面。",
+          "locations": [
+            "changshe"
+          ],
+          "sources": [
+            "houhanshu-71"
+          ]
+        },
+        {
+          "dateLabel": "184年十月至十一月",
+          "title": "张氏兄弟军事失败",
+          "detail": "广宗、下曲阳战事标志黄巾主要领导和军事行动受挫，但不是所有余部的终点。",
+          "locations": [
+            "guangzong",
+            "xiaquyang"
+          ],
+          "sources": [
+            "houhanshu-8",
+            "houhanshu-71"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "title": "张角兄弟及主要部队失败",
+          "detail": "张角病死，张梁、张宝败亡，官军取得广宗、下曲阳等地胜利。",
+          "sources": [
+            "houhanshu-8",
+            "houhanshu-71"
+          ]
+        },
+        {
+          "title": "朝廷内部政策被迫调整",
+          "detail": "大赦党人、征发军队和配置关防，反映中央在危机中同时调整人事与军事政策。",
+          "sources": [
+            "houhanshu-8",
+            "houhanshu-67"
+          ]
+        },
+        {
+          "title": "余部与地方军事化延续",
+          "detail": "白波等后续武装及各地军事行动继续，地方将领与州郡权力的重要性上升。",
+          "sources": [
+            "houhanshu-72"
+          ]
+        }
+      ],
+      "longTermImpact": "黄巾起义加速东汉军事动员和地方权力重组，成为理解汉末分裂的重要背景；但董卓入京、州郡割据与军阀竞争还有各自过程，不能写成184年自动导致三国形成。",
+      "differentAccounts": [
+        {
+          "title": "《孝灵帝纪》",
+          "detail": "以官方纪年和“反叛”“贼”等语言列出月日、关防、赦免与主要战事，体现朝廷立场。",
+          "sources": [
+            "houhanshu-8"
+          ]
+        },
+        {
+          "title": "《皇甫嵩朱儁列传》",
+          "detail": "详写太平道组织、皇甫嵩战术和张氏兄弟败亡，同时包含夸大的兵力与斩首叙事，应谨慎使用数字。",
+          "sources": [
+            "houhanshu-71"
+          ]
+        },
+        {
+          "title": "《董卓列传》的后续视角",
+          "detail": "以白波等黄巾余党说明184年以后仍有相关武装，修正“同年彻底平定”的简单印象。",
+          "sources": [
+            "houhanshu-72"
+          ]
+        }
       ]
     }
   ],
@@ -782,6 +1501,101 @@
       "url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%BF%97/%E5%8D%B701",
       "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
       "note": "曹操沛国谯人、196年都许及建安二十五年崩于洛阳年六十六；用于东汉末年与魏建立的区分。"
+    },
+    {
+      "id": "houhanshu-1b",
+      "title": "《后汉书》卷一下·光武帝纪（维基文库点校本）",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B71%E4%B8%8B",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "建武后期统一战争、建武十五年度田、十六年处罚与处置及三十税一。"
+    },
+    {
+      "id": "houhanshu-13",
+      "title": "《后汉书》卷十三·隗嚣公孙述列传",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B713",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "新末至建武时期并立势力、公孙述及成都战事。"
+    },
+    {
+      "id": "houhanshu-3",
+      "title": "《后汉书》卷三·肃宗孝章帝纪",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B73",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "建初四年白虎观讲议五经同异及白虎议奏。"
+    },
+    {
+      "id": "houhanshu-79a",
+      "title": "《后汉书》卷七十九上·儒林列传",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B779%E4%B8%8A",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "太学、白虎观会议与熹平四年石经；传文评价与具体纪年分层。"
+    },
+    {
+      "id": "houhanshu-7",
+      "title": "《后汉书》卷七·孝桓帝纪",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B77",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "延熹九年李膺等下狱与永康元年大赦党锢。"
+    },
+    {
+      "id": "houhanshu-8",
+      "title": "《后汉书》卷八·孝灵帝纪",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B78",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "建宁二年党锢、中平元年黄巾月序及长社、广宗、下曲阳战事。"
+    },
+    {
+      "id": "houhanshu-67",
+      "title": "《后汉书》卷六十七·党锢列传",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B767",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "两次党锢、熹平五年扩大禁锢与中平元年赦党人；道德评价不作为中立统计。"
+    },
+    {
+      "id": "houhanshu-71",
+      "title": "《后汉书》卷七十一·皇甫嵩朱儁列传",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B771",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "太平道组织、计划泄密、长社、广宗、下曲阳；兵力与斩首数字不作统计事实。"
+    },
+    {
+      "id": "houhanshu-72",
+      "title": "《后汉书》卷七十二·董卓列传",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B772",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "黄巾余部、白波等后续活动与汉末军事化；不写成184年全部战事同时结束。"
+    },
+    {
+      "id": "houhanshu-60b",
+      "title": "《后汉书》卷六十下·蔡邕列传",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B760%E4%B8%8B",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "熹平四年奏求正定经文、书丹刻碑与立太学门外。"
+    }
+  ],
+  "anecdotes": [
+    {
+      "id": "toubi-congrong",
+      "title": "投笔从戎",
+      "aliases": [
+        "投笔",
+        "久事笔研间"
+      ],
+      "origin": "《后汉书》卷四十七·班梁列传：「（班超）尝辍业投笔叹曰：大丈夫无它志略，犹当效傅介子、张骞立功异域，以取封侯，安能久事笔研闲乎？」",
+      "summary": "班超家贫，常为官府抄书供养母亲。一次他停下笔感叹，大丈夫应当像傅介子、张骞那样在西域立功封侯，怎能长久在笔砚之间做事。后来他出使西域，在西域活动三十余年。",
+      "originalMeaning": "扔下笔去从军，指班超放弃文墨生涯投身军功。",
+      "laterMeaning": "比喻文人放弃文墨生涯而投身军旅或其他事业。",
+      "people": [
+        "ban-chao"
+      ],
+      "events": [
+        "ban-chao-western-regions"
+      ],
+      "sources": [
+        "houhanshu-47",
+        "britannica-banchao"
+      ],
+      "certainty": "见于《后汉书》班梁列传，为范晔叙事；班超后代班固、班昭均为史学家，一家文武分途。"
     }
   ]
 }

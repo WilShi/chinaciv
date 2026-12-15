@@ -69,17 +69,83 @@
       ],
       "approximate": true,
       "note": "《后汉书》记樊崇起兵于莒；现代坐标只作县域参照，不标义军营地或行军路线。"
+    },
+    {
+      "id": "xiongnu-region",
+      "name": "匈奴活动区域",
+      "modernName": "今蒙古高原及邻近地区（宽泛区域示意）",
+      "coordinates": [
+        105,
+        46
+      ],
+      "approximate": true,
+      "note": "新朝与匈奴关系的区域参照，不表示固定国界或单于庭精确位置。"
+    },
+    {
+      "id": "lulin",
+      "name": "绿林山",
+      "modernName": "今湖北当阳东北至京山一带（区域示意）",
+      "coordinates": [
+        112.3,
+        31.2
+      ],
+      "approximate": true,
+      "note": "《后汉书》绿林军活动区域参照，不指定营寨位置。"
+    },
+    {
+      "id": "yundu",
+      "name": "云杜",
+      "modernName": "今湖北京山、天门一带（古地对应为区域口径）",
+      "coordinates": [
+        112.9,
+        30.9
+      ],
+      "approximate": true,
+      "note": "《后汉书》记地皇二年云杜战事，坐标只作区域参照。"
+    },
+    {
+      "id": "wancheng",
+      "name": "宛城",
+      "modernName": "今河南南阳一带",
+      "coordinates": [
+        112.53,
+        32.99
+      ],
+      "approximate": true,
+      "note": "更始政权即位、建都相关城市级参照。"
+    },
+    {
+      "id": "luoyang",
+      "name": "洛阳",
+      "modernName": "今河南洛阳一带",
+      "coordinates": [
+        112.45,
+        34.62
+      ],
+      "approximate": true,
+      "note": "更始政权短暂建都及迁都过程的区域参照。"
+    },
+    {
+      "id": "guandong",
+      "name": "关东饥旱与流民区域",
+      "modernName": "今函谷关以东黄河中下游地区（宽泛示意）",
+      "coordinates": [
+        114,
+        35.5
+      ],
+      "approximate": true,
+      "note": "对应《汉书》关东饥旱、青徐流民等综述，不画灾区固定边界。"
     }
   ],
   "events": [
     {
       "id": "xin-founded",
-      "title": "王莽建立新朝",
-      "dateLabel": "9年（通行公元纪年）",
-      "start": 9,
+      "title": "王莽居摄、即真与新朝建立",
+      "dateLabel": "6—9年（居摄至建国；9年正式改国号）",
+      "start": 6,
       "end": 9,
-      "summary": "王莽即真天子位，定国号为新，并进行正朔、服色等制度变更。",
-      "detail": "《汉书·王莽传》保存“御王冠，即真天子位，定有天下之号曰新”的诏令叙述，Britannica给出9年1月10日。本包只保留可互核的公元年，不自行把汉代朔日和干支换算成具体公历日。",
+      "summary": "王莽在平帝以后逐步掌握朝政，6年称假皇帝，8年改初始并借金匮符命推进即真，9年建国元年正式去汉号、定国号为新。",
+      "detail": "《汉书》以“居摄”“假皇帝”“即真”区分不同阶段。新朝建立不是9年某日突然完成的全部权力转移，而是多年宫廷政治、符命与官制安排的结果。",
       "locations": [
         "changan"
       ],
@@ -88,7 +154,153 @@
       ],
       "sources": [
         "hanshu-99a",
-        "britannica-wangmang"
+        "britannica-wangmang",
+        "hanshu-99m",
+        "hanshu-24",
+        "hanshu-94b"
+      ],
+      "topics": [
+        "政治制度",
+        "思想文学"
+      ],
+      "background": "西汉末帝位继承与辅政结构为王莽扩张权力提供条件。《王莽传》把摄政、符命和即真连续叙述，同时带有东汉史家对“篡位”的评价立场。",
+      "causes": [
+        {
+          "title": "幼主与摄政结构",
+          "detail": "平帝以后继承格局使太皇太后、辅政大臣与宫廷诏令成为权力运作关键，王莽由此推进居摄。",
+          "sources": [
+            "hanshu-99a"
+          ]
+        },
+        {
+          "title": "符命提供合法性语言",
+          "detail": "哀章金匮等符命把王莽即真写成天命转移，是建国叙事的重要工具，不是独立超自然证据。",
+          "sources": [
+            "hanshu-99a"
+          ]
+        },
+        {
+          "title": "官僚集团的配合与封拜",
+          "detail": "建国元年对四辅、三公、四将的安排显示新朝依靠既有官僚网络建构新秩序。",
+          "sources": [
+            "hanshu-99m"
+          ]
+        }
+      ],
+      "process": [
+        {
+          "dateLabel": "6年（居摄元年）",
+          "title": "称假皇帝、居摄",
+          "detail": "王莽在摄政框架下称假皇帝，Britannica 亦以6年代理皇帝概括这一阶段。",
+          "locations": [
+            "changan"
+          ],
+          "sources": [
+            "hanshu-99a",
+            "britannica-wangmang"
+          ]
+        },
+        {
+          "dateLabel": "8年（居摄三年改初始元年）",
+          "title": "改元初始并扩大符命动员",
+          "detail": "王莽奏请改初始元年，诏令不再称“摄”；随后哀章献金匮，符命成为即真依据。",
+          "locations": [
+            "changan"
+          ],
+          "sources": [
+            "hanshu-99a"
+          ]
+        },
+        {
+          "dateLabel": "8年（初始元年戊辰）",
+          "title": "拜受金匮并宣布即真",
+          "detail": "王莽到高庙拜受金匮，回未央宫前殿宣布“即真天子位”“定有天下之号曰新”。",
+          "locations": [
+            "changan"
+          ],
+          "sources": [
+            "hanshu-99a"
+          ]
+        },
+        {
+          "dateLabel": "9年（建国元年正月朔）",
+          "title": "去汉号与安排新朝秩序",
+          "detail": "王莽奉皇太后玺韍、去汉号，封孺子婴为定安公，并按金匮与官制方案封拜四辅、三公、四将。",
+          "locations": [
+            "changan"
+          ],
+          "sources": [
+            "hanshu-99m"
+          ]
+        }
+      ],
+      "turningPoints": [
+        {
+          "dateLabel": "6年",
+          "title": "从辅政到假皇帝",
+          "detail": "居摄使王莽获得近似皇帝的礼仪与决策位置，但仍保留将来归政的宣示。",
+          "locations": [
+            "changan"
+          ],
+          "sources": [
+            "hanshu-99a"
+          ]
+        },
+        {
+          "dateLabel": "9年",
+          "title": "从摄政到正式改国号",
+          "detail": "建国元年去汉号使政治身份发生正式变化，汉朝宗室与百官被纳入新朝安排。",
+          "locations": [
+            "changan"
+          ],
+          "sources": [
+            "hanshu-99m"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "title": "新朝建立",
+          "detail": "国号定为新，王莽成为皇帝，通行纪年列9—23年。",
+          "sources": [
+            "hanshu-99a",
+            "britannica-wangmang"
+          ]
+        },
+        {
+          "title": "汉帝被改封",
+          "detail": "孺子婴被封为定安公，汉宗庙、服色和正朔等被重新安排。",
+          "sources": [
+            "hanshu-99m"
+          ]
+        },
+        {
+          "title": "改革与外部关系变化接踵而来",
+          "detail": "王田、币制、六筦及匈奴印玺称号变化在随后数年展开，不能都归入建国当日。",
+          "sources": [
+            "hanshu-99m",
+            "hanshu-24",
+            "hanshu-94b"
+          ]
+        }
+      ],
+      "longTermImpact": "新朝以复古、符命和制度改名重塑政治合法性，但9—23年的统治也说明建国仪式与有效治理并非同一问题。其居摄—即真过程成为研究王朝更替与合法性建构的重要案例。",
+      "differentAccounts": [
+        {
+          "title": "《汉书·王莽传》",
+          "detail": "以东汉史家的汉室立场详写符命、居摄和“篡位”，信息丰富但评价倾向鲜明。",
+          "sources": [
+            "hanshu-99a",
+            "hanshu-99m"
+          ]
+        },
+        {
+          "title": "Britannica现代传记",
+          "detail": "以6年代理皇帝、9年称帝概括过程，并提示传统史料的偏向；本包不采用页面自动问答扩写细节。",
+          "sources": [
+            "britannica-wangmang"
+          ]
+        }
       ]
     },
     {
@@ -107,6 +319,10 @@
       ],
       "sources": [
         "houhanshu-1a"
+      ],
+      "topics": [
+        "战争外交",
+        "政治制度"
       ]
     },
     {
@@ -128,6 +344,10 @@
         "hanshu-99b",
         "houhanshu-1a",
         "britannica-han-transition"
+      ],
+      "topics": [
+        "政治制度",
+        "战争外交"
       ]
     },
     {
@@ -150,6 +370,10 @@
         "hanshu-36",
         "hanshu-87b",
         "houhanshu-28a"
+      ],
+      "topics": [
+        "思想文学",
+        "科技文化"
       ]
     },
     {
@@ -168,6 +392,310 @@
         "fan-chong"
       ],
       "sources": [
+        "hanshu-99b",
+        "houhanshu-11"
+      ],
+      "topics": [
+        "战争外交",
+        "社会经济",
+        "日常生活"
+      ]
+    },
+    {
+      "id": "wang-mang-reforms",
+      "title": "王莽改制：王田、币制与六筦",
+      "dateLabel": "9—17年（始建国元年至天凤四年；含相对纪年节点）",
+      "start": 9,
+      "end": 17,
+      "summary": "王莽以经典与古制为语言推行王田私属、宝货、五均赊贷和六筦，试图调整土地、奴婢、货币与市场管理；政策反复和刑罚执行引发广泛社会代价。",
+      "detail": "改革目标与执行结果必须分开。王田私属禁令后来放宽，货币多次变动，六筦在天凤四年又被重申；《食货志》的批评也不能简化成所有民众在同一年同一处境。",
+      "locations": [
+        "changan"
+      ],
+      "people": [
+        "wang-mang",
+        "liu-xin"
+      ],
+      "topics": [
+        "政治制度",
+        "社会经济",
+        "日常生活",
+        "思想文学"
+      ],
+      "sources": [
+        "hanshu-99m",
+        "hanshu-99b",
+        "hanshu-24",
+        "britannica-wangmang"
+      ],
+      "background": "新朝继承西汉财政、土地兼并和奴婢问题。王莽以《周礼》等经典为制度语言，试图同时改变土地身份、货币和官府对市场、山泽资源的控制。",
+      "causes": [
+        {
+          "title": "土地兼并与贫富分化",
+          "detail": "王莽诏令以豪民侵陵、贫民难以自存说明王田改革理由；这是政策制定者的问题陈述，需与实际土地关系研究区分。",
+          "sources": [
+            "hanshu-99m",
+            "hanshu-24"
+          ]
+        },
+        {
+          "title": "以复古制度化国家管理",
+          "detail": "刘歆等以周代泉府、五均为依据，推动赊贷、五均与诸斡，体现以经典支持现实政策的思路。",
+          "sources": [
+            "hanshu-24"
+          ]
+        },
+        {
+          "title": "财政与物资控制需求",
+          "detail": "六筦把酒、盐铁、铸钱、山泽资源、市官赊贷等纳入官府管理，兼具财政和社会控制目标。",
+          "sources": [
+            "hanshu-99m"
+          ]
+        }
+      ],
+      "process": [
+        {
+          "dateLabel": "9年（始建国元年）",
+          "title": "王田、私属与货币改制",
+          "detail": "诏令天下田称王田、奴婢称私属并禁止买卖，同时新朝继续变动货币；田宅奴婢买卖与铸钱禁令使许多人抵罪。",
+          "locations": [
+            "changan"
+          ],
+          "sources": [
+            "hanshu-99m",
+            "hanshu-24"
+          ]
+        },
+        {
+          "dateLabel": "10年（始建国二年）",
+          "title": "初设六筦",
+          "detail": "官府管理酤酒、盐铁器、铸钱和山泽资源征税，市官负责收贱卖贵、赊贷，形成多领域管制。",
+          "locations": [
+            "changan"
+          ],
+          "sources": [
+            "hanshu-99m"
+          ]
+        },
+        {
+          "dateLabel": "王田令实施后三年（《食货志》相对纪年）",
+          "title": "放宽王田与私属买卖禁令",
+          "detail": "《食货志》记王莽因民愁，允许王田、私属买卖而勿拘以法；本条保留相对纪年，不把它强写为无争议的单一月份。",
+          "locations": [
+            "changan"
+          ],
+          "sources": [
+            "hanshu-24"
+          ]
+        },
+        {
+          "dateLabel": "五均、赊贷推行期间（《食货志》综述）",
+          "title": "长安及五都设五均官",
+          "detail": "长安和洛阳、邯郸、临淄、宛、成都设官，管理市平、赊贷与多类工商征税；文本同时记录制度逻辑和扩张性的财政征收。",
+          "locations": [
+            "changan"
+          ],
+          "sources": [
+            "hanshu-24"
+          ]
+        },
+        {
+          "dateLabel": "17年（天凤四年）",
+          "title": "复明六筦并加重禁令",
+          "detail": "《王莽传》记再次申明六筦，每一筦设科条防禁，吏民抵罪者增多，随后又见各地起事。",
+          "locations": [
+            "changan"
+          ],
+          "sources": [
+            "hanshu-99b"
+          ]
+        }
+      ],
+      "turningPoints": [
+        {
+          "dateLabel": "9年",
+          "title": "土地与身份禁令制度化",
+          "detail": "王田私属把改革目标直接转化为强制性禁令，影响土地、奴婢交易和司法。",
+          "locations": [
+            "changan"
+          ],
+          "sources": [
+            "hanshu-99m"
+          ]
+        },
+        {
+          "dateLabel": "王田令后三年",
+          "title": "关键禁令被迫放宽",
+          "detail": "允许王田、私属重新买卖，显示原政策难以按诏令持续执行。",
+          "locations": [
+            "changan"
+          ],
+          "sources": [
+            "hanshu-24"
+          ]
+        },
+        {
+          "dateLabel": "17年",
+          "title": "六筦重申与社会冲突加剧",
+          "detail": "管制没有退出反而被重申，史传把它与吏民抵罪、盗贼并起相联系。",
+          "locations": [
+            "changan"
+          ],
+          "sources": [
+            "hanshu-99b"
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "title": "土地与奴婢禁令出现退让",
+          "detail": "后三年放宽买卖禁令，说明王田私属没有按最初形式稳定维持。",
+          "sources": [
+            "hanshu-24"
+          ]
+        },
+        {
+          "title": "货币与交易秩序受到扰动",
+          "detail": "《食货志》记多次币制变化、民间仍用五铢及农商失业，不能把宝货制度写成统一高效的货币体系。",
+          "sources": [
+            "hanshu-24",
+            "hanshu-99m"
+          ]
+        },
+        {
+          "title": "社会不满与起事扩大",
+          "detail": "《王莽传》把繁苛禁令、赋税、灾荒和各地起事交织叙述；新亡是多因素结果，不能仅归因某一项改革。",
+          "sources": [
+            "hanshu-99b",
+            "hanshu-24"
+          ]
+        }
+      ],
+      "longTermImpact": "王莽改制成为讨论国家干预、土地与奴婢制度、货币信用和复古政治的重要案例。其历史意义既在大规模制度实验，也在政策反复、执行成本与史料批评之间的张力。",
+      "differentAccounts": [
+        {
+          "title": "王莽诏令的自我说明",
+          "detail": "以井田、周礼和抑兼并解释改革正当性，属于政策目标与合法性语言。",
+          "sources": [
+            "hanshu-99m",
+            "hanshu-24"
+          ]
+        },
+        {
+          "title": "《食货志》的后世评价",
+          "detail": "强调制度失中、官民俱竭与农商失业，对新朝经济政策持强烈批评。",
+          "sources": [
+            "hanshu-24"
+          ]
+        },
+        {
+          "title": "Britannica现代概述",
+          "detail": "把王莽称为改革者并概括改革最终失败，可作为入口，但具体次序仍以《王莽传》《食货志》核对。",
+          "sources": [
+            "britannica-wangmang"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lulin-uprising",
+      "title": "绿林军兴起与分兵",
+      "dateLabel": "17—22年（天凤四年至地皇三年）",
+      "start": 17,
+      "end": 22,
+      "summary": "王匡、王凤等在南方饥馑背景下聚集绿林，地皇二年击败荆州军，地皇三年因疾疫分散为下江兵、新市兵等，成为反新力量的重要来源。",
+      "detail": "《汉书》《后汉书》对具体群体的称呼和人数不尽一致，本包不采用史传人数作统计。绿林军不是一开始就拥有统一皇帝和稳定政权的单一军队。",
+      "locations": [
+        "lulin",
+        "yundu"
+      ],
+      "people": [
+        "liu-xuan"
+      ],
+      "topics": [
+        "战争外交",
+        "社会经济",
+        "日常生活"
+      ],
+      "sources": [
+        "hanshu-99b",
+        "houhanshu-11"
+      ]
+    },
+    {
+      "id": "gengshi-regime",
+      "title": "刘玄更始政权的建立与失败",
+      "dateLabel": "23—25年（更始元年至三年）",
+      "start": 23,
+      "end": 25,
+      "summary": "反新诸将拥立刘玄为帝、建元更始，先后以宛城、洛阳、长安为政治中心；新亡后内部纷争与赤眉入关最终导致更始政权失败。",
+      "detail": "23年新亡后更始政权仍延续至25年，不能把23—25写成历史空白。刘玄与刘秀、刘縯及赤眉的关系按《后汉书》呈现，不以“东汉已在23年建立”覆盖并立格局。",
+      "locations": [
+        "wancheng",
+        "luoyang",
+        "changan"
+      ],
+      "people": [
+        "liu-xuan",
+        "liu-xiu",
+        "fan-chong"
+      ],
+      "topics": [
+        "政治制度",
+        "战争外交"
+      ],
+      "sources": [
+        "houhanshu-11",
+        "hanshu-99b",
+        "britannica-han-transition"
+      ]
+    },
+    {
+      "id": "xin-xiongnu-relations",
+      "title": "新朝与匈奴关系恶化",
+      "dateLabel": "9—23年（新朝时期，重点为改印称号与北边征兵）",
+      "start": 9,
+      "end": 23,
+      "summary": "新朝更换匈奴单于印玺、改称单于并干预继承，旧有关系恶化，边郡冲突与大规模征兵转运又加重内地负担。",
+      "detail": "《匈奴传》保存严尤对兵粮、气候、转运等困难的谏议，可用来分析战争成本；史传中的“三十万众”等数字不作现代统计，也不把冲突写成单一民族之间的固定对立。",
+      "locations": [
+        "changan",
+        "xiongnu-region"
+      ],
+      "people": [
+        "wang-mang"
+      ],
+      "topics": [
+        "战争外交",
+        "对外交流",
+        "社会经济"
+      ],
+      "sources": [
+        "hanshu-94b",
+        "hanshu-99m"
+      ]
+    },
+    {
+      "id": "xin-famine-migration",
+      "title": "新末饥旱、流民与救济失灵",
+      "dateLabel": "天凤至地皇年间（14—23年；《汉书》综合叙事）",
+      "start": 14,
+      "end": 23,
+      "summary": "《食货志》《王莽传》记关东多年饥旱、粮价上涨、人口流亡及开仓赈贷，官吏侵吞和不当措施又使救济失效。",
+      "detail": "灾荒、制度禁令、战争征发和官吏行为共同影响民生，不能只用“自然灾害导致新亡”解释。流民入关人数、饥死比例等史传数字不转作精确统计，也不绘制固定灾区边界。",
+      "locations": [
+        "guandong",
+        "changan"
+      ],
+      "people": [
+        "wang-mang"
+      ],
+      "topics": [
+        "社会经济",
+        "日常生活"
+      ],
+      "sources": [
+        "hanshu-24",
         "hanshu-99b",
         "houhanshu-11"
       ]
@@ -456,6 +984,27 @@
       "url": "https://zh.wikisource.org/wiki/%E5%BE%8C%E6%BC%A2%E6%9B%B8_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B711",
       "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
       "note": "刘玄更始政权与结局、樊崇莒县起兵和赤眉军活动；后续延伸至27年。"
+    },
+    {
+      "id": "hanshu-99m",
+      "title": "《汉书》卷九十九中·王莽传",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7099%E4%B8%AD",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "建国元年去汉号、王田私属、二年六筦、匈奴关系与官制变动。"
+    },
+    {
+      "id": "hanshu-24",
+      "title": "《汉书》卷二十四·食货志（上及合卷点校本）",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7024%E4%B8%8A",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "王田私属后三年放宽、五均赊贷、宝货、饥馑与流民；重定向至合卷。"
+    },
+    {
+      "id": "hanshu-94b",
+      "title": "《汉书》卷九十四下·匈奴传",
+      "url": "https://zh.wikisource.org/wiki/%E6%BC%A2%E6%9B%B8/%E5%8D%B7094%E4%B8%8B",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅摘核、转述并链接",
+      "note": "新朝改匈奴印玺称号、边郡冲突、军事转运困难与严尤谏议。"
     }
   ]
 }

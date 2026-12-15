@@ -48,17 +48,183 @@
       ],
       "approximate": true,
       "note": "鲁迅与近现代文化、出版和城市历史相关地点。"
+    },
+    {
+      "id": "wuchang",
+      "name": "武昌",
+      "modernName": "今湖北武汉武昌",
+      "coordinates": [
+        114.31,
+        30.55
+      ],
+      "approximate": true,
+      "note": "1911 年 10 月起义相关地点；现代坐标仅作参照。"
+    },
+    {
+      "id": "jiaxing",
+      "name": "嘉兴南湖",
+      "modernName": "今浙江嘉兴南湖",
+      "coordinates": [
+        120.75,
+        30.75
+      ],
+      "approximate": true,
+      "note": "1921 年 7 月会议最后一天举行地；现代坐标仅作参照。"
+    },
+    {
+      "id": "paris",
+      "name": "巴黎",
+      "modernName": "法国巴黎",
+      "coordinates": [
+        2.35,
+        48.86
+      ],
+      "approximate": false,
+      "note": "1919 年巴黎和会举办地。"
+    },
+    {
+      "id": "guangzhou",
+      "name": "广州",
+      "modernName": "今广东广州",
+      "coordinates": [
+        113.26,
+        23.13
+      ],
+      "approximate": true,
+      "note": "1924 年国民党一大与 1926 年北伐誓师地点；现代坐标仅作参照。"
+    },
+    {
+      "id": "shenyang",
+      "name": "沈阳（奉天）",
+      "modernName": "今辽宁沈阳",
+      "coordinates": [
+        123.43,
+        41.8
+      ],
+      "approximate": true,
+      "note": "1928 年东北易帜相关地点；现代坐标仅作参照。"
+    },
+    {
+      "id": "xian",
+      "name": "西安",
+      "modernName": "今陕西西安",
+      "coordinates": [
+        108.94,
+        34.34
+      ],
+      "approximate": true,
+      "note": "1936 年西安事变地点；现代坐标仅作参照。"
+    },
+    {
+      "id": "nantong",
+      "name": "南通",
+      "modernName": "今江苏南通",
+      "coordinates": [
+        120.89,
+        32.01
+      ],
+      "approximate": true,
+      "note": "张謇实业所在地；现代坐标仅作参照。"
     }
   ],
   "events": [
     {
-      "id": "xinhai-republic",
-      "title": "辛亥革命与中华民国建立",
-      "dateLabel": "1911—1912 年",
-      "start": 1911,
+      "id": "qing-abdication",
+      "title": "清帝逊位与共和确立",
+      "dateLabel": "1912 年 2 月 12 日",
+      "start": 1912,
       "end": 1912,
-      "summary": "1911 年革命推动清朝灭亡，1912 年中华民国成立。共和制度的建立并不意味着军阀、战争与社会问题立即消失。",
-      "detail": "Britannica 的孙中山年表把革命、临时政府与后续政治斗争分开叙述。教学中不能把“革命成功”写成此后一直和平统一，也不能把复杂政治变化只归功于一个人。",
+      "summary": "1912 年 2 月 12 日，清帝颁布逊位诏书，清朝统治结束；政权交接以《清室优待条件》等文件安排，共和制度在形式上确立。",
+      "detail": "维基文库收录的逊位诏书记载，诏书称“今全国人民心理多倾向共和”，并要求袁世凯全权组织临时共和政府。诏书以隆裕皇太后懿旨形式发布，清帝溥仪退位，清朝至此结束。",
+      "locations": [
+        "beijing"
+      ],
+      "people": [
+        "sun-yat-sen"
+      ],
+      "sources": [
+        "qing-abdication-1912",
+        "sun-revolution-1911"
+      ],
+      "background": "1911 年 10 月武昌起义后各省相继响应，清廷与革命方面在南北之间进行谈判。1912 年 1 月孙中山在南京就任临时大总统，中华民国临时政府成立；北方仍由清廷与袁世凯方面掌握。",
+      "causes": [
+        "武昌起义后各省响应，清廷对多数省份失去控制。",
+        "南北议和就以何种方式结束帝制、建立共和进行谈判。",
+        "袁世凯被清廷授权处理局势，并成为北方实际主持政务者。"
+      ],
+      "process": [
+        {
+          "dateLabel": "1911 年 10 月",
+          "title": "武昌起义",
+          "detail": "武昌起义爆发，各省陆续响应，清廷统治范围迅速缩小。",
+          "locations": [
+            "wuchang"
+          ],
+          "sources": [
+            "sun-revolution-1911"
+          ]
+        },
+        {
+          "dateLabel": "1912 年 1 月",
+          "title": "临时政府在南京成立",
+          "detail": "孙中山在南京就任临时大总统，中华民国临时政府成立。",
+          "locations": [
+            "nanjing"
+          ],
+          "sources": [
+            "sun-yat-sen"
+          ]
+        },
+        {
+          "dateLabel": "1912 年 2 月 12 日",
+          "title": "清帝逊位",
+          "detail": "清帝颁布逊位诏书，清朝结束；诏书授权袁世凯全权组织临时共和政府。",
+          "locations": [
+            "beijing"
+          ],
+          "sources": [
+            "qing-abdication-1912"
+          ]
+        }
+      ],
+      "turningPoints": [
+        "逊位诏书的颁布结束了两千多年的帝制，国家元首产生方式从此改变。",
+        "诏书把组织临时共和政府的权力交给袁世凯，为后续政治格局埋下条件。"
+      ],
+      "outcomes": [
+        "清朝结束，中华民国成为形式上统一全国的共和政权。",
+        "袁世凯取得组织临时共和政府的授权，孙中山随后辞去临时大总统职务。",
+        "《清室优待条件》对退位后清室的待遇作出安排。"
+      ],
+      "longTermImpact": "帝制的结束改变了此后的国家元首产生方式与政治合法性来源；但中央权威的实际基础并未随之稳固，此后进入北洋军阀主导中央政治的时期。",
+      "differentAccounts": [
+        {
+          "label": "诏书原文",
+          "detail": "诏书以“全国人民心理多倾向共和”说明退位理由，并指定袁世凯组织临时共和政府。",
+          "sources": [
+            "qing-abdication-1912"
+          ]
+        },
+        {
+          "label": "革命史叙述",
+          "detail": "革命史叙述强调辛亥革命的作用，并把袁世凯取得政权视为革命成果的转移。",
+          "sources": [
+            "sun-revolution-1911"
+          ]
+        }
+      ],
+      "topics": [
+        "政治制度"
+      ]
+    },
+    {
+      "id": "provisional-constitution",
+      "title": "《中华民国临时约法》",
+      "dateLabel": "1912 年 3 月",
+      "start": 1912,
+      "end": 1912,
+      "summary": "1912 年 3 月，临时参议院通过《中华民国临时约法》，由孙中山在 3 月 11 日公布，规定“中华民国之主权属于国民全体”。",
+      "detail": "临时约法共 7 章 56 条，采三权分立架构，规定人民一律平等并享有人身、言论、出版、集会、结社等自由，并提高国务员副署要求以约束总统权力。",
       "locations": [
         "nanjing"
       ],
@@ -66,26 +232,641 @@
         "sun-yat-sen"
       ],
       "sources": [
-        "sun-yat-sen",
-        "sun-revolution-1911"
+        "linshi-yuefa"
+      ],
+      "background": "临时政府成立后，需以法律形式确定国家政体与人民权利；同时袁世凯即将接任临时大总统，革命派希望以约法限制总统权力。",
+      "causes": [
+        "共和政体确立后需要基本法确认国家主权归属与政府架构。",
+        "孙中山即将让位给袁世凯，革命派希望以内阁制设计约束新总统。",
+        "各省都督府代表会议与临时参议院已在南京建立立法机关。"
+      ],
+      "process": [
+        {
+          "dateLabel": "1912 年 1 月",
+          "title": "临时参议院成立",
+          "detail": "各省都督府代表会议改为临时参议院，作为临时立法机关。",
+          "locations": [
+            "nanjing"
+          ],
+          "sources": [
+            "linshi-gazette"
+          ]
+        },
+        {
+          "dateLabel": "1912 年 3 月 8 日",
+          "title": "临时参议院通过约法",
+          "detail": "临时参议院议决通过《中华民国临时约法》。",
+          "locations": [
+            "nanjing"
+          ],
+          "sources": [
+            "linshi-yuefa"
+          ]
+        },
+        {
+          "dateLabel": "1912 年 3 月 11 日",
+          "title": "临时大总统公布",
+          "detail": "孙中山以临时大总统名义公布《中华民国临时约法》。",
+          "locations": [
+            "nanjing"
+          ],
+          "sources": [
+            "linshi-yuefa"
+          ]
+        }
+      ],
+      "turningPoints": [
+        "约法把国家主权归属写为“国民全体”，这是中国国家观念的重要变化。",
+        "责任内阁制设计针对即将接任的袁世凯，但制度文本与实际政治力量之间已有差距。"
+      ],
+      "outcomes": [
+        "《中华民国临时约法》成为南京临时政府时期具有宪法效力的文件。",
+        "约法确立的权利条款成为此后宪政讨论的法律基础。",
+        "约法未能有效约束袁世凯此后的集权行为，1914 年被《中华民国约法》取代。"
+      ],
+      "longTermImpact": "临时约法是中国历史上第一部资产阶级性质的宪法性文件，其主权在民、权利平等条款对此后的宪法文本有持续影响；它的遭遇也说明宪政的实际运行取决于政治力量的配置。",
+      "differentAccounts": [
+        {
+          "label": "约法文本",
+          "detail": "维基文库收录的约法原文载明主权属于国民全体、人民一律平等、五院制架构等条款。",
+          "sources": [
+            "linshi-yuefa"
+          ]
+        },
+        {
+          "label": "制度史分析",
+          "detail": "研究者通常认为约法的内阁制设计有针对袁世凯的意图，其后的政治发展说明文本约束力有限。",
+          "sources": [
+            "sun-revolution-1911"
+          ]
+        }
+      ],
+      "topics": [
+        "政治制度"
       ]
     },
     {
-      "id": "may-fourth",
+      "id": "may-fourth-movement",
       "title": "五四运动",
-      "dateLabel": "1919 年 5 月 4 日及前后",
+      "dateLabel": "1919 年 5 月—6 月",
       "start": 1919,
       "end": 1919,
-      "summary": "北京学生举行示威，抗议巴黎和会相关决定。五四运动也促进了民族意识、社会改革和新文化传播，不能只记成一个日期。",
-      "detail": "Britannica 记载 1919 年 5 月 4 日来自 13 所学校的 3000 多名学生在北京示威。新文化运动、学生行动和后来政治社会变化互相关联，但不应把不同人物的参与程度写得完全一致。",
+      "summary": "1919 年 5 月 4 日北京学生游行抗议巴黎和会关于山东问题的决定；6 月运动扩展到工人罢工、商人罢市，中国代表最终拒绝在对德和约上签字。",
+      "detail": "5 月 4 日北京 13 所学校三千余名学生在天安门集合游行，要求拒签和约、惩办曹汝霖、章宗祥、陆宗舆；6 月 5 日起上海工人罢工、商人罢市，6 月 28 日中国代表拒绝签字。",
+      "locations": [
+        "beijing",
+        "shanghai",
+        "paris"
+      ],
+      "people": [
+        "lu-xun",
+        "li-dazhao",
+        "chen-duxiu"
+      ],
+      "sources": [
+        "may-fourth",
+        "may-fourth-12371",
+        "may-fourth-hunan"
+      ],
+      "background": "1919 年 1 月巴黎和会召开，中国以战胜国身份要求收回山东权益、废除“二十一条”。4 月下旬和会决定把德国在山东的权益转交日本，引起国内强烈反应。",
+      "causes": [
+        "巴黎和会决定把德国在山东的权益转交日本，中国外交受挫。",
+        "新文化运动以来学生与知识界对国家处境的反思已持续数年。",
+        "北洋政府在山东问题上的外交处理受到舆论批评。"
+      ],
+      "process": [
+        {
+          "dateLabel": "1919 年 5 月 4 日",
+          "title": "北京学生游行",
+          "detail": "13 所学校三千余名学生在天安门集合游行，主张拒签和约并惩办曹汝霖、章宗祥、陆宗舆；军警逮捕学生 32 人。",
+          "locations": [
+            "beijing"
+          ],
+          "sources": [
+            "may-fourth-hunan"
+          ]
+        },
+        {
+          "dateLabel": "1919 年 5 月 5 日起",
+          "title": "全国罢课响应",
+          "detail": "北京学生总罢课并通电全国，各地学生相继罢课。",
+          "locations": [
+            "beijing"
+          ],
+          "sources": [
+            "may-fourth-hunan"
+          ]
+        },
+        {
+          "dateLabel": "1919 年 6 月 5 日起",
+          "title": "工人罢工、商人罢市",
+          "detail": "上海工人罢工支援学生，参加罢工的产业工人有六七万人；商人罢市，多地工人相继罢工。",
+          "locations": [
+            "shanghai"
+          ],
+          "sources": [
+            "may-fourth-hunan"
+          ]
+        },
+        {
+          "dateLabel": "1919 年 6 月 28 日",
+          "title": "拒签和约",
+          "detail": "中国代表拒绝在巴黎和约上签字。",
+          "locations": [
+            "paris"
+          ],
+          "sources": [
+            "may-fourth-hunan"
+          ]
+        }
+      ],
+      "turningPoints": [
+        "6 月初工人罢工与商人罢市使运动从学生扩展到社会多个阶层。",
+        "6 月 28 日拒签和约使山东问题成为此后华盛顿会议继续讨论的议题。"
+      ],
+      "outcomes": [
+        "中国代表拒绝在对德和约上签字。",
+        "曹汝霖、章宗祥、陆宗舆被免职，被捕学生获释。",
+        "新文化运动与马克思主义传播在此后加速。"
+      ],
+      "longTermImpact": "五四运动推动了白话文普及与新文学发展，也促进了马克思主义在中国的传播，为此后的政治与思想发展准备了条件。",
+      "differentAccounts": [
+        {
+          "label": "党史叙述",
+          "detail": "共产党员网文章把五四运动称为以先进青年知识分子为先锋、广大人民群众参加的爱国运动，并强调其思想启蒙意义。",
+          "sources": [
+            "may-fourth-12371"
+          ]
+        },
+        {
+          "label": "逐日过程",
+          "detail": "湖南省工信厅党史大事记按日期列出学生游行、罢课、罢工、罢市与拒签和约等经过。",
+          "sources": [
+            "may-fourth-hunan"
+          ]
+        }
+      ],
+      "topics": [
+        "日常生活",
+        "思想文学"
+      ]
+    },
+    {
+      "id": "ccp-founding",
+      "title": "中国共产党第一次全国代表大会",
+      "dateLabel": "1921 年 7 月",
+      "start": 1921,
+      "end": 1921,
+      "summary": "1921 年 7 月 23 日，中国共产党第一次全国代表大会在上海开幕，最后一天的会议在嘉兴南湖的游船上举行；大会通过党的第一个纲领和决议。",
+      "detail": "共产国际代表与各地早期组织代表共 13 人出席。因会场受到注意，代表转移到嘉兴南湖游船继续会议；1921 年 8 月初大会闭幕。",
+      "locations": [
+        "shanghai",
+        "jiaxing"
+      ],
+      "people": [
+        "mao-zedong",
+        "chen-duxiu",
+        "li-dazhao"
+      ],
+      "sources": [
+        "ccp-first-congress",
+        "ccp-first-congress-2"
+      ],
+      "background": "五四运动后，马克思主义在中国传播加速，各地建立共产党早期组织；共产国际派代表来华协助建党。",
+      "causes": [
+        "五四运动后马克思主义广泛传播，各地出现共产党早期组织。",
+        "共产国际派代表到上海协助召开成立大会。",
+        "陈独秀、李大钊等在新文化运动中形成的联系网络为组织建立提供基础。"
+      ],
+      "process": [
+        {
+          "dateLabel": "1921 年 7 月 23 日",
+          "title": "大会开幕",
+          "detail": "中国共产党第一次全国代表大会在上海法租界望志路 106 号开幕。",
+          "locations": [
+            "shanghai"
+          ],
+          "sources": [
+            "ccp-first-congress-2"
+          ]
+        },
+        {
+          "dateLabel": "1921 年 7 月 30 日前后",
+          "title": "会场受搜查",
+          "detail": "会场受到暗探注意和外国巡捕搜查，会议被迫中断。",
+          "locations": [
+            "shanghai"
+          ],
+          "sources": [
+            "ccp-first-congress-2"
+          ]
+        },
+        {
+          "dateLabel": "1921 年 8 月初",
+          "title": "南湖闭幕",
+          "detail": "代表转移到浙江嘉兴南湖游船上举行最后一天会议，大会闭幕。",
+          "locations": [
+            "jiaxing"
+          ],
+          "sources": [
+            "ccp-first-congress"
+          ]
+        }
+      ],
+      "turningPoints": [
+        "会场搜查促使会议转移，会议最后一天改在嘉兴南湖举行。",
+        "大会通过党的第一个纲领和第一个决议，宣告政党正式成立。"
+      ],
+      "outcomes": [
+        "中国共产党正式成立，形成了中央领导机构。",
+        "大会确定党的名称、纲领与组织原则。"
+      ],
+      "longTermImpact": "中国共产党的成立是 20 世纪中国政治史的重要事件，党在此后数十年间发展为全国性政治力量。",
+      "differentAccounts": [
+        {
+          "label": "会址与闭幕",
+          "detail": "官方叙述把 1921 年 7 月 23 日开幕、嘉兴南湖闭幕作为建党标志；闭幕具体日期存在不同说法。",
+          "sources": [
+            "ccp-first-congress"
+          ]
+        },
+        {
+          "label": "纪念性叙述",
+          "detail": "中央网信办文章以会址与纪念地为线索叙述建党经过，强调其历史意义。",
+          "sources": [
+            "ccp-first-congress-2"
+          ]
+        }
+      ],
+      "topics": [
+        "政治制度",
+        "思想文学"
+      ]
+    },
+    {
+      "id": "kmt-first-congress",
+      "title": "中国国民党第一次全国代表大会",
+      "dateLabel": "1924 年 1 月",
+      "start": 1924,
+      "end": 1924,
+      "summary": "1924 年 1 月 20 日至 30 日，中国国民党第一次全国代表大会在广州举行，确定联俄、联共、扶助农工三大政策，第一次国共合作正式形成。",
+      "detail": "大会由孙中山主持，出席代表 165 人，其中有共产党员参加。大会通过宣言与党章，对三民主义作出新解释，并决定筹建国民政府、创办军事院校。",
+      "locations": [
+        "guangzhou"
+      ],
+      "people": [
+        "sun-yat-sen",
+        "li-dazhao",
+        "chen-duxiu",
+        "mao-zedong"
+      ],
+      "sources": [
+        "kmt-first-congress",
+        "kmt-first-congress-2"
+      ],
+      "background": "孙中山在多次革命受挫后寻求新的革命路径；1923 年发表《孙文越飞宣言》，确定联俄政策，苏联派鲍罗廷等顾问到广州协助改组国民党。中共三大决定共产党员以个人身份加入国民党。",
+      "causes": [
+        "孙中山在陈炯明事件等挫折后寻求苏联援助与新的组织方式。",
+        "1923 年《孙文越飞宣言》为联俄政策提供基础。",
+        "中共三大决定党员以个人身份加入国民党，实现党内合作。"
+      ],
+      "process": [
+        {
+          "dateLabel": "1923 年 1 月",
+          "title": "《孙文越飞宣言》发表",
+          "detail": "孙中山与苏联代表越飞发表联合宣言，确定联俄政策。",
+          "locations": [
+            "shanghai"
+          ],
+          "sources": [
+            "kmt-first-congress-2"
+          ]
+        },
+        {
+          "dateLabel": "1923 年 6 月",
+          "title": "中共三大决定党内合作",
+          "detail": "中国共产党第三次全国代表大会在广州召开，决定共产党员以个人身份加入国民党。",
+          "locations": [
+            "guangzhou"
+          ],
+          "sources": [
+            "kmt-first-congress-2"
+          ]
+        },
+        {
+          "dateLabel": "1924 年 1 月 20—30 日",
+          "title": "国民党一大召开",
+          "detail": "大会通过宣言与党章，确定联俄、联共、扶助农工三大政策；选举有共产党员参加的中央执行委员会。",
+          "locations": [
+            "guangzhou"
+          ],
+          "sources": [
+            "kmt-first-congress"
+          ]
+        }
+      ],
+      "turningPoints": [
+        "大会宣言对三民主义作出新解释，民族主义突出反对帝国主义。",
+        "共产党员以个人身份加入国民党并在中央党部任职，两党形成党内合作形式。"
+      ],
+      "outcomes": [
+        "第一次国共合作正式形成。",
+        "国民党决定创办陆军军官学校（黄埔军校），1924 年 6 月开学。",
+        "各地以共产党员和国民党左派为骨干改组或建立国民党党部。"
+      ],
+      "longTermImpact": "第一次国共合作推动了 1924—1927 年国民革命与北伐；合作形式与两党关系的内部张力，也为 1927 年国共分裂埋下因素。",
+      "differentAccounts": [
+        {
+          "label": "党史叙述",
+          "detail": "大陆党史叙述把大会宣言称为新三民主义，强调其反帝反封建内容与三大政策。",
+          "sources": [
+            "kmt-first-congress"
+          ]
+        },
+        {
+          "label": "“联共”与“容共”",
+          "detail": "香港中国文化研究院指出，孙中山本人称“容许共产党员的个别加入”，因此有“容共”与“联共”两种叫法。",
+          "sources": [
+            "kmt-first-congress-2"
+          ]
+        }
+      ],
+      "topics": [
+        "政治制度",
+        "战争外交"
+      ]
+    },
+    {
+      "id": "northern-expedition",
+      "title": "国民革命军北伐",
+      "dateLabel": "1926—1928 年",
+      "start": 1926,
+      "end": 1928,
+      "summary": "1926 年 7 月 9 日国民革命军在广州誓师北伐，先后击败吴佩孚、孙传芳部主力；1928 年进占北京，同年 12 月东北易帜，北洋政府时期结束。",
+      "detail": "北伐直接目标是吴佩孚、孙传芳、张作霖三支北洋势力，总兵力约 70 万人，国民革命军约 10 万人。1926 年 10 月攻克武昌，1927 年 3 月进占上海、南京，1928 年 6 月进占北京。",
+      "locations": [
+        "guangzhou",
+        "wuchang",
+        "shanghai",
+        "nanjing",
+        "beijing",
+        "shenyang"
+      ],
+      "people": [
+        "chiang-kai-shek"
+      ],
+      "sources": [
+        "northern-expedition",
+        "northeast-flag-1928"
+      ],
+      "background": "第一次国共合作建立后，广东革命政府于 1925 年 7 月在广州成立，组建国民革命军；北方仍由北洋各派系控制。",
+      "causes": [
+        "第一次国共合作与国民革命军的组建为北伐准备了组织与军事力量。",
+        "北洋各派系混战使中央政权衰弱。",
+        "广东根据地统一后，国民政府具备出师北伐的条件。"
+      ],
+      "process": [
+        {
+          "dateLabel": "1925 年 7 月",
+          "title": "广东革命政府成立",
+          "detail": "广东革命政府在广州成立，组建国民革命军。",
+          "locations": [
+            "guangzhou"
+          ],
+          "sources": [
+            "northern-expedition"
+          ]
+        },
+        {
+          "dateLabel": "1926 年 7 月 9 日",
+          "title": "誓师北伐",
+          "detail": "国民革命军在广州誓师北伐。",
+          "locations": [
+            "guangzhou"
+          ],
+          "sources": [
+            "northern-expedition"
+          ]
+        },
+        {
+          "dateLabel": "1926 年 9—10 月",
+          "title": "攻克武汉",
+          "detail": "9 月占领汉阳、汉口，10 月 10 日攻克武昌，吴佩孚部主力被歼。",
+          "locations": [
+            "wuchang"
+          ],
+          "sources": [
+            "northern-expedition"
+          ]
+        },
+        {
+          "dateLabel": "1926 年 11 月—1927 年 3 月",
+          "title": "江西、福建与沪宁",
+          "detail": "11 月歼灭孙传芳部主力，占领九江、南昌；1927 年 2 月进占杭州，3 月占领安庆、南京、上海。",
+          "locations": [
+            "shanghai",
+            "nanjing"
+          ],
+          "sources": [
+            "northern-expedition"
+          ]
+        },
+        {
+          "dateLabel": "1928 年 6 月",
+          "title": "进占北京",
+          "detail": "国民革命军进占北京，北洋政府瓦解；张作霖在皇姑屯事件中身亡。",
+          "locations": [
+            "beijing"
+          ],
+          "sources": [
+            "northeast-flag-1928"
+          ]
+        },
+        {
+          "dateLabel": "1928 年 12 月 29 日",
+          "title": "东北易帜",
+          "detail": "张学良通电全国宣布遵守三民主义、服从国民政府，东北改悬国民政府旗帜。",
+          "locations": [
+            "shenyang"
+          ],
+          "sources": [
+            "northeast-flag-1928"
+          ]
+        }
+      ],
+      "turningPoints": [
+        "1926 年 9—11 月两湖与江西战场的胜利使北洋军主力受重创。",
+        "1928 年 12 月东北易帜使北伐在形式上结束，国民政府实现名义上的南北统一。"
+      ],
+      "outcomes": [
+        "吴佩孚、孙传芳部主力被歼灭，张作霖之子张学良宣布服从国民政府。",
+        "北洋政府时期结束，南京国民政府在此后形式上统一全国。",
+        "地方实力派仍掌握当地军政财税，中央权威的实际范围有限。"
+      ],
+      "longTermImpact": "北伐结束北洋政府时期，国民政府开始名义上的全国统治；1927 年国共分裂、1928 年后的新军阀混战说明统一仍主要停留在形式上。",
+      "differentAccounts": [
+        {
+          "label": "党史叙述",
+          "detail": "共产党员网把北伐置于国民革命脉络中，强调共产党员与工农群众的支持作用。",
+          "sources": [
+            "northern-expedition"
+          ]
+        },
+        {
+          "label": "民国史视角",
+          "detail": "台湾教育资料把 1928 年东北易帜视为北伐结束与北洋政府终结的标志，并指出统一仅为名义与形式上的。",
+          "sources": [
+            "northeast-flag-1928"
+          ]
+        }
+      ],
+      "topics": [
+        "战争外交",
+        "政治制度"
+      ]
+    },
+    {
+      "id": "nanjing-government-1927",
+      "title": "南京国民政府成立",
+      "dateLabel": "1927 年 4 月 18 日",
+      "start": 1927,
+      "end": 1927,
+      "summary": "1927 年 4 月 18 日，南京国民政府举行成立典礼，与武汉国民政府并立；同年秋宁汉合流，1928 年东北易帜后成为形式上统一全国的国民政府。",
+      "detail": "成立典礼上蔡元培代表国民党中央党部授印，胡汉民代表国民政府接印。南京国民政府成立后与武汉方面对峙，1927 年 9 月宁汉合流。",
+      "locations": [
+        "nanjing"
+      ],
+      "people": [
+        "chiang-kai-shek"
+      ],
+      "sources": [
+        "northern-expedition",
+        "northeast-flag-1928"
+      ],
+      "topics": []
+    },
+    {
+      "id": "dec-9-movement",
+      "title": "一二·九运动",
+      "dateLabel": "1935 年 12 月 9 日",
+      "start": 1935,
+      "end": 1935,
+      "summary": "1935 年 12 月 9 日，北平大中学生举行抗日救国示威游行，反对华北自治，要求停止内战、一致抗日；运动随后扩展到全国多个城市。",
+      "detail": "请愿要求遭当局拒绝后，学生改为示威游行。12 月 16 日，北平学生和各界群众再次举行大规模集会游行。运动推动了全国抗日救亡运动的高涨。",
+      "locations": [
+        "beijing"
+      ],
+      "people": [],
+      "sources": [
+        "dec-9-movement"
+      ],
+      "topics": []
+    },
+    {
+      "id": "xian-incident",
+      "title": "西安事变",
+      "dateLabel": "1936 年 12 月 12 日",
+      "start": 1936,
+      "end": 1936,
+      "summary": "1936 年 12 月 12 日，张学良、杨虎城在西安发动“兵谏”，扣押蒋介石，提出停止内战、一致抗日的主张；事变经谈判以和平方式解决。",
+      "detail": "事变后中共中央派周恩来于 12 月 17 日到达西安，确定和平解决的方针；经谈判，蒋介石作出“停止剿共、联红抗日”等承诺。事变和平解决成为时局转换的枢纽，内战在事实上大体停止。",
+      "locations": [
+        "xian"
+      ],
+      "people": [
+        "chiang-kai-shek"
+      ],
+      "sources": [
+        "xian-incident",
+        "xian-incident-2"
+      ],
+      "topics": []
+    },
+    {
+      "id": "new-life-movement",
+      "title": "新生活运动",
+      "dateLabel": "1934 年起",
+      "start": 1934,
+      "end": 1934,
+      "summary": "1934 年 2 月，国民政府在南昌发起新生活运动，提倡以礼义廉耻为标准改造日常生活习惯，内容涉及整洁、守时、秩序等公共行为。",
+      "detail": "运动由国民政府主导推行，涉及公共卫生、交通秩序与日常礼仪；其推行范围与实际效果在不同地区差异较大，评价也存在分歧。",
+      "locations": [
+        "nanjing"
+      ],
+      "people": [
+        "chiang-kai-shek"
+      ],
+      "sources": [
+        "britannica-chiang-kai-shek"
+      ],
+      "topics": []
+    },
+    {
+      "id": "national-industry-wwi",
+      "title": "民国初年民族工业的发展",
+      "dateLabel": "1912—1919 年",
+      "start": 1912,
+      "end": 1919,
+      "summary": "民国初年特别是第一次世界大战期间，民族资本经营的纺织、面粉等轻工业发展迅速，新设工厂数量明显增加，被称为民族工业的“黄金时代”。",
+      "detail": "据农商部统计，1912 年设厂 1504 家，1913 年 1373 家；张謇在南通创办的大生纱厂 1913 年纱锭由 2.04 万枚增至 4.8 万枚。一战结束后外国资本卷土重来，发展势头减弱。",
+      "locations": [
+        "nantong",
+        "shanghai"
+      ],
+      "people": [
+        "cai-yuanpei"
+      ],
+      "sources": [
+        "zhang-jian-industry",
+        "minzu-industry-xhgmw"
+      ],
+      "topics": [
+        "社会经济"
+      ]
+    },
+    {
+      "id": "academia-sinica-1928",
+      "title": "中央研究院成立",
+      "dateLabel": "1928 年 6 月",
+      "start": 1928,
+      "end": 1928,
+      "summary": "1928 年 6 月 9 日，中央研究院在上海召开第一次院务会议宣告正式成立，蔡元培任院长，成为中国近代第一个国家科学研究机构。",
+      "detail": "1927 年南京国民政府成立后议决设立中央研究院，1928 年 4 月蔡元培出任院长；至 1929 年设有物理、化学、工程、地质、天文、气象、历史语言、心理、社会科学等 10 个研究所。",
+      "locations": [
+        "shanghai",
+        "nanjing"
+      ],
+      "people": [
+        "cai-yuanpei"
+      ],
+      "sources": [
+        "academia-sinica"
+      ],
+      "topics": [
+        "科技文化",
+        "思想文学"
+      ]
+    },
+    {
+      "id": "boxer-indemnity-students",
+      "title": "庚款留美与清华学堂",
+      "dateLabel": "1909—1911 年",
+      "start": 1909,
+      "end": 1911,
+      "summary": "1908 年美国国会决定退还部分庚子赔款用于中国派遣留美学生，清政府于 1909—1911 年分三批招考，并创办清华学堂作为留美预备学校。",
+      "detail": "三批共录取 47 人、70 人、63 人，包括梅贻琦、胡适、赵元任等；1911 年 4 月清华学堂开学。清华学堂于 1928 年改称国立清华大学。",
       "locations": [
         "beijing"
       ],
       "people": [
-        "lu-xun"
+        "hu-shi"
       ],
       "sources": [
-        "may-fourth"
+        "boxer-indemnity-study"
+      ],
+      "topics": [
+        "对外交流",
+        "科技文化"
       ]
     }
   ],
@@ -156,6 +937,13 @@
       "works": [],
       "sources": [
         "cai-yuanpei-pku"
+      ],
+      "relations": [
+        {
+          "type": "政治",
+          "with": "chen-duxiu",
+          "note": "蔡元培任北京大学校长期间聘陈独秀为文科学长，陈独秀编辑的《新青年》随之迁至北京。"
+        }
       ]
     },
     {
@@ -201,6 +989,13 @@
       "works": [],
       "sources": [
         "britannica-li-dazhao"
+      ],
+      "relations": [
+        {
+          "type": "政治",
+          "with": "chen-duxiu",
+          "note": "李大钊与陈独秀共同参与中国共产党创建，党史有“南陈北李，相约建党”之说。"
+        }
       ]
     },
     {
@@ -373,6 +1168,13 @@
       "works": [],
       "sources": [
         "liang-sicheng-tsinghua"
+      ],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "lin-huiyin",
+          "note": "梁思成与林徽因1928年结婚，之后共同在东北大学、中国营造学社从事建筑研究与教学。"
+        }
       ]
     },
     {
@@ -395,6 +1197,13 @@
       "works": [],
       "sources": [
         "lin-huiyin-tsinghua"
+      ],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "liang-sicheng",
+          "note": "林徽因与梁思成为夫妇，同为建筑学者，共同调查中国古建筑。"
+        }
       ]
     },
     {
@@ -592,6 +1401,132 @@
       "url": "https://www.chinawriter.com.cn/n1/2017/0921/c404064-29549671.html",
       "license": "仅作事实核对与链接",
       "note": "生卒年、五四时期创作、《寄小读者》及儿童文学贡献。"
+    },
+    {
+      "id": "qing-abdication-1912",
+      "title": "维基文库·清帝逊位诏书（宣统三年十二月二十五日）",
+      "url": "https://zh.wikisource.org/wiki/%E6%B8%85%E5%B8%9D%E9%80%80%E4%BD%8D%E8%A9%94%E6%9B%B8",
+      "license": "公有领域",
+      "note": "1912 年 2 月 12 日清帝逊位诏书原文。"
+    },
+    {
+      "id": "linshi-yuefa",
+      "title": "维基文库·中华民国临时约法",
+      "url": "https://zh.wikisource.org/wiki/%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E8%87%A8%E6%99%82%E7%B4%84%E6%B3%95",
+      "license": "公有领域",
+      "note": "1912 年 3 月公布的临时约法全文。"
+    },
+    {
+      "id": "linshi-gazette",
+      "title": "维基文库·临时政府公报",
+      "url": "https://zh.wikisource.org/wiki/%E8%87%A8%E6%99%82%E6%94%BF%E5%BA%9C%E5%85%AC%E5%A0%B1",
+      "license": "公有领域",
+      "note": "南京临时政府法令公报，含剪辫等社会习俗法令出处。"
+    },
+    {
+      "id": "may-fourth-12371",
+      "title": "共产党员网·五四运动百年祭",
+      "url": "https://www.12371.cn/2019/05/09/ARTI1557364955673300.shtml",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "巴黎和会与五四运动过程叙述。"
+    },
+    {
+      "id": "may-fourth-hunan",
+      "title": "湖南省工业和信息化厅·党史大事件 1919 年（五四运动）",
+      "url": "https://gxt.hunan.gov.cn/gxt/syzt/dsxxjy/dsydyy/dsdsj/202103/t20210320_14904483.html",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "五四运动逐日过程与结果。"
+    },
+    {
+      "id": "ccp-first-congress",
+      "title": "共产党员网·南湖革命纪念馆",
+      "url": "https://news.12371.cn/2015/04/08/ARTI1428458723658349.shtml",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "1921 年第一次全国代表大会召开地点与经过。"
+    },
+    {
+      "id": "ccp-first-congress-2",
+      "title": "中央网信办·开天辟地记",
+      "url": "https://www.cac.gov.cn/2026-06/02/c_1782142396858629.htm",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "1921 年 7 月 23 日开幕、嘉兴南湖闭幕的经过。"
+    },
+    {
+      "id": "kmt-first-congress",
+      "title": "国家林业和草原局政府网·党史上的今天（1924 年 1 月 20 日）",
+      "url": "https://www.forestry.gov.cn/c/www/dszl/146945.jhtml",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "国民党第一次全国代表大会与三大政策。"
+    },
+    {
+      "id": "kmt-first-congress-2",
+      "title": "中国文化研究院（香港）·中国国民党“一全大会”及联俄容共",
+      "url": "https://chiculture.org.hk/sc/photo-story/2760",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "1924 年国民党一大与第一次国共合作。"
+    },
+    {
+      "id": "northern-expedition",
+      "title": "共产党员网·1926，誓师北伐",
+      "url": "https://www.12371.cn/2021/04/07/ARTI1617757753893844.shtml",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "1926 年北伐誓师与进军过程。"
+    },
+    {
+      "id": "northeast-flag-1928",
+      "title": "教育部国家图书馆·民国近代史：东北易帜",
+      "url": "https://edata.nlpi.edu.tw/CNH/event/event.aspx?ID=0000031",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "1928 年 12 月 29 日东北易帜及其意义。"
+    },
+    {
+      "id": "xian-incident",
+      "title": "北京组工·西安事变（整理自中国共产党新闻网）",
+      "url": "https://www.bjdj.gov.cn/article/34884.html",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "1936 年西安事变经过与和平解决。"
+    },
+    {
+      "id": "xian-incident-2",
+      "title": "中国政协网·历史的转折——和政协委员同访西安事变旧址",
+      "url": "https://www.cppcc.gov.cn/zxww/2021/06/18/ARTI1623977956313123.shtml",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "西安事变过程与旧址。"
+    },
+    {
+      "id": "dec-9-movement",
+      "title": "光明日报·“一二·九运动”：推动抗日救亡运动高涨",
+      "url": "https://epaper.gmw.cn/gmrb/html/2015-08/15/nw.D110000gmrb_20150815_5-01.htm",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "1935 年一二·九运动经过。"
+    },
+    {
+      "id": "zhang-jian-industry",
+      "title": "新华网·强毅力行，先贤张謇践行“实业救国”",
+      "url": "https://www.xinhuanet.com/politics/2018-11/21/c_1123746039.htm",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "张謇创办大生纱厂与民国初年实业活动。"
+    },
+    {
+      "id": "minzu-industry-xhgmw",
+      "title": "辛亥革命网·曲折与延续：民国时期民族工业的发展",
+      "url": "https://www.xhgmw.com/m/view.php?aid=7367",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "民国初年设厂数量与民族工业发展。"
+    },
+    {
+      "id": "academia-sinica",
+      "title": "中国社会科学院·崔志海：蔡元培——中国现代文化奠基者",
+      "url": "https://jds.cssn.cn/newzxdt/202101/t20210128_5298510.shtml",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "1928 年中央研究院成立经过。"
+    },
+    {
+      "id": "boxer-indemnity-study",
+      "title": "解放日报·学林随笔：近代中国五波留学热潮（熊月之）",
+      "url": "https://www.jfdaily.com/wx/detail.do?id=823695",
+      "license": "仅作事实核对与链接，不复制文章",
+      "note": "1909—1911 年庚款留美三批招考。"
     }
   ]
 }

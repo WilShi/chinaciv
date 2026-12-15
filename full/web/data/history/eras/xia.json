@@ -61,6 +61,10 @@
         "britannica-xia",
         "britannica-shiji",
         "zuozhuan-ai"
+      ],
+      "topics": [
+        "政治制度",
+        "思想文学"
       ]
     },
     {
@@ -78,6 +82,281 @@
       "sources": [
         "met-china-2000-1000",
         "britannica-erlitou"
+      ],
+      "topics": [
+        "科技文化",
+        "社会经济"
+      ]
+    },
+    {
+      "id": "yu-flood-control-tradition",
+      "title": "禹治水与九州贡赋的文献叙事",
+      "dateLabel": "《史记》所述尧舜禹时期；无同期逐年记录",
+      "summary": "《夏本纪》记禹承接鲧的治水事业，与益、后稷组织人力，行山表木、疏通水道并调配粮食，又把水土治理与九州物产、贡赋连成一套政治经济叙事。",
+      "detail": "文本所记居外十三年、交通工具和九州路线属于汉代史书保存的早期传统；大英百科同样以 legend 介绍禹治水。河洛地点只作夏史宽区域参照，不表示治水起点、施工现场或确定路线。",
+      "locations": [
+        "he-luo"
+      ],
+      "people": [
+        "yu",
+        "bo-yi"
+      ],
+      "sources": [
+        "shiji-2",
+        "britannica-xia"
+      ],
+      "topics": [
+        "社会经济",
+        "科技文化",
+        "思想文学"
+      ]
+    },
+    {
+      "id": "qi-succession-gan",
+      "title": "启继位与甘之战的文献叙事",
+      "dateLabel": "《史记》《孟子》所述禹、启之际；无确定公历年",
+      "summary": "《史记》记禹举益任政，禹死后诸侯朝启；有扈氏不服，启在甘作战并作《甘誓》。《孟子》另以七年和朝觐、讼狱、讴歌解释启获得支持。",
+      "detail": "这些材料可用于比较传贤与传子的政治观念，不能证明夏初已经有完整的世袭法。甘的地望、战场兵力与对话不由本包精确落图，河洛仅是后世夏史叙事的宽区域参照。",
+      "locations": [
+        "he-luo"
+      ],
+      "people": [
+        "qi",
+        "bo-yi"
+      ],
+      "sources": [
+        "shiji-2",
+        "mengzi-wanzhang-a",
+        "britannica-xia",
+        "britannica-erlitou"
+      ],
+      "topics": [
+        "政治制度",
+        "战争外交",
+        "思想文学"
+      ],
+      "background": "关于禹、益、启的材料来自《孟子》和《史记》等后世文本，而非夏初的王位继承档案。它们共同关心政治支持从何而来，却在荐益年数与论证重点上保留差异。",
+      "causes": [
+        "《史记》说禹曾举益任政，益在禹死后成为受举荐者。",
+        "《孟子》把启之贤、益辅禹时间较短与朝觐、讼狱、讴歌者的选择并置，用以解释政治归属。",
+        "《史记》另记有扈氏不服，继位叙事随后转入启伐有扈的军事行动。"
+      ],
+      "process": [
+        {
+          "dateLabel": "禹在位时期（文献叙事）",
+          "title": "举益任政",
+          "detail": "《夏本纪》记禹先举皋陶，皋陶卒后举益并任之以政。此处只说明文本中的继承准备，不推定已有成文继承制度。",
+          "locations": [],
+          "sources": [
+            "shiji-2"
+          ]
+        },
+        {
+          "dateLabel": "禹崩及三年丧后（文献叙事）",
+          "title": "益避启与诸侯归启",
+          "detail": "《史记》记益让启并辟居箕山之阳；《孟子》记益避禹子于箕山之阴，并以朝觐、讼狱和讴歌者归启解释结果。",
+          "locations": [],
+          "sources": [
+            "shiji-2",
+            "mengzi-wanzhang-a"
+          ]
+        },
+        {
+          "dateLabel": "启即位后（文献叙事）",
+          "title": "有扈氏不服",
+          "detail": "《夏本纪》记有扈氏不服，启前往征伐，大战于甘。甘的现代地望不在本包中作单点认定。",
+          "locations": [],
+          "sources": [
+            "shiji-2"
+          ]
+        },
+        {
+          "dateLabel": "甘战前后（文献叙事）",
+          "title": "《甘誓》与有扈氏之败",
+          "detail": "文本把战前对六卿的誓师、军事纪律与有扈氏被灭、天下咸朝连续叙述；誓辞是后世文本所保存的政治语言，不称为同期录音式记录。",
+          "locations": [],
+          "sources": [
+            "shiji-2"
+          ]
+        }
+      ],
+      "turningPoints": [
+        "政治支持由受举荐的益转向禹之子启，是继位叙事的第一道转折。",
+        "有扈氏不服使王位争议转为战争，《甘誓》则把军事服从与天命合法性结合起来。"
+      ],
+      "outcomes": [
+        "《史记》以启遂即天子位、有扈氏被灭和天下咸朝收束叙事。",
+        "《孟子》以启贤与民心所归反驳‘禹德衰而传子’的简单判断。"
+      ],
+      "longTermImpact": "这一组文本成为后世讨论禅让、世袭、贤能与天命的重要起点。它能证明战国至汉代的政治论证方式，不能单独证明夏初已完成制度化的嫡长子继承。",
+      "differentAccounts": [
+        {
+          "label": "荐益年数",
+          "detail": "《夏本纪》正文写‘十年’，点校本校勘记提示有版本疑问并引《孟子·万章上》作‘七年’；本包保留差异，不制造精确公历年。",
+          "sources": [
+            "shiji-2",
+            "mengzi-wanzhang-a"
+          ]
+        },
+        {
+          "label": "证据边界",
+          "detail": "大英百科以 allegedly、legend 等措辞介绍禹与世袭，支持把这些内容作为传统叙事展示；二里头材料没有为甘之战提供同名战场记录。",
+          "sources": [
+            "britannica-xia",
+            "britannica-erlitou"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zhongkang-yinzheng-tradition",
+      "title": "中康时胤征与历法职责叙事",
+      "dateLabel": "《史记》所述中康时期；无确定公历年",
+      "summary": "《夏本纪》以羲、和‘湎淫，废时乱日’解释胤前往征伐并作《胤征》的缘由，保存了后世对天文历法职责与政治秩序关系的理解。",
+      "detail": "原文只有简短数句，本条不补写某日食、某次实测或某支军队的细节，也不把传世《胤征》直接当成中康同期写本；地点不作无依据定位。",
+      "locations": [],
+      "people": [],
+      "sources": [
+        "shiji-2"
+      ],
+      "topics": [
+        "科技文化",
+        "政治制度",
+        "思想文学"
+      ]
+    },
+    {
+      "id": "shaokang-restoration",
+      "title": "太康失国与少康复禹绩叙事",
+      "dateLabel": "《史记》《左传》所述夏王统中断与恢复；无同期逐年记录",
+      "summary": "《夏本纪》简记太康失国及相至少康的王统，《左传·哀公元年》则借伍员之口，详述夏后相被灭、少康出生与逃亡、在有虞收聚夏众并复禹绩的过程。",
+      "detail": "详细故事出现在春秋人物劝谏吴王夫差的语境中，《史记》又保存于汉代；两种文本都晚于所述时代。事件中的有仍、有虞、纶、过、戈不作未经论证的现代坐标转换。",
+      "locations": [
+        "he-luo"
+      ],
+      "people": [
+        "tai-kang",
+        "shao-kang"
+      ],
+      "sources": [
+        "shiji-2",
+        "zuozhuan-ai",
+        "shiji-31"
+      ],
+      "topics": [
+        "政治制度",
+        "战争外交",
+        "思想文学"
+      ],
+      "background": "《左传》的少康故事由伍员在吴王夫差败越后讲出，用来警告不要给敌人恢复的机会；《夏本纪》则把它压缩在王统序列里。叙事功能与详略必须一起阅读。",
+      "causes": [
+        "《夏本纪》以‘太康失国’提示夏王统曾经中断。",
+        "《左传》追述有过浇攻灭夏后相，使少康的出生、逃亡和复国成为后续情节。",
+        "少康在有仍、有虞获得生存与聚集资源的机会，是伍员解释复国的关键条件。"
+      ],
+      "process": [
+        {
+          "dateLabel": "太康时期（《史记》概述）",
+          "title": "失国与《五子之歌》",
+          "detail": "《夏本纪》记太康失国，昆弟五人须于洛汭并作《五子之歌》。原文没有展开失国战争过程，本条不补写。",
+          "locations": [],
+          "sources": [
+            "shiji-2"
+          ]
+        },
+        {
+          "dateLabel": "夏后相及其后（《左传》追述）",
+          "title": "浇灭夏后相与后緡出逃",
+          "detail": "伍员说有过浇杀斟灌、伐斟鄩并灭夏后相；后緡在孕期逃出，归于有仍并生少康。",
+          "locations": [],
+          "sources": [
+            "zuozhuan-ai",
+            "shiji-31"
+          ]
+        },
+        {
+          "dateLabel": "少康青年时期（文献叙事）",
+          "title": "从有仍到有虞",
+          "detail": "少康先为有仍牧正，因浇派椒寻找而逃奔有虞，担任庖正以避害；这些职名与行程均按文本传统呈现。",
+          "locations": [],
+          "sources": [
+            "zuozhuan-ai",
+            "shiji-31"
+          ]
+        },
+        {
+          "dateLabel": "居有虞时期（文献叙事）",
+          "title": "邑于纶并收聚夏众",
+          "detail": "虞思以二姚妻少康，使其邑于纶；文本称他有田一成、有众一旅，随后布德、设谋并收夏众、抚官职。",
+          "locations": [],
+          "sources": [
+            "zuozhuan-ai",
+            "shiji-31"
+          ]
+        },
+        {
+          "dateLabel": "复国行动（文献叙事）",
+          "title": "灭过戈与复禹绩",
+          "detail": "伍员继续叙述少康使女艾谍浇、季杼诱豷，遂灭过戈，恢复夏的祭祀与旧有秩序。",
+          "locations": [],
+          "sources": [
+            "zuozhuan-ai",
+            "shiji-31"
+          ]
+        }
+      ],
+      "turningPoints": [
+        "后緡逃归有仍并生下少康，使王统叙事得以延续。",
+        "有虞提供婚姻、封邑与人力，少康由逃亡者转为能够收聚夏众的组织者。"
+      ],
+      "outcomes": [
+        "《左传》以‘复禹之绩，祀夏配天，不失旧物’概括复国结果。",
+        "《夏本纪》把少康列为相之后的夏王，随后继续其王统。"
+      ],
+      "longTermImpact": "少康复国成为后世‘中兴’叙事的典型，也被《左传》用于现实的吴越决策讨论。它适合训练比较文本与识别劝谏功能，不适合当作可逐年复原的夏代战史。",
+      "differentAccounts": [
+        {
+          "label": "《夏本纪》的简写",
+          "detail": "司马迁列太康、中康、相、少康的王统并记太康失国，却没有展开有虞收众等细节。",
+          "sources": [
+            "shiji-2"
+          ]
+        },
+        {
+          "label": "《左传》的劝谏叙事",
+          "detail": "伍员在吴越讲和中详细追述少康，是为了论证‘克而弗取’可能留下后患；详细程度不等于同期档案强度。",
+          "sources": [
+            "zuozhuan-ai"
+          ]
+        },
+        {
+          "label": "《吴太伯世家》的转述",
+          "detail": "《史记》在伍子胥谏夫差时再次使用少康复国比喻，可核对其与《左传》的相似情节，但仍属后世史书的文学与政治叙事。",
+          "sources": [
+            "shiji-31"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jie-tang-conquest-tradition",
+      "title": "夏桀与汤伐夏的王朝更替叙事",
+      "dateLabel": "《史记》所述夏末；约前1600仅为综合朝代断代",
+      "summary": "《夏本纪》把孔甲以来诸侯离叛、桀不务德、汤被囚夏台后又获释连接起来，继而叙述汤率兵伐夏、桀走鸣条及汤代夏朝天下。",
+      "detail": "大英百科也以传说和传统措辞叙述汤建商。本条不将约前1600改写为鸣条之战的精确年份，不补写未由来源支持的进军路线或人物对话。",
+      "locations": [
+        "he-luo"
+      ],
+      "people": [
+        "jie"
+      ],
+      "sources": [
+        "shiji-2",
+        "britannica-xia"
+      ],
+      "topics": [
+        "政治制度",
+        "战争外交"
       ]
     }
   ],
@@ -98,6 +377,9 @@
       ],
       "categories": [
         "政治"
+      ],
+      "events": [
+        "yu-flood-control-tradition"
       ]
     },
     {
@@ -115,6 +397,9 @@
       ],
       "categories": [
         "政治"
+      ],
+      "events": [
+        "qi-succession-gan"
       ]
     },
     {
@@ -130,7 +415,9 @@
         "he-luo"
       ],
       "events": [
-        "xia-lineage-tradition"
+        "xia-lineage-tradition",
+        "yu-flood-control-tradition",
+        "qi-succession-gan"
       ],
       "works": [],
       "sources": [
@@ -150,7 +437,8 @@
         "he-luo"
       ],
       "events": [
-        "xia-lineage-tradition"
+        "xia-lineage-tradition",
+        "shaokang-restoration"
       ],
       "works": [],
       "sources": [
@@ -171,7 +459,8 @@
         "he-luo"
       ],
       "events": [
-        "xia-lineage-tradition"
+        "xia-lineage-tradition",
+        "shaokang-restoration"
       ],
       "works": [],
       "sources": [
@@ -193,7 +482,8 @@
         "he-luo"
       ],
       "events": [
-        "xia-lineage-tradition"
+        "xia-lineage-tradition",
+        "jie-tang-conquest-tradition"
       ],
       "works": [],
       "sources": [
@@ -295,6 +585,20 @@
       "url": "https://zh.wikisource.org/wiki/%E6%98%A5%E7%A7%8B%E5%B7%A6%E6%B0%8F%E5%82%B3/%E5%93%80%E5%85%AC",
       "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅作核对与链接",
       "note": "哀公元年伍员追述少康收聚夏众、恢复禹绩；属于春秋文本中的远古叙事，不是夏代当时记录。"
+    },
+    {
+      "id": "mengzi-wanzhang-a",
+      "title": "《孟子·万章上》（维基文库转录）",
+      "url": "https://zh.wikisource.org/wiki/%E5%AD%9F%E5%AD%90/%E8%90%AC%E7%AB%A0%E4%B8%8A",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅作核对、原创转述与链接",
+      "note": "禹荐益七年、益避启及朝觐讼狱讴歌归启的战国文本叙事；与《史记》十年及校勘疑问对读，不换算精确公历年。"
+    },
+    {
+      "id": "shiji-31",
+      "title": "《史记》卷三十一·吴太伯世家（维基文库点校转录）",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7031",
+      "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅作核对、原创转述与链接",
+      "note": "伍子胥谏夫差时追述少康逃有虞、收夏众与复禹绩；用于与《左传》及《夏本纪》比较，不作夏代同期档案。"
     }
   ]
 }
