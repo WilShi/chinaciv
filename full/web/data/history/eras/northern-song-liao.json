@@ -146,6 +146,17 @@
       ],
       "approximate": true,
       "note": "王安石罢相后任职与退居相关地点，现代坐标仅作参照。"
+    },
+    {
+      "id": "luoyang",
+      "name": "洛阳",
+      "modernName": "今河南洛阳",
+      "coordinates": [
+        112.45,
+        34.62
+      ],
+      "approximate": true,
+      "note": "二程讲学地；现代坐标仅作参照。"
     }
   ],
   "events": [
@@ -971,6 +982,249 @@
         "iep-zhang-zai",
         "songshi-427"
       ]
+    },
+    {
+      "id": "liu-yong",
+      "name": "柳永",
+      "lifespan": "987—1053",
+      "roles": "词人，原名三变，字耆卿",
+      "summary": "北宋词人，大量创作慢词并以市井生活、羁旅离别为题材，作品流传广泛，有“凡有井水处，皆能歌柳词”之说。生卒年据维基文库作者页。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "ws-author-liuyong"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "yan-shu",
+      "name": "晏殊",
+      "lifespan": "991—1055",
+      "roles": "词人、官员，字同叔",
+      "summary": "北宋前期词人与宰相，词风闲雅清婉，并提携后进；其子晏几道亦为词人。生卒年据维基文库作者页。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "ws-author-yanshu"
+      ],
+      "categories": [
+        "文学",
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "zhou-dunyi",
+      "name": "周敦颐",
+      "lifespan": "1017—1073",
+      "roles": "思想家，字茂叔，号濂溪",
+      "summary": "北宋思想家，以《太极图说》《通书》和《爱莲说》知名，被后世视为理学开创者之一。其“太极”“诚”等概念经朱熹阐发影响深远。",
+      "locations": [
+        "youzhou"
+      ],
+      "works": [],
+      "sources": [
+        "ws-author-zhoudunyi"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "cheng-hao",
+          "note": "二程少年时曾从周敦颐问学，周敦颐令其“寻孔颜乐处”，为理学的重要渊源。"
+        }
+      ]
+    },
+    {
+      "id": "zeng-gong",
+      "name": "曾巩",
+      "lifespan": "1019—1083",
+      "roles": "散文家、官员，字子固",
+      "summary": "北宋散文家，为唐宋八大家之一，文风平正谨严；嘉祐二年与苏轼等同榜进士。生卒年据维基文库作者页。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "ws-author-zenggong"
+      ],
+      "categories": [
+        "文学",
+        "政治"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "ouyang-xiu",
+          "note": "曾巩为欧阳修门下弟子，欧阳修称许其文；二人同倡平实的古文风格。"
+        }
+      ]
+    },
+    {
+      "id": "su-xun",
+      "name": "苏洵",
+      "lifespan": "1009—1066",
+      "roles": "散文家，字明允，号老泉",
+      "summary": "北宋散文家，苏轼、苏辙之父，与二子合称“三苏”，均列唐宋八大家；长于政论，《六国论》为其名篇。生卒年据维基文库作者页。",
+      "locations": [
+        "meishan",
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "ws-author-suxun"
+      ],
+      "categories": [
+        "文学",
+        "政治"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "su-shi",
+          "note": "苏洵为苏轼之父，嘉祐元年携苏轼、苏辙入京应试，父子三人同以文章知名。"
+        }
+      ]
+    },
+    {
+      "id": "su-zhe",
+      "name": "苏辙",
+      "lifespan": "1039—1112",
+      "roles": "散文家、官员，字子由，号颍滨遗老",
+      "summary": "北宋散文家与官员，苏轼之弟，与父兄合称“三苏”，列唐宋八大家；官至门下侍郎，晚年著《栾城集》。生卒年据维基文库作者页。",
+      "locations": [
+        "meishan",
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "ws-author-suzhe"
+      ],
+      "categories": [
+        "文学",
+        "政治"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "su-shi",
+          "note": "苏辙为苏轼之弟，兄弟唱和极多；苏轼“但愿人长久”即中秋怀子由之作。"
+        }
+      ]
+    },
+    {
+      "id": "huang-tingjian",
+      "name": "黄庭坚",
+      "lifespan": "1045—1105",
+      "roles": "诗人、书法家，字鲁直，号山谷道人",
+      "summary": "北宋诗人与书法家，为“苏门四学士”之一，开创江西诗派，论诗主张“点铁成金”；书法与苏轼、米芾、蔡襄并称“宋四家”。生卒年据维基文库作者页。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "ws-author-huangtingjian"
+      ],
+      "categories": [
+        "文学",
+        "艺术"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "su-shi",
+          "note": "黄庭坚为苏轼门下“苏门四学士”之一，诗歌与书法均受苏轼影响与推许。"
+        }
+      ]
+    },
+    {
+      "id": "qin-guan",
+      "name": "秦观",
+      "lifespan": "1049—1100",
+      "roles": "词人，字少游，一字太虚，号淮海居士",
+      "summary": "北宋词人，“苏门四学士”之一，词多写离别与贬谪之感，婉约细腻，《鹊桥仙》为名篇。生卒年据维基文库作者页。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "ws-author-qinguan"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "su-shi",
+          "note": "秦观为“苏门四学士”之一，受苏轼赏识与提携，苏轼贬谪时其亦受牵连。"
+        }
+      ]
+    },
+    {
+      "id": "cheng-hao",
+      "name": "程颢",
+      "lifespan": "1032—1085",
+      "roles": "思想家，字伯淳，世称明道先生",
+      "summary": "北宋思想家，与弟程颐并称“二程”，为理学奠基者，提出“天者理也”与“识仁”之说；其学经朱熹弘扬，影响后世数百年。生卒年据维基文库作者页。",
+      "locations": [
+        "luoyang"
+      ],
+      "works": [],
+      "sources": [
+        "ws-author-chenghao"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "cheng-yi",
+          "note": "程颢为程颐之兄，二人同学于周敦颐，共创洛学，并称“二程”。"
+        }
+      ]
+    },
+    {
+      "id": "cheng-yi",
+      "name": "程颐",
+      "lifespan": "1033—1107",
+      "roles": "思想家，字正叔，世称伊川先生",
+      "summary": "北宋思想家，程颢之弟，与其兄并称“二程”；主张“性即理”，提出“涵养须用敬，进学则在致知”，其学说为朱熹所继承发展。生卒年据维基文库作者页。",
+      "locations": [
+        "luoyang"
+      ],
+      "works": [],
+      "sources": [
+        "ws-author-chengyi"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "cheng-hao",
+          "note": "程颐为程颢之弟，兄逝后独立讲学，洛学由其传承。"
+        }
+      ]
     }
   ],
   "works": [
@@ -1345,6 +1599,76 @@
       "url": "https://www.nopss.gov.cn/n1/2023/0911/c219544-40075019.html",
       "license": "仅作事实核对与链接，不复制文章",
       "note": "已读：民间交子兑现与伪造风险、天圣元年（1023）置益州交子务、次年（1024）实际发行官交子的区分。"
+    },
+    {
+      "id": "ws-author-liuyong",
+      "title": "维基文库·作者：柳永",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9F%B3%E6%B0%B8",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "柳永生卒年与词作目录。"
+    },
+    {
+      "id": "ws-author-yanshu",
+      "title": "维基文库·作者：晏殊",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%99%8F%E6%AE%8A",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "晏殊生卒年与词作目录。"
+    },
+    {
+      "id": "ws-author-zhoudunyi",
+      "title": "维基文库·作者：周敦颐",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%91%A8%E6%95%A6%E9%A2%90",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "周敦颐生卒年与著作目录。"
+    },
+    {
+      "id": "ws-author-zenggong",
+      "title": "维基文库·作者：曾巩",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9B%BE%E5%B7%A9",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "曾巩生卒年与文章目录。"
+    },
+    {
+      "id": "ws-author-suxun",
+      "title": "维基文库·作者：苏洵",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%8B%8F%E6%B4%B5",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "苏洵生卒年与文章目录。"
+    },
+    {
+      "id": "ws-author-suzhe",
+      "title": "维基文库·作者：苏辙",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%8B%8F%E8%BE%99",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "苏辙生卒年与文章目录。"
+    },
+    {
+      "id": "ws-author-huangtingjian",
+      "title": "维基文库·作者：黄庭坚",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%BB%84%E5%BA%AD%E5%9D%9A",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "黄庭坚生卒年与诗词目录。"
+    },
+    {
+      "id": "ws-author-qinguan",
+      "title": "维基文库·作者：秦观",
+      "url": "https://zh.wikisource.org/wiki/Author:%E7%A7%A6%E8%A7%82",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "秦观生卒年与诗词目录。"
+    },
+    {
+      "id": "ws-author-chenghao",
+      "title": "维基文库·作者：程颢",
+      "url": "https://zh.wikisource.org/wiki/Author:%E7%A8%8B%E9%A2%A2",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "程颢生卒年与著作目录。"
+    },
+    {
+      "id": "ws-author-chengyi",
+      "title": "维基文库·作者：程颐",
+      "url": "https://zh.wikisource.org/wiki/Author:%E7%A8%8B%E9%A2%90",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "程颐生卒年与著作目录。"
     }
   ]
 }

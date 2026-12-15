@@ -932,6 +932,134 @@
       "sources": [
         "britannica-qin-jiushao"
       ]
+    },
+    {
+      "id": "yang-wanli",
+      "name": "杨万里",
+      "lifespan": "1127—1206",
+      "roles": "诗人，字廷秀，号诚斋",
+      "summary": "南宋诗人，与陆游、范成大、尤袤并称“中兴四大诗人”；创“诚斋体”，语言清新活泼，善写自然景物，《小池》《晓出净慈寺送林子方》流传甚广。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-author-yangwanli"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "fan-chengda",
+      "name": "范成大",
+      "lifespan": "1126—1193",
+      "roles": "诗人、官员，字致能，号石湖居士",
+      "summary": "南宋诗人与官员，“中兴四大诗人”之一，以《四时田园杂兴》描写江南农村生活著称；曾出使金国交涉，并著《吴船录》等纪行文字。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-author-fanchengda"
+      ],
+      "categories": [
+        "文学",
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "jiang-kui",
+      "name": "姜夔",
+      "lifespan": "1155—1221",
+      "roles": "词人、音乐家，字尧章，号白石道人",
+      "summary": "南宋词人与音乐家，精通音律，能自度曲，《白石道人歌曲》保留宋代词乐谱；词风清空骚雅，为格律词派代表。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-author-jiangkui"
+      ],
+      "categories": [
+        "文学",
+        "艺术"
+      ],
+      "events": []
+    },
+    {
+      "id": "lv-zuqian",
+      "name": "吕祖谦",
+      "lifespan": "1137—1181",
+      "roles": "思想家、史学家，字伯恭，世称东莱先生",
+      "summary": "南宋思想家与史学家，与朱熹、张栻并称“东南三贤”；主张兼收并蓄，编《宋文鉴》，著《大事记》，曾促成朱熹与陆九渊的鹅湖之会。",
+      "locations": [
+        "jinhua"
+      ],
+      "works": [],
+      "sources": [
+        "ws-author-lvzugan"
+      ],
+      "categories": [
+        "思想",
+        "史学"
+      ],
+      "events": [
+        "ehu-meeting"
+      ],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "zhu-xi",
+          "note": "吕祖谦与朱熹交往密切，共同编《近思录》；1175 年邀朱熹与陆九渊会于鹅湖，史称鹅湖之会。"
+        }
+      ]
+    },
+    {
+      "id": "chen-liang",
+      "name": "陈亮",
+      "lifespan": "1143—1194",
+      "roles": "思想家、词人，字同甫，号龙川",
+      "summary": "南宋思想家与词人，永康学派创立者，主张事功之学，反对空谈心性；曾多次上书倡议抗金恢复中原，词风豪迈激昂。",
+      "locations": [
+        "jinhua"
+      ],
+      "works": [],
+      "sources": [
+        "ws-author-chenliang"
+      ],
+      "categories": [
+        "思想",
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "xin-qiji",
+          "note": "陈亮与辛弃疾交谊深厚，鹅湖之会后在铅山相聚，唱和《贺新郎》数阕，为南宋思想与词坛的佳话。"
+        }
+      ]
+    },
+    {
+      "id": "dai-fugu",
+      "name": "戴复古",
+      "lifespan": "1167—1248",
+      "roles": "诗人，字式之，号石屏",
+      "summary": "南宋江湖派诗人，一生不仕，长期游历各地，诗多写山水与民生疾苦，晚居故乡台州。生卒年据维基文库作者页。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-author-daifugu"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
     }
   ],
   "works": [
@@ -1299,6 +1427,48 @@
       "url": "https://whc.unesco.org/en/list/1561/",
       "license": "遗产说明按页面标示 CC-BY-SA IGO 3.0；此处仅作事实核对与链接，不复制图片",
       "note": "已读：泉州在宋元时期（10—14世纪）的海洋商贸、宗教建筑、码头、生产遗址及刺桐名称；不把全部遗存限定为南宋一年建成。"
+    },
+    {
+      "id": "ws-author-yangwanli",
+      "title": "维基文库·作者：杨万里",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%A8%E4%B8%87%E9%87%8C",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "杨万里生卒年与诗作目录。"
+    },
+    {
+      "id": "ws-author-fanchengda",
+      "title": "维基文库·作者：范成大",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%8C%83%E6%88%90%E5%A4%A7",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "范成大生卒年与诗作目录。"
+    },
+    {
+      "id": "ws-author-jiangkui",
+      "title": "维基文库·作者：姜夔",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%A7%9C%E5%A4%94",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "姜夔生卒年与词作目录。"
+    },
+    {
+      "id": "ws-author-lvzugan",
+      "title": "维基文库·作者：吕祖谦",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%90%95%E7%A5%96%E8%B0%A6",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "吕祖谦生卒年与著作目录。"
+    },
+    {
+      "id": "ws-author-chenliang",
+      "title": "维基文库·作者：陈亮",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%99%88%E4%BA%AE",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "陈亮生卒年与著作目录。"
+    },
+    {
+      "id": "ws-author-daifugu",
+      "title": "维基文库·作者：戴复古",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%88%B4%E5%A4%8D%E5%8F%A4",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "戴复古生卒年与诗作目录。"
     }
   ]
 }
