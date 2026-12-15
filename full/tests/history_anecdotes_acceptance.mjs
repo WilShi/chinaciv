@@ -70,8 +70,10 @@ try {
   check("person relations render as chips with type and resolved names", await relations.count() === 2 && (await relations.nth(0).innerText()) === "交游 · 杜甫" && (await relations.nth(1).innerText()) === "师承 · " + song.name + " · 苏轼"
     && (await page.locator(".history-relations").innerText()).includes("夹具：同代交游关系。"), await page.locator(".history-relations").innerText());
   await relations.nth(0).click();
-  check("a same-era relation chip opens the related person", (await page.locator(".history-detail:not(.history-search-detail) h3").first().innerText()) === "杜甫" && await page.locator(".history-relations").count() === 0
-    && await page.locator(".history-detail h4", { hasText: "关系" }).count() === 0, "people without relations must not show an empty 关系 section");
+  check("a same-era relation chip opens the related person", (await page.locator(".history-detail:not(.history-search-detail) h3").first().innerText()) === "杜甫", await page.locator(".history-detail:not(.history-search-detail) h3").first().innerText());
+  // Real data now carries relations for some Tang people, so prove the honest empty state on a person who has none.
+  await page.locator('[data-person="guo-ziyi"]').click();
+  check("people without relations must not show an empty 关系 section", await page.locator(".history-relations").count() === 0 && await page.locator(".history-detail h4", { hasText: "关系" }).count() === 0, await page.locator(".history-detail:not(.history-search-detail)").innerText());
   await page.locator('[data-person="libai"]').click();
   await page.locator(".history-relations button").nth(1).click();
   check("a cross-era relation chip switches era and opens the person", (await page.locator(".history-title").innerText()).includes(song.name) && await page.locator("#history-tab-people").getAttribute("aria-selected") === "true"
