@@ -937,6 +937,13 @@
       "works": [],
       "sources": [
         "cai-yuanpei-pku"
+      ],
+      "relations": [
+        {
+          "type": "政治",
+          "with": "chen-duxiu",
+          "note": "蔡元培任北京大学校长期间聘陈独秀为文科学长，陈独秀编辑的《新青年》随之迁至北京。"
+        }
       ]
     },
     {
@@ -982,6 +989,13 @@
       "works": [],
       "sources": [
         "britannica-li-dazhao"
+      ],
+      "relations": [
+        {
+          "type": "政治",
+          "with": "chen-duxiu",
+          "note": "李大钊与陈独秀共同参与中国共产党创建，党史有“南陈北李，相约建党”之说。"
+        }
       ]
     },
     {
@@ -1154,6 +1168,13 @@
       "works": [],
       "sources": [
         "liang-sicheng-tsinghua"
+      ],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "lin-huiyin",
+          "note": "梁思成与林徽因1928年结婚，之后共同在东北大学、中国营造学社从事建筑研究与教学。"
+        }
       ]
     },
     {
@@ -1176,6 +1197,13 @@
       "works": [],
       "sources": [
         "lin-huiyin-tsinghua"
+      ],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "liang-sicheng",
+          "note": "林徽因与梁思成为夫妇，同为建筑学者，共同调查中国古建筑。"
+        }
       ]
     },
     {

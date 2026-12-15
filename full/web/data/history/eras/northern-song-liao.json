@@ -660,6 +660,13 @@
       ],
       "events": [
         "xining-reform"
+      ],
+      "relations": [
+        {
+          "type": "政治",
+          "with": "wang-anshi",
+          "note": "司马光反对王安石新法，退居洛阳编修《资治通鉴》；神宗死后返朝废除新法。"
+        }
       ]
     },
     {
@@ -725,6 +732,13 @@
       ],
       "sources": [
         "britannica-wang"
+      ],
+      "relations": [
+        {
+          "type": "政治",
+          "with": "sima-guang",
+          "note": "王安石推行新法，司马光持反对意见；熙宁变法期间两人多次上书争论，是北宋新旧党争的代表人物。"
+        }
       ]
     },
     {
@@ -747,6 +761,13 @@
       ],
       "sources": [
         "britannica-su-shi"
+      ],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "ouyang-xiu",
+          "note": "苏轼嘉祐二年应试，欧阳修为主考，读其文后称“老夫当避路，放他出一头地”，此后以师辈礼待苏轼。"
+        }
       ]
     },
     {

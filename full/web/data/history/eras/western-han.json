@@ -1363,6 +1363,13 @@
       "sources": [
         "britannica-gaozu",
         "hanshu-1b"
+      ],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "wudi",
+          "note": "汉武帝刘彻为汉高祖刘邦的曾孙（刘邦—文帝—景帝—武帝）。"
+        }
       ]
     },
     {
@@ -1408,6 +1415,13 @@
       "works": [],
       "sources": [
         "shiji-111"
+      ],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "huo-qubing",
+          "note": "霍去病为卫青外甥，两人同为汉武帝时期对匈奴作战的主要将领。"
+        }
       ]
     },
     {
@@ -1429,6 +1443,13 @@
       "works": [],
       "sources": [
         "shiji-111"
+      ],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "wei-qing",
+          "note": "霍去病是卫青姐姐卫少儿之子，十七岁随卫青出征，后独立率军。"
+        }
       ]
     },
     {
