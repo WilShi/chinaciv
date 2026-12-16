@@ -1367,6 +1367,124 @@
         "思想"
       ],
       "events": []
+    },
+    {
+      "id": "liu-chenweng",
+      "name": "刘辰翁",
+      "lifespan": "1232—1297",
+      "roles": "词人，字会孟，号须溪",
+      "summary": "宋末元初词人，宋亡后不仕，词多故国之思，评点《世说新语》《杜工部集》等，有《须溪集》。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws22-liu-chenweng"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "zheng-sixiao",
+      "name": "郑思肖",
+      "lifespan": "1241—1318",
+      "roles": "诗人、画家，字忆翁，号所南",
+      "summary": "宋末元初诗人与画家，宋亡后隐居苏州，画兰不画土，谓“土为番人夺去”；《寒菊》“宁可枝头抱香死，何曾吹落北风中”明志。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws22-zheng-sixiao"
+      ],
+      "categories": [
+        "文学",
+        "艺术"
+      ],
+      "events": []
+    },
+    {
+      "id": "wang-yuanliang",
+      "name": "汪元量",
+      "lifespan": "1241—1318",
+      "roles": "诗人、琴师，字大有，号水云",
+      "summary": "宋末元初诗人与琴师，以琴艺供奉内廷，宋亡随三宫北迁，后南归为道士，《醉歌》《湖州歌》记亡国之痛，有“诗史”之称。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws22-wang-yuanliang"
+      ],
+      "categories": [
+        "文学",
+        "艺术"
+      ],
+      "events": []
+    },
+    {
+      "id": "xie-fangde",
+      "name": "谢枋得",
+      "lifespan": "1226—1289",
+      "roles": "文学家、抗元志士，字君直，号叠山",
+      "summary": "宋末文学家与抗元志士，与文天祥同科进士，宋亡后隐居不仕，被强征北上，绝食殉国。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws22-xie-fangde"
+      ],
+      "categories": [
+        "文学",
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "lin-jingxi",
+      "name": "林景熙",
+      "lifespan": "1242—1310",
+      "roles": "诗人，字德阳，号霁山",
+      "summary": "宋末元初诗人，宋亡后不仕，与谢翱等收葬宋帝遗骨，《山窗新糊有故朝封事稿》等寄故国之思。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws22-lin-jingxi"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "xie-ao",
+      "name": "谢翱",
+      "lifespan": "1249—1295",
+      "roles": "诗人，字皋羽，号晞发子",
+      "summary": "宋末元初诗人，曾从文天祥抗元，宋亡后登严子陵钓台西台哭祭文天祥，《登西台恸哭记》为名篇。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws22-xie-ao"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "政治",
+          "with": "wen-tianxiang",
+          "note": "谢翱曾从文天祥抗元，宋亡后登西台哭祭，作《登西台恸哭记》。"
+        }
+      ]
     }
   ],
   "works": [
@@ -1881,6 +1999,48 @@
       "url": "https://zh.wikipedia.org/wiki/%E9%AD%8F%E4%BA%86%E7%BF%81",
       "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
       "note": "魏了翁生卒年与作品目录。"
+    },
+    {
+      "id": "ws22-liu-chenweng",
+      "title": "维基文库·作者：刘辰翁",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%88%98%E8%BE%B0%E7%BF%81",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "刘辰翁生卒年与作品目录。"
+    },
+    {
+      "id": "ws22-zheng-sixiao",
+      "title": "维基文库·作者：郑思肖",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%83%91%E6%80%9D%E8%82%96",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "郑思肖生卒年与作品目录。"
+    },
+    {
+      "id": "ws22-wang-yuanliang",
+      "title": "维基百科：汪元量",
+      "url": "https://zh.wikipedia.org/wiki/%E6%B1%AA%E5%85%83%E9%87%8F",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "汪元量生卒年与作品目录。"
+    },
+    {
+      "id": "ws22-xie-fangde",
+      "title": "维基百科：谢枋得",
+      "url": "https://zh.wikipedia.org/wiki/%E8%B0%A2%E6%9E%8B%E5%BE%97",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "谢枋得生卒年与作品目录。"
+    },
+    {
+      "id": "ws22-lin-jingxi",
+      "title": "维基百科：林景熙",
+      "url": "https://zh.wikipedia.org/wiki/%E6%9E%97%E6%99%AF%E7%86%99",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "林景熙生卒年与作品目录。"
+    },
+    {
+      "id": "ws22-xie-ao",
+      "title": "维基百科：谢翱",
+      "url": "https://zh.wikipedia.org/wiki/%E8%B0%A2%E7%BF%B1",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "谢翱生卒年与作品目录。"
     }
   ]
 }
