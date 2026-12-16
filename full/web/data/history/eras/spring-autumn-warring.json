@@ -157,6 +157,17 @@
       ],
       "approximate": true,
       "note": "湖北省博物馆所记编钟出土地点的宽区域参照，不表示曾国疆域或墓区精确边界。"
+    },
+    {
+      "id": "handan",
+      "name": "邯郸（赵都）",
+      "modernName": "今河北邯郸",
+      "coordinates": [
+        114.49,
+        36.61
+      ],
+      "approximate": true,
+      "note": "战国赵国都城，廉颇、蔺相如、赵括、李牧活动关联地；现代坐标仅作参照。"
     }
   ],
   "events": [
@@ -1424,6 +1435,91 @@
       "events": [
         "wu-yue-rivalry"
       ]
+    },
+    {
+      "id": "lian-po",
+      "name": "廉颇",
+      "lifespan": "前327—前243",
+      "roles": "军事家，赵国名将",
+      "summary": "战国赵国名将，与蔺相如“将相和”（负荆请罪）；长平之战前期坚壁固守，后赵孝成王中秦反间计以赵括代之；晚年奔魏、入楚，卒于楚。",
+      "locations": [
+        "handan"
+      ],
+      "works": [],
+      "sources": [
+        "wiki-lian-po"
+      ],
+      "categories": [
+        "军事"
+      ],
+      "events": [
+        "changping-battle"
+      ],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "lin-xiangru",
+          "note": "廉颇与蔺相如“将相和”：廉颇起初不服蔺相如位居其上，后负荆请罪，结为刎颈之交。"
+        }
+      ]
+    },
+    {
+      "id": "lin-xiangru",
+      "name": "蔺相如",
+      "lifespan": "生卒年不详",
+      "roles": "政治家、外交家，赵国上卿",
+      "summary": "战国赵国上卿，完璧归赵、渑池之会维护赵国尊严，位在廉颇之上；以“先国家之急而后私仇”避让廉颇，促成将相和。生卒年史籍无载。",
+      "locations": [
+        "handan"
+      ],
+      "works": [],
+      "sources": [
+        "wiki-lin-xiangru"
+      ],
+      "categories": [
+        "政治",
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "zhao-kuo",
+      "name": "赵括",
+      "lifespan": "？—前260",
+      "roles": "军事将领，赵奢之子",
+      "summary": "战国赵国将领，赵奢之子，熟读兵书而缺乏实战应变（“纸上谈兵”）；长平之战代廉颇为将，被秦将白起包围，赵军大败，四十余万降卒被坑杀。",
+      "locations": [
+        "handan"
+      ],
+      "works": [],
+      "sources": [
+        "wiki-zhao-kuo"
+      ],
+      "categories": [
+        "军事"
+      ],
+      "events": [
+        "changping-battle"
+      ],
+      "relations": []
+    },
+    {
+      "id": "li-mu",
+      "name": "李牧",
+      "lifespan": "？—前229",
+      "roles": "军事家，赵国名将",
+      "summary": "战国赵国名将，长期驻守代地雁门防御匈奴，大破匈奴十余万骑；后屡败秦军，封武安君；赵王迁中秦反间计被杀。",
+      "locations": [
+        "handan"
+      ],
+      "works": [],
+      "sources": [
+        "wiki-li-mu"
+      ],
+      "categories": [
+        "军事"
+      ],
+      "events": []
     }
   ],
   "works": [
@@ -1794,6 +1890,34 @@
       "url": "https://zh.wikisource.org/wiki/Author:%E8%8C%83%E8%A0%A1",
       "license": "公有领域；维基文库编辑贡献按其许可",
       "note": "范蠡生卒年与作品目录。"
+    },
+    {
+      "id": "wiki-lian-po",
+      "title": "维基百科：廉颇",
+      "url": "https://zh.wikipedia.org/wiki/%E5%BB%89%E9%A2%87",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "廉颇生卒年与事迹核对。"
+    },
+    {
+      "id": "wiki-lin-xiangru",
+      "title": "维基百科：蔺相如",
+      "url": "https://zh.wikipedia.org/wiki/%E8%94%BA%E7%9B%B8%E5%A6%82",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "蔺相如生卒年与事迹核对。"
+    },
+    {
+      "id": "wiki-zhao-kuo",
+      "title": "维基百科：赵括",
+      "url": "https://zh.wikipedia.org/wiki/%E8%B5%B5%E6%8B%AC",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "赵括生卒年与事迹核对。"
+    },
+    {
+      "id": "wiki-li-mu",
+      "title": "维基百科：李牧",
+      "url": "https://zh.wikipedia.org/wiki/%E6%9D%8E%E7%89%A7",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "李牧生卒年与事迹核对。"
     }
   ],
   "anecdotes": [
@@ -1809,11 +1933,10 @@
       "originalMeaning": "背着荆条主动认错、请求责罚，表示诚恳道歉。",
       "laterMeaning": "后世用来形容主动认错、诚恳道歉的行为。",
       "people": [
-        "guan-zhong"
+        "lian-po",
+        "lin-xiangru"
       ],
-      "events": [
-        "changping-battle"
-      ],
+      "events": [],
       "sources": [
         "shiji-81"
       ],
@@ -1831,11 +1954,9 @@
       "originalMeaning": "把和氏璧完好无损地送回赵国。",
       "laterMeaning": "比喻把原物完好无损地归还本人。",
       "people": [
-        "guan-zhong"
+        "lin-xiangru"
       ],
-      "events": [
-        "changping-battle"
-      ],
+      "events": [],
       "sources": [
         "shiji-81"
       ],
@@ -1852,7 +1973,7 @@
       "originalMeaning": "后世据长平之战概括，指空谈兵书而不能实际作战。",
       "laterMeaning": "比喻空谈理论，不能解决实际问题。",
       "people": [
-        "guan-zhong"
+        "zhao-kuo"
       ],
       "events": [
         "changping-battle"
