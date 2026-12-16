@@ -7,6 +7,34 @@ export function createHistoryLayer(app, getView) {
     draw(ctx, cam) {
       const v = getView();
       if (!v?.era) return;
+      // Event route / person journey: a dashed polyline through resolved locations (modern coords as reference).
+      if (v.route?.points?.length > 1) {
+        ctx.save();
+        ctx.beginPath();
+        v.route.points.forEach((p, i) => {
+          const [x, y] = project(p.coordinates[0], p.coordinates[1], app.data.world.projection);
+          const [sx, sy] = cam.toScreen(x, y);
+          if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+        });
+        ctx.setLineDash([7, 5]);
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = "rgba(255,233,168,0.9)";
+        ctx.stroke();
+        ctx.setLineDash([]);
+        // Direction arrow at the last segment.
+        const a = v.route.points[v.route.points.length - 2], b = v.route.points[v.route.points.length - 1];
+        const [ax, ay] = cam.toScreen(...project(a.coordinates[0], a.coordinates[1], app.data.world.projection));
+        const [bx, by] = cam.toScreen(...project(b.coordinates[0], b.coordinates[1], app.data.world.projection));
+        const ang = Math.atan2(by - ay, bx - ax);
+        ctx.beginPath();
+        ctx.moveTo(bx, by);
+        ctx.lineTo(bx - 12 * Math.cos(ang - 0.4), by - 12 * Math.sin(ang - 0.4));
+        ctx.lineTo(bx - 12 * Math.cos(ang + 0.4), by - 12 * Math.sin(ang + 0.4));
+        ctx.closePath();
+        ctx.fillStyle = "rgba(255,233,168,0.9)";
+        ctx.fill();
+        ctx.restore();
+      }
       const selected = v.selectedLocationIds?.size ? v.selectedLocationIds : new Set(v.era.locations.map((l) => l.id));
       for (const location of v.era.locations) {
         if (!selected.has(location.id)) continue;
