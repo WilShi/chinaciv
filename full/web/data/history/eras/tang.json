@@ -1862,7 +1862,14 @@
       "categories": [
         "文学"
       ],
-      "events": []
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "han-yu",
+          "note": "贾岛“推敲”典故出自与韩愈的交往，韩愈劝其还俗应举。"
+        }
+      ]
     },
     {
       "id": "li-he",
@@ -1882,7 +1889,14 @@
       "categories": [
         "文学"
       ],
-      "events": []
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "han-yu",
+          "note": "李贺以诗谒韩愈，韩愈读《雁门太守行》大为赏识，为之延誉。"
+        }
+      ]
     },
     {
       "id": "wang-changling",
@@ -2772,6 +2786,103 @@
       "works": [],
       "sources": [
         "ws22-nie-yizhong"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "yao-he",
+      "name": "姚合",
+      "lifespan": "781—854",
+      "roles": "诗人，字大凝",
+      "summary": "中唐诗人，与贾岛并称“姚贾”，诗风清切峭拔，编《极玄集》，开晚唐“武功体”。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws20-yao-he"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "jia-dao",
+          "note": "姚合与贾岛并称“姚贾”，同为苦吟诗派代表。"
+        }
+      ]
+    },
+    {
+      "id": "xu-hun",
+      "name": "许浑",
+      "lifespan": "788—862",
+      "roles": "诗人，字用晦，一作仲晦",
+      "summary": "晚唐诗人，擅律诗，《咸阳城东楼》“山雨欲来风满楼”为名篇；有《丁卯集》。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws20-xu-hun"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "zhao-gu",
+      "name": "赵嘏",
+      "lifespan": "806—852",
+      "roles": "诗人，字承祐",
+      "summary": "晚唐诗人，以《长安晚望》“残星几点雁横塞，长笛一声人倚楼”得名“赵倚楼”。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws20-zhao-gu"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "zhang-hu",
+      "name": "张祜",
+      "lifespan": "792—852",
+      "roles": "诗人，字承吉",
+      "summary": "中晚唐诗人，以宫词与山水诗知名，《题金陵渡》《何满子》为名篇；与杜牧交游。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws20-zhang-hu"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "fang-gan",
+      "name": "方干",
+      "lifespan": "809—886",
+      "roles": "诗人，字雄飞，号玄英",
+      "summary": "晚唐诗人，隐居会稽，诗风清润，《题君山》《旅次洋州寓居郝氏林亭》知名；门人私谥玄英先生。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws20-fang-gan"
       ],
       "categories": [
         "文学"
@@ -3951,6 +4062,41 @@
       "url": "https://zh.wikipedia.org/wiki/%E8%81%82%E5%A4%B7%E4%B8%AD",
       "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
       "note": "聂夷中生卒年与作品目录。"
+    },
+    {
+      "id": "ws20-yao-he",
+      "title": "维基文库·作者：姚合",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%A7%9A%E5%90%88",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "姚合生卒年与作品目录。"
+    },
+    {
+      "id": "ws20-xu-hun",
+      "title": "维基文库·作者：许浑",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%AE%B8%E6%B5%91",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "许浑生卒年与作品目录。"
+    },
+    {
+      "id": "ws20-zhao-gu",
+      "title": "维基文库·作者：赵嘏",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%B5%B5%E5%98%8F",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "赵嘏生卒年与作品目录。"
+    },
+    {
+      "id": "ws20-zhang-hu",
+      "title": "维基文库·作者：张祜",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%BC%A0%E7%A5%9C",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "张祜生卒年与作品目录。"
+    },
+    {
+      "id": "ws20-fang-gan",
+      "title": "维基百科：方干",
+      "url": "https://zh.wikipedia.org/wiki/%E6%96%B9%E5%B9%B2",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "方干生卒年与作品目录。"
     }
   ],
   "topics": [
