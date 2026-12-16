@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { computeCoverage, eventTimeline, routePoints } from "../web/js/ext/history/coverage.js";
+import { computeCoverage, eventTimeline, routePoints, TRANSPORT_ROUTES, transportRoute } from "../web/js/ext/history/coverage.js";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "web/data/history/manifest.json"), "utf8"));
 const eras = manifest.eras.map((id) => JSON.parse(fs.readFileSync(path.join(ROOT, "web/data/history/eras", id + ".json"), "utf8")));
@@ -65,4 +65,15 @@ test("routePoints resolves person locations", () => {
   const p = era.people.find((x) => x.locations?.length);
   const pts = routePoints(era, { kind: "person", id: p.id });
   assert.ok(pts.length >= 1);
+});
+
+test("transport routes are schematic with valid coordinates", () => {
+  assert.ok(TRANSPORT_ROUTES.length >= 2);
+  for (const r of TRANSPORT_ROUTES) {
+    assert.ok(r.points.length >= 3);
+    assert.ok(r.note.includes("示意"));
+    for (const p of r.points) assert.ok(Array.isArray(p.coordinates) && p.coordinates.length === 2 && p.coordinates.every(Number.isFinite));
+  }
+  assert.equal(transportRoute("grand-canal").id, "grand-canal");
+  assert.equal(transportRoute("nope"), null);
 });
