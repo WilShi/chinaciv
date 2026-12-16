@@ -884,6 +884,78 @@
         "old-wudai-128",
         "old-wudai-116"
       ]
+    },
+    {
+      "id": "sun-guangxian",
+      "name": "孙光宪",
+      "lifespan": "900—968",
+      "roles": "词人，字孟文",
+      "summary": "五代词人，著《北梦琐言》记晚唐五代轶事；词收于《花间集》，风格多样。",
+      "locations": [
+        "jinling"
+      ],
+      "works": [],
+      "sources": [
+        "ws-sun-guangxian"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "he-ning",
+      "name": "和凝",
+      "lifespan": "898—955",
+      "roles": "词人、官员，字成绩",
+      "summary": "五代词人与官员，历后梁、后唐、后晋、汉、周五朝，词收于《花间集》。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "ws-he-ning"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "han-xizai",
+      "name": "韩熙载",
+      "lifespan": "902—970",
+      "roles": "官员，字叔言",
+      "summary": "南唐官员，北方士人南奔，后主时遭猜忌，纵情声色以自晦；顾闳中《韩熙载夜宴图》即绘其家宴。",
+      "locations": [
+        "jinling"
+      ],
+      "works": [],
+      "sources": [
+        "ws-han-xizai"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "ouyang-jiong",
+      "name": "欧阳炯",
+      "lifespan": "896—971",
+      "roles": "词人，字伯序",
+      "summary": "五代词人，前蜀、后蜀官员，词收于《花间集》；曾为《花间集》作序。",
+      "locations": [
+        "chengdu-five"
+      ],
+      "works": [],
+      "sources": [
+        "ws-ouyang-jiong"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
     }
   ],
   "works": [
@@ -1224,6 +1296,34 @@
       "url": "https://zh.wikisource.org/wiki/五代會要/卷八",
       "license": "古籍原文公有领域；维基文库编辑贡献按站点许可，未复制现代校注",
       "note": "已读：932年九经雕印、948年补刻四经、953年进印板九经书及955年经典释文校勘。"
+    },
+    {
+      "id": "ws-sun-guangxian",
+      "title": "维基文库·作者：孙光宪",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%AD%99%E5%85%89%E5%AE%AA",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "孙光宪生卒年与作品目录。"
+    },
+    {
+      "id": "ws-he-ning",
+      "title": "维基文库·作者：和凝",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%92%8C%E5%87%9D",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "和凝生卒年与作品目录。"
+    },
+    {
+      "id": "ws-han-xizai",
+      "title": "维基文库·作者：韩熙载",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%9F%A9%E7%86%99%E8%BD%BD",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "韩熙载生卒年与作品目录。"
+    },
+    {
+      "id": "ws-ouyang-jiong",
+      "title": "维基文库·作者：欧阳炯",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%AC%A7%E9%98%B3%E7%82%AF",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "欧阳炯生卒年与作品目录。"
     }
   ]
 }
