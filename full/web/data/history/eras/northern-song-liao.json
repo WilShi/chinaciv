@@ -1361,6 +1361,135 @@
           "note": "梅尧臣与欧阳修为诗文挚友，欧阳修为其编集作序。"
         }
       ]
+    },
+    {
+      "id": "liu-kai",
+      "name": "柳开",
+      "lifespan": "947—1000",
+      "roles": "散文家，字仲涂，号东郊野夫",
+      "summary": "宋初散文家，推崇韩愈柳宗元古文，反对五代浮靡文风，为宋代古文运动先驱。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "ws22-liu-kai"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "wang-yucheng",
+      "name": "王禹偁",
+      "lifespan": "954—1001",
+      "roles": "文学家，字元之",
+      "summary": "宋初文学家，诗学白居易、文学韩愈，开宋诗平易风气，《村行》“万壑有声含晚籁，数峰无语立斜阳”为名篇；屡以直谏被贬。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "ws22-wang-yucheng"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "mu-xiu",
+      "name": "穆修",
+      "lifespan": "979—1032",
+      "roles": "散文家，字伯长",
+      "summary": "宋初散文家，继柳开倡古文，刊行韩柳文集，尹洙、苏舜钦出其门，为古文运动承前启后者。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "ws22-mu-xiu"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "zhang-xian",
+      "name": "张先",
+      "lifespan": "990—1078",
+      "roles": "词人，字子野",
+      "summary": "北宋词人，以“云破月来花弄影”等三句得名“张三影”，词风含蓄，与晏殊、欧阳修交游，寿高八十九。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "ws22-zhang-xian"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "ouyang-xiu",
+          "note": "张先与晏殊、欧阳修交游唱和，为北宋前期词坛名家。"
+        }
+      ]
+    },
+    {
+      "id": "song-qi",
+      "name": "宋祁",
+      "lifespan": "998—1061",
+      "roles": "文学家、史学家，字子京",
+      "summary": "北宋文学家与史学家，与欧阳修同修《新唐书》，《玉楼春》“红杏枝头春意闹”得名“红杏尚书”。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "ws22-song-qi"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "ouyang-xiu",
+          "note": "宋祁与欧阳修同修《新唐书》，分撰列传与纪志。"
+        }
+      ]
+    },
+    {
+      "id": "yin-zhu",
+      "name": "尹洙",
+      "lifespan": "1002—1047",
+      "roles": "散文家，字师鲁",
+      "summary": "北宋散文家，穆修弟子，与欧阳修共倡古文，文风简古，为宋代古文运动重要人物。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "ws22-yin-zhu"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "mu-xiu",
+          "note": "尹洙出穆修之门，与欧阳修共倡古文。"
+        }
+      ]
     }
   ],
   "works": [
@@ -1847,6 +1976,48 @@
       "url": "https://zh.wikisource.org/wiki/Author:%E6%A2%85%E5%B0%A7%E8%87%A3",
       "license": "公有领域；维基文库编辑贡献按其许可",
       "note": "梅尧臣生卒年与作品目录。"
+    },
+    {
+      "id": "ws22-liu-kai",
+      "title": "维基文库·作者：柳开",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9F%B3%E5%BC%80",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "柳开生卒年与作品目录。"
+    },
+    {
+      "id": "ws22-wang-yucheng",
+      "title": "维基文库·作者：王禹偁",
+      "url": "https://zh.wikisource.org/wiki/Author:%E7%8E%8B%E7%A6%B9%E5%81%81",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "王禹偁生卒年与作品目录。"
+    },
+    {
+      "id": "ws22-mu-xiu",
+      "title": "维基文库·作者：穆修",
+      "url": "https://zh.wikisource.org/wiki/Author:%E7%A9%86%E4%BF%AE",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "穆修生卒年与作品目录。"
+    },
+    {
+      "id": "ws22-zhang-xian",
+      "title": "维基文库·作者：张先",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%BC%A0%E5%85%88",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "张先生卒年与作品目录。"
+    },
+    {
+      "id": "ws22-song-qi",
+      "title": "维基文库·作者：宋祁",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%AE%8B%E7%A5%81",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "宋祁生卒年与作品目录。"
+    },
+    {
+      "id": "ws22-yin-zhu",
+      "title": "维基百科：尹洙",
+      "url": "https://zh.wikipedia.org/wiki/%E5%B0%B9%E6%B4%99",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "尹洙生卒年与作品目录。"
     }
   ]
 }
