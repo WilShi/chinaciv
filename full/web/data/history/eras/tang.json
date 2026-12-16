@@ -2888,6 +2888,312 @@
         "文学"
       ],
       "events": []
+    },
+    {
+      "id": "li-qi",
+      "name": "李颀",
+      "lifespan": "690—751",
+      "roles": "诗人，东川人",
+      "summary": "盛唐诗人，擅七言歌行与边塞诗，《古从军行》“白日登山望烽火，黄昏饮马傍交河”、《送陈章甫》为名篇。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-li-qi"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "cui-hao",
+      "name": "崔颢",
+      "lifespan": "704—754",
+      "roles": "诗人，汴州人",
+      "summary": "盛唐诗人，《黄鹤楼》“昔人已乘黄鹤去，此地空余黄鹤楼”被誉为唐人七律压卷之作，李白见之叹“眼前有景道不得，崔颢题诗在上头”。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-cui-hao"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "wang-wan",
+      "name": "王湾",
+      "lifespan": "693—751",
+      "roles": "诗人，洛阳人",
+      "summary": "盛唐诗人，《次北固山下》“海日生残夜，江春入旧年”为名篇，张说悬其句于政事堂为能文者楷式。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-wang-wan"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "chu-guangxi",
+      "name": "储光羲",
+      "lifespan": "707—760",
+      "roles": "诗人，兖州人",
+      "summary": "盛唐山水田园诗人，诗风质朴，《钓鱼湾》《田家即事》知名；安史乱中受伪职，后贬死。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-chu-guangxi"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "zu-yong",
+      "name": "祖咏",
+      "lifespan": "699—746",
+      "roles": "诗人，洛阳人",
+      "summary": "盛唐诗人，与王维交游，《终南望余雪》“林表明霁色，城中增暮寒”为名篇，应试《终南望余雪》仅四句即交卷。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-zu-yong"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "wang-wei",
+          "note": "祖咏与王维交游唱和，同为盛唐山水田园诗派。"
+        }
+      ]
+    },
+    {
+      "id": "yuan-jie",
+      "name": "元结",
+      "lifespan": "719—772",
+      "roles": "文学家，字次山，号漫叟",
+      "summary": "中唐文学家，古文运动先驱，诗风质朴反映民生，《舂陵行》《贼退示官吏》为杜甫所重；编《箧中集》。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-yuan-jie"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "gu-kuang",
+      "name": "顾况",
+      "lifespan": "725—814",
+      "roles": "诗人，字逋翁，号华阳真逸",
+      "summary": "中唐诗人，诗风奇崛，赏识白居易“长安米贵，居大不易”典故传为佳话；后隐居茅山。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-gu-kuang"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "bai-juyi",
+          "note": "顾况赏识白居易，以“长安米贵，居大不易”戏之，读《赋得古原草送别》后叹服。"
+        }
+      ]
+    },
+    {
+      "id": "dai-shulun",
+      "name": "戴叔伦",
+      "lifespan": "732—789",
+      "roles": "诗人，字幼公，一作次公",
+      "summary": "中唐诗人，诗风清婉，《女耕田行》《屯田词》反映民生，《兰溪棹歌》“凉月如眉挂柳湾”为名篇。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-dai-shulun"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "liu-fangping",
+      "name": "刘方平",
+      "lifespan": "710—782",
+      "roles": "诗人，洛阳人",
+      "summary": "盛唐诗人，擅绝句，《月夜》“今夜偏知春气暖，虫声新透绿窗纱”、《春怨》“寂寞空庭春欲晚”为名篇。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-liu-fangping"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "li-hua",
+      "name": "李华",
+      "lifespan": "715—766",
+      "roles": "散文家，字遐叔",
+      "summary": "中唐散文家，古文运动先驱，与萧颖士并称“萧李”，《吊古战场文》“浩浩乎平沙无垠，夐不见人”为名篇。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-li-hua"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "xiao-yingshi",
+          "note": "李华与萧颖士并称“萧李”，同为古文运动先驱。"
+        }
+      ]
+    },
+    {
+      "id": "xiao-yingshi",
+      "name": "萧颖士",
+      "lifespan": "707—758",
+      "roles": "散文家，字茂挺",
+      "summary": "中唐散文家，古文运动先驱，与李华并称“萧李”，推崇儒家经典，反对骈俪文风。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-xiao-yingshi"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "li-ao",
+      "name": "李翱",
+      "lifespan": "774—836",
+      "roles": "散文家、哲学家，字习之",
+      "summary": "中唐散文家与哲学家，韩愈弟子，古文运动健将，《复性书》融合儒佛，开宋明理学先声。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-li-ao"
+      ],
+      "categories": [
+        "文学",
+        "思想"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "han-yu",
+          "note": "李翱为韩愈弟子，古文运动健将，著《复性书》开宋明理学先声。"
+        }
+      ]
+    },
+    {
+      "id": "huangfu-shi",
+      "name": "皇甫湜",
+      "lifespan": "777—835",
+      "roles": "散文家，字持正",
+      "summary": "中唐散文家，韩愈弟子，古文运动健将，文风奇崛，与元稹、白居易交游。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-huangfu-shi"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "han-yu",
+          "note": "皇甫湜为韩愈弟子，古文运动健将。"
+        }
+      ]
+    },
+    {
+      "id": "wu-rong",
+      "name": "吴融",
+      "lifespan": "850—903",
+      "roles": "诗人，字子华",
+      "summary": "晚唐诗人，诗风清丽，《子规》《金桥感事》知名，官至翰林学士承旨。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-wu-rong"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "tang-yanqian",
+      "name": "唐彦谦",
+      "lifespan": "848—915",
+      "roles": "诗人，字茂业，号鹿门先生",
+      "summary": "晚唐诗人，诗风清丽，《垂柳》《采桑女》知名，博学多艺。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-tang-yanqian"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
     }
   ],
   "works": [
@@ -4097,6 +4403,111 @@
       "url": "https://zh.wikipedia.org/wiki/%E6%96%B9%E5%B9%B2",
       "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
       "note": "方干生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-li-qi",
+      "title": "维基文库·作者：李颀",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%8E%E9%A2%80",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "李颀生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-cui-hao",
+      "title": "维基文库·作者：崔颢",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%B4%94%E9%A2%A2",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "崔颢生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-wang-wan",
+      "title": "维基文库·作者：王湾",
+      "url": "https://zh.wikisource.org/wiki/Author:%E7%8E%8B%E6%B9%BE",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "王湾生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-chu-guangxi",
+      "title": "维基文库·作者：储光羲",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%82%A8%E5%85%89%E7%BE%B2",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "储光羲生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-zu-yong",
+      "title": "维基文库·作者：祖咏",
+      "url": "https://zh.wikisource.org/wiki/Author:%E7%A5%96%E5%92%8F",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "祖咏生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-yuan-jie",
+      "title": "维基文库·作者：元结",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%85%83%E7%BB%93",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "元结生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-gu-kuang",
+      "title": "维基文库·作者：顾况",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%A1%BE%E5%86%B5",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "顾况生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-dai-shulun",
+      "title": "维基文库·作者：戴叔伦",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%88%B4%E5%8F%94%E4%BC%A6",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "戴叔伦生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-liu-fangping",
+      "title": "维基文库·作者：刘方平",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%88%98%E6%96%B9%E5%B9%B3",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "刘方平生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-li-hua",
+      "title": "维基文库·作者：李华",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%8E%E5%8D%8E",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "李华生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-xiao-yingshi",
+      "title": "维基文库·作者：萧颖士",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%90%A7%E9%A2%96%E5%A3%AB",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "萧颖士生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-li-ao",
+      "title": "维基文库·作者：李翱",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%8E%E7%BF%B1",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "李翱生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-huangfu-shi",
+      "title": "维基文库·作者：皇甫湜",
+      "url": "https://zh.wikisource.org/wiki/Author:%E7%9A%87%E7%94%AB%E6%B9%9C",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "皇甫湜生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-wu-rong",
+      "title": "维基文库·作者：吴融",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%90%B4%E8%9E%8D",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "吴融生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-tang-yanqian",
+      "title": "维基百科：唐彦谦",
+      "url": "https://zh.wikipedia.org/wiki/%E5%94%90%E5%BD%A6%E8%B0%A6",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "唐彦谦生卒年与作品目录。"
     }
   ],
   "topics": [

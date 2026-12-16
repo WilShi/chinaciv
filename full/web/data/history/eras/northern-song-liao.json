@@ -1490,6 +1490,462 @@
           "note": "尹洙出穆修之门，与欧阳修共倡古文。"
         }
       ]
+    },
+    {
+      "id": "chao-buzhi",
+      "name": "晁补之",
+      "lifespan": "1053—1110",
+      "roles": "文学家，字无咎，号归来子",
+      "summary": "北宋文学家，“苏门四学士”之一，诗词文兼擅，词风豪放近苏轼，有《鸡肋集》。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-chao-buzhi"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "su-shi",
+          "note": "晁补之为“苏门四学士”之一，苏轼弟子。"
+        }
+      ]
+    },
+    {
+      "id": "zhang-lei",
+      "name": "张耒",
+      "lifespan": "1054—1114",
+      "roles": "文学家，字文潜，号柯山",
+      "summary": "北宋文学家，“苏门四学士”之一，诗风平易，反映民生，《劳歌》《北邻卖饼儿》知名，有《柯山集》。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-zhang-lei"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "su-shi",
+          "note": "张耒为“苏门四学士”之一，苏轼弟子。"
+        }
+      ]
+    },
+    {
+      "id": "chen-shidao",
+      "name": "陈师道",
+      "lifespan": "1053—1101",
+      "roles": "诗人，字履常，一字无己，号后山居士",
+      "summary": "北宋诗人，江西诗派“三宗”之一，诗风朴拙苦吟，“闭门觅句陈无己”，有《后山集》。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-chen-shidao"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "huang-tingjian",
+          "note": "陈师道与黄庭坚同为江西诗派“三宗”，诗风相承。"
+        }
+      ]
+    },
+    {
+      "id": "li-zhiyi",
+      "name": "李之仪",
+      "lifespan": "1035—1117",
+      "roles": "词人，字端叔，号姑溪居士",
+      "summary": "北宋词人，《卜算子》“我住长江头，君住长江尾。日日思君不见君，共饮长江水”为名篇。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-li-zhiyi"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "ye-mengde",
+      "name": "叶梦得",
+      "lifespan": "1077—1148",
+      "roles": "词人，字少蕴，号石林居士",
+      "summary": "两宋之交词人，南渡后词风转豪放，著《石林诗话》《避暑录话》，官至尚书左丞。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-ye-mengde"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "hu-yuan",
+      "name": "胡瑗",
+      "lifespan": "993—1059",
+      "roles": "教育家，字翼之，世称安定先生",
+      "summary": "北宋教育家，“宋初三先生”之一，创“苏湖教法”，分经义治事两斋，为宋代书院教育典范。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-hu-yuan"
+      ],
+      "categories": [
+        "思想",
+        "思想"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "sun-fu",
+          "note": "胡瑗与孙复、石介并称“宋初三先生”，共开宋代学术风气。"
+        }
+      ]
+    },
+    {
+      "id": "sun-fu",
+      "name": "孙复",
+      "lifespan": "992—1057",
+      "roles": "学者，字明复，世称泰山先生",
+      "summary": "北宋学者，“宋初三先生”之一，讲学泰山，著《春秋尊王发微》，开宋代疑经风气。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-sun-fu"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": []
+    },
+    {
+      "id": "shi-jie",
+      "name": "石介",
+      "lifespan": "1005—1045",
+      "roles": "学者，字守道，世称徂徕先生",
+      "summary": "北宋学者，“宋初三先生”之一，推崇韩愈，倡古文，著《怪说》排佛老，支持庆历新政。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-shi-jie"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": []
+    },
+    {
+      "id": "li-gou",
+      "name": "李觏",
+      "lifespan": "1009—1059",
+      "roles": "思想家，字泰伯，世称盱江先生",
+      "summary": "北宋思想家，强调功利与礼制，著《礼论》《富国策》，为王安石变法思想先驱之一。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-li-gou"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": []
+    },
+    {
+      "id": "yin-tun",
+      "name": "尹焞",
+      "lifespan": "1071—1142",
+      "roles": "学者，字彦明，号和靖",
+      "summary": "北宋学者，程颐弟子，程门高弟，靖康后隐居不仕，著《论语解》，为洛学传承重要人物。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-yin-tun"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "cheng-yi",
+          "note": "尹焞为程颐弟子，程门高弟，传承洛学。"
+        }
+      ]
+    },
+    {
+      "id": "shao-yong",
+      "name": "邵雍",
+      "lifespan": "1011—1077",
+      "roles": "理学家，字尧夫，谥康节",
+      "summary": "北宋理学家，“北宋五子”之一，精象数之学，著《皇极经世》《伊川击壤集》，隐居洛阳安乐窝。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-shao-yong"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "cheng-hao",
+          "note": "邵雍与周敦颐、程颢、程颐、张载并称“北宋五子”。"
+        }
+      ]
+    },
+    {
+      "id": "lv-dalin",
+      "name": "吕大临",
+      "lifespan": "1040—1092",
+      "roles": "学者，字与叔",
+      "summary": "北宋学者，“程门四先生”之一，初学张载后学二程，著《考古图》为金石学先驱。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-lv-dalin"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "cheng-yi",
+          "note": "吕大临为“程门四先生”之一，师事二程。"
+        }
+      ]
+    },
+    {
+      "id": "xie-liangzuo",
+      "name": "谢良佐",
+      "lifespan": "1050—1121",
+      "roles": "学者，字显道，世称上蔡先生",
+      "summary": "北宋学者，“程门四先生”之一，程颢弟子，以“觉”言仁，开湖湘学派先声。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-xie-liangzuo"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "cheng-hao",
+          "note": "谢良佐为“程门四先生”之一，程颢弟子。"
+        }
+      ]
+    },
+    {
+      "id": "chao-shuozhi",
+      "name": "晁说之",
+      "lifespan": "1059—1129",
+      "roles": "学者，字以道，号景迂生",
+      "summary": "北宋学者，晁补之弟，博学多识，著《儒言》，反对王安石新学。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-chao-shuozhi"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "chao-buzhi",
+          "note": "晁说之为晁补之弟。"
+        }
+      ]
+    },
+    {
+      "id": "tang-geng",
+      "name": "唐庚",
+      "lifespan": "1069—1120",
+      "roles": "诗人，字子西",
+      "summary": "北宋诗人，诗风简练，与苏轼交游，被贬惠州，有《眉山诗集》。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-tang-geng"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "han-ju",
+      "name": "韩驹",
+      "lifespan": "1080—1135",
+      "roles": "诗人，字子苍",
+      "summary": "北宋诗人，江西诗派重要人物，黄庭坚外甥辈，诗风瘦硬，官至中书舍人。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-han-ju"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "huang-tingjian",
+          "note": "韩驹为江西诗派重要人物，诗学黄庭坚。"
+        }
+      ]
+    },
+    {
+      "id": "xu-fu",
+      "name": "徐俯",
+      "lifespan": "1075—1141",
+      "roles": "诗人，字师川，号东湖居士",
+      "summary": "北宋诗人，江西诗派重要人物，黄庭坚外甥，《春游湖》“春雨断桥人不度，小舟撑出柳阴来”为名篇。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-xu-fu"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "huang-tingjian",
+          "note": "徐俯为黄庭坚外甥，江西诗派重要人物。"
+        }
+      ]
+    },
+    {
+      "id": "hong-yan",
+      "name": "洪炎",
+      "lifespan": "1067—1133",
+      "roles": "诗人，字玉父",
+      "summary": "北宋诗人，江西诗派人物，洪刍、洪朋之弟，黄庭坚外甥，官至著作郎。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-hong-yan"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "pan-dalin",
+      "name": "潘大临",
+      "lifespan": "1060—1108",
+      "roles": "诗人，字邠老",
+      "summary": "北宋诗人，江西诗派人物，“满城风雨近重阳”名句传为佳话，与黄庭坚交游。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-pan-dalin"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "xie-yi",
+      "name": "谢逸",
+      "lifespan": "1068—1112",
+      "roles": "诗人，字无逸，号溪堂",
+      "summary": "北宋诗人，江西诗派人物，以《蝴蝶诗》三百首得名“谢蝴蝶”，布衣终身。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-xie-yi"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "wang-zao",
+      "name": "汪藻",
+      "lifespan": "1079—1154",
+      "roles": "文学家，字彦章，号浮溪",
+      "summary": "两宋之交文学家，骈文大家，与胡铨交游，官至翰林学士，有《浮溪集》。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-wang-zao"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
     }
   ],
   "works": [
@@ -2018,6 +2474,153 @@
       "url": "https://zh.wikipedia.org/wiki/%E5%B0%B9%E6%B4%99",
       "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
       "note": "尹洙生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-chao-buzhi",
+      "title": "维基百科：晁补之",
+      "url": "https://zh.wikipedia.org/wiki/%E6%99%81%E8%A1%A5%E4%B9%8B",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "晁补之生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-zhang-lei",
+      "title": "维基百科：张耒",
+      "url": "https://zh.wikipedia.org/wiki/%E5%BC%A0%E8%80%92",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "张耒生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-chen-shidao",
+      "title": "维基文库·作者：陈师道",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%99%88%E5%B8%88%E9%81%93",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "陈师道生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-li-zhiyi",
+      "title": "维基文库·作者：李之仪",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%8E%E4%B9%8B%E4%BB%AA",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "李之仪生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-ye-mengde",
+      "title": "维基文库·作者：叶梦得",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%8F%B6%E6%A2%A6%E5%BE%97",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "叶梦得生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-hu-yuan",
+      "title": "维基百科：胡瑗",
+      "url": "https://zh.wikipedia.org/wiki/%E8%83%A1%E7%91%97",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "胡瑗生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-sun-fu",
+      "title": "维基百科：孙复",
+      "url": "https://zh.wikipedia.org/wiki/%E5%AD%99%E5%A4%8D",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "孙复生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-shi-jie",
+      "title": "维基百科：石介",
+      "url": "https://zh.wikipedia.org/wiki/%E7%9F%B3%E4%BB%8B",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "石介生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-li-gou",
+      "title": "维基文库·作者：李觏",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%8E%E8%A7%8F",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "李觏生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-yin-tun",
+      "title": "维基百科：尹焞",
+      "url": "https://zh.wikipedia.org/wiki/%E5%B0%B9%E7%84%9E",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "尹焞生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-shao-yong",
+      "title": "维基文库·作者：邵雍",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%82%B5%E9%9B%8D",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "邵雍生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-lv-dalin",
+      "title": "维基文库·作者：吕大临",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%90%95%E5%A4%A7%E4%B8%B4",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "吕大临生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-xie-liangzuo",
+      "title": "维基百科：谢良佐",
+      "url": "https://zh.wikipedia.org/wiki/%E8%B0%A2%E8%89%AF%E4%BD%90",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "谢良佐生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-chao-shuozhi",
+      "title": "维基文库·作者：晁说之",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%99%81%E8%AF%B4%E4%B9%8B",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "晁说之生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-tang-geng",
+      "title": "维基文库·作者：唐庚",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%94%90%E5%BA%9A",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "唐庚生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-han-ju",
+      "title": "维基百科：韩驹",
+      "url": "https://zh.wikipedia.org/wiki/%E9%9F%A9%E9%A9%B9",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "韩驹生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-xu-fu",
+      "title": "维基百科：徐俯",
+      "url": "https://zh.wikipedia.org/wiki/%E5%BE%90%E4%BF%AF",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "徐俯生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-hong-yan",
+      "title": "维基百科：洪炎",
+      "url": "https://zh.wikipedia.org/wiki/%E6%B4%AA%E7%82%8E",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "洪炎生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-pan-dalin",
+      "title": "维基百科：潘大临",
+      "url": "https://zh.wikipedia.org/wiki/%E6%BD%98%E5%A4%A7%E4%B8%B4",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "潘大临生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-xie-yi",
+      "title": "维基百科：谢逸",
+      "url": "https://zh.wikipedia.org/wiki/%E8%B0%A2%E9%80%B8",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "谢逸生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-wang-zao",
+      "title": "维基百科：汪藻",
+      "url": "https://zh.wikipedia.org/wiki/%E6%B1%AA%E8%97%BB",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "汪藻生卒年与作品目录。"
     }
   ]
 }

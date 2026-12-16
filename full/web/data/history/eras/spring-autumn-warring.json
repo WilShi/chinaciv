@@ -1520,6 +1520,183 @@
         "军事"
       ],
       "events": []
+    },
+    {
+      "id": "bai-qi",
+      "name": "白起",
+      "lifespan": "前332—前257",
+      "roles": "军事家，秦国名将",
+      "summary": "战国秦国名将，善用兵，伊阙之战、鄢郢之战、长平之战屡建大功，长平之战坑杀赵降卒四十余万；后为秦昭襄王赐死。",
+      "locations": [
+        "qin-region"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-bai-qi"
+      ],
+      "categories": [
+        "军事"
+      ],
+      "events": [
+        "changping-battle"
+      ]
+    },
+    {
+      "id": "shang-yang",
+      "name": "商鞅",
+      "lifespan": "前390—前338",
+      "roles": "政治家，卫国公族，原名公孙鞅",
+      "summary": "战国政治家，在秦孝公支持下变法（废井田、开阡陌、奖军功、行县制），使秦富强，封商君；孝公死后被车裂。",
+      "locations": [
+        "qin-region"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-shang-yang"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": [
+        "shangyang-reform"
+      ]
+    },
+    {
+      "id": "wu-qi",
+      "name": "吴起",
+      "lifespan": "前440—前381",
+      "roles": "军事家、政治家，卫国左氏人",
+      "summary": "战国军事家与政治家，与孙武并称“孙吴”，著《吴子兵法》；先后仕鲁、魏、楚，在楚变法，楚悼王死后被贵族射杀。",
+      "locations": [
+        "wei-region"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-wu-qi"
+      ],
+      "categories": [
+        "军事",
+        "政治"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "军事",
+          "with": "sun-wu",
+          "note": "吴起与孙武并称“孙吴”，同为兵家代表。"
+        }
+      ]
+    },
+    {
+      "id": "pang-juan",
+      "name": "庞涓",
+      "lifespan": "前385—前342",
+      "roles": "军事家，魏国将领",
+      "summary": "战国魏国将领，与孙膑同师鬼谷子，忌孙膑之才施以膑刑；桂陵之战、马陵之战为孙膑所败，马陵道自刎。",
+      "locations": [
+        "wei-region"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-pang-juan"
+      ],
+      "categories": [
+        "军事"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "军事",
+          "with": "sun-bin",
+          "note": "庞涓与孙膑同师鬼谷子，桂陵、马陵之战为孙膑所败。"
+        }
+      ]
+    },
+    {
+      "id": "su-qin",
+      "name": "苏秦",
+      "lifespan": "前382—前284",
+      "roles": "纵横家，字季子，洛阳人",
+      "summary": "战国纵横家，倡“合纵”联合六国抗秦，佩六国相印，与张仪同师鬼谷子；后在齐被刺。",
+      "locations": [
+        "luoyi"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-su-qin"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "zhang-yi",
+          "note": "苏秦与张仪同师鬼谷子，一倡合纵一倡连横。"
+        }
+      ]
+    },
+    {
+      "id": "zhang-yi",
+      "name": "张仪",
+      "lifespan": "前373—前310",
+      "roles": "纵横家，魏国安邑人",
+      "summary": "战国纵横家，倡“连横”事秦，以“横”破“纵”，两度为秦相，与苏秦同师鬼谷子。",
+      "locations": [
+        "qin-region"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-zhang-yi"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "gongsun-long",
+      "name": "公孙龙",
+      "lifespan": "前320—前250",
+      "roles": "名家，字子秉，赵国人",
+      "summary": "战国名家代表，倡“白马非马”“离坚白”之辩，为平原君门客，著《公孙龙子》。",
+      "locations": [
+        "qi-region"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-gongsun-long"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": []
+    },
+    {
+      "id": "hui-shi",
+      "name": "惠施",
+      "lifespan": "前370—前310",
+      "roles": "名家，宋国人",
+      "summary": "战国名家代表，倡“合同异”，“历物十事”，与庄子交游，“濠梁之辩”“子非鱼”传为佳话，曾为魏相。",
+      "locations": [
+        "wei-region"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-hui-shi"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "zhuangzi",
+          "note": "惠施与庄子交游，“濠梁之辩”传为佳话。"
+        }
+      ]
     }
   ],
   "works": [
@@ -1918,6 +2095,62 @@
       "url": "https://zh.wikipedia.org/wiki/%E6%9D%8E%E7%89%A7",
       "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
       "note": "李牧生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-bai-qi",
+      "title": "维基百科：白起",
+      "url": "https://zh.wikipedia.org/wiki/%E7%99%BD%E8%B5%B7",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "白起生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-shang-yang",
+      "title": "维基百科：商鞅",
+      "url": "https://zh.wikipedia.org/wiki/%E5%95%86%E9%9E%85",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "商鞅生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-wu-qi",
+      "title": "维基百科：吴起",
+      "url": "https://zh.wikipedia.org/wiki/%E5%90%B4%E8%B5%B7",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "吴起生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-pang-juan",
+      "title": "维基百科：庞涓",
+      "url": "https://zh.wikipedia.org/wiki/%E5%BA%9E%E6%B6%93",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "庞涓生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-su-qin",
+      "title": "维基百科：苏秦",
+      "url": "https://zh.wikipedia.org/wiki/%E8%8B%8F%E7%A7%A6",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "苏秦生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-zhang-yi",
+      "title": "维基百科：张仪",
+      "url": "https://zh.wikipedia.org/wiki/%E5%BC%A0%E4%BB%AA",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "张仪生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-gongsun-long",
+      "title": "维基百科：公孙龙",
+      "url": "https://zh.wikipedia.org/wiki/%E5%85%AC%E5%AD%99%E9%BE%99",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "公孙龙生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-hui-shi",
+      "title": "维基百科：惠施",
+      "url": "https://zh.wikipedia.org/wiki/%E6%83%A0%E6%96%BD",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "惠施生卒年与事迹核对。"
     }
   ],
   "anecdotes": [

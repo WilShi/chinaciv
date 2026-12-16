@@ -1671,6 +1671,608 @@
           "note": "王原祁为王时敏之孙，承家学，为娄东派中坚。"
         }
       ]
+    },
+    {
+      "id": "deng-shiru",
+      "name": "邓石如",
+      "lifespan": "1743—1805",
+      "roles": "书法家、篆刻家，字顽伯，号完白山人",
+      "summary": "清代书法家与篆刻家，篆隶大家，开“邓派”篆刻，以书入印，布衣终身，被誉为“国朝第一”。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-deng-shiru"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "events": []
+    },
+    {
+      "id": "yi-bingshou",
+      "name": "伊秉绶",
+      "lifespan": "1754—1816",
+      "roles": "书法家，字组似，号墨卿",
+      "summary": "清代书法家，隶书大家，笔力雄健浑厚，与邓石如并称，官至扬州知府。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-yi-bingshou"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "events": []
+    },
+    {
+      "id": "he-shaoji",
+      "name": "何绍基",
+      "lifespan": "1799—1873",
+      "roles": "书法家，字子贞，号蝯叟",
+      "summary": "清代书法家，融篆隶于行楷，笔力遒劲，官至四川学政，晚主讲书院。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-he-shaoji"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "events": []
+    },
+    {
+      "id": "zhao-zhiqian",
+      "name": "赵之谦",
+      "lifespan": "1829—1884",
+      "roles": "书画家、篆刻家，字撝叔，号悲盦",
+      "summary": "清代书画家与篆刻家，融碑学入书画印，海派先驱，官至江西知县。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-zhao-zhiqian"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "events": []
+    },
+    {
+      "id": "wu-changshuo",
+      "name": "吴昌硕",
+      "lifespan": "1844—1927",
+      "roles": "书画家、篆刻家，名俊卿，字昌硕",
+      "summary": "清末民初书画家与篆刻家，西泠印社首任社长，以石鼓文笔意入画，大写意花卉雄浑，海派领袖。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-wu-changshuo"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "events": []
+    },
+    {
+      "id": "ren-bonian",
+      "name": "任伯年",
+      "lifespan": "1840—1895",
+      "roles": "画家，名颐，字伯年",
+      "summary": "清末画家，“海派”代表，人物花鸟兼擅，笔法生动，《群仙祝寿图》知名。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-ren-bonian"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "events": []
+    },
+    {
+      "id": "mei-zengliang",
+      "name": "梅曾亮",
+      "lifespan": "1786—1856",
+      "roles": "散文家，字伯言",
+      "summary": "清代散文家，桐城派姚鼐弟子，主文坛数十年，为桐城派后期重要人物。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-mei-zengliang"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "yao-nai",
+          "note": "梅曾亮为姚鼐弟子，桐城派后期重要人物。"
+        }
+      ]
+    },
+    {
+      "id": "zeng-guofan",
+      "name": "曾国藩",
+      "lifespan": "1811—1872",
+      "roles": "政治家、军事家，字伯函，号涤生",
+      "summary": "晚清政治家与军事家，组建湘军，平定太平天国，倡洋务运动，封一等毅勇侯；论文为“湘乡派”，家书影响深远。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-zeng-guofan"
+      ],
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "events": []
+    },
+    {
+      "id": "tan-xian",
+      "name": "谭献",
+      "lifespan": "1832—1901",
+      "roles": "词人，字仲修，号复堂",
+      "summary": "清末词人，常州词派后劲，编《箧中词》，论词主“比兴寄托”，官至安徽知县。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-tan-xian"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "dai-mingshi",
+      "name": "戴名世",
+      "lifespan": "1653—1713",
+      "roles": "散文家，字田有，号南山",
+      "summary": "清初散文家，桐城派先驱，著《南山集》，因用南明年号被指“大逆”处死，为清初文字狱大案。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-dai-mingshi"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "fang-bao",
+          "note": "戴名世与方苞交游，《南山集》案牵连方苞。"
+        }
+      ]
+    },
+    {
+      "id": "mei-qing",
+      "name": "梅清",
+      "lifespan": "1623—1697",
+      "roles": "画家，字渊公，号瞿山",
+      "summary": "清初画家，以画黄山知名，与石涛交游切磋，笔法秀润。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-mei-qing"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "shi-tao",
+          "note": "梅清与石涛交游切磋画艺，同以黄山为题。"
+        }
+      ]
+    },
+    {
+      "id": "yun-jing",
+      "name": "恽敬",
+      "lifespan": "1757—1817",
+      "roles": "散文家，字子居，号简堂",
+      "summary": "清代散文家，“阳湖派”创始人，与张惠言共倡，文风兼取诸子，官至江西知县。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-yun-jing"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "zhang-huiyan",
+          "note": "恽敬与张惠言共创“阳湖派”。"
+        }
+      ]
+    },
+    {
+      "id": "fang-dongshu",
+      "name": "方东树",
+      "lifespan": "1772—1851",
+      "roles": "学者，字植之，号仪卫",
+      "summary": "清代学者，桐城派姚鼐弟子，著《汉学商兑》批评考据学，主宋学。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-fang-dongshu"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "yao-nai",
+          "note": "方东树为姚鼐弟子，桐城派后劲。"
+        }
+      ]
+    },
+    {
+      "id": "yao-ying",
+      "name": "姚莹",
+      "lifespan": "1785—1852",
+      "roles": "散文家，字石甫，号展和",
+      "summary": "清代散文家，姚鼐侄孙，桐城派后期重要人物，官至广西按察使，著《东溟文集》。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-yao-ying"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "yao-nai",
+          "note": "姚莹为姚鼐侄孙，承桐城家学。"
+        }
+      ]
+    },
+    {
+      "id": "zhang-yuzhao",
+      "name": "张裕钊",
+      "lifespan": "1823—1894",
+      "roles": "散文家、书法家，字廉卿",
+      "summary": "清代散文家与书法家，曾国藩弟子，“曾门四弟子”之一，书法融碑帖，主保定莲池书院。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-zhang-yuzhao"
+      ],
+      "categories": [
+        "文学",
+        "艺术"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "zeng-guofan",
+          "note": "张裕钊为曾国藩弟子，“曾门四弟子”之一。"
+        }
+      ]
+    },
+    {
+      "id": "zhu-zumou",
+      "name": "朱祖谋",
+      "lifespan": "1857—1931",
+      "roles": "词人，字古微，号彊村",
+      "summary": "清末词人，“清末四大家”之一，编《彊村丛书》，校刻唐宋词集，词风深婉。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-zhu-zumou"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "kuang-zhouyi",
+          "note": "朱祖谋与况周颐、郑文焯、王鹏运并称“清末四大家”。"
+        }
+      ]
+    },
+    {
+      "id": "zheng-wenzhuo",
+      "name": "郑文焯",
+      "lifespan": "1856—1918",
+      "roles": "词人，字俊臣，号小坡，又号大鹤山人",
+      "summary": "清末词人，“清末四大家”之一，精通音律，词风清空，兼工书画。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-zheng-wenzhuo"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "kuang-zhouyi",
+      "name": "况周颐",
+      "lifespan": "1859—1926",
+      "roles": "词人，字夔笙，号蕙风",
+      "summary": "清末词人，“清末四大家”之一，著《蕙风词话》，论词主“重、拙、大”。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-kuang-zhouyi"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "chen-sanli",
+      "name": "陈三立",
+      "lifespan": "1853—1937",
+      "roles": "诗人，字伯严，号散原",
+      "summary": "清末民初诗人，“同光体”代表，诗风生涩奥衍，陈宝箴之子，陈寅恪之父。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-chen-sanli"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "chen-yan",
+          "note": "陈三立与陈衍、沈曾植同为“同光体”代表。"
+        }
+      ]
+    },
+    {
+      "id": "shen-zengzhi",
+      "name": "沈曾植",
+      "lifespan": "1850—1922",
+      "roles": "学者、诗人，字子培，号乙庵",
+      "summary": "清末民初学者与诗人，“同光体”代表，学问渊博，书法融碑帖，为清末学术大家。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-shen-zengzhi"
+      ],
+      "categories": [
+        "文学",
+        "思想"
+      ],
+      "events": []
+    },
+    {
+      "id": "chen-yan",
+      "name": "陈衍",
+      "lifespan": "1856—1937",
+      "roles": "诗人、诗论家，字叔伊，号石遗",
+      "summary": "清末民初诗人与诗论家，“同光体”代表，著《石遗室诗话》，编《近代诗钞》。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-chen-yan"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "li-ciming",
+      "name": "李慈铭",
+      "lifespan": "1830—1894",
+      "roles": "学者、文学家，字爱伯，号莼客",
+      "summary": "清末学者与文学家，著《越缦堂日记》为晚清四大日记之一，学问渊博，官至山西道监察御史。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-li-ciming"
+      ],
+      "categories": [
+        "文学",
+        "思想"
+      ],
+      "events": []
+    },
+    {
+      "id": "wang-kaiyun",
+      "name": "王闿运",
+      "lifespan": "1833—1916",
+      "roles": "学者、文学家，字壬秋，号湘绮",
+      "summary": "清末民初学者与文学家，湘绮楼讲学，著《湘绮楼诗文集》，主成都尊经书院，门生众多。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-wang-kaiyun"
+      ],
+      "categories": [
+        "文学",
+        "思想"
+      ],
+      "events": []
+    },
+    {
+      "id": "fan-dangshi",
+      "name": "范当世",
+      "lifespan": "1854—1904",
+      "roles": "诗人，字无错，号肯堂",
+      "summary": "清末诗人，“同光体”代表，诗风雄健，与张謇、朱铭盘并称“江苏三杰”。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-fan-dangshi"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "zhang-jian",
+      "name": "张謇",
+      "lifespan": "1853—1926",
+      "roles": "实业家、教育家，字季直，号啬庵",
+      "summary": "清末状元，近代实业家与教育家，倡“实业救国”，创办大生纱厂与南通师范，为近代民族工业先驱。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-zhang-jian"
+      ],
+      "categories": [
+        "政治",
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "zhang-taiyan",
+      "name": "章太炎",
+      "lifespan": "1869—1936",
+      "roles": "学者、革命家，名炳麟，字枚叔",
+      "summary": "清末民初学者与革命家，国学大师，著《訄书》《国故论衡》，参加反清革命，门生有黄侃、鲁迅等。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-zhang-taiyan"
+      ],
+      "categories": [
+        "思想",
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "liu-shipei",
+      "name": "刘师培",
+      "lifespan": "1884—1919",
+      "roles": "学者，字申叔，号左盦",
+      "summary": "清末民初学者，经学大家，著《中国中古文学史》，曾任北京大学教授，仪征刘氏家学。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-liu-shipei"
+      ],
+      "categories": [
+        "思想",
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "huang-kan",
+      "name": "黄侃",
+      "lifespan": "1886—1935",
+      "roles": "学者，字季刚，号量守居士",
+      "summary": "清末民初学者，章太炎弟子，小学（文字音韵训诂）大家，与章太炎并称“章黄”，曾任北京大学教授。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-huang-kan"
+      ],
+      "categories": [
+        "思想",
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "zhang-taiyan",
+          "note": "黄侃为章太炎弟子，小学大家，并称“章黄”。"
+        }
+      ]
+    },
+    {
+      "id": "wang-guowei",
+      "name": "王国维",
+      "lifespan": "1877—1927",
+      "roles": "学者，字静安，号观堂",
+      "summary": "清末民初学者，清华国学研究院四大导师之一，著《人间词话》《宋元戏曲史》，融中西学术，后投颐和园昆明湖自沉。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-wang-guowei"
+      ],
+      "categories": [
+        "思想",
+        "文学"
+      ],
+      "events": []
     }
   ],
   "works": [
@@ -2194,6 +2796,209 @@
       "url": "https://zh.wikipedia.org/wiki/%E7%8E%8B%E5%8E%9F%E7%A5%81",
       "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
       "note": "王原祁生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-deng-shiru",
+      "title": "维基百科：邓石如",
+      "url": "https://zh.wikipedia.org/wiki/%E9%82%93%E7%9F%B3%E5%A6%82",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "邓石如生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-yi-bingshou",
+      "title": "维基文库·作者：伊秉绶",
+      "url": "https://zh.wikisource.org/wiki/Author:%E4%BC%8A%E7%A7%89%E7%BB%B6",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "伊秉绶生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-he-shaoji",
+      "title": "维基百科：何绍基",
+      "url": "https://zh.wikipedia.org/wiki/%E4%BD%95%E7%BB%8D%E5%9F%BA",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "何绍基生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-zhao-zhiqian",
+      "title": "维基百科：赵之谦",
+      "url": "https://zh.wikipedia.org/wiki/%E8%B5%B5%E4%B9%8B%E8%B0%A6",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "赵之谦生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-wu-changshuo",
+      "title": "维基百科：吴昌硕",
+      "url": "https://zh.wikipedia.org/wiki/%E5%90%B4%E6%98%8C%E7%A1%95",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "吴昌硕生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-ren-bonian",
+      "title": "维基百科：任伯年",
+      "url": "https://zh.wikipedia.org/wiki/%E4%BB%BB%E4%BC%AF%E5%B9%B4",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "任伯年生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-mei-zengliang",
+      "title": "维基百科：梅曾亮",
+      "url": "https://zh.wikipedia.org/wiki/%E6%A2%85%E6%9B%BE%E4%BA%AE",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "梅曾亮生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-zeng-guofan",
+      "title": "维基文库·作者：曾国藩",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9B%BE%E5%9B%BD%E8%97%A9",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "曾国藩生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-tan-xian",
+      "title": "维基百科：谭献",
+      "url": "https://zh.wikipedia.org/wiki/%E8%B0%AD%E7%8C%AE",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "谭献生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-dai-mingshi",
+      "title": "维基百科：戴名世",
+      "url": "https://zh.wikipedia.org/wiki/%E6%88%B4%E5%90%8D%E4%B8%96",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "戴名世生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-mei-qing",
+      "title": "维基百科：梅清",
+      "url": "https://zh.wikipedia.org/wiki/%E6%A2%85%E6%B8%85",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "梅清生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-yun-jing",
+      "title": "维基文库·作者：恽敬",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%81%BD%E6%95%AC",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "恽敬生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-fang-dongshu",
+      "title": "维基百科：方东树",
+      "url": "https://zh.wikipedia.org/wiki/%E6%96%B9%E4%B8%9C%E6%A0%91",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "方东树生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-yao-ying",
+      "title": "维基百科：姚莹",
+      "url": "https://zh.wikipedia.org/wiki/%E5%A7%9A%E8%8E%B9",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "姚莹生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-zhang-yuzhao",
+      "title": "维基百科：张裕钊",
+      "url": "https://zh.wikipedia.org/wiki/%E5%BC%A0%E8%A3%95%E9%92%8A",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "张裕钊生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-zhu-zumou",
+      "title": "维基百科：朱祖谋",
+      "url": "https://zh.wikipedia.org/wiki/%E6%9C%B1%E7%A5%96%E8%B0%8B",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "朱祖谋生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-zheng-wenzhuo",
+      "title": "维基百科：郑文焯",
+      "url": "https://zh.wikipedia.org/wiki/%E9%83%91%E6%96%87%E7%84%AF",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "郑文焯生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-kuang-zhouyi",
+      "title": "维基文库·作者：况周颐",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%86%B5%E5%91%A8%E9%A2%90",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "况周颐生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-chen-sanli",
+      "title": "维基百科：陈三立",
+      "url": "https://zh.wikipedia.org/wiki/%E9%99%88%E4%B8%89%E7%AB%8B",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "陈三立生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-shen-zengzhi",
+      "title": "维基百科：沈曾植",
+      "url": "https://zh.wikipedia.org/wiki/%E6%B2%88%E6%9B%BE%E6%A4%8D",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "沈曾植生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-chen-yan",
+      "title": "维基百科：陈衍",
+      "url": "https://zh.wikipedia.org/wiki/%E9%99%88%E8%A1%8D",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "陈衍生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-li-ciming",
+      "title": "维基百科：李慈铭",
+      "url": "https://zh.wikipedia.org/wiki/%E6%9D%8E%E6%85%88%E9%93%AD",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "李慈铭生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-wang-kaiyun",
+      "title": "维基文库·作者：王闿运",
+      "url": "https://zh.wikisource.org/wiki/Author:%E7%8E%8B%E9%97%BF%E8%BF%90",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "王闿运生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-fan-dangshi",
+      "title": "维基百科：范当世",
+      "url": "https://zh.wikipedia.org/wiki/%E8%8C%83%E5%BD%93%E4%B8%96",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "范当世生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-zhang-jian",
+      "title": "维基文库·作者：张謇",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%BC%A0%E8%AC%87",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "张謇生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-zhang-taiyan",
+      "title": "维基文库·作者：章太炎",
+      "url": "https://zh.wikisource.org/wiki/Author:%E7%AB%A0%E5%A4%AA%E7%82%8E",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "章太炎生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-liu-shipei",
+      "title": "维基文库·作者：刘师培",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%88%98%E5%B8%88%E5%9F%B9",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "刘师培生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-huang-kan",
+      "title": "维基文库·作者：黄侃",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%BB%84%E4%BE%83",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "黄侃生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-wang-guowei",
+      "title": "维基文库·作者：王国维",
+      "url": "https://zh.wikisource.org/wiki/Author:%E7%8E%8B%E5%9B%BD%E7%BB%B4",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "王国维生卒年与作品目录。"
     }
   ]
 }

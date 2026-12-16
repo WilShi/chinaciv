@@ -705,7 +705,14 @@
         "文学",
         "教育"
       ],
-      "events": []
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "liu-zihui",
+          "note": "朱熹曾师事刘子翚、刘勉之、胡宪，刘子翚为武夷三先生之一。"
+        }
+      ]
     },
     {
       "id": "zhao-gou",
@@ -1578,6 +1585,233 @@
           "note": "赵师秀与翁卷、徐玑、徐照并称“永嘉四灵”。"
         }
       ]
+    },
+    {
+      "id": "chen-fuliang",
+      "name": "陈傅良",
+      "lifespan": "1137—1203",
+      "roles": "学者，字君举，号止斋",
+      "summary": "南宋学者，永嘉学派代表，薛季宣弟子，与叶适并称，讲求经制之学，官至中书舍人。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-chen-fuliang"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "xue-jixuan",
+          "note": "陈傅良为薛季宣弟子，永嘉学派承其学。"
+        }
+      ]
+    },
+    {
+      "id": "xue-jixuan",
+      "name": "薛季宣",
+      "lifespan": "1134—1173",
+      "roles": "学者，字士龙，号艮斋",
+      "summary": "南宋学者，永嘉学派创始人，倡事功之学，开陈傅良、叶适一脉。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-xue-jixuan"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": []
+    },
+    {
+      "id": "wang-yinglin",
+      "name": "王应麟",
+      "lifespan": "1223—1296",
+      "roles": "学者，字伯厚，号深宁居士",
+      "summary": "宋末元初学者，博学宏词，著《困学纪闻》《玉海》，传《三字经》为其所撰；宋亡不仕。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-wang-yinglin"
+      ],
+      "categories": [
+        "思想",
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "huang-zhen",
+      "name": "黄震",
+      "lifespan": "1213—1281",
+      "roles": "学者，字东发，号於越",
+      "summary": "宋末学者，朱熹后学，著《黄氏日抄》，宋亡后隐居不仕，绝食卒。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-huang-zhen"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": []
+    },
+    {
+      "id": "deng-yan",
+      "name": "邓剡",
+      "lifespan": "1232—1303",
+      "roles": "词人，字光荐，号中斋",
+      "summary": "宋末词人，与文天祥交游，宋亡后不仕，《酹江月·驿中言别》寄亡国之痛。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-deng-yan"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "wen-tianxiang",
+          "note": "邓剡与文天祥交游，宋亡后以词寄故国之思。"
+        }
+      ]
+    },
+    {
+      "id": "han-shizhong",
+      "name": "韩世忠",
+      "lifespan": "1089—1151",
+      "roles": "军事家，字良臣",
+      "summary": "南宋抗金名将，与岳飞并称，黄天荡之战以八千兵围困金兀术十万众四十八日；反对和议，为秦桧所忌，晚年杜门谢客。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-han-shizhong"
+      ],
+      "categories": [
+        "军事"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "军事",
+          "with": "yue-fei",
+          "note": "韩世忠与岳飞同为南宋抗金名将，并肩抗金。"
+        }
+      ]
+    },
+    {
+      "id": "li-guang",
+      "name": "李光",
+      "lifespan": "1078—1159",
+      "roles": "政治家，字泰发",
+      "summary": "南宋政治家，反对秦桧和议，被贬琼州，与李纲、赵鼎、胡铨并称“南宋四名臣”。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-li-guang"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "zhao-ding",
+      "name": "赵鼎",
+      "lifespan": "1085—1147",
+      "roles": "政治家，字元镇",
+      "summary": "南宋政治家，两度拜相，主张抗金，为秦桧所排，贬吉阳军，绝食卒，为“南宋四名臣”之一。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-zhao-ding"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "li-guang",
+          "note": "赵鼎与李光、李纲、胡铨并称“南宋四名臣”，同反对秦桧和议。"
+        }
+      ]
+    },
+    {
+      "id": "hu-quan",
+      "name": "胡铨",
+      "lifespan": "1102—1180",
+      "roles": "政治家，字邦衡，号澹庵",
+      "summary": "南宋政治家，上疏请斩秦桧以谢天下，被贬吉阳军，孝宗时复起，为“南宋四名臣”之一。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-hu-quan"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "han-yuanji",
+      "name": "韩元吉",
+      "lifespan": "1118—1187",
+      "roles": "词人，字无咎，号南涧",
+      "summary": "南宋词人，与陆游、辛弃疾交游唱和，词风豪放，官至吏部尚书。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-han-yuanji"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "liu-zihui",
+      "name": "刘子翚",
+      "lifespan": "1101—1147",
+      "roles": "学者，字彦冲，号屏山",
+      "summary": "南宋学者，朱熹之师，与刘勉之、胡宪并称“武夷三先生”，隐居武夷山讲学。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-liu-zihui"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": []
     }
   ],
   "works": [
@@ -2162,6 +2396,83 @@
       "url": "https://zh.wikisource.org/wiki/Author:%E8%B5%B5%E5%B8%88%E7%A7%80",
       "license": "公有领域；维基文库编辑贡献按其许可",
       "note": "赵师秀生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-chen-fuliang",
+      "title": "维基文库·作者：陈傅良",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%99%88%E5%82%85%E8%89%AF",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "陈傅良生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-xue-jixuan",
+      "title": "维基百科：薛季宣",
+      "url": "https://zh.wikipedia.org/wiki/%E8%96%9B%E5%AD%A3%E5%AE%A3",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "薛季宣生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-wang-yinglin",
+      "title": "维基文库·作者：王应麟",
+      "url": "https://zh.wikisource.org/wiki/Author:%E7%8E%8B%E5%BA%94%E9%BA%9F",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "王应麟生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-huang-zhen",
+      "title": "维基文库·作者：黄震",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%BB%84%E9%9C%87",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "黄震生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-deng-yan",
+      "title": "维基百科：邓剡",
+      "url": "https://zh.wikipedia.org/wiki/%E9%82%93%E5%89%A1",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "邓剡生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-han-shizhong",
+      "title": "维基百科：韩世忠",
+      "url": "https://zh.wikipedia.org/wiki/%E9%9F%A9%E4%B8%96%E5%BF%A0",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "韩世忠生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-li-guang",
+      "title": "维基文库·作者：李光",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%8E%E5%85%89",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "李光生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-zhao-ding",
+      "title": "维基百科：赵鼎",
+      "url": "https://zh.wikipedia.org/wiki/%E8%B5%B5%E9%BC%8E",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "赵鼎生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-hu-quan",
+      "title": "维基百科：胡铨",
+      "url": "https://zh.wikipedia.org/wiki/%E8%83%A1%E9%93%A8",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "胡铨生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-han-yuanji",
+      "title": "维基文库·作者：韩元吉",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%9F%A9%E5%85%83%E5%90%89",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "韩元吉生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-liu-zihui",
+      "title": "维基百科：刘子翚",
+      "url": "https://zh.wikipedia.org/wiki/%E5%88%98%E5%AD%90%E7%BF%9A",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "刘子翚生卒年与作品目录。"
     }
   ]
 }
