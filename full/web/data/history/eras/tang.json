@@ -2398,6 +2398,205 @@
         "文学"
       ],
       "events": []
+    },
+    {
+      "id": "ouyang-xun",
+      "name": "欧阳询",
+      "lifespan": "557—641",
+      "roles": "书法家，字信本",
+      "summary": "初唐书法家，“初唐四家”之一，楷书“欧体”险劲严谨，《九成宫醴泉铭》为楷书名碑；由隋入唐，官至太子率更令。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws16-ouyang-xun"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "events": []
+    },
+    {
+      "id": "yu-shinan",
+      "name": "虞世南",
+      "lifespan": "558—638",
+      "roles": "书法家、文学家，字伯施",
+      "summary": "初唐书法家，“初唐四家”之一，书风圆润含蓄，承王羲之笔意；唐太宗称其“五绝”（德行、忠直、博学、文词、书翰）。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws16-yu-shinan"
+      ],
+      "categories": [
+        "艺术",
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "chu-suiliang",
+      "name": "褚遂良",
+      "lifespan": "596—658",
+      "roles": "书法家，字登善",
+      "summary": "初唐书法家，“初唐四家”之一，书风瘦劲飘逸，《雁塔圣教序》为名碑；官至尚书右仆射，因反对立武则天为后被贬。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws16-chu-suiliang"
+      ],
+      "categories": [
+        "艺术",
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "xue-ji",
+      "name": "薛稷",
+      "lifespan": "649—713",
+      "roles": "书法家、画家，字嗣通",
+      "summary": "初唐书法家，“初唐四家”之一，书学褚遂良而瘦劲，亦善画鹤；官至太子少保。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws16-xue-ji"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "events": []
+    },
+    {
+      "id": "he-zhizhang",
+      "name": "贺知章",
+      "lifespan": "659—744",
+      "roles": "诗人、书法家，字季真，号四明狂客",
+      "summary": "盛唐诗人兼书法家，“饮中八仙”之一，《回乡偶书》“少小离家老大回”为名篇；草书亦知名，与张旭交游。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws16-he-zhizhang"
+      ],
+      "categories": [
+        "文学",
+        "艺术"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "libai",
+          "note": "贺知章读李白《蜀道难》叹为“谪仙人”，解金龟换酒共饮，为“饮中八仙”佳话。"
+        }
+      ]
+    },
+    {
+      "id": "zhang-xu",
+      "name": "张旭",
+      "lifespan": "685—759",
+      "roles": "书法家，字伯高",
+      "summary": "盛唐书法家，以狂草闻名，与怀素并称“颠张醉素”；观公孙大娘舞剑器而悟笔法，杜甫《饮中八仙歌》称“张旭三杯草圣传”。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws16-zhang-xu"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "events": []
+    },
+    {
+      "id": "huai-su",
+      "name": "怀素",
+      "lifespan": "737—799",
+      "roles": "书法家，俗姓钱，字藏真",
+      "summary": "唐代僧人书法家，以狂草闻名，与张旭并称“颠张醉素”，《自叙帖》为狂草名迹；家贫种芭蕉万余株以蕉叶练书。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws16-huai-su"
+      ],
+      "categories": [
+        "艺术",
+        "艺术"
+      ],
+      "events": []
+    },
+    {
+      "id": "yan-zhenqing",
+      "name": "颜真卿",
+      "lifespan": "709—785",
+      "roles": "书法家，字清臣",
+      "summary": "唐代书法家，楷书“颜体”雄浑宽博，与柳公权并称“颜筋柳骨”；《祭侄文稿》被誉为“天下第二行书”；安史乱中起兵抗贼，后为叛将李希烈所害。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws16-yan-zhenqing"
+      ],
+      "categories": [
+        "艺术",
+        "政治"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "zhang-xu",
+          "note": "颜真卿曾向张旭请教笔法，撰《述张长史笔法十二意》记其问答。"
+        }
+      ]
+    },
+    {
+      "id": "liu-gongquan",
+      "name": "柳公权",
+      "lifespan": "778—865",
+      "roles": "书法家，字诚悬",
+      "summary": "唐代书法家，楷书“柳体”骨力遒劲，与颜真卿并称“颜筋柳骨”，《玄秘塔碑》为名碑；“心正则笔正”笔谏传为佳话。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws16-liu-gongquan"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "events": []
+    },
+    {
+      "id": "li-sixun",
+      "name": "李思训",
+      "lifespan": "651—718",
+      "roles": "画家，字建睍",
+      "summary": "唐代画家，宗室，擅青绿山水，被后世董其昌推为山水画“北宗”之祖；官至右武卫大将军，世称“大李将军”。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws16-li-sixun"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "events": []
     }
   ],
   "works": [
@@ -3446,6 +3645,76 @@
       "url": "https://zh.wikipedia.org/wiki/%E7%BD%97%E9%9A%90",
       "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
       "note": "罗隐生卒年与作品目录。"
+    },
+    {
+      "id": "ws16-ouyang-xun",
+      "title": "维基百科：欧阳询",
+      "url": "https://zh.wikipedia.org/wiki/%E6%AC%A7%E9%98%B3%E8%AF%A2",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "欧阳询生卒年与作品目录。"
+    },
+    {
+      "id": "ws16-yu-shinan",
+      "title": "维基百科：虞世南",
+      "url": "https://zh.wikipedia.org/wiki/%E8%99%9E%E4%B8%96%E5%8D%97",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "虞世南生卒年与作品目录。"
+    },
+    {
+      "id": "ws16-chu-suiliang",
+      "title": "维基百科：褚遂良",
+      "url": "https://zh.wikipedia.org/wiki/%E8%A4%9A%E9%81%82%E8%89%AF",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "褚遂良生卒年与作品目录。"
+    },
+    {
+      "id": "ws16-xue-ji",
+      "title": "维基百科：薛稷",
+      "url": "https://zh.wikipedia.org/wiki/%E8%96%9B%E7%A8%B7",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "薛稷生卒年与作品目录。"
+    },
+    {
+      "id": "ws16-he-zhizhang",
+      "title": "维基文库·作者：贺知章",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%B4%BA%E7%9F%A5%E7%AB%A0",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "贺知章生卒年与作品目录。"
+    },
+    {
+      "id": "ws16-zhang-xu",
+      "title": "维基百科：张旭",
+      "url": "https://zh.wikipedia.org/wiki/%E5%BC%A0%E6%97%AD",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "张旭生卒年与作品目录。"
+    },
+    {
+      "id": "ws16-huai-su",
+      "title": "维基百科：怀素",
+      "url": "https://zh.wikipedia.org/wiki/%E6%80%80%E7%B4%A0",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "怀素生卒年与作品目录。"
+    },
+    {
+      "id": "ws16-yan-zhenqing",
+      "title": "维基文库·作者：颜真卿",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%A2%9C%E7%9C%9F%E5%8D%BF",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "颜真卿生卒年与作品目录。"
+    },
+    {
+      "id": "ws16-liu-gongquan",
+      "title": "维基文库·作者：柳公权",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9F%B3%E5%85%AC%E6%9D%83",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "柳公权生卒年与作品目录。"
+    },
+    {
+      "id": "ws16-li-sixun",
+      "title": "维基百科：李思训",
+      "url": "https://zh.wikipedia.org/wiki/%E6%9D%8E%E6%80%9D%E8%AE%AD",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "李思训生卒年与作品目录。"
     }
   ],
   "topics": [
