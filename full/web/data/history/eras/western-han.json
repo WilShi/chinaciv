@@ -1892,6 +1892,41 @@
         "shiji-123"
       ],
       "certainty": "专题为跨时代综合叙述；“丝绸之路”为现代名称，各事件以所属时代条目为准。"
+    },
+    {
+      "id": "women-family",
+      "title": "女性与家庭",
+      "aliases": [
+        "许穆夫人",
+        "王昭君",
+        "文成公主",
+        "冼夫人",
+        "秦良玉",
+        "秋瑾"
+      ],
+      "eraIds": [
+        "spring-autumn-warring",
+        "western-han",
+        "tang",
+        "southern-northern",
+        "ming",
+        "qing"
+      ],
+      "dateLabel": "春秋至清（跨时代专题）",
+      "summary": "中国历史上女性在政治、军事、文学与家庭中的角色多样。春秋许穆夫人赋《载驰》，为中国最早的女诗人之一；西汉王昭君出塞和亲；唐代文成公主入吐蕃；南北朝冼夫人维护岭南稳定；明代秦良玉率白杆兵征战；清末秋瑾投身革命并就义。",
+      "detail": "女性事迹在传统史籍中记载不均，部分形象经后世文学加工，需区分史实与传说，并关注其具体的历史处境。",
+      "eventIds": [
+        "spring-autumn-warring/xumu-zaichi-tradition",
+        "wang-zhaojun-chanyu",
+        "tang/tang-wencheng-tibet",
+        "southern-northern/lingnan-sui-pacification",
+        "ming/qin-liangyu-bozhou",
+        "qing/qiu-jin-1907"
+      ],
+      "sources": [
+        "britannica-han-transition"
+      ],
+      "certainty": "专题为跨时代综合叙述；各人物的具体事迹以所属时代条目与来源为准。"
     }
   ]
 }

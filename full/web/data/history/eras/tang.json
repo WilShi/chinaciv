@@ -3068,6 +3068,36 @@
         "met-tang"
       ],
       "certainty": "专题为跨时代综合叙述，各事件的具体史实以所属时代条目与来源为准。"
+    },
+    {
+      "id": "printing-books",
+      "title": "印刷与书籍",
+      "aliases": [
+        "雕版印刷",
+        "活字印刷",
+        "金刚经",
+        "永乐大典",
+        "四库全书"
+      ],
+      "eraIds": [
+        "tang",
+        "northern-song-liao",
+        "ming",
+        "qing"
+      ],
+      "dateLabel": "唐至清（跨时代专题）",
+      "summary": "中国印刷术从唐代雕版印刷发展到宋代活字印刷，再到明清大型类书与丛书的编纂。现存最早的标年雕版印刷品是唐咸通九年（868 年）《金刚经》；北宋毕昇发明胶泥活字，见于《梦溪笔谈》；明代编成《永乐大典》，清代编修《四库全书》。",
+      "detail": "印刷术降低了书籍复制成本，推动了知识传播与教育普及；各时代的技术形态与编纂动机不同，需分时代理解。",
+      "eventIds": [
+        "tang-diamond-sutra-print",
+        "northern-song-liao/bi-sheng-movable-type-event",
+        "ming/yongle-dadian-1407",
+        "qing/siku-quanshu-1773-1782"
+      ],
+      "sources": [
+        "britannica-tang"
+      ],
+      "certainty": "专题为跨时代综合叙述；各事件的技术细节与年代以所属时代条目为准。"
     }
   ]
 }

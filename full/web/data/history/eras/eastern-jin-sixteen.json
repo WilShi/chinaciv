@@ -1313,5 +1313,39 @@
       ],
       "certainty": "见于《晋书》苻坚载记，是唐代修史者对前秦败退的叙述。"
     }
+  ],
+  "topics": [
+    {
+      "id": "painting-calligraphy",
+      "title": "绘画与书法",
+      "aliases": [
+        "兰亭序",
+        "顾恺之",
+        "吴道子",
+        "韩熙载夜宴图",
+        "赵孟頫"
+      ],
+      "eraIds": [
+        "three-kingdoms",
+        "eastern-jin-sixteen",
+        "five-dynasties",
+        "yuan",
+        "qing"
+      ],
+      "dateLabel": "三国至清（跨时代专题）",
+      "summary": "中国书画自成体系。三国曹不兴为早期佛像画代表；东晋王羲之《兰亭集序》被誉为“天下第一行书”；五代顾闳中《韩熙载夜宴图》为人物画杰作；元代赵孟頫倡“书画同源”；清代郎世宁融合中西画法绘《百骏图》。",
+      "detail": "书画风格随时代与媒介演变，文人画与宫廷画、中西融合各有脉络，需分时代与流派理解。",
+      "eventIds": [
+        "three-kingdoms/cao-buxing-painting",
+        "lanting-gathering",
+        "five-dynasties/five-hanxizai-image",
+        "yuan/zhao-mengfu-yuan-service",
+        "qing/baijun-tu-1724-1728"
+      ],
+      "sources": [
+        "jinshu-080"
+      ],
+      "certainty": "专题为跨时代综合叙述；部分早期画作真迹不存，后世摹本与记载需区分。"
+    }
   ]
 }
