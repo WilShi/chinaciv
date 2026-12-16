@@ -2749,6 +2749,50 @@
       ]
     },
     {
+      "id": "li-shen",
+      "name": "李绅",
+      "lifespan": "772—846",
+      "roles": "诗人、政治家，字公垂",
+      "summary": "中唐诗人兼政治家，《悯农》“锄禾日当午，汗滴禾下土”“四海无闲田，农夫犹饿死”为名篇；与元稹、白居易交游，参与新乐府运动，官至宰相。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws22-li-shen"
+      ],
+      "categories": [
+        "文学",
+        "政治"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "yuan-zhen",
+          "note": "李绅与元稹、白居易交游唱和，共倡新乐府运动。"
+        }
+      ]
+    },
+    {
+      "id": "nie-yizhong",
+      "name": "聂夷中",
+      "lifespan": "837—884",
+      "roles": "诗人，字坦之",
+      "summary": "晚唐诗人，诗多反映民生疾苦，《咏田家》“二月卖新丝，五月粜新谷。医得眼前疮，剜却心头肉”为名篇。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws22-nie-yizhong"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
       "id": "yao-he",
       "name": "姚合",
       "lifespan": "781—854",
@@ -4004,6 +4048,20 @@
       "url": "https://zh.wikisource.org/wiki/Author:%E7%8E%8B%E4%B9%8B%E6%B6%A3",
       "license": "公有领域；维基文库编辑贡献按其许可",
       "note": "王之涣生卒年与作品目录。"
+    },
+    {
+      "id": "ws22-li-shen",
+      "title": "维基文库·作者：李绅",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%8E%E7%BB%85",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "李绅生卒年与作品目录。"
+    },
+    {
+      "id": "ws22-nie-yizhong",
+      "title": "维基百科：聂夷中",
+      "url": "https://zh.wikipedia.org/wiki/%E8%81%82%E5%A4%B7%E4%B8%AD",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "聂夷中生卒年与作品目录。"
     },
     {
       "id": "ws20-yao-he",
