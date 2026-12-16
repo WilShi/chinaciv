@@ -929,6 +929,119 @@
       "sources": [
         "jinshu-092"
       ]
+    },
+    {
+      "id": "huan-wen",
+      "name": "桓温",
+      "lifespan": "312—373",
+      "roles": "军事家、权臣，字元子",
+      "summary": "东晋权臣，三次北伐（灭成汉、伐前秦、伐前燕），枋头之败后威望受损；晚年废立皇帝，有“不能流芳百世，亦当遗臭万年”之语。",
+      "locations": [
+        "gushu",
+        "jiankang"
+      ],
+      "works": [],
+      "sources": [
+        "ws-huan-wen"
+      ],
+      "categories": [
+        "军事",
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "liu-kun",
+      "name": "刘琨",
+      "lifespan": "271—318",
+      "roles": "诗人、将领，字越石",
+      "summary": "西晋末将领与诗人，与祖逖“闻鸡起舞”；永嘉之乱后坚守并州十年，诗作《扶风歌》《重赠卢谌》慷慨悲凉，为“建安风骨”之回响。",
+      "locations": [
+        "luoyang"
+      ],
+      "works": [],
+      "sources": [
+        "ws-liu-kun"
+      ],
+      "categories": [
+        "文学",
+        "军事"
+      ],
+      "events": [
+        "zuti-northern-expedition"
+      ]
+    },
+    {
+      "id": "hui-yuan",
+      "name": "慧远",
+      "lifespan": "334—416",
+      "roles": "高僧，净土宗初祖",
+      "summary": "东晋高僧，居庐山东林寺三十余年，创白莲社，倡念佛往生，被尊为净土宗初祖；著《沙门不敬王者论》，与陶渊明、陆修静有“虎溪三笑”传说。",
+      "locations": [
+        "xunyang"
+      ],
+      "works": [],
+      "sources": [
+        "ws-hui-yuan"
+      ],
+      "categories": [
+        "宗教",
+        "思想"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "dao-an",
+          "note": "慧远二十一岁从道安出家，道安叹“使道流东国，其在远乎”；后慧远居庐山，道安入长安。"
+        }
+      ]
+    },
+    {
+      "id": "wang-xianzhi",
+      "name": "王献之",
+      "lifespan": "344—386",
+      "roles": "书法家，字子敬",
+      "summary": "东晋书法家，王羲之第七子，与父并称“二王”；创“一笔书”，《中秋帖》《洛神赋十三行》为名作，官至中书令。",
+      "locations": [
+        "kuaiji"
+      ],
+      "works": [],
+      "sources": [
+        "ws-wang-xianzhi"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "events": [
+        "lanting-gathering"
+      ],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "wang-xizhi",
+          "note": "王献之为王羲之第七子，书法与父并称“二王”，兰亭雅集时曾随父与宴。"
+        }
+      ]
+    },
+    {
+      "id": "dao-an",
+      "name": "道安",
+      "lifespan": "312—385",
+      "roles": "高僧，佛教学者",
+      "summary": "东晋高僧，慧远之师；整理佛经目录（《综理众经目录》），制定僧尼轨范，主张僧人统一以“释”为姓；晚居长安，组织译经。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-dao-an"
+      ],
+      "categories": [
+        "宗教",
+        "思想"
+      ],
+      "events": []
     }
   ],
   "works": [
@@ -1266,6 +1379,41 @@
       "url": "https://zh.wikisource.org/wiki/%E5%AE%8B%E6%9B%B8/%E5%8D%B71",
       "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
       "note": "核对义熙五年刘裕北伐南燕、下邳转陆路、大岘进军与广固围困。"
+    },
+    {
+      "id": "ws-huan-wen",
+      "title": "维基文库·作者：桓温",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%A1%93%E6%B8%A9",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "桓温生卒年与作品目录。"
+    },
+    {
+      "id": "ws-liu-kun",
+      "title": "维基文库·作者：刘琨",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%88%98%E7%90%A8",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "刘琨生卒年与作品目录。"
+    },
+    {
+      "id": "ws-hui-yuan",
+      "title": "维基文库·作者：慧远",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%85%A7%E8%BF%9C",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "慧远生卒年与作品目录。"
+    },
+    {
+      "id": "ws-wang-xianzhi",
+      "title": "维基文库·作者：王献之",
+      "url": "https://zh.wikisource.org/wiki/Author:%E7%8E%8B%E7%8C%AE%E4%B9%8B",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "王献之生卒年与作品目录。"
+    },
+    {
+      "id": "ws-dao-an",
+      "title": "维基文库·作者：道安",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%81%93%E5%AE%89",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "道安生卒年与作品目录。"
     }
   ],
   "anecdotes": [
