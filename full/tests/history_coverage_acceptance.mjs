@@ -66,6 +66,11 @@ try {
   await page.locator('[data-route-person="' + personWithLoc.id + '"]').click();
   check("person journey offers a clear control", await page.locator("[data-route-clear]").count() >= 1);
   await page.screenshot({ type: "png", path: path.join(OUT, "person-journey.png") });
+  await page.locator('[data-tab="coverage"]').click();
+  check("coverage offers transport network routes", await page.locator("[data-transport]").count() === 2, await page.locator("[data-transport]").count());
+  await page.locator('[data-transport="grand-canal"]').click();
+  check("selecting a transport route offers a clear control and a schematic note", await page.locator("[data-route-clear]").count() >= 1 && (await page.locator(".history-coverage").innerText()).includes("示意"), await page.locator(".history-coverage").innerText());
+  await page.screenshot({ type: "png", path: path.join(OUT, "transport-network.png") });
   check("no console errors or failed resources", errors.length === 0 && failedRequests.length === 0, { errors, failedRequests });
 } catch (error) { failure = String(error?.stack || error); console.error(failure); process.exitCode = 1; }
 finally {

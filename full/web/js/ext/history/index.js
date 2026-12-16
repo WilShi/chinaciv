@@ -7,7 +7,7 @@ import { createHistoryLayer } from "./mapLayer.js";
 import { project } from "./geo.js";
 import { esc } from "../../format.js";
 import { GAME_TYPES, makeRng, buildBank, generateQuestion, checkOrder, loadProgress, saveProgress, recordResult } from "./games.js";
-import { computeCoverage, eventTimeline, routePoints } from "./coverage.js";
+import { computeCoverage, eventTimeline, routePoints, TRANSPORT_ROUTES, transportRoute } from "./coverage.js";
 
 const MODE = "history", CSS_HREF = new URL("../../../css/history.css", import.meta.url).href;
 function injectCss() {
@@ -326,6 +326,7 @@ export async function install(app) {
     return '<div class="history-coverage"><h3>覆盖面板</h3><p class="history-muted">公开各时代收录数量与边界：约年/生卒不详、史料争议、示意图与未收录范围如实标注，不以填充数字冒充覆盖。</p>'
       + '<div class="history-cov-totals">总计：人物 ' + t.people + ' · 事件 ' + t.events + '（详述 ' + t.detailedEvents + '）· 作品 ' + t.works + ' · 典故 ' + t.anecdotes + ' · 专题 ' + t.topics + ' · 来源 ' + t.sources + ' · 地点 ' + t.locations + '</div>'
       + '<div class="history-cov-tablewrap"><table class="history-cov-table"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div>'
+      + '<h4>交通网络（示意）</h4><div class="history-route-tools">' + TRANSPORT_ROUTES.map((r) => '<button type="button" class="history-btn history-btn-ghost" data-transport="' + r.id + '">' + esc(r.name) + '</button>').join("") + (v.route?.kind === "transport" ? '<button type="button" class="history-btn history-btn-ghost" data-route-clear>清除路线</button>' : '') + '</div><p class="history-muted">' + (v.route?.kind === "transport" ? esc(transportRoute(v.route.id)?.note || "") : "运河与丝路走向随时代变迁，地图以示意线标注，不虚构精确河道或疆域。") + '</p>'
       + '<h4>文学底本库</h4><ul>' + lit + '</ul>'
       + '<p class="history-muted">历史地图仅作学习示意，不虚构疆域；人物生卒年口径与史料争议见各时代条目。</p></div>';
   }
@@ -370,6 +371,7 @@ export async function install(app) {
     if (b.hasAttribute("data-game-link")) { gameLink(v.game.question?.link); return; }
     if (b.dataset.gameChoice != null) { v.game.chosenIndex = +b.dataset.gameChoice; answerGame(+b.dataset.gameChoice); return; }
     if (b.dataset.gameOrder) { pickOrder(b.dataset.gameOrder); return; }
+    if (b.dataset.transport) { const r = transportRoute(b.dataset.transport); if (r) { v.route = { kind: "transport", id: r.id, points: r.points }; renderAll(); } return; }
     if (b.dataset.routeEvent) { showRoute("event", b.dataset.routeEvent); return; }
     if (b.dataset.routePerson) { showRoute("person", b.dataset.routePerson); return; }
     if (b.hasAttribute("data-route-clear")) { clearRoute(); return; }
