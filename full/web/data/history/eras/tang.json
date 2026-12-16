@@ -1903,6 +1903,198 @@
       "events": [
         "an-lushan"
       ]
+    },
+    {
+      "id": "cen-shen",
+      "name": "岑参",
+      "lifespan": "715—770",
+      "roles": "边塞诗人，与高适并称“高岑”",
+      "summary": "两次出塞，在安西、北庭幕府任职，诗写西域风光与军旅生活，《白雪歌送武判官归京》为名篇。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-0-岑参"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [
+        "an-lushan"
+      ],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "gao-shi",
+          "note": "岑参与高适并称“高岑”，同为盛唐边塞诗代表，曾有诗歌唱和。"
+        }
+      ]
+    },
+    {
+      "id": "gao-shi",
+      "name": "高适",
+      "lifespan": "706—752",
+      "roles": "边塞诗人、官员，字达夫",
+      "summary": "与岑参同为盛唐边塞诗代表，《燕歌行》写征戍之苦；安史乱后历任要职，封渤海县侯。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-1-高适"
+      ],
+      "categories": [
+        "文学",
+        "政治"
+      ],
+      "events": [
+        "an-lushan"
+      ]
+    },
+    {
+      "id": "yuan-zhen",
+      "name": "元稹",
+      "lifespan": "779—831",
+      "roles": "诗人、官员，字微之",
+      "summary": "与白居易共同倡导新乐府，并称“元白”；《莺莺传》为唐传奇名篇，官至同中书门下平章事。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-2-元稹"
+      ],
+      "categories": [
+        "文学",
+        "政治"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "bai-juyi",
+          "note": "元稹与白居易同倡新乐府，唱和极多，并称“元白”；白居易《与元微之书》为唐代书信名篇。"
+        }
+      ]
+    },
+    {
+      "id": "zhang-ji",
+      "name": "张籍",
+      "lifespan": "766—830",
+      "roles": "诗人，字文昌",
+      "summary": "乐府诗关注民生疾苦，《秋思》《节妇吟》流传甚广，与王建并称“张王乐府”。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-3-张籍"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "wei-yingwu",
+      "name": "韦应物",
+      "lifespan": "737—790",
+      "roles": "诗人，京兆长安人",
+      "summary": "山水田园诗派代表，诗风清雅闲淡，《滁州西涧》“春潮带雨晚来急”为名句。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-4-韦应物"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "li-yi",
+      "name": "李益",
+      "lifespan": "746—829",
+      "roles": "诗人，字君虞",
+      "summary": "中唐边塞诗人，七绝尤佳，《夜上受降城闻笛》为名篇；与卢纶等同列“大历十才子”。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-5-李益"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "lu-lun",
+      "name": "卢纶",
+      "lifespan": "739—799",
+      "roles": "诗人，字允言",
+      "summary": "“大历十才子”之一，《塞下曲》组诗写边塞军旅，其二“林暗草惊风”广为传诵。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-6-卢纶"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "meng-jiao",
+      "name": "孟郊",
+      "lifespan": "751—814",
+      "roles": "诗人，字东野",
+      "summary": "苦吟诗人，与贾岛并称“郊寒岛瘦”；《游子吟》“慈母手中线”为名篇，五十岁方中进士。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-7-孟郊"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "jia-dao",
+          "note": "孟郊与贾岛并称“郊寒岛瘦”，同为中唐苦吟诗人代表。"
+        }
+      ]
+    },
+    {
+      "id": "zhang-jiuling",
+      "name": "张九龄",
+      "lifespan": "678—740",
+      "roles": "官员、诗人，字子寿",
+      "summary": "开元年间名相，直言敢谏，为“开元盛世”最后一位贤相；《感遇》十二首及“海上生明月”为名篇。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-8-张九龄"
+      ],
+      "categories": [
+        "文学",
+        "政治"
+      ],
+      "events": [
+        "an-lushan"
+      ]
     }
   ],
   "works": [
@@ -2776,6 +2968,69 @@
       "url": "https://zh.wikipedia.org/wiki/%E6%9D%8E%E8%B4%BA",
       "license": "仅作事实核对与链接（CC BY-SA）",
       "note": "李贺生卒年核对。"
+    },
+    {
+      "id": "ws-0-岑参",
+      "title": "维基文库·作者：岑参",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%B2%91%E5%8F%82",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "岑参生卒年与作品目录。"
+    },
+    {
+      "id": "ws-1-高适",
+      "title": "维基文库·作者：高适",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%AB%98%E9%80%82",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "高适生卒年与作品目录。"
+    },
+    {
+      "id": "ws-2-元稹",
+      "title": "维基文库·作者：元稹",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%85%83%E7%A8%B9",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "元稹生卒年与作品目录。"
+    },
+    {
+      "id": "ws-3-张籍",
+      "title": "维基文库·作者：张籍",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%BC%A0%E7%B1%8D",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "张籍生卒年与作品目录。"
+    },
+    {
+      "id": "ws-4-韦应物",
+      "title": "维基文库·作者：韦应物",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%9F%A6%E5%BA%94%E7%89%A9",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "韦应物生卒年与作品目录。"
+    },
+    {
+      "id": "ws-5-李益",
+      "title": "维基文库·作者：李益",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%8E%E7%9B%8A",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "李益生卒年与作品目录。"
+    },
+    {
+      "id": "ws-6-卢纶",
+      "title": "维基文库·作者：卢纶",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%8D%A2%E7%BA%B6",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "卢纶生卒年与作品目录。"
+    },
+    {
+      "id": "ws-7-孟郊",
+      "title": "维基文库·作者：孟郊",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%AD%9F%E9%83%8A",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "孟郊生卒年与作品目录。"
+    },
+    {
+      "id": "ws-8-张九龄",
+      "title": "维基文库·作者：张九龄",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%BC%A0%E4%B9%9D%E9%BE%84",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "张九龄生卒年与作品目录。"
     }
   ],
   "topics": [
