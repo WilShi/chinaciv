@@ -41,7 +41,7 @@ try {
   };
   check("the 典故 tab follows the existing tablist pattern", await page.locator("#history-tab-anecdotes").getAttribute("role") === "tab"
     && await page.locator("#history-tab-anecdotes").getAttribute("aria-controls") === "history-panel"
-    && await page.locator('.history-tabs [role="tab"]').count() === 7
+    && await page.locator('.history-tabs [role="tab"]').count() === 8
     && (await page.locator(".history-tabs").innerText()).includes("典故"));
   await page.locator('[data-tab="anecdotes"]').click();
   check("eras without anecdotes show the honest not-collected state instead of generated content", (await page.locator(".history-anecdotes-empty").innerText()).includes("当前知识库尚未收录典故")

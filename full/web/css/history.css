@@ -102,3 +102,21 @@
 .history-game-result p { color: #d8cfb8; line-height: 1.6; margin: 6px 0; }
 .history-game-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 @media (prefers-reduced-motion: reduce) { .history-game-type, .history-game-choice { transition: none; } }
+.history-coverage { display: block; }
+.history-cov-totals { color: #f8f0d8; font-size: 13px; margin: 10px 0; line-height: 1.6; }
+.history-cov-tablewrap { overflow-x: auto; }
+.history-cov-table { border-collapse: collapse; width: 100%; font-size: 12px; }
+.history-cov-table th, .history-cov-table td { border: 1px solid rgba(201,164,92,0.2); padding: 6px 8px; text-align: left; vertical-align: top; color: #e8dfc8; }
+.history-cov-table th { background: rgba(201,164,92,0.12); color: #f8f0d8; white-space: nowrap; }
+.history-cov-table td small { display: block; color: #8f8878; font-size: 10px; }
+.history-cov-notes { min-width: 120px; }
+.history-cov-flag { display: inline-block; margin: 1px 2px 1px 0; padding: 1px 6px; border-radius: 6px; background: rgba(208,135,112,0.16); border: 1px solid rgba(208,135,112,0.35); color: #e8c9b8; font-size: 10px; }
+.history-route-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.history-timeline-play { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
+.history-timeline-play small { color: #b8ae98; }
+.history-timeline-steps { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 4px; }
+.history-timeline-steps li { padding: 6px 10px; border-left: 3px solid rgba(201,164,92,0.3); background: rgba(255,255,255,0.03); color: #d8cfb8; font-size: 12px; }
+.history-timeline-steps li.on { border-left-color: #ffe9a8; background: rgba(201,164,92,0.16); color: #f8f0d8; }
+.history-timeline-steps li small { display: block; color: #8f8878; }
+.history-route-tools .history-btn:focus-visible, .history-timeline-play .history-btn:focus-visible { outline: 2px solid #c9a45c; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .history-timeline-steps li { transition: none; } }
