@@ -1084,6 +1084,186 @@
       "sources": [
         "xugaoseng-01"
       ]
+    },
+    {
+      "id": "bao-zhao",
+      "name": "鲍照",
+      "lifespan": "414—466",
+      "roles": "文学家，字明远",
+      "summary": "南朝宋文学家，与谢灵运、颜延之并称“元嘉三大家”；乐府诗《拟行路难》抒写寒门才士之愤，对李白影响甚大。",
+      "locations": [
+        "jiankang"
+      ],
+      "works": [],
+      "sources": [
+        "ws-bao-zhao"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "shen-yue",
+      "name": "沈约",
+      "lifespan": "441—513",
+      "roles": "文学家、音韵学家，字休文",
+      "summary": "南朝齐梁文学家与政治家，创“四声八病”之说，推动永明体形成，为近体诗格律之先声；撰《宋书》。",
+      "locations": [
+        "jiankang"
+      ],
+      "works": [],
+      "sources": [
+        "ws-shen-yue"
+      ],
+      "categories": [
+        "文学",
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "xie-tiao",
+      "name": "谢朓",
+      "lifespan": "464—499",
+      "roles": "诗人，字玄晖",
+      "summary": "南朝齐诗人，“永明体”代表，与谢灵运并称“大小谢”；山水诗清新流丽，李白极为推许。",
+      "locations": [
+        "jiankang"
+      ],
+      "works": [],
+      "sources": [
+        "ws-xie-tiao"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "shen-yue",
+          "note": "谢朓与沈约同属永明体诗人，共同探索声律，为近体诗之先驱。"
+        }
+      ]
+    },
+    {
+      "id": "jiang-yan",
+      "name": "江淹",
+      "lifespan": "444—505",
+      "roles": "文学家，字文通",
+      "summary": "南朝文学家，以《别赋》《恨赋》知名；“江郎才尽”典故即出于其传说。",
+      "locations": [
+        "jiankang"
+      ],
+      "works": [],
+      "sources": [
+        "ws-jiang-yan"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "xiao-yan",
+      "name": "萧衍",
+      "lifespan": "464—549",
+      "roles": "梁武帝，字叔达",
+      "summary": "南朝梁建立者，在位四十八年，提倡儒学与佛教，多次舍身同泰寺；晚年接纳东魏叛将侯景，导致侯景之乱。",
+      "locations": [
+        "jiankang"
+      ],
+      "works": [],
+      "sources": [
+        "ws-xiao-yan"
+      ],
+      "categories": [
+        "文学",
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "xiao-tong",
+      "name": "萧统",
+      "lifespan": "501—531",
+      "roles": "文学家，字德施，昭明太子",
+      "summary": "梁武帝长子，未即位而卒；主持编《文选》（《昭明文选》），为中国现存最早的诗文总集。",
+      "locations": [
+        "jiankang"
+      ],
+      "works": [],
+      "sources": [
+        "ws-xiao-tong"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "xiao-yan",
+          "note": "萧统为梁武帝萧衍长子，昭明太子，未及即位而卒。"
+        }
+      ]
+    },
+    {
+      "id": "wang-sengru",
+      "name": "王僧孺",
+      "lifespan": "465—522",
+      "roles": "文学家，字僧孺",
+      "summary": "南朝梁文学家与藏书家，诗风清丽，与沈约等同为永明体诗人。",
+      "locations": [
+        "jiankang"
+      ],
+      "works": [],
+      "sources": [
+        "ws-wang-sengru"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "yu-xin",
+      "name": "庾信",
+      "lifespan": "513—581",
+      "roles": "文学家，字子山",
+      "summary": "南朝梁至北周文学家，出使西魏后被留北方；晚年《哀江南赋》《枯树赋》融合南北文风，杜甫称“庾信文章老更成”。",
+      "locations": [
+        "jiangling",
+        "luoyang"
+      ],
+      "works": [],
+      "sources": [
+        "ws-yu-xin"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "yan-zhitui",
+      "name": "颜之推",
+      "lifespan": "531—591",
+      "roles": "学者，字介",
+      "summary": "经历侯景之乱与北齐、北周、隋三朝，著《颜氏家训》二十篇，为中国家庭教育名著。",
+      "locations": [
+        "jingkou",
+        "luoyang"
+      ],
+      "works": [],
+      "sources": [
+        "ws-yan-zhitui"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
     }
   ],
   "works": [
@@ -1536,6 +1716,69 @@
       "url": "https://zh.wikisource.org/wiki/%E5%8D%97%E9%BD%8A%E6%9B%B8/%E5%8D%B752",
       "license": "古籍原文公有领域；维基文库编辑贡献依其站点许可，仅核对与链接，不复制现代校注",
       "note": "核对祖冲之改作新历法、上表论证与多种机械制作；与南史、隋书互证科学活动。"
+    },
+    {
+      "id": "ws-bao-zhao",
+      "title": "维基文库·作者：鲍照",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%B2%8D%E7%85%A7",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "鲍照生卒年与作品目录。"
+    },
+    {
+      "id": "ws-shen-yue",
+      "title": "维基文库·作者：沈约",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%B2%88%E7%BA%A6",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "沈约生卒年与作品目录。"
+    },
+    {
+      "id": "ws-xie-tiao",
+      "title": "维基文库·作者：谢朓",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%B0%A2%E6%9C%93",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "谢朓生卒年与作品目录。"
+    },
+    {
+      "id": "ws-jiang-yan",
+      "title": "维基文库·作者：江淹",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%B1%9F%E6%B7%B9",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "江淹生卒年与作品目录。"
+    },
+    {
+      "id": "ws-xiao-yan",
+      "title": "维基文库·作者：萧衍",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%90%A7%E8%A1%8D",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "萧衍生卒年与作品目录。"
+    },
+    {
+      "id": "ws-xiao-tong",
+      "title": "维基文库·作者：萧统",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%90%A7%E7%BB%9F",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "萧统生卒年与作品目录。"
+    },
+    {
+      "id": "ws-wang-sengru",
+      "title": "维基文库·作者：王僧孺",
+      "url": "https://zh.wikisource.org/wiki/Author:%E7%8E%8B%E5%83%A7%E5%AD%BA",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "王僧孺生卒年与作品目录。"
+    },
+    {
+      "id": "ws-yu-xin",
+      "title": "维基文库·作者：庾信",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%BA%BE%E4%BF%A1",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "庾信生卒年与作品目录。"
+    },
+    {
+      "id": "ws-yan-zhitui",
+      "title": "维基文库·作者：颜之推",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%A2%9C%E4%B9%8B%E6%8E%A8",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "颜之推生卒年与作品目录。"
     }
   ]
 }
