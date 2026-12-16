@@ -1225,6 +1225,187 @@
           "note": "顾炎武与黄宗羲同为明末清初三大儒，均抗清不仕、以学术总结明亡教训，并称于世。"
         }
       ]
+    },
+    {
+      "id": "kong-shangren",
+      "name": "孔尚任",
+      "lifespan": "1648—1718",
+      "roles": "戏曲家，字聘之，号东塘",
+      "summary": "清初戏曲家，孔子六十四代孙，著《桃花扇》借侯方域李香君离合写南明兴亡，与洪昇并称“南洪北孔”。",
+      "locations": [
+        "beijing-qing"
+      ],
+      "works": [],
+      "sources": [
+        "ws-kong-shangren"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "hong-sheng",
+          "note": "孔尚任与洪昇并称“南洪北孔”，《桃花扇》与《长生殿》为清初传奇双璧。"
+        }
+      ]
+    },
+    {
+      "id": "hong-sheng",
+      "name": "洪昇",
+      "lifespan": "1645—1704",
+      "roles": "戏曲家，字昉思，号稗畦",
+      "summary": "清初戏曲家，著《长生殿》写唐明皇杨贵妃故事，与孔尚任并称“南洪北孔”；因国丧期间演剧被革去国子监生籍。",
+      "locations": [
+        "beijing-qing"
+      ],
+      "works": [],
+      "sources": [
+        "ws-hong-sheng"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "fang-bao",
+      "name": "方苞",
+      "lifespan": "1668—1749",
+      "roles": "散文家，字凤九，号望溪",
+      "summary": "清代散文家，桐城派创始人，倡“义法”说（言有物、言有序）；曾因戴名世《南山集》案牵连入狱，后获释。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "ws-fang-bao"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "liu-dakui",
+      "name": "刘大櫆",
+      "lifespan": "1698—1779",
+      "roles": "散文家，字才甫，号海峰",
+      "summary": "清代散文家，桐城派承前启后者，方苞弟子，姚鼐之师；论文重“神气音节”，有《海峰文集》。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "ws-liu-dakui"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "fang-bao",
+          "note": "刘大櫆为方苞弟子，承桐城文派，又传姚鼐。"
+        }
+      ]
+    },
+    {
+      "id": "yao-nai",
+      "name": "姚鼐",
+      "lifespan": "1731—1815",
+      "roles": "散文家，字姬传，号惜抱",
+      "summary": "清代散文家，桐城派集大成者，刘大櫆弟子；合义理、考据、辞章为一，编《古文辞类纂》，主讲书院四十年。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "ws-yao-nai"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "liu-dakui",
+          "note": "姚鼐师事刘大櫆，集桐城派之大成。"
+        }
+      ]
+    },
+    {
+      "id": "zhao-yi",
+      "name": "赵翼",
+      "lifespan": "1727—1814",
+      "roles": "史学家、诗人，字云崧，号瓯北",
+      "summary": "清代史学家与诗人，著《廿二史札记》与《陔余丛考》；诗与袁枚、蒋士铨并称“乾隆三大家”，《论诗》“江山代有才人出”为名篇。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "ws-zhao-yi"
+      ],
+      "categories": [
+        "文学",
+        "思想"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "yuan-mei",
+          "note": "赵翼与袁枚、蒋士铨并称“乾隆三大家”，诗论相近。"
+        }
+      ]
+    },
+    {
+      "id": "jiang-shiquan",
+      "name": "蒋士铨",
+      "lifespan": "1725—1785",
+      "roles": "诗人、戏曲家，字心馀，号藏园",
+      "summary": "清代诗人与戏曲家，与袁枚、赵翼并称“乾隆三大家”，戏曲有《藏园九种曲》，诗风雄健。",
+      "locations": [
+        "beijing-qing"
+      ],
+      "works": [],
+      "sources": [
+        "ws-jiang-shiquan"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "yuan-mei",
+          "note": "蒋士铨与袁枚、赵翼并称“乾隆三大家”。"
+        }
+      ]
+    },
+    {
+      "id": "zhang-huiyan",
+      "name": "张惠言",
+      "lifespan": "1761—1802",
+      "roles": "词人、经学家，字皋文",
+      "summary": "清代词人与经学家，常州词派创始人，编《词选》倡“意内言外”“比兴寄托”，提升词体地位；亦精《易》学。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "ws-zhang-huiyan"
+      ],
+      "categories": [
+        "文学",
+        "思想"
+      ],
+      "events": []
     }
   ],
   "works": [
@@ -1601,6 +1782,62 @@
       "url": "https://zh.wikipedia.org/wiki/%E9%A1%BE%E7%82%8E%E6%AD%A6",
       "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
       "note": "顾炎武生卒年核对。"
+    },
+    {
+      "id": "ws-kong-shangren",
+      "title": "维基文库·作者：孔尚任",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%AD%94%E5%B0%9A%E4%BB%BB",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "孔尚任生卒年与作品目录。"
+    },
+    {
+      "id": "ws-hong-sheng",
+      "title": "维基文库·作者：洪昇",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%B4%AA%E6%98%87",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "洪昇生卒年与作品目录。"
+    },
+    {
+      "id": "ws-fang-bao",
+      "title": "维基文库·作者：方苞",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%96%B9%E8%8B%9E",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "方苞生卒年与作品目录。"
+    },
+    {
+      "id": "ws-liu-dakui",
+      "title": "维基文库·作者：刘大櫆",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%88%98%E5%A4%A7%E6%AB%86",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "刘大櫆生卒年与作品目录。"
+    },
+    {
+      "id": "ws-yao-nai",
+      "title": "维基文库·作者：姚鼐",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%A7%9A%E9%BC%90",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "姚鼐生卒年与作品目录。"
+    },
+    {
+      "id": "ws-zhao-yi",
+      "title": "维基文库·作者：赵翼",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%B5%B5%E7%BF%BC",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "赵翼生卒年与作品目录。"
+    },
+    {
+      "id": "ws-jiang-shiquan",
+      "title": "维基文库·作者：蒋士铨",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%92%8B%E5%A3%AB%E9%93%A8",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "蒋士铨生卒年与作品目录。"
+    },
+    {
+      "id": "ws-zhang-huiyan",
+      "title": "维基文库·作者：张惠言",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%BC%A0%E6%83%A0%E8%A8%80",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "张惠言生卒年与作品目录。"
     }
   ]
 }

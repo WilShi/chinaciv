@@ -1249,6 +1249,154 @@
         "文学"
       ],
       "events": []
+    },
+    {
+      "id": "song-lian",
+      "name": "宋濂",
+      "lifespan": "1310—1381",
+      "roles": "散文家，字景濂，号潜溪",
+      "summary": "明初散文家，被朱元璋誉为“开国文臣之首”，主修《元史》；《送东阳马生序》述勤学之苦，为劝学名篇。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "ws-song-lian"
+      ],
+      "categories": [
+        "文学",
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "liu-ji",
+      "name": "刘基",
+      "lifespan": "1311—1375",
+      "roles": "政治家、文学家，字伯温",
+      "summary": "明朝开国谋臣，封诚意伯，辅佐朱元璋平定天下；著《郁离子》，寓言《卖柑者言》“金玉其外，败絮其中”为名篇。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "ws-liu-ji"
+      ],
+      "categories": [
+        "政治",
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "gao-qi",
+      "name": "高启",
+      "lifespan": "1336—1374",
+      "roles": "诗人，字季迪，号青丘子",
+      "summary": "明初诗人，“吴中四杰”之首，诗风清新超拔；因曾为苏州知府魏观作上梁文，被朱元璋腰斩，年三十八。",
+      "locations": [
+        "suzhou"
+      ],
+      "works": [],
+      "sources": [
+        "ws-gao-qi"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "yu-qian",
+      "name": "于谦",
+      "lifespan": "1398—1457",
+      "roles": "政治家、军事家，字廷益，号节庵",
+      "summary": "明代名臣，土木堡之变后力主抗战，拥立景帝，组织北京保卫战击退瓦剌；后在夺门之变中被冤杀，《石灰吟》“粉骨碎身浑不怕，要留清白在人间”明志。",
+      "locations": [
+        "beijing"
+      ],
+      "works": [],
+      "sources": [
+        "ws-yu-qian"
+      ],
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "events": []
+    },
+    {
+      "id": "xu-wei",
+      "name": "徐渭",
+      "lifespan": "1521—1593",
+      "roles": "书画家、文学家，字文长，号青藤老人",
+      "summary": "明代书画家与文学家，大写意画派开创者，与陈淳并称“青藤白阳”；杂剧《四声猿》、诗文公安派先驱，一生坎坷。",
+      "locations": [
+        "suzhou"
+      ],
+      "works": [],
+      "sources": [
+        "ws-xu-wei"
+      ],
+      "categories": [
+        "艺术",
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "li-zhi",
+      "name": "李贽",
+      "lifespan": "1527—1602",
+      "roles": "思想家，字宏甫，号卓吾",
+      "summary": "明代思想家，著《焚书》《藏书》，反对以孔子之是非为是非，提倡“童心说”；被以“敢倡乱道，惑世诬民”下狱，狱中自刎。",
+      "locations": [
+        "beijing"
+      ],
+      "works": [],
+      "sources": [
+        "ws-li-zhi"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": []
+    },
+    {
+      "id": "feng-menglong",
+      "name": "冯梦龙",
+      "lifespan": "1574—1646",
+      "roles": "通俗文学家，字犹龙，号墨憨斋主人",
+      "summary": "明末通俗文学家，编“三言”（《喻世明言》《警世通言》《醒世恒言》），收宋元明话本与拟话本，为中国白话短篇小说高峰；亦整理民歌《挂枝儿》《山歌》。",
+      "locations": [
+        "suzhou"
+      ],
+      "works": [],
+      "sources": [
+        "ws-feng-menglong"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "zhang-dai",
+      "name": "张岱",
+      "lifespan": "1597—1679",
+      "roles": "文学家，字宗子，号陶庵",
+      "summary": "晚明小品文大家，出身仕宦世家，明亡后隐居著书；《陶庵梦忆》《西湖梦寻》追忆繁华，《湖心亭看雪》为小品名篇。",
+      "locations": [
+        "suzhou"
+      ],
+      "works": [],
+      "sources": [
+        "ws-zhang-dai"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
     }
   ],
   "works": [
@@ -1647,6 +1795,62 @@
       "url": "https://zh.wikipedia.org/wiki/%E8%A2%81%E5%AE%8F%E9%81%93",
       "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
       "note": "袁宏道生卒年核对。"
+    },
+    {
+      "id": "ws-song-lian",
+      "title": "维基文库·作者：宋濂",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%AE%8B%E6%BF%82",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "宋濂生卒年与作品目录。"
+    },
+    {
+      "id": "ws-liu-ji",
+      "title": "维基文库·作者：刘基",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%88%98%E5%9F%BA",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "刘基生卒年与作品目录。"
+    },
+    {
+      "id": "ws-gao-qi",
+      "title": "维基文库·作者：高启",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%AB%98%E5%90%AF",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "高启生卒年与作品目录。"
+    },
+    {
+      "id": "ws-yu-qian",
+      "title": "维基文库·作者：于谦",
+      "url": "https://zh.wikisource.org/wiki/Author:%E4%BA%8E%E8%B0%A6",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "于谦生卒年与作品目录。"
+    },
+    {
+      "id": "ws-xu-wei",
+      "title": "维基文库·作者：徐渭",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%BE%90%E6%B8%AD",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "徐渭生卒年与作品目录。"
+    },
+    {
+      "id": "ws-li-zhi",
+      "title": "维基文库·作者：李贽",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%8E%E8%B4%BD",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "李贽生卒年与作品目录。"
+    },
+    {
+      "id": "ws-feng-menglong",
+      "title": "维基文库·作者：冯梦龙",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%86%AF%E6%A2%A6%E9%BE%99",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "冯梦龙生卒年与作品目录。"
+    },
+    {
+      "id": "ws-zhang-dai",
+      "title": "维基文库·作者：张岱",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%BC%A0%E5%B2%B1",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "张岱生卒年与作品目录。"
     }
   ],
   "topics": [
