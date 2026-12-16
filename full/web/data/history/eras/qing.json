@@ -1406,6 +1406,87 @@
         "思想"
       ],
       "events": []
+    },
+    {
+      "id": "gu-taiqing",
+      "name": "顾太清",
+      "lifespan": "1799—1877",
+      "roles": "词人，西林觉罗氏，号太清",
+      "summary": "清代女词人，满洲镶蓝旗人，奕绘侧福晋；词与纳兰性德并称，有“男中成容若，女中太清春”之誉，著《东海渔歌》。",
+      "locations": [
+        "beijing-qing"
+      ],
+      "works": [],
+      "sources": [
+        "ws-gu-taiqing"
+      ],
+      "categories": [
+        "文学",
+        "女性"
+      ],
+      "events": []
+    },
+    {
+      "id": "huang-jingren",
+      "name": "黄景仁",
+      "lifespan": "1749—1783",
+      "roles": "诗人，字仲则，号鹿菲子",
+      "summary": "清代诗人，诗风哀感顽艳，多写穷愁与不平，《杂感》“十有九人堪白眼，百无一用是书生”为名篇；年三十五卒。",
+      "locations": [
+        "beijing-qing"
+      ],
+      "works": [],
+      "sources": [
+        "ws-huang-jingren"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "wu-weiye",
+      "name": "吴伟业",
+      "lifespan": "1609—1671",
+      "roles": "诗人，字骏公，号梅村",
+      "summary": "明末清初诗人，“江左三大家”之一，创“梅村体”叙事诗，《圆圆曲》“冲冠一怒为红颜”写吴三桂陈圆圆事；明亡后被迫仕清，引为终身之憾。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "ws-wu-weiye"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "qian-qianyi",
+          "note": "吴伟业与钱谦益、龚鼎孳并称“江左三大家”，同为明末清初诗坛领袖。"
+        }
+      ]
+    },
+    {
+      "id": "qian-qianyi",
+      "name": "钱谦益",
+      "lifespan": "1582—1664",
+      "roles": "诗人、学者，字受之，号牧斋",
+      "summary": "明末清初诗人与学者，“江左三大家”之首，东林党领袖，著《列朝诗集》《初学集》《有学集》；明亡后降清，后世评价复杂。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "ws-qian-qianyi"
+      ],
+      "categories": [
+        "文学",
+        "政治"
+      ],
+      "events": []
     }
   ],
   "works": [
@@ -1838,6 +1919,34 @@
       "url": "https://zh.wikisource.org/wiki/Author:%E5%BC%A0%E6%83%A0%E8%A8%80",
       "license": "公有领域；维基文库编辑贡献按其许可",
       "note": "张惠言生卒年与作品目录。"
+    },
+    {
+      "id": "ws-gu-taiqing",
+      "title": "维基文库·作者：顾太清",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%A1%BE%E5%A4%AA%E6%B8%85",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "顾太清生卒年与作品目录。"
+    },
+    {
+      "id": "ws-huang-jingren",
+      "title": "维基文库·作者：黄景仁",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%BB%84%E6%99%AF%E4%BB%81",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "黄景仁生卒年与作品目录。"
+    },
+    {
+      "id": "ws-wu-weiye",
+      "title": "维基文库·作者：吴伟业",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%90%B4%E4%BC%9F%E4%B8%9A",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "吴伟业生卒年与作品目录。"
+    },
+    {
+      "id": "ws-qian-qianyi",
+      "title": "维基文库·作者：钱谦益",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%92%B1%E8%B0%A6%E7%9B%8A",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "钱谦益生卒年与作品目录。"
     }
   ]
 }

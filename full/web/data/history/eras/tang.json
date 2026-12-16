@@ -2095,6 +2095,147 @@
       "events": [
         "an-lushan"
       ]
+    },
+    {
+      "id": "wen-tingyun",
+      "name": "温庭筠",
+      "lifespan": "812—870",
+      "roles": "词人、诗人，字飞卿",
+      "summary": "晚唐词人与诗人，花间派鼻祖，词浓艳绵密，与李商隐并称“温李”；诗才敏捷，号“温八叉”，《菩萨蛮》“小山重叠金明灭”为名篇。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-wen-tingyun"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "li-shangyin",
+          "note": "温庭筠与李商隐并称“温李”，同为晚唐绮丽诗风代表。"
+        }
+      ]
+    },
+    {
+      "id": "wei-zhuang",
+      "name": "韦庄",
+      "lifespan": "836—910",
+      "roles": "词人、诗人，字端己",
+      "summary": "晚唐五代词人，花间派代表，与温庭筠并称“温韦”，词风清丽疏朗；长篇叙事诗《秦妇吟》写黄巢之乱，后入蜀为前蜀宰相。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-wei-zhuang"
+      ],
+      "categories": [
+        "文学",
+        "政治"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "wen-tingyun",
+          "note": "韦庄与温庭筠并称“温韦”，同为花间派代表，一疏朗一浓艳。"
+        }
+      ]
+    },
+    {
+      "id": "liu-changqing",
+      "name": "刘长卿",
+      "lifespan": "710—785",
+      "roles": "诗人，字文房",
+      "summary": "中唐诗人，擅五言，自许“五言长城”，诗多写贬谪与山水，《逢雪宿芙蓉山主人》“柴门闻犬吠，风雪夜归人”为名篇。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-liu-changqing"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "qian-qi",
+      "name": "钱起",
+      "lifespan": "710—782",
+      "roles": "诗人，字仲文",
+      "summary": "中唐诗人，“大历十才子”之一，诗风清丽，《省试湘灵鼓瑟》“曲终人不见，江上数峰青”为名句。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-qian-qi"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "sikong-shu",
+      "name": "司空曙",
+      "lifespan": "720—790",
+      "roles": "诗人，字文明",
+      "summary": "中唐诗人，“大历十才子”之一，诗多写乱世离别与羁旅，《云阳馆与韩绅宿别》“乍见翻疑梦，相悲各问年”为名篇。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-sikong-shu"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "li-duan",
+      "name": "李端",
+      "lifespan": "743—782",
+      "roles": "诗人，字正己",
+      "summary": "中唐诗人，“大历十才子”之一，诗风清婉，《听筝》“欲得周郎顾，时时误拂弦”为名篇。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-li-duan"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "huangfu-ran",
+      "name": "皇甫冉",
+      "lifespan": "716—769",
+      "roles": "诗人，字茂政",
+      "summary": "中唐诗人，“大历十才子”之一，诗风清丽，与弟皇甫曾齐名。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-huangfu-ran"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
     }
   ],
   "works": [
@@ -3031,6 +3172,55 @@
       "url": "https://zh.wikisource.org/wiki/Author:%E5%BC%A0%E4%B9%9D%E9%BE%84",
       "license": "公有领域；维基文库编辑贡献按其许可",
       "note": "张九龄生卒年与作品目录。"
+    },
+    {
+      "id": "ws-wen-tingyun",
+      "title": "维基文库·作者：温庭筠",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%B8%A9%E5%BA%AD%E7%AD%A0",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "温庭筠生卒年与作品目录。"
+    },
+    {
+      "id": "ws-wei-zhuang",
+      "title": "维基文库·作者：韦庄",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%9F%A6%E5%BA%84",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "韦庄生卒年与作品目录。"
+    },
+    {
+      "id": "ws-liu-changqing",
+      "title": "维基文库·作者：刘长卿",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%88%98%E9%95%BF%E5%8D%BF",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "刘长卿生卒年与作品目录。"
+    },
+    {
+      "id": "ws-qian-qi",
+      "title": "维基文库·作者：钱起",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%92%B1%E8%B5%B7",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "钱起生卒年与作品目录。"
+    },
+    {
+      "id": "ws-sikong-shu",
+      "title": "维基文库·作者：司空曙",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%8F%B8%E7%A9%BA%E6%9B%99",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "司空曙生卒年与作品目录。"
+    },
+    {
+      "id": "ws-li-duan",
+      "title": "维基文库·作者：李端",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%8E%E7%AB%AF",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "李端生卒年与作品目录。"
+    },
+    {
+      "id": "ws-huangfu-ran",
+      "title": "维基文库·作者：皇甫冉",
+      "url": "https://zh.wikisource.org/wiki/Author:%E7%9A%87%E7%94%AB%E5%86%89",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "皇甫冉生卒年与作品目录。"
     }
   ],
   "topics": [
