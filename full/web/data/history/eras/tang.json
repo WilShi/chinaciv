@@ -2238,6 +2238,168 @@
       "events": []
     },
     {
+      "id": "pi-rixiu",
+      "name": "皮日休",
+      "lifespan": "834—883",
+      "roles": "文学家，字袭美，号鹿门子",
+      "summary": "晚唐文学家，与陆龟蒙并称“皮陆”，诗文关注民生疾苦，《正乐府十篇》讽喻时政；黄巢入长安后任翰林学士，后下落不明。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws17-pi-rixiu"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "guan-xiu",
+      "name": "贯休",
+      "lifespan": "832—912",
+      "roles": "诗僧、画家，俗姓姜，字德隐",
+      "summary": "唐末五代诗僧兼画家，诗风奇崛，以“满堂花醉三千客，一剑霜寒十四州”得名；善画罗汉，形象夸张。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws17-guan-xiu"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "sikong-tu",
+      "name": "司空图",
+      "lifespan": "837—908",
+      "roles": "诗人、诗论家，字表圣",
+      "summary": "晚唐诗人兼诗论家，《二十四诗品》以二十四种风格论诗，影响后世诗学；唐亡后不仕，绝食卒。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws17-sikong-tu"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "han-wo",
+      "name": "韩偓",
+      "lifespan": "844—923",
+      "roles": "诗人，字致光，号玉山樵人",
+      "summary": "晚唐诗人，李商隐连襟，诗风婉丽，《香奁集》开“香奁体”；忠于唐室，拒附朱温。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws17-han-wo"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "jiao-ran",
+      "name": "皎然",
+      "lifespan": "730—799",
+      "roles": "诗僧，俗姓谢，字清昼",
+      "summary": "唐代诗僧，谢灵运十世孙，著《诗式》论诗，与陆羽、颜真卿交游，参与《韵海镜源》编纂。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws17-jiao-ran"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "du-xunhe",
+      "name": "杜荀鹤",
+      "lifespan": "846—906",
+      "roles": "诗人，字彦之，号九华山人",
+      "summary": "晚唐诗人，诗风通俗晓畅，关注乱世民生，《山中寡妇》《再经胡城县》为名篇。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws17-du-xunhe"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "zheng-gu",
+      "name": "郑谷",
+      "lifespan": "849—911",
+      "roles": "诗人，字守愚",
+      "summary": "晚唐诗人，以《鹧鸪诗》得名“郑鹧鸪”，与齐己等唱和，曾改齐己《早梅》“数枝”为“一枝”，称“一字师”。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws17-zheng-gu"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "qi-ji",
+      "name": "齐己",
+      "lifespan": "863—937",
+      "roles": "诗僧，俗姓胡，名得生",
+      "summary": "唐末五代诗僧，《早梅》“前村深雪里，昨夜一枝开”为名篇，郑谷改“数枝”为“一枝”传为佳话。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws17-qi-ji"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "luo-yin",
+      "name": "罗隐",
+      "lifespan": "833—910",
+      "roles": "文学家，字昭谏",
+      "summary": "晚唐文学家，诗文讽刺犀利，《谗书》多愤世之作，《蜂》“采得百花成蜜后，为谁辛苦为谁甜”为名篇；十举进士不第。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws17-luo-yin"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
       "id": "ouyang-xun",
       "name": "欧阳询",
       "lifespan": "557—641",
@@ -3420,6 +3582,69 @@
       "url": "https://zh.wikisource.org/wiki/Author:%E7%9A%87%E7%94%AB%E5%86%89",
       "license": "公有领域；维基文库编辑贡献按其许可",
       "note": "皇甫冉生卒年与作品目录。"
+    },
+    {
+      "id": "ws17-pi-rixiu",
+      "title": "维基文库·作者：皮日休",
+      "url": "https://zh.wikisource.org/wiki/Author:%E7%9A%AE%E6%97%A5%E4%BC%91",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "皮日休生卒年与作品目录。"
+    },
+    {
+      "id": "ws17-guan-xiu",
+      "title": "维基文库·作者：贯休",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%B4%AF%E4%BC%91",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "贯休生卒年与作品目录。"
+    },
+    {
+      "id": "ws17-sikong-tu",
+      "title": "维基文库·作者：司空图",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%8F%B8%E7%A9%BA%E5%9B%BE",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "司空图生卒年与作品目录。"
+    },
+    {
+      "id": "ws17-han-wo",
+      "title": "维基文库·作者：韩偓",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%9F%A9%E5%81%93",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "韩偓生卒年与作品目录。"
+    },
+    {
+      "id": "ws17-jiao-ran",
+      "title": "维基文库·作者：皎然",
+      "url": "https://zh.wikisource.org/wiki/Author:%E7%9A%8E%E7%84%B6",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "皎然生卒年与作品目录。"
+    },
+    {
+      "id": "ws17-du-xunhe",
+      "title": "维基文库·作者：杜荀鹤",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%9C%E8%8D%80%E9%B9%A4",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "杜荀鹤生卒年与作品目录。"
+    },
+    {
+      "id": "ws17-zheng-gu",
+      "title": "维基文库·作者：郑谷",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%83%91%E8%B0%B7",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "郑谷生卒年与作品目录。"
+    },
+    {
+      "id": "ws17-qi-ji",
+      "title": "维基百科：齐己",
+      "url": "https://zh.wikipedia.org/wiki/%E9%BD%90%E5%B7%B1",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "齐己生卒年与作品目录。"
+    },
+    {
+      "id": "ws17-luo-yin",
+      "title": "维基百科：罗隐",
+      "url": "https://zh.wikipedia.org/wiki/%E7%BD%97%E9%9A%90",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "罗隐生卒年与作品目录。"
     },
     {
       "id": "ws16-ouyang-xun",
