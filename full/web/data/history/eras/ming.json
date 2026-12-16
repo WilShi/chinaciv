@@ -1607,6 +1607,701 @@
           "note": "夏完淳为陈子龙弟子，师生同投身抗清，先后殉国。"
         }
       ]
+    },
+    {
+      "id": "qiu-ying",
+      "name": "仇英",
+      "lifespan": "1494—1552",
+      "roles": "画家，字实父，号十洲",
+      "summary": "明代画家，“明四家”之一，出身漆工，师周臣，工笔重彩人物山水精工，《汉宫春晓图》《桃源仙境图》为杰作。",
+      "locations": [
+        "suzhou"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-qiu-ying"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "tang-yin",
+          "note": "仇英与唐寅同师周臣，同为“明四家”。"
+        }
+      ]
+    },
+    {
+      "id": "dai-jin",
+      "name": "戴进",
+      "lifespan": "1388—1462",
+      "roles": "画家，字文进，号静庵",
+      "summary": "明代画家，“浙派”创始人，山水人物取法南宋院体，笔力雄健，《春山积翠图》知名。",
+      "locations": [
+        "suzhou"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-dai-jin"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "events": []
+    },
+    {
+      "id": "wu-wei",
+      "name": "吴伟",
+      "lifespan": "1459—1508",
+      "roles": "画家，字次翁，号小仙",
+      "summary": "明代画家，“江夏派”创始人，人物山水笔势奔放，孝宗赐“画状元”印。",
+      "locations": [
+        "suzhou"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-wu-wei"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "events": []
+    },
+    {
+      "id": "chen-hongshou",
+      "name": "陈洪绶",
+      "lifespan": "1598—1652",
+      "roles": "画家，字章侯，号老莲",
+      "summary": "明末画家，人物画造型夸张高古，《水浒叶子》《博古叶子》为版画杰作；明亡后出家为僧。",
+      "locations": [
+        "suzhou"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-chen-hongshou"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "events": []
+    },
+    {
+      "id": "fang-xiaoru",
+      "name": "方孝孺",
+      "lifespan": "1357—1402",
+      "roles": "学者，字希直，世称正学先生",
+      "summary": "明初学者，宋濂弟子，建文帝倚重；燕王朱棣夺位后命草诏，拒不屈从，被诛并株连亲族，为建文殉难诸臣之一。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-fang-xiaoru"
+      ],
+      "categories": [
+        "思想",
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "xie-jin",
+      "name": "解缙",
+      "lifespan": "1369—1415",
+      "roles": "学者，字大绅，号春雨",
+      "summary": "明初学者，主持纂修《永乐大典》，才思敏捷，后以“无人臣礼”下狱死。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-xie-jin"
+      ],
+      "categories": [
+        "文学",
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "yang-shiqi",
+      "name": "杨士奇",
+      "lifespan": "1364—1444",
+      "roles": "政治家，名寓，以字行",
+      "summary": "明代政治家，“三杨”之一，历事五朝，辅政四十余年，与杨荣、杨溥共开“仁宣之治”，文风为“台阁体”代表。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-yang-shiqi"
+      ],
+      "categories": [
+        "政治",
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "shi-kefa",
+      "name": "史可法",
+      "lifespan": "1601—1645",
+      "roles": "政治家、军事家，字宪之，号道邻",
+      "summary": "南明政治家与军事家，督师扬州，清军南下时拒守孤城，城破殉国，为南明抗清代表人物。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-shi-kefa"
+      ],
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "events": []
+    },
+    {
+      "id": "yuan-zongdao",
+      "name": "袁宗道",
+      "lifespan": "1560—1600",
+      "roles": "文学家，字伯修",
+      "summary": "明代文学家，“公安三袁”之长，与弟袁宏道、袁中道共倡“性灵说”，反对复古摹拟。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-yuan-zongdao"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "yuan-hongdao",
+          "note": "袁宗道与弟袁宏道、袁中道并称“公安三袁”。"
+        }
+      ]
+    },
+    {
+      "id": "yuan-zhongdao",
+      "name": "袁中道",
+      "lifespan": "1570—1623",
+      "roles": "文学家，字小修",
+      "summary": "明代文学家，“公安三袁”之一，与兄袁宗道、袁宏道共倡“性灵说”，游记尤工。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-yuan-zhongdao"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "yuan-hongdao",
+          "note": "袁中道与兄袁宗道、袁宏道并称“公安三袁”。"
+        }
+      ]
+    },
+    {
+      "id": "tang-shunzhi",
+      "name": "唐顺之",
+      "lifespan": "1507—1560",
+      "roles": "散文家，字应德，号荆川",
+      "summary": "明代散文家，“唐宋派”代表，与王慎中、茅坤、归有光共倡唐宋古文，反对前后七子摹拟。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-tang-shunzhi"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "wang-shenzhong",
+          "note": "唐顺之与王慎中、茅坤、归有光同为“唐宋派”。"
+        }
+      ]
+    },
+    {
+      "id": "wang-shenzhong",
+      "name": "王慎中",
+      "lifespan": "1509—1559",
+      "roles": "散文家，字道思，号遵岩",
+      "summary": "明代散文家，“唐宋派”代表，与唐顺之齐名，文宗曾巩、欧阳修。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-wang-shenzhong"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "mao-kun",
+      "name": "茅坤",
+      "lifespan": "1512—1601",
+      "roles": "散文家，字顺甫，号鹿门",
+      "summary": "明代散文家，“唐宋派”代表，编《唐宋八大家文钞》，“唐宋八大家”之名由此定型。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-mao-kun"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "ling-mengchu",
+      "name": "凌濛初",
+      "lifespan": "1580—1644",
+      "roles": "通俗文学家，字玄房，号初成",
+      "summary": "明末通俗文学家，著“二拍”（《初刻拍案惊奇》《二刻拍案惊奇》），与冯梦龙“三言”并称，为白话短篇小说高峰。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-ling-mengchu"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "zhang-huangyan",
+      "name": "张煌言",
+      "lifespan": "1620—1664",
+      "roles": "政治家、军事家，字玄著，号苍水",
+      "summary": "南明抗清志士，与郑成功合师北伐，兵败被俘，从容就义，与岳飞、于谦并称“西湖三杰”。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-zhang-huangyan"
+      ],
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "events": []
+    },
+    {
+      "id": "luo-rufang",
+      "name": "罗汝芳",
+      "lifespan": "1515—1588",
+      "roles": "思想家，字惟德，号近溪",
+      "summary": "明代思想家，泰州学派代表，王艮后学，倡“赤子之心”，讲学影响深远。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-luo-rufang"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": []
+    },
+    {
+      "id": "yang-rong",
+      "name": "杨荣",
+      "lifespan": "1372—1440",
+      "roles": "政治家，字勉仁",
+      "summary": "明代政治家，“三杨”之一，历事四朝，与杨士奇、杨溥共开“仁宣之治”，善断军务。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-yang-rong"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "yang-shiqi",
+          "note": "杨荣与杨士奇、杨溥并称“三杨”，共开仁宣之治。"
+        }
+      ]
+    },
+    {
+      "id": "yu-dayou",
+      "name": "俞大猷",
+      "lifespan": "1503—1579",
+      "roles": "军事家，字志辅，号虚江",
+      "summary": "明代抗倭名将，与戚继光并称“俞龙戚虎”，善用兵，著《正气堂集》，官至都督同知。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-yu-dayou"
+      ],
+      "categories": [
+        "军事"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "军事",
+          "with": "qi-jiguang",
+          "note": "俞大猷与戚继光并称“俞龙戚虎”，同为抗倭名将。"
+        }
+      ]
+    },
+    {
+      "id": "yuan-chonghuan",
+      "name": "袁崇焕",
+      "lifespan": "1584—1630",
+      "roles": "军事家，字元素",
+      "summary": "明末军事家，督师蓟辽，宁远大捷击退后金，后被崇祯帝以谋反罪凌迟处死，为明末冤案。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-yuan-chonghuan"
+      ],
+      "categories": [
+        "军事"
+      ],
+      "events": []
+    },
+    {
+      "id": "zheng-chenggong",
+      "name": "郑成功",
+      "lifespan": "1624—1662",
+      "roles": "军事家，原名森，字明俨，号大木",
+      "summary": "南明抗清名将，赐国姓，1661 年率军渡海驱逐荷兰殖民者收复台湾，建立明郑政权。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-zheng-chenggong"
+      ],
+      "categories": [
+        "军事"
+      ],
+      "events": []
+    },
+    {
+      "id": "qian-dehong",
+      "name": "钱德洪",
+      "lifespan": "1497—1574",
+      "roles": "学者，字洪甫，号绪山",
+      "summary": "明代学者，王守仁弟子，整理《传习录》，与王畿同为王门高弟，讲学传播心学。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-qian-dehong"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "wang-shouren",
+          "note": "钱德洪为王守仁弟子，整理《传习录》。"
+        }
+      ]
+    },
+    {
+      "id": "he-xinyin",
+      "name": "何心隐",
+      "lifespan": "1517—1579",
+      "roles": "思想家，原名梁汝元，字夫山",
+      "summary": "明代思想家，泰州学派代表，王艮后学，倡“聚和堂”试验，讲学触怒权贵，被张居正下令捕杀。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-he-xinyin"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": []
+    },
+    {
+      "id": "yang-jisheng",
+      "name": "杨继盛",
+      "lifespan": "1516—1555",
+      "roles": "政治家，字仲芳，号椒山",
+      "summary": "明代政治家，上疏弹劾严嵩“十罪五奸”，被下狱处死，为明代直臣代表。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-yang-jisheng"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "yang-lian",
+      "name": "杨涟",
+      "lifespan": "1572—1625",
+      "roles": "政治家，字文孺，号大洪",
+      "summary": "明末政治家，东林党代表，上疏弹劾魏忠贤二十四大罪，被下狱拷打致死，为“东林六君子”之一。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-yang-lian"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "zuo-guangdou",
+          "note": "杨涟与左光斗同为东林党，同弹劾魏忠贤，同殉难。"
+        }
+      ]
+    },
+    {
+      "id": "zuo-guangdou",
+      "name": "左光斗",
+      "lifespan": "1575—1625",
+      "roles": "政治家，字遗直，号浮丘",
+      "summary": "明末政治家，东林党代表，与杨涟同弹劾魏忠贤，被下狱拷打致死，为“东林六君子”之一，史可法之师。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-zuo-guangdou"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "shi-kefa",
+          "note": "左光斗为史可法之师，史可法承其志节。（按：此条以左光斗记其与史可法的师承关联）"
+        }
+      ]
+    },
+    {
+      "id": "hu-guang",
+      "name": "胡广",
+      "lifespan": "1370—1418",
+      "roles": "政治家，字光大",
+      "summary": "明初政治家，建文二年状元，永乐时入阁，与杨荣、杨溥、金幼孜等共辅政，性缜密。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-hu-guang"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "huang-huai",
+      "name": "黄淮",
+      "lifespan": "1367—1449",
+      "roles": "政治家，字宗豫",
+      "summary": "明初政治家，永乐时入阁，与解缙、胡广等共辅政，后以事下狱。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-huang-huai"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "yang-tinghe",
+      "name": "杨廷和",
+      "lifespan": "1459—1529",
+      "roles": "政治家，字介夫，号石斋",
+      "summary": "明代政治家，正德嘉靖之际首辅，定策迎立嘉靖帝，裁汰冗员，后因大礼议去职。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-yang-tinghe"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "yang-yiqing",
+      "name": "杨一清",
+      "lifespan": "1454—1530",
+      "roles": "政治家、军事家，字应宁，号邃庵",
+      "summary": "明代政治家与军事家，三边总制，平定安化王之乱，与张永诛刘瑾，官至首辅。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-yang-yiqing"
+      ],
+      "categories": [
+        "政治",
+        "军事"
+      ],
+      "events": []
+    },
+    {
+      "id": "xia-yan",
+      "name": "夏言",
+      "lifespan": "1482—1548",
+      "roles": "政治家，字公谨",
+      "summary": "明代政治家，嘉靖时首辅，严嵩构陷被弃市，为明代内阁斗争牺牲者。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-xia-yan"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "政治",
+          "with": "yan-song",
+          "note": "夏言为严嵩构陷弃市，明代内阁斗争的牺牲者。"
+        }
+      ]
+    },
+    {
+      "id": "yan-song",
+      "name": "严嵩",
+      "lifespan": "1480—1567",
+      "roles": "政治家，字惟中，号介溪",
+      "summary": "明代政治家，嘉靖时首辅，专权二十年，与子严世蕃把持朝政，后被徐阶扳倒，抄家去职。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-yan-song"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "xu-jie",
+      "name": "徐阶",
+      "lifespan": "1503—1583",
+      "roles": "政治家，字子升，号少湖",
+      "summary": "明代政治家，嘉靖隆庆之际首辅，扳倒严嵩，提拔张居正，倡阳明心学。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-xu-jie"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "政治",
+          "with": "gao-gong",
+          "note": "徐阶与高拱先后为首辅，同为隆庆前后重臣。"
+        }
+      ]
+    },
+    {
+      "id": "gao-gong",
+      "name": "高拱",
+      "lifespan": "1513—1578",
+      "roles": "政治家，字肃卿，号新郑",
+      "summary": "明代政治家，隆庆时首辅，与张居正共辅政，后为冯保、张居正排挤去职。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-gao-gong"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "zhang-cong",
+      "name": "张璁",
+      "lifespan": "1475—1539",
+      "roles": "政治家，字秉用，号罗峰",
+      "summary": "明代政治家，大礼议中支持嘉靖帝，官至首辅，推行改革，与杨廷和政见相左。",
+      "locations": [
+        "nanjing"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-zhang-cong"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": []
     }
   ],
   "works": [
@@ -2131,6 +2826,244 @@
       "url": "https://zh.wikipedia.org/wiki/%E5%A4%8F%E5%AE%8C%E6%B7%B3",
       "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
       "note": "夏完淳生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-qiu-ying",
+      "title": "维基百科：仇英",
+      "url": "https://zh.wikipedia.org/wiki/%E4%BB%87%E8%8B%B1",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "仇英生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-dai-jin",
+      "title": "维基百科：戴进",
+      "url": "https://zh.wikipedia.org/wiki/%E6%88%B4%E8%BF%9B",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "戴进生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-wu-wei",
+      "title": "维基百科：吴伟",
+      "url": "https://zh.wikipedia.org/wiki/%E5%90%B4%E4%BC%9F",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "吴伟生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-chen-hongshou",
+      "title": "维基文库·作者：陈洪绶",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%99%88%E6%B4%AA%E7%BB%B6",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "陈洪绶生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-fang-xiaoru",
+      "title": "维基百科：方孝孺",
+      "url": "https://zh.wikipedia.org/wiki/%E6%96%B9%E5%AD%9D%E5%AD%BA",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "方孝孺生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-xie-jin",
+      "title": "维基文库·作者：解缙",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%A7%A3%E7%BC%99",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "解缙生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-yang-shiqi",
+      "title": "维基文库·作者：杨士奇",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%A8%E5%A3%AB%E5%A5%87",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "杨士奇生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-shi-kefa",
+      "title": "维基文库·作者：史可法",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%8F%B2%E5%8F%AF%E6%B3%95",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "史可法生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-yuan-zongdao",
+      "title": "维基文库·作者：袁宗道",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%A2%81%E5%AE%97%E9%81%93",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "袁宗道生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-yuan-zhongdao",
+      "title": "维基文库·作者：袁中道",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%A2%81%E4%B8%AD%E9%81%93",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "袁中道生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-tang-shunzhi",
+      "title": "维基文库·作者：唐顺之",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%94%90%E9%A1%BA%E4%B9%8B",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "唐顺之生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-wang-shenzhong",
+      "title": "维基文库·作者：王慎中",
+      "url": "https://zh.wikisource.org/wiki/Author:%E7%8E%8B%E6%85%8E%E4%B8%AD",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "王慎中生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-mao-kun",
+      "title": "维基文库·作者：茅坤",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%8C%85%E5%9D%A4",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "茅坤生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-ling-mengchu",
+      "title": "维基文库·作者：凌濛初",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%87%8C%E6%BF%9B%E5%88%9D",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "凌濛初生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-zhang-huangyan",
+      "title": "维基文库·作者：张煌言",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%BC%A0%E7%85%8C%E8%A8%80",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "张煌言生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-luo-rufang",
+      "title": "维基百科：罗汝芳",
+      "url": "https://zh.wikipedia.org/wiki/%E7%BD%97%E6%B1%9D%E8%8A%B3",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "罗汝芳生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-yang-rong",
+      "title": "维基文库·作者：杨荣",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%A8%E8%8D%A3",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "杨荣生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-yu-dayou",
+      "title": "维基文库·作者：俞大猷",
+      "url": "https://zh.wikisource.org/wiki/Author:%E4%BF%9E%E5%A4%A7%E7%8C%B7",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "俞大猷生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-yuan-chonghuan",
+      "title": "维基文库·作者：袁崇焕",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%A2%81%E5%B4%87%E7%84%95",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "袁崇焕生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-zheng-chenggong",
+      "title": "维基文库·作者：郑成功",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%83%91%E6%88%90%E5%8A%9F",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "郑成功生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-qian-dehong",
+      "title": "维基百科：钱德洪",
+      "url": "https://zh.wikipedia.org/wiki/%E9%92%B1%E5%BE%B7%E6%B4%AA",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "钱德洪生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-he-xinyin",
+      "title": "维基百科：何心隐",
+      "url": "https://zh.wikipedia.org/wiki/%E4%BD%95%E5%BF%83%E9%9A%90",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "何心隐生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-yang-jisheng",
+      "title": "维基百科：杨继盛",
+      "url": "https://zh.wikipedia.org/wiki/%E6%9D%A8%E7%BB%A7%E7%9B%9B",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "杨继盛生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-yang-lian",
+      "title": "维基百科：杨涟",
+      "url": "https://zh.wikipedia.org/wiki/%E6%9D%A8%E6%B6%9F",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "杨涟生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-zuo-guangdou",
+      "title": "维基百科：左光斗",
+      "url": "https://zh.wikipedia.org/wiki/%E5%B7%A6%E5%85%89%E6%96%97",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "左光斗生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-hu-guang",
+      "title": "维基文库·作者：胡广",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%83%A1%E5%B9%BF",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "胡广生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-huang-huai",
+      "title": "维基文库·作者：黄淮",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%BB%84%E6%B7%AE",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "黄淮生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-yang-tinghe",
+      "title": "维基文库·作者：杨廷和",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%A8%E5%BB%B7%E5%92%8C",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "杨廷和生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-yang-yiqing",
+      "title": "维基文库·作者：杨一清",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%A8%E4%B8%80%E6%B8%85",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "杨一清生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-xia-yan",
+      "title": "维基文库·作者：夏言",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%A4%8F%E8%A8%80",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "夏言生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-yan-song",
+      "title": "维基文库·作者：严嵩",
+      "url": "https://zh.wikisource.org/wiki/Author:%E4%B8%A5%E5%B5%A9",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "严嵩生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-xu-jie",
+      "title": "维基文库·作者：徐阶",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%BE%90%E9%98%B6",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "徐阶生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-gao-gong",
+      "title": "维基文库·作者：高拱",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%AB%98%E6%8B%B1",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "高拱生卒年与事迹核对。"
+    },
+    {
+      "id": "wsf-zhang-cong",
+      "title": "维基文库·作者：张璁",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%BC%A0%E7%92%81",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "张璁生卒年与事迹核对。"
     }
   ],
   "topics": [

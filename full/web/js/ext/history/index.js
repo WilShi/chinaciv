@@ -6,6 +6,7 @@ import { createAmbience } from "./ambience.js";
 import { createHistoryLayer } from "./mapLayer.js";
 import { project } from "./geo.js";
 import { esc } from "../../format.js";
+import { GAME_TYPES, makeRng, buildBank, generateQuestion, checkOrder, loadProgress, saveProgress, recordResult } from "./games.js";
 
 const MODE = "history", CSS_HREF = new URL("../../../css/history.css", import.meta.url).href;
 function injectCss() {
@@ -29,6 +30,45 @@ export async function install(app) {
     v.libraryCollectionId = v.data.literature?.[0]?.id || null;
     v.selectedLocationIds = new Set(v.era.locations.map((l) => l.id));
   } catch (error) { v.error = String(error?.message || error); }
+  v.game = { type: "author-work", question: null, answered: false, lastCorrect: null, orderPicks: [], seed: (Date.now() % 100000) + 1, progress: { played: 0, correct: 0, byType: {} } };
+  try { v.game.progress = loadProgress(window.localStorage); } catch { /* storage unavailable */ }
+  v.gameBank = v.data ? buildBank({ eras: v.data.eras, literature: v.data.literature }) : null;
+  function newGameQuestion() {
+    if (!v.gameBank) return;
+    v.game.seed += 1;
+    v.game.question = generateQuestion(v.game.type, v.gameBank, makeRng(v.game.seed));
+    v.game.answered = false; v.game.lastCorrect = null; v.game.orderPicks = [];
+  }
+  function answerGame(choiceIndex) {
+    const q = v.game.question; if (!q || v.game.answered) return;
+    const correct = q.kind === "mcq" ? choiceIndex === q.correctIndex : null;
+    v.game.answered = true; v.game.lastCorrect = correct;
+    v.game.progress = recordResult(v.game.progress, v.game.type, correct);
+    try { saveProgress(window.localStorage, v.game.progress); } catch { /* ignore */ }
+    renderDock();
+  }
+  function pickOrder(id) {
+    const q = v.game.question; if (!q || q.kind !== "order" || v.game.answered) return;
+    if (v.game.orderPicks.includes(id)) return;
+    v.game.orderPicks.push(id);
+    if (v.game.orderPicks.length === q.correctOrder.length) {
+      const res = checkOrder(q, v.game.orderPicks);
+      v.game.answered = true; v.game.lastCorrect = res.correct;
+      v.game.progress = recordResult(v.game.progress, v.game.type, res.correct);
+      try { saveProgress(window.localStorage, v.game.progress); } catch { /* ignore */ }
+    }
+    renderDock();
+  }
+  function gameLink(link) {
+    if (!link || !link.eraId) return;
+    const idx = v.data.eras.findIndex((e) => e.id === link.eraId); if (idx < 0) return;
+    setEra(idx);
+    if (link.personId) selectPerson(link.personId);
+    else if (link.eventId) selectEvent(link.eventId);
+    else if (link.anecdoteId) selectAnecdote(link.anecdoteId);
+    else if (link.locationId) selectLocation(link.locationId);
+    else { v.tab = "era"; renderAll(); }
+  }
 
   const source = (id) => v.era.sources.find((s) => s.id === id) || v.data.literature?.flatMap((c) => c.sources).find((s) => s.id === id);
   const event = () => v.era.events.find((e) => e.id === v.eventId);
@@ -220,11 +260,37 @@ export async function install(app) {
     return '<h3>地图与内容来源</h3><p class="history-muted">来源用于事实核对与继续阅读；网页、古籍转录、图片和现代解释分别标注许可。未通过来源与许可审查的内容不会进入产品。</p>' + sourceLinks(v.era.sources.map((s) => s.id))
       + '<h4>历史地图署名</h4><p>' + esc(v.era.map.credit) + '</p><p><a href="' + esc(v.era.map.link) + '" target="_blank" rel="noopener">查看原图与许可</a></p>';
   }
+  function gamesBody() {
+    if (!v.gameBank) return '<p class="history-muted">史料数据尚未加载，无法生成学习游戏。</p>';
+    const g = v.game, q = g.question;
+    const typeButtons = GAME_TYPES.map((t) => '<button type="button" class="history-game-type' + (g.type === t.id ? " on" : "") + '" data-game-type="' + t.id + '" aria-pressed="' + (g.type === t.id) + '">' + esc(t.label) + '<small>' + esc(t.desc) + '</small></button>').join("");
+    const p = g.progress, t = p.byType[g.type] || { played: 0, correct: 0 };
+    const progressLine = '<p class="history-game-progress" aria-live="polite">本地进度：共答 ' + p.played + ' 题，答对 ' + p.correct + ' 题；本类已答 ' + t.played + ' 题，对 ' + t.correct + ' 题。<button type="button" class="history-link" data-game-reset>清空进度</button></p>';
+    if (!q) return '<div class="history-games"><h3>学习游戏</h3><p class="history-muted">题目全部来自已核验的史料与文学底本，答错会给出解释与来源。进度只保存在本机，不收集任何账号或行为数据。</p><div class="history-game-types" role="group" aria-label="选择游戏类型">' + typeButtons + '</div>' + progressLine + '<button type="button" class="history-btn" data-game-start>开始答题</button></div>';
+    let body = '<div class="history-games"><h3>学习游戏 · ' + esc(GAME_TYPES.find((x) => x.id === g.type).label) + '</h3><div class="history-game-types" role="group" aria-label="选择游戏类型">' + typeButtons + '</div>' + progressLine;
+    body += '<section class="history-game-question" aria-live="polite"><p class="history-game-prompt">' + esc(q.prompt) + '</p>' + (q.hint ? '<p class="history-muted">' + esc(q.hint) + '</p>' : "");
+    if (q.kind === "mcq") {
+      body += '<div class="history-game-choices" role="group" aria-label="答案选项">' + q.choices.map((c, i) => {
+        let cls = "history-game-choice";
+        if (g.answered) { if (i === q.correctIndex) cls += " correct"; else if (i === g.chosenIndex) cls += " wrong"; }
+        return '<button type="button" class="' + cls + '" data-game-choice="' + i + '"' + (g.answered ? " disabled" : "") + '>' + esc(c) + '</button>';
+      }).join("") + '</div>';
+    } else if (q.kind === "order") {
+      const picked = g.orderPicks;
+      body += '<p class="history-muted">已选顺序：' + (picked.length ? picked.map((id, i) => (i + 1) + ". " + esc(q.items.find((x) => x.id === id).label)).join("；") : "（尚未选择）") + '</p>';
+      body += '<div class="history-game-choices" role="group" aria-label="事件排序">' + q.items.map((it) => '<button type="button" class="history-game-choice' + (picked.includes(it.id) ? " picked" : "") + '" data-game-order="' + esc(it.id) + '"' + (g.answered || picked.includes(it.id) ? " disabled" : "") + '>' + esc(it.label) + '</button>').join("") + '</div>';
+    }
+    if (g.answered) {
+      body += '<div class="history-game-result ' + (g.lastCorrect ? "ok" : "no") + '" role="status"><b>' + (g.lastCorrect ? "答对了！" : "再想想——正确答案已标出。") + '</b><p>' + esc(q.explanation) + '</p>' + (q.sources?.length ? '<h4>来源</h4><ul class="history-sources">' + q.sources.map((s) => '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + '</a><small>' + esc(s.license || "") + '</small></li>').join("") + '</ul>' : "") + '<div class="history-game-actions"><button type="button" class="history-btn" data-game-next>下一题</button><button type="button" class="history-btn history-btn-ghost" data-game-replay>重玩本题</button>' + (q.link ? '<button type="button" class="history-btn history-btn-ghost" data-game-link>回到原文与地图</button>' : "") + '</div></div>';
+    }
+    body += '</section></div>';
+    return body;
+  }
   function renderDock() {
     if (!v.dock) return;
     if (v.error) { v.dock.innerHTML = '<div class="history-error"><h2>史料内容暂时无法加载</h2><p>' + esc(v.error) + '</p><p>为避免展示未核验内容，本模式已停止渲染。</p></div>'; return; }
-    const body = v.searchQuery.trim() ? searchBody() : (v.tab === "era" ? eraBody() : v.tab === "people" ? peopleBody() : v.tab === "works" ? worksBody() : v.tab === "anecdotes" ? anecdotesBody() : v.tab === "library" ? libraryBody() : sourcesBody());
-    const tabs = [["era", "时代"], ["people", "人物"], ["works", "作品"], ["anecdotes", "典故"], ...(v.data.literature?.length ? [["library", "文库"]] : []), ["sources", "来源"]];
+    const body = v.searchQuery.trim() ? searchBody() : (v.tab === "era" ? eraBody() : v.tab === "people" ? peopleBody() : v.tab === "works" ? worksBody() : v.tab === "anecdotes" ? anecdotesBody() : v.tab === "library" ? libraryBody() : v.tab === "games" ? gamesBody() : sourcesBody());
+    const tabs = [["era", "时代"], ["people", "人物"], ["works", "作品"], ["anecdotes", "典故"], ...(v.data.literature?.length ? [["library", "文库"]] : []), ["games", "学习游戏"], ["sources", "来源"]];
     v.dock.innerHTML = '<header class="history-head"><div class="history-title"><b>文明长卷</b><span>' + esc(v.era.name) + ' · ' + esc(v.era.displayYears) + '</span></div>'
       + '<label class="history-timeline">时间轴<input id="history-timeline" type="range" min="0" max="' + (v.data.eras.length - 1) + '" step="1" value="' + v.eraIndex + '" aria-label="选择历史时代"' + (v.data.eras.length === 1 ? " disabled" : "") + '></label>'
       + '<div class="history-era-nav"><button type="button" class="history-btn history-btn-ghost" data-act="prev"' + (v.eraIndex === 0 ? " disabled" : "") + '>上一时代</button><button type="button" class="history-btn history-btn-ghost" data-act="next"' + (v.eraIndex === v.data.eras.length - 1 ? " disabled" : "") + '>下一时代</button></div>'
@@ -241,6 +307,13 @@ export async function install(app) {
     if (!b) return;
     if (b.dataset.searchId) { openSearchResult(b.dataset.searchId); return; }
     if (b.dataset.tab) { v.tab = b.dataset.tab; v.searchQuery = ""; speech.cancel(); renderDock(); return; }
+    if (b.dataset.gameType) { v.game.type = b.dataset.gameType; v.game.question = null; v.game.answered = false; v.game.orderPicks = []; renderDock(); return; }
+    if (b.hasAttribute("data-game-start") || b.hasAttribute("data-game-next")) { newGameQuestion(); renderDock(); return; }
+    if (b.hasAttribute("data-game-replay")) { v.game.answered = false; v.game.lastCorrect = null; v.game.orderPicks = []; renderDock(); return; }
+    if (b.hasAttribute("data-game-reset")) { v.game.progress = { played: 0, correct: 0, byType: {} }; try { saveProgress(window.localStorage, v.game.progress); } catch {} renderDock(); return; }
+    if (b.hasAttribute("data-game-link")) { gameLink(v.game.question?.link); return; }
+    if (b.dataset.gameChoice != null) { v.game.chosenIndex = +b.dataset.gameChoice; answerGame(+b.dataset.gameChoice); return; }
+    if (b.dataset.gameOrder) { pickOrder(b.dataset.gameOrder); return; }
     if (b.dataset.event) { selectEvent(b.dataset.event); return; }
     if (b.dataset.person) { selectPerson(b.dataset.person); return; }
     if (b.dataset.anecdote) { v.anecdoteId = b.dataset.anecdote; renderDock(); return; }

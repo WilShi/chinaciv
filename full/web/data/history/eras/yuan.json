@@ -1165,6 +1165,190 @@
         "文学"
       ],
       "events": []
+    },
+    {
+      "id": "xianyu-shu",
+      "name": "鲜于枢",
+      "lifespan": "1246—1302",
+      "roles": "书法家，字伯机，号困学民",
+      "summary": "元代书法家，与赵孟頫齐名，擅行草，笔力遒劲，与赵孟頫交游切磋书艺。",
+      "locations": [
+        "dadu"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-xianyu-shu"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "zhao-mengfu",
+          "note": "鲜于枢与赵孟頫齐名，交游切磋书艺。"
+        }
+      ]
+    },
+    {
+      "id": "kangli-naonao",
+      "name": "康里巎巎",
+      "lifespan": "1295—1345",
+      "roles": "书法家，字子山，号正斋",
+      "summary": "元代书法家，康里人（色目），官至翰林学士承旨，行草圆劲流便，与赵孟頫并称“南赵北巎”。",
+      "locations": [
+        "dadu"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-kangli-naonao"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "events": []
+    },
+    {
+      "id": "zhang-yu",
+      "name": "张雨",
+      "lifespan": "1277—1348",
+      "roles": "诗人、书法家，字伯雨，号句曲外史",
+      "summary": "元代道士诗人与书法家，诗风清丽，书法学赵孟頫而自成一家，与杨维桢交游。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-zhang-yu"
+      ],
+      "categories": [
+        "文学",
+        "艺术"
+      ],
+      "events": []
+    },
+    {
+      "id": "qiu-yuan",
+      "name": "仇远",
+      "lifespan": "1247—1327",
+      "roles": "诗人，字仁近，号山村",
+      "summary": "宋末元初诗人，诗风清瘦，与白珽齐名，官至溧阳儒学教授。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-qiu-yuan"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "bai-ting",
+      "name": "白珽",
+      "lifespan": "1248—1328",
+      "roles": "诗人，字廷玉，号湛渊",
+      "summary": "宋末元初诗人，与仇远齐名，诗风清婉，官至兰溪州判官。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-bai-ting"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "dai-biaoyuan",
+      "name": "戴表元",
+      "lifespan": "1244—1310",
+      "roles": "文学家，字帅初，号剡源",
+      "summary": "宋末元初文学家，诗风清深，文宗唐宋，为东南文章大家。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-dai-biaoyuan"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "fang-hui",
+      "name": "方回",
+      "lifespan": "1227—1305",
+      "roles": "诗人、诗论家，字万里，号虚谷",
+      "summary": "宋末元初诗人与诗论家，编《瀛奎律髓》，倡“一祖三宗”之说，宋亡后降元。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-fang-hui"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "liu-bingzhong",
+      "name": "刘秉忠",
+      "lifespan": "1216—1274",
+      "roles": "政治家，字仲晦，号藏春散人",
+      "summary": "元初政治家，忽必烈谋臣，主持规划元大都与上都，定国号“大元”，官至太保。",
+      "locations": [
+        "dadu"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-liu-bingzhong"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "xu-heng",
+          "note": "刘秉忠与许衡同为忽必烈潜邸旧臣，共定元初制度。"
+        }
+      ]
+    },
+    {
+      "id": "zhang-kejiu",
+      "name": "张可久",
+      "lifespan": "1270—1348",
+      "roles": "散曲家，字小山，号小山乐府",
+      "summary": "元代散曲大家，与乔吉并称“元散曲双璧”，存小令八百余首为元散曲之冠，词风清丽。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "wsf-zhang-kejiu"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "qiao-ji",
+          "note": "张可久与乔吉并称“元散曲双璧”。"
+        }
+      ]
     }
   ],
   "works": [
@@ -1622,6 +1806,69 @@
       "url": "https://zh.wikipedia.org/wiki/%E5%A7%9A%E7%87%A7",
       "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
       "note": "姚燧生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-xianyu-shu",
+      "title": "维基文库·作者：鲜于枢",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%B2%9C%E4%BA%8E%E6%9E%A2",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "鲜于枢生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-kangli-naonao",
+      "title": "维基百科：康里巎巎",
+      "url": "https://zh.wikipedia.org/wiki/%E5%BA%B7%E9%87%8C%E5%B7%8E%E5%B7%8E",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "康里巎巎生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-zhang-yu",
+      "title": "维基文库·作者：张雨",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%BC%A0%E9%9B%A8",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "张雨生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-qiu-yuan",
+      "title": "维基文库·作者：仇远",
+      "url": "https://zh.wikisource.org/wiki/Author:%E4%BB%87%E8%BF%9C",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "仇远生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-bai-ting",
+      "title": "维基百科：白珽",
+      "url": "https://zh.wikipedia.org/wiki/%E7%99%BD%E7%8F%BD",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "白珽生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-dai-biaoyuan",
+      "title": "维基百科：戴表元",
+      "url": "https://zh.wikipedia.org/wiki/%E6%88%B4%E8%A1%A8%E5%85%83",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "戴表元生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-fang-hui",
+      "title": "维基百科：方回",
+      "url": "https://zh.wikipedia.org/wiki/%E6%96%B9%E5%9B%9E",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "方回生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-liu-bingzhong",
+      "title": "维基百科：刘秉忠",
+      "url": "https://zh.wikipedia.org/wiki/%E5%88%98%E7%A7%89%E5%BF%A0",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "刘秉忠生卒年与作品目录。"
+    },
+    {
+      "id": "wsf-zhang-kejiu",
+      "title": "维基文库·作者：张可久",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%BC%A0%E5%8F%AF%E4%B9%85",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "张可久生卒年与事迹核对。"
     }
   ]
 }

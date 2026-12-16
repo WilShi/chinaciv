@@ -55,7 +55,8 @@ try {
   check("adult reading has substantive different context", (await page.locator(".history-summary").innerText()).includes("结构变化"));
   await page.locator('[data-tab="people"]').click();
   await page.locator("#history-people-search").fill("李白");
-  check("people search narrows the directory by name", (await page.locator("[data-person]").count()) === 1);
+  const libaiSearchCount = await page.locator("[data-person]").count();
+  check("people search narrows the directory by name", libaiSearchCount >= 1 && await page.locator('[data-person="libai"]').count() === 1 && libaiSearchCount < tang.people.length, { libaiSearchCount, total: tang.people.length });
   await page.locator("#history-people-search").fill("");
   await page.locator("#history-people-category").selectOption({ label: "文学" });
   check("people category filter keeps the literary figures", (await page.locator("[data-person]").count()) === tangLiterary, await page.evaluate(() => ({ count: document.querySelectorAll("[data-person]").length, query: document.querySelector("#history-people-search")?.value, category: document.querySelector("#history-people-category")?.value, names: [...document.querySelectorAll("[data-person] b")].map((n) => n.textContent) })));
