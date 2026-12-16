@@ -959,6 +959,60 @@
         "文学"
       ],
       "events": []
+    },
+    {
+      "id": "guan-yunshi",
+      "name": "贯云石",
+      "lifespan": "1286—1324",
+      "roles": "散曲家，维吾尔族，号酸斋",
+      "summary": "元代散曲家，畏兀儿人，功臣阿里海涯之孙，袭爵后让位于弟，隐居江南；曲风豪放清逸，与徐再思并称“酸甜乐府”。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-guan-yunshi"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "qiao-ji",
+      "name": "乔吉",
+      "lifespan": "1280—1345",
+      "roles": "散曲家、杂剧家，字梦符，号笙鹤翁",
+      "summary": "元代散曲与杂剧作家，与张可久并称“元散曲双璧”，曲风清丽，有《惺惺道人乐府》；杂剧《两世姻缘》等。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-qiao-ji"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "zhang-yanghao",
+      "name": "张养浩",
+      "lifespan": "1270—1329",
+      "roles": "散曲家、官员，字希孟，号云庄",
+      "summary": "元代散曲家与官员，官至礼部尚书，天历二年关中大旱，出任陕西行台中丞赈灾，积劳而卒；《山坡羊·潼关怀古》“兴，百姓苦；亡，百姓苦”为名篇。",
+      "locations": [
+        "dadu"
+      ],
+      "works": [],
+      "sources": [
+        "ws-zhang-yanghao"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
     }
   ],
   "works": [
@@ -1339,6 +1393,27 @@
       "url": "https://zh.wikipedia.org/wiki/%E7%8E%8B%E5%86%95",
       "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
       "note": "王冕生卒年核对（生年有异说）。"
+    },
+    {
+      "id": "ws-guan-yunshi",
+      "title": "维基文库·作者：贯云石",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%B4%AF%E4%BA%91%E7%9F%B3",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "贯云石生卒年与词曲目录。"
+    },
+    {
+      "id": "ws-qiao-ji",
+      "title": "维基文库·作者：乔吉",
+      "url": "https://zh.wikisource.org/wiki/Author:%E4%B9%94%E5%90%89",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "乔吉生卒年与词曲目录。"
+    },
+    {
+      "id": "ws-zhang-yanghao",
+      "title": "维基文库·作者：张养浩",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%BC%A0%E5%85%BB%E6%B5%A9",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "张养浩生卒年与词曲目录。"
     }
   ]
 }
