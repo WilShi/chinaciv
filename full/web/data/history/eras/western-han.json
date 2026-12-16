@@ -1927,6 +1927,40 @@
         "britannica-han-transition"
       ],
       "certainty": "专题为跨时代综合叙述；各人物的具体事迹以所属时代条目与来源为准。"
+    },
+    {
+      "id": "currency-commerce",
+      "title": "货币与商业",
+      "aliases": [
+        "盐铁",
+        "交子",
+        "均输",
+        "平准",
+        "市舶",
+        "白银"
+      ],
+      "eraIds": [
+        "western-han",
+        "xin",
+        "northern-song-liao",
+        "southern-song-jin",
+        "prc"
+      ],
+      "dateLabel": "西汉至当代（跨时代专题）",
+      "summary": "中国的货币与商业制度长期演变。西汉武帝行盐铁官营、均输平准，始元六年召开盐铁会议辩论国策；王莽改制屡变币制；北宋益州设交子务，发行世界最早纸币之一的官交子；南宋泉州港海洋商贸繁荣；当代加入世界贸易组织。",
+      "detail": "货币形态从贝币、金属铸币到纸币、白银再到现代信用货币，商业政策在官营与放任之间反复，需结合各时代财政与社会背景理解。",
+      "eventIds": [
+        "salt-iron-fiscal-policy",
+        "salt-iron-debate",
+        "xin/wang-mang-reforms",
+        "northern-song-liao/jiaozi-official-issue",
+        "southern-song-jin/quanzhou-song-yuan-trade",
+        "prc/wto-2001"
+      ],
+      "sources": [
+        "britannica-wudi"
+      ],
+      "certainty": "专题为跨时代综合叙述；各事件的制度细节与年代以所属时代条目为准。"
     }
   ]
 }

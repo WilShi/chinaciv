@@ -3098,6 +3098,111 @@
         "britannica-tang"
       ],
       "certainty": "专题为跨时代综合叙述；各事件的技术细节与年代以所属时代条目为准。"
+    },
+    {
+      "id": "cities-capitals",
+      "title": "城市与都城",
+      "aliases": [
+        "长安",
+        "洛阳",
+        "开封",
+        "临安",
+        "大都",
+        "北京",
+        "殷墟"
+      ],
+      "eraIds": [
+        "shang",
+        "southern-northern",
+        "tang",
+        "northern-song-liao",
+        "yuan",
+        "ming"
+      ],
+      "dateLabel": "商至明（跨时代专题）",
+      "summary": "都城选址与城市形态反映政治与经济格局。晚商都殷（殷墟）；北魏孝文帝迁都洛阳推进汉化；唐长安为国际大都会；北宋定都汴京（开封），城市商业突破坊市限制；元建大都；明成祖迁都北京，奠定此后都城格局。",
+      "detail": "都城迁移多出于政治控制、军事防御与经济供给的权衡；城市内部结构（坊市、街巷）随时代演变，需分时代理解。",
+      "eventIds": [
+        "shang/yinxu-late-shang",
+        "southern-northern/xiaowen-luoyang",
+        "tang-changan-life",
+        "northern-song-liao/northern-song-start",
+        "yuan/dayuan-proclaimed",
+        "ming/yongle-capital-1421"
+      ],
+      "sources": [
+        "britannica-tang"
+      ],
+      "certainty": "专题为跨时代综合叙述；早期都城（如殷墟）的考古与文献对应仍有讨论。"
+    },
+    {
+      "id": "religion-thought",
+      "title": "宗教与思想",
+      "aliases": [
+        "佛教",
+        "玄学",
+        "天台宗",
+        "禅宗",
+        "法显",
+        "玄奘",
+        "鉴真"
+      ],
+      "eraIds": [
+        "three-kingdoms",
+        "eastern-jin-sixteen",
+        "sui",
+        "tang"
+      ],
+      "dateLabel": "三国至唐（跨时代专题）",
+      "summary": "佛教自两汉之际传入，经三国康僧会、魏晋玄学激荡、东晋法显西行求律、鸠摩罗什译经，至隋唐形成天台、禅宗等中国化宗派；玄奘西行取经、鉴真东渡传法，体现思想的双向交流。唐武宗会昌拆寺则反映政权与宗教的张力。",
+      "detail": "佛教中国化与玄学、儒学相互激荡，宗派形成各有思想脉络；宗教与政权的关系随时代变化，需分阶段理解。",
+      "eventIds": [
+        "three-kingdoms/kang-senghui-buddhism",
+        "three-kingdoms/wang-bi-xuanxue",
+        "eastern-jin-sixteen/faxian-travels",
+        "sui/sui-zhiyi-tiantai",
+        "xuanzang-journey",
+        "jianzhen-voyage",
+        "tang-huichang-buddhism"
+      ],
+      "sources": [
+        "britannica-xuanzang"
+      ],
+      "certainty": "专题为跨时代综合叙述；各宗派教义与人物事迹以所属时代条目为准。"
+    },
+    {
+      "id": "literature-poetry",
+      "title": "文学与诗歌",
+      "aliases": [
+        "楚辞",
+        "诗经",
+        "唐诗",
+        "宋词",
+        "古文",
+        "文赋",
+        "花间集"
+      ],
+      "eraIds": [
+        "spring-autumn-warring",
+        "three-kingdoms",
+        "western-jin",
+        "tang",
+        "five-dynasties"
+      ],
+      "dateLabel": "战国至五代（跨时代专题）",
+      "summary": "中国文学源头可溯《诗经》《楚辞》，屈原开浪漫主义传统；建安曹植、西晋陆机《文赋》推进文学自觉；唐代诗歌鼎盛，韩愈柳宗元倡古文运动；晚唐五代《花间集》编成，标志词体成熟，下启宋词。",
+      "detail": "文体（诗、赋、文、词）各有兴衰脉络，文学自觉与时代思潮相互影响，需分时代与文体理解。",
+      "eventIds": [
+        "spring-autumn-warring/quyuan-chuci-tradition",
+        "three-kingdoms/cao-zhi-literature",
+        "western-jin/luji-wenfu-literary-thought",
+        "tang-guwen-movement",
+        "five-dynasties/five-huajianji"
+      ],
+      "sources": [
+        "old-tang-book-1"
+      ],
+      "certainty": "专题为跨时代综合叙述；《诗经》《楚辞》的成书与编纂层次见文学底本库。"
     }
   ]
 }
