@@ -1225,6 +1225,67 @@
           "note": "程颐为程颢之弟，兄逝后独立讲学，洛学由其传承。"
         }
       ]
+    },
+    {
+      "id": "yan-jidao",
+      "name": "晏几道",
+      "lifespan": "1038—1110",
+      "roles": "词人，字叔原，号小山",
+      "summary": "北宋词人，晏殊第七子，词风深婉沉着，多写歌女与往事，《临江仙》“落花人独立，微雨燕双飞”为名篇；有《小山词》。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "ws-yan-jidao"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "yan-shu",
+          "note": "晏几道为晏殊第七子，父子并称“二晏”，同为北宋婉约词代表。"
+        }
+      ]
+    },
+    {
+      "id": "zhou-bangyan",
+      "name": "周邦彦",
+      "lifespan": "1056—1121",
+      "roles": "词人，字美成，号清真居士",
+      "summary": "北宋词人，婉约派集大成者，精通音律，能自度曲，提举大晟府；词格律谨严，语言典丽，有《清真集》。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "ws-zhou-bangyan"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "he-zhu",
+      "name": "贺铸",
+      "lifespan": "1052—1125",
+      "roles": "词人，字方回，号庆湖遗老",
+      "summary": "北宋词人，风格多样，兼有豪放与婉约，《青玉案》“一川烟草，满城风絮，梅子黄时雨”得名“贺梅子”。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "ws-he-zhu"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
     }
   ],
   "works": [
@@ -1669,6 +1730,27 @@
       "url": "https://zh.wikisource.org/wiki/Author:%E7%A8%8B%E9%A2%90",
       "license": "公有领域；维基文库编辑贡献按其许可",
       "note": "程颐生卒年与著作目录。"
+    },
+    {
+      "id": "ws-yan-jidao",
+      "title": "维基文库·作者：晏几道",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%99%8F%E5%87%A0%E9%81%93",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "晏几道生卒年与词曲目录。"
+    },
+    {
+      "id": "ws-zhou-bangyan",
+      "title": "维基文库·作者：周邦彦",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%91%A8%E9%82%A6%E5%BD%A6",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "周邦彦生卒年与词曲目录。"
+    },
+    {
+      "id": "ws-he-zhu",
+      "title": "维基文库·作者：贺铸",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%B4%BA%E9%93%B8",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "贺铸生卒年与词曲目录。"
     }
   ]
 }
