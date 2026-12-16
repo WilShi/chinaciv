@@ -1367,6 +1367,99 @@
         "思想"
       ],
       "events": []
+    },
+    {
+      "id": "you-mao",
+      "name": "尤袤",
+      "lifespan": "1124—1193",
+      "roles": "诗人，字延之，号遂初居士",
+      "summary": "南宋诗人，与杨万里、范成大、陆游并称“南宋四大家”（尤杨范陆），诗风平淡，藏书富，著《遂初堂书目》。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws20-you-mao"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "yang-wanli",
+          "note": "尤袤与杨万里、范成大、陆游并称“南宋四大家”。"
+        }
+      ]
+    },
+    {
+      "id": "weng-juan",
+      "name": "翁卷",
+      "lifespan": "1163—1245",
+      "roles": "诗人，字续古，一字灵舒",
+      "summary": "南宋诗人，“永嘉四灵”之一，诗风清瘦，《乡村四月》“绿遍山原白满川”为名篇。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws20-weng-juan"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "xu-ji",
+      "name": "徐玑",
+      "lifespan": "1162—1214",
+      "roles": "诗人，字致中，号灵渊",
+      "summary": "南宋诗人，“永嘉四灵”之一，诗风清苦，与徐照、翁卷、赵师秀唱和。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws20-xu-ji"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "weng-juan",
+          "note": "徐玑与翁卷、赵师秀、徐照并称“永嘉四灵”。"
+        }
+      ]
+    },
+    {
+      "id": "zhao-shixiu",
+      "name": "赵师秀",
+      "lifespan": "1170—1219",
+      "roles": "诗人，字紫芝，号灵秀",
+      "summary": "南宋诗人，“永嘉四灵”之一，编《二妙集》《众妙集》，《约客》“黄梅时节家家雨”为名篇。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws20-zhao-shixiu"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "weng-juan",
+          "note": "赵师秀与翁卷、徐玑、徐照并称“永嘉四灵”。"
+        }
+      ]
     }
   ],
   "works": [
@@ -1881,6 +1974,34 @@
       "url": "https://zh.wikipedia.org/wiki/%E9%AD%8F%E4%BA%86%E7%BF%81",
       "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
       "note": "魏了翁生卒年与作品目录。"
+    },
+    {
+      "id": "ws20-you-mao",
+      "title": "维基文库·作者：尤袤",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%B0%A4%E8%A2%A4",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "尤袤生卒年与作品目录。"
+    },
+    {
+      "id": "ws20-weng-juan",
+      "title": "维基百科：翁卷",
+      "url": "https://zh.wikipedia.org/wiki/%E7%BF%81%E5%8D%B7",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "翁卷生卒年与作品目录。"
+    },
+    {
+      "id": "ws20-xu-ji",
+      "title": "维基文库·作者：徐玑",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%BE%90%E7%8E%91",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "徐玑生卒年与作品目录。"
+    },
+    {
+      "id": "ws20-zhao-shixiu",
+      "title": "维基文库·作者：赵师秀",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%B5%B5%E5%B8%88%E7%A7%80",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "赵师秀生卒年与作品目录。"
     }
   ]
 }
