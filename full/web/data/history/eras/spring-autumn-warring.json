@@ -1315,6 +1315,115 @@
         "hubei-zenghouyi",
         "baoji-zenghouyi"
       ]
+    },
+    {
+      "id": "sun-bin",
+      "name": "孙膑",
+      "lifespan": "前382—前316",
+      "roles": "军事家，孙武后裔",
+      "summary": "战国齐国军事家，孙武后代，受庞涓迫害遭膑刑；后为齐军师，桂陵之战“围魏救赵”、马陵之战减灶诱敌，大败魏军。著有《孙膑兵法》（1972 年银雀山汉墓出土）。",
+      "locations": [
+        "qi-region"
+      ],
+      "works": [],
+      "sources": [
+        "ws-sun-bin"
+      ],
+      "categories": [
+        "军事"
+      ],
+      "events": [
+        "warring-unification"
+      ],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "sun-wu",
+          "note": "孙膑为孙武后裔，《史记》称“孙武既死，后百余岁有孙膑”，承其兵学。"
+        }
+      ]
+    },
+    {
+      "id": "lv-buwei",
+      "name": "吕不韦",
+      "lifespan": "前291—前235",
+      "roles": "商人、政治家，卫国濮阳人",
+      "summary": "战国末商人出身的秦国丞相，扶植秦庄襄王，任秦始皇相邦，封文信侯；主持编《吕氏春秋》，悬千金于咸阳市门求改一字。",
+      "locations": [
+        "qin-region"
+      ],
+      "works": [],
+      "sources": [
+        "ws-lv-buwei"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": [
+        "warring-unification"
+      ]
+    },
+    {
+      "id": "yan-ying",
+      "name": "晏婴",
+      "lifespan": "前578—前500",
+      "roles": "政治家，字仲，谥平",
+      "summary": "春秋齐国名相，历仕灵公、庄公、景公三朝，以节俭力行、机智善谏著称，“晏子使楚”“二桃杀三士”等故事流传；《晏子春秋》记其言行。",
+      "locations": [
+        "qi-region"
+      ],
+      "works": [],
+      "sources": [
+        "ws-yan-ying"
+      ],
+      "categories": [
+        "政治"
+      ],
+      "events": [
+        "spring-period"
+      ]
+    },
+    {
+      "id": "wu-zixu",
+      "name": "伍子胥",
+      "lifespan": "前526—前483",
+      "roles": "军事家、政治家，名员",
+      "summary": "春秋楚国人，父兄被楚平王杀害后奔吴，助阖闾夺位、伐楚入郢；夫差时力谏防越，被赐死，临终要求抉目悬于东门以观越灭吴。",
+      "locations": [
+        "wu-region"
+      ],
+      "works": [],
+      "sources": [
+        "ws-wu-zixu"
+      ],
+      "categories": [
+        "军事",
+        "政治"
+      ],
+      "events": [
+        "wu-yue-rivalry"
+      ]
+    },
+    {
+      "id": "fan-li",
+      "name": "范蠡",
+      "lifespan": "前500—前448",
+      "roles": "政治家、商人，字少伯",
+      "summary": "春秋楚国人，助越王勾践灭吴，功成后泛舟五湖，化名经商，三致千金，世称“陶朱公”，被后世尊为商圣。",
+      "locations": [
+        "wu-region"
+      ],
+      "works": [],
+      "sources": [
+        "ws-fan-li"
+      ],
+      "categories": [
+        "政治",
+        "政治"
+      ],
+      "events": [
+        "wu-yue-rivalry"
+      ]
     }
   ],
   "works": [
@@ -1650,6 +1759,41 @@
       "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7081",
       "license": "古籍原文公有领域；维基文库编辑贡献按其站点许可；仅作核对、原创转述与链接",
       "note": "赵括代廉颇、蔺相如与赵母谏言、粮道被断及赵军败亡；用于与《白起王翦列传》比较叙事和数字。"
+    },
+    {
+      "id": "ws-sun-bin",
+      "title": "维基文库·作者：孙膑",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%AD%99%E8%86%91",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "孙膑生卒年与作品目录。"
+    },
+    {
+      "id": "ws-lv-buwei",
+      "title": "维基文库·作者：吕不韦",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%90%95%E4%B8%8D%E9%9F%A6",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "吕不韦生卒年与作品目录。"
+    },
+    {
+      "id": "ws-yan-ying",
+      "title": "维基文库·作者：晏婴",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%99%8F%E5%A9%B4",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "晏婴生卒年与作品目录。"
+    },
+    {
+      "id": "ws-wu-zixu",
+      "title": "维基文库·作者：伍子胥",
+      "url": "https://zh.wikisource.org/wiki/Author:%E4%BC%8D%E5%AD%90%E8%83%A5",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "伍子胥生卒年与作品目录。"
+    },
+    {
+      "id": "ws-fan-li",
+      "title": "维基文库·作者：范蠡",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%8C%83%E8%A0%A1",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "范蠡生卒年与作品目录。"
     }
   ],
   "anecdotes": [
@@ -1737,6 +1881,28 @@
         "shiji-41"
       ],
       "certainty": "《史记》原文无“卧薪”，“卧薪”为后世添加；本包区分史料记载与后世形成的成语，不把两者混写。"
+    },
+    {
+      "id": "weiwei-jiuzhao",
+      "title": "围魏救赵",
+      "aliases": [
+        "桂陵之战",
+        "批亢捣虚"
+      ],
+      "origin": "《史记》卷六十五·孙子吴起列传：「君不若引兵疾走大梁，据其街路，冲其方虚，彼必释赵而自救……魏果去邯郸，与齐战于桂陵，大破梁军。」",
+      "summary": "魏国攻打赵国都城邯郸，赵向齐求救。孙膑建议田忌不直接赴邯郸，而是率军直奔魏都大梁，迫魏军撤围自救。魏军果然离开邯郸，在桂陵被齐军击败。",
+      "originalMeaning": "攻打魏国都城以解除赵国的围困。",
+      "laterMeaning": "比喻避实击虚，用攻击敌人后方的方法解救困境。",
+      "people": [
+        "sun-bin"
+      ],
+      "events": [
+        "warring-unification"
+      ],
+      "sources": [
+        "shiji-65"
+      ],
+      "certainty": "见于《史记》孙子吴起列传；桂陵之战与马陵之战在《史记》中分记，本包以孙膑为主角。"
     }
   ],
   "topics": [
