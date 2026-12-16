@@ -1286,6 +1286,31 @@
         "文学"
       ],
       "events": []
+    },
+    {
+      "id": "you-zuo",
+      "name": "游酢",
+      "lifespan": "1053—1123",
+      "roles": "理学家，字定夫",
+      "summary": "北宋理学家，与杨时“程门立雪”师事二程，为理学南传的重要人物。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "ws19-you-zuo"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "cheng-hao",
+          "note": "游酢与杨时同师二程，“程门立雪”传为佳话，为道南一脉先驱。"
+        }
+      ]
     }
   ],
   "works": [
@@ -1751,6 +1776,13 @@
       "url": "https://zh.wikisource.org/wiki/Author:%E8%B4%BA%E9%93%B8",
       "license": "公有领域；维基文库编辑贡献按其许可",
       "note": "贺铸生卒年与词曲目录。"
+    },
+    {
+      "id": "ws19-you-zuo",
+      "title": "维基文库·作者：游酢",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%B8%B8%E9%85%A2",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "游酢生卒年与作品目录。"
     }
   ]
 }

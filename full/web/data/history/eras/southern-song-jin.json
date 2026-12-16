@@ -1182,6 +1182,105 @@
         "文学"
       ],
       "events": []
+    },
+    {
+      "id": "luo-congyan",
+      "name": "罗从彦",
+      "lifespan": "1072—1135",
+      "roles": "理学家，字仲素，号豫章",
+      "summary": "南宋理学家，杨时弟子，李侗之师，为道南一脉承前启后者。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws19-luo-congyan"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": []
+    },
+    {
+      "id": "li-tong",
+      "name": "李侗",
+      "lifespan": "1093—1163",
+      "roles": "理学家，字愿中，号延平",
+      "summary": "南宋理学家，罗从彦弟子，朱熹之师，倡“默坐澄心，体认天理”。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws19-li-tong"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "luo-congyan",
+          "note": "李侗师事罗从彦，尽得其学，后传朱熹，为道南一脉关键。"
+        }
+      ]
+    },
+    {
+      "id": "hu-anguo",
+      "name": "胡安国",
+      "lifespan": "1074—1138",
+      "roles": "理学家、史学家，字康侯",
+      "summary": "两宋之交理学家与史学家，著《春秋传》，为湖湘学派先驱，胡宏之父。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws19-hu-anguo"
+      ],
+      "categories": [
+        "思想",
+        "思想"
+      ],
+      "events": []
+    },
+    {
+      "id": "zhen-dexiu",
+      "name": "真德秀",
+      "lifespan": "1178—1235",
+      "roles": "理学家，字景元，号西山",
+      "summary": "南宋理学家，朱熹再传弟子，倡“理学正宗”，官至参知政事，著《大学衍义》。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws19-zhen-dexiu"
+      ],
+      "categories": [
+        "思想",
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "wei-liaoweng",
+      "name": "魏了翁",
+      "lifespan": "1178—1237",
+      "roles": "理学家，字华父，号鹤山",
+      "summary": "南宋理学家，与真德秀并称“真魏”，筑鹤山书院讲学，著《九经要义》。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws19-wei-liaoweng"
+      ],
+      "categories": [
+        "思想"
+      ],
+      "events": []
     }
   ],
   "works": [
@@ -1633,6 +1732,41 @@
       "url": "https://zh.wikisource.org/wiki/Author:%E8%92%8B%E6%8D%B7",
       "license": "公有领域；维基文库编辑贡献按其许可",
       "note": "蒋捷生卒年与词曲目录。"
+    },
+    {
+      "id": "ws19-luo-congyan",
+      "title": "维基百科：罗从彦",
+      "url": "https://zh.wikipedia.org/wiki/%E7%BD%97%E4%BB%8E%E5%BD%A6",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "罗从彦生卒年与作品目录。"
+    },
+    {
+      "id": "ws19-li-tong",
+      "title": "维基百科：李侗",
+      "url": "https://zh.wikipedia.org/wiki/%E6%9D%8E%E4%BE%97",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "李侗生卒年与作品目录。"
+    },
+    {
+      "id": "ws19-hu-anguo",
+      "title": "维基百科：胡安国",
+      "url": "https://zh.wikipedia.org/wiki/%E8%83%A1%E5%AE%89%E5%9B%BD",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "胡安国生卒年与作品目录。"
+    },
+    {
+      "id": "ws19-zhen-dexiu",
+      "title": "维基百科：真德秀",
+      "url": "https://zh.wikipedia.org/wiki/%E7%9C%9F%E5%BE%B7%E7%A7%80",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "真德秀生卒年与作品目录。"
+    },
+    {
+      "id": "ws19-wei-liaoweng",
+      "title": "维基百科：魏了翁",
+      "url": "https://zh.wikipedia.org/wiki/%E9%AD%8F%E4%BA%86%E7%BF%81",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "魏了翁生卒年与作品目录。"
     }
   ]
 }
