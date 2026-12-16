@@ -1060,6 +1060,128 @@
         "文学"
       ],
       "events": []
+    },
+    {
+      "id": "zhang-xiaoxiang",
+      "name": "张孝祥",
+      "lifespan": "1132—1169",
+      "roles": "词人，字安国，号于湖居士",
+      "summary": "南宋词人，豪放派代表，上承苏轼下启辛弃疾，《念奴娇·过洞庭》“玉鉴琼田三万顷”为名篇；状元出身。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-zhang-xiaoxiang"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "wu-wenying",
+      "name": "吴文英",
+      "lifespan": "1200—1260",
+      "roles": "词人，字君特，号梦窗",
+      "summary": "南宋格律派词人，词风密丽深曲，与姜夔并称“姜吴”，有《梦窗词》；后世对其词评价分歧较大。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-wu-wenying"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "jiang-kui",
+          "note": "吴文英与姜夔同为南宋格律派词人，并称“姜吴”，一密丽一清空。"
+        }
+      ]
+    },
+    {
+      "id": "zhu-dunru",
+      "name": "朱敦儒",
+      "lifespan": "1081—1159",
+      "roles": "词人，字希真，号岩壑",
+      "summary": "两宋之交词人，早期清旷疏放，南渡后多感时伤乱之作，有《樵歌》。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-zhu-dunru"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "zhang-yan",
+      "name": "张炎",
+      "lifespan": "1248—1320",
+      "roles": "词人，字叔夏，号玉田",
+      "summary": "宋末元初词人，格律派代表，著《词源》论词乐与作法，《解连环·孤雁》得名“张孤雁”；宋亡后不仕。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-zhang-yan"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "liu-guo",
+      "name": "刘过",
+      "lifespan": "1154—1206",
+      "roles": "词人，字改之，号龙洲道人",
+      "summary": "南宋豪放派词人，与辛弃疾交游唱和，词风慷慨激昂，有《龙洲词》；终身布衣。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-liu-guo"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "xin-qiji",
+          "note": "刘过与辛弃疾交游唱和，词风同属豪放，辛弃疾曾以词相赠。"
+        }
+      ]
+    },
+    {
+      "id": "jiang-jie",
+      "name": "蒋捷",
+      "lifespan": "1245—1301",
+      "roles": "词人，字胜欲，号竹山",
+      "summary": "宋末元初词人，与周密、王沂孙、张炎并称“宋末四大家”，《虞美人·听雨》以少年、壮年、晚年听雨概括一生；宋亡后隐居不仕。",
+      "locations": [
+        "linan"
+      ],
+      "works": [],
+      "sources": [
+        "ws-jiang-jie"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
     }
   ],
   "works": [
@@ -1469,6 +1591,48 @@
       "url": "https://zh.wikisource.org/wiki/Author:%E6%88%B4%E5%A4%8D%E5%8F%A4",
       "license": "公有领域；维基文库编辑贡献按其许可",
       "note": "戴复古生卒年与诗作目录。"
+    },
+    {
+      "id": "ws-zhang-xiaoxiang",
+      "title": "维基文库·作者：张孝祥",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%BC%A0%E5%AD%9D%E7%A5%A5",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "张孝祥生卒年与词曲目录。"
+    },
+    {
+      "id": "ws-wu-wenying",
+      "title": "维基文库·作者：吴文英",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%90%B4%E6%96%87%E8%8B%B1",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "吴文英生卒年与词曲目录。"
+    },
+    {
+      "id": "ws-zhu-dunru",
+      "title": "维基文库·作者：朱敦儒",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9C%B1%E6%95%A6%E5%84%92",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "朱敦儒生卒年与词曲目录。"
+    },
+    {
+      "id": "ws-zhang-yan",
+      "title": "维基文库·作者：张炎",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%BC%A0%E7%82%8E",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "张炎生卒年与词曲目录。"
+    },
+    {
+      "id": "ws-liu-guo",
+      "title": "维基文库·作者：刘过",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%88%98%E8%BF%87",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "刘过生卒年与词曲目录。"
+    },
+    {
+      "id": "ws-jiang-jie",
+      "title": "维基文库·作者：蒋捷",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%92%8B%E6%8D%B7",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "蒋捷生卒年与词曲目录。"
     }
   ]
 }
