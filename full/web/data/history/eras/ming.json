@@ -1397,6 +1397,216 @@
         "文学"
       ],
       "events": []
+    },
+    {
+      "id": "yang-shen",
+      "name": "杨慎",
+      "lifespan": "1488—1559",
+      "roles": "文学家，字用修，号升庵",
+      "summary": "明代文学家，正德六年状元，因大礼议谪戍云南永昌卫三十余年；著述宏富，《临江仙》“滚滚长江东逝水”为《三国演义》卷首词。",
+      "locations": [
+        "beijing"
+      ],
+      "works": [],
+      "sources": [
+        "ws18-yang-shen"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "li-mengyang",
+      "name": "李梦阳",
+      "lifespan": "1473—1530",
+      "roles": "文学家，字献吉，号空同子",
+      "summary": "明代文学家，“前七子”领袖，倡“文必秦汉，诗必盛唐”的复古运动，反对台阁体。",
+      "locations": [
+        "beijing"
+      ],
+      "works": [],
+      "sources": [
+        "ws18-li-mengyang"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "he-jingming",
+          "note": "李梦阳与何景明同为“前七子”领袖，并称“李何”，共倡诗文复古。"
+        }
+      ]
+    },
+    {
+      "id": "he-jingming",
+      "name": "何景明",
+      "lifespan": "1483—1521",
+      "roles": "文学家，字仲默，号大复山人",
+      "summary": "明代文学家，“前七子”之一，与李梦阳并称“李何”，诗风俊逸。",
+      "locations": [
+        "beijing"
+      ],
+      "works": [],
+      "sources": [
+        "ws18-he-jingming"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "xu-zhenqing",
+      "name": "徐祯卿",
+      "lifespan": "1479—1511",
+      "roles": "文学家，字昌谷",
+      "summary": "明代文学家，“前七子”之一，又与唐寅、祝允明、文徵明并称“吴中四才子”，诗风清丽。",
+      "locations": [
+        "suzhou"
+      ],
+      "works": [],
+      "sources": [
+        "ws18-xu-zhenqing"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "li-panlong",
+      "name": "李攀龙",
+      "lifespan": "1514—1570",
+      "roles": "文学家，字于鳞，号沧溟",
+      "summary": "明代文学家，“后七子”领袖，继前七子倡复古，主文坛二十年。",
+      "locations": [
+        "beijing"
+      ],
+      "works": [],
+      "sources": [
+        "ws18-li-panlong"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "wang-shizhen",
+          "note": "李攀龙与王世贞同为“后七子”领袖，共主文坛复古。"
+        }
+      ]
+    },
+    {
+      "id": "wang-shizhen",
+      "name": "王世贞",
+      "lifespan": "1526—1590",
+      "roles": "文学家、史学家，字元美，号弇州山人",
+      "summary": "明代文学家，“后七子”领袖，李攀龙殁后主文坛二十年，著《弇州山人四部稿》《艺苑卮言》。",
+      "locations": [
+        "suzhou"
+      ],
+      "works": [],
+      "sources": [
+        "ws18-wang-shizhen"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "zhong-xing",
+      "name": "钟惺",
+      "lifespan": "1581—1624",
+      "roles": "文学家，字伯敬，号退谷",
+      "summary": "明代文学家，“竟陵派”创始人，与谭元春合编《诗归》，倡“幽深孤峭”以矫复古派之弊。",
+      "locations": [
+        "beijing"
+      ],
+      "works": [],
+      "sources": [
+        "ws18-zhong-xing"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "tan-yuanchun",
+          "note": "钟惺与谭元春共创“竟陵派”，合编《诗归》。"
+        }
+      ]
+    },
+    {
+      "id": "tan-yuanchun",
+      "name": "谭元春",
+      "lifespan": "1586—1637",
+      "roles": "文学家，字友夏",
+      "summary": "明代文学家，“竟陵派”代表，与钟惺合编《诗归》，诗风幽峭。",
+      "locations": [
+        "beijing"
+      ],
+      "works": [],
+      "sources": [
+        "ws18-tan-yuanchun"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "chen-zilong",
+      "name": "陈子龙",
+      "lifespan": "1608—1647",
+      "roles": "文学家，字卧子，号大樽",
+      "summary": "明末文学家，“云间派”领袖，诗风沉郁；明亡后抗清，被捕投水殉国。",
+      "locations": [
+        "suzhou"
+      ],
+      "works": [],
+      "sources": [
+        "ws18-chen-zilong"
+      ],
+      "categories": [
+        "文学",
+        "政治"
+      ],
+      "events": []
+    },
+    {
+      "id": "xia-wanchun",
+      "name": "夏完淳",
+      "lifespan": "1631—1647",
+      "roles": "诗人，字存古",
+      "summary": "明末抗清志士与诗人，陈子龙弟子，十四岁从军抗清，十七岁被捕就义，《别云间》“无限山河泪，谁言天地宽”为名篇。",
+      "locations": [
+        "suzhou"
+      ],
+      "works": [],
+      "sources": [
+        "ws18-xia-wanchun"
+      ],
+      "categories": [
+        "文学",
+        "政治"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "chen-zilong",
+          "note": "夏完淳为陈子龙弟子，师生同投身抗清，先后殉国。"
+        }
+      ]
     }
   ],
   "works": [
@@ -1851,6 +2061,76 @@
       "url": "https://zh.wikisource.org/wiki/Author:%E5%BC%A0%E5%B2%B1",
       "license": "公有领域；维基文库编辑贡献按其许可",
       "note": "张岱生卒年与作品目录。"
+    },
+    {
+      "id": "ws18-yang-shen",
+      "title": "维基文库·作者：杨慎",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%A8%E6%85%8E",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "杨慎生卒年与作品目录。"
+    },
+    {
+      "id": "ws18-li-mengyang",
+      "title": "维基文库·作者：李梦阳",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%8E%E6%A2%A6%E9%98%B3",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "李梦阳生卒年与作品目录。"
+    },
+    {
+      "id": "ws18-he-jingming",
+      "title": "维基文库·作者：何景明",
+      "url": "https://zh.wikisource.org/wiki/Author:%E4%BD%95%E6%99%AF%E6%98%8E",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "何景明生卒年与作品目录。"
+    },
+    {
+      "id": "ws18-xu-zhenqing",
+      "title": "维基文库·作者：徐祯卿",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%BE%90%E7%A5%AF%E5%8D%BF",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "徐祯卿生卒年与作品目录。"
+    },
+    {
+      "id": "ws18-li-panlong",
+      "title": "维基文库·作者：李攀龙",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%8E%E6%94%80%E9%BE%99",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "李攀龙生卒年与作品目录。"
+    },
+    {
+      "id": "ws18-wang-shizhen",
+      "title": "维基百科：王世贞",
+      "url": "https://zh.wikipedia.org/wiki/%E7%8E%8B%E4%B8%96%E8%B4%9E",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "王世贞生卒年与作品目录。"
+    },
+    {
+      "id": "ws18-zhong-xing",
+      "title": "维基文库·作者：钟惺",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%92%9F%E6%83%BA",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "钟惺生卒年与作品目录。"
+    },
+    {
+      "id": "ws18-tan-yuanchun",
+      "title": "维基文库·作者：谭元春",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%B0%AD%E5%85%83%E6%98%A5",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "谭元春生卒年与作品目录。"
+    },
+    {
+      "id": "ws18-chen-zilong",
+      "title": "维基文库·作者：陈子龙",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%99%88%E5%AD%90%E9%BE%99",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "陈子龙生卒年与作品目录。"
+    },
+    {
+      "id": "ws18-xia-wanchun",
+      "title": "维基百科：夏完淳",
+      "url": "https://zh.wikipedia.org/wiki/%E5%A4%8F%E5%AE%8C%E6%B7%B3",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "夏完淳生卒年与作品目录。"
     }
   ],
   "topics": [

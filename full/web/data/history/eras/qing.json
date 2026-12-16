@@ -1487,6 +1487,190 @@
         "政治"
       ],
       "events": []
+    },
+    {
+      "id": "wang-shizhen-qing",
+      "name": "王士禛",
+      "lifespan": "1634—1711",
+      "roles": "诗人，字子真，号阮亭，又号渔洋山人",
+      "summary": "清初诗人，倡“神韵说”，主诗坛数十年，与朱彝尊并称“南朱北王”。",
+      "locations": [
+        "beijing-qing"
+      ],
+      "works": [],
+      "sources": [
+        "ws18-wang-shizhen-qing"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "zhu-yizun",
+      "name": "朱彝尊",
+      "lifespan": "1629—1709",
+      "roles": "词人、学者，字锡鬯，号竹垞",
+      "summary": "清初词人与学者，“浙西词派”创始人，编《词综》，与王士禛并称“南朱北王”，又与陈维崧并称“朱陈”。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "ws18-zhu-yizun"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "chen-weisong",
+      "name": "陈维崧",
+      "lifespan": "1626—1682",
+      "roles": "词人，字其年，号迦陵",
+      "summary": "清初词人，“阳羡词派”领袖，词风豪放，存词一千六百余首为清词之冠，与朱彝尊并称“朱陈”。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "ws18-chen-weisong"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "gu-zhenguan",
+      "name": "顾贞观",
+      "lifespan": "1637—1714",
+      "roles": "词人，字华峰，号梁汾",
+      "summary": "清初词人，与纳兰性德交谊深厚，《金缕曲》二首寄吴兆骞，纳兰性德读之泣下，为清词佳话。",
+      "locations": [
+        "beijing-qing"
+      ],
+      "works": [],
+      "sources": [
+        "ws18-gu-zhenguan"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "nalan-xingde",
+          "note": "顾贞观与纳兰性德交谊深厚，《金缕曲》寄吴兆骞，纳兰性德读之泣下并援手营救。"
+        }
+      ]
+    },
+    {
+      "id": "fu-shan",
+      "name": "傅山",
+      "lifespan": "1607—1684",
+      "roles": "思想家、书法家、医学家，字青主",
+      "summary": "明末清初思想家与书法家，明亡后拒仕清，着朱衣道装；书法倡“宁拙毋巧，宁丑毋媚”，亦精医学。",
+      "locations": [
+        "beijing-qing"
+      ],
+      "works": [],
+      "sources": [
+        "ws18-fu-shan"
+      ],
+      "categories": [
+        "思想",
+        "艺术"
+      ],
+      "events": []
+    },
+    {
+      "id": "zhu-da",
+      "name": "朱耷",
+      "lifespan": "1626—1705",
+      "roles": "画家，号八大山人",
+      "summary": "明末清初画家，明宗室后裔，明亡后出家为僧，书画署名“八大山人”似“哭之笑之”；画风简练冷逸，为“清初四僧”之一。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "ws18-zhu-da"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "events": []
+    },
+    {
+      "id": "wang-shimin",
+      "name": "王时敏",
+      "lifespan": "1592—1680",
+      "roles": "画家，字逊之，号烟客",
+      "summary": "清初画家，“四王”之首，承董其昌衣钵，摹古功力深厚，开“娄东派”。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "ws18-wang-shimin"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "events": []
+    },
+    {
+      "id": "wang-hui",
+      "name": "王翚",
+      "lifespan": "1632—1717",
+      "roles": "画家，字石谷，号耕烟散人",
+      "summary": "清初画家，“四王”之一，熔铸南北宗，主持绘《康熙南巡图》，创“虞山派”。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "ws18-wang-hui"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "师承",
+          "with": "wang-shimin",
+          "note": "王翚师事王时敏，得其摹古指授，后熔铸南北自成一家。"
+        }
+      ]
+    },
+    {
+      "id": "wang-yuanqi",
+      "name": "王原祁",
+      "lifespan": "1642—1715",
+      "roles": "画家，字茂京，号麓台",
+      "summary": "清初画家，“四王”之一，王时敏之孙，承娄东派，官至户部侍郎，主持绘《万寿盛典图》。",
+      "locations": [
+        "jiangning"
+      ],
+      "works": [],
+      "sources": [
+        "ws18-wang-yuanqi"
+      ],
+      "categories": [
+        "艺术"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "wang-shimin",
+          "note": "王原祁为王时敏之孙，承家学，为娄东派中坚。"
+        }
+      ]
     }
   ],
   "works": [
@@ -1947,6 +2131,69 @@
       "url": "https://zh.wikisource.org/wiki/Author:%E9%92%B1%E8%B0%A6%E7%9B%8A",
       "license": "公有领域；维基文库编辑贡献按其许可",
       "note": "钱谦益生卒年与作品目录。"
+    },
+    {
+      "id": "ws18-wang-shizhen-qing",
+      "title": "维基文库·作者：王士禛",
+      "url": "https://zh.wikisource.org/wiki/Author:%E7%8E%8B%E5%A3%AB%E7%A6%9B",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "王士禛生卒年与作品目录。"
+    },
+    {
+      "id": "ws18-zhu-yizun",
+      "title": "维基文库·作者：朱彝尊",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9C%B1%E5%BD%9D%E5%B0%8A",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "朱彝尊生卒年与作品目录。"
+    },
+    {
+      "id": "ws18-chen-weisong",
+      "title": "维基文库·作者：陈维崧",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%99%88%E7%BB%B4%E5%B4%A7",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "陈维崧生卒年与作品目录。"
+    },
+    {
+      "id": "ws18-gu-zhenguan",
+      "title": "维基文库·作者：顾贞观",
+      "url": "https://zh.wikisource.org/wiki/Author:%E9%A1%BE%E8%B4%9E%E8%A7%82",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "顾贞观生卒年与作品目录。"
+    },
+    {
+      "id": "ws18-fu-shan",
+      "title": "维基文库·作者：傅山",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%82%85%E5%B1%B1",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "傅山生卒年与作品目录。"
+    },
+    {
+      "id": "ws18-zhu-da",
+      "title": "维基百科：朱耷",
+      "url": "https://zh.wikipedia.org/wiki/%E6%9C%B1%E8%80%B7",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "朱耷生卒年与作品目录。"
+    },
+    {
+      "id": "ws18-wang-shimin",
+      "title": "维基百科：王时敏",
+      "url": "https://zh.wikipedia.org/wiki/%E7%8E%8B%E6%97%B6%E6%95%8F",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "王时敏生卒年与作品目录。"
+    },
+    {
+      "id": "ws18-wang-hui",
+      "title": "维基百科：王翚",
+      "url": "https://zh.wikipedia.org/wiki/%E7%8E%8B%E7%BF%9A",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "王翚生卒年与作品目录。"
+    },
+    {
+      "id": "ws18-wang-yuanqi",
+      "title": "维基百科：王原祁",
+      "url": "https://zh.wikipedia.org/wiki/%E7%8E%8B%E5%8E%9F%E7%A5%81",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "王原祁生卒年与作品目录。"
     }
   ]
 }
