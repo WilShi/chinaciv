@@ -1904,5 +1904,36 @@
       ],
       "certainty": "见于《史记》孙子吴起列传；桂陵之战与马陵之战在《史记》中分记，本包以孙膑为主角。"
     }
+  ],
+  "topics": [
+    {
+      "id": "agriculture-water",
+      "title": "农业与水利",
+      "aliases": [
+        "都江堰",
+        "郑国渠",
+        "屯田",
+        "占城稻",
+        "杂交水稻"
+      ],
+      "eraIds": [
+        "spring-autumn-warring",
+        "three-kingdoms",
+        "prc"
+      ],
+      "dateLabel": "战国至当代（跨时代专题）",
+      "summary": "水利与农业技术是中国古代经济的基础。战国李冰主持都江堰、郑国渠灌溉关中与成都平原；曹魏推行屯田恢复战乱后的农业；当代杂交水稻的研究与推广大幅提高粮食产量。",
+      "detail": "不同时代的水利工程与农业政策服务于不同的经济与社会目标，其成效与局限需结合具体背景理解。",
+      "eventIds": [
+        "dujiangyan-li-bing",
+        "zhengguo-canal",
+        "three-kingdoms/wei-tuntian-agriculture",
+        "prc/hybrid-rice"
+      ],
+      "sources": [
+        "britannica-warring"
+      ],
+      "certainty": "专题为跨时代综合叙述；各工程的年代与功能以所属事件条目为准。"
+    }
   ]
 }

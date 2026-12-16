@@ -1648,5 +1648,34 @@
       "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
       "note": "袁宏道生卒年核对。"
     }
+  ],
+  "topics": [
+    {
+      "id": "medicine-science",
+      "title": "医学与科学",
+      "aliases": [
+        "华佗",
+        "本草纲目",
+        "地动仪",
+        "伤寒",
+        "李时珍"
+      ],
+      "eraIds": [
+        "eastern-han",
+        "ming"
+      ],
+      "dateLabel": "东汉至明（跨时代专题）",
+      "summary": "中国古代医学与科学有长期积累。东汉华佗以外科与麻醉（麻沸散）闻名，张衡造候风地动仪；明代李时珍历二十七年编成《本草纲目》，收药一千八百余种，为药物学集大成之作。",
+      "detail": "古代医学与科学成就多赖文献记载与后世整理，部分细节（如麻沸散配方）已不可确考，需区分记载与实证。",
+      "eventIds": [
+        "eastern-han/hua-tuo-medical-record",
+        "eastern-han/zhang-heng-seismoscope-event",
+        "bencao-gangmu-1552-1578"
+      ],
+      "sources": [
+        "chnmuseum-bencao"
+      ],
+      "certainty": "专题为跨时代综合叙述；华佗事迹主要见于《后汉书》《三国志》的文学化记载。"
+    }
   ]
 }
