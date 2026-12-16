@@ -2599,6 +2599,142 @@
       "events": []
     },
     {
+      "id": "lu-zhaolin",
+      "name": "卢照邻",
+      "lifespan": "636—689",
+      "roles": "诗人，字升之，号幽忧子",
+      "summary": "初唐诗人，“初唐四杰”之一，擅七言歌行，《长安古意》“得成比目何辞死，愿作鸳鸯不羡仙”为名篇；晚年风疾缠身，投水卒。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws21-lu-zhaolin"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "wang-bo",
+          "note": "卢照邻与王勃、杨炯、骆宾王并称“初唐四杰”。"
+        }
+      ]
+    },
+    {
+      "id": "zhang-ruoxu",
+      "name": "张若虚",
+      "lifespan": "660—720",
+      "roles": "诗人，扬州人",
+      "summary": "初唐诗人，与贺知章、张旭、包融并称“吴中四士”，《春江花月夜》“孤篇横绝，竟为大家”，闻一多誉为“诗中的诗，顶峰上的顶峰”。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws21-zhang-ruoxu"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "song-zhiwen",
+      "name": "宋之问",
+      "lifespan": "656—712",
+      "roles": "诗人，字延清",
+      "summary": "初唐诗人，与沈佺期并称“沈宋”，对律诗定型有重要贡献；《渡汉江》“近乡情更怯，不敢问来人”为名篇。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws21-song-zhiwen"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "shen-quanqi",
+          "note": "宋之问与沈佺期并称“沈宋”，共同推动律诗定型。"
+        }
+      ]
+    },
+    {
+      "id": "shen-quanqi",
+      "name": "沈佺期",
+      "lifespan": "656—713",
+      "roles": "诗人，字云卿",
+      "summary": "初唐诗人，与宋之问并称“沈宋”，律诗定型的关键人物；《独不见》“卢家少妇郁金堂”为名篇。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws21-shen-quanqi"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "du-shenyan",
+      "name": "杜审言",
+      "lifespan": "645—708",
+      "roles": "诗人，字必简",
+      "summary": "初唐诗人，杜甫祖父，“文章四友”之一，五言律诗成熟期的代表；《和晋陵陆丞早春游望》“云霞出海曙，梅柳渡江春”为名篇。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws21-du-shenyan"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "家族",
+          "with": "dufu",
+          "note": "杜审言为杜甫祖父，杜甫自称“诗是吾家事”。"
+        }
+      ]
+    },
+    {
+      "id": "wang-zhihuan",
+      "name": "王之涣",
+      "lifespan": "688—742",
+      "roles": "诗人，字季淩",
+      "summary": "盛唐边塞诗人，《登鹳雀楼》“欲穷千里目，更上一层楼”、《凉州词》“黄河远上白云间”为名篇；与王昌龄、高适“旗亭画壁”传为佳话。",
+      "locations": [
+        "changan"
+      ],
+      "works": [],
+      "sources": [
+        "ws21-wang-zhihuan"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "wang-changling",
+          "note": "王之涣与王昌龄、高适“旗亭画壁”赌诗，传为盛唐诗坛佳话。"
+        }
+      ]
+    },
+    {
       "id": "li-shen",
       "name": "李绅",
       "lifespan": "772—846",
@@ -3759,6 +3895,48 @@
       "url": "https://zh.wikipedia.org/wiki/%E6%9D%8E%E6%80%9D%E8%AE%AD",
       "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
       "note": "李思训生卒年与作品目录。"
+    },
+    {
+      "id": "ws21-lu-zhaolin",
+      "title": "维基文库·作者：卢照邻",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%8D%A2%E7%85%A7%E9%82%BB",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "卢照邻生卒年与作品目录。"
+    },
+    {
+      "id": "ws21-zhang-ruoxu",
+      "title": "维基文库·作者：张若虚",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%BC%A0%E8%8B%A5%E8%99%9A",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "张若虚生卒年与作品目录。"
+    },
+    {
+      "id": "ws21-song-zhiwen",
+      "title": "维基文库·作者：宋之问",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%AE%8B%E4%B9%8B%E9%97%AE",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "宋之问生卒年与作品目录。"
+    },
+    {
+      "id": "ws21-shen-quanqi",
+      "title": "维基文库·作者：沈佺期",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%B2%88%E4%BD%BA%E6%9C%9F",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "沈佺期生卒年与作品目录。"
+    },
+    {
+      "id": "ws21-du-shenyan",
+      "title": "维基文库·作者：杜审言",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%9D%9C%E5%AE%A1%E8%A8%80",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "杜审言生卒年与作品目录。"
+    },
+    {
+      "id": "ws21-wang-zhihuan",
+      "title": "维基文库·作者：王之涣",
+      "url": "https://zh.wikisource.org/wiki/Author:%E7%8E%8B%E4%B9%8B%E6%B6%A3",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "王之涣生卒年与作品目录。"
     },
     {
       "id": "ws22-li-shen",

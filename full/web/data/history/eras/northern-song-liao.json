@@ -1313,6 +1313,56 @@
       ]
     },
     {
+      "id": "su-shunqin",
+      "name": "苏舜钦",
+      "lifespan": "1008—1048",
+      "roles": "诗人，字子美",
+      "summary": "北宋诗人，与梅尧臣并称“苏梅”，诗风豪健，因进奏院祠神案被削籍，筑沧浪亭于苏州，《沧浪亭记》为名篇。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "ws21-su-shunqin"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "mei-yaochen",
+          "note": "苏舜钦与梅尧臣并称“苏梅”，共开宋诗新风。"
+        }
+      ]
+    },
+    {
+      "id": "mei-yaochen",
+      "name": "梅尧臣",
+      "lifespan": "1002—1060",
+      "roles": "诗人，字圣俞，世称宛陵先生",
+      "summary": "北宋诗人，与苏舜钦并称“苏梅”，诗风平淡深远，开宋诗风气，欧阳修挚友，《鲁山山行》“霜落熊升树，林空鹿饮溪”为名篇。",
+      "locations": [
+        "bianjing"
+      ],
+      "works": [],
+      "sources": [
+        "ws21-mei-yaochen"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "ouyang-xiu",
+          "note": "梅尧臣与欧阳修为诗文挚友，欧阳修为其编集作序。"
+        }
+      ]
+    },
+    {
       "id": "liu-kai",
       "name": "柳开",
       "lifespan": "947—1000",
@@ -1912,6 +1962,20 @@
       "url": "https://zh.wikisource.org/wiki/Author:%E6%B8%B8%E9%85%A2",
       "license": "公有领域；维基文库编辑贡献按其许可",
       "note": "游酢生卒年与作品目录。"
+    },
+    {
+      "id": "ws21-su-shunqin",
+      "title": "维基文库·作者：苏舜钦",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%8B%8F%E8%88%9C%E9%92%A6",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "苏舜钦生卒年与作品目录。"
+    },
+    {
+      "id": "ws21-mei-yaochen",
+      "title": "维基文库·作者：梅尧臣",
+      "url": "https://zh.wikisource.org/wiki/Author:%E6%A2%85%E5%B0%A7%E8%87%A3",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "梅尧臣生卒年与作品目录。"
     },
     {
       "id": "ws22-liu-kai",
