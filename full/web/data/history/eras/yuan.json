@@ -1013,6 +1013,158 @@
         "文学"
       ],
       "events": []
+    },
+    {
+      "id": "sa-dula",
+      "name": "萨都剌",
+      "lifespan": "1308—1355",
+      "roles": "诗人，字天锡，号直斋",
+      "summary": "元代诗人，回族（一说答失蛮氏），诗风清丽俊逸，兼擅词，《上京即事》写塞外风光；生年有异说，此从维基文库作者页。",
+      "locations": [
+        "dadu"
+      ],
+      "works": [],
+      "sources": [
+        "ws19-sa-dula"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "yu-ji",
+      "name": "虞集",
+      "lifespan": "1272—1348",
+      "roles": "诗人，字伯生，号道园",
+      "summary": "元代诗人，“元诗四大家”之首，官至翰林直学士，主文坛数十年，诗风典雅。",
+      "locations": [
+        "dadu"
+      ],
+      "works": [],
+      "sources": [
+        "ws19-yu-ji"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": [],
+      "relations": [
+        {
+          "type": "交游",
+          "with": "yang-zai",
+          "note": "虞集与杨载、范梈、揭傒斯并称“元诗四大家”。"
+        }
+      ]
+    },
+    {
+      "id": "liu-yin",
+      "name": "刘因",
+      "lifespan": "1249—1293",
+      "roles": "诗人、理学家，字梦吉，号静修",
+      "summary": "元初诗人与理学家，拒仕元，诗风沉郁，与卢挚等交游。",
+      "locations": [
+        "dadu"
+      ],
+      "works": [],
+      "sources": [
+        "ws19-liu-yin"
+      ],
+      "categories": [
+        "文学",
+        "思想"
+      ],
+      "events": []
+    },
+    {
+      "id": "lu-zhi",
+      "name": "卢挚",
+      "lifespan": "1241—1315",
+      "roles": "散曲家、诗人，字处道，号疏斋",
+      "summary": "元代散曲家与诗人，官至翰林学士承旨，散曲清丽，与刘因等交游。",
+      "locations": [
+        "dadu"
+      ],
+      "works": [],
+      "sources": [
+        "ws19-lu-zhi"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "yang-zai",
+      "name": "杨载",
+      "lifespan": "1271—1323",
+      "roles": "诗人，字仲弘",
+      "summary": "元代诗人，“元诗四大家”之一，诗风含蓄。",
+      "locations": [
+        "dadu"
+      ],
+      "works": [],
+      "sources": [
+        "ws19-yang-zai"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "fan-peng",
+      "name": "范梈",
+      "lifespan": "1272—1330",
+      "roles": "诗人，字亨父，一字德机",
+      "summary": "元代诗人，“元诗四大家”之一，诗风多样。",
+      "locations": [
+        "dadu"
+      ],
+      "works": [],
+      "sources": [
+        "ws19-fan-peng"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "jie-xisi",
+      "name": "揭傒斯",
+      "lifespan": "1274—1344",
+      "roles": "诗人，字曼硕",
+      "summary": "元代诗人，“元诗四大家”之一，官至翰林侍讲学士，与修辽金宋三史。",
+      "locations": [
+        "dadu"
+      ],
+      "works": [],
+      "sources": [
+        "ws19-jie-xisi"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
+    },
+    {
+      "id": "yao-sui",
+      "name": "姚燧",
+      "lifespan": "1239—1314",
+      "roles": "散文家、散曲家，字端甫，号牧庵",
+      "summary": "元代散文家与散曲家，官至翰林学士承旨，散文雄深，散曲清丽。",
+      "locations": [
+        "dadu"
+      ],
+      "works": [],
+      "sources": [
+        "ws19-yao-sui"
+      ],
+      "categories": [
+        "文学"
+      ],
+      "events": []
     }
   ],
   "works": [
@@ -1414,6 +1566,62 @@
       "url": "https://zh.wikisource.org/wiki/Author:%E5%BC%A0%E5%85%BB%E6%B5%A9",
       "license": "公有领域；维基文库编辑贡献按其许可",
       "note": "张养浩生卒年与词曲目录。"
+    },
+    {
+      "id": "ws19-sa-dula",
+      "title": "维基文库·作者：萨都剌",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%90%A8%E9%83%BD%E5%89%8C",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "萨都剌生卒年与作品目录。"
+    },
+    {
+      "id": "ws19-yu-ji",
+      "title": "维基文库·作者：虞集",
+      "url": "https://zh.wikisource.org/wiki/Author:%E8%99%9E%E9%9B%86",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "虞集生卒年与作品目录。"
+    },
+    {
+      "id": "ws19-liu-yin",
+      "title": "维基文库·作者：刘因",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%88%98%E5%9B%A0",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "刘因生卒年与作品目录。"
+    },
+    {
+      "id": "ws19-lu-zhi",
+      "title": "维基文库·作者：卢挚",
+      "url": "https://zh.wikisource.org/wiki/Author:%E5%8D%A2%E6%8C%9A",
+      "license": "公有领域；维基文库编辑贡献按其许可",
+      "note": "卢挚生卒年与作品目录。"
+    },
+    {
+      "id": "ws19-yang-zai",
+      "title": "维基百科：杨载",
+      "url": "https://zh.wikipedia.org/wiki/%E6%9D%A8%E8%BD%BD",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "杨载生卒年与作品目录。"
+    },
+    {
+      "id": "ws19-fan-peng",
+      "title": "维基百科：范梈",
+      "url": "https://zh.wikipedia.org/wiki/%E8%8C%83%E6%A2%88",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "范梈生卒年与作品目录。"
+    },
+    {
+      "id": "ws19-jie-xisi",
+      "title": "维基百科：揭傒斯",
+      "url": "https://zh.wikipedia.org/wiki/%E6%8F%AD%E5%82%92%E6%96%AF",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "揭傒斯生卒年与作品目录。"
+    },
+    {
+      "id": "ws19-yao-sui",
+      "title": "维基百科：姚燧",
+      "url": "https://zh.wikipedia.org/wiki/%E5%A7%9A%E7%87%A7",
+      "license": "仅作事实核对与链接（CC BY-SA，不复制正文）",
+      "note": "姚燧生卒年与作品目录。"
     }
   ]
 }
