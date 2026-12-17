@@ -147,13 +147,14 @@ export async function install(app) {
     speech.cancel(); stopTimeline(); v.route = null; v.timeline.eventId = null; v.timeline.step = -1; v.eraIndex = Math.max(0, Math.min(v.data.eras.length - 1, index));
     v.era = v.data.eras[v.eraIndex]; v.eventId = null; v.personId = null; v.anecdoteId = null; v.workId = null; v.line = -1; v.peopleQuery = ""; v.peopleCategory = "all"; v.searchQuery = ""; v.searchResultId = null;
     v.selectedLocationIds = new Set(v.era.locations.map((l) => l.id));
-    if (v.era.locations.length) flyLocation(v.era.locations[0].id);
+    v.eraChangedAt = performance.now();
+    flyToEra();
     renderAll();
   }
   function mapMarkup() {
     const map = v.era.map;
     return '<figure class="history-map">'
-      + (map.src === "schematic" ? '<div class="history-schematic">本时代暂未提供可公开核验的历史边界图，主地图只展示地点，不虚构疆域。</div>' : '<img src="' + esc(map.src) + '" alt="' + esc(map.alt) + '" loading="lazy">')
+      + (map.src === "schematic" ? '<div class="history-schematic">本时代暂未提供可公开核验的历史边界图，主地图只展示地点，不虚构疆域。</div>' : '<button type="button" class="history-map-open" data-map-full aria-label="放大查看 ' + esc(v.era.name) + ' 历史地图"><img src="' + esc(map.src) + '" alt="' + esc(map.alt) + '" loading="lazy"></button>')
       + '<figcaption>' + esc(map.caption) + '</figcaption><small class="history-credit">' + esc(map.credit) + '</small></figure>';
   }
   function narrativeMarkup(e) {
@@ -363,6 +364,7 @@ export async function install(app) {
     const b = e.target.closest("button");
     if (!b) return;
     if (b.dataset.searchId) { openSearchResult(b.dataset.searchId); return; }
+    if (b.hasAttribute("data-map-full")) { openMapLightbox(); return; }
     if (b.dataset.tab) { v.tab = b.dataset.tab; v.searchQuery = ""; speech.cancel(); renderDock(); return; }
     if (b.dataset.gameType) { v.game.type = b.dataset.gameType; v.game.question = null; v.game.answered = false; v.game.orderPicks = []; renderDock(); return; }
     if (b.hasAttribute("data-game-start") || b.hasAttribute("data-game-next")) { newGameQuestion(); renderDock(); return; }
@@ -442,17 +444,76 @@ export async function install(app) {
     if (nearest) selectLocation(nearest.id);
     return true;
   }
-  function renderAll() { app.requestDraw(); renderDock(); }
+  // --- Era historical-map panel: a large, clearly-labelled illustration of the era map shown over the
+  // --- map area. It is NOT georeferenced onto the modern base map (see assets/history/ATTRIBUTION.md);
+  // --- it is presented as the era's own sourced illustration with provenance, and is collapsible.
+  v.mapPanelOpen = true; v.mapLightbox = null;
+  function mapPanelEl() {
+    if (!v.mapPanelEl) {
+      const el = document.createElement("section");
+      el.className = "history-map-panel"; el.setAttribute("role", "region"); el.setAttribute("aria-label", "时代历史地图");
+      document.body.appendChild(el); v.mapPanelEl = el;
+      el.addEventListener("click", (ev) => {
+        const b = ev.target.closest("button"); if (!b) return;
+        if (b.hasAttribute("data-map-collapse")) { v.mapPanelOpen = !v.mapPanelOpen; renderMapPanel(); }
+        else if (b.hasAttribute("data-map-full")) { openMapLightbox(); }
+      });
+    }
+    return v.mapPanelEl;
+  }
+  function renderMapPanel() {
+    const el = mapPanelEl(); if (!v.era) { el.hidden = true; return; }
+    const map = v.era.map, hasMap = map.src !== "schematic";
+    el.hidden = false; el.classList.toggle("collapsed", !v.mapPanelOpen);
+    el.classList.toggle("schematic", !hasMap);
+    const head = '<div class="history-map-panel-head"><b>' + esc(v.era.name) + '</b><span>' + esc(v.era.displayYears) + '</span>'
+      + '<span class="history-map-panel-actions">'
+      + (hasMap ? '<button type="button" class="history-btn history-btn-ghost" data-map-full aria-label="放大查看时代地图">放大</button>' : '')
+      + '<button type="button" class="history-btn history-btn-ghost" data-map-collapse aria-expanded="' + v.mapPanelOpen + '" aria-label="' + (v.mapPanelOpen ? "收起时代地图" : "展开时代地图") + '">' + (v.mapPanelOpen ? "收起" : "展开") + '</button></span></div>';
+    if (!v.mapPanelOpen) { el.innerHTML = head; return; }
+    const body = hasMap
+      ? '<button type="button" class="history-map-panel-img" data-map-full aria-label="放大查看 ' + esc(v.era.name) + ' 历史地图"><img src="' + esc(map.src) + '" alt="' + esc(map.alt) + '"></button>'
+        + '<p class="history-map-panel-cap">' + esc(map.caption) + '</p>'
+        + '<p class="history-map-panel-credit">' + esc(map.credit) + ' · <a href="' + esc(map.link) + '" target="_blank" rel="noopener">来源</a> · 示意，非配准</p>'
+      : '<div class="history-map-panel-schematic"><b>本时代暂无可公开核验的历史疆域图。</b><p>主地图按现代坐标展示 ' + v.era.locations.length + ' 个相关地点作示意，不虚构疆域。可点选地点或查看事件路线。</p></div>';
+    el.innerHTML = head + '<div class="history-map-panel-body">' + body + '</div>';
+  }
+  function openMapLightbox() {
+    if (!v.era || v.era.map.src === "schematic") return;
+    closeMapLightbox();
+    const map = v.era.map;
+    const lb = document.createElement("div");
+    lb.className = "history-map-lightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", v.era.name + " 历史地图大图");
+    lb.innerHTML = '<div class="history-map-lightbox-inner"><div class="history-map-lightbox-head"><b>' + esc(v.era.name) + ' · ' + esc(v.era.displayYears) + '</b><button type="button" class="history-btn" data-map-lb-close aria-label="关闭大图">关闭 ✕</button></div>'
+      + '<img src="' + esc(map.src) + '" alt="' + esc(map.alt) + '">'
+      + '<p class="history-map-panel-cap">' + esc(map.caption) + '</p>'
+      + '<p class="history-map-panel-credit">' + esc(map.credit) + ' · <a href="' + esc(map.link) + '" target="_blank" rel="noopener">来源与许可</a> · 仅作示意，非地理配准，不用于精确疆域</p></div>';
+    document.body.appendChild(lb); v.mapLightbox = lb;
+    lb.addEventListener("click", (ev) => { if (ev.target === lb || ev.target.closest("[data-map-lb-close]")) closeMapLightbox(); });
+    lb.querySelector("[data-map-lb-close]")?.focus();
+  }
+  function closeMapLightbox() { if (v.mapLightbox) { v.mapLightbox.remove(); v.mapLightbox = null; } }
+  function eraCentroid() {
+    const locs = v.era.locations; if (!locs.length) return null;
+    let lon = 0, lat = 0; for (const l of locs) { lon += l.coordinates[0]; lat += l.coordinates[1]; }
+    return [lon / locs.length, lat / locs.length];
+  }
+  function flyToEra() {
+    const c = eraCentroid(); if (!c) return;
+    const [x, y] = project(c[0], c[1], app.data.world.projection);
+    app.flyTo(x, y, Math.max(1.15, Math.min(app.cam.scale, 2.2)), app.reducedMotion ? 0 : 600);
+  }
+  function renderAll() { app.requestDraw(); renderDock(); renderMapPanel(); }
   const offClick = app.on("mapclick", onMapClick);
-  const offMode = app.on("mode", ({ name }) => { if (name !== MODE) { speech.cancel(); ambience.stop(); stopTimeline(); v.route = null; if (v.dock) { app.ui.undock("right"); v.dock = null; } } });
+  const offMode = app.on("mode", ({ name }) => { if (name !== MODE) { speech.cancel(); ambience.stop(); stopTimeline(); v.route = null; closeMapLightbox(); if (v.mapPanelEl) { v.mapPanelEl.remove(); v.mapPanelEl = null; } if (v.dock) { app.ui.undock("right"); v.dock = null; } } });
   app.registerMode(MODE, {
     enter() {
       v.dock = app.ui.dock("right", { width: app.isMobile() ? 0 : 430, label: "文明长卷 · 历史与文学" });
       v.dock.onchange = onDockChange; v.dock.oninput = onDockInput; v.dock.onkeydown = onDockKeydown; renderAll();
     },
-    exit() { speech.cancel(); ambience.stop(); stopTimeline(); v.route = null; if (v.dock) { app.ui.undock("right"); v.dock = null; } app.requestDraw(); },
-    onEscape() { if (v.searchQuery) { v.searchQuery = ""; renderDock(); return true; } return false; },
+    exit() { speech.cancel(); ambience.stop(); stopTimeline(); v.route = null; closeMapLightbox(); if (v.mapPanelEl) { v.mapPanelEl.remove(); v.mapPanelEl = null; } if (v.dock) { app.ui.undock("right"); v.dock = null; } app.requestDraw(); },
+    onEscape() { if (v.mapLightbox) { closeMapLightbox(); return true; } if (v.searchQuery) { v.searchQuery = ""; renderDock(); return true; } return false; },
   });
   app.ui.addTopButton({ id: "btn-history", icon: "📜", label: "长卷", title: "文明长卷：历史、人物与诗歌", onClick: () => app.setMode(app.mode === MODE ? null : MODE) });
-  return () => { offClick(); offMode(); speech.cancel(); ambience.stop(); layer.offs.forEach((off) => off()); };
+  return () => { offClick(); offMode(); speech.cancel(); ambience.stop(); closeMapLightbox(); if (v.mapPanelEl) { v.mapPanelEl.remove(); v.mapPanelEl = null; } layer.offs.forEach((off) => off()); };
 }
