@@ -7,6 +7,10 @@ export function createHistoryLayer(app, getView) {
     draw(ctx, cam) {
       const v = getView();
       if (!v?.era) return;
+      // Marker entrance animation on era change (ease-out), skipped for reduced motion.
+      const animT = v.eraChangedAt && !cam.reducedMotion ? Math.min(1, (performance.now() - v.eraChangedAt) / 500) : 1;
+      const ease = 1 - Math.pow(1 - animT, 3);
+      if (animT < 1) app.requestDraw();
       // Event route / person journey: a dashed polyline through resolved locations (modern coords as reference).
       if (v.route?.points?.length > 1) {
         ctx.save();
@@ -42,7 +46,10 @@ export function createHistoryLayer(app, getView) {
         const [sx, sy] = cam.toScreen(x, y);
         if (sx < -40 || sy < -40 || sx > cam.w + 40 || sy > cam.h + 40) continue;
         const active = v.selectedLocationIds?.has(location.id);
-        ctx.beginPath(); ctx.arc(sx, sy, active ? 10 : 7, 0, Math.PI * 2);
+        const r = (active ? 10 : 7) * (0.5 + 0.5 * ease);
+        ctx.save();
+        ctx.globalAlpha = 0.35 + 0.65 * ease;
+        ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2);
         ctx.fillStyle = active ? "#ffe9a8" : "rgba(201,164,92,0.8)"; ctx.fill();
         ctx.lineWidth = active ? 3 : 2; ctx.strokeStyle = "#20160b"; ctx.stroke();
         ctx.font = (active ? "bold 15px" : "13px") + " " + SANS;
@@ -50,6 +57,7 @@ export function createHistoryLayer(app, getView) {
         ctx.lineWidth = 3; ctx.strokeStyle = "rgba(0,0,0,0.8)";
         ctx.strokeText(location.name, sx, sy - 12);
         ctx.fillStyle = "#f8f0d8"; ctx.fillText(location.name, sx, sy - 12);
+        ctx.restore();
       }
     },
   };

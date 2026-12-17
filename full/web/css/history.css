@@ -120,3 +120,37 @@
 .history-timeline-steps li small { display: block; color: #8f8878; }
 .history-route-tools .history-btn:focus-visible, .history-timeline-play .history-btn:focus-visible { outline: 2px solid #c9a45c; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .history-timeline-steps li { transition: none; } }
+/* Era historical-map panel: a large sourced illustration over the map area (not georeferenced). */
+.history-map-panel { position: fixed; left: 12px; top: 58px; z-index: 40; width: min(360px, calc(100vw - 24px)); max-height: calc(100vh - 140px); overflow: auto; background: rgba(20,16,10,0.92); border: 1px solid rgba(201,164,92,0.4); border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,0.45); color: #e8dfc8; backdrop-filter: blur(3px); transition: opacity .25s ease, transform .25s ease; }
+.history-map-panel-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid rgba(201,164,92,0.2); }
+.history-map-panel-head b { color: #f8f0d8; font-size: 15px; }
+.history-map-panel-head > span:not(.history-map-panel-actions) { color: #b8ae98; font-size: 12px; }
+.history-map-panel-actions { margin-left: auto; display: flex; gap: 6px; }
+.history-map-panel-body { padding: 10px 12px 12px; }
+.history-map-panel-img { display: block; width: 100%; padding: 0; border: 1px solid rgba(201,164,92,0.3); border-radius: 8px; background: #fff; cursor: zoom-in; overflow: hidden; }
+.history-map-panel-img img { display: block; width: 100%; height: auto; }
+.history-map-panel-cap { font-size: 12px; color: #d8cfb8; line-height: 1.5; margin: 8px 0 4px; }
+.history-map-panel-credit { font-size: 11px; color: #8f8878; line-height: 1.5; margin: 0; }
+.history-map-panel-credit a { color: #c9a45c; }
+.history-map-panel-schematic b { color: #f8f0d8; font-size: 13px; }
+.history-map-panel-schematic p { font-size: 12px; color: #b8ae98; line-height: 1.5; margin: 6px 0 0; }
+.history-map-panel.collapsed .history-map-panel-body { display: none; }
+.history-map-panel.collapsed { max-height: none; }
+.history-map-lightbox { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; background: rgba(8,6,3,0.88); padding: 24px; backdrop-filter: blur(2px); }
+.history-map-lightbox-inner { max-width: min(920px, 94vw); max-height: 92vh; overflow: auto; background: #171208; border: 1px solid rgba(201,164,92,0.4); border-radius: 14px; padding: 16px; }
+.history-map-lightbox-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.history-map-lightbox-head b { color: #f8f0d8; font-size: 16px; }
+.history-map-lightbox-inner img { display: block; width: 100%; height: auto; background: #fff; border-radius: 8px; }
+.history-map-panel-img:focus-visible, .history-map-panel-actions .history-btn:focus-visible, .history-map-lightbox [data-map-lb-close]:focus-visible, .history-map-open:focus-visible { outline: 2px solid #c9a45c; outline-offset: 2px; }
+.history-map-open { display: block; width: 100%; padding: 0; border: 1px solid rgba(201,164,92,0.3); border-radius: 8px; background: #fff; cursor: zoom-in; overflow: hidden; }
+.history-map-open img { display: block; width: 100%; height: auto; }
+@media (max-width: 760px) { .history-map-panel { display: none; } .history-map img { cursor: zoom-in; } }
+/* Interaction polish: smooth, gentle feedback across the history UI. */
+.history-card, .history-btn, .history-link, .history-game-type, .history-game-choice, .history-tabs [role="tab"], .history-map-panel-img { transition: background-color .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+.history-card:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0,0,0,0.3); }
+.history-card:active { transform: translateY(0); }
+.history-btn:hover { border-color: #c9a45c; }
+.history-tabs [role="tab"] { transition: background-color .18s ease, color .18s ease; }
+.history-map-panel, .history-game-question, .history-detail { animation: history-fade-in .28s ease; }
+@keyframes history-fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .history-map-panel, .history-card, .history-btn, .history-game-type, .history-game-choice, .history-game-question, .history-detail { transition: none; animation: none; } .history-card:hover { transform: none; } }
